@@ -22,7 +22,7 @@ const C = ({ kind = 'plant', ...c }) => {
 export const CONCEPTS = [
   // ===== terms: plant body =====
   C({
-    kind: 'term', slug: 'stomata', term: 'פיוניות', lesson: 'how-a-plant-is-built', related: ['transpiration', 'vascular-tissue', 'succulent-plant'],
+    kind: 'term', slug: 'stomata', term: 'פיוניות', lesson: 'stomata', related: ['transpiration', 'vascular-tissue', 'succulent-plant'],
     short: 'פיוניות הן חורים זעירים בעור העלה, בעיקר בצד התחתון, שדרכם הצמח מכניס פחמן דו־חמצני ומוציא חמצן ואדי מים.',
     body: [
       'כל פיונית מוקפת בשני ״תאים שומרים״ בצורת שעועית. כשיש לצמח מספיק מים, התאים מתנפחים והפתח נפתח; כשהצמח צמא, הם מתרוקנים והפתח נסגר. כך הצמח שולט בכמה מים הוא מאבד.',
