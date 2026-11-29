@@ -119,6 +119,10 @@ export default function CursiveLetters() {
       <h1 className="text-4xl sm:text-5xl mb-2">✍️ אותיות בכתב יד — מדפוס לכתב</h1>
       <p className="mx-auto max-w-2xl font-hand text-xl text-[var(--muted-foreground)]">כל אות בדפוס ובכתב, דפי תרגול להדפסה, ומכונה שהופכת כל מילה לכתב יד.</p>
     </header>
+    <div className="-mt-2 mb-6 flex flex-wrap justify-center gap-2">
+      <button type="button" onClick={() => setPrint('chart')} className="min-h-[48px] rounded-xl border-2 border-slate-800 bg-white px-5 font-bold">🖨️ טבלת האותיות להדפסה</button>
+      <a href="#cursive-print" className="inline-flex min-h-[48px] items-center rounded-xl border-2 border-slate-800 bg-yellow-50 px-5 font-bold">✍️ דפי תרגול כתיבה ↓</a>
+    </div>
     <QuickAnswer q="איך כותבים את האותיות בכתב יד?" a="לכל אות בדפוס יש אות מקבילה בכתב יד, ולחמש אותיות (כ, מ, נ, פ, צ) יש גם צורה סופית. הכי קל ללמוד בעזרת טבלה של דפוס מול כתב, ואז להעתיק מילים קצרות בדף תרגול. כאן יש את הטבלה המלאה, דפי תרגול להדפסה, וכלי שהופך כל מילה לכתב יד." rows={[['מה יש בעמוד', 'טבלת דפוס וכתב, אותיות סופיות, דפי תרגול, המרת מילים לכתב, טבלת סת״ם'], ['למי מתאים', 'כיתה א׳–ב׳ ומי שעובר מדפוס לכתב'], ['הדפסה', 'דפי תרגול כתיבה בחינם, בלי הרשמה']]} updated="2026-10-21" />
 
     <section className="grid items-center gap-6 rounded-3xl border-[3px] border-slate-800 bg-white p-5 sketch-shadow md:grid-cols-[1fr_1.4fr]">
@@ -145,7 +149,7 @@ export default function CursiveLetters() {
       <p className="font-ktav mt-3 mb-0 min-h-[1.3em] text-6xl leading-snug text-[var(--accent)]" aria-live="polite">{text || ' '}</p>
     </section>
 
-    <section className="mt-8 text-center">
+    <section id="cursive-print" className="mt-8 scroll-mt-4 text-center">
       <h2 className="mb-3 text-3xl font-bold">🖨️ דפים להדפסה</h2>
       <div className="grid gap-4 md:grid-cols-3">
         <div className="rounded-2xl border-2 border-[var(--border)] bg-yellow-50 p-4">

@@ -505,6 +505,7 @@ const HolidayYearPoster = lazy(() => import('./pages/holidays/HolidayYearPoster'
 const HanukkahHub = lazy(() => import('./pages/holidays/HanukkahHub'))
 const HanukkahCandleTimes = lazy(() => import('./pages/holidays/HanukkahCandleTimes'))
 const HanukkahGrade = lazy(() => import('./pages/holidays/HanukkahGrade'))
+const HanukkahGradeIndex = lazy(() => import('./pages/holidays/HanukkahGradeIndex'))
 const HanukkiahCutOut = lazy(() => import('./pages/holidays/HanukkiahCutOut'))
 const HanukkahToddlerStory = lazy(() => import('./pages/holidays/HanukkahToddlerStory'))
 const HanukkiahTour = lazy(() => import('./pages/holidays/HanukkiahTour'))
@@ -1481,6 +1482,7 @@ export default function App() {
               <Route path="/holidays/family-day" element={<FamilyDay />} />
               <Route path="/holidays/hanukkah" element={<HanukkahHub />} />
               <Route path="/holidays/hanukkah/candle-times" element={<HanukkahCandleTimes />} />
+              <Route path="/holidays/hanukkah/grade" element={<HanukkahGradeIndex />} />
               <Route path="/holidays/hanukkah/grade/:gradeSlug" element={<HanukkahGrade />} />
               <Route path="/holidays/hanukkah/sevivon" element={<Sevivon />} />
               <Route path="/holidays/hanukkah/songs" element={<HanukkahSongs />} />
