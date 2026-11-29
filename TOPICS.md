@@ -254,3 +254,7 @@ Note 2026-11-27 (local scheduled run, owner's Chrome): local re-render (work/ree
 | 2026-11-28 | "איזה מספר חסר במשבצת הכתומה?" — סודוקו (hook = real kids 4×4 board puzzleFor('kids4', 4), orange cell, answer never shown; 4 levels, kids 4×4/6×6, on-screen player with notes/hint/undo, daily board shared to a friend, print 1–6 per A4 with solutions, solver) | /sudoku | ✗ | ✗ | ✗ | ✗ |
 
 Note 2026-11-28: cloud run, no browser — upload at 08:00 from the owner's Chrome. Files in uploads/2026-11-28/ (reel-upload.mp4, cover.jpg = second 3.9, captions.md); source in examples/sudoku-missing/. Facts from src/sudoku/content.js, puzzles.js, SudokuGame.jsx and src/pages/sudoku/SudokuPages.jsx; boards are real generator output. Audio -14.1 LUFS; verify: all ✓ in sync.
+
+| 2026-11-29 | "כמה פניות עושה המכונית עד הסיום?" — מבוכים להדפסה (hook = real readyMaze(1,4) car maze, 5 turns on the one route, answer never shown; 5 levels, 30 ready mazes = 5 levels × 6 themes, one route per maze + solution page, "מבוך חדש" button, print with solutions) | /printables/mazes | ✗ | ✗ | ✗ | ✗ |
+
+Note 2026-11-29: cloud run, no browser — upload at 08:00 from the owner's Chrome. Files in uploads/2026-11-29/ (reel-upload.mp4, cover.jpg = second 3.9, captions.md); source in examples/mazes-turns/. Facts from src/pages/printables/MazesPage.jsx, mazeData.js and motor/generators/maze.js; all mazes are real generator output. Audio -14.0 LUFS; verify: all ✓ in sync.
