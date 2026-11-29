@@ -23,6 +23,7 @@ export default {
   ],
   related: [
     { label: 'חנוכה לכיתה ג׳', href: '/holidays/hanukkah/grade/grade-3' },
+    { label: 'חנוכה בלשון לכיתה ג׳', href: '/booklets/hanukkah-lashon-grade-3' },
     { label: 'חשבון של חנוכה', href: '/holidays/hanukkah/math' },
     { label: 'חידון חנוכה לילדים', href: '/holidays/hanukkah/quiz' },
     { label: 'חוברת העשרה לחנוכה — כיתות ה׳–ו׳', href: '/booklets/hanukkah-grade5' },

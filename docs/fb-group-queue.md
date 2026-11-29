@@ -29,3 +29,6 @@ Titles are written by the builder; never put request texts, emails, names or ids
 
 ## 2026-11-28
 - פיוניות: החלונות הזעירים של העלה — שיעור, ניסויים, חידון ודף עבודה לכיתות ג׳–ו׳ | https://ugabuga.co.il/learn/botany/stomata
+
+## 2026-11-29
+- חנוכה בלשון לכיתה ג׳ — חוברת עבודה: יחיד ורבים, שורשים, פיסוק, זמנים וחיבור | https://ugabuga.co.il/booklets/hanukkah-lashon-grade-3

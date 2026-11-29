@@ -70,6 +70,7 @@ import bagrutTanakh2Units from './meta/bagrut-tanakh-2-units.js'
 import hanukkahGrade1 from './meta/hanukkah-grade-1.js'
 import hanukkahGrade2 from './meta/hanukkah-grade-2.js'
 import hanukkahGrade3 from './meta/hanukkah-grade-3.js'
+import hanukkahLashonGrade3 from './meta/hanukkah-lashon-grade-3.js'
 import hanukkahGrade4 from './meta/hanukkah-grade-4.js'
 import hanukkahGrade6 from './meta/hanukkah-grade-6.js'
 import hanukkahMiddleSchool from './meta/hanukkah-middle-school.js'
@@ -100,6 +101,7 @@ export const SUBJECT_BOOKLETS = [
   { ...hanukkahGrade1, load: subject(() => import('./content/hanukkah-grade-1.js')) },
   { ...hanukkahGrade2, load: subject(() => import('./content/hanukkah-grade-2.js')) },
   { ...hanukkahGrade3, load: subject(() => import('./content/hanukkah-grade-3.js')) },
+  { ...hanukkahLashonGrade3, load: subject(() => import('./content/hanukkah-lashon-grade-3.js')) },
   { ...hanukkahGrade4, load: subject(() => import('./content/hanukkah-grade-4.js')) },
   { ...hanukkahGrade6, load: subject(() => import('./content/hanukkah-grade-6.js')) },
   { ...hanukkahMiddleSchool, load: subject(() => import('./content/hanukkah-middle-school.js')) },
