@@ -62,6 +62,13 @@ export default function HanukkahHub() {
         <p className="mt-2 text-blue-100">{HANUKKAH.datesText}</p>
       </div>
 
+      <nav aria-label="להדפסה עכשיו" className="mb-8 grid gap-3 sm:grid-cols-3">
+        {[['🎨', 'דפי צביעה לחנוכה', 'חנוכייה, סביבון, סופגניות', '/holidays/hanukkah/coloring', 'bg-pink-100'], ['📒', 'חוברת לפי כיתה', 'PDF עם תשובות, מגן עד חטיבה', '/holidays/hanukkah/grade', 'bg-yellow-100'], ['✏️', 'דפי עבודה לחנוכה', 'ספירה, חשבון וכתיבה', '/holidays/hanukkah/worksheets', 'bg-blue-100']].map(([emoji, label, sub, to, bg]) => <Link key={to} to={to} className={`flex min-h-[72px] items-center gap-3 rounded-2xl border-2 border-slate-800 ${bg} p-4 sketch-shadow transition-transform hover:-translate-y-0.5`}>
+          <span className="text-4xl" aria-hidden="true">{emoji}</span>
+          <span className="leading-tight"><b className="block text-xl">🖨️ {label}</b><span className="text-sm text-[var(--muted-foreground)]">{sub}</span></span>
+        </Link>)}
+      </nav>
+
       <HanukkahZone />
 
       <div className="mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

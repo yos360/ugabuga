@@ -55,6 +55,7 @@ export function AnimalPage() {
       <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'עובדות על חיות', href: '/animals' }, { label: a.name }]} />
       <Header emoji={a.emoji} title={a.title} intro={a.intro} />
       <p className="no-print -mt-3 mb-6 flex items-center justify-center gap-2 text-2xl font-bold">{a.name} <SpeakButton text={a.name} label={`השמעה: ${a.name}`} /></p>
+      <p className="no-print -mt-2 mb-6 flex flex-wrap justify-center gap-2"><a href="#animal-quiz" className="inline-flex min-h-[44px] items-center rounded-2xl border-2 border-[var(--border)] bg-cyan-50 px-4 font-bold">🧠 לחידון הקצר ↓</a><Chip to={'/animals/' + group.items[(at + 1) % group.items.length].slug}>עוד חיה: {group.items[(at + 1) % group.items.length].emoji} {group.items[(at + 1) % group.items.length].name} ←</Chip></p>
       {m.quick && <QuickAnswer q={m.quick.q} a={m.quick.a} />}
       <WobblyCard hover={false} padding="p-5" className="mb-6 bg-[var(--postit)]">
         <h2 className="text-2xl font-bold mb-2">כרטיס זיהוי</h2>
@@ -63,7 +64,7 @@ export function AnimalPage() {
       {m.about && <section className="mb-8"><h2 className="text-2xl font-bold mb-3">קצת יותר על {subject}</h2><div className="space-y-3 text-lg leading-relaxed">{m.about.map(t => <p key={t}>{t}</p>)}</div></section>}
       <h2 className="text-2xl font-bold mb-3">8 עובדות מעניינות</h2>
       <ol className="space-y-2 mb-8">{a.facts.map((f, i) => <li key={i} className="wobbly-sm border-2 border-[var(--border)] bg-white px-4 py-3 text-lg"><b>{i + 1}.</b> {f} <SpeakButton text={f} chain="facts" label="השמעת העובדה" className="!min-h-[30px] !min-w-[30px] !text-base align-middle" /></li>)}</ol>
-      <h2 className="text-2xl font-bold mb-3">🧠 חידון קצר</h2>
+      <h2 id="animal-quiz" className="text-2xl font-bold mb-3 scroll-mt-4">🧠 חידון קצר</h2>
       <div className="space-y-4">
         {a.quiz.map((q, i) => { const p = picked[i]; return (
           <WobblyCard key={i} hover={false} padding="p-4">

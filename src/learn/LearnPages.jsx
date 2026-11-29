@@ -420,6 +420,7 @@ export function ReadingPage() {
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, LEARN_CRUMB, { label: 'הבנת הנקרא', href: '/learn/reading' }, ...(r.level ? [{ label: `כיתה ${GRADE_LETTER[r.level]}`, href: gradeHref(r.level) }] : []), { label: r.title }]} />
     <h1 className="text-4xl sm:text-5xl text-center mb-2"><span aria-hidden="true">{r.emoji} </span>{r.title}</h1>
     <p className="text-center font-hand text-lg text-[var(--muted-foreground)] mb-4">{r.kind} · כיתה {r.grade} · {n} שאלות</p>
+    {others[0] && <p className="text-center mb-4 no-print"><Link to={`/learn/reading/${others[0].slug}`} className="underline font-bold">קטע הבא: {others[0].title} ←</Link></p>}
     <ReadingExercise key={r.slug} r={r} />
     {others[0] && <p className="mt-10 text-center"><Link to={`/learn/reading/${others[0].slug}`} className="inline-flex min-h-[48px] items-center justify-center rounded-2xl border-2 border-[var(--border)] bg-[var(--card)] px-6 py-3 text-lg font-black sketch-shadow-sm">הקטע הבא: {others[0].emoji} {others[0].title} ←</Link></p>}
     <h2 className="mt-8 mb-3 text-2xl font-black">עוד קטעים</h2>
