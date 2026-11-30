@@ -131,7 +131,7 @@ export default function FluencyGrade3() {
   const [printing, setPrinting] = useState(false)
   const text = textById(params.get('text'))
   return <div className="mx-auto max-w-4xl px-4 py-8" dir="rtl">
-    <SEO title="קטעי שטף קריאה לכיתה ג׳ עם מדידת זמן — מוקלד ומנוקד" description="8 קטעי קריאה מנוקדים לכיתה ג׳, בני 80 עד 90 מילים, עם שעון עצר על המסך, טבלת מילים נכונות לדקה לשלוש קריאות וגרף התקדמות להדפסה. בחינם." path={PATH} structuredData={faqSchema(FAQ)} />
+    <SEO title="קטעי שטף קריאה מנוקדים לכיתה ג׳ עם מדידת זמן" description="8 קטעי קריאה מנוקדים לכיתה ג׳, בני 80 עד 90 מילים, עם שעון עצר על המסך, טבלת מילים נכונות לדקה לשלוש קריאות וגרף התקדמות להדפסה. בחינם." path={PATH} structuredData={faqSchema(FAQ)} />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'הבנת הנקרא', href: '/learn/reading' }, { label: 'שטף קריאה כיתה ג׳' }]} />
     <h1 className="text-center text-4xl sm:text-5xl">⏱️ קטעי שטף קריאה לכיתה ג׳</h1>
     <p className="mx-auto mb-2 mt-3 max-w-2xl text-center text-lg">קוראים קטע מנוקד, מודדים את הזמן, סופרים טעויות, וחוזרים על אותו קטע כדי לראות את ההתקדמות. מדפיסים את הדף או משתמשים במסך.</p>
