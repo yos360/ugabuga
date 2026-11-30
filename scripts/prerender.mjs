@@ -94,7 +94,10 @@ try {
   // snapshotted for search engines without also being typed into sitemap-static.xml.
   const { ALL_POSTS } = await import('../src/data/blogPosts.js')
   const posts = ALL_POSTS.map(p => `/blog/${p.slug}`).filter(p => !listed.includes(p))
-  const paths = [...listed, ...posts].filter(p => !requestedPrefix || p === requestedPrefix || p.startsWith(requestedPrefix + '/'))
+  // Thin pages kept out of Google (scripts/noindex-paths.mjs) get no snapshot: Cloudflare Pages allows
+  // 20,000 files per deploy and the site reached it (30.11.2026). They open as the app shell, and
+  // functions/_middleware.js sends their noindex header.
+  const paths = [...listed, ...posts].filter(p => !NOINDEX_PATHS.has(p)).filter(p => !requestedPrefix || p === requestedPrefix || p.startsWith(requestedPrefix + '/'))
   const context = await browser.newContext()
   await context.addInitScript(() => { window.__PRERENDER__ = true })
   // Never record analytics/activity or depend on third-party availability at build time.

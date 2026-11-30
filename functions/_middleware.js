@@ -12,6 +12,7 @@
 
 import { supplierShell } from '../server/supplier-shell.js'
 import { dailyShell } from '../server/daily-shell.js'
+import { NOINDEX_PATHS } from '../scripts/noindex-paths.mjs'
 
 let routesPromise = null
 let knownPromise = null
@@ -263,6 +264,13 @@ async function handle(context) {
     if (shaped.__homeFallback && CLOSED_FAMILIES.some(re => re.test(path))) {
       const known = await loadKnown(env, url)
       if (known && !known.has(path)) return notFound(shaped.body, shaped.headers)
+    }
+    // Thin pages kept out of Google have no snapshot of their own (scripts/noindex-paths.mjs), so the
+    // noindex is sent here. Duel rooms (/duel/CODE) are private links.
+    if (NOINDEX_PATHS.has(path) || path.startsWith('/duel/')) {
+      const h = new Headers(shaped.headers)
+      h.set('X-Robots-Tag', 'noindex, follow')
+      return new Response(shaped.body, { status: shaped.status, statusText: shaped.statusText, headers: h })
     }
     return shaped
   } catch {
