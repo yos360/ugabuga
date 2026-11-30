@@ -164,20 +164,19 @@
   function shotHook(ctx, t) {
     heroBg(ctx);
     for (let i = 0; i < 14; i++) { const x = 90 + U.hash(i * 3 + 1) * 900, y = 120 + U.hash(i * 3 + 2) * 1500, a = 0.25 + 0.25 * Math.sin(t * 2 + i); ctx.fillStyle = `rgba(255,191,63,${a + 0.1})`; ctx.beginPath(); ctx.arc(x, y, 4 + U.hash(i) * 5, 0, Math.PI * 2); ctx.fill(); }
-    popAt(ctx, t, 0.05, W / 2, 290, (c) => pill(c, 0, 0, '🕎 חנוכה מתחיל ביום שישי', { size: 50, w: 900, bg: C.blue, fg: '#fff', padX: 46, seed: 12 }), { rot: -0.03, dur: 0.3 });
+    popAt(ctx, t, 0.05, W / 2, 290, (c) => pill(c, 0, 0, '🕎 חנוכה מתחיל בערב שישי, ⁦4.12⁩', { size: 50, w: 900, bg: C.blue, fg: '#fff', padX: 46, seed: 12 }), { rot: -0.03, dur: 0.3 });
     popAt(ctx, t, ev.q1, W / 2, 465, (c) => he(c, 'בערב שישי של חנוכה', 0, 0, { size: 112, w: 900, maxW: SAFE.w }), { rot: -0.03 });
     popAt(ctx, t, ev.q1 + BEAT, W / 2, 615, (c) => he(c, 'מה מדליקים קודם?', 0, 0, { size: 110, w: 900, color: C.red, maxW: SAFE.w }), { rot: 0.02 });
-    he(ctx, 'הנר הראשון: ערב שבת, ⁦4.12⁩', W / 2, 705, { size: 36, w: 700, color: '#3b3e5c', alpha: UI.fadeIn(t, ev.q1 + BEAT * 1.6, 0.25), maxW: SAFE.w });
-    popAt(ctx, t, S.hookDots[0].t, W / 2 + 235, 975, (c) => optCard(c, 0, 0, 'א׳', '🕎', 'נרות חנוכה', C.blue, 31), { rot: 0.02, dur: 0.35, over: 1.6 });
-    popAt(ctx, t, S.hookDots[1].t, W / 2 - 235, 975, (c) => optCard(c, 0, 0, 'ב׳', '🕯️', 'נרות שבת', C.purple, 32), { rot: -0.02, dur: 0.35, over: 1.6 });
+    popAt(ctx, t, S.hookDots[0].t, W / 2 + 225, 875, (c) => { c.scale(0.86, 0.86); optCard(c, 0, 0, 'א׳', '🕎', 'נרות חנוכה', C.blue, 31); }, { rot: 0.02, dur: 0.35, over: 1.6 });
+    popAt(ctx, t, S.hookDots[1].t, W / 2 - 225, 875, (c) => { c.scale(0.86, 0.86); optCard(c, 0, 0, 'ב׳', '🕯️', 'נרות שבת', C.purple, 32); }, { rot: -0.02, dur: 0.35, over: 1.6 });
     const sp = clamp((t - ev.free) / 0.18);
     if (sp > 0) {
       const sc = lerp(1.9, 1, ease.outCubic(sp)) - 0.06 * pulse(t, ev.free + 0.18, 12);
-      ctx.save(); ctx.translate(W / 2, 1290); ctx.rotate(-0.02); ctx.scale(sc, sc); ctx.globalAlpha = clamp(sp * 2);
+      ctx.save(); ctx.translate(W / 2, 1085); ctx.rotate(-0.02); ctx.scale(sc, sc); ctx.globalAlpha = clamp(sp * 2);
       pill(ctx, 0, 0, 'א׳ או ב׳? כתבו בתגובות 👇', { size: 50, w: 900, bg: C.yellow, padX: 40 });
       ctx.restore();
     }
-    mascot(ctx, W / 2, 1545 - (t > ev.q2 + 0.45 ? hop(t, 10) : 0), 370, t, ev.q2);
+    mascot(ctx, W / 2, 1345 - (t > ev.q2 + 0.45 ? hop(t, 10) : 0), 400, t, ev.q2);
   }
 
   // ================= 1. PICK YOUR CITY =================
@@ -196,10 +195,10 @@
         c.fillStyle = L.color; c.beginPath(); c.arc(375, 0, 30, 0, Math.PI * 2); c.fill(); c.strokeStyle = C.ink; c.lineWidth = 4; c.stroke();
         he(c, '🕯️', 375, 14, { size: 36, w: 400, dir: 'ltr' });
         he(c, L.label, 320, 18, { size: 52, w: 900, align: 'right', maxW: 520 });
-        he(c, 'זמני הדלקה', -400, 14, { size: 34, w: 700, align: 'left', color: C.muted, maxW: 240 });
+        if (sel) he(c, '✓ נבחרה', -400, 14, { size: 36, w: 800, align: 'left', color: C.blue, maxW: 240 });
       }, { dur: 0.3, over: 1.4, rot: [0.006, -0.006, 0.006, -0.006, 0.006][L.i] });
     });
-    popAt(ctx, t, S.levelPills[0], W / 2, 1560, (c) => pill(c, 0, 0, '📍 ועוד ערים וישובים בכל הארץ', { size: 44, w: 900, bg: C.yellow, seed: 66 }), { rot: -0.02 });
+    popAt(ctx, t, S.levelPills[0], W / 2, 1470, (c) => pill(c, 0, 0, '📍 ועוד ערים ויישובים בכל הארץ', { size: 44, w: 900, bg: C.yellow, seed: 66 }), { rot: -0.02 });
   }
 
   // ================= 2. EIGHT NIGHTS =================
@@ -222,8 +221,7 @@
         else he(c, N.kind === 'saturday' ? `אחרי צאת השבת ⁦${N.time}⁩` : `בצאת הכוכבים ⁦${N.time}⁩`, -415, 12, { size: 28, w: 800, align: 'left', color: C.ink, maxW: 280 });
       }, { dur: 0.26, over: 1.3, rot: [0.005, -0.005][N.i % 2] });
     });
-    popAt(ctx, t, S.themePills[0], W / 2, 1480, (c) => pill(c, 0, 0, '🕯️ בכל ערב מוסיפים נר', { size: 50, w: 900, bg: C.green, fg: '#fff', padX: 44, seed: 66, maxW: SAFE.w }), { rot: -0.02 });
-    popAt(ctx, t, S.themePills[1], W / 2, 1590, (c) => pill(c, 0, 0, 'הזמנים לפי העיר, בשעון ישראל', { size: 42, w: 900, bg: C.yellow, seed: 67, maxW: SAFE.w }), { rot: 0.02 });
+    popAt(ctx, t, S.themePills[0], W / 2, 1455, (c) => pill(c, 0, 0, '🕯️ בכל ערב מוסיפים נר', { size: 50, w: 900, bg: C.green, fg: '#fff', padX: 44, seed: 66, maxW: SAFE.w }), { rot: -0.02 });
   }
 
   // ================= 3. HOW MANY CANDLES TONIGHT =================
@@ -238,8 +236,7 @@
       he(c, 'בצאת הכוכבים — ⁦16:54⁩', 0, 118, { size: 40, w: 800, color: '#fff', maxW: 840 });
     }, { rot: -0.008, dur: 0.35, over: 1.4 });
     popAt(ctx, t, S.solveT[1].t, W / 2, 1060, (c) => { c.translate(0, 0); hanukkiah(c, t, ev.solveStart, ev.solveEnd, 3); }, { dur: 0.35, over: 1.3 });
-    popAt(ctx, t, S.solvePills[0], W / 2, 1500, (c) => pill(c, 0, 0, 'בכל ערב מוסיפים נר', { size: 48, w: 900, bg: C.yellow, seed: 66, maxW: SAFE.w }), { rot: -0.02 });
-    popAt(ctx, t, S.solvePills[1], W / 2, 1600, (c) => pill(c, 0, 0, 'אחד בראשון ועד שמונה באחרון', { size: 42, w: 900, bg: C.lilac, seed: 67, maxW: SAFE.w }), { rot: 0.02 });
+    popAt(ctx, t, S.solvePills[0], W / 2, 1420, (c) => pill(c, 0, 0, 'נר אחד בערב הראשון, שמונה באחרון', { size: 44, w: 900, bg: C.yellow, seed: 67, maxW: SAFE.w }), { rot: 0.02 });
   }
 
   // ================= 4. THE BLESSINGS ON THE SHEET =================
@@ -260,8 +257,8 @@
         he(c, B.small, 290, 58, { size: 40, w: 600, align: 'right', color: C.muted, maxW: 640 });
       }, { dur: 0.3, over: 1.5, rot: [0.008, -0.008, 0.008][i] });
     });
-    popAt(ctx, t, S.freshPills[0], W / 2, 1420, (c) => pill(c, 0, 0, 'מדליקים קודם את הנר החדש (השמאלי)', { size: 40, w: 900, bg: C.yellow, seed: 91, maxW: SAFE.w }), { rot: -0.02 });
-    popAt(ctx, t, S.freshPills[1], W / 2, 1530, (c) => pill(c, 0, 0, 'הנרות דולקים לפחות חצי שעה', { size: 44, w: 900, bg: C.lilac, seed: 92, maxW: SAFE.w }), { rot: 0.02 });
+    popAt(ctx, t, S.freshPills[0], W / 2, 1310, (c) => pill(c, 0, 0, 'מתחילים מהנר החדש (השמאלי)', { size: 40, w: 900, bg: C.yellow, seed: 91, maxW: SAFE.w }), { rot: -0.02 });
+    popAt(ctx, t, S.freshPills[1], W / 2, 1410, (c) => pill(c, 0, 0, 'הנרות דולקים לפחות חצי שעה', { size: 44, w: 900, bg: C.lilac, seed: 92, maxW: SAFE.w }), { rot: 0.02 });
   }
 
   // ================= 5. FRIDGE SHEET =================
@@ -284,17 +281,16 @@
       G.rrect(ctx, -w / 2 + 28, y - 18, 40, 40, 6, { fill: '#fff', lw: 3, seed: 300 + i, stroke: C.ink });
       if (i === 0 && t >= ev.tick) checkMark(ctx, -w / 2 + 48, y + 2, 18, clamp((t - ev.tick) / 0.3));
     });
-    he(ctx, 'הברכות: להדליק נר של חנוכה, שעשה ניסים, ובראשון גם שהחיינו', 0, h / 2 - 28, { size: 22, w: 600, color: C.muted, maxW: w - 40 });
+    he(ctx, 'הברכות: להדליק נר של חנוכה, שעשה ניסים', 0, h / 2 - 78, { size: 32, w: 800, color: C.ink, maxW: w - 40 });
+    he(ctx, 'ובערב הראשון גם שהחיינו', 0, h / 2 - 32, { size: 32, w: 800, color: C.ink, maxW: w - 40 });
   }
   function shotPrint(ctx, t) {
     bg(ctx); header(ctx, t, S.steps[4]);
     const pr = t >= ev.printBtn ? 1 - 0.08 * pulse(t, ev.printBtn, 10) : 1;
-    popAt(ctx, t, S.printT[0].t, W / 2, 565, (c) => { c.scale(pr, pr); pill(c, 0, 0, '🖨️ לוח למקרר', { size: 52, w: 900, bg: C.purple, fg: '#fff', padX: 70, seed: 122, maxW: SAFE.w }); }, { rot: -0.02 });
-    UI.tap(ctx, W / 2 + 40, 565, t, ev.printBtn - 0.04, { color: 'rgba(20,22,45,0.7)', size: 120 });
-    popAt(ctx, t, ev.printBtn + 0.15, W / 2, 1070, (c) => sheet(c, t), { rot: -0.012, dur: 0.4, over: 1.4 });
-    UI.tap(ctx, W / 2 - 260, 1070 - 410 + 150 + 30 + 2, t, ev.tick - 0.04, { color: 'rgba(35,135,77,0.8)', size: 90 });
-    popAt(ctx, t, S.printT[2].t, W / 2, 1565, (c) => pill(c, 0, 0, '✓ מסמנים כל ערב שהדלקתם', { size: 44, w: 900, bg: C.yellow, seed: 133, maxW: SAFE.w }), { rot: 0.02 });
-    popAt(ctx, t, S.printT[3].t, W / 2, 1675, (c) => pill(c, 0, 0, 'הכול בחינם, בלי הרשמה', { size: 42, w: 900, bg: C.lilac, seed: 134, maxW: SAFE.w }), { rot: -0.02 });
+    popAt(ctx, t, S.printT[0].t, W / 2, 525, (c) => { c.scale(pr, pr); pill(c, 0, 0, '🖨️ לוח למקרר', { size: 52, w: 900, bg: C.purple, fg: '#fff', padX: 70, seed: 122, maxW: SAFE.w }); }, { rot: -0.02 });
+    UI.tap(ctx, W / 2 + 40, 525, t, ev.printBtn - 0.04, { color: 'rgba(20,22,45,0.7)', size: 120 });
+    popAt(ctx, t, ev.printBtn + 0.15, W / 2, 1050, (c) => { c.scale(1.12, 1.12); sheet(c, t); }, { rot: -0.012, dur: 0.4, over: 1.4 });
+    UI.tap(ctx, W / 2 - 305, 1050 - 255, t, ev.tick - 0.04, { color: 'rgba(35,135,77,0.8)', size: 90 });
   }
 
   // ================= END =================
@@ -310,11 +306,10 @@
     he(ctx, 'זמני הדלקת נרות חנוכה לפי עיר', W / 2, 745, { size: 48, w: 700, color: C.ink, alpha: UI.fadeIn(t, L[0].t, 0.25), maxW: SAFE.w });
     popAt(ctx, t, L[1].t, W / 2, 825, (c) => pill(c, 0, 0, 'חינם, בלי הרשמה', { size: 46, w: 900, bg: C.yellow, seed: 190 }), { rot: -0.03 });
     popAt(ctx, t, L[2].t, W / 2, 925, (c) => pill(c, 0, 0, 'ugabuga.co.il', { size: 64, w: 600, bg: C.blue, fg: '#fff', padX: 50, dir: 'ltr', fam: 'Fredoka', seed: 191 }));
-    he(ctx, 'באתר: חנוכה לילדים ← זמני הדלקת נרות 🕯️', W / 2, 1018, { size: 38, w: 700, color: C.muted, alpha: UI.fadeIn(t, L[3].t, 0.25), maxW: SAFE.w });
-    popAt(ctx, t, L[4].t, W / 2, 1152, (c) => { card(c, -450, -82, 900, 164, { fill: C.red, r: 40, seed: 192, shadow: 8, lw: 4.5 }); he(c, 'בערב שישי של חנוכה,', 0, -14, { size: 54, w: 900, color: '#fff', maxW: 840 }); he(c, 'מה מדליקים קודם? 🕎', 0, 52, { size: 54, w: 900, color: '#fff', maxW: 840 }); }, { rot: -0.015, dur: 0.35 });
-    popAt(ctx, t, L[4].t + 0.35, W / 2, 1282, (c) => pill(c, 0, 0, 'כתבו א׳ או ב׳ בתגובות 👇', { size: 46, w: 900, bg: C.yellow, padX: 40, seed: 193 }), { rot: -0.02, dur: 0.35 });
-    popAt(ctx, t, L[4].t + 0.7, W / 2 + 235, 1470, (c) => pill(c, 0, 0, 'א׳ נרות חנוכה', { size: 38, w: 900, bg: '#e8f4ff', padX: 26, seed: 194, shadow: 5 }), { rot: -0.02, dur: 0.3 });
-    popAt(ctx, t, L[4].t + 0.85, W / 2 - 235, 1470, (c) => pill(c, 0, 0, 'ב׳ נרות שבת', { size: 38, w: 900, bg: C.lilac, padX: 26, seed: 195, shadow: 5 }), { rot: 0.02, dur: 0.3 });
+    popAt(ctx, t, L[4].t, W / 2, 1110, (c) => { card(c, -450, -82, 900, 164, { fill: C.red, r: 40, seed: 192, shadow: 8, lw: 4.5 }); he(c, 'בערב שישי של חנוכה,', 0, -14, { size: 54, w: 900, color: '#fff', maxW: 840 }); he(c, 'מה מדליקים קודם? 🕎', 0, 52, { size: 54, w: 900, color: '#fff', maxW: 840 }); }, { rot: -0.015, dur: 0.35 });
+    popAt(ctx, t, L[4].t + 0.35, W / 2, 1245, (c) => pill(c, 0, 0, 'כתבו א׳ או ב׳ בתגובות 👇', { size: 46, w: 900, bg: C.yellow, padX: 40, seed: 193 }), { rot: -0.02, dur: 0.35 });
+    popAt(ctx, t, L[4].t + 0.7, W / 2 + 225, 1375, (c) => pill(c, 0, 0, 'א׳ נרות חנוכה', { size: 38, w: 900, bg: '#e8f4ff', padX: 26, seed: 194, shadow: 5 }), { rot: -0.02, dur: 0.3 });
+    popAt(ctx, t, L[4].t + 0.85, W / 2 - 225, 1375, (c) => pill(c, 0, 0, 'ב׳ נרות שבת', { size: 38, w: 900, bg: C.lilac, padX: 26, seed: 195, shadow: 5 }), { rot: 0.02, dur: 0.3 });
     confetti(ctx, t, ev.logo, W / 2, 600, { n: 36, seed: 9, spread: 1000 });
   }
 
