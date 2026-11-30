@@ -288,6 +288,7 @@ export const MENU_DOMAINS = [
           { to: '/discover/solar-system', label: 'מערכת השמש', icon: '🪐' },
           { to: '/learn/space', label: 'החלל לילדים', icon: '🚀' },
           { to: '/learn/earth-science', label: 'כדור הארץ — רעידות אדמה, הרי געש ועננים', icon: '🌋' },
+          { to: '/learn/chemistry', label: 'כימיה לילדים: אטומים, יסודות והטבלה המחזורית', icon: '⚗️' },
           { to: '/learn/inventors', label: 'ממציאים והמצאות — מי המציא את המטוס, הטלפון והנורה', icon: '💡' },
           { to: '/learn/world-wonders', label: 'מקומות מפורסמים בעולם — האוורסט, האמזונס וים המלח', icon: '🏔️' },
           { to: '/learn/peoples', label: 'עמים ושבטים בעולם — אינואיט, מאורים, בדואים ועוד', icon: '🌍' },
