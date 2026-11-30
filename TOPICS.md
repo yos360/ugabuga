@@ -258,3 +258,7 @@ Note 2026-11-28: cloud run, no browser — upload at 08:00 from the owner's Chro
 | 2026-11-29 | "כמה פניות עושה המכונית עד הסיום?" — מבוכים להדפסה (hook = real readyMaze(1,4) car maze, 5 turns on the one route, answer never shown; 5 levels, 30 ready mazes = 5 levels × 6 themes, one route per maze + solution page, "מבוך חדש" button, print with solutions) | /printables/mazes | ✗ | ✗ | ✗ | ✗ |
 
 Note 2026-11-29: cloud run, no browser — upload at 08:00 from the owner's Chrome. Files in uploads/2026-11-29/ (reel-upload.mp4, cover.jpg = second 3.9, captions.md); source in examples/mazes-turns/. Facts from src/pages/printables/MazesPage.jsx, mazeData.js and motor/generators/maze.js; all mazes are real generator output. Audio -14.0 LUFS; verify: all ✓ in sync.
+
+| 2026-11-30 | "בערב שישי של חנוכה, מה מדליקים קודם?" — זמני הדלקת נרות חנוכה לפי עיר (hook = open א׳/ב׳ question, חנוכה vs שבת candles; answer never shown, Friday rows masked with ❓; city picker, 8-night table, "כמה נרות הערב?" banner, blessings on the sheet, printable fridge sheet; first night is Friday 4.12.2026) | /holidays/hanukkah/candle-times | ✗ | ✗ | ✗ | ✗ |
+
+Note 2026-11-30: cloud run, no browser — upload at 08:00 from the owner's Chrome. Files in uploads/2026-11-30/ (reel-upload.mp4, cover.jpg = second 3.9, captions.md); source in examples/hanukkah-candle-order/. Facts from src/pages/holidays/HanukkahCandleTimes.jsx and src/utils/hanukkahTimes.js (Jerusalem times are its real output). Audio -14.2 LUFS; verify: all ✓ in sync.
