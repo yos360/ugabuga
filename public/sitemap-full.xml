@@ -533,6 +533,7 @@
   <url><loc>https://ugabuga.co.il/booklets/hanukkah-grade-1</loc><lastmod>2026-11-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/booklets/hanukkah-grade-2</loc><lastmod>2026-11-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/booklets/hanukkah-grade-3</loc><lastmod>2026-11-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/booklets/hanukkah-lashon-grade-3</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/booklets/hanukkah-grade-4</loc><lastmod>2026-11-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/booklets/hanukkah-grade-6</loc><lastmod>2026-11-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/booklets/hanukkah-middle-school</loc><lastmod>2026-11-14</lastmod><priority>0.8</priority></url>
@@ -6068,6 +6069,7 @@
   <url><loc>https://ugabuga.co.il/learn/botany/watering-wisely</loc><lastmod>2026-10-31</lastmod><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/learn/botany/plants-in-jewish-holidays</loc><lastmod>2026-10-31</lastmod><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/learn/botany/poisonous-plants-safety</loc><lastmod>2026-10-31</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/botany/stomata</loc><lastmod>2026-11-21</lastmod><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/learn/botany/grade-2</loc><lastmod>2026-10-31</lastmod><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/learn/botany/grade-2/exam</loc><lastmod>2026-10-31</lastmod><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/learn/botany/grade-3</loc><lastmod>2026-10-31</lastmod><priority>0.7</priority></url>
@@ -6971,6 +6973,79 @@
   <url><loc>https://ugabuga.co.il/learn/transportation/concepts/traffic-light</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/learn/transportation/concepts/traffic-sign</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/learn/transportation/concepts/autonomous-car</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/what-is-chemistry</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/matter-and-particles</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/atoms</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/elements</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/periodic-table</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/metals-and-nonmetals</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/molecules-and-compounds</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/mixtures-and-separation</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/physical-and-chemical-changes</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/chemical-reactions</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/acids-and-bases</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/water-chemistry</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/air-and-gases</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/kitchen-chemistry</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/chemical-safety-at-home</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/famous-chemists</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/grade-5</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/grade-5/exam</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/grade-6</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/grade-6/exam</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/grade-7</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/grade-7/exam</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/grade-8</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/grade-8/exam</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/grade-9</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/grade-9/exam</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/matter</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/atom</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/proton</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/neutron</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/electron</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/element</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/chemical-symbol</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/periodic-table</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/atomic-number</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/metal</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/nonmetal</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/noble-gas</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/molecule</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/compound</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/chemical-formula</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/mixture</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/solution</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/filtration</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/distillation</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/crystal</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/chemical-reaction</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/combustion</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/rust</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/conservation-of-mass</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/catalyst</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/acid</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/base</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/ph-scale</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/indicator</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/hydrogen</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/helium</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/carbon</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/nitrogen</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/oxygen</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/sodium</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/chlorine</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/iron</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/copper</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/gold</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/silver</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/aluminium</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/calcium</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/neon</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/mercury</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/chemistry/concepts/silicon</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
   <!-- learn-subjects:end -->
 
 
@@ -9282,22 +9357,47 @@
   <url><loc>https://ugabuga.co.il/printables/coloring/giraffe/2</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/giraffe/3</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/giraffe/4</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/giraffe/5</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/giraffe/6</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/giraffe/7</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/giraffe/8</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/giraffe/9</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/duck/1</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/duck/2</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/duck/3</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/duck/4</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/duck/5</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/duck/6</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/duck/7</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/duck/8</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/duck/9</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/hamster/1</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/hamster/2</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/hamster/3</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/hamster/4</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/hamster/5</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/hamster/6</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/hamster/7</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/hamster/8</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/hamster/9</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/watermelon/1</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/watermelon/2</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/watermelon/3</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/watermelon/4</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/watermelon/5</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/watermelon/6</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/watermelon/7</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/watermelon/8</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/watermelon/9</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/house/1</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/house/2</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/house/3</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/house/4</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/house/5</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/house/6</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/house/7</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/house/8</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/house/9</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/how-to-draw</loc><lastmod>2026-11-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/how-to-draw/cat</loc><lastmod>2026-11-02</lastmod><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/how-to-draw/fish</loc><lastmod>2026-11-02</lastmod><priority>0.7</priority></url>
@@ -9963,26 +10063,51 @@
   <url><loc>https://ugabuga.co.il/en/coloring-pages/giraffe/2</loc><lastmod>2026-11-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://ugabuga.co.il/en/coloring-pages/giraffe/3</loc><lastmod>2026-11-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://ugabuga.co.il/en/coloring-pages/giraffe/4</loc><lastmod>2026-11-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ugabuga.co.il/en/coloring-pages/giraffe/5</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ugabuga.co.il/en/coloring-pages/giraffe/6</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ugabuga.co.il/en/coloring-pages/giraffe/7</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ugabuga.co.il/en/coloring-pages/giraffe/8</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ugabuga.co.il/en/coloring-pages/giraffe/9</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
   <url><loc>https://ugabuga.co.il/en/coloring-pages/duck</loc></url>
   <url><loc>https://ugabuga.co.il/en/coloring-pages/duck/1</loc><lastmod>2026-11-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://ugabuga.co.il/en/coloring-pages/duck/2</loc><lastmod>2026-11-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://ugabuga.co.il/en/coloring-pages/duck/3</loc><lastmod>2026-11-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://ugabuga.co.il/en/coloring-pages/duck/4</loc><lastmod>2026-11-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ugabuga.co.il/en/coloring-pages/duck/5</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ugabuga.co.il/en/coloring-pages/duck/6</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ugabuga.co.il/en/coloring-pages/duck/7</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ugabuga.co.il/en/coloring-pages/duck/8</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ugabuga.co.il/en/coloring-pages/duck/9</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
   <url><loc>https://ugabuga.co.il/en/coloring-pages/hamster</loc></url>
   <url><loc>https://ugabuga.co.il/en/coloring-pages/hamster/1</loc><lastmod>2026-11-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://ugabuga.co.il/en/coloring-pages/hamster/2</loc><lastmod>2026-11-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://ugabuga.co.il/en/coloring-pages/hamster/3</loc><lastmod>2026-11-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://ugabuga.co.il/en/coloring-pages/hamster/4</loc><lastmod>2026-11-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ugabuga.co.il/en/coloring-pages/hamster/5</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ugabuga.co.il/en/coloring-pages/hamster/6</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ugabuga.co.il/en/coloring-pages/hamster/7</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ugabuga.co.il/en/coloring-pages/hamster/8</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ugabuga.co.il/en/coloring-pages/hamster/9</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
   <url><loc>https://ugabuga.co.il/en/coloring-pages/watermelon</loc></url>
   <url><loc>https://ugabuga.co.il/en/coloring-pages/watermelon/1</loc><lastmod>2026-11-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://ugabuga.co.il/en/coloring-pages/watermelon/2</loc><lastmod>2026-11-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://ugabuga.co.il/en/coloring-pages/watermelon/3</loc><lastmod>2026-11-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://ugabuga.co.il/en/coloring-pages/watermelon/4</loc><lastmod>2026-11-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ugabuga.co.il/en/coloring-pages/watermelon/5</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ugabuga.co.il/en/coloring-pages/watermelon/6</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ugabuga.co.il/en/coloring-pages/watermelon/7</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ugabuga.co.il/en/coloring-pages/watermelon/8</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ugabuga.co.il/en/coloring-pages/watermelon/9</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
   <url><loc>https://ugabuga.co.il/en/coloring-pages/house</loc></url>
   <url><loc>https://ugabuga.co.il/en/coloring-pages/house/1</loc><lastmod>2026-11-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://ugabuga.co.il/en/coloring-pages/house/2</loc><lastmod>2026-11-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://ugabuga.co.il/en/coloring-pages/house/3</loc><lastmod>2026-11-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://ugabuga.co.il/en/coloring-pages/house/4</loc><lastmod>2026-11-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ugabuga.co.il/en/coloring-pages/house/5</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ugabuga.co.il/en/coloring-pages/house/6</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ugabuga.co.il/en/coloring-pages/house/7</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ugabuga.co.il/en/coloring-pages/house/8</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ugabuga.co.il/en/coloring-pages/house/9</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
   <url><loc>https://ugabuga.co.il/en/printables</loc></url>
   <url><loc>https://ugabuga.co.il/en/games</loc></url>
   <url><loc>https://ugabuga.co.il/en/games/memory</loc></url>
@@ -12313,6 +12438,7 @@
   <url><loc>https://ugabuga.co.il/blog/free-excel-course</loc> <lastmod>2026-11-03</lastmod> <priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/blog/bagrut-practice-exams</loc> <lastmod>2026-11-03</lastmod> <priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/blog/printable-workbooks</loc> <lastmod>2026-11-03</lastmod> <priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/blog/daily-2026-11-30</loc> <lastmod>2026-11-30</lastmod> <priority>0.5</priority></url>
   <url><loc>https://ugabuga.co.il/blog/daily-2026-11-27</loc> <lastmod>2026-11-27</lastmod> <priority>0.5</priority></url>
   <url><loc>https://ugabuga.co.il/blog/daily-2026-11-26</loc> <lastmod>2026-11-26</lastmod> <priority>0.5</priority></url>
   <url><loc>https://ugabuga.co.il/blog/daily-2026-11-25</loc> <lastmod>2026-11-25</lastmod> <priority>0.5</priority></url>

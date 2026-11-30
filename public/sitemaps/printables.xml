@@ -58,6 +58,7 @@
   <url><loc>https://ugabuga.co.il/booklets/hanukkah-grade-1</loc><lastmod>2026-11-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/booklets/hanukkah-grade-2</loc><lastmod>2026-11-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/booklets/hanukkah-grade-3</loc><lastmod>2026-11-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/booklets/hanukkah-lashon-grade-3</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/booklets/hanukkah-grade-4</loc><lastmod>2026-11-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/booklets/hanukkah-grade-6</loc><lastmod>2026-11-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/booklets/hanukkah-middle-school</loc><lastmod>2026-11-14</lastmod><priority>0.8</priority></url>
@@ -1353,22 +1354,47 @@
   <url><loc>https://ugabuga.co.il/printables/coloring/giraffe/2</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/giraffe/3</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/giraffe/4</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/giraffe/5</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/giraffe/6</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/giraffe/7</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/giraffe/8</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/giraffe/9</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/duck/1</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/duck/2</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/duck/3</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/duck/4</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/duck/5</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/duck/6</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/duck/7</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/duck/8</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/duck/9</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/hamster/1</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/hamster/2</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/hamster/3</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/hamster/4</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/hamster/5</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/hamster/6</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/hamster/7</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/hamster/8</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/hamster/9</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/watermelon/1</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/watermelon/2</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/watermelon/3</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/watermelon/4</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/watermelon/5</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/watermelon/6</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/watermelon/7</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/watermelon/8</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/watermelon/9</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/house/1</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/house/2</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/house/3</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/house/4</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/house/5</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/house/6</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/house/7</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/house/8</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/house/9</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/teacher-templates</loc><lastmod>2026-10-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/printables/teacher-templates/student-list</loc><lastmod>2026-10-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/printables/teacher-templates/attendance</loc><lastmod>2026-10-24</lastmod><priority>0.7</priority></url>
