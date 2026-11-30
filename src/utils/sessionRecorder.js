@@ -5,7 +5,9 @@
 import { rpcUrl, rpcInit } from './qrVariants.js'
 import { packEvents } from './recordingCodec.js'
 
-export const SAMPLE_RATE = 0.05
+// Off for now: the database budget (Disk IO) was running out. Turn back on only with the server side re-granted.
+export const RECORDINGS_ON = false
+export const SAMPLE_RATE = 0.01
 const FLUSH_MS = 10000
 const MAX_CHUNKS = 120 // about 20 minutes
 const MAX_CHUNK_TEXT = 400000
@@ -40,6 +42,7 @@ function ownerDevice() {
 }
 
 export async function startSessionRecording() {
+  if (!RECORDINGS_ON) return
   if (typeof CompressionStream === 'undefined' || !crypto.randomUUID) return
   const force = new URLSearchParams(location.search).get('rec') === '1'
   let state = storage.get()
