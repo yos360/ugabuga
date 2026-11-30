@@ -436,9 +436,11 @@ function useLiveRefresh(background = false) {
   const [live, setLive] = useState(false)
   useEffect(() => {
     let timer = null, last = 0, dropped = false
-    const soon = () => { // batch bursts (a page view + time + click arrive together)
-      clearTimeout(timer)
-      timer = setTimeout(() => { last = Date.now(); refresh() }, Math.max(600, 1500 - (Date.now() - last)))
+    // At most one refresh a minute: every refresh runs about eight heavy database queries, and the
+    // database's Disk IO budget is limited. Bursts of visits are batched into that one refresh.
+    const soon = () => {
+      if (timer) return
+      timer = setTimeout(() => { timer = null; last = Date.now(); refresh() }, Math.max(2000, 60000 - (Date.now() - last)))
     }
     const channel = supabase.channel('owner-activity-live-' + Math.random().toString(36).slice(2, 8))
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'owner_site_activity' }, soon)
@@ -448,13 +450,13 @@ function useLiveRefresh(background = false) {
       })
     const onShow = () => { if (document.visibilityState === 'visible') refresh() }
     document.addEventListener('visibilitychange', onShow)
-    return () => { clearTimeout(timer); document.removeEventListener('visibilitychange', onShow); void supabase.removeChannel(channel) }
+    return () => { clearTimeout(timer); timer = null; document.removeEventListener('visibilitychange', onShow); void supabase.removeChannel(channel) }
   }, [])
-  // Fallback while the live link is down: poll every 30 seconds. While live, a slow 5-minute
+  // Fallback while the live link is down: poll every minute. While live, a slow 10-minute
   // safety refresh still runs in case events silently stop arriving.
   useEffect(() => {
     // With the arrival sound on, keep checking in a background tab too — that's when it's useful.
-    const iv = setInterval(() => { if (background || document.visibilityState === 'visible') refresh() }, live ? 300000 : 30000)
+    const iv = setInterval(() => { if (background || document.visibilityState === 'visible') refresh() }, live ? 600000 : 60000)
     return () => clearInterval(iv)
   }, [live, background])
   return { tick, updated, refresh, live }
