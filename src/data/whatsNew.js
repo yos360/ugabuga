@@ -1,6 +1,7 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-11-30', emoji: '⚔️', title: 'דו-קרב בוגה: חידון אחד על אחד', blurb: 'שולחים קישור לחבר ועונים על אותן שאלות באותו רגע. מי שעונה מהר מרוויח כוכבים לגלגלי הצלה (50:50, חשיפה) ולוקח שניות מהיריב. אפשר גם מול המחשב.', to: '/duel', kind: 'play' },
   { date: '2026-11-30', emoji: '🧑‍🏫', title: 'מאמר אורח: איך לבחור מורה פרטי לילד', blurb: 'במדור המומחים של עוגה בוגה, רועי נעים מלימוד נעים מסביר בשישה שלבים איך בוחרים מורה פרטי, מה שואלים בשיחה הראשונה ואיך בודקים שזה עובד.', to: '/blog/how-to-choose-private-tutor-for-child', kind: 'family' },
   { date: '2026-11-30', emoji: '🕎', title: 'מאמר אורח: שמונה נרות, שמונה סיפורים', blurb: 'פעילות חנוכה לשלושה דורות מאת אוהד מאיר מצלול: לכל נר משחק קצר לשולחן ושאלה אחת לסבא ולסבתא שפותחת סיפור.', to: '/blog/hanukkah-eight-candles-eight-stories', kind: 'family' },
   { date: '2026-11-30', emoji: '✏️', title: 'דפי עבודה לכיתה א׳ במקום אחד', blurb: 'כל החומר לכיתה א׳ באתר: עברית וקריאה, אותיות, חשבון ודפי עבודה לחגים.', to: '/printables/grade-1-worksheets', kind: 'learn' },
