@@ -20,5 +20,5 @@ export default {
     { q: 'יש תשובות?', a: 'כן. בעמוד 14 יש דף תשובות. לשאלות פתוחות מופיעה תשובה אפשרית, ותשובה במילים אחרות שמתאימה לקטע נכונה גם היא.' },
     { q: 'איך מורידים כ־PDF?', a: 'לוחצים על "לחוברת המלאה", ובחלון שנפתח בוחרים "שמירה כ־PDF" או מדפיסים ישר.' },
   ],
-  related: [{ label: 'הבנת הנקרא כיתה ג׳ אונליין', href: '/learn/reading/grade-3' }, { label: 'חוברת עבודה בעברית לכיתה ג׳', href: '/booklets/hebrew-grade-3' }, { label: 'חוברת שטף קריאה', href: '/booklets/reading-fluency' }],
+  related: [{ label: 'קטעי שטף קריאה עם מדידת זמן', href: '/learn/reading/fluency-grade-3' }, { label: 'הבנת הנקרא כיתה ג׳ אונליין', href: '/learn/reading/grade-3' },{ label: 'חוברת עבודה בעברית לכיתה ג׳', href: '/booklets/hebrew-grade-3' }, { label: 'חוברת שטף קריאה', href: '/booklets/reading-fluency' }],
 }
