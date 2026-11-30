@@ -521,6 +521,7 @@ const RoshChodesh = lazy(() => import('./pages/holidays/RoshChodesh'))
 const TuBishvatHub = lazy(() => import('./pages/holidays/TuBishvatHub'))
 const SevenSpecies = lazy(() => import('./pages/holidays/SevenSpecies'))
 const TuBishvatSeder = lazy(() => import('./pages/holidays/TuBishvatSeder'))
+const TuBishvatGrade = lazy(() => import('./pages/holidays/TuBishvatGrade'))
 const HolidayBlessings = lazy(() => import('./pages/holidays/HolidayBlessings'))
 const CoinFlip = lazy(() => import('./pages/tools/CoinFlip'))
 const CountdownTimer = lazy(() => import('./pages/tools/CountdownTimer'))
@@ -1521,6 +1522,7 @@ export default function App() {
               <Route path="/holidays/tu-bishvat" element={<TuBishvatHub />} />
               <Route path="/holidays/tu-bishvat/seven-species" element={<SevenSpecies />} />
               <Route path="/holidays/tu-bishvat/seder" element={<TuBishvatSeder />} />
+              <Route path="/holidays/tu-bishvat/grade" element={<TuBishvatGrade />} />
               <Route path="/holidays/tu-bishvat/quiz" element={<HolidayRoute key="tu-bishvat-quiz" slug="tu-bishvat" kind="quiz" />} />
               <Route path="/holidays/tu-bishvat/coloring" element={<HolidayRoute key="tu-bishvat-coloring" slug="tu-bishvat" kind="coloring" />} />
               <Route path="/holidays/tu-bishvat/worksheets" element={<HolidayRoute key="tu-bishvat-worksheets" slug="tu-bishvat" kind="worksheets" />} />
