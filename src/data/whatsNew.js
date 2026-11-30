@@ -1,6 +1,8 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-11-30', emoji: '🧑‍🏫', title: 'מאמר אורח: איך לבחור מורה פרטי לילד', blurb: 'במדור המומחים של עוגה בוגה, רועי נעים מלימוד נעים מסביר בשישה שלבים איך בוחרים מורה פרטי, מה שואלים בשיחה הראשונה ואיך בודקים שזה עובד.', to: '/blog/how-to-choose-private-tutor-for-child', kind: 'family' },
+  { date: '2026-11-30', emoji: '🕎', title: 'מאמר אורח: שמונה נרות, שמונה סיפורים', blurb: 'פעילות חנוכה לשלושה דורות מאת אוהד מאיר מצלול: לכל נר משחק קצר לשולחן ושאלה אחת לסבא ולסבתא שפותחת סיפור.', to: '/blog/hanukkah-eight-candles-eight-stories', kind: 'family' },
   { date: '2026-11-30', emoji: '✏️', title: 'דפי עבודה לכיתה א׳ במקום אחד', blurb: 'כל החומר לכיתה א׳ באתר: עברית וקריאה, אותיות, חשבון ודפי עבודה לחגים.', to: '/printables/grade-1-worksheets', kind: 'learn' },
   { date: '2026-11-30', emoji: '⏱️', title: 'קטעי שטף קריאה לכיתה ג׳ עם מדידת זמן', blurb: '8 קטעים מנוקדים בני 80 עד 90 מילים: שעון עצר על המסך, ספירת טעויות, מילים נכונות לדקה לשלוש קריאות וגרף התקדמות להדפסה.', to: '/learn/reading/fluency-grade-3', kind: 'learn' },
   { date: '2026-11-30', emoji: '🌳', title: 'דפי עבודה לט״ו בשבט לפי כיתה', blurb: 'דף עבודה לכל שכבה, מגן ועד ו׳: ספירה וצליל פותח לגן, חשבון בפירות לכיתה א׳, שאלות מילוליות, קטעי קריאה על השקדייה ושבעת המינים, אחוזים וניבים — עם דף תשובות.', to: '/holidays/tu-bishvat/grade', kind: 'print' },
