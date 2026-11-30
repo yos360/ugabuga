@@ -523,6 +523,7 @@ const TuBishvatHub = lazy(() => import('./pages/holidays/TuBishvatHub'))
 const SevenSpecies = lazy(() => import('./pages/holidays/SevenSpecies'))
 const TuBishvatSeder = lazy(() => import('./pages/holidays/TuBishvatSeder'))
 const TuBishvatGrade = lazy(() => import('./pages/holidays/TuBishvatGrade'))
+const Grade1Worksheets = lazy(() => import('./pages/classroom/Grade1Worksheets'))
 const HolidayBlessings = lazy(() => import('./pages/holidays/HolidayBlessings'))
 const CoinFlip = lazy(() => import('./pages/tools/CoinFlip'))
 const CountdownTimer = lazy(() => import('./pages/tools/CountdownTimer'))
@@ -979,6 +980,7 @@ export default function App() {
               <Route path="/printables/coloring/:subject" element={<ColoringSubject />} />
               <Route path="/printables/coloring/:subject/:n" element={<ColoringDrawing />} />
               <Route path="/how-to-draw" element={<HowToDrawHub />} />
+              <Route path="/printables/grade-1-worksheets" element={<Grade1Worksheets />} />
               <Route path="/how-to-draw/:slug" element={<HowToDrawPage />} />
               <Route path="/printables/color-by-number" element={<ColorByNumberHub />} />
               <Route path="/printables/color-by-number/mandalas" element={<ColorByNumberMandalas />} />
