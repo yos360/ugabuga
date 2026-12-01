@@ -1,6 +1,8 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import PrintableShell, { Sheet, T, Choice, Field } from '../../components/printables/PrintableShell'
 import { shrinkPhoto } from '../../utils/shrinkPhoto'
+import { saveFile } from '../../utils/sharedSpaceApi'
+import { buildIcs, eventsByDay, loadEvents, makeEvent, parseIcs, saveEvents, MAX_EVENTS, MAX_TITLE } from '../../utils/calendarEvents'
 import { gematria, hebrewParts, holidayMap, dayKey, HEB_MONTHS, HEB_DAY_LETTERS, HEB_DAYS } from '../../utils/hebrewCalendar'
 
 const COLORS = ['#ff8fab', '#ffb86b', '#ffd23f', '#9be38b', '#5ed3c6', '#6cb8ff', '#a98bff', '#ff8fab', '#ffb86b', '#ffd23f', '#9be38b', '#6cb8ff']
@@ -111,6 +113,11 @@ function MonthSheet({ y, m, color, opts, holidays, deco = {}, onDay }) {
     const date = new Date(y, m, d)
     const heb = opts.hebrew ? hebrewParts(date) : null
     const hol = opts.holidays ? holidays.get(dayKey(date)) : null
+    // Personal dates: as many lines as the cell has room for, then "+N".
+    const mine = deco.events?.get(dayKey(date)) || []
+    const mineTop = yy + (heb?.day === 1 ? 17.5 : 13)
+    const room = Math.max(0, Math.floor((yy + rh - (hol ? 6.5 : 1.5) - mineTop) / 4) + 1)
+    const mineLines = mine.length <= room ? mine : [...mine.slice(0, Math.max(0, room - 1)), ...(room ? [`+${mine.length - Math.max(0, room - 1)} נוספים`] : [])]
     cells.push(
       <g key={d}>
         {(col === 6 || hol) && <rect x={x} y={yy} width={cw} height={rh} fill={hol && opts.color ? '#fff4c2' : '#f2f2f2'} />}
@@ -118,6 +125,7 @@ function MonthSheet({ y, m, color, opts, holidays, deco = {}, onDay }) {
         {heb && <T x={x + 2.5} y={yy + 6} size={4} anchor="end" fill="#666">{gematria(heb.day)}</T>}
         {heb?.day === 1 && <T x={x + cw / 2} y={yy + 13} size={3.8} weight={700} fill="#555">{heb.month}</T>}
         {hol && <T x={x + cw / 2} y={yy + rh - 3} size={hol.length > 9 ? 3.4 : 4} weight={700} fill="#8a3b00">{hol}</T>}
+        {mineLines.map((t, n) => <T key={n} x={x + cw / 2} y={mineTop + n * 4} size={t.length > 12 ? 2.8 : 3.4} weight={700} fill="#1d4ed8">{t.length > 16 ? t.slice(0, 15) + '…' : t}</T>)}
         {deco.stickers?.[dayKey(date)] && <text x={x + cw / 2} y={yy + rh / 2 + Math.min(rh * 0.42, 9) / 2.6} fontSize={Math.min(rh * 0.42, 9)} textAnchor="middle">{deco.stickers[dayKey(date)]}</text>}
         {onDay && <rect x={x} y={yy} width={cw} height={rh} fill="transparent" style={{ cursor: 'pointer' }} onClick={() => onDay(dayKey(date))}><title>{`יום ${d}`}</title></rect>}
       </g>
@@ -191,7 +199,34 @@ export default function CalendarPrint({ preset }) {
   const [sticker, setSticker] = useState(STICKERS[0])
   const photoRef = useRef()
   const opts = { color: color === 'color', hebrew: hebrew === 'yes', holidays: hebrew === 'yes', notes: true, title }
-  const decoFor = i => ({ photo: photos[i], icon: icons[i], stickers })
+  // Personal dates (birthdays, events): kept on this device, printed inside the days, and can go to / come from the phone's calendar as a file.
+  const [events, setEvents] = useState([])
+  const [evTitle, setEvTitle] = useState('')
+  const [evDate, setEvDate] = useState('')
+  const [evYearly, setEvYearly] = useState('yes')
+  const [evNote, setEvNote] = useState('')
+  const icsRef = useRef()
+  useEffect(() => { setEvents(loadEvents()) }, [])
+  const keep = list => { const next = list.slice(0, MAX_EVENTS); setEvents(next); saveEvents(next) }
+  const addEvent = () => {
+    const [y, m, d] = evDate.split('-').map(Number)
+    const e = makeEvent(evTitle, y, m, d, evYearly === 'yes')
+    if (!e) { setEvNote('כותבים שם ובוחרים תאריך, ואז לוחצים על הוספה.'); return }
+    keep([...events, e]); setEvTitle(''); setEvNote(`נוסף: ${e.title}`)
+  }
+  const sameKey = e => `${e.title}|${e.m}|${e.d}|${e.yearly ? '' : e.y}`
+  const importIcs = async file => {
+    if (!file) return
+    if (file.size > 5e6) { setEvNote('הקובץ גדול מדי. אפשר לייצא יומן קטן יותר.'); return }
+    const found = parseIcs(await file.text())
+    const have = new Set(events.map(sameKey))
+    const fresh = found.filter(e => (e.yearly || months.some(([yy, mm]) => yy === e.y && mm === e.m - 1)) && !have.has(sameKey(e))).map((e, i) => ({ ...e, id: `${Date.now().toString(36)}i${i}` }))
+    keep([...events, ...fresh])
+    setEvNote(found.length ? `נוספו ${fresh.length} תאריכים מהיומן, מתוך ${found.length} שבקובץ. נכנסים רק תאריכים של השנה הזו ואירועים שחוזרים כל שנה.` : 'לא נמצאו אירועים בקובץ. צריך קובץ יומן שמסתיים ב-ics.')
+  }
+  const dayEvents = useMemo(() => eventsByDay(events, months), [events, months])
+  const sorted = useMemo(() => [...events].sort((a, b) => a.m - b.m || a.d - b.d || a.title.localeCompare(b.title, 'he')), [events])
+  const decoFor = i => ({ photo: photos[i], icon: icons[i], stickers, events: dayEvents })
   const putSticker = key => setStickers(s => { const n = { ...s }; if (n[key] === sticker) delete n[key]; else n[key] = sticker; return n })
   const pages = view === 'year'
     ? [{ key: 'year', svg: <YearSheet months={months} opts={opts} holidays={holidays} title={title || p.h1.replace(' להדפסה', '')} /> }]
@@ -228,6 +263,46 @@ export default function CalendarPrint({ preset }) {
       {Object.keys(stickers).length > 0 && <button type="button" onClick={() => setStickers({})} className="mx-auto block text-sm font-bold underline">הסרת כל המדבקות</button>}
     </section>
   )
+  const myDates = (
+    <section className="space-y-3 rounded-2xl border-2 border-[var(--border)] bg-white/70 p-3">
+      <h2 className="text-center text-xl font-black">🎂 התאריכים שלי</h2>
+      <p className="text-center text-sm text-slate-600">ימי הולדת, ימי נישואין ואירועים: מוסיפים פעם אחת, והם מודפסים בתוך הלוח. אפשר גם להעביר אותם ליומן בטלפון.</p>
+      <div className="mx-auto grid max-w-xl gap-2 sm:grid-cols-2">
+        <Field label="מה קורה ביום הזה?" value={evTitle} onChange={v => setEvTitle(v.slice(0, MAX_TITLE))} placeholder="למשל: יום הולדת למשה" />
+        <label className="block text-right font-bold">תאריך
+          <input type="date" value={evDate} onChange={e => setEvDate(e.target.value)} className="mt-1 block min-h-[44px] w-full rounded-xl border-2 border-[var(--border)] bg-white px-3 py-2 font-normal" />
+        </label>
+      </div>
+      <Choice label="חוזר?" value={evYearly} onChange={setEvYearly} options={[['yes', '🎂 כל שנה (יום הולדת)'], ['no', '📌 פעם אחת']]} />
+      <button type="button" onClick={addEvent} className="mx-auto block min-h-[44px] rounded-xl bg-emerald-600 px-6 py-2 font-bold text-white">➕ הוספה ללוח</button>
+      <p role="status" className="min-h-[1.25rem] text-center text-sm font-bold text-emerald-800">{evNote}</p>
+      {sorted.length > 0 && (
+        <ul className="mx-auto max-w-xl divide-y divide-slate-200 rounded-xl border border-slate-300 bg-white">
+          {sorted.map(e => (
+            <li key={e.id} className="flex items-center justify-between gap-2 px-3 py-1.5">
+              <span><b>{e.d} ב{HEB_MONTHS[e.m - 1]}{e.yearly ? '' : ` ${e.y}`}</b> · {e.title}{e.yearly ? ' · כל שנה' : ''}</span>
+              <button type="button" onClick={() => keep(events.filter(x => x.id !== e.id))} aria-label={`מחיקת ${e.title}`} className="min-h-[36px] rounded-lg px-2 font-bold text-red-700 underline">מחיקה</button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="flex flex-wrap justify-center gap-2">
+        {sorted.length > 0 && <button type="button" onClick={() => saveFile(buildIcs(events), 'ugabuga-dates.ics', 'text/calendar;charset=utf-8')} className="min-h-[44px] rounded-xl bg-sky-600 px-4 py-2 font-bold text-white">📲 הוספת התאריכים ליומן בטלפון</button>}
+        <button type="button" onClick={() => icsRef.current?.click()} className="min-h-[44px] rounded-xl border-2 border-[var(--border)] bg-white px-4 py-2 font-bold">📥 ייבוא מיומן גוגל או מהטלפון</button>
+        <input ref={icsRef} className="sr-only" type="file" accept=".ics,text/calendar" onChange={e => { const file = e.target.files?.[0]; e.target.value = ''; importIcs(file) }} />
+      </div>
+      <details className="mx-auto max-w-xl rounded-xl bg-white/80 p-2 text-sm">
+        <summary className="cursor-pointer font-bold">איך מחברים ליומן?</summary>
+        <ul className="mt-2 list-disc space-y-1 pr-5">
+          <li><b>מהלוח לטלפון:</b> לוחצים על "הוספת התאריכים ליומן בטלפון", פותחים את הקובץ שירד ומאשרים הוספה ליומן. ימי הולדת יחזרו שם כל שנה.</li>
+          <li><b>מיומן גוגל ללוח:</b> במחשב, ביומן גוגל: הגדרות, ייבוא וייצוא, ייצוא. פותחים את קובץ ה-ZIP שירד ובוחרים כאן את קובץ ה-ics שבתוכו.</li>
+          <li><b>מאייפון:</b> מייצאים יומן מאפליקציית היומן במחשב מק (קובץ, ייצוא) ובוחרים את הקובץ כאן.</li>
+          <li>הקובץ נקרא רק במכשיר שלכם. שום תאריך ושום שם לא נשלחים לאתר.</li>
+        </ul>
+      </details>
+      {sorted.length > 0 && <button type="button" onClick={() => { keep([]); setEvNote('') }} className="mx-auto block text-sm font-bold underline">מחיקת כל התאריכים שלי</button>}
+    </section>
+  )
   const school = preset === 'school-year-5787'
   return (
     <PrintableShell
@@ -238,6 +313,7 @@ export default function CalendarPrint({ preset }) {
         <Choice label="צבע" value={color} onChange={setColor} options={[['color', '🌈 צבעוני'], ['bw', '🖍️ שחור-לבן לצביעה']]} />
         <Choice label="תאריך עברי" value={hebrew} onChange={setHebrew} options={[['yes', 'עם תאריך עברי וחגים'], ['no', 'לועזי בלבד']]} />
         <div className="mx-auto max-w-sm"><Field label="כותרת אישית (לא חובה)" value={title} onChange={setTitle} placeholder={school ? 'למשל: הלוח של כיתה ב׳2' : 'למשל: לוח המשפחה של נועה'} /></div>
+        {myDates}
         {decorate}
       </>}
       pages={pages} printTitle={p.h1}
@@ -257,6 +333,7 @@ export default function CalendarPrint({ preset }) {
         { q: 'אפשר להדפיס רק חודש אחד?', a: 'כן. בחלון ההדפסה בוחרים את מספר הדף של החודש הרצוי — הדפים מסודרים לפי החודשים, מספטמבר ועד אוגוסט.' },
       ] : [
         { q: 'איזו שנה עברית היא 2027?', a: 'עד 1 באוקטובר 2027 השנה העברית היא תשפ״ז, שנה מעוברת שיש בה אדר א׳ ואדר ב׳. בראש השנה, 2 באוקטובר 2027, מתחילה שנת תשפ״ח.' },
+        { q: 'אפשר להוסיף ימי הולדת ולחבר את הלוח ליומן בטלפון?', a: 'כן. בחלק "התאריכים שלי" מוסיפים ימי הולדת ואירועים והם מודפסים בתוך הלוח. אפשר גם לייבא קובץ יומן מיומן גוגל, ולהוריד את התאריכים כקובץ שמוסיף אותם ליומן בטלפון. הכול נשאר במכשיר שלכם.' },
         { q: 'האם הלוח כולל תאריך עברי?', a: 'כן. בכל משבצת מופיע גם התאריך העברי, ובתחילת כל חודש עברי מופיע שם החודש. אפשר לבטל ולהשאיר לועזי בלבד.' },
         { q: 'מתי חלים החגים ב-2027?', a: 'למשל: ט״ו בשבט ב-23 בינואר, פורים ב-23 במרץ, פסח ב-22 באפריל, יום העצמאות ב-12 במאי, שבועות ב-11 ביוני וראש השנה תשפ״ח ב-2 באוקטובר 2027 — כולם מסומנים בלוח.' },
         { q: 'אפשר להדפיס את כל השנה בדף אחד?', a: 'כן. בוחרים "כל השנה בדף אחד" ומקבלים 12 חודשים מוקטנים בדף A4, עם עיגול סביב ימי החג.' },
