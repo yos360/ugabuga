@@ -268,3 +268,5 @@ Note 2026-11-30 (local scheduled run, owner's Chrome): NOT uploaded — quality 
 | 2026-12-01 | "כמה כלי שחמט יש לכל שחקן?" — דו-קרב בוגה (hook = real question gm8 with options 8/12/14/16, answer never shown; avatars + topic + level, invite link by WhatsApp or play vs the computer, same questions at the same moment, lifelines 50:50 / reveal / +5 s, 100+50 points, star within 5 s, time bank, golden last question double points; end card repeats the question and asks for a number in the comments) | /duel | ✗ YouTube | ✗ Instagram | ✗ Facebook | ✗ TikTok |
 
 Note 2026-12-01: cloud run, no browser — upload at 08:00 from the owner's Chrome. Files in uploads/2026-12-01/ (reel-upload.mp4, cover.jpg = second 3.9, captions.md); source in examples/duel-chess/. Facts from src/pages/games/BugaDuel.jsx, src/utils/duelLogic.js and src/data/liveQuizPacks.js. Audio -14.0 LUFS, sync verified.
+
+Note 2026-12-01 (local 08:00 run): per the owner's 30.11 update the 08:00 reel was the supplier-recruitment reel (audience 2, birthday entertainers) - see SUPPLIER-TOPICS.md. The duel-chess reel above was NOT uploaded.
