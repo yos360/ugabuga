@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'yLLs0-IQQ-4', kind: 'tutorial', title: 'חידון לשניים אונליין — דו-קרב בוגה מול חבר או מול המחשב', paths: ['/duel'], category: 'learning', date: '2026-12-01',
+    desc: 'מדריך קצר לדו-קרב בוגה, חידון אחד על אחד: בוחרים דמות, נושא ורמה, שולחים לחבר קישור או משחקים מול המחשב, עונים מהר על 8 שאלות, קונים גלגלי הצלה בכוכבים ומסיימים בשאלת הזהב. חינם, בלי הרשמה.' },
   { id: 'FxZhQhxgQAo', kind: 'tutorial', title: 'משחקי חשבון לגן לגיל 3-4 — ספירה, ספרות ושימור כמות', paths: ['/classroom/preschool-math-games'], category: 'classroom', date: '2026-11-27',
     desc: 'מדריך קצר למשחקי חשבון לגן לגיל 3-4: מסננים 12 משחקים לפי מיומנות, רואים מה צריך ואיך משחקים בכל אחד, משחקים על המסך "כמה נקודות?" ומדפיסים כרטיסי ספרות ונקודות 1-10. חינם, בלי הרשמה.' },
   { id: 'WLNFKi6qQVo', kind: 'tutorial', title: 'קישוטי חנוכה להדפסה לגן ולכיתה — דגלונים, כרזה ושלט', paths: ['/holidays/hanukkah/decorations'], category: 'holidays', date: '2026-11-27',
@@ -144,6 +146,7 @@ export const VIDEOS = [
 
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
+  '/duel': 'דו-קרב בוגה',
   '/holidays/hanukkah/decorations': 'קישוטי חנוכה להדפסה',
   '/classroom/math-centers': 'מרכזי למידה בחשבון',
   '/classroom/preschool-math-games': 'משחקי חשבון לגן',
