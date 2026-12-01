@@ -69,10 +69,11 @@ function Option({ q, value }) {
 // After the test: every question again, with the visitor's answer, the right one and why.
 function Review({ questions, answers }) {
   return <section className="mx-auto mt-8 max-w-xl" aria-labelledby="iq-review-h">
-    <h2 id="iq-review-h" className="mb-3 text-center text-2xl font-black">📖 התשובות וההסברים</h2>
+    <h2 id="iq-review-h" className="mb-1 text-center text-2xl font-black">📖 התשובות וההסברים</h2>
+    <p className="mb-3 text-center text-[var(--muted-foreground)]">השאלות שטעיתם בהן פתוחות, עם התשובה הנכונה וההסבר. שאלות שצדקתם בהן נפתחות בלחיצה.</p>
     <div className="space-y-2">{questions.map((q, i) => {
       const mine = answers[i], ok = mine === q.answer
-      return <details key={i} className="rounded-2xl border-2 border-slate-800 bg-white p-3 text-slate-900">
+      return <details key={i} open={!ok} className="rounded-2xl border-2 border-slate-800 bg-white p-3 text-slate-900">
         <summary className="cursor-pointer font-black">{ok ? '✅' : mine === null ? '⏭️' : '❌'} שאלה {i + 1} · {KIND_NAMES[q.kind]} · {'★'.repeat(q.level)}</summary>
         <p className="mb-3 mt-3 text-center font-bold">{q.prompt}</p>
         <Stem q={q} />
@@ -115,7 +116,7 @@ function Leaderboard({ me, refresh }) {
 }
 
 const FAQ = [
-  { q: 'כמה שאלות יש במבחן וכמה זמן הוא נמשך?', a: '30 שאלות ב־20 דקות. השאלות מתחילות קל ונהיות קשות מאוד: סדרות מספרים, מטריצות צורות, לוגיקה של לוחות, סיבוב צורות בדמיון, הסקה, פעולות סודיות וסדרות אותיות.' },
+  { q: 'כמה שאלות יש במבחן וכמה זמן הוא נמשך?', a: '30 שאלות ב־20 דקות. עשר הראשונות קלות, עשר האמצעיות בינוניות ועשר האחרונות קשות מאוד: סדרות מספרים, מטריצות צורות, לוגיקה של לוחות, סיבוב צורות בדמיון, הסקה, פעולות סודיות וסדרות אותיות.' },
   { q: 'איך מחושב הציון?', a: 'שאלה קשה שווה יותר משאלה קלה. הציון נע בין 60 ל־160: מי שלא ענה נכון על אף שאלה מקבל 60, ומי שפתר את כל 30 השאלות מקבל 160. בשוויון ציונים מנצח מי שסיים מהר יותר.' },
   { q: 'האם זה מבחן IQ רשמי?', a: 'לא. זה מבחן חשיבה בסגנון מבחני IQ, להנאה ולאתגר. הציון אינו אבחון מקצועי ואינו מחליף מבחן שמעביר פסיכולוג. מבחן IQ רשמי נעשה רק אצל איש מקצוע.' },
   { q: 'איך נכנסים ללוח השיאים?', a: 'בסוף המבחן מקבלים כינוי מוגרל (למשל "ינשוף חכם 42") ולוחצים על "הכניסו אותי ללוח". לא מקלידים שם ולא נשמר שום פרט אישי. יש לוח יומי, לוח שבועי ולוח של כל הזמנים.' },
@@ -198,7 +199,7 @@ export default function IqTest() {
       <div className="mx-auto max-w-xl rounded-3xl border-2 border-slate-800 bg-[var(--postit)] p-5 text-slate-900 sketch-shadow">
         <ul className="space-y-2 text-lg font-bold">
           <li>⏱️ 20 דקות לכל המבחן, השעון לא עוצר</li>
-          <li>📈 מתחילים קל, ומסיימים בשאלות שרק מעטים פותרים</li>
+          <li>📈 10 שאלות קלות, 10 בינוניות ו־10 שרק מעטים פותרים</li>
           <li>🎯 ציון מ־60 עד 160, שאלה קשה שווה יותר</li>
           <li>↩️ אין חזרה אחורה. אפשר לדלג, אבל דילוג הוא טעות</li>
           <li>🏆 בסוף נכנסים ללוח השיאים עם כינוי מוגרל</li>
@@ -254,12 +255,13 @@ export default function IqTest() {
           </div>}
 
         <p className="mt-5 flex flex-wrap justify-center gap-2">
+          <a href="#iq-review-h" className="rounded-xl border-2 border-slate-800 bg-amber-300 px-5 py-3 text-lg font-black text-slate-900">📖 איפה טעיתי?</a>
           <button type="button" onClick={start} className="rounded-xl border-2 border-slate-800 bg-white px-5 py-3 text-lg font-black">🔁 מבחן חדש</button>
           <a href={share} target="_blank" rel="noopener noreferrer" className="rounded-xl border-2 border-slate-800 bg-green-600 px-5 py-3 text-lg font-black text-white">אתגרו חברים בוואטסאפ</a>
         </p>
         <p className="mt-3 text-sm text-slate-700">מבחן חשיבה להנאה ולאתגר. הציון אינו אבחון מקצועי.</p>
       </div>
-      <Review questions={questions} answers={answers} />
+      <Review key={result.seconds + '-' + result.points} questions={questions} answers={answers} />
       <Leaderboard me={me} refresh={refresh} />
     </>}
 

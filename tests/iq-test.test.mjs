@@ -9,6 +9,7 @@ test('every paper: thirty questions, one right option each, no repeated options,
     const qs = buildTest(`seed-${s}`)
     assert.equal(qs.length, 30)
     assert.deepEqual(qs.map(q => q.level), [...qs.map(q => q.level)].sort((a, b) => a - b))
+    assert.ok(qs.filter((q, i) => i && q.kind === qs[i - 1].kind).length <= 3, 'the same kind too often in a row')
     for (const q of qs) {
       assert.ok(q.options.length >= 4 && q.options.length <= 7, `${q.kind}: ${q.options.length} options`)
       assert.equal(new Set(q.options.map(key)).size, q.options.length, `${q.kind} repeats an option`)
@@ -67,6 +68,11 @@ test('scoring: nothing right is 60, everything right is 160, harder questions we
   const hard = scoreTest(qs, qs.map((q, i) => (i === 29 ? q.answer : null))).points
   assert.ok(hard > easy)
   assert.equal(iqTitle(160), 'אגדה')
+  // Ten easy, ten medium, ten hard; all the easy ones alone give about 78.
+  const levels = qs.map(q => q.level)
+  assert.equal(levels.filter(l => l === 1).length, 10); assert.equal(levels.filter(l => l >= 4).length, 10)
+  const warm = scoreTest(qs, qs.map(q => (q.level === 1 ? q.answer : null))).iq
+  assert.ok(warm >= 75 && warm <= 82, `easy third gives ${warm}`)
 })
 
 test('nicknames: 24 animals and 24 traits, the same lists as the database function', async () => {

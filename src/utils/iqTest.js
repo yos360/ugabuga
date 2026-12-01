@@ -27,7 +27,10 @@ function withOptions(rng, answer, wrongs, n = 6) {
 function seriesTerms(rng, level) {
   const t = []
   let why = ''
-  if (level === 1) { let a = ri(rng, 2, 15); const s = [ri(rng, 2, 6), ri(rng, 7, 12)]; for (let i = 0; i < 8; i++) { t.push(a); a += s[i % 2] }; why = `מוסיפים לסירוגין ${s[0]} ואז ${s[1]}.` }
+  if (level === 1) {
+    if (rng() < 0.7) { let a = ri(rng, 2, 20); const k = ri(rng, 3, 9); for (let i = 0; i < 7; i++) { t.push(a); a += k }; why = `מוסיפים ${k} בכל צעד.` }
+    else { let a = ri(rng, 2, 5); for (let i = 0; i < 7; i++) { t.push(a); a *= 2 }; why = 'מכפילים ב־2 בכל צעד.' }
+  }
   else if (level === 2) {
     if (rng() < 0.5) { let a = ri(rng, 1, 9), d = ri(rng, 2, 5); const dd = ri(rng, 2, 4); why = `ההפרש בין מספר למספר גדל בכל צעד ב־${dd}: מתחילים ב־+${d}, ואז +${d + dd}, +${d + 2 * dd} וכן הלאה.`; for (let i = 0; i < 7; i++) { t.push(a); a += d; d += dd } }
     else { let a = ri(rng, 1, 4); const c = ri(rng, 1, 3); for (let i = 0; i < 7; i++) { t.push(a); a = a * 2 + c }; why = `כל מספר הוא המספר הקודם כפול 2 ועוד ${c}.` }
@@ -128,10 +131,10 @@ function orderQ(rng, level) {
 }
 
 // ── 6. Hidden operator and 7. hidden function ──
-export const OPERATORS = [(a, b) => a * b + a, (a, b) => a * b + b, (a, b) => 2 * a + 3 * b, (a, b) => a * a + b, (a, b) => a + b * b, (a, b) => (a + b) * a, (a, b) => (a + b) * b, (a, b) => a * b - a, (a, b) => a * b + a + b, (a, b) => a * a + b * b, (a, b) => a * a - b * b, (a, b) => 2 * a * b - b, (a, b) => a * a * b, (a, b) => (a + b) * (a + b) - a, (a, b) => a * a + a * b + b]
-export const OPERATOR_RULES = ['א × ב + א', 'א × ב + ב', '2 × א + 3 × ב', 'א × א + ב', 'א + ב × ב', '(א + ב) × א', '(א + ב) × ב', 'א × ב − א', 'א × ב + א + ב', 'א × א + ב × ב', 'א × א − ב × ב', '2 × א × ב − ב', 'א × א × ב', '(א + ב) × (א + ב) − א', 'א × א + א × ב + ב']
-export const FUNCTION_RULES = ['3 × נ + 2', '5 × נ − 3', 'נ × נ + 1', 'נ × נ − 1', 'נ × נ − נ', 'נ × נ + נ', 'נ × נ + 2 × נ', '2 × נ × נ + 1', '2 × נ × נ − נ', '(נ + 1) × (נ + 2)', 'נ × (נ + 1) ÷ 2', 'נ × נ × נ + 1', 'נ × נ × נ − נ', 'נ × נ × נ − נ × נ', 'נ × נ × נ + נ × נ']
-export const FUNCTIONS = [n => 3 * n + 2, n => 5 * n - 3, n => n * n + 1, n => n * n - 1, n => n * n - n, n => n * n + n, n => n * n + 2 * n, n => 2 * n * n + 1, n => 2 * n * n - n, n => (n + 1) * (n + 2), n => n * (n + 1) / 2, n => n * n * n + 1, n => n * n * n - n, n => n * n * n - n * n, n => n * n * n + n * n]
+export const OPERATORS = [(a, b) => a * b + 1, (a, b) => 2 * a + b, (a, b) => a * b - 1, (a, b) => a * b + a, (a, b) => a * b + b, (a, b) => 2 * a + 3 * b, (a, b) => a * a + b, (a, b) => a + b * b, (a, b) => (a + b) * a, (a, b) => (a + b) * b, (a, b) => a * b - a, (a, b) => a * b + a + b, (a, b) => a * a + b * b, (a, b) => a * a - b * b, (a, b) => 2 * a * b - b, (a, b) => a * a * b, (a, b) => (a + b) * (a + b) - a, (a, b) => a * a + a * b + b]
+export const OPERATOR_RULES = ['א × ב + 1', '2 × א + ב', 'א × ב − 1', 'א × ב + א', 'א × ב + ב', '2 × א + 3 × ב', 'א × א + ב', 'א + ב × ב', '(א + ב) × א', '(א + ב) × ב', 'א × ב − א', 'א × ב + א + ב', 'א × א + ב × ב', 'א × א − ב × ב', '2 × א × ב − ב', 'א × א × ב', '(א + ב) × (א + ב) − א', 'א × א + א × ב + ב']
+export const FUNCTION_RULES = ['2 × נ + 1', 'נ + 7', '4 × נ', '3 × נ + 2', '5 × נ − 3', 'נ × נ + 1', 'נ × נ − 1', 'נ × נ − נ', 'נ × נ + נ', 'נ × נ + 2 × נ', '2 × נ × נ + 1', '2 × נ × נ − נ', '(נ + 1) × (נ + 2)', 'נ × (נ + 1) ÷ 2', 'נ × נ × נ + 1', 'נ × נ × נ − נ', 'נ × נ × נ − נ × נ', 'נ × נ × נ + נ × נ']
+export const FUNCTIONS = [n => 2 * n + 1, n => n + 7, n => 4 * n, n => 3 * n + 2, n => 5 * n - 3, n => n * n + 1, n => n * n - 1, n => n * n - n, n => n * n + n, n => n * n + 2 * n, n => 2 * n * n + 1, n => 2 * n * n - n, n => (n + 1) * (n + 2), n => n * (n + 1) / 2, n => n * n * n + 1, n => n * n * n - n, n => n * n * n - n * n, n => n * n * n + n * n]
 function hiddenQ(rng, level, list, binary) {
   const rules = binary ? OPERATOR_RULES : FUNCTION_RULES
   const from = Math.floor((level - 1) * (list.length - 5) / 4)
@@ -157,10 +160,11 @@ function hiddenQ(rng, level, list, binary) {
 function lettersQ(rng, level) {
   for (;;) {
     let i = ri(rng, 0, 6), j = ri(rng, 12, 21), step = ri(rng, 1, 2)
-    const why = level <= 2 ? `הקפיצה גדלה באות אחת בכל צעד: קודם ${step === 1 ? "אות אחת" : "שתי אותיות"} קדימה, אחר כך ${step + 1}, ${step + 2} וכן הלאה.` : level <= 4 ? 'שתי סדרות משולבות: במקומות האי־זוגיים מתקדמים 3 אותיות בכל פעם, ובמקומות הזוגיים חוזרים 2 אותיות אחורה. האות החסרה שייכת לסדרה הראשונה.' : 'לסירוגין: 5 אותיות קדימה, ואז 2 אותיות אחורה.'
+    const why = level === 1 ? `בכל צעד מתקדמים ${step + 1} אותיות קדימה.` : level <= 2 ? `הקפיצה גדלה באות אחת בכל צעד: קודם ${step === 1 ? "אות אחת" : "שתי אותיות"} קדימה, אחר כך ${step + 1}, ${step + 2} וכן הלאה.` : level <= 4 ? 'שתי סדרות משולבות: במקומות האי־זוגיים מתקדמים 3 אותיות בכל פעם, ובמקומות הזוגיים חוזרים 2 אותיות אחורה. האות החסרה שייכת לסדרה הראשונה.' : 'לסירוגין: 5 אותיות קדימה, ואז 2 אותיות אחורה.'
     const idx = []
     for (let n = 0; n < 7; n++) {
-      if (level <= 2) { idx.push(i); i += step; step += 1 }
+      if (level === 1) { idx.push(i); i += step + 1 }
+      else if (level <= 2) { idx.push(i); i += step; step += 1 }
       else if (level <= 4) { if (n % 2 === 0) { idx.push(i); i += 3 } else { idx.push(j); j -= 2 } }
       else { idx.push(i); i += n % 2 === 0 ? 5 : -2 }
     }
@@ -175,22 +179,28 @@ const MAKERS = {
   operator: (rng, level) => hiddenQ(rng, level, OPERATORS, true), function: (rng, level) => hiddenQ(rng, level, FUNCTIONS, false),
 }
 export const KIND_NAMES = { series: 'סדרות מספרים', matrix: 'מטריצות צורות', grid: 'לוגיקה של לוחות', rotation: 'סיבוב בדמיון', order: 'הסקה וסדר', operator: 'פעולה סודית', function: 'מכונת מספרים', letters: 'סדרות אותיות' }
-// Thirty questions, from warm-up (1) to brutal (5).
-const PLAN = { series: [1, 2, 3, 4, 5, 5], matrix: [1, 2, 3, 4, 5], grid: [2, 3, 4, 5], rotation: [2, 3, 4, 5], order: [2, 3, 5], operator: [2, 4, 5], function: [1, 3, 4], letters: [2, 4] }
+// Thirty questions, like the well-known online tests: ten easy (1), ten medium (2–3), ten very hard (4–5).
+const PLAN = { series: [1, 1, 2, 3, 4, 5], matrix: [1, 1, 2, 4, 5], grid: [1, 2, 4, 5], rotation: [1, 3, 4, 5], order: [1, 2, 3], operator: [1, 3, 5], function: [1, 2, 4], letters: [1, 3] }
 
 export function buildTest(seed) {
   const rng = seeded(`iq|${seed}`)
   const slots = shuffle(rng, Object.entries(PLAN).flatMap(([kind, levels]) => levels.map(level => ({ kind, level })))).sort((a, b) => a.level - b.level)
+  for (let i = 1; i < slots.length; i++) {
+    if (slots[i].kind !== slots[i - 1].kind) continue
+    const j = slots.findIndex((x, k) => k > i && x.level === slots[i].level && x.kind !== slots[i].kind && x.kind !== slots[i + 1]?.kind)
+    if (j > 0) [slots[i], slots[j]] = [slots[j], slots[i]]
+  }
   return slots.map(s => ({ ...MAKERS[s.kind](rng, s.level), level: s.level }))
 }
 
-// Harder questions are worth more. Points 0–100 → score 60–160.
+// Harder questions are worth more (level + 1), so the ten easy ones are about a fifth of the points.
+// Points 0–100 → score 60–160.
 export function scoreTest(questions, answers) {
   let got = 0, all = 0, correct = 0
   const kinds = {}
   questions.forEach((q, i) => {
     const ok = answers[i] === q.answer
-    all += q.level; if (ok) { got += q.level; correct++ }
+    all += q.level + 1; if (ok) { got += q.level + 1; correct++ }
     const k = kinds[q.kind] || (kinds[q.kind] = { right: 0, total: 0 }); k.total++; if (ok) k.right++
   })
   const points = all ? Math.round(got * 100 / all) : 0
