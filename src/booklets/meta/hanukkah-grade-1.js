@@ -23,6 +23,7 @@ export default {
   ],
   related: [
     { label: 'חנוכה לכיתה א׳', href: '/holidays/hanukkah/grade/grade-1' },
+    { label: 'סיפורי חנוכה בניקוד עם שאלות הבנה', href: '/booklets/hanukkah-nikud-stories-grade-1' },
     { label: 'חוברת עבודה לחנוכה — גן עד כיתה ב׳', href: '/booklets/hanukkah' },
     { label: 'סביבון וירטואלי', href: '/holidays/hanukkah/sevivon' },
     { label: 'זמני הדלקת נרות חנוכה', href: '/holidays/hanukkah/candle-times' },

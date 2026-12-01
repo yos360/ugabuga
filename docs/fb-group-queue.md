@@ -32,3 +32,6 @@ Titles are written by the builder; never put request texts, emails, names or ids
 
 ## 2026-11-29
 - חנוכה בלשון לכיתה ג׳ — חוברת עבודה: יחיד ורבים, שורשים, פיסוק, זמנים וחיבור | https://ugabuga.co.il/booklets/hanukkah-lashon-grade-3
+
+## 2026-12-01
+- סיפורי חנוכה בניקוד לכיתה א׳ — שישה סיפורים קצרים בקמץ, פתח, שווא, חיריק וחולם, עם 4 שאלות הבנה לכל סיפור | https://ugabuga.co.il/booklets/hanukkah-nikud-stories-grade-1
