@@ -263,6 +263,11 @@ export default function Home() {
   return <><SEO counterpartPath="/en" path="/" title="עוגה בוגה — משחקים, דפי פעילות ולמידה לילדים בחינם" description="משחקים לילדים, משחקי אונליין, דפי צביעה ודפי פעילות להדפסה, תרגול חשבון לפי כיתה, אותיות וקריאה — בעברית, בחינם וללא הרשמה." structuredData={faqSchema(homeFaq)} /><div className={`hp hp-v-${variant}`} dir="rtl">
     <RainBanner />
     {new Date() < SEASON_ENDS ? <HanukkahHome /> : <Suspense fallback={null}><SeasonColoring top /></Suspense>}
+    <Link to="/printables/calendar-2027" className="travel-spotlight" aria-label="לוח שנה 2027 עם ימי ההולדת שלכם, להדפסה ולטלפון">
+      <span className="travel-plane" aria-hidden="true">📅</span>
+      <span className="travel-copy"><b>לוח שנה 2027 עם ימי ההולדת שלכם</b><small>מוסיפים ימי הולדת ואירועים, מדפיסים, ומעבירים ליומן בטלפון. עברי ולועזי, עם כל החגים, בחינם</small></span>
+      <span className="travel-cta">להכין לוח ←</span>
+    </Link>
     <section className="hp-hero">
       <Suspense fallback={null}><RoadWeekBanner /></Suspense>
       <div className="hp-chips"><PrintStrip /><ShoppingChip /><BringChip /><ElectionChip /></div>
