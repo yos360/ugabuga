@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'hyIhJ9pZxZQ', kind: 'tutorial', title: 'מקלדת ניקוד אונליין — איך מנקדים מילה בעברית בלחיצה', paths: ['/tools/nikud-keyboard'], category: 'tools', date: '2026-12-01',
+    desc: 'מדריך קצר למקלדת הניקוד: כותבים מילה, לוחצים על אות ובוחרים לה סימן ניקוד. אחרי תנועה הסימון עובר לבד לאות הבאה, ובסוף מעתיקים ומדביקים בוורד, במייל או בוואטסאפ. חינם, בלי הרשמה.' },
   { id: 'yLLs0-IQQ-4', kind: 'tutorial', title: 'חידון לשניים אונליין — דו-קרב בוגה מול חבר או מול המחשב', paths: ['/duel'], category: 'learning', date: '2026-12-01',
     desc: 'מדריך קצר לדו-קרב בוגה, חידון אחד על אחד: בוחרים דמות, נושא ורמה, שולחים לחבר קישור או משחקים מול המחשב, עונים מהר על 8 שאלות, קונים גלגלי הצלה בכוכבים ומסיימים בשאלת הזהב. חינם, בלי הרשמה.' },
   { id: 'FxZhQhxgQAo', kind: 'tutorial', title: 'משחקי חשבון לגן לגיל 3-4 — ספירה, ספרות ושימור כמות', paths: ['/classroom/preschool-math-games'], category: 'classroom', date: '2026-11-27',
@@ -204,6 +206,7 @@ export const VIDEO_PAGE_LABELS = {
   '/request': 'מבקשים דף', '/live': 'בוגה לייב', '/classroom/warm-up': 'חימום לפני השיעור', '/invitation': 'מחולל הזמנות', '/classroom/first-grade': 'הכנה לכיתה א׳',
   '/tools/dice': 'קובייה וירטואלית', '/learn/multiplication-game': 'משחק לוח הכפל',
   '/tools/keyboard': 'מקלדת עברית אונליין',
+  '/tools/nikud-keyboard': 'מקלדת ניקוד',
   '/tools/pdf': 'סטודיו PDF',
   '/tools/flip-clock': 'שעון מסך מלא',
   '/printables/my-book': 'ספר מקופל מדף אחד',
