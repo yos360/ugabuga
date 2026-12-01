@@ -26,32 +26,33 @@ function withOptions(rng, answer, wrongs, n = 6) {
 // ── 1. Number series ──
 function seriesTerms(rng, level) {
   const t = []
-  if (level === 1) { let a = ri(rng, 2, 15); const s = [ri(rng, 2, 6), ri(rng, 7, 12)]; for (let i = 0; i < 8; i++) { t.push(a); a += s[i % 2] } }
+  let why = ''
+  if (level === 1) { let a = ri(rng, 2, 15); const s = [ri(rng, 2, 6), ri(rng, 7, 12)]; for (let i = 0; i < 8; i++) { t.push(a); a += s[i % 2] }; why = `מוסיפים לסירוגין ${s[0]} ואז ${s[1]}.` }
   else if (level === 2) {
-    if (rng() < 0.5) { let a = ri(rng, 1, 9), d = ri(rng, 2, 5); const dd = ri(rng, 2, 4); for (let i = 0; i < 7; i++) { t.push(a); a += d; d += dd } }
-    else { let a = ri(rng, 1, 4); const c = ri(rng, 1, 3); for (let i = 0; i < 7; i++) { t.push(a); a = a * 2 + c } }
+    if (rng() < 0.5) { let a = ri(rng, 1, 9), d = ri(rng, 2, 5); const dd = ri(rng, 2, 4); why = `ההפרש בין מספר למספר גדל בכל צעד ב־${dd}: מתחילים ב־+${d}, ואז +${d + dd}, +${d + 2 * dd} וכן הלאה.`; for (let i = 0; i < 7; i++) { t.push(a); a += d; d += dd } }
+    else { let a = ri(rng, 1, 4); const c = ri(rng, 1, 3); for (let i = 0; i < 7; i++) { t.push(a); a = a * 2 + c }; why = `כל מספר הוא המספר הקודם כפול 2 ועוד ${c}.` }
   } else if (level === 3) {
-    if (rng() < 0.5) { let a = ri(rng, 3, 20), b = ri(rng, 2, 5); const p = ri(rng, 3, 9); for (let i = 0; i < 9; i++) { if (i % 2 === 0) { t.push(a); a += p } else { t.push(b); b *= 2 } } }
-    else { let a = ri(rng, 1, 5), b = ri(rng, 2, 7); for (let i = 0; i < 8; i++) { t.push(a); [a, b] = [b, a + b] } }
+    if (rng() < 0.5) { let a = ri(rng, 3, 20), b = ri(rng, 2, 5); const p = ri(rng, 3, 9); why = `שתי סדרות משולבות: במקומות האי־זוגיים מוסיפים ${p} בכל פעם, ובמקומות הזוגיים מכפילים ב־2. המספר החסר שייך לסדרה הראשונה.`; for (let i = 0; i < 9; i++) { if (i % 2 === 0) { t.push(a); a += p } else { t.push(b); b *= 2 } } }
+    else { let a = ri(rng, 1, 5), b = ri(rng, 2, 7); for (let i = 0; i < 8; i++) { t.push(a); [a, b] = [b, a + b] }; why = 'כל מספר הוא סכום שני המספרים שלפניו.' }
   } else if (level === 4) {
     const kind = ri(rng, 0, 2)
-    if (kind === 0) { let a = ri(rng, 3, 7); const k = ri(rng, 1, 5); for (let i = 0; i < 8; i++) { t.push(a); a = i % 2 === 0 ? a * 2 : a - k } }
-    else if (kind === 1) { const c = ri(rng, 2, 6); for (let n = 1; n <= 8; n++) t.push(n * n + (n % 2 ? -c : c)) }
-    else { let a = ri(rng, 1, 9), d = ri(rng, 1, 3); for (let i = 0; i < 8; i++) { t.push(a); a += d; d *= 2 } }
+    if (kind === 0) { let a = ri(rng, 3, 7); const k = ri(rng, 1, 5); for (let i = 0; i < 8; i++) { t.push(a); a = i % 2 === 0 ? a * 2 : a - k }; why = `לסירוגין: מכפילים ב־2, ואז מחסירים ${k}.` }
+    else if (kind === 1) { const c = ri(rng, 2, 6); for (let n = 1; n <= 8; n++) t.push(n * n + (n % 2 ? -c : c)); why = `אלה המספרים הריבועיים 1, 4, 9, 16… כשלסירוגין מחסירים ${c} ומוסיפים ${c}.` }
+    else { let a = ri(rng, 1, 9), d = ri(rng, 1, 3); why = `ההפרש בין מספר למספר מוכפל ב־2 בכל צעד: +${d}, +${d * 2}, +${d * 4} וכן הלאה.`; for (let i = 0; i < 8; i++) { t.push(a); a += d; d *= 2 } }
   } else {
     const kind = ri(rng, 0, 3)
-    if (kind === 0) { let a = ri(rng, 1, 3), b = ri(rng, 1, 4), c = ri(rng, 2, 5); for (let i = 0; i < 8; i++) { t.push(a); [a, b, c] = [b, c, a + b + c] } }
-    else if (kind === 1) { const c = ri(rng, 1, 9); for (let n = 1; n <= 7; n++) t.push(n * n * n - n + c) }
-    else if (kind === 2) { let a = ri(rng, 1, 9); for (const p of [2, 3, 5, 7, 11, 13, 17, 19]) { t.push(a); a += p } }
-    else { let a = ri(rng, 1, 2); const c = ri(rng, 1, 2); for (let n = 2; n <= 8; n++) { t.push(a); a = a * n + c } }
+    if (kind === 0) { let a = ri(rng, 1, 3), b = ri(rng, 1, 4), c = ri(rng, 2, 5); for (let i = 0; i < 8; i++) { t.push(a); [a, b, c] = [b, c, a + b + c] }; why = 'כל מספר הוא סכום שלושת המספרים שלפניו.' }
+    else if (kind === 1) { const c = ri(rng, 1, 9); for (let n = 1; n <= 7; n++) t.push(n * n * n - n + c); why = `המספר במקום n הוא n בחזקת 3, פחות n, ועוד ${c}. במקום השביעי: 343 − 7 + ${c}.` }
+    else if (kind === 2) { let a = ri(rng, 1, 9); for (const p of [2, 3, 5, 7, 11, 13, 17, 19]) { t.push(a); a += p }; why = 'ההפרשים הם המספרים הראשוניים לפי הסדר: 2, 3, 5, 7, 11, 13, 17.' }
+    else { let a = ri(rng, 1, 2); const c = ri(rng, 1, 2); for (let n = 2; n <= 8; n++) { t.push(a); a = a * n + c }; why = `מכפילים במספר שגדל בכל צעד (כפול 2, כפול 3, כפול 4…) ומוסיפים ${c} בכל פעם.` }
   }
-  return t
+  return { t, why }
 }
 function seriesQ(rng, level) {
-  const t = seriesTerms(rng, level), answer = t[t.length - 1], shown = t.slice(0, -1)
+  const { t, why } = seriesTerms(rng, level), answer = t[t.length - 1], shown = t.slice(0, -1)
   const last = shown[shown.length - 1], prev = shown[shown.length - 2]
   const wrongs = shuffle(rng, [last + (last - prev), answer + (last - prev), answer - 1, answer + 1, answer + 2, answer - 2, last * 2, answer + 10, answer - 10, last + 1])
-  return { kind: 'series', prompt: 'מה המספר הבא בסדרה?', data: { terms: shown }, ...withOptions(rng, answer, wrongs) }
+  return { kind: 'series', prompt: 'מה המספר הבא בסדרה?', data: { terms: shown }, why, ...withOptions(rng, answer, wrongs) }
 }
 
 // ── 2. Shape matrix (3×3, the last cell is missing) ──
@@ -76,7 +77,9 @@ function matrixQ(rng, level) {
     for (const a of shuffle(rng, attrs).slice(0, ri(rng, 1, 2))) w[a] = pick(rng, (rule[a].mode === 'const' ? full[a] : values[a]).filter(v => v !== answer[a]))
     wrongs.push(w)
   }
-  return { kind: 'matrix', prompt: 'איזו צורה משלימה את הטבלה?', data: { cells }, ...withOptions(rng, answer, wrongs) }
+  const NAMES = { shape: ['שלוש צורות שונות', 'אותה צורה'], fill: ['שלושה מילויים שונים (לבן, אפור, שחור)', 'אותו מילוי'], count: ['צורה אחת, שתיים ושלוש', 'אותו מספר צורות'], size: ['שלושה גדלים שונים', 'אותו גודל'] }
+  const why = 'בודקים כל תכונה לבד. ' + attrs.filter(a => rule[a].mode !== 'const').map(a => `בכל שורה יש ${NAMES[a][rule[a].mode === 'latin' ? 0 : 1]}`).join('; ') + '. משלימים את מה שחסר בשורה האחרונה.'
+  return { kind: 'matrix', prompt: 'איזו צורה משלימה את הטבלה?', data: { cells }, why, ...withOptions(rng, answer, wrongs) }
 }
 
 // ── 3. Grid logic: in every row the third grid is made from the first two (XOR, AND, OR or minus) ──
@@ -89,7 +92,8 @@ function gridQ(rng, level) {
   const [a, b, answer] = rows[2]
   const wrongs = GRID_RULES.map(f => f(a, b) & all).concat(GRID_RULES[3](b, a) & all)
   for (let i = 0; i < 12; i++) wrongs.push(answer ^ (1 << ri(rng, 0, bits - 1)))
-  return { kind: 'grid', prompt: 'בכל שורה, הלוח השלישי נוצר מהשניים שלפניו לפי אותו כלל. איזה לוח חסר?', data: { side: Math.sqrt(bits), rows: [rows[0], rows[1], [a, b]] }, ...withOptions(rng, answer, shuffle(rng, wrongs.slice(0, 5)).concat(wrongs.slice(5))) }
+  const why = 'הכלל: ' + ['משבצת שחורה בלוח השלישי רק אם היא שחורה בדיוק באחד משני הלוחות. משבצת ששחורה בשניהם נמחקת.', 'משבצת שחורה בלוח השלישי רק אם היא שחורה בשני הלוחות.', 'משבצת שחורה בלוח השלישי אם היא שחורה לפחות באחד משני הלוחות.', 'לוקחים את הלוח הראשון ומוחקים ממנו כל משבצת ששחורה גם בלוח השני.'][rule]
+  return { kind: 'grid', why, prompt: 'בכל שורה, הלוח השלישי נוצר מהשניים שלפניו לפי אותו כלל. איזה לוח חסר?', data: { side: Math.sqrt(bits), rows: [rows[0], rows[1], [a, b]] }, ...withOptions(rng, answer, shuffle(rng, wrongs.slice(0, 5)).concat(wrongs.slice(5))) }
 }
 
 // ── 4. Mental rotation: which option is the original turned (not flipped like in a mirror)? ──
@@ -103,13 +107,14 @@ function rotationQ(rng, level) {
     const mine = turns(g, side), keys = new Set(mine.map(key))
     const flipped = turns(mirror(g, side), side)
     if (keys.size < 4 || flipped.some(f => keys.has(key(f)))) continue
-    const answer = mine[ri(rng, 1, 3)], wrongs = shuffle(rng, flipped).slice(0, 3)
+    const turn = ri(rng, 1, 3), answer = mine[turn], wrongs = shuffle(rng, flipped).slice(0, 3)
+    const why = `התשובה היא הצורה המקורית אחרי ${['רבע סיבוב', 'חצי סיבוב', 'שלושה רבעי סיבוב'][turn - 1]} עם כיוון השעון. שאר האפשרויות הן תמונות ראי של הצורה, או צורות שמשבצת אחת זזה בהן.`
     for (let i = 0; i < 30 && wrongs.length < 9; i++) {
       const m = [...g], on = pick(rng, m.map((v, k) => (v ? k : -1)).filter(k => k >= 0)), off = pick(rng, m.map((v, k) => (v ? -1 : k)).filter(k => k >= 0))
       m[on] = 0; m[off] = 1
       if (!turns(m, side).some(x => keys.has(key(x)))) wrongs.push(pick(rng, turns(m, side)))
     }
-    return { kind: 'rotation', prompt: 'איזו צורה היא הצורה המקורית אחרי סיבוב? (מסובבים בלבד, לא הופכים כמו במראה)', data: { side, grid: g }, ...withOptions(rng, answer, wrongs) }
+    return { kind: 'rotation', prompt: 'איזו צורה היא הצורה המקורית אחרי סיבוב? (מסובבים בלבד, לא הופכים כמו במראה)', data: { side, grid: g }, why, ...withOptions(rng, answer, wrongs) }
   }
 }
 
@@ -119,13 +124,16 @@ function orderQ(rng, level) {
   const facts = shuffle(rng, names.slice(0, -1).map((x, i) => (rng() < 0.5 ? `קופסה ${x} כבדה מקופסה ${names[i + 1]}` : `קופסה ${names[i + 1]} קלה מקופסה ${x}`)))
   const place = ri(rng, 2, n - 1)
   const options = [...names].sort()
-  return { kind: 'order', prompt: `מסדרים את הקופסאות מהכבדה ביותר לקלה ביותר. איזו קופסה נמצאת במקום ${place}?`, data: { facts }, options, answer: options.indexOf(names[place - 1]) }
+  return { kind: 'order', prompt: `מסדרים את הקופסאות מהכבדה ביותר לקלה ביותר. איזו קופסה נמצאת במקום ${place}?`, data: { facts }, why: `מחברים את המשפטים לשרשרת אחת. הסדר מהכבדה לקלה: ${names.join(', ')}.`, options, answer: options.indexOf(names[place - 1]) }
 }
 
 // ── 6. Hidden operator and 7. hidden function ──
 export const OPERATORS = [(a, b) => a * b + a, (a, b) => a * b + b, (a, b) => 2 * a + 3 * b, (a, b) => a * a + b, (a, b) => a + b * b, (a, b) => (a + b) * a, (a, b) => (a + b) * b, (a, b) => a * b - a, (a, b) => a * b + a + b, (a, b) => a * a + b * b, (a, b) => a * a - b * b, (a, b) => 2 * a * b - b, (a, b) => a * a * b, (a, b) => (a + b) * (a + b) - a, (a, b) => a * a + a * b + b]
+export const OPERATOR_RULES = ['א × ב + א', 'א × ב + ב', '2 × א + 3 × ב', 'א × א + ב', 'א + ב × ב', '(א + ב) × א', '(א + ב) × ב', 'א × ב − א', 'א × ב + א + ב', 'א × א + ב × ב', 'א × א − ב × ב', '2 × א × ב − ב', 'א × א × ב', '(א + ב) × (א + ב) − א', 'א × א + א × ב + ב']
+export const FUNCTION_RULES = ['3 × נ + 2', '5 × נ − 3', 'נ × נ + 1', 'נ × נ − 1', 'נ × נ − נ', 'נ × נ + נ', 'נ × נ + 2 × נ', '2 × נ × נ + 1', '2 × נ × נ − נ', '(נ + 1) × (נ + 2)', 'נ × (נ + 1) ÷ 2', 'נ × נ × נ + 1', 'נ × נ × נ − נ', 'נ × נ × נ − נ × נ', 'נ × נ × נ + נ × נ']
 export const FUNCTIONS = [n => 3 * n + 2, n => 5 * n - 3, n => n * n + 1, n => n * n - 1, n => n * n - n, n => n * n + n, n => n * n + 2 * n, n => 2 * n * n + 1, n => 2 * n * n - n, n => (n + 1) * (n + 2), n => n * (n + 1) / 2, n => n * n * n + 1, n => n * n * n - n, n => n * n * n - n * n, n => n * n * n + n * n]
 function hiddenQ(rng, level, list, binary) {
+  const rules = binary ? OPERATOR_RULES : FUNCTION_RULES
   const from = Math.floor((level - 1) * (list.length - 5) / 4)
   for (;;) {
     const f = list[ri(rng, from, Math.min(list.length - 1, from + 4))]
@@ -138,7 +146,8 @@ function hiddenQ(rng, level, list, binary) {
     const show = a => (binary ? `${a[0]} ◆ ${a[1]}` : `${a[0]}`)
     return {
       kind: binary ? 'operator' : 'function',
-      prompt: binary ? 'הסימן ◆ הוא פעולה סודית. מה התוצאה החסרה?' : 'מכונה סודית הופכת כל מספר למספר אחר לפי אותו כלל. מה יוצא?',
+      prompt: binary ? 'הסימן ◆ מסתיר חישוב סודי בין שני המספרים (למשל: הראשון כפול השני ועוד הראשון). גלו את החישוב משלוש הדוגמאות, וחשבו את השורה האחרונה.' : 'מכונה סודית מקבלת מספר ומוציאה מספר אחר, תמיד לפי אותו חישוב. גלו את החישוב משלוש הדוגמאות. מה יוצא בשורה האחרונה?',
+      why: binary ? `החישוב הסודי (א הוא המספר הראשון, ב השני): ${rules[list.indexOf(f)]}. לכן ${show(ask)} = ${answer}.` : `החישוב הסודי (נ הוא המספר שנכנס): ${rules[list.indexOf(f)]}. לכן ${ask[0]} הופך ל־${answer}.`,
       data: { examples: examples.map(e => [show(e), f(...e)]), ask: show(ask), arrow: !binary }, ...withOptions(rng, answer, wrongs),
     }
   }
@@ -148,6 +157,7 @@ function hiddenQ(rng, level, list, binary) {
 function lettersQ(rng, level) {
   for (;;) {
     let i = ri(rng, 0, 6), j = ri(rng, 12, 21), step = ri(rng, 1, 2)
+    const why = level <= 2 ? `הקפיצה גדלה באות אחת בכל צעד: קודם ${step === 1 ? "אות אחת" : "שתי אותיות"} קדימה, אחר כך ${step + 1}, ${step + 2} וכן הלאה.` : level <= 4 ? 'שתי סדרות משולבות: במקומות האי־זוגיים מתקדמים 3 אותיות בכל פעם, ובמקומות הזוגיים חוזרים 2 אותיות אחורה. האות החסרה שייכת לסדרה הראשונה.' : 'לסירוגין: 5 אותיות קדימה, ואז 2 אותיות אחורה.'
     const idx = []
     for (let n = 0; n < 7; n++) {
       if (level <= 2) { idx.push(i); i += step; step += 1 }
@@ -156,7 +166,7 @@ function lettersQ(rng, level) {
     }
     if (idx.some(x => x < 0 || x > 21) || new Set(idx).size < 7) continue
     const answer = LETTERS[idx[6]], near = shuffle(rng, [-3, -2, -1, 1, 2, 3].map(d => LETTERS[idx[6] + d]).filter(Boolean))
-    return { kind: 'letters', prompt: 'מה האות הבאה בסדרה? (לפי סדר האלף־בית, בלי אותיות סופיות)', data: { terms: idx.slice(0, 6).map(x => LETTERS[x]) }, ...withOptions(rng, answer, near) }
+    return { kind: 'letters', prompt: 'מה האות הבאה בסדרה? (לפי סדר האלף־בית, בלי אותיות סופיות)', data: { terms: idx.slice(0, 6).map(x => LETTERS[x]) }, why, ...withOptions(rng, answer, near) }
   }
 }
 

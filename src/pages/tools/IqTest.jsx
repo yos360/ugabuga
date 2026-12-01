@@ -66,6 +66,26 @@ function Option({ q, value }) {
   return <span className="px-3 text-2xl font-black">{value}</span>
 }
 
+// After the test: every question again, with the visitor's answer, the right one and why.
+function Review({ questions, answers }) {
+  return <section className="mx-auto mt-8 max-w-xl" aria-labelledby="iq-review-h">
+    <h2 id="iq-review-h" className="mb-3 text-center text-2xl font-black">📖 התשובות וההסברים</h2>
+    <div className="space-y-2">{questions.map((q, i) => {
+      const mine = answers[i], ok = mine === q.answer
+      return <details key={i} className="rounded-2xl border-2 border-slate-800 bg-white p-3 text-slate-900">
+        <summary className="cursor-pointer font-black">{ok ? '✅' : mine === null ? '⏭️' : '❌'} שאלה {i + 1} · {KIND_NAMES[q.kind]} · {'★'.repeat(q.level)}</summary>
+        <p className="mb-3 mt-3 text-center font-bold">{q.prompt}</p>
+        <Stem q={q} />
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-4 font-bold">
+          <span className="flex items-center gap-2">התשובה הנכונה: <span className="flex min-h-12 min-w-12 items-center justify-center rounded-xl border-2 border-green-700 bg-green-50 p-1"><Option q={q} value={q.options[q.answer]} /></span></span>
+          {!ok && <span className="flex items-center gap-2">{mine === null ? 'דילגתם על השאלה' : <>עניתם: <span className="flex min-h-12 min-w-12 items-center justify-center rounded-xl border-2 border-red-600 bg-red-50 p-1"><Option q={q} value={q.options[mine]} /></span></>}</span>}
+        </div>
+        <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-right"><b>ההסבר:</b> {q.why}</p>
+      </details>
+    })}</div>
+  </section>
+}
+
 function Leaderboard({ me, refresh }) {
   const [days, setDays] = useState(0)
   const [data, setData] = useState(null)
@@ -99,6 +119,7 @@ const FAQ = [
   { q: 'איך מחושב הציון?', a: 'שאלה קשה שווה יותר משאלה קלה. הציון נע בין 60 ל־160: מי שלא ענה נכון על אף שאלה מקבל 60, ומי שפתר את כל 30 השאלות מקבל 160. בשוויון ציונים מנצח מי שסיים מהר יותר.' },
   { q: 'האם זה מבחן IQ רשמי?', a: 'לא. זה מבחן חשיבה בסגנון מבחני IQ, להנאה ולאתגר. הציון אינו אבחון מקצועי ואינו מחליף מבחן שמעביר פסיכולוג. מבחן IQ רשמי נעשה רק אצל איש מקצוע.' },
   { q: 'איך נכנסים ללוח השיאים?', a: 'בסוף המבחן מקבלים כינוי מוגרל (למשל "ינשוף חכם 42") ולוחצים על "הכניסו אותי ללוח". לא מקלידים שם ולא נשמר שום פרט אישי. יש לוח יומי, לוח שבועי ולוח של כל הזמנים.' },
+  { q: 'האם רואים את התשובות הנכונות?', a: 'כן. בסוף המבחן, מתחת לציון, מופיע החלק "התשובות וההסברים": לכל שאלה רואים מה עניתם, מה התשובה הנכונה ומה הכלל שמאחוריה.' },
   { q: 'אפשר לעשות את המבחן שוב?', a: 'כן, כמה פעמים שרוצים. בכל פעם נוצר מבחן חדש עם שאלות אחרות, ובלוח נשמרת התוצאה הטובה ביותר שלכם.' },
   { q: 'לאיזה גיל המבחן מתאים?', a: 'המבחן קשה ומיועד בעיקר לנוער ולמבוגרים. ילדים מכיתה ה׳ ומעלה יכולים לנסות, אבל רוב השאלות האחרונות קשות גם למבוגרים.' },
 ]
@@ -238,6 +259,7 @@ export default function IqTest() {
         </p>
         <p className="mt-3 text-sm text-slate-700">מבחן חשיבה להנאה ולאתגר. הציון אינו אבחון מקצועי.</p>
       </div>
+      <Review questions={questions} answers={answers} />
       <Leaderboard me={me} refresh={refresh} />
     </>}
 

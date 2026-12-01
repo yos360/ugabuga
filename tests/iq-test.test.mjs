@@ -13,6 +13,7 @@ test('every paper: thirty questions, one right option each, no repeated options,
       assert.ok(q.options.length >= 4 && q.options.length <= 7, `${q.kind}: ${q.options.length} options`)
       assert.equal(new Set(q.options.map(key)).size, q.options.length, `${q.kind} repeats an option`)
       assert.ok(q.answer >= 0 && q.answer < q.options.length)
+      assert.ok(typeof q.why === 'string' && q.why.length > 15 && !/undefined|NaN/.test(q.why), `${q.kind} has no explanation`)
     }
   }
 })
