@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { ANALOGIES, ODD_ONES } from '../src/data/iqWords.js'
 import { buildTest, scoreTest, rotate, mirror, OPERATORS, FUNCTIONS, NICK_ANIMALS, NICK_TRAITS, nickText, iqTitle } from '../src/utils/iqTest.js'
 
 const key = v => JSON.stringify(v)
@@ -57,6 +58,22 @@ test('the marked answers are really right', () => {
       assert.equal(q.data.facts.length, q.options.length - 1)
     }
   }
+})
+
+test('the hand-written word questions are well formed', () => {
+  for (const [level, a, b, c, answer, wrong, why] of ANALOGIES) {
+    const all = [answer, ...wrong.split('|')]
+    assert.ok(level >= 1 && level <= 5 && a && b && c && why.length > 10)
+    assert.equal(new Set(all).size, 5, `${a}: repeated option`)
+    assert.ok(!all.includes(a) && !all.includes(b) && !all.includes(c), `${a}: an option repeats the question`)
+  }
+  for (const [level, words, odd, why] of ODD_ONES) {
+    const list = words.split('|')
+    assert.ok(level >= 1 && level <= 5 && why.length > 10)
+    assert.equal(new Set(list).size, 5, words); assert.ok(odd >= 0 && odd < 5)
+  }
+  const kinds = new Set(buildTest('kinds').map(q => q.kind))
+  assert.equal(kinds.size, 13)
 })
 
 test('scoring: nothing right is 60, everything right is 160, harder questions weigh more', () => {

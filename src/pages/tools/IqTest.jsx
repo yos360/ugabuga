@@ -4,7 +4,7 @@ import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import { isLocalHost } from '../../utils/liveActivity'
-import { buildTest, scoreTest, iqTitle, randomNick, nickText, clock, TEST_SECONDS, KIND_NAMES } from '../../utils/iqTest'
+import { buildTest, scoreTest, iqTitle, randomNick, nickText, clock, TEST_SECONDS, KIND_NAMES, DOMAIN_NAMES, newSeed } from '../../utils/iqTest'
 
 // The hard IQ test (/iq-test): 30 generated questions, 20 minutes, a score of 60–160 and a leaderboard
 // (owner's request, 1.12.2026: very hard, with scores, so people want to beat whoever came before them).
@@ -54,6 +54,11 @@ function Stem({ q }) {
   </p>)}</div>
   if (q.kind === 'rotation') return <div className="text-center"><p className="mb-1 font-bold text-slate-700">הצורה המקורית</p><span className="inline-block"><Board cells={d.grid} side={d.side} px={120} /></span></div>
   if (q.kind === 'order') return <ul className="mx-auto w-fit space-y-1 text-right text-xl font-bold text-slate-900">{d.facts.map(f => <li key={f}>• {f}</li>)}</ul>
+  if (q.kind === 'numgrid') return <div dir="ltr" className="mx-auto grid w-fit grid-cols-3 gap-2">{d.rows.flat().map((v, i) => <Box key={i}>{v}</Box>)}<Box>?</Box></div>
+  if (q.kind === 'scales') return <div dir="ltr" className="mx-auto w-fit space-y-1 text-center text-2xl font-black text-slate-900">{d.lines.map(l => <p key={l}>{l}</p>)}<p className="rounded-xl bg-amber-100 px-3 py-1">{d.ask} = ?</p></div>
+  if (q.kind === 'shapeseq') return <div dir="ltr" className="flex flex-wrap items-center justify-center gap-2">{d.frames.map((f, i) => <Board key={i} cells={f} side={d.side} px={64} />)}<Missing px={64} /></div>
+  if (q.kind === 'analogy') return <p className="flex flex-wrap items-center justify-center gap-2 text-2xl font-black text-slate-900"><Box>{d.a}</Box><span>:</span><Box>{d.b}</Box><span className="px-2">=</span><Box>{d.c}</Box><span>:</span><Box>?</Box></p>
+  if (q.kind === 'oddone') return null
   return <div dir="ltr" className="mx-auto w-fit space-y-1 text-center text-2xl font-black text-slate-900">
     {d.examples.map(([show, out]) => <p key={show}>{show} {d.arrow ? '→' : '='} {out}</p>)}
     <p className="rounded-xl bg-amber-100 px-3 py-1">{d.ask} {d.arrow ? '→' : '='} ?</p>
@@ -62,7 +67,7 @@ function Stem({ q }) {
 function Option({ q, value }) {
   if (q.kind === 'matrix') return <Shape cell={value} px={70} />
   if (q.kind === 'grid') return <Board cells={bits(value, q.data.side)} side={q.data.side} px={70} />
-  if (q.kind === 'rotation') return <Board cells={value} side={q.data.side} px={78} />
+  if (q.kind === 'rotation' || q.kind === 'shapeseq') return <Board cells={value} side={q.data.side} px={78} />
   return <span className="px-3 text-2xl font-black">{value}</span>
 }
 
@@ -115,12 +120,30 @@ function Leaderboard({ me, refresh }) {
   </section>
 }
 
+// A square picture of the result, to save and share.
+function saveCertificate(result, name) {
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1080
+  const x = c.getContext('2d')
+  x.fillStyle = '#fff7d6'; x.fillRect(0, 0, 1080, 1080)
+  x.strokeStyle = '#0f172a'; x.lineWidth = 14; x.strokeRect(40, 40, 1000, 1000); x.lineWidth = 4; x.strokeRect(66, 66, 948, 948)
+  x.fillStyle = '#0f172a'; x.textAlign = 'center'; x.direction = 'rtl'
+  x.font = '900 64px Arial, sans-serif'; x.fillText('מבחן ה־IQ הקשה של עוגה בוגה', 540, 190)
+  x.font = '900 330px Arial, sans-serif'; x.fillText(String(result.iq), 540, 560)
+  x.font = '900 96px Arial, sans-serif'; x.fillText(iqTitle(result.iq), 540, 690)
+  x.font = '700 48px Arial, sans-serif'; x.fillText(`${result.correct} תשובות נכונות מתוך ${result.total} · זמן ${clock(result.seconds)}`, 540, 790)
+  if (name) x.fillText(name, 540, 860)
+  x.font = '700 40px Arial, sans-serif'; x.fillStyle = '#475569'
+  x.fillText(`${new Date().toLocaleDateString('he-IL')} · ugabuga.co.il/iq-test`, 540, 960)
+  c.toBlob(blob => { if (!blob) return; const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `iq-${result.iq}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000) }, 'image/png')
+}
+
 const FAQ = [
   { q: 'כמה שאלות יש במבחן וכמה זמן הוא נמשך?', a: '30 שאלות ב־20 דקות. עשר הראשונות קלות, עשר האמצעיות בינוניות ועשר האחרונות קשות מאוד: סדרות מספרים, מטריצות צורות, לוגיקה של לוחות, סיבוב צורות בדמיון, הסקה, פעולות סודיות וסדרות אותיות.' },
   { q: 'איך מחושב הציון?', a: 'שאלה קשה שווה יותר משאלה קלה. הציון נע בין 60 ל־160: מי שלא ענה נכון על אף שאלה מקבל 60, ומי שפתר את כל 30 השאלות מקבל 160. בשוויון ציונים מנצח מי שסיים מהר יותר.' },
   { q: 'האם זה מבחן IQ רשמי?', a: 'לא. זה מבחן חשיבה בסגנון מבחני IQ, להנאה ולאתגר. הציון אינו אבחון מקצועי ואינו מחליף מבחן שמעביר פסיכולוג. מבחן IQ רשמי נעשה רק אצל איש מקצוע.' },
   { q: 'איך נכנסים ללוח השיאים?', a: 'בסוף המבחן מקבלים כינוי מוגרל (למשל "ינשוף חכם 42") ולוחצים על "הכניסו אותי ללוח". לא מקלידים שם ולא נשמר שום פרט אישי. יש לוח יומי, לוח שבועי ולוח של כל הזמנים.' },
   { q: 'האם רואים את התשובות הנכונות?', a: 'כן. בסוף המבחן, מתחת לציון, מופיע החלק "התשובות וההסברים": לכל שאלה רואים מה עניתם, מה התשובה הנכונה ומה הכלל שמאחוריה.' },
+  { q: 'איך מאתגרים חבר?', a: 'בסוף המבחן לוחצים על "אתגרו חברים בוואטסאפ". החבר מקבל קישור למבחן עם אותן 30 שאלות בדיוק ורואה את הציון שלכם, כך שההשוואה הוגנת. מבחן אתגר לא נכנס ללוח השיאים.' },
   { q: 'אפשר לעשות את המבחן שוב?', a: 'כן, כמה פעמים שרוצים. בכל פעם נוצר מבחן חדש עם שאלות אחרות, ובלוח נשמרת התוצאה הטובה ביותר שלכם.' },
   { q: 'לאיזה גיל המבחן מתאים?', a: 'המבחן קשה ומיועד בעיקר לנוער ולמבוגרים. ילדים מכיתה ה׳ ומעלה יכולים לנסות, אבל רוב השאלות האחרונות קשות גם למבוגרים.' },
 ]
@@ -137,10 +160,17 @@ export default function IqTest() {
   const [refresh, setRefresh] = useState(0)
   const [me, setMe] = useState(null)
   const [best, setBest] = useState(null)
+  const [challenge, setChallenge] = useState(null) // a friend's link: the same paper and the friend's score
+  const [seed, setSeed] = useState('')
+  const [ranked, setRanked] = useState(true)
   const started = useRef(0)
   const top = useRef(null)
 
-  useEffect(() => { const s = readStore(); if (s.id) setMe(s.id); if (s.best) setBest(s.best); if (s.nick) setNick(s.nick) }, [])
+  useEffect(() => {
+    const s = readStore(); if (s.id) setMe(s.id); if (s.best) setBest(s.best); if (s.nick) setNick(s.nick)
+    const p = new URLSearchParams(location.search), c = p.get('c') || '', n = Number(p.get('s'))
+    if (/^[a-z0-9]{6,16}$/.test(c)) setChallenge({ seed: c, score: n >= 60 && n <= 160 ? Math.round(n) : null })
+  }, [])
 
   const finish = given => {
     const seconds = Math.max(1, Math.min(TEST_SECONDS, Math.round((Date.now() - started.current) / 1000)))
@@ -165,8 +195,11 @@ export default function IqTest() {
     return () => clearInterval(t)
   }, [phase])
 
-  const start = () => {
-    const qs = buildTest(`${Date.now()}-${Math.random()}`)
+  // A paper opened from a friend's link is the same paper the friend got, so it stays off the leaderboard.
+  const start = fromFriend => {
+    const mine = typeof fromFriend === 'string' ? fromFriend : newSeed()
+    setSeed(mine); setRanked(typeof fromFriend !== 'string')
+    const qs = buildTest(mine)
     setQuestions(qs); setAnswers(qs.map(() => null)); setAt(0); setLeft(TEST_SECONDS); setResult(null)
     started.current = Date.now(); setPhase('run')
     top.current?.scrollIntoView({ block: 'start' })
@@ -187,7 +220,7 @@ export default function IqTest() {
   }
 
   const q = questions[at]
-  const share = result ? `https://wa.me/?text=${encodeURIComponent(`קיבלתי ${result.iq} במבחן ה־IQ הקשה של עוגה בוגה 🧠\nמצליחים לעקוף אותי?\nhttps://ugabuga.co.il/iq-test?utm_source=whatsapp&utm_medium=share&utm_campaign=iq-test`)}` : ''
+  const share = result ? `https://wa.me/?text=${encodeURIComponent(`קיבלתי ${result.iq} במבחן ה־IQ הקשה של עוגה בוגה 🧠\nנראה אתכם עוקפים אותי באותו מבחן בדיוק:\nhttps://ugabuga.co.il/iq-test?c=${seed}&s=${result.iq}`)}` : ''
 
   return <div className="mx-auto max-w-3xl px-4 py-8" dir="rtl" ref={top}>
     <SEO title="מבחן IQ חינם בעברית — מבחן איי קיו קשה עם ציון ולוח שיאים" description="מבחן IQ קשה במיוחד, בחינם ובעברית: 30 שאלות חשיבה ב־20 דקות, ציון מ־60 עד 160 ולוח שיאים יומי, שבועי וכללי. בכל ניסיון מבחן חדש. בלי הרשמה." path="/iq-test" structuredData={faqSchema(FAQ)} />
@@ -197,6 +230,7 @@ export default function IqTest() {
       <h1 className="mb-2 text-center text-4xl font-black">🧠 מבחן IQ קשה במיוחד</h1>
       <p className="mb-6 text-center text-lg text-[var(--muted-foreground)]">30 שאלות. 20 דקות. רוב האנשים לא עוברים את 110. ואתם?</p>
       <div className="mx-auto max-w-xl rounded-3xl border-2 border-slate-800 bg-[var(--postit)] p-5 text-slate-900 sketch-shadow">
+        {challenge && <p className="mb-4 rounded-xl border-2 border-slate-800 bg-white px-3 py-3 text-center text-lg font-black">🥊 חבר אתגר אתכם!{challenge.score ? ` הוא קיבל ${challenge.score}.` : ''} תקבלו בדיוק את אותן 30 שאלות. מצליחים לעקוף?</p>}
         <ul className="space-y-2 text-lg font-bold">
           <li>⏱️ 20 דקות לכל המבחן, השעון לא עוצר</li>
           <li>📈 10 שאלות קלות, 10 בינוניות ו־10 שרק מעטים פותרים</li>
@@ -205,7 +239,7 @@ export default function IqTest() {
           <li>🏆 בסוף נכנסים ללוח השיאים עם כינוי מוגרל</li>
         </ul>
         {best && <p className="mt-4 rounded-xl bg-white px-3 py-2 text-center font-black">השיא שלכם: {best.iq} · {clock(best.seconds)}. מוכנים לשבור אותו?</p>}
-        <button type="button" onClick={start} className="mt-5 w-full rounded-2xl border-2 border-slate-800 bg-slate-900 px-6 py-4 text-2xl font-black text-white">מתחילים את המבחן ←</button>
+        <button type="button" onClick={() => start(challenge?.seed)} className="mt-5 w-full rounded-2xl border-2 border-slate-800 bg-slate-900 px-6 py-4 text-2xl font-black text-white">מתחילים את המבחן ←</button>
         <p className="mt-3 text-center text-sm text-slate-700">מבחן חשיבה להנאה ולאתגר. הציון אינו אבחון מקצועי.</p>
       </div>
       <Leaderboard me={me} refresh={refresh} />
@@ -237,9 +271,15 @@ export default function IqTest() {
         <p className="text-7xl font-black">{result.iq}</p>
         <p className="mt-1 text-2xl font-black">{iqTitle(result.iq)}</p>
         <p className="mt-2 text-lg font-bold">{result.correct} תשובות נכונות מתוך {result.total} · זמן {clock(result.seconds)}</p>
-        <ul className="mx-auto mt-4 grid max-w-md grid-cols-2 gap-2 text-sm font-bold">{Object.entries(result.kinds).map(([k, v]) => <li key={k} className="rounded-lg bg-white px-2 py-1">{KIND_NAMES[k]}: {v.right}/{v.total}</li>)}</ul>
+        <div className="mx-auto mt-4 max-w-md space-y-2 text-right">{Object.keys(DOMAIN_NAMES).filter(k => result.domains[k]).map(k => {
+          const pct = Math.round(result.domains[k].got * 100 / result.domains[k].all)
+          return <div key={k}><p className="flex justify-between text-sm font-bold"><span>{DOMAIN_NAMES[k]}</span><span>{pct}%</span></p><div className="h-3 overflow-hidden rounded-full border border-slate-800 bg-white"><div className="h-full bg-slate-900" style={{ width: `${pct}%` }} /></div></div>
+        })}</div>
 
-        {!saved || saved === 'saving' ? <div className="mt-5 rounded-2xl border-2 border-slate-800 bg-white p-4">
+        {!ranked ? <div className="mt-5 rounded-2xl border-2 border-slate-800 bg-white p-4 font-bold">
+          {challenge?.score ? <p className="text-xl font-black">{result.iq > challenge.score ? `ניצחתם! ${result.iq} מול ${challenge.score} 🏆` : result.iq === challenge.score ? `תיקו: ${result.iq} מול ${challenge.score}` : `הפעם החבר ניצח: ${challenge.score} מול ${result.iq}`}</p> : <p className="text-xl font-black">סיימתם את מבחן האתגר</p>}
+          <p className="mt-1 text-sm">מבחן אתגר הוא אותו מבחן שהחבר קיבל, ולכן הוא לא נכנס ללוח השיאים. עשו מבחן חדש כדי להיכנס ללוח.</p>
+        </div> : !saved || saved === 'saving' ? <div className="mt-5 rounded-2xl border-2 border-slate-800 bg-white p-4">
           <p className="font-bold">הכינוי שלכם בלוח השיאים:</p>
           <p className="mt-1 text-2xl font-black">{nickText(nick)}</p>
           <p className="mt-3 flex flex-wrap justify-center gap-2">
@@ -249,6 +289,7 @@ export default function IqTest() {
         </div> : saved === 'error' ? <p className="mt-5 rounded-xl bg-white px-3 py-2 font-bold">לא הצלחנו לשמור את התוצאה כרגע. נסו שוב בעוד רגע.</p>
           : <div className="mt-5 rounded-2xl border-2 border-slate-800 bg-white p-4 font-bold">
             {saved.me ? <p className="text-xl font-black">אתם במקום {saved.me.pos} מתוך {saved.total} 🎉</p> : <p>התוצאה נשמרה.</p>}
+            {saved.me && saved.total > 4 && <p className="mt-1">עקפתם {Math.round((saved.total - saved.me.pos) * 100 / (saved.total - 1))}% מהנבחנים.</p>}
             {saved.me && saved.me.score > result.iq && <p className="mt-1 text-sm">בלוח נשאר השיא הקודם שלכם ({saved.me.score}), כי הוא גבוה יותר.</p>}
             {saved.next && <p className="mt-2">מעליכם: <b>{saved.next.nick}</b> עם {saved.next.score}. {saved.next.score > (saved.me?.score || 0) ? `חסרות לכם ${saved.next.score - saved.me.score} נקודות כדי לעקוף.` : 'אותו ציון, רק מהר יותר. סיימו מהר יותר ותעקפו.'}</p>}
             {saved.me?.pos === 1 && <p className="mt-2">אתם בראש הלוח. עכשיו כולם רודפים אחריכם.</p>}
@@ -256,7 +297,8 @@ export default function IqTest() {
 
         <p className="mt-5 flex flex-wrap justify-center gap-2">
           <a href="#iq-review-h" className="rounded-xl border-2 border-slate-800 bg-amber-300 px-5 py-3 text-lg font-black text-slate-900">📖 איפה טעיתי?</a>
-          <button type="button" onClick={start} className="rounded-xl border-2 border-slate-800 bg-white px-5 py-3 text-lg font-black">🔁 מבחן חדש</button>
+          <button type="button" onClick={() => start()} className="rounded-xl border-2 border-slate-800 bg-white px-5 py-3 text-lg font-black">🔁 מבחן חדש</button>
+          <button type="button" onClick={() => saveCertificate(result, saved?.me ? nickText(nick) : '')} className="rounded-xl border-2 border-slate-800 bg-white px-5 py-3 text-lg font-black">🏅 תעודה להורדה</button>
           <a href={share} target="_blank" rel="noopener noreferrer" className="rounded-xl border-2 border-slate-800 bg-green-600 px-5 py-3 text-lg font-black text-white">אתגרו חברים בוואטסאפ</a>
         </p>
         <p className="mt-3 text-sm text-slate-700">מבחן חשיבה להנאה ולאתגר. הציון אינו אבחון מקצועי.</p>
@@ -268,7 +310,7 @@ export default function IqTest() {
     {phase !== 'run' && <>
       <p className="mt-8 text-center"><Link to="/online-games/buga-iq" className="underline">בוגה IQ: 500 אתגרי מוח</Link> · <Link to="/tools/riddles" className="underline">חידות</Link></p>
       <div className="mt-10"><SeoBody paragraphs={[
-        'מבחן ה־IQ של עוגה בוגה הוא מבחן חשיבה קשה בעברית, בחינם ובלי הרשמה. יש בו 30 שאלות משמונה סוגים: סדרות מספרים, מטריצות צורות כמו במבחני רייבן, לוגיקה של לוחות, סיבוב צורות בדמיון, הסקה וסדר, פעולות סודיות, מכונות מספרים וסדרות אותיות.',
+        'מבחן ה־IQ של עוגה בוגה הוא מבחן חשיבה קשה בעברית, בחינם ובלי הרשמה. יש בו 30 שאלות מ־13 סוגים בארבעה תחומים: חשיבה כמותית (סדרות, טבלאות מספרים, פעולות סודיות), תפיסה חזותית (מטריצות צורות כמו במבחני רייבן, סיבוב צורות, סדרות לוחות), היגיון וסדר, וחשיבה מילולית (יחסי מילים ויוצא דופן). בסוף מקבלים ציון, פרופיל יכולות בארבעת התחומים, הסבר לכל שאלה ותעודה להורדה.',
         'בכל ניסיון המבחן נבנה מחדש, כך שאי אפשר ללמוד את התשובות בעל פה. השאלות הראשונות קלות יחסית, והאחרונות קשות גם למבוגרים. הציון נע בין 60 ל־160, ובלוח השיאים רואים מי הגיע הכי גבוה היום, השבוע ובכל הזמנים.',
         'חשוב לדעת: זה מבחן להנאה ולאתגר. הוא לא מחליף מבחן IQ רשמי שמעביר פסיכולוג, והציון אינו אבחון.',
       ]} faq={FAQ} /></div>

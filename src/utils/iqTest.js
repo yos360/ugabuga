@@ -3,6 +3,7 @@
 // rotation, ordering logic, hidden operators, hidden functions and letter series. Pure logic, tested in
 // tests/iq-test.test.mjs: every question has exactly one right option and no repeated options.
 import { seeded } from './vocabQuiz.js'
+import { ANALOGIES, ODD_ONES } from '../data/iqWords.js'
 
 export const TEST_SECONDS = 20 * 60
 export const LETTERS = 'אבגדהוזחטיכלמנסעפצקרשת'
@@ -174,13 +175,79 @@ function lettersQ(rng, level) {
   }
 }
 
+// ── 9. Number grid: in every row the third number is made from the first two ──
+export const GRID_NUM = [[(a, b) => a + b, 'א + ב'], [(a, b) => a * b, 'א × ב'], [(a, b) => 2 * (a + b), '(א + ב) × 2'], [(a, b) => a * b - (a + b), 'א × ב − (א + ב)'], [(a, b) => a * a - b, 'א × א − ב'], [(a, b) => a * b + a, 'א × ב + א'], [(a, b) => a * a + b * b, 'א × א + ב × ב']]
+function numgridQ(rng, level) {
+  const pool = level <= 2 ? [0, 1, 2] : [3, 4, 5, 6]
+  for (;;) {
+    const [f, text] = GRID_NUM[pick(rng, pool)]
+    const rows = [0, 1, 2].map(() => [ri(rng, 2, 9), ri(rng, 2, 9)])
+    if (new Set(rows.map(key)).size < 3) continue
+    const [a, b] = rows[2], answer = f(a, b)
+    const fits = GRID_NUM.filter(([g]) => rows.slice(0, 2).every(r => g(...r) === f(...r)))
+    if (answer <= 0 || rows.some(r => f(...r) <= 0) || fits.some(([g]) => g(a, b) !== answer)) continue
+    return {
+      kind: 'numgrid', prompt: 'בכל שורה, המספר השלישי מחושב משני המספרים שלפניו, תמיד באותו חישוב. מה המספר החסר?',
+      data: { rows: rows.map((r, i) => (i < 2 ? [...r, f(...r)] : r)) }, why: `בכל שורה (א הוא המספר הראשון, ב השני): ${text}. לכן ${a} ו־${b} נותנים ${answer}.`,
+      ...withOptions(rng, answer, shuffle(rng, GRID_NUM.map(([g]) => g(a, b)).filter(v => v > 0))),
+    }
+  }
+}
+
+// ── 10. Shapes that stand for numbers ──
+function scalesQ(rng, level) {
+  const [A, B, C] = shuffle(rng, [2, 3, 4, 5, 6, 7, 8, 9, 11, 12]).slice(0, 3)
+  let lines, ask, answer, why
+  if (level <= 2) { lines = [`▲ + ▲ = ${2 * A}`, `▲ + ● = ${A + B}`]; ask = '●'; answer = B; why = `שני משולשים שווים ${2 * A}, לכן ▲ = ${A}. מכאן ● = ${A + B} − ${A} = ${B}.` }
+  else if (level <= 4) { lines = [`▲ + ● = ${A + B}`, `▲ + ▲ + ● = ${2 * A + B}`, `● + ■ = ${B + C}`]; ask = '■'; answer = C; why = `ההבדל בין שתי השורות הראשונות הוא משולש אחד, לכן ▲ = ${A}. מכאן ● = ${B}, ו־■ = ${B + C} − ${B} = ${C}.` }
+  else { lines = [`▲ + ● = ${A + B}`, `● + ■ = ${B + C}`, `▲ + ■ = ${A + C}`]; ask = '▲ + ● + ■'; answer = A + B + C; why = `מחברים את שלוש השורות: כל צורה מופיעה פעמיים, והסכום הוא ${2 * (A + B + C)}. חצי מזה: ${A + B + C}.` }
+  return { kind: 'scales', prompt: 'כל צורה שווה מספר קבוע. מה שווה השורה האחרונה?', data: { lines, ask }, why, ...withOptions(rng, answer, shuffle(rng, [A, B, C, A + B, B + C, A + C, answer + 1, answer - 1, answer + 2])) }
+}
+
+// ── 11. Picture series: black squares travel along the board, each at its own pace ──
+function shapeseqQ(rng, level) {
+  const side = level <= 2 ? 3 : 4, n = side * side, dots = level === 1 ? 1 : level <= 3 ? 2 : 3
+  for (;;) {
+    const start = shuffle(rng, Array.from({ length: n }, (_, i) => i)).slice(0, dots)
+    const steps = start.map((_, d) => (d % 2 ? -1 : 1) * ri(rng, 1, level <= 2 ? 2 : 3))
+    if (new Set(steps).size < dots) continue
+    const frame = k => { const g = Array(n).fill(0); start.forEach((p, d) => { g[(((p + k * steps[d]) % n) + n) % n] = 1 }); return g }
+    const frames = [0, 1, 2, 3, 4].map(frame)
+    if (frames.some(f => f.reduce((x, y) => x + y, 0) < dots)) continue
+    const answer = frames.pop(), wrongs = [frames[3]]
+    for (let i = 0; i < 14; i++) {
+      const m = [...answer], on = pick(rng, m.map((v, k) => (v ? k : -1)).filter(k => k >= 0)), off = pick(rng, m.map((v, k) => (v ? -1 : k)).filter(k => k >= 0))
+      m[on] = 0; m[off] = 1; wrongs.push(m)
+    }
+    const pace = x => `${Math.abs(x) === 1 ? 'משבצת אחת' : Math.abs(x) + ' משבצות'} ${x > 0 ? 'קדימה' : 'אחורה'}`
+    const why = 'סופרים את המשבצות בסדר קריאה: משמאל לימין, שורה אחרי שורה, ובסוף הלוח חוזרים להתחלה. ' + (dots === 1 ? `המשבצת השחורה זזה ${pace(steps[0])} בכל צעד.` : `כל משבצת שחורה זזה בקצב משלה: ${steps.map(pace).join(', ')}.`)
+    return { kind: 'shapeseq', prompt: 'הלוחות מסודרים בסדרה, משמאל לימין. איזה לוח בא אחריהם?', data: { side, frames }, why, ...withOptions(rng, answer, [wrongs[0], ...shuffle(rng, wrongs.slice(1))]) }
+  }
+}
+
+// ── 12. Word analogies and 13. odd one out (hand-written, src/data/iqWords.js) ──
+const nearest = (list, level) => { const levels = [...new Set(list.map(x => x[0]))]; const best = levels.reduce((a, b) => (Math.abs(b - level) < Math.abs(a - level) ? b : a)); return list.filter(x => x[0] === best) }
+function analogyQ(rng, level) {
+  const [, a, b, c, answer, wrong, why] = pick(rng, nearest(ANALOGIES, level))
+  return { kind: 'analogy', prompt: 'איזו מילה משלימה את היחס?', data: { a, b, c }, why, ...withOptions(rng, answer, wrong.split('|')) }
+}
+function oddQ(rng, level) {
+  const [, words, odd, why] = pick(rng, nearest(ODD_ONES, level))
+  const list = words.split('|'), options = shuffle(rng, list)
+  return { kind: 'oddone', prompt: 'איזו מילה יוצאת דופן?', data: {}, why, options, answer: options.indexOf(list[odd]) }
+}
+
 const MAKERS = {
   series: seriesQ, matrix: matrixQ, grid: gridQ, rotation: rotationQ, order: orderQ, letters: lettersQ,
+  numgrid: numgridQ, scales: scalesQ, shapeseq: shapeseqQ, analogy: analogyQ, oddone: oddQ,
   operator: (rng, level) => hiddenQ(rng, level, OPERATORS, true), function: (rng, level) => hiddenQ(rng, level, FUNCTIONS, false),
 }
-export const KIND_NAMES = { series: 'סדרות מספרים', matrix: 'מטריצות צורות', grid: 'לוגיקה של לוחות', rotation: 'סיבוב בדמיון', order: 'הסקה וסדר', operator: 'פעולה סודית', function: 'מכונת מספרים', letters: 'סדרות אותיות' }
+export const KIND_NAMES = { series: 'סדרות מספרים', matrix: 'מטריצות צורות', grid: 'לוגיקה של לוחות', rotation: 'סיבוב בדמיון', order: 'הסקה וסדר', operator: 'פעולה סודית', function: 'מכונת מספרים', letters: 'סדרות אותיות', numgrid: 'טבלת מספרים', scales: 'צורות ומספרים', shapeseq: 'סדרת לוחות', analogy: 'יחסי מילים', oddone: 'יוצא דופן' }
+// Four abilities for the profile shown with the result.
+export const KIND_DOMAIN = { series: 'numbers', operator: 'numbers', function: 'numbers', numgrid: 'numbers', scales: 'numbers', matrix: 'visual', rotation: 'visual', shapeseq: 'visual', grid: 'logic', order: 'logic', letters: 'logic', analogy: 'words', oddone: 'words' }
+export const DOMAIN_NAMES = { numbers: 'חשיבה כמותית', visual: 'תפיסה חזותית', logic: 'היגיון וסדר', words: 'חשיבה מילולית' }
 // Thirty questions, like the well-known online tests: ten easy (1), ten medium (2–3), ten very hard (4–5).
-const PLAN = { series: [1, 1, 2, 3, 4, 5], matrix: [1, 1, 2, 4, 5], grid: [1, 2, 4, 5], rotation: [1, 3, 4, 5], order: [1, 2, 3], operator: [1, 3, 5], function: [1, 2, 4], letters: [1, 3] }
+const PLAN = { series: [1, 3, 5], matrix: [1, 2, 4, 5], grid: [2, 4, 5], rotation: [1, 3, 4], order: [1], operator: [3, 5], function: [1], letters: [1], numgrid: [2, 4], scales: [1, 3], shapeseq: [1, 2, 4], analogy: [1, 2, 4], oddone: [1, 3] }
 
 export function buildTest(seed) {
   const rng = seeded(`iq|${seed}`)
@@ -197,14 +264,15 @@ export function buildTest(seed) {
 // Points 0–100 → score 60–160.
 export function scoreTest(questions, answers) {
   let got = 0, all = 0, correct = 0
-  const kinds = {}
+  const kinds = {}, domains = {}
   questions.forEach((q, i) => {
     const ok = answers[i] === q.answer
     all += q.level + 1; if (ok) { got += q.level + 1; correct++ }
     const k = kinds[q.kind] || (kinds[q.kind] = { right: 0, total: 0 }); k.total++; if (ok) k.right++
+    const d = domains[KIND_DOMAIN[q.kind]] || (domains[KIND_DOMAIN[q.kind]] = { got: 0, all: 0 }); d.all += q.level + 1; if (ok) d.got += q.level + 1
   })
   const points = all ? Math.round(got * 100 / all) : 0
-  return { correct, total: questions.length, points, iq: 60 + points, kinds }
+  return { correct, total: questions.length, points, iq: 60 + points, kinds, domains }
 }
 export const iqTitle = iq => (iq >= 150 ? 'אגדה' : iq >= 135 ? 'גאון' : iq >= 120 ? 'מבריק' : iq >= 105 ? 'חד כתער' : iq >= 90 ? 'בדרך הנכונה' : 'מתחמם')
 
@@ -214,4 +282,5 @@ export const NICK_ANIMALS = ['ינשוף', 'שועל', 'דולפין', 'נמר',
 export const NICK_TRAITS = ['חכם', 'נועז', 'זריז', 'שקט', 'חד', 'מהיר', 'אמיץ', 'ערמומי', 'סקרן', 'נבון', 'שנון', 'רגוע', 'עקשן', 'זוהר', 'נחוש', 'קליל', 'מסתורי', 'ממוקד', 'חרוץ', 'מבריק', 'ערני', 'יצירתי', 'צנוע', 'שובב']
 export const randomNick = (rand = Math.random) => ({ a: Math.floor(rand() * NICK_ANIMALS.length), b: Math.floor(rand() * NICK_TRAITS.length), n: 10 + Math.floor(rand() * 90) })
 export const nickText = ({ a, b, n }) => `${NICK_ANIMALS[a]} ${NICK_TRAITS[b]} ${n}`
+export const newSeed = (rand = Math.random) => Array.from({ length: 10 }, () => 'abcdefghijkmnpqrstuvwxyz23456789'[Math.floor(rand() * 32)]).join('')
 export const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
