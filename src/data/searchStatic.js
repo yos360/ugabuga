@@ -5245,6 +5245,7 @@ const PAGES = [
   { to: '/printables/classroom-signs', title: 'שלטי מקצועות לכיתה וללוח מערכת', emoji: '🏫', kind: 'printable', desc: 'שלט לכל מקצוע, 2 או 3 בדף, עם ניקוד או בלי.', keys: 'שלטים לכיתה שלטי מקצועות לוח מערכת שלטים ללוח מערכת קישוט כיתה ימות השבוע הפסקה אומנות מקצועות' },
   { to: '/printables/class-schedule', title: 'מערכת שעות להדפסה', emoji: '🗓️', kind: 'printable', desc: 'מערכת שעות ריקה או עם שם וכיתה.', keys: 'מערכת שעות בית ספר שיעורים' },
   { to: '/printables/calendar-2027', title: 'לוח שנה 2027 להדפסה', emoji: '📅', kind: 'printable', desc: 'עברי ולועזי עם חגים וימי ההולדת של המשפחה.', keys: 'לוח שנה 2027 לוח שנה עברי חגים תאריך עברי ימי הולדת יומן' },
+  { to: '/tools/vocab-quiz-maker', title: 'מחולל מבחן אוצר מילים באנגלית', emoji: '🔤', kind: 'tool', desc: 'התאמת מילים להגדרות, עם ניקוד ומפתח תשובות.', keys: 'מבחן אוצר מילים אנגלית vocabulary quiz band רשימת מילים התאמה הגדרות מבחן באנגלית מורה' },
   { to: '/printables/calendar-2028', title: 'לוח שנה 2028 להדפסה', emoji: '🗓️', kind: 'printable', desc: 'עברי ולועזי עם חגים וימי ההולדת של המשפחה.', keys: 'לוח שנה 2028 לוח שנה עברי חגים תאריך עברי ימי הולדת' },
   { to: '/printables/calendar-5787', title: 'לוח שנה תשפ״ז', emoji: '🎒', kind: 'printable', desc: 'שנת הלימודים עם כל החגים.', keys: 'לוח שנה תשפז תשפ"ז שנת לימודים 2026 חגים' },
   { to: '/printables/clock-worksheets', title: 'דפי עבודה בשעון', emoji: '🕒', kind: 'printable', desc: 'מה השעה וציירו מחוגים, עם פתרונות.', keys: 'שעון קריאת שעון מחוגים מה השעה דפי עבודה' },
