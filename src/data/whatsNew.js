@@ -1,6 +1,7 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-01', emoji: '📝', title: 'מבחן בהבנת הנקרא לכיתה ה׳ עם מחוון', blurb: 'שלושה מבחנים מוכנים להדפסה — סיפור, קטע מידע, שיר וטור דעה. בכל מבחן 12 שאלות ו־100 נקודות, ומחוון למורה עם תשובה מלאה ותשובה חלקית לכל שאלה.', to: '/learn/reading/test-grade-5', kind: 'learn' },
   { date: '2026-12-01', emoji: '🕎', title: 'סיפורי חנוכה בניקוד לכיתה א׳', blurb: 'שישה סיפורים קצרים בקמץ, פתח, שווא, חיריק וחולם, וארבע שאלות הבנה אחרי כל סיפור — כל עמוד הוא דף עבודה להדפסה.', to: '/booklets/hanukkah-nikud-stories-grade-1', kind: 'print' },
   { date: '2026-12-01', emoji: '🔤', title: 'מחולל מבחן אוצר מילים באנגלית', blurb: 'מבחן התאמה כמו ברשימות המילים: 6 מילים ו-3 הגדרות בכל קבוצה, ניקוד מוכן, שלוש גרסאות ודף תשובות. מרשימות המילים לפי כיתה או מהרשימה של המורה.', to: '/tools/vocab-quiz-maker', kind: 'learn' },
   { date: '2026-12-01', emoji: '🗓️', title: 'כל ימי ההולדת של המשפחה בלוח שנה אחד', blurb: 'מוסיפים פעם אחת את ימי ההולדת של המשפחה והחברים, והם מודפסים בלוח 2027 ובלוח 2028. אפשר להעביר אותם ליומן בטלפון ולייבא מיומן גוגל.', to: '/printables/calendar-2027', kind: 'print' },
