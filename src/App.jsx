@@ -334,6 +334,7 @@ const TutoringPlan = lazy(() => import('./pages/tutoring/TutoringPlan'))
 const TutoringSkill = lazy(() => import('./pages/tutoring/TutoringSkill'))
 const EnglishGradesHub = lazy(() => import('./learn/englishGrades/EnglishGradePages').then(m => ({ default: m.EnglishGradesHub })))
 const EnglishGradePage = lazy(() => import('./learn/englishGrades/EnglishGradePages').then(m => ({ default: m.EnglishGradePage })))
+const IqTest = lazy(() => import('./pages/tools/IqTest'))
 const VocabQuizMaker = lazy(() => import('./pages/tools/VocabQuizMaker'))
 const VocabGrade = lazy(() => import('./learn/englishVocab/EnglishVocabPages').then(m => ({ default: m.VocabGrade })))
 const VocabUnit = lazy(() => import('./learn/englishVocab/EnglishVocabPages').then(m => ({ default: m.VocabUnit })))
@@ -1626,6 +1627,7 @@ export default function App() {
               <Route path="/tools/word-search-maker" element={<WordSearchMaker />} />
               <Route path="/tools/crossword-maker" element={<CrosswordMaker />} />
               <Route path="/tools/vocab-quiz-maker" element={<VocabQuizMaker />} />
+              <Route path="/iq-test" element={<IqTest />} />
               <Route path="/tools/nikud-keyboard" element={<NikudKeyboard />} />
               <Route path="/tools/nakdan" element={<Nakdan />} />
               <Route path="/hebrew-calendar" element={<HebrewCalendarPage />} />

@@ -1,0 +1,197 @@
+// The hard IQ-style test (/iq-test). Every attempt is generated from a seed, so two visitors never get the same
+// paper and answers cannot be copied: number series, shape matrices, grid logic (XOR and friends), mental
+// rotation, ordering logic, hidden operators, hidden functions and letter series. Pure logic, tested in
+// tests/iq-test.test.mjs: every question has exactly one right option and no repeated options.
+import { seeded } from './vocabQuiz.js'
+
+export const TEST_SECONDS = 20 * 60
+export const LETTERS = 'אבגדהוזחטיכלמנסעפצקרשת'
+
+const ri = (rng, a, b) => a + Math.floor(rng() * (b - a + 1))
+const pick = (rng, list) => list[Math.floor(rng() * list.length)]
+const shuffle = (rng, list) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a }
+const key = v => (typeof v === 'object' ? JSON.stringify(v) : String(v))
+
+// Puts the right answer among wrong ones (no repeats) and shuffles; numbers get near misses when short.
+function withOptions(rng, answer, wrongs, n = 6) {
+  const seen = new Set([key(answer)]), out = []
+  for (const w of wrongs) { if (out.length >= n - 1) break; if (!seen.has(key(w))) { seen.add(key(w)); out.push(w) } }
+  for (let d = 1; out.length < n - 1 && typeof answer === 'number' && d < 60; d++) for (const w of [answer + d, answer - d]) {
+    if (out.length < n - 1 && !seen.has(key(w))) { seen.add(key(w)); out.push(w) }
+  }
+  const options = shuffle(rng, [answer, ...out])
+  return { options, answer: options.findIndex(o => key(o) === key(answer)) }
+}
+
+// ── 1. Number series ──
+function seriesTerms(rng, level) {
+  const t = []
+  if (level === 1) { let a = ri(rng, 2, 15); const s = [ri(rng, 2, 6), ri(rng, 7, 12)]; for (let i = 0; i < 8; i++) { t.push(a); a += s[i % 2] } }
+  else if (level === 2) {
+    if (rng() < 0.5) { let a = ri(rng, 1, 9), d = ri(rng, 2, 5); const dd = ri(rng, 2, 4); for (let i = 0; i < 7; i++) { t.push(a); a += d; d += dd } }
+    else { let a = ri(rng, 1, 4); const c = ri(rng, 1, 3); for (let i = 0; i < 7; i++) { t.push(a); a = a * 2 + c } }
+  } else if (level === 3) {
+    if (rng() < 0.5) { let a = ri(rng, 3, 20), b = ri(rng, 2, 5); const p = ri(rng, 3, 9); for (let i = 0; i < 9; i++) { if (i % 2 === 0) { t.push(a); a += p } else { t.push(b); b *= 2 } } }
+    else { let a = ri(rng, 1, 5), b = ri(rng, 2, 7); for (let i = 0; i < 8; i++) { t.push(a); [a, b] = [b, a + b] } }
+  } else if (level === 4) {
+    const kind = ri(rng, 0, 2)
+    if (kind === 0) { let a = ri(rng, 3, 7); const k = ri(rng, 1, 5); for (let i = 0; i < 8; i++) { t.push(a); a = i % 2 === 0 ? a * 2 : a - k } }
+    else if (kind === 1) { const c = ri(rng, 2, 6); for (let n = 1; n <= 8; n++) t.push(n * n + (n % 2 ? -c : c)) }
+    else { let a = ri(rng, 1, 9), d = ri(rng, 1, 3); for (let i = 0; i < 8; i++) { t.push(a); a += d; d *= 2 } }
+  } else {
+    const kind = ri(rng, 0, 3)
+    if (kind === 0) { let a = ri(rng, 1, 3), b = ri(rng, 1, 4), c = ri(rng, 2, 5); for (let i = 0; i < 8; i++) { t.push(a); [a, b, c] = [b, c, a + b + c] } }
+    else if (kind === 1) { const c = ri(rng, 1, 9); for (let n = 1; n <= 7; n++) t.push(n * n * n - n + c) }
+    else if (kind === 2) { let a = ri(rng, 1, 9); for (const p of [2, 3, 5, 7, 11, 13, 17, 19]) { t.push(a); a += p } }
+    else { let a = ri(rng, 1, 2); const c = ri(rng, 1, 2); for (let n = 2; n <= 8; n++) { t.push(a); a = a * n + c } }
+  }
+  return t
+}
+function seriesQ(rng, level) {
+  const t = seriesTerms(rng, level), answer = t[t.length - 1], shown = t.slice(0, -1)
+  const last = shown[shown.length - 1], prev = shown[shown.length - 2]
+  const wrongs = shuffle(rng, [last + (last - prev), answer + (last - prev), answer - 1, answer + 1, answer + 2, answer - 2, last * 2, answer + 10, answer - 10, last + 1])
+  return { kind: 'series', prompt: 'מה המספר הבא בסדרה?', data: { terms: shown }, ...withOptions(rng, answer, wrongs) }
+}
+
+// ── 2. Shape matrix (3×3, the last cell is missing) ──
+// Each cell: shape, fill, count, size. Every attribute follows its own rule along the rows.
+function matrixQ(rng, level) {
+  const latin = [1, 2, 3, 3, 4][level - 1], rowConst = [1, 0, 0, 1, 0][level - 1]
+  const attrs = shuffle(rng, ['shape', 'fill', 'count', 'size'])
+  const values = { shape: shuffle(rng, [0, 1, 2, 3, 4]).slice(0, 3), fill: shuffle(rng, [0, 1, 2]), count: shuffle(rng, [1, 2, 3]), size: shuffle(rng, [0, 1, 2]) }
+  const rule = {}
+  attrs.forEach((a, i) => { rule[a] = i < latin ? { mode: 'latin', shift: ri(rng, 1, 2) } : i < latin + rowConst ? { mode: 'row' } : { mode: 'const' } })
+  const cell = (r, c) => Object.fromEntries(Object.keys(values).map(a => {
+    const v = values[a], m = rule[a]
+    return [a, m.mode === 'latin' ? v[(c + r * m.shift) % 3] : m.mode === 'row' ? v[r] : v[0]]
+  }))
+  const cells = []
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) cells.push(cell(r, c))
+  const answer = cells.pop()
+  const full = { shape: [0, 1, 2, 3, 4], fill: [0, 1, 2], count: [1, 2, 3], size: [0, 1, 2] }
+  const wrongs = []
+  for (let i = 0; i < 40; i++) {
+    const w = { ...answer }
+    for (const a of shuffle(rng, attrs).slice(0, ri(rng, 1, 2))) w[a] = pick(rng, (rule[a].mode === 'const' ? full[a] : values[a]).filter(v => v !== answer[a]))
+    wrongs.push(w)
+  }
+  return { kind: 'matrix', prompt: 'איזו צורה משלימה את הטבלה?', data: { cells }, ...withOptions(rng, answer, wrongs) }
+}
+
+// ── 3. Grid logic: in every row the third grid is made from the first two (XOR, AND, OR or minus) ──
+const GRID_RULES = [(a, b) => a ^ b, (a, b) => a & b, (a, b) => a | b, (a, b) => a & ~b]
+function gridQ(rng, level) {
+  const bits = level >= 4 ? 16 : 9, all = (1 << bits) - 1
+  const rule = level <= 2 ? 2 : pick(rng, [0, 0, 1, 3])
+  const pair = () => { for (;;) { const a = ri(rng, 1, all), b = ri(rng, 1, all); if ((a & b) && (a & ~b) && (b & ~a)) return [a, b] } }
+  const rows = [pair(), pair(), pair()].map(([a, b]) => [a, b, GRID_RULES[rule](a, b) & all])
+  const [a, b, answer] = rows[2]
+  const wrongs = GRID_RULES.map(f => f(a, b) & all).concat(GRID_RULES[3](b, a) & all)
+  for (let i = 0; i < 12; i++) wrongs.push(answer ^ (1 << ri(rng, 0, bits - 1)))
+  return { kind: 'grid', prompt: 'בכל שורה, הלוח השלישי נוצר מהשניים שלפניו לפי אותו כלל. איזה לוח חסר?', data: { side: Math.sqrt(bits), rows: [rows[0], rows[1], [a, b]] }, ...withOptions(rng, answer, shuffle(rng, wrongs.slice(0, 5)).concat(wrongs.slice(5))) }
+}
+
+// ── 4. Mental rotation: which option is the original turned (not flipped like in a mirror)? ──
+export const rotate = (g, side) => g.map((_, i) => { const r = Math.floor(i / side), c = i % side; return g[(side - 1 - c) * side + r] })
+export const mirror = (g, side) => g.map((_, i) => { const r = Math.floor(i / side), c = i % side; return g[r * side + (side - 1 - c)] })
+const turns = (g, side) => { const out = [g]; for (let i = 0; i < 3; i++) out.push(rotate(out[out.length - 1], side)); return out }
+function rotationQ(rng, level) {
+  const side = level <= 2 ? 3 : level <= 4 ? 4 : 5, fill = Math.round(side * side * 0.45)
+  for (;;) {
+    const g = shuffle(rng, Array.from({ length: side * side }, (_, i) => (i < fill ? 1 : 0)))
+    const mine = turns(g, side), keys = new Set(mine.map(key))
+    const flipped = turns(mirror(g, side), side)
+    if (keys.size < 4 || flipped.some(f => keys.has(key(f)))) continue
+    const answer = mine[ri(rng, 1, 3)], wrongs = shuffle(rng, flipped).slice(0, 3)
+    for (let i = 0; i < 30 && wrongs.length < 9; i++) {
+      const m = [...g], on = pick(rng, m.map((v, k) => (v ? k : -1)).filter(k => k >= 0)), off = pick(rng, m.map((v, k) => (v ? -1 : k)).filter(k => k >= 0))
+      m[on] = 0; m[off] = 1
+      if (!turns(m, side).some(x => keys.has(key(x)))) wrongs.push(pick(rng, turns(m, side)))
+    }
+    return { kind: 'rotation', prompt: 'איזו צורה היא הצורה המקורית אחרי סיבוב? (מסובבים בלבד, לא הופכים כמו במראה)', data: { side, grid: g }, ...withOptions(rng, answer, wrongs) }
+  }
+}
+
+// ── 5. Ordering logic ──
+function orderQ(rng, level) {
+  const n = Math.min(7, 3 + level), names = shuffle(rng, [...LETTERS.slice(0, n)])
+  const facts = shuffle(rng, names.slice(0, -1).map((x, i) => (rng() < 0.5 ? `קופסה ${x} כבדה מקופסה ${names[i + 1]}` : `קופסה ${names[i + 1]} קלה מקופסה ${x}`)))
+  const place = ri(rng, 2, n - 1)
+  const options = [...names].sort()
+  return { kind: 'order', prompt: `מסדרים את הקופסאות מהכבדה ביותר לקלה ביותר. איזו קופסה נמצאת במקום ${place}?`, data: { facts }, options, answer: options.indexOf(names[place - 1]) }
+}
+
+// ── 6. Hidden operator and 7. hidden function ──
+export const OPERATORS = [(a, b) => a * b + a, (a, b) => a * b + b, (a, b) => 2 * a + 3 * b, (a, b) => a * a + b, (a, b) => a + b * b, (a, b) => (a + b) * a, (a, b) => (a + b) * b, (a, b) => a * b - a, (a, b) => a * b + a + b, (a, b) => a * a + b * b, (a, b) => a * a - b * b, (a, b) => 2 * a * b - b, (a, b) => a * a * b, (a, b) => (a + b) * (a + b) - a, (a, b) => a * a + a * b + b]
+export const FUNCTIONS = [n => 3 * n + 2, n => 5 * n - 3, n => n * n + 1, n => n * n - 1, n => n * n - n, n => n * n + n, n => n * n + 2 * n, n => 2 * n * n + 1, n => 2 * n * n - n, n => (n + 1) * (n + 2), n => n * (n + 1) / 2, n => n * n * n + 1, n => n * n * n - n, n => n * n * n - n * n, n => n * n * n + n * n]
+function hiddenQ(rng, level, list, binary) {
+  const from = Math.floor((level - 1) * (list.length - 5) / 4)
+  for (;;) {
+    const f = list[ri(rng, from, Math.min(list.length - 1, from + 4))]
+    const args = () => (binary ? [ri(rng, 2, 9), ri(rng, 2, 9)] : [ri(rng, 2, 12)])
+    const examples = [args(), args(), args()], ask = args()
+    if (new Set([...examples, ask].map(key)).size < 4) continue
+    const fits = list.filter(g => examples.every(e => g(...e) === f(...e)))
+    if (fits.some(g => g(...ask) !== f(...ask))) continue
+    const answer = f(...ask), wrongs = shuffle(rng, list.map(g => g(...ask)).filter(v => v > 0)).slice(0, 4)
+    const show = a => (binary ? `${a[0]} ◆ ${a[1]}` : `${a[0]}`)
+    return {
+      kind: binary ? 'operator' : 'function',
+      prompt: binary ? 'הסימן ◆ הוא פעולה סודית. מה התוצאה החסרה?' : 'מכונה סודית הופכת כל מספר למספר אחר לפי אותו כלל. מה יוצא?',
+      data: { examples: examples.map(e => [show(e), f(...e)]), ask: show(ask), arrow: !binary }, ...withOptions(rng, answer, wrongs),
+    }
+  }
+}
+
+// ── 8. Letter series ──
+function lettersQ(rng, level) {
+  for (;;) {
+    let i = ri(rng, 0, 6), j = ri(rng, 12, 21), step = ri(rng, 1, 2)
+    const idx = []
+    for (let n = 0; n < 7; n++) {
+      if (level <= 2) { idx.push(i); i += step; step += 1 }
+      else if (level <= 4) { if (n % 2 === 0) { idx.push(i); i += 3 } else { idx.push(j); j -= 2 } }
+      else { idx.push(i); i += n % 2 === 0 ? 5 : -2 }
+    }
+    if (idx.some(x => x < 0 || x > 21) || new Set(idx).size < 7) continue
+    const answer = LETTERS[idx[6]], near = shuffle(rng, [-3, -2, -1, 1, 2, 3].map(d => LETTERS[idx[6] + d]).filter(Boolean))
+    return { kind: 'letters', prompt: 'מה האות הבאה בסדרה? (לפי סדר האלף־בית, בלי אותיות סופיות)', data: { terms: idx.slice(0, 6).map(x => LETTERS[x]) }, ...withOptions(rng, answer, near) }
+  }
+}
+
+const MAKERS = {
+  series: seriesQ, matrix: matrixQ, grid: gridQ, rotation: rotationQ, order: orderQ, letters: lettersQ,
+  operator: (rng, level) => hiddenQ(rng, level, OPERATORS, true), function: (rng, level) => hiddenQ(rng, level, FUNCTIONS, false),
+}
+export const KIND_NAMES = { series: 'סדרות מספרים', matrix: 'מטריצות צורות', grid: 'לוגיקה של לוחות', rotation: 'סיבוב בדמיון', order: 'הסקה וסדר', operator: 'פעולה סודית', function: 'מכונת מספרים', letters: 'סדרות אותיות' }
+// Thirty questions, from warm-up (1) to brutal (5).
+const PLAN = { series: [1, 2, 3, 4, 5, 5], matrix: [1, 2, 3, 4, 5], grid: [2, 3, 4, 5], rotation: [2, 3, 4, 5], order: [2, 3, 5], operator: [2, 4, 5], function: [1, 3, 4], letters: [2, 4] }
+
+export function buildTest(seed) {
+  const rng = seeded(`iq|${seed}`)
+  const slots = shuffle(rng, Object.entries(PLAN).flatMap(([kind, levels]) => levels.map(level => ({ kind, level })))).sort((a, b) => a.level - b.level)
+  return slots.map(s => ({ ...MAKERS[s.kind](rng, s.level), level: s.level }))
+}
+
+// Harder questions are worth more. Points 0–100 → score 60–160.
+export function scoreTest(questions, answers) {
+  let got = 0, all = 0, correct = 0
+  const kinds = {}
+  questions.forEach((q, i) => {
+    const ok = answers[i] === q.answer
+    all += q.level; if (ok) { got += q.level; correct++ }
+    const k = kinds[q.kind] || (kinds[q.kind] = { right: 0, total: 0 }); k.total++; if (ok) k.right++
+  })
+  const points = all ? Math.round(got * 100 / all) : 0
+  return { correct, total: questions.length, points, iq: 60 + points, kinds }
+}
+export const iqTitle = iq => (iq >= 150 ? 'אגדה' : iq >= 135 ? 'גאון' : iq >= 120 ? 'מבריק' : iq >= 105 ? 'חד כתער' : iq >= 90 ? 'בדרך הנכונה' : 'מתחמם')
+
+// Leaderboard nicknames are drawn, never typed (a children's site: no names, no free text). The same two
+// lists live in the database function iq_nick; keep them in the same order.
+export const NICK_ANIMALS = ['ינשוף', 'שועל', 'דולפין', 'נמר', 'אריה', 'דוב', 'זאב', 'צבי', 'נשר', 'עורב', 'תמנון', 'קיפוד', 'סנאי', 'לוויתן', 'פיל', 'קוף', 'תוכי', 'צב', 'ברדלס', 'פנדה', 'קואלה', 'בז', 'חתול', 'גמל']
+export const NICK_TRAITS = ['חכם', 'נועז', 'זריז', 'שקט', 'חד', 'מהיר', 'אמיץ', 'ערמומי', 'סקרן', 'נבון', 'שנון', 'רגוע', 'עקשן', 'זוהר', 'נחוש', 'קליל', 'מסתורי', 'ממוקד', 'חרוץ', 'מבריק', 'ערני', 'יצירתי', 'צנוע', 'שובב']
+export const randomNick = (rand = Math.random) => ({ a: Math.floor(rand() * NICK_ANIMALS.length), b: Math.floor(rand() * NICK_TRAITS.length), n: 10 + Math.floor(rand() * 90) })
+export const nickText = ({ a, b, n }) => `${NICK_ANIMALS[a]} ${NICK_TRAITS[b]} ${n}`
+export const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`

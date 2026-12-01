@@ -12,7 +12,7 @@ const Chip = ({ m }) => <span className="rounded-xl border-2 border-[var(--borde
 // Words from Jewish tradition with the same value as the result; the word list loads after the page.
 function SameValue({ total, text }) {
   const [index, setIndex] = useState(null)
-  useEffect(() => { let on = true; import('../../data/gematriaConcepts').then(d => { if (on) setIndex(buildGematriaIndex(d.GEMATRIA_GROUPS)) }); return () => { on = false } }, [])
+  useEffect(() => { let on = true; Promise.all([import('../../data/gematriaConcepts'), import('../../data/gematriaConceptsMore')]).then(([d, m]) => { if (on) setIndex(buildGematriaIndex([...d.GEMATRIA_GROUPS, ...m.GEMATRIA_GROUPS_MORE])) }); return () => { on = false } }, [])
   if (!index || !total) return null
   const { exact, near } = gematriaMatches(index, total, text)
   if (!exact.length && !near.length) return null

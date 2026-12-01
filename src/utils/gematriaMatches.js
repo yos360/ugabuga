@@ -15,17 +15,26 @@ export function buildGematriaIndex(groups) {
   return index
 }
 
+// One from each group in turn, so a long list of verses does not hide the names and the concepts.
+function mixed(list) {
+  const by = new Map()
+  for (const m of list) { if (!by.has(m.label)) by.set(m.label, []); by.get(m.label).push(m) }
+  const rows = [...by.values()], out = []
+  for (let i = 0; out.length < list.length; i++) for (const r of rows) if (r[i]) out.push(r[i])
+  return out
+}
+
 // Exact matches (without the typed text itself); when there are none, the nearest value below and above.
 export function gematriaMatches(index, total, typed = '', limit = 14) {
   if (!total) return { exact: [], near: [] }
   const own = gematriaOf(typed).letters.map(l => l[0]).join('')
   const clean = list => (list || []).filter(m => gematriaOf(m.text).letters.map(l => l[0]).join('') !== own)
-  const exact = clean(index.get(total)).slice(0, limit)
+  const exact = mixed(clean(index.get(total))).slice(0, limit)
   if (exact.length) return { exact, near: [] }
   const near = []
   for (const step of [-1, 1]) for (let v = total + step; v > 0 && v < total + 400 && v > total - 400; v += step) {
     const list = clean(index.get(v))
-    if (list.length) { near.push({ value: v, items: list.slice(0, 4) }); break }
+    if (list.length) { near.push({ value: v, items: mixed(list).slice(0, 4) }); break }
   }
   return { exact, near }
 }
