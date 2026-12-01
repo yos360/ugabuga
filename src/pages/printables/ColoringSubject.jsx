@@ -35,7 +35,7 @@ export default function ColoringSubject() {
     { q: 'הציור יוצא חד בהדפסה?', a: 'כן. הקווים שחורים ונקיים, בלי טשטוש ובלי רקע אפור, והציור ממלא דף A4 שלם.' },
   ]
   return <div className="mx-auto max-w-6xl px-4 py-8 buga-fade-in" dir="rtl">
-    <SEO title={s.h1} description={s.desc} path={`/printables/coloring/${s.slug}`} image={coloringSrc(s.slug, 1, 'webp')} structuredData={faqSchema(faq)} />
+    <SEO title={s.seoTitle ? s.seoTitle.replace('{n}', s.items.length) : s.h1} description={s.seoDesc ? s.seoDesc.replace('{n}', s.items.length) : s.desc} path={`/printables/coloring/${s.slug}`} image={coloringSrc(s.slug, 1, 'webp')} structuredData={faqSchema(faq)} />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'דפים להדפסה', href: '/printables' }, { label: 'דפי צביעה', href: '/printables/coloring' }, { label: s.name }]} />
     <header className="text-center">
       <span className="inline-flex rounded-full bg-pink-100 px-4 py-2 font-bold">{s.items.length} דפי צביעה · חינם</span>

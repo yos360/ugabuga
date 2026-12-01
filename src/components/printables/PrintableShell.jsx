@@ -4,6 +4,7 @@ import SEO from '../ui/SEO'
 import SeoBody, { faqSchema } from '../ui/SeoBody'
 import Breadcrumbs from '../ui/Breadcrumbs'
 import PrintPreview from '../ui/PrintPreview'
+import TeacherListCta from '../ui/TeacherListCta'
 
 // Shared frame for the generated printables (calendars, home charts, masks, paper, clocks…):
 // SEO + breadcrumbs + one h1, a controls area, an on-screen preview of the first sheet,
@@ -99,6 +100,7 @@ export default function PrintableShell({ path, seoTitle, description, image, emo
 
       {children}
       {after}
+      {!en && <TeacherListCta from={path} className="mt-8" />}
 
       <div className="mt-12">
         {body}
