@@ -994,6 +994,7 @@ export default function App() {
               <Route path="/printables/color-by-letter/english" element={<ColorByLetterEnglish />} />
               <Route path="/printables/dice-template" element={<DiceTemplate />} />
               <Route path="/printables/calendar-2027" element={<CalendarPrint key="2027" preset="calendar-2027" />} />
+              <Route path="/printables/calendar-2028" element={<CalendarPrint key="2028" preset="calendar-2028" />} />
               <Route path="/printables/calendar-5787" element={<CalendarPrint key="5787" preset="school-year-5787" />} />
               <Route path="/printables/home-charts" element={<HomeChartsHub />} />
               <Route path="/printables/chore-chart" element={<HomeChart key="chore-chart" preset="chore-chart" />} />

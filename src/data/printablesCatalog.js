@@ -55,7 +55,7 @@ const SHEET_EXTRA = {
   'color-by-answer': { type: 'coloring', grades: range(1, 4), pop: 6 },
   'color-by-letter': { type: 'coloring', grades: range(0, 1), pop: 5 },
   'roots-project': { type: 'organizer', grades: [6], pop: 3 },
-  'class-schedule': { type: 'organizer' }, 'calendar-2027': { type: 'organizer' }, 'calendar-5787': { type: 'organizer' }, 'lined-paper': { type: 'organizer' },
+  'class-schedule': { type: 'organizer' }, 'calendar-2027': { type: 'organizer' }, 'calendar-2028': { type: 'organizer' }, 'calendar-5787': { type: 'organizer' }, 'lined-paper': { type: 'organizer' },
   'class-newspaper': { type: 'craft', grades: range(2, 6) },
   'memory-game': { type: 'game', grades: range(0, 3), pop: 5 }, 'tic-tac-toe': { type: 'game', pop: 4 }, dominoes: { type: 'game', grades: range(0, 2), pop: 4 },
   'board-game': { type: 'game', pop: 4 }, 'fortune-teller': { type: 'craft', grades: range(1, 5), pop: 5 }, 'gift-box': { type: 'craft', pop: 3 },
