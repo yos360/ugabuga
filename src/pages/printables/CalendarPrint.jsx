@@ -8,8 +8,9 @@ const COLORS = ['#ff8fab', '#ffb86b', '#ffd23f', '#9be38b', '#5ed3c6', '#6cb8ff'
 const PRESETS = {
   'calendar-2027': {
     path: '/printables/calendar-2027', start: [2027, 0], h1: 'לוח שנה 2027 להדפסה', emoji: '📅',
-    seoTitle: 'לוח שנה 2027 להדפסה — עברי ולועזי עם חגים',
-    description: 'לוח שנה 2027 להדפסה בחינם: 12 דפים חודשיים או דף שנתי אחד, עם תאריך עברי, חגי ישראל ומקום לרישום. בצבע או בשחור-לבן לצביעה.',
+    seoTitle: 'לוח שנה 2027 עברי ולועזי — כל החגים, להדפסה בחינם',
+    description: 'לוח שנה 2027 עברי ולועזי (תשפ״ז–תשפ״ח): טבלת כל החגים והמועדים עם התאריך והיום בשבוע, ראשי החודשים, ולוח להדפסה בחינם — דף לכל חודש או כל השנה בדף אחד.',
+    tableTitle: 'חגים ומועדים בשנת 2027',
     sub: 'ינואר עד דצמבר 2027 — עם תאריך עברי, חגים ומקום לכתוב',
   },
   'school-year-5787': {
@@ -17,6 +18,7 @@ const PRESETS = {
     seoTitle: 'לוח שנה תשפ״ז להדפסה — שנת הלימודים 2026–2027',
     description: 'לוח שנה עברי תשפ״ז לשנת הלימודים: ספטמבר 2026 עד אוגוסט 2027, עם תאריך עברי, כל החגים וחופשות — דף לכל חודש או דף שנתי. להדפסה בחינם.',
     sub: 'ספטמבר 2026 עד אוגוסט 2027 — שנת הלימודים, עם כל החגים',
+    tableTitle: 'חגים ומועדים בשנת הלימודים תשפ״ז',
   },
 }
 const SIBLINGS = [{ href: '/printables/calendar-2027', label: '📅 לוח שנה 2027' }, { href: '/printables/calendar-5787', label: '🎒 שנת הלימודים תשפ״ז' }]
@@ -33,6 +35,66 @@ function hebrewSpan(y, m) {
   const months = a.month === b.month ? a.month : `${a.month}–${b.month}`
   const years = a.year === b.year ? gematria(a.year) : `${gematria(a.year)}–${gematria(b.year)}`
   return `${months} ${years}`
+}
+
+// The year's holidays and Hebrew months as plain text under the preview: people who search for a
+// Hebrew calendar often just want the date of a holiday, without printing anything.
+const longDate = d => `${d.getDate()} ב${HEB_MONTHS[d.getMonth()]} ${d.getFullYear()}`
+const hebDate = d => { const h = hebrewParts(d); return h ? `${gematria(h.day)} ב${h.month} ${gematria(h.year)}` : '' }
+const toDate = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d) }
+
+function yearFacts(months, holidays) {
+  const rows = []
+  for (const [k, name] of [...holidays].map(([k, n]) => [toDate(k), n]).sort((a, b) => a[0] - b[0])) {
+    if (name === 'חול המועד' || (name.startsWith('חנוכה') && name !== 'חנוכה א׳')) continue
+    const label = name === 'חנוכה א׳' ? 'חנוכה (היום הראשון)' : name
+    const last = rows[rows.length - 1]
+    if (last && last.name === label && k - last.date <= 864e5 * 1.5) { last.days = 2; continue }
+    rows.push({ name: label, date: k, days: 1 })
+  }
+  const heads = []
+  const end = new Date(months[11][0], months[11][1] + 1, 0)
+  for (let d = new Date(months[0][0], months[0][1], 1); d <= end; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) {
+    const h = hebrewParts(d)
+    if (!h) break
+    if (h.day === 1) heads.push({ name: `${h.month} ${gematria(h.year)}`, date: d })
+  }
+  return { rows, heads }
+}
+
+function YearFacts({ months, holidays, title }) {
+  const { rows, heads } = useMemo(() => yearFacts(months, holidays), [months, holidays])
+  if (!rows.length) return null
+  const cell = 'border border-slate-300 px-2 py-1.5'
+  return (
+    <section className="mt-10 space-y-6">
+      <div>
+        <h2 className="mb-2 text-2xl font-black">{title}</h2>
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse bg-white text-right text-sm sm:text-base">
+            <thead><tr className="bg-[var(--yellow)]"><th className={cell}>חג או מועד</th><th className={cell}>תאריך לועזי</th><th className={cell}>יום בשבוע</th><th className={cell}>תאריך עברי</th></tr></thead>
+            <tbody>
+              {rows.map(r => (
+                <tr key={r.name + r.date.getTime()}>
+                  <th scope="row" className={`${cell} font-bold`}>{r.name}{r.days === 2 ? ' (יומיים)' : ''}</th>
+                  <td className={cell}>{longDate(r.date)}</td><td className={cell}>יום {HEB_DAYS[r.date.getDay()]}</td><td className={cell}>{hebDate(r.date)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-sm text-slate-600">החגים נכנסים בערב שלפני התאריך שבטבלה. יום הזיכרון, יום העצמאות ויום השואה מופיעים בתאריך שבו הם מצוינים בפועל, אחרי ההזזות מסוף השבוע.</p>
+      </div>
+      {heads.length > 0 && (
+        <div>
+          <h2 className="mb-2 text-2xl font-black">ראשי החודשים העבריים</h2>
+          <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
+            {heads.map(h => <li key={h.date.getTime()}><b>{h.name}</b>: מתחיל ביום {HEB_DAYS[h.date.getDay()]}, {longDate(h.date)}</li>)}
+          </ul>
+        </div>
+      )}
+    </section>
+  )
 }
 
 function MonthSheet({ y, m, color, opts, holidays, deco = {}, onDay }) {
@@ -179,6 +241,7 @@ export default function CalendarPrint({ preset }) {
         {decorate}
       </>}
       pages={pages} printTitle={p.h1}
+      after={<YearFacts months={months} holidays={holidays} title={p.tableTitle} />}
       paragraphs={school ? [
         'לוח שנה תשפ״ז בנוי לפי שנת הלימודים: מתחיל בספטמבר 2026, ממש עם ראש השנה, ונגמר באוגוסט 2027. בכל משבצת מופיעים התאריך הלועזי והתאריך העברי, והחגים מסומנים בשמם — ראש השנה, יום כיפור, סוכות, חנוכה, ט״ו בשבט, פורים, פסח, יום העצמאות, ל״ג בעומר ושבועות.',
         'מורות תולות את הלוח החודשי בכיתה כדי לסמן מבחנים, ימי הולדת של תלמידים וטיולים. בבית אפשר להדביק אותו על המקרר ולסמן חוגים, חופשות ותורים. מצב שחור-לבן נותן לילדים לצבוע כל חודש בעצמם ולהפוך את הלוח לפרויקט יצירה.',
@@ -193,11 +256,12 @@ export default function CalendarPrint({ preset }) {
         { q: 'האם החופשות של משרד החינוך מסומנות?', a: 'החגים מסומנים, אבל ימי החופשה עצמם לא, כי הם נקבעים ומתעדכנים על ידי משרד החינוך. מומלץ לבדוק את לוח החופשות הרשמי ולסמן ביד.' },
         { q: 'אפשר להדפיס רק חודש אחד?', a: 'כן. בחלון ההדפסה בוחרים את מספר הדף של החודש הרצוי — הדפים מסודרים לפי החודשים, מספטמבר ועד אוגוסט.' },
       ] : [
+        { q: 'איזו שנה עברית היא 2027?', a: 'עד 1 באוקטובר 2027 השנה העברית היא תשפ״ז, שנה מעוברת שיש בה אדר א׳ ואדר ב׳. בראש השנה, 2 באוקטובר 2027, מתחילה שנת תשפ״ח.' },
         { q: 'האם הלוח כולל תאריך עברי?', a: 'כן. בכל משבצת מופיע גם התאריך העברי, ובתחילת כל חודש עברי מופיע שם החודש. אפשר לבטל ולהשאיר לועזי בלבד.' },
         { q: 'מתי חלים החגים ב-2027?', a: 'למשל: ט״ו בשבט ב-23 בינואר, פורים ב-23 במרץ, פסח ב-22 באפריל, יום העצמאות ב-12 במאי, שבועות ב-11 ביוני וראש השנה תשפ״ח ב-2 באוקטובר 2027 — כולם מסומנים בלוח.' },
         { q: 'אפשר להדפיס את כל השנה בדף אחד?', a: 'כן. בוחרים "כל השנה בדף אחד" ומקבלים 12 חודשים מוקטנים בדף A4, עם עיגול סביב ימי החג.' },
       ]}
-      related={[{ label: 'טבלת מטלות לילדים', href: '/printables/chore-chart' }, { label: 'מערכת שעות להדפסה', href: '/printables/class-schedule' }, { label: 'טיימר ספירה לאחור', href: '/tools/countdown-timer' }, { label: 'כל החגים', href: '/holidays' }]}
+      related={[{ label: 'טבלת מטלות לילדים', href: '/printables/chore-chart' }, { label: 'מערכת שעות להדפסה', href: '/printables/class-schedule' }, { label: 'טיימר ספירה לאחור', href: '/tools/countdown-timer' }, { label: 'כל החגים', href: '/holidays' }, { label: 'מה היום? התאריך העברי והלועזי', href: '/ma-hayom' }]}
     />
   )
 }
