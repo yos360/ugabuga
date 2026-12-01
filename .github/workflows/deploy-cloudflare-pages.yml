@@ -40,8 +40,16 @@ jobs:
       - if: env.CLOUDFLARE_API_TOKEN != ''
         run: npm ci
       # The prerender step drives headless Chromium, which needs its system libraries on Ubuntu.
+      # The Ubuntu package mirror sometimes times out; try again instead of failing the whole deploy.
       - if: env.CLOUDFLARE_API_TOKEN != ''
-        run: npx playwright install --with-deps chromium
+        run: |
+          for attempt in 1 2 3 4; do
+            npx playwright install --with-deps chromium && exit 0
+            echo "::warning::playwright install failed (attempt $attempt), retrying in 30s"
+            sleep 30
+            sudo apt-get update || true
+          done
+          exit 1
       - if: env.CLOUDFLARE_API_TOKEN != ''
         run: npm run build
 
