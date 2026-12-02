@@ -35,6 +35,7 @@ const SiteSearchBox = lazy(() => import('../components/ui/SiteSearchBox'))
 // The daily riddle (video + answer on request), loaded as its own chunk once it nears the viewport.
 const DailyRiddleBox = lazy(() => import('../components/home/DailyRiddleBox'))
 const DailyPoll = lazy(() => import('../components/home/DailyPoll'))
+const HomeExperts = lazy(() => import('../components/home/HomeExperts'))
 
 // Mounts children once the section scrolls near the viewport (immediately
 // during prerender, so the static snapshots still contain the content).
@@ -281,6 +282,7 @@ export default function Home() {
     </section>
     <NearViewport minHeight={0}><DailyRiddleBox /></NearViewport>
     <NearViewport minHeight={0}><DailyPoll /></NearViewport>
+    <NearViewport minHeight={0}><HomeExperts /></NearViewport>
     <HomeKindCards kind={kind} />
     {new Date() >= SEASON_ENDS && <Suspense fallback={null}><SeasonColoring /></Suspense>}
     <HomeSpotlight kind={kind} />
