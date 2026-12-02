@@ -18,7 +18,7 @@ export default function IqNudge() {
   if (!open) return null
   const close = () => { snooze(); setOpen(false) }
   return <aside role="complementary" aria-label="מבחן ה־IQ של עוגה בוגה" dir="rtl"
-    className="no-print no-present fixed bottom-4 left-4 z-40 w-[min(20rem,calc(100vw-2rem))] rounded-2xl border-2 border-[var(--border)] bg-[var(--postit)] p-4 text-[var(--ink)] shadow-[4px_4px_0_var(--border)] buga-fade-in">
+    className="no-print no-present fixed bottom-20 left-4 z-40 w-[min(20rem,calc(100vw-2rem))] rounded-2xl border-2 border-[var(--border)] bg-[var(--postit)] p-4 text-[var(--ink)] shadow-[4px_4px_0_var(--border)] buga-fade-in">
     <button type="button" onClick={close} aria-label="סגירה" className="absolute left-1 top-1 flex h-11 w-11 items-center justify-center text-xl font-bold">✕</button>
     <p className="pl-8 text-lg font-bold leading-snug"><span aria-hidden="true">🧠 </span>חושבים שאתם חכמים?</p>
     <p className="mt-1">בואו נראה אתכם מנצחים את מבחן ה־IQ שלנו.</p>
