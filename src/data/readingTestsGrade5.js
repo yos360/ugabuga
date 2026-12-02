@@ -1,9 +1,9 @@
 // Reading-comprehension tests for grade 5 (/learn/reading/test-grade-5). All texts are original.
 // Each test has two texts; each text has 3 closed questions (5 points) and 3 open ones (10, 10, 15) = 50 points,
-// so a test is 100 points. tests/reading-tests-grade-5.test.mjs checks the sums, the ids and the answer indexes.
+// so a test is 100 points. tests/reading-tests.test.mjs checks the sums, the ids and the answer indexes.
 // Question: { dim, pts, q, opts + ans (closed) | full + partial (open) }.
 
-export const DIMS = ['איתור מידע', 'פרשנות והיסק', 'הערכה וביקורת']
+import { DIMS } from './readingTestsCommon.js'
 const [FIND, INFER, JUDGE] = DIMS
 
 export const READING_TESTS = [
@@ -130,16 +130,4 @@ export const READING_TESTS = [
       },
     ],
   },
-]
-
-export const testById = id => READING_TESTS.find(t => t.id === id) || READING_TESTS[0]
-export const testQuestions = t => t.texts.flatMap(x => x.q)
-export const dimPoints = t => DIMS.map(d => testQuestions(t).filter(q => q.dim === d).reduce((s, q) => s + q.pts, 0))
-
-// Score bands for the teacher's summary (not an official scale).
-export const BANDS = [
-  { min: 90, label: 'שליטה טובה מאוד', note: 'אפשר לעבור לקטעים ארוכים יותר ולשאלות הערכה מורכבות.' },
-  { min: 75, label: 'שליטה טובה', note: 'כדאי לחזק את הממד שבו אבדו הכי הרבה נקודות.' },
-  { min: 55, label: 'שליטה חלקית', note: 'מתרגלים תשובה מלאה לשאלה פתוחה: טענה, ראיה מהקטע והסבר.' },
-  { min: 0, label: 'נדרש חיזוק', note: 'חוזרים לקטעים קצרים יותר, קוראים יחד ומסמנים בקטע איפה כתובה התשובה.' },
 ]

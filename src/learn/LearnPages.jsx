@@ -382,7 +382,7 @@ export function ReadingGrade({ grade }) {
       <button type="button" className="ln-btn go" onClick={() => setPrintAll(true)}>הדפסה או הורדה כ־PDF</button>
     </div>
     {printAll && <PrintPreview title={`הבנת הנקרא כיתה ${GRADE_LETTER[g]} — ${list.length} קטעים`} onClose={() => setPrintAll(false)}><div className="no-print"><PrintChoices nikud={bookNikud} setNikud={setBookNikud} answers={bookAnswers} setAnswers={setBookAnswers} state={book.state} /></div>{list.map(x => <ReadingPrint key={x.slug} r={x} v={book.v} answers={bookAnswers} />)}</PrintPreview>}
-    {g === 5 && <p className="ln-box mt-6 text-center text-lg">📝 <Link to="/learn/reading/test-grade-5" className="font-bold underline">מבחן בהבנת הנקרא לכיתה ה׳ עם מחוון</Link> — שלושה מבחנים להדפסה, 100 נקודות בכל אחד.</p>}
+    {(g === 4 || g === 5) && <p className="ln-box mt-6 text-center text-lg">📝 <Link to={`/learn/reading/test-grade-${g}`} className="font-bold underline">מבחן בהבנת הנקרא לכיתה {GRADE_LETTER[g]} עם מחוון</Link> — שלושה מבחנים להדפסה, 100 נקודות בכל אחד.</p>}
     {g >= 5 && <p className="ln-box mt-6 text-center text-lg">📝 אנסין לכיתה {GRADE_LETTER[g]}: <Link to={`/unseen/english/grade-${g}`} className="font-bold underline">באנגלית</Link>{g >= 7 && <> · <Link to={`/unseen/hebrew/grade-${g}`} className="font-bold underline">בעברית</Link></>} — עם הסבר לכל תשובה וטיימר.</p>}
     <h2 className="mt-10 mb-3 text-3xl font-black">מה מצופה בכיתה {GRADE_LETTER[g]}?</h2>
     <div className="space-y-3 text-lg leading-relaxed">{info.expect.map(p => <p key={p}>{p}</p>)}</div>
