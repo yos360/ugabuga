@@ -520,6 +520,8 @@ function MiniWidget({ data, live, updated, onRefresh, onClose, records, returns 
     </>}
     <div className="mt-2 flex gap-2">
       <button onClick={onRefresh} className="rounded-lg border border-slate-200 px-2 py-1 text-xs font-bold">🔄 רענון</button>
+      {/* Chrome allows one always-on-top window, so the owner's other site opens beside it as a regular small window. */}
+      <button onClick={() => window.open('https://thinkabara.com/admin?mini=1', 'tk-mini', 'width=380,height=600')} className="rounded-lg border border-slate-200 px-2 py-1 text-xs font-bold">🦫 Thinkabara</button>
       {onClose && <button onClick={onClose} className="rounded-lg border border-slate-200 px-2 py-1 text-xs font-bold">✕ סגירה</button>}
     </div>
   </div>
