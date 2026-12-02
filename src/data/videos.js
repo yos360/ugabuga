@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: '-tjwaITuGZI', kind: 'tutorial', title: 'מבחן IQ חינם בעברית — 30 שאלות ב־20 דקות', paths: ['/iq-test'], category: 'learning', date: '2026-12-02',
+    desc: 'מדריך קצר למבחן ה־IQ: מתחילים, עונים על 30 שאלות חשיבה ב־20 דקות, מקבלים ציון מ־60 עד 160 עם פרופיל בארבעה תחומים והסבר לכל שאלה, ונכנסים ללוח השיאים עם כינוי מוגרל. חינם, בלי הרשמה.' },
   { id: 'YoS7T3QsIO4', kind: 'tutorial', title: 'שטף קריאה כיתה ג׳ — קטעי קריאה מנוקדים עם מדידת זמן', paths: ['/learn/reading/fluency-grade-3'], category: 'learning', date: '2026-12-01',
     desc: 'מדריך קצר לקטעי שטף הקריאה לכיתה ג׳: בוחרים קטע מנוקד, לוחצים על "התחלה", מסמנים טעויות ומקבלים מילים נכונות לדקה, עד שלוש קריאות באותו קטע. יש גם דף להדפסה עם טבלה וגרף התקדמות. חינם, בלי הרשמה.' },
   { id: 'hyIhJ9pZxZQ', kind: 'tutorial', title: 'מקלדת ניקוד אונליין — איך מנקדים מילה בעברית בלחיצה', paths: ['/tools/nikud-keyboard'], category: 'tools', date: '2026-12-01',
@@ -150,6 +152,7 @@ export const VIDEOS = [
 
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
+  '/iq-test': 'מבחן IQ',
   '/learn/reading/fluency-grade-3': 'שטף קריאה לכיתה ג׳',
   '/duel': 'דו-קרב בוגה',
   '/holidays/hanukkah/decorations': 'קישוטי חנוכה להדפסה',
