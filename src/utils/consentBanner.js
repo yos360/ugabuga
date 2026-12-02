@@ -34,7 +34,7 @@ export function showConsentBanner() {
   box.className = 'buga-consent no-print'
   box.setAttribute('role', 'region')
   box.setAttribute('aria-label', 'הסכמה לעוגיות')
-  box.innerHTML = '<p>🍪 נשמח להשתמש בעוגיות סטטיסטיקה של Google Analytics ובהקלטות ביקור אנונימיות כדי להבין מה עובד באתר ולשפר אותו. בלי אישור לא נשמרות עוגיות ולא מוקלטים ביקורים. לא מציגים פרסומות מותאמות. אפשר לשנות את הבחירה בכל עת. <a href="/privacy">מדיניות הפרטיות</a></p>'
+  box.innerHTML = '<p>🍪 נשמח להשתמש בעוגיות סטטיסטיקה של Google Analytics כדי להבין מה עובד באתר ולשפר אותו. בלי אישור לא נשמרות עוגיות. לא מציגים פרסומות מותאמות. אפשר לשנות את הבחירה בכל עת. <a href="/privacy">מדיניות הפרטיות</a></p>'
     + '<button type="button" class="yes">מאשר</button><button type="button" class="no">לא מאשר</button>'
   const close = value => () => { setConsent(value); box.remove(); style.remove() }
   box.querySelector('.yes').addEventListener('click', close('yes'))

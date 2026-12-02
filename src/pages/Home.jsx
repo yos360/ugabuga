@@ -9,6 +9,7 @@ import { HOME_INTENTS } from '../data/kidsZone'
 import { CHANNEL_GO } from '../data/brand'
 import { SOCIAL_LIVE } from '../data/social'
 import { ElectionChip, BringChip, ShoppingChip } from '../components/home/HomeTopExtras'
+import { logSponsorClick } from '../utils/liveActivity'
 import './Home.css'
 import './home-v3.css'
 import SponsorBanner from '../components/ui/SponsorBanner'
@@ -264,6 +265,11 @@ export default function Home() {
   return <><SEO counterpartPath="/en" path="/" title="עוגה בוגה — משחקים, דפי פעילות ולמידה לילדים בחינם" description="משחקים לילדים, משחקי אונליין, דפי צביעה ודפי פעילות להדפסה, תרגול חשבון לפי כיתה, אותיות וקריאה — בעברית, בחינם וללא הרשמה." structuredData={faqSchema(homeFaq)} /><div className={`hp hp-v-${variant}`} dir="rtl">
     <RainBanner />
     {new Date() < SEASON_ENDS ? <HanukkahHome /> : <Suspense fallback={null}><SeasonColoring top /></Suspense>}
+    <Link to="/iq-test" className="travel-spotlight iq-spotlight" onClick={() => { try { logSponsorClick('home-iq') } catch { /* ignore */ } }} aria-label="מבחן ה־IQ של עוגה בוגה">
+      <span className="travel-plane" aria-hidden="true">🧠</span>
+      <span className="travel-copy"><b>חושבים שאתם חכמים? בואו נראה אתכם מנצחים את מבחן ה־IQ שלנו</b><small>30 שאלות, 20 דקות, ציון וטבלת שיאים. מבחן חדש בכל פעם, בחינם ובלי הרשמה</small></span>
+      <span className="travel-cta">למבחן ←</span>
+    </Link>
     <Link to="/printables/calendar-2027" className="travel-spotlight" aria-label="לוח שנה עם כל ימי ההולדת של המשפחה והחברים, להדפסה ולטלפון">
       <span className="travel-plane" aria-hidden="true">📅</span>
       <span className="travel-copy"><b>כל ימי ההולדת של המשפחה והחברים, בלוח שנה אחד</b><small>מוסיפים פעם אחת, וזה מופיע לבד בכל שנה: בלוח המודפס וגם ביומן בטלפון. עברי ולועזי, עם כל החגים, בחינם</small></span>

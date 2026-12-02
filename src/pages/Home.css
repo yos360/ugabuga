@@ -168,3 +168,4 @@
 @media(max-width:700px){.hk-home{margin:0 10px 18px;padding:16px 12px 14px;border-radius:20px}.hk-home-tiles{grid-template-columns:repeat(2,1fr);gap:9px}.hk-home-tile b{font-size:16px}.hk-home-tile small{font-size:12px}.hk-home-sub{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.hk-home-tile{transition:none}}
 .hk-home-calendar{margin:12px 0 0;text-align:center;color:#fff;font-weight:700;font-size:14px}.hk-home-calendar a{color:#fff!important;text-decoration:underline;display:inline-block;min-height:40px;line-height:40px;padding:0 4px}
+.iq-spotlight{border-color:#3b0764;background:linear-gradient(115deg,#f5f3ff 0%,#ddd6fe 55%,#c4b5fd 100%);box-shadow:4px 4px 0 #3b0764;color:#2e1065!important}.iq-spotlight:hover,.iq-spotlight:focus-visible{box-shadow:5px 6px 0 #3b0764}.iq-spotlight .travel-copy b{color:#2e1065}.iq-spotlight .travel-copy small{color:#4c1d95}.iq-spotlight .travel-cta{border-color:#3b076480;color:#2e1065}

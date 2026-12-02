@@ -9,7 +9,10 @@ export default function OwnerLogin({ children }) {
   const [email, setEmail] = useState(rememberedOwnerEmail)
   // whether the signed-in account is the owner's (async: the address is compared by hash)
   const [check, setCheck] = useState({ session: undefined, ok: false })
-  const owner = check.session === session ? check.ok : null // null = still checking
+  // Supabase hands out a new session object on every token refresh and tab focus. For the same address the
+  // last answer stands, otherwise the report unmounts for a moment and its floating mini window goes blank.
+  const sameUser = !!check.session?.user?.email && check.session.user.email === session?.user?.email
+  const owner = check.session === session || sameUser ? check.ok : null // null = still checking
   const [showLink, setShowLink] = useState(false)
   const [sent, setSent] = useState(false)
   const [error, setError] = useState('')
