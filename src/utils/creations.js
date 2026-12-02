@@ -44,8 +44,8 @@ function visitorId() {
   try { const v = JSON.parse(localStorage.getItem('buga-live-browser') || 'null'); return v && v.expires > Date.now() ? v.id : null } catch { return null }
 }
 const recent = new Map()
-export function recordCreation(action, content, path = location.pathname) {
-  const tool = creatorTool(path)
+// `tool` is passed by pages outside CREATOR_TOOLS that report a design choice only, never content (resume)
+export function recordCreation(action, content, path = location.pathname, tool = creatorTool(path)) {
   if (!tool || typeof window === 'undefined' || ownerBrowser() || navigator.webdriver || BOT.test(navigator.userAgent || '')) return
   const text = maskPersonal(content)
   if (text.length < 2) return

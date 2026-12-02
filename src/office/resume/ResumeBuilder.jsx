@@ -15,6 +15,7 @@ import {
   removeItem, safePhoto, sampleCv, saveState, setPath, updateItem,
 } from './resumeLogic'
 import './resume.css'
+import { recordCreation } from '../../utils/creations'
 
 const PAGE_PX = PAGE_W_MM * PX_PER_MM
 const PAGE_H_PX = PAGE_H_MM * PX_PER_MM
@@ -285,11 +286,16 @@ export default function ResumeBuilder() {
   // The saved PDF gets "קורות חיים - name" as its default file name.
   useEffect(() => {
     let old = ''
-    const before = () => { old = document.title; document.title = fileTitle(stRef.current.cv) }
+    // owner report: which design was chosen and whether it was printed; nothing the visitor typed is sent
+    let printed = false
+    const report = action => { const d = stRef.current.design; recordCreation(action, [`תבנית: ${templateById(d.template).name}`, d.font && `גופן: ${d.font}`, d.accent && `צבע: ${d.accent}`, action === 'create' && 'לא הודפס'].filter(Boolean).join('\n'), '/tools/resume', 'קורות חיים') }
+    const leave = () => { if (!printed && stRef.current.cv.personal.name) report('create') }
+    const before = () => { old = document.title; document.title = fileTitle(stRef.current.cv); printed = true; report('print') }
     const after = () => { if (old) document.title = old }
     window.addEventListener('beforeprint', before)
     window.addEventListener('afterprint', after)
-    return () => { window.removeEventListener('beforeprint', before); window.removeEventListener('afterprint', after) }
+    window.addEventListener('pagehide', leave)
+    return () => { leave(); window.removeEventListener('beforeprint', before); window.removeEventListener('afterprint', after); window.removeEventListener('pagehide', leave) }
   }, [])
 
   const print = () => { setSel(null); if (document.activeElement?.blur) document.activeElement.blur(); setTimeout(() => window.print(), 50) }
@@ -331,7 +337,7 @@ export default function ResumeBuilder() {
 
   return (
     <div className="rs-page mx-auto max-w-7xl px-4 py-8 buga-fade-in" dir="rtl">
-      <SEO title="קורות חיים — יצירת קורות חיים בחינם בעברית" description="מחולל קורות חיים בעברית בחינם: 26 תבניות, עריכה בלחיצה על הטקסט, הורדה כ-PDF. בלי הרשמה, בלי סימן מים, ושום דבר לא נשלח לשרת." path="/tools/resume" structuredData={faqSchema(FAQ)} />
+      <SEO title="קורות חיים — יצירת קורות חיים בחינם בעברית" description="מחולל קורות חיים בעברית בחינם: 26 תבניות, עריכה בלחיצה על הטקסט, הורדה כ-PDF. בלי הרשמה, בלי סימן מים, ושום פרט שלכם לא נשלח לשרת." path="/tools/resume" structuredData={faqSchema(FAQ)} />
       <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'כלים', href: '/tools' }, { label: 'קורות חיים' }]} />
       <h1 className="text-4xl sm:text-5xl text-center mb-2"><span aria-hidden="true">📄 </span>קורות חיים בחינם</h1>
       <p className="text-center text-lg mb-1">ממלאים, בוחרים תבנית ומורידים PDF. בלי הרשמה ובלי סימן מים.</p>
