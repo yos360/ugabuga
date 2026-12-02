@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'UujESjyht3U', kind: 'tutorial', title: 'מחשבון גימטריה: כמה שווה השם שלכם?', paths: ['/tools/gematria'], category: 'tools', date: '2026-12-02',
+    desc: 'מדריך קצר למחשבון הגימטריה: מקלידים שם, מילה או משפט, רואים את הערך של כל אות ואת הסכום, ומגלים אילו שמות ומושגים מהיהדות שווים אותו מספר. חינם, בלי הרשמה.' },
   { id: 'UQiceih5LAI', kind: 'tutorial', title: 'לוח שנה 2027 להדפסה, עם חגים ותאריך עברי', paths: ['/printables/calendar-2027'], category: 'tools', date: '2026-12-02',
     desc: 'מדריך קצר ללוח השנה 2027: בוחרים דף לכל חודש או כל השנה בדף אחד, מוסיפים את ימי ההולדת של המשפחה, מעבירים אותם ליומן בטלפון, מעצבים כל חודש בתמונה ובמדבקות ומדפיסים. חינם, בלי הרשמה.' },
   { id: '-tjwaITuGZI', kind: 'tutorial', title: 'מבחן IQ חינם בעברית — 30 שאלות ב־20 דקות', paths: ['/iq-test'], category: 'learning', date: '2026-12-02',
@@ -155,6 +157,7 @@ export const VIDEOS = [
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
   '/printables/calendar-2027': 'לוח שנה 2027',
+  '/tools/gematria': 'מחשבון גימטריה',
   '/iq-test': 'מבחן IQ',
   '/learn/reading/fluency-grade-3': 'שטף קריאה לכיתה ג׳',
   '/duel': 'דו-קרב בוגה',
