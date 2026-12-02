@@ -18,7 +18,8 @@
   <url><loc>https://ugabuga.co.il/printables/toothbrushing-chart</loc><image:image><image:loc>https://ugabuga.co.il/previews/printables--toothbrushing-chart.jpg</image:loc><image:title>לוח צחצוח שיניים להדפסה</image:title></image:image><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/printables/potty-chart</loc><image:image><image:loc>https://ugabuga.co.il/previews/printables--potty-chart.jpg</image:loc><image:title>לוח גמילה מחיתולים להדפסה</image:title></image:image><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/printables/class-schedule</loc><image:image><image:loc>https://ugabuga.co.il/previews/printables--class-schedule.jpg</image:loc><image:title>מערכת שעות להדפסה</image:title></image:image><priority>0.8</priority></url>
-  <url><loc>https://ugabuga.co.il/printables/calendar-2027</loc><image:image><image:loc>https://ugabuga.co.il/previews/printables--calendar-2027.jpg</image:loc><image:title>לוח שנה 2027 להדפסה</image:title></image:image><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/calendar-2027</loc><video:video><video:thumbnail_loc>https://i.ytimg.com/vi/UQiceih5LAI/hqdefault.jpg</video:thumbnail_loc><video:title>לוח שנה 2027 להדפסה, עם חגים ותאריך עברי</video:title><video:description>מדריך קצר ללוח השנה 2027: בוחרים דף לכל חודש או כל השנה בדף אחד, מוסיפים את ימי ההולדת של המשפחה, מעבירים אותם ליומן בטלפון, מעצבים כל חודש בתמונה ובמדבקות ומדפיסים. חינם, בלי הרשמה.</video:description><video:player_loc>https://www.youtube.com/embed/UQiceih5LAI</video:player_loc><video:publication_date>2026-12-02T12:00:00+02:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video><image:image><image:loc>https://ugabuga.co.il/previews/printables--calendar-2027.jpg</image:loc><image:title>לוח שנה 2027 להדפסה</image:title></image:image><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/calendar-2028</loc><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/printables/calendar-5787</loc><image:image><image:loc>https://ugabuga.co.il/previews/printables--calendar-5787.jpg</image:loc><image:title>לוח שנה תשפ״ז להדפסה</image:title></image:image><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/printables/clock-worksheets</loc><image:image><image:loc>https://ugabuga.co.il/previews/printables--clock-worksheets.jpg</image:loc><image:title>דפי עבודה בשעון להדפסה</image:title></image:image><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/printables/fractions-worksheets</loc><image:image><image:loc>https://ugabuga.co.il/previews/printables--fractions-worksheets.jpg</image:loc><image:title>דפי עבודה בשברים להדפסה</image:title></image:image><priority>0.8</priority></url>
@@ -104,6 +105,7 @@
   <url><loc>https://ugabuga.co.il/booklets/bereshit</loc><lastmod>2026-11-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/booklets/grade-2-prep</loc><lastmod>2026-11-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/booklets/kamatz-accuracy</loc><lastmod>2026-11-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/booklets/hanukkah-nikud-stories-grade-1</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/booklets/nikud-short-texts</loc><lastmod>2026-11-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/booklets/age-5</loc><lastmod>2026-11-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/booklets/math-grade-3</loc><lastmod>2026-11-02</lastmod><priority>0.8</priority></url>
@@ -184,6 +186,7 @@
   <url><loc>https://ugabuga.co.il/printables/letter-flashcards</loc><image:image><image:loc>https://ugabuga.co.il/previews/printables--letter-flashcards.jpg</image:loc><image:title>כרטיסיות אותיות להדפסה חינם</image:title></image:image><priority>0.9</priority></url>
   <url><loc>https://ugabuga.co.il/printables/sensory-communication-cards</loc><lastmod>2026-10-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/printables/emotion-cards</loc><lastmod>2026-10-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/word-cards</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/printables/word-puzzles</loc><lastmod>2026-10-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/printables/sound-position</loc><lastmod>2026-10-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/printables/kindergarten-worksheets</loc><priority>0.8</priority></url>
@@ -779,6 +782,7 @@
   <url><loc>https://ugabuga.co.il/printables/coloring/food/14</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/food/15</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/food/16</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/coloring/food/17</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/dinosaur/8</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/dinosaur/9</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/dinosaur/10</loc><priority>0.6</priority></url>
@@ -1395,6 +1399,7 @@
   <url><loc>https://ugabuga.co.il/printables/coloring/house/7</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/house/8</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/printables/coloring/house/9</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/grade-1-worksheets</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/printables/teacher-templates</loc><lastmod>2026-10-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/printables/teacher-templates/student-list</loc><lastmod>2026-10-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/printables/teacher-templates/attendance</loc><lastmod>2026-10-24</lastmod><priority>0.7</priority></url>

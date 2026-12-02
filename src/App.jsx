@@ -170,6 +170,7 @@ const GanHub = lazy(() => import('./pages/classroom/AudienceHubs').then(m => ({ 
 const TeacherByGrade = lazy(() => import('./pages/classroom/AudienceHubs').then(m => ({ default: m.TeacherByGrade })))
 const SoundPositionOnline = lazy(() => import('./pages/printables/SoundPositionGame').then(m => ({ default: m.SoundPositionOnline })))
 const EmotionCards = lazy(() => import('./pages/printables/EmotionCards'))
+const WordCards = lazy(() => import('./pages/printables/WordCards'))
 const ReadingByLetters = lazy(() => import('./pages/letters/ReadingByLetters'))
 const VowelStories = lazy(() => import('./pages/letters/VowelStories'))
 const FluencyGrade3 = lazy(() => import('./pages/reading/FluencyGrade3'))
@@ -879,6 +880,7 @@ export default function App() {
               <Route path="/printables/letter-flashcards" element={<LetterFlashcards />} />
               <Route path="/printables/sensory-communication-cards" element={<SensoryCommunicationCards />} />
               <Route path="/printables/emotion-cards" element={<EmotionCards />} />
+              <Route path="/printables/word-cards" element={<WordCards />} />
               <Route path="/printables/word-puzzles" element={<WordPuzzles />} />
               <Route path="/printables/sound-position" element={<SoundPosition />} />
               <Route path="/printables/reading-log" element={<ReadingLog />} />

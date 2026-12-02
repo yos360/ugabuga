@@ -35,3 +35,7 @@ Titles are written by the builder; never put request texts, emails, names or ids
 
 ## 2026-12-01
 - סיפורי חנוכה בניקוד לכיתה א׳ — שישה סיפורים קצרים בקמץ, פתח, שווא, חיריק וחולם, עם 4 שאלות הבנה לכל סיפור | https://ugabuga.co.il/booklets/hanukkah-nikud-stories-grade-1
+
+## 2026-12-02
+- דף צביעה לחנוכה: סופגנייה, לביבות ופך שמן חמודים עם פרצופים מחייכים | https://ugabuga.co.il/printables/coloring/food/17
+- כרטיסי מילים ראשונות להדפסה — 80 מילים ב־10 נושאים, מילה ותמונה, משחק התאמה ודף עבודה, עם ניקוד או בלי | https://ugabuga.co.il/printables/word-cards

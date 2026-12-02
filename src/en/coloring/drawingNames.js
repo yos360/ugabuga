@@ -94,6 +94,7 @@ export const EN_DRAWING_NAMES = {
     'Cute foods lining up at an ice cream truck',
     'A cute sushi party',
     'A cute pizza party',
+    'Cute Hanukkah doughnut, latkes and oil jug',
   ],
   dinosaur: [
     'Baby dinosaur hatching from an egg', 'Long-neck dinosaur eating leaves', 'Dinosaur playing ball', 'Dinosaur and volcano',
