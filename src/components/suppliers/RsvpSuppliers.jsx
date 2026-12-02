@@ -22,6 +22,10 @@ export default function RsvpSuppliers({ where }) {
   const withSource = url => `${url}${url.includes('?') ? '&' : '?'}utm_source=ugabuga&utm_medium=rsvp&utm_campaign=rsvp-${where}`
   return <aside className="no-print mx-auto mt-6 max-w-xl" dir="rtl" aria-label="ספקים לאירוע">
     <style>{'@media print{.no-print{display:none!important}}'}</style>
+    <Link to="/iq-test" onClick={() => track('rsvp-iq', '/iq-test')}
+      className="mb-4 flex min-h-[44px] items-center justify-center gap-2 rounded-2xl border-2 border-[var(--border)] bg-[var(--postit)] px-4 py-3 text-center font-bold text-[var(--ink)] shadow-[3px_3px_0_var(--border)] hover:-translate-y-0.5">
+      <span aria-hidden="true">🧠</span><span>חושבים שאתם חכמים? בואו נראה אתכם מנצחים את <u>מבחן ה־IQ שלנו</u></span>
+    </Link>
     <p className="mb-2 text-center text-sm font-bold text-slate-500">{where === 'host' ? '🎉 עוד משהו לאירוע שלכם?' : '🎉 מתכננים אירוע משלכם?'}</p>
     <div className="grid gap-3 sm:grid-cols-2">
       {list.map(s => {
