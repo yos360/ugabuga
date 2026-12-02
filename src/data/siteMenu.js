@@ -118,6 +118,7 @@ export const MENU_DOMAINS = [
           { to: '/emoji', label: 'אימוג׳י וסמיילים להעתקה', icon: '😀' },
           { to: '/tools/gematria', label: 'מחשבון גימטריה', icon: '🔢' },
           { to: '/iq-test', label: 'מבחן IQ קשה', icon: '🧠' },
+          { to: '/rare-answer', label: 'המשחק היומי: תשובה נדירה', icon: '💡' },
           { to: '/tools/truth-or-buga', label: 'אמת או בוגה', icon: '🎭' },
           { to: '/tools/spin-the-bottle', label: 'סובב את הבקבוק', icon: '🔄' },
           { to: '/tools/drawing-prompt', label: 'מה לצייר?', icon: '🎨' },
