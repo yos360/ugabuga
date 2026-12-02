@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'UQiceih5LAI', kind: 'tutorial', title: 'לוח שנה 2027 להדפסה, עם חגים ותאריך עברי', paths: ['/printables/calendar-2027'], category: 'tools', date: '2026-12-02',
+    desc: 'מדריך קצר ללוח השנה 2027: בוחרים דף לכל חודש או כל השנה בדף אחד, מוסיפים את ימי ההולדת של המשפחה, מעבירים אותם ליומן בטלפון, מעצבים כל חודש בתמונה ובמדבקות ומדפיסים. חינם, בלי הרשמה.' },
   { id: '-tjwaITuGZI', kind: 'tutorial', title: 'מבחן IQ חינם בעברית — 30 שאלות ב־20 דקות', paths: ['/iq-test'], category: 'learning', date: '2026-12-02',
     desc: 'מדריך קצר למבחן ה־IQ: מתחילים, עונים על 30 שאלות חשיבה ב־20 דקות, מקבלים ציון מ־60 עד 160 עם פרופיל בארבעה תחומים והסבר לכל שאלה, ונכנסים ללוח השיאים עם כינוי מוגרל. חינם, בלי הרשמה.' },
   { id: 'YoS7T3QsIO4', kind: 'tutorial', title: 'שטף קריאה כיתה ג׳ — קטעי קריאה מנוקדים עם מדידת זמן', paths: ['/learn/reading/fluency-grade-3'], category: 'learning', date: '2026-12-01',
@@ -152,6 +154,7 @@ export const VIDEOS = [
 
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
+  '/printables/calendar-2027': 'לוח שנה 2027',
   '/iq-test': 'מבחן IQ',
   '/learn/reading/fluency-grade-3': 'שטף קריאה לכיתה ג׳',
   '/duel': 'דו-קרב בוגה',
