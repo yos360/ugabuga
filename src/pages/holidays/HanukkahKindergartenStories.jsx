@@ -44,6 +44,7 @@ function StoryCard({ s, onPrint }) {
       <h2 id={`s-${s.id}`} className="flex-1 text-2xl font-bold">{s.emoji} {s.title}</h2>
       <span className="text-sm text-[var(--muted-foreground)]">{storyWords(s.paragraphs)} מילים · כ־3 דקות הקראה</span>
       <SpeakButton text={full} lang="he-IL" label={`השמעה: ${s.title}`} rate={0.8} />
+      <button type="button" onClick={() => onPrint(s.id)} className={btn} aria-label={`חוברת להדפסה: ${s.title}`}>🖨️ חוברת להדפסה</button>
     </header>
     <div className="space-y-3 text-xl leading-loose">{s.paragraphs.map((p, i) => <p key={i}>{p}</p>)}</div>
     <div className="mt-5 grid gap-4 md:grid-cols-2">
