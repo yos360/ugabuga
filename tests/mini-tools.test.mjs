@@ -24,3 +24,18 @@ test('quick tool SEO copy fits search snippets', () => {
     }
   }
 })
+
+test('fraction ↔ decimal is exact', async () => {
+  const { fractionToDecimal, formatDecimal, decimalToFraction } = await import('../src/pages/tools/mini/fractionMath.js')
+  assert.equal(formatDecimal(fractionToDecimal(1, 3)), '0.(3)')
+  assert.equal(formatDecimal(fractionToDecimal(3, 8)), '0.375')
+  assert.equal(formatDecimal(fractionToDecimal(1, 7)), '0.(142857)')
+  assert.equal(formatDecimal(fractionToDecimal(-5, 6)), '-0.8(3)')
+  assert.equal(formatDecimal(fractionToDecimal(4, 2)), '2')
+  assert.equal(fractionToDecimal(1, 0), null)
+  assert.deepEqual(decimalToFraction('0.375'), [3n, 8n])
+  assert.deepEqual(decimalToFraction('0.(3)'), [1n, 3n])
+  assert.deepEqual(decimalToFraction('1.2(36)'), [68n, 55n])
+  assert.deepEqual(decimalToFraction('-2.5'), [-5n, 2n])
+  assert.equal(decimalToFraction('abc'), null)
+})

@@ -526,3 +526,33 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 - [מבחן קריאה מהירה](https://ugabuga.co.il/tools/speed-reading-test): מודדים מילים לדקה ובודקים הבנה בשלושה קטעים
 - [ציור פיקסלים](https://ugabuga.co.il/tools/pixel-art-maker): מציירים בפיקסלים על רשת ושומרים כתמונה
 - [תופים](https://ugabuga.co.il/tools/drum-kit): 8 תופים במקלדת או במגע, בלי הורדה
+
+- [מסך לבן](https://ugabuga.co.il/tools/white-screen): מסך לבן במסך מלא — תאורה לשיחת וידאו, ניקוי מסך והעתקת ציורים
+- [מסך שחור](https://ugabuga.co.il/tools/black-screen): מסך שחור במסך מלא — מנוחה למסך, ריכוז ובדיקת דליפת אור
+- [בדיקת מסך](https://ugabuga.co.il/tools/screen-test): בדיקת פיקסלים מתים וצבעים במסך מלא
+- [בדיקת מקלדת](https://ugabuga.co.il/tools/keyboard-test): כל מקש שנלחץ נדלק על המקלדת שעל המסך
+- [בדיקת עכבר](https://ugabuga.co.il/tools/mouse-test): בדיקת לחיצות, דאבל קליק וגלגלת, ומונה קליקים לשנייה
+- [בדיקת מיקרופון](https://ugabuga.co.il/tools/mic-test): בדיקת מיקרופון עם מד עוצמה והקלטה קצרה, בלי להעלות כלום
+- [בדיקת מצלמה](https://ugabuga.co.il/tools/webcam-test): בדיקת מצלמת רשת: תמונה חיה, רזולוציה וצילום
+- [בדיקת רמקולים](https://ugabuga.co.il/tools/speaker-test): בדיקת רמקולים ואוזניות: שמאל, ימין וצלילים בכמה תדרים
+- [מקליט קול](https://ugabuga.co.il/tools/voice-recorder): מקליטים קול בדפדפן ומורידים את ההקלטה
+- [פנקס רשימות](https://ugabuga.co.il/tools/online-notepad): פנקס שנשמר לבד בדפדפן, עם ספירת מילים והורדה
+- [שעון מעורר](https://ugabuga.co.il/tools/alarm-clock): שעון מעורר בדפדפן עם נודניק ושלושה צלילים
+- [מצפן](https://ugabuga.co.il/tools/online-compass): מצפן בטלפון לפי החיישן, עם כיווני השמיים
+- [פלס](https://ugabuga.co.il/tools/bubble-level): פלס בטלפון עם בועה ומעלות
+- [סרגל](https://ugabuga.co.il/tools/online-ruler): סרגל על המסך בסנטימטרים ובאינצ׳ים, עם כיול לפי כרטיס
+- [סורק QR](https://ugabuga.co.il/tools/qr-code-scanner): סורקים קוד QR במצלמה או מתמונה
+- [אימון כיוון](https://ugabuga.co.il/tools/aim-trainer): 30 מטרות, זמן תגובה ממוצע ושיא אישי
+- [זיכרון מספרים](https://ugabuga.co.il/tools/number-memory-test): זוכרים מספר שהולך ומתארך — עד כמה ספרות תגיעו?
+- [סיפור מצחיק להשלמה](https://ugabuga.co.il/tools/silly-story-fill-in): ממלאים מילים בלי לדעת את הסיפור ומקבלים סיפור מצחיק
+- [אות אקראית](https://ugabuga.co.il/tools/random-letter-generator): מגרילים אות בעברית או באנגלית, גם בלי חזרות
+- [מחולל כינויים](https://ugabuga.co.il/tools/nickname-generator): כינויים מצחיקים וחמודים לילדים בלחיצה
+- [מחולל שמות משתמש](https://ugabuga.co.il/tools/username-generator): שמות משתמש באנגלית למשחקים, עם טיפים לבטיחות
+- [מחולל עלילות](https://ugabuga.co.il/tools/plot-generator): גיבור, מקום, בעיה ותפנית — רעיון לסיפור בלחיצה
+- [חזרה על טקסט](https://ugabuga.co.il/tools/text-repeater): משכפלים מילה, אימוג׳י או משפט עד 1,000 פעם
+- [אותיות גדולות וקטנות](https://ugabuga.co.il/tools/case-converter): ממירים טקסט באנגלית לאותיות גדולות, קטנות או תחילת משפט
+- [תו בלתי נראה](https://ugabuga.co.il/tools/invisible-character): רווח ריק לוואטסאפ ולשם במשחק, וסימני RLM ו־LRM
+- [שבר לעשרוני](https://ugabuga.co.il/tools/fraction-to-decimal): שבר לעשרוני ועשרוני לשבר, כולל שברים מחזוריים
+- [בוחר צבעים](https://ugabuga.co.il/tools/color-picker): קוד צבע HEX, RGB ו־HSL עם גוונים
+- [פלטת צבעים](https://ugabuga.co.il/tools/color-palette-generator): חמישה צבעים מתאימים בלחיצה, עם נעילה
+- [מחשבון שינה](https://ugabuga.co.il/tools/sleep-calculator): כמה שעות שינה לפי גיל ומתי ללכת לישון

@@ -1,19 +1,19 @@
 import { useMemo, useState } from 'react'
 
-const BOX = 'w-full min-h-[120px] wobbly-sm border-[3px] border-[var(--border)] bg-[var(--card)] p-3 text-lg leading-relaxed'
-const BTN = 'wobbly-md sketch-press min-h-[48px] border-[3px] border-[var(--border)] px-5 py-2 font-display font-bold cursor-pointer'
-const ON = 'bg-[var(--accent)] text-[var(--accent-foreground)]'
-const OFF = 'bg-[var(--card)]'
+export const BOX = 'w-full min-h-[120px] wobbly-sm border-[3px] border-[var(--border)] bg-[var(--card)] p-3 text-lg leading-relaxed'
+export const BTN = 'wobbly-md sketch-press min-h-[48px] border-[3px] border-[var(--border)] px-5 py-2 font-display font-bold cursor-pointer'
+export const ON = 'bg-[var(--accent)] text-[var(--accent-foreground)]'
+export const OFF = 'bg-[var(--card)]'
 
 const graphemes = s => typeof Intl !== 'undefined' && Intl.Segmenter ? [...new Intl.Segmenter('he', { granularity: 'grapheme' }).segment(s)].map(x => x.segment) : Array.from(s)
 
-function CopyButton({ text }) {
+export function CopyButton({ text }) {
   const [done, setDone] = useState(false)
   const copy = async () => { try { await navigator.clipboard.writeText(text); setDone(true); setTimeout(() => setDone(false), 1500) } catch { /* clipboard blocked: the text stays selectable */ } }
   return <button type="button" onClick={copy} disabled={!text} className={`${BTN} ${OFF} disabled:opacity-50`}>{done ? '✓ הועתק' : '📋 העתקה'}</button>
 }
 
-function Choice({ options, value, onChange, label }) {
+export function Choice({ options, value, onChange, label }) {
   return (
     <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-2 justify-center my-3">
       {options.map(([id, name]) => <button key={id} type="button" role="radio" aria-checked={value === id} onClick={() => onChange(id)} className={`${BTN} ${value === id ? ON : OFF}`}>{name}</button>)}
@@ -21,7 +21,7 @@ function Choice({ options, value, onChange, label }) {
   )
 }
 
-function Output({ text, dir }) {
+export function Output({ text, dir }) {
   return (
     <div className="mt-4">
       <output aria-live="polite" dir={dir} className={`${BOX} block whitespace-pre-wrap break-words`}>{text || <span className="text-[var(--muted-foreground)]">התוצאה תופיע כאן</span>}</output>

@@ -12,6 +12,10 @@ const FAMILIES = {
   generators: () => import('./generators.jsx'),
   text: () => import('./text.jsx'),
   classroom: () => import('./classroom.jsx'),
+  device: () => import('./device.jsx'),
+  sensors: () => import('./sensors.jsx'),
+  play: () => import('./play.jsx'),
+  extra: () => import('./extra.jsx'),
 }
 
 
