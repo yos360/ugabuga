@@ -85,7 +85,7 @@ function FractionDecimal() {
           <div aria-live="polite" className="mt-5">
             {d ? <>
               <p dir="ltr" className="font-display text-4xl break-all">{formatDecimal(d)}{d.truncated ? '…' : ''}</p>
-              {d.period && <p className="mt-2">החלק שבסוגריים חוזר על עצמו בלי סוף: {d.period} (מחזור של {d.period.length} {d.period.length === 1 ? 'ספרה' : 'ספרות'}).</p>}
+              {d.period && <p className="mt-2">החלק שבסוגריים חוזר על עצמו בלי סוף: {d.period} (מחזור של {d.period.length === 1 ? 'ספרה אחת' : `${d.period.length} ספרות`}).</p>}
               <p className="mt-1 text-[var(--muted-foreground)]">באחוזים: {+pct.toFixed(4)}%</p>
             </> : <p className="text-[var(--muted-foreground)]">{den.trim() === '0' ? 'אי אפשר לחלק באפס.' : 'כתבו מספרים שלמים במונה ובמכנה.'}</p>}
           </div>
