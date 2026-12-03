@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'XvzpEoZuM2E', kind: 'tutorial', title: 'מבחן בהבנת הנקרא לכיתה ד׳ עם מחוון להדפסה', paths: ['/learn/reading/test-grade-4'], category: 'learning', date: '2026-12-03',
+    desc: 'מדריך קצר למבחן בהבנת הנקרא לכיתה ד׳: בוחרים אחד משלושה מבחנים, פותחים את המחוון של כל שאלה, ומדפיסים את המבחן ואת המחוון למורה עם תשובה מלאה ותשובה חלקית ודף סיכום לתלמיד. חינם, בלי הרשמה.' },
   { id: 'oHHGDJ3PsUs', kind: 'tutorial', title: 'מבחן אוצר מילים באנגלית להדפסה: בונים בדקה', paths: ['/tools/vocab-quiz-maker'], category: 'tools', date: '2026-12-03',
     desc: 'מדריך קצר למחולל מבחן אוצר המילים באנגלית: בוחרים כיתה ונושאים או מדביקים רשימה משלכם, ומקבלים מבחן התאמה של 6 מילים ו־3 הגדרות בכל קבוצה, בגרסאות A, B ו־C ועם דף תשובות. חינם, בלי הרשמה.' },
   { id: 'UujESjyht3U', kind: 'tutorial', title: 'מחשבון גימטריה: כמה שווה השם שלכם?', paths: ['/tools/gematria'], category: 'tools', date: '2026-12-02',
@@ -158,6 +160,7 @@ export const VIDEOS = [
 
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
+  '/learn/reading/test-grade-4': 'מבחן בהבנת הנקרא לכיתה ד׳',
   '/printables/calendar-2027': 'לוח שנה 2027',
   '/tools/gematria': 'מחשבון גימטריה',
   '/tools/vocab-quiz-maker': 'מחולל מבחן אוצר מילים באנגלית',
