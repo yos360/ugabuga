@@ -3,8 +3,9 @@ import assert from 'node:assert/strict'
 import { DIMS, testQuestions, dimPoints } from '../src/data/readingTestsCommon.js'
 import { READING_TESTS as G4 } from '../src/data/readingTestsGrade4.js'
 import { READING_TESTS as G5 } from '../src/data/readingTestsGrade5.js'
+import { READING_TESTS as G6 } from '../src/data/readingTestsGrade6.js'
 
-for (const [grade, READING_TESTS] of [[4, G4], [5, G5]]) {
+for (const [grade, READING_TESTS] of [[4, G4], [5, G5], [6, G6]]) {
   test(`grade ${grade}: unique test and text ids`, () => {
     const ids = [...READING_TESTS.map(t => t.id), ...READING_TESTS.flatMap(t => t.texts.map(x => x.id))]
     assert.equal(new Set(ids).size, ids.length)

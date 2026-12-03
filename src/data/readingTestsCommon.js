@@ -1,4 +1,4 @@
-// Shared by the per-grade reading-comprehension tests (readingTestsGrade4.js, readingTestsGrade5.js).
+// Shared by the per-grade reading-comprehension tests (readingTestsGrade4/5/6.js).
 export const DIMS = ['איתור מידע', 'פרשנות והיסק', 'הערכה וביקורת']
 
 export const testById = (tests, id) => tests.find(t => t.id === id) || tests[0]

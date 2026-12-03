@@ -1,6 +1,7 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-03', emoji: '📝', title: 'מבחן בהבנת הנקרא לכיתה ו׳ עם מחוון', blurb: 'שלושה מבחנים מוכנים להדפסה — סיפור, כתבה, קטע מידע, טקסט טיעון ושתי עמדות. שאלות על עובדה ודעה, מטרת הכותב והשוואה בין קטעים, 100 נקודות בכל מבחן ומחוון למורה.', to: '/learn/reading/test-grade-6', kind: 'learn' },
   { date: '2026-12-02', emoji: '🗂️', title: 'כרטיסי מילים ראשונות להדפסה', blurb: '80 מילים ב־10 נושאים — חיות, אוכל, בית, גוף, משפחה ועוד. מילה ותמונה, משחק התאמה, כרטיסי קריאה ודף עבודה, עם ניקוד או בלי.', to: '/printables/word-cards', kind: 'print' },
   { date: '2026-12-02', emoji: '🍩', title: 'דף צביעה: מאכלי חנוכה חמודים', blurb: 'סופגנייה, לביבות ופך שמן עם פרצופים מחייכים, סביבון ודמי חנוכה — דף צביעה חדש להדפסה.', to: '/printables/coloring/food/17', kind: 'print' },
   { date: '2026-12-02', emoji: '📝', title: 'מבחן בהבנת הנקרא לכיתה ד׳ עם מחוון', blurb: 'שלושה מבחנים מוכנים להדפסה — סיפור, קטע מידע, שיר ומכתב. בכל מבחן 12 שאלות ו־100 נקודות, ומחוון למורה עם תשובה מלאה ותשובה חלקית לכל שאלה.', to: '/learn/reading/test-grade-4', kind: 'learn' },
