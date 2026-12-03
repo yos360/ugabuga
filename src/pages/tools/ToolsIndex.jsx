@@ -3,6 +3,7 @@ import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import { MENU_GROUPS, MENU_DOMAINS, CLASSROOM_MENU } from '../../data/siteMenu'
+import { MINI_TOOLS } from './mini/index'
 
 const DOMAINS = [...MENU_DOMAINS, CLASSROOM_MENU]
 
@@ -88,6 +89,12 @@ export default function ToolsIndex() {
           ))}
         </section>
       ))}
+      <section id="quick-tools" className="mb-12 scroll-mt-24">
+        <h2 className="mb-4 text-3xl font-black">⚡ כלים מהירים: משחקים, מחוללים וכלי כיתה</h2>
+        <ul className="grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
+          {MINI_TOOLS.map(([slug, , emoji, name]) => <li key={slug}><Link to={`/tools/${slug}`} className="block h-full card-lift wobbly-sm border-2 border-[var(--border)] bg-[var(--card)] p-3 font-bold"><span aria-hidden="true" className="text-2xl">{emoji}</span> {name}</Link></li>)}
+        </ul>
+      </section>
       <section className="mt-10 wobbly border-2 border-[var(--border)] bg-[var(--postit)] p-6 sketch-shadow-rich">
         <h2 className="text-2xl font-bold">איך לבחור את הכלי הנכון?</h2>
         <div className="mt-4 grid gap-4 text-sm leading-relaxed sm:grid-cols-3">

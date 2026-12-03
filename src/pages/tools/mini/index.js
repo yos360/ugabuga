@@ -1,0 +1,26 @@
+// Small one-screen tools at /tools/<slug>. Kept tiny on purpose: App.jsx imports it for the routes.
+// [slug, family file, emoji, short Hebrew name]. The page copy and the tool itself live in the family file.
+export const MINI_TOOLS = [
+  ['rock-paper-scissors', 'games', '✊', 'אבן נייר ומספריים'],
+  ['tower-of-hanoi', 'games', '🗼', 'מגדלי האנוי'],
+  ['code-breaker', 'games', '🔢', 'בול פגיעה'],
+  ['color-memory-game', 'games', '🟢', 'זיכרון צבעים'],
+  ['magic-answer-ball', 'games', '🎱', 'כדור קסם'],
+  ['random-word-generator', 'generators', '🔤', 'מילה אקראית'],
+  ['random-animal-generator', 'generators', '🦒', 'חיה אקראית'],
+  ['random-country-generator', 'generators', '🌍', 'מדינה אקראית'],
+  ['tongue-twisters', 'generators', '👅', 'שוברי לשון'],
+  ['debate-topics', 'generators', '🗣️', 'נושאים לוויכוח'],
+  ['backwards-text-generator', 'text', '🔁', 'טקסט הפוך'],
+  ['braille-translator', 'text', '⠃', 'מתרגם ברייל'],
+  ['binary-translator', 'text', '0️⃣', 'מתרגם בינארי'],
+  ['alphabetical-order', 'text', '🔡', 'סידור לפי א״ב'],
+  ['word-cloud-generator', 'text', '☁️', 'ענן מילים'],
+  ['white-noise', 'classroom', '🌊', 'רעש לבן'],
+  ['breathing-exercise', 'classroom', '🫁', 'תרגיל נשימה'],
+  ['tally-counter', 'classroom', '🔘', 'מונה לחיצות'],
+  ['online-protractor', 'classroom', '📐', 'מד זווית'],
+  ['speed-reading-test', 'classroom', '📖', 'מבחן קריאה מהירה'],
+  ['pixel-art-maker', 'classroom', '👾', 'ציור פיקסלים'],
+  ['drum-kit', 'classroom', '🥁', 'תופים'],
+]

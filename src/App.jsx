@@ -7,6 +7,7 @@ import { NavigationHistoryProvider } from './components/layout/NavigationHistory
 import { HelmetProvider } from 'react-helmet-async'
 import Layout from './components/layout/Layout'
 import PageErrorBoundary from './components/layout/PageErrorBoundary'
+import { MINI_TOOLS } from './pages/tools/mini/index'
 const TravelOffline = lazy(() => import('./travel/TravelOffline'))
 const TravelPlay = lazy(() => import('./travel/TravelPlay'))
 const TravelKit = lazy(() => import('./travel/TravelPrintables').then(m => ({ default: m.TravelKit })))
@@ -539,6 +540,7 @@ const Grade1Worksheets = lazy(() => import('./pages/classroom/Grade1Worksheets')
 const BugaDuel = lazy(() => import('./pages/games/BugaDuel'))
 const HolidayBlessings = lazy(() => import('./pages/holidays/HolidayBlessings'))
 const CoinFlip = lazy(() => import('./pages/tools/CoinFlip'))
+const MiniToolPage = lazy(() => import('./pages/tools/mini/Page'))
 const CountdownTimer = lazy(() => import('./pages/tools/CountdownTimer'))
 const Stopwatch = lazy(() => import('./pages/tools/Stopwatch'))
 const QrCodeMaker = lazy(() => import('./pages/tools/QrCodeMaker'))
@@ -1579,6 +1581,7 @@ export default function App() {
               <Route path="/dice" element={<Dice />} />
               <Route path="/tools/coin-flip" element={<CoinFlip />} />
               <Route path="/coin-flip" element={<CoinFlip />} />
+              {MINI_TOOLS.map(([slug]) => <Route key={slug} path={`/tools/${slug}`} element={<MiniToolPage slug={slug} />} />)}
               <Route path="/tools/hours-calculator" element={<HoursCalculator />} />
               <Route path="/tools/date-calculator" element={<DateCalculator />} />
               <Route path="/tools/world-clock" element={<WorldClock />} />

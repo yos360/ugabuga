@@ -502,3 +502,27 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 - [How to play dreidel](https://ugabuga.co.il/en/jewish-holidays/hanukkah/how-to-play-dreidel): The four letters, the simple rules and a dreidel you can spin on screen.
 - [Candle lighting and blessings](https://ugabuga.co.il/en/jewish-holidays/hanukkah/candle-lighting): The three blessings in Hebrew, transliteration and English, and how many candles to light each night.
 - [Hanukkah activities for kids](https://ugabuga.co.il/en/jewish-holidays/hanukkah/activities): Twelve easy ideas for the eight nights, with printables and games.
+
+## כלים מהירים (חדש, דצמבר 2026)
+- [אבן נייר ומספריים](https://ugabuga.co.il/tools/rock-paper-scissors): משחק נגד המחשב עם ניקוד והטוב מ־3 או מ־5
+- [מגדלי האנוי](https://ugabuga.co.il/tools/tower-of-hanoi): פאזל המגדלים הקלאסי, 3 עד 7 טבעות, עם מונה מהלכים
+- [בול פגיעה](https://ugabuga.co.il/tools/code-breaker): מנחשים קוד סודי של 4 ספרות לפי בול ופגיעה
+- [זיכרון צבעים](https://ugabuga.co.il/tools/color-memory-game): רצף צבעים שהולך ומתארך — חוזרים עליו בלי לטעות
+- [כדור קסם](https://ugabuga.co.il/tools/magic-answer-ball): שואלים שאלת כן או לא, מנערים ומקבלים תשובה בצחוק
+- [מילה אקראית](https://ugabuga.co.il/tools/random-word-generator): מילים אקראיות בעברית לפי נושא, לסיפור, לפנטומימה ולציור
+- [חיה אקראית](https://ugabuga.co.il/tools/random-animal-generator): חיה אקראית עם עובדה מעניינת ובית גידול
+- [מדינה אקראית](https://ugabuga.co.il/tools/random-country-generator): מדינה אקראית מכל העולם עם דגל, בירה ויבשת
+- [שוברי לשון](https://ugabuga.co.il/tools/tongue-twisters): שוברי לשון בעברית ברמות קל, בינוני וקשה
+- [נושאים לוויכוח](https://ugabuga.co.il/tools/debate-topics): נושאים לוויכוח ולדיבייט בכיתה, לפי גיל, ואיך מנהלים ויכוח
+- [טקסט הפוך](https://ugabuga.co.il/tools/backwards-text-generator): הופכים משפט: אותיות מהסוף, סדר מילים או כל מילה
+- [מתרגם ברייל](https://ugabuga.co.il/tools/braille-translator): מילים בעברית ובאנגלית בכתב ברייל, עם הסבר על לואי ברייל
+- [מתרגם בינארי](https://ugabuga.co.il/tools/binary-translator): טקסט ומספרים לבינארי וחזרה, עם הסבר על ביט ובייט
+- [סידור לפי א״ב](https://ugabuga.co.il/tools/alphabetical-order): מסדרים רשימת מילים או שמות לפי א״ב, בלי כפילויות
+- [ענן מילים](https://ugabuga.co.il/tools/word-cloud-generator): ענן מילים בעברית מטקסט, לסיכום שיעור ולמצגת
+- [רעש לבן](https://ugabuga.co.il/tools/white-noise): רעש לבן, ורוד וחום וקול גשם, עם טיימר כיבוי
+- [תרגיל נשימה](https://ugabuga.co.il/tools/breathing-exercise): עיגול מונחה לנשימת קופסה, 4-7-8 ונשימה רגועה לילדים
+- [מונה לחיצות](https://ugabuga.co.il/tools/tally-counter): מונה גדול בלחיצה, עד 4 מונים עם שמות
+- [מד זווית](https://ugabuga.co.il/tools/online-protractor): מד זווית על המסך עם זרוע נגררת וסוג הזווית
+- [מבחן קריאה מהירה](https://ugabuga.co.il/tools/speed-reading-test): מודדים מילים לדקה ובודקים הבנה בשלושה קטעים
+- [ציור פיקסלים](https://ugabuga.co.il/tools/pixel-art-maker): מציירים בפיקסלים על רשת ושומרים כתמונה
+- [תופים](https://ugabuga.co.il/tools/drum-kit): 8 תופים במקלדת או במגע, בלי הורדה
