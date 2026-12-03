@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'oHHGDJ3PsUs', kind: 'tutorial', title: 'מבחן אוצר מילים באנגלית להדפסה: בונים בדקה', paths: ['/tools/vocab-quiz-maker'], category: 'tools', date: '2026-12-03',
+    desc: 'מדריך קצר למחולל מבחן אוצר המילים באנגלית: בוחרים כיתה ונושאים או מדביקים רשימה משלכם, ומקבלים מבחן התאמה של 6 מילים ו־3 הגדרות בכל קבוצה, בגרסאות A, B ו־C ועם דף תשובות. חינם, בלי הרשמה.' },
   { id: 'UujESjyht3U', kind: 'tutorial', title: 'מחשבון גימטריה: כמה שווה השם שלכם?', paths: ['/tools/gematria'], category: 'tools', date: '2026-12-02',
     desc: 'מדריך קצר למחשבון הגימטריה: מקלידים שם, מילה או משפט, רואים את הערך של כל אות ואת הסכום, ומגלים אילו שמות ומושגים מהיהדות שווים אותו מספר. חינם, בלי הרשמה.' },
   { id: 'UQiceih5LAI', kind: 'tutorial', title: 'לוח שנה 2027 להדפסה, עם חגים ותאריך עברי', paths: ['/printables/calendar-2027'], category: 'tools', date: '2026-12-02',
@@ -158,6 +160,7 @@ export const VIDEOS = [
 export const VIDEO_PAGE_LABELS = {
   '/printables/calendar-2027': 'לוח שנה 2027',
   '/tools/gematria': 'מחשבון גימטריה',
+  '/tools/vocab-quiz-maker': 'מחולל מבחן אוצר מילים באנגלית',
   '/iq-test': 'מבחן IQ',
   '/learn/reading/fluency-grade-3': 'שטף קריאה לכיתה ג׳',
   '/duel': 'דו-קרב בוגה',
