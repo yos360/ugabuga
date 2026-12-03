@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'QJv8bbam4Ws', kind: 'tutorial', title: 'משחק יומי בעברית לכל המשפחה: אף אחד לא חשב על זה', paths: ['/rare-answer'], category: 'learning', date: '2026-12-03',
+    desc: 'מדריך קצר למשחק היומי „אף אחד לא חשב על זה”: חמש שאלות ביום, כותבים תשובה אחת לכל שאלה, מגלים כמה היא נדירה ומקבלים מ־10 עד 100 נקודות, ומשתפים את התוצאה בלי לגלות את התשובות. חינם, בלי הרשמה.' },
   { id: 'XvzpEoZuM2E', kind: 'tutorial', title: 'מבחן בהבנת הנקרא לכיתה ד׳ עם מחוון להדפסה', paths: ['/learn/reading/test-grade-4'], category: 'learning', date: '2026-12-03',
     desc: 'מדריך קצר למבחן בהבנת הנקרא לכיתה ד׳: בוחרים אחד משלושה מבחנים, פותחים את המחוון של כל שאלה, ומדפיסים את המבחן ואת המחוון למורה עם תשובה מלאה ותשובה חלקית ודף סיכום לתלמיד. חינם, בלי הרשמה.' },
   { id: 'oHHGDJ3PsUs', kind: 'tutorial', title: 'מבחן אוצר מילים באנגלית להדפסה: בונים בדקה', paths: ['/tools/vocab-quiz-maker'], category: 'tools', date: '2026-12-03',
@@ -160,6 +162,7 @@ export const VIDEOS = [
 
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
+  '/rare-answer': 'אף אחד לא חשב על זה',
   '/learn/reading/test-grade-4': 'מבחן בהבנת הנקרא לכיתה ד׳',
   '/printables/calendar-2027': 'לוח שנה 2027',
   '/tools/gematria': 'מחשבון גימטריה',
