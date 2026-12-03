@@ -1291,6 +1291,11 @@ export default function App() {
               <Route path="/learn/chemistry/concepts/:term" element={<ConceptPage key="chemistry-ct" subjectKey="chemistry" />} />
               <Route path="/learn/chemistry/:slug/exam" element={<SubjectExam key="chemistry-e" subjectKey="chemistry" />} />
               <Route path="/learn/chemistry/:slug" element={<SubjectTopic key="chemistry" subjectKey="chemistry" />} />
+              <Route path="/learn/physics" element={<SubjectHub key="physics" subjectKey="physics" />} />
+              <Route path="/learn/physics/concepts" element={<ConceptIndex key="physics-c" subjectKey="physics" />} />
+              <Route path="/learn/physics/concepts/:term" element={<ConceptPage key="physics-ct" subjectKey="physics" />} />
+              <Route path="/learn/physics/:slug/exam" element={<SubjectExam key="physics-e" subjectKey="physics" />} />
+              <Route path="/learn/physics/:slug" element={<SubjectTopic key="physics" subjectKey="physics" />} />
               <Route path="/learn/money" element={<SubjectHub key="money" subjectKey="money" />} />
               <Route path="/learn/money/concepts" element={<ConceptIndex key="money-c" subjectKey="money" />} />
               <Route path="/learn/money/concepts/:term" element={<ConceptPage key="money-ct" subjectKey="money" />} />
