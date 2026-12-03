@@ -30,7 +30,7 @@ const ORGANIZATION_REF = { '@type': 'Organization', '@id': 'https://ugabuga.co.i
 // suffix is dropped first (the page's own words matter more), and descriptions are cut at a word.
 export const TITLE_MAX = 70, DESC_MAX = 165
 export function seoTitle(title, lang = 'he') {
-  if (lang === 'en') { const full = `${title || "Ugabuga — Hebrew learning for families"} | Ugabuga`; return full.length <= TITLE_MAX ? full : title }
+  if (lang !== 'he') { const full = `${title || "Ugabuga — Hebrew learning for families"} | Ugabuga`; return full.length <= TITLE_MAX ? full : title }
   if (!title) return 'עוגה בוגה — משחקים, דפי הדפסה ולמידה לילדים | UGABUGA'
   const full = title + (title.includes('עוגה בוגה') ? ' | UGABUGA' : ' | עוגה בוגה')
   return full.length <= TITLE_MAX ? full : title
@@ -48,10 +48,11 @@ export function languageAlternates(path, counterpartPath, lang = 'he') {
   return [{ lang: 'he', href: 'https://ugabuga.co.il' + he }, { lang: 'en', href: 'https://ugabuga.co.il' + en }, { lang: 'x-default', href: 'https://ugabuga.co.il' + he }]
 }
 
-export default function SEO({ title, description, path, image = '/og-image.png', noindex = false, type = 'website', structuredData = null, lang = 'he', counterpartPath }) {
+export default function SEO({ title, description, path, image = '/og-image.png', noindex = false, type = 'website', structuredData = null, lang = 'he', counterpartPath, hreflang }) {
   const location = useLocation()
   // The Hebrew brand closes every title, so a search for "עוגה בוגה" matches the whole site.
-  const en = lang === 'en'
+  // `en` = any left-to-right page: English, and the few Russian pages (lang="ru").
+  const en = lang !== 'he'
   const siteName = en ? 'Ugabuga' : 'עוגה בוגה'
   const fullTitle = seoTitle(title, lang)
   const canonicalPath = path ?? location.pathname
@@ -63,7 +64,8 @@ export default function SEO({ title, description, path, image = '/og-image.png',
   const fullImage = shareImage.startsWith('http') ? shareImage : 'https://ugabuga.co.il' + shareImage
   const fullDescription = seoDescription(description) || 'משחקים לילדים, משחקי אונליין, דפי צביעה ודפי פעילות להדפסה, תרגול חשבון לפי כיתה, אותיות וקריאה — בעברית, בחינם וללא הרשמה.'
   const isHome = normalizedPath === '/'
-  const alternates = languageAlternates(normalizedPath, counterpartPath || (!en ? englishCounterpart(normalizedPath) : undefined), lang)
+  // `hreflang` lets a page list its own language versions, e.g. [{ lang: 'ru', path: '/ru/novyj-god' }].
+  const alternates = hreflang ? hreflang.map(a => ({ lang: a.lang, href: 'https://ugabuga.co.il' + a.path })) : languageAlternates(normalizedPath, counterpartPath || (!en ? englishCounterpart(normalizedPath) : undefined), lang)
 
   // The site-wide WebSite + SearchAction schema only makes sense once, on the
   // homepage — repeating it identically on every game/category/tool page is
@@ -122,7 +124,7 @@ export default function SEO({ title, description, path, image = '/og-image.png',
     'publisher': ORGANIZATION_REF,
   } : null
 
-  const englishSchema = en && !noindex ? { '@context': 'https://schema.org', '@type': 'WebPage', name: title || fullTitle, description: fullDescription, url, inLanguage: 'en', isAccessibleForFree: true, isPartOf: WEBSITE_REF, publisher: ORGANIZATION_REF } : null
+  const englishSchema = en && !noindex ? { '@context': 'https://schema.org', '@type': 'WebPage', name: title || fullTitle, description: fullDescription, url, inLanguage: lang, isAccessibleForFree: true, isPartOf: WEBSITE_REF, publisher: ORGANIZATION_REF } : null
   const schemas = [en ? englishSchema : schemaData, en ? null : pageSchema, toolSchema, ...extra].filter(Boolean)
 
   return (
@@ -140,7 +142,7 @@ export default function SEO({ title, description, path, image = '/og-image.png',
       {!preview && image === '/og-image.png' && <meta property="og:image:height" content="630" />}
       <meta property="og:image:alt" content={fullTitle} />
       <meta property="og:type" content={type} />
-      <meta property="og:locale" content={en ? 'en_US' : 'he_IL'} />
+      <meta property="og:locale" content={lang === 'ru' ? 'ru_RU' : en ? 'en_US' : 'he_IL'} />
       <meta property="og:site_name" content={siteName} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
