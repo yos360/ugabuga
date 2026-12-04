@@ -556,3 +556,17 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 - [בוחר צבעים](https://ugabuga.co.il/tools/color-picker): קוד צבע HEX, RGB ו־HSL עם גוונים
 - [פלטת צבעים](https://ugabuga.co.il/tools/color-palette-generator): חמישה צבעים מתאימים בלחיצה, עם נעילה
 - [מחשבון שינה](https://ugabuga.co.il/tools/sleep-calculator): כמה שעות שינה לפי גיל ומתי ללכת לישון
+- [משחק הדינוזאור](https://ugabuga.co.il/tools/dinosaur-game): דינוזאור קטן רץ, קופץ מעל סלעים ואוסף כוכבים
+- [התוכי המעופף](https://ugabuga.co.il/tools/flying-bird-game): תוכי כחול עף בין גפנים ועננים בלחיצה
+- [מבוך אונליין](https://ugabuga.co.il/tools/maze-muncher): מבוך חדש בכל פעם: אוספים כוכבים ויוצאים מהדלת
+- [לוח חידון](https://ugabuga.co.il/tools/quiz-board-maker): לוח שאלות לפי נושאים ונקודות לתחרות קבוצות בכיתה
+- [מבחן חברות](https://ugabuga.co.il/tools/friendship-test): כמה אתם מכירים את החבר? משחק לשניים על אותו מסך
+- [מבחן מילים באנגלית](https://ugabuga.co.il/tools/vocabulary-test): 10 שאלות על מילים באנגלית לפי נושא, עם המילים לחזרה
+- [שם אקראי](https://ugabuga.co.il/tools/random-name-generator): שם עברי אקראי עם משמעות, לבן, לבת או ליוניסקס
+- [שם לעסק](https://ugabuga.co.il/tools/business-name-generator): רעיונות לשם לדוכן לימונדה, מכירת עוגיות ועסקים קטנים
+- [המזל הסיני](https://ugabuga.co.il/tools/chinese-zodiac): לאיזו חיה במחזור הסיני שייכת שנת הלידה שלכם
+- [ממיר בסיסים](https://ugabuga.co.il/tools/binary-to-decimal): בינארי לעשרוני וגם בסיס 8 ו־16, עם פירוק
+- [ריבית דריבית](https://ugabuga.co.il/tools/compound-interest-calculator): כמה יצטבר בחיסכון ומה הוסיפה הריבית
+- [כתב מעוצב](https://ugabuga.co.il/tools/fancy-text-generator): אותיות מיוחדות באנגלית לביו ולשם במשחק
+- [טקסט דמה](https://ugabuga.co.il/tools/lorem-ipsum-generator): טקסט דמה בעברית ובלטינית לעיצוב
+- [סידור JSON](https://ugabuga.co.il/tools/json-formatter): בדיקה וסידור של JSON בדפדפן

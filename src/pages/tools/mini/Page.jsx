@@ -16,6 +16,9 @@ const FAMILIES = {
   sensors: () => import('./sensors.jsx'),
   play: () => import('./play.jsx'),
   extra: () => import('./extra.jsx'),
+  arcade: () => import('./arcade.jsx'),
+  classgames: () => import('./classgames.jsx'),
+  utils: () => import('./utils.jsx'),
 }
 
 

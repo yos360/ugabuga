@@ -39,3 +39,8 @@ test('fraction ↔ decimal is exact', async () => {
   assert.deepEqual(decimalToFraction('-2.5'), [-5n, 2n])
   assert.equal(decimalToFraction('abc'), null)
 })
+
+test('App route list matches the tool registry', async () => {
+  const { MINI_SLUGS } = await import('../src/pages/tools/mini/routes.js')
+  assert.deepEqual(MINI_SLUGS, MINI_TOOLS.map(t => t[0]))
+})
