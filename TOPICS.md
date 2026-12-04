@@ -286,3 +286,5 @@ Note 2026-12-03 (local 08:00 run): per the owner's 30.11 update the 08:00 reel w
 | 2026-12-04 | "כמה מהלכים הכי מעטים כדי להעביר 4 דיסקים?" — מגדלי האנוי (hook = 4 disks, minimum 15 never shown, masked ❓; choose 3–7 disks, tap peg to lift/move, big-on-small message, move counter vs minimum, legend of 64 gold disks / ~585 billion years / invented 1883) | /tools/tower-of-hanoi | ✗ | ✗ | ✗ | ✗ |
 
 Note 2026-12-04: cloud run, no browser — upload at 08:00 from the owner's Chrome. Files in uploads/2026-12-04/ (reel-upload.mp4, cover.jpg = second 3.9, captions.md); source in examples/hanoi-min-moves/. Facts from src/pages/tools/mini/games.jsx (TowerOfHanoi + guide). Audio -14.0 LUFS; verify in sync.
+
+Note 2026-12-04 (local 08:00 run): per the owner's 30.11 update the 08:00 reel was the supplier-recruitment reel (audience 5, balloons and event design) - see SUPPLIER-TOPICS.md. The hanoi-min-moves reel above was NOT uploaded.
