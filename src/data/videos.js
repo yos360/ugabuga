@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'Zq40zLKUsQc', kind: 'tutorial', title: 'רעש לבן לשינה ולריכוז, עם טיימר', paths: ['/tools/white-noise'], category: 'tools', date: '2026-12-04',
+    desc: 'מדריך קצר לרעש לבן: בוחרים צליל (לבן, ורוד, חום או גשם), מכוונים עוצמה נמוכה, קובעים טיימר שינה של 15, 30 או 60 דקות ולוחצים "הפעילו". חינם, ישר בדפדפן.' },
   { id: 'JGJe1wbtBEo', kind: 'tutorial', title: 'פיזיקה לילדים — לחץ, ציפה, כוחות וחשמל עם חידון', paths: ['/learn/physics', '/learn/physics/pressure-density-and-buoyancy'], category: 'learning', date: '2026-12-04',
     desc: 'מדריך קצר לנושא פיזיקה לילדים: בוחרים כיתה מה׳ עד ט׳, נכנסים לשיעור, עוברים שיעור אינטראקטיבי צעד אחרי צעד, עונים על חידון של 8 שאלות ומדפיסים דף עבודה או מבחן לדוגמה.' },
   { id: 'VisoLTaLhzU', kind: 'tutorial', title: 'בול פגיעה אונליין: איך משחקים נגד המחשב', paths: ['/tools/code-breaker'], category: 'learning', date: '2026-12-04',
@@ -174,6 +176,7 @@ export const VIDEO_PAGE_LABELS = {
   '/tools/gematria': 'מחשבון גימטריה',
   '/tools/vocab-quiz-maker': 'מחולל מבחן אוצר מילים באנגלית',
   '/tools/code-breaker': 'בול פגיעה אונליין',
+  '/tools/white-noise': 'רעש לבן לשינה ולריכוז',
   '/iq-test': 'מבחן IQ',
   '/learn/reading/fluency-grade-3': 'שטף קריאה לכיתה ג׳',
   '/duel': 'דו-קרב בוגה',
