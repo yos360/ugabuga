@@ -11,6 +11,9 @@ import { IDEA_DEEP } from '../../data/ideaArticlesDeep'
 import { nearby } from '../../utils/nearby'
 import HanukkahOrganize from '../../components/hanukkah/HanukkahOrganize'
 import RichText from '../../components/ui/RichText'
+import { lazy, Suspense } from 'react'
+
+const RainyMovementGames = lazy(() => import('../../components/ideas/RainyMovementGames'))
 
 const ARTICLE_SLUGS = Object.keys(IDEA_ARTICLES)
 
@@ -70,6 +73,7 @@ export default function IdeaArticlePage() {
       </div>
 
       {slug === 'hanukkah-party' && <HanukkahOrganize className="mt-8" />}
+      {slug === 'what-to-do-rainy-day' && <Suspense fallback={null}><RainyMovementGames className="mt-10" /></Suspense>}
 
       {article.tips?.length > 0 && (
         <div className="wobbly relative mt-8 border-2 border-[var(--border)] bg-[var(--postit)] p-6 sketch-shadow pin">
