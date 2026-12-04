@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'VisoLTaLhzU', kind: 'tutorial', title: 'בול פגיעה אונליין: איך משחקים נגד המחשב', paths: ['/tools/code-breaker'], category: 'learning', date: '2026-12-04',
+    desc: 'מדריך קצר לבול פגיעה אונליין: בוחרים רמה של 3 או 4 ספרות, מקלידים ניחוש, קוראים בטבלה כמה בולים וכמה פגיעות, וממשיכים לנחש עד שמפצחים את הקוד. חינם, בלי הרשמה.' },
   { id: 'QJv8bbam4Ws', kind: 'tutorial', title: 'משחק יומי בעברית לכל המשפחה: אף אחד לא חשב על זה', paths: ['/rare-answer'], category: 'learning', date: '2026-12-03',
     desc: 'מדריך קצר למשחק היומי „אף אחד לא חשב על זה”: חמש שאלות ביום, כותבים תשובה אחת לכל שאלה, מגלים כמה היא נדירה ומקבלים מ־10 עד 100 נקודות, ומשתפים את התוצאה בלי לגלות את התשובות. חינם, בלי הרשמה.' },
   { id: 'XvzpEoZuM2E', kind: 'tutorial', title: 'מבחן בהבנת הנקרא לכיתה ד׳ עם מחוון להדפסה', paths: ['/learn/reading/test-grade-4'], category: 'learning', date: '2026-12-03',
@@ -167,6 +169,7 @@ export const VIDEO_PAGE_LABELS = {
   '/printables/calendar-2027': 'לוח שנה 2027',
   '/tools/gematria': 'מחשבון גימטריה',
   '/tools/vocab-quiz-maker': 'מחולל מבחן אוצר מילים באנגלית',
+  '/tools/code-breaker': 'בול פגיעה אונליין',
   '/iq-test': 'מבחן IQ',
   '/learn/reading/fluency-grade-3': 'שטף קריאה לכיתה ג׳',
   '/duel': 'דו-קרב בוגה',
