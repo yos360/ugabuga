@@ -282,3 +282,7 @@ Note 2026-12-02 (local 08:00 run): per the owner's 30.11 update the 08:00 reel w
 Note 2026-12-03: cloud run, no browser — upload at 08:00 from the owner's Chrome. Files in uploads/2026-12-03/ (reel-upload.mp4, cover.jpg = second 3.9, captions.md); source in examples/rare-answer/. Facts from src/pages/games/RareAnswer.jsx, src/utils/rareAnswer.js and src/data/rareAnswers.js (main 2e0f543); step 3/4 numbers are answersOf() output. Step-5 score 340/500 and the 3-day streak are a sample result. Audio -14.0 LUFS; verify all ✓ in sync. Backlog still ✗: 11-28 sudoku, 11-29 mazes, 11-30 candle order, 12-01 duel, 12-02 nikud stories.
 
 Note 2026-12-03 (local 08:00 run): per the owner's 30.11 update the 08:00 reel was the supplier-recruitment reel (audience 4, event stalls: popcorn, cotton candy, slush) - see SUPPLIER-TOPICS.md. The rare-answer reel above was NOT uploaded.
+
+| 2026-12-04 | "כמה מהלכים הכי מעטים כדי להעביר 4 דיסקים?" — מגדלי האנוי (hook = 4 disks, minimum 15 never shown, masked ❓; choose 3–7 disks, tap peg to lift/move, big-on-small message, move counter vs minimum, legend of 64 gold disks / ~585 billion years / invented 1883) | /tools/tower-of-hanoi | ✗ | ✗ | ✗ | ✗ |
+
+Note 2026-12-04: cloud run, no browser — upload at 08:00 from the owner's Chrome. Files in uploads/2026-12-04/ (reel-upload.mp4, cover.jpg = second 3.9, captions.md); source in examples/hanoi-min-moves/. Facts from src/pages/tools/mini/games.jsx (TowerOfHanoi + guide). Audio -14.0 LUFS; verify in sync.
