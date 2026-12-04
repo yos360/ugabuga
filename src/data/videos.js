@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'JGJe1wbtBEo', kind: 'tutorial', title: 'פיזיקה לילדים — לחץ, ציפה, כוחות וחשמל עם חידון', paths: ['/learn/physics', '/learn/physics/pressure-density-and-buoyancy'], category: 'learning', date: '2026-12-04',
+    desc: 'מדריך קצר לנושא פיזיקה לילדים: בוחרים כיתה מה׳ עד ט׳, נכנסים לשיעור, עוברים שיעור אינטראקטיבי צעד אחרי צעד, עונים על חידון של 8 שאלות ומדפיסים דף עבודה או מבחן לדוגמה.' },
   { id: 'VisoLTaLhzU', kind: 'tutorial', title: 'בול פגיעה אונליין: איך משחקים נגד המחשב', paths: ['/tools/code-breaker'], category: 'learning', date: '2026-12-04',
     desc: 'מדריך קצר לבול פגיעה אונליין: בוחרים רמה של 3 או 4 ספרות, מקלידים ניחוש, קוראים בטבלה כמה בולים וכמה פגיעות, וממשיכים לנחש עד שמפצחים את הקוד. חינם, בלי הרשמה.' },
   { id: 'QJv8bbam4Ws', kind: 'tutorial', title: 'משחק יומי בעברית לכל המשפחה: אף אחד לא חשב על זה', paths: ['/rare-answer'], category: 'learning', date: '2026-12-03',
@@ -164,6 +166,8 @@ export const VIDEOS = [
 
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
+  '/learn/physics': 'פיזיקה לילדים',
+  '/learn/physics/pressure-density-and-buoyancy': 'לחץ, צפיפות וציפה',
   '/rare-answer': 'אף אחד לא חשב על זה',
   '/learn/reading/test-grade-4': 'מבחן בהבנת הנקרא לכיתה ד׳',
   '/printables/calendar-2027': 'לוח שנה 2027',
