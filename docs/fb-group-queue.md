@@ -39,3 +39,6 @@ Titles are written by the builder; never put request texts, emails, names or ids
 ## 2026-12-02
 - דף צביעה לחנוכה: סופגנייה, לביבות ופך שמן חמודים עם פרצופים מחייכים | https://ugabuga.co.il/printables/coloring/food/17
 - כרטיסי מילים ראשונות להדפסה — 80 מילים ב־10 נושאים, מילה ותמונה, משחק התאמה ודף עבודה, עם ניקוד או בלי | https://ugabuga.co.il/printables/word-cards
+
+## 2026-12-04
+- חידות "מה זה?" — חוברת שפה לכיתות א׳–ג׳: עשר חידות קריאה עם שאלות הבנה, כתיבה וציור | https://ugabuga.co.il/booklets/what-is-it-riddles
