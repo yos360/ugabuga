@@ -257,8 +257,8 @@
   function shotPrint(ctx, t) {
     bg(ctx); header(ctx, t, S.steps[4]);
     const a = ease.outBack(clamp((t - T(10, 0.5)) / 0.4), 1.4), b = ease.outBack(clamp((t - T(10, 2)) / 0.4), 1.4);
-    if (a > 0) { ctx.save(); ctx.translate(0, (1 - a) * 300); ctx.globalAlpha = clamp(a * 2); ctx.rotate(0.03); sheet(ctx, 735, 800, 390, 520, '💌', 'הזמנה לחתונה', ['שמות, תמונה ותאריך', 'לוואטסאפ, לסטורי', 'ולהדפסה']); ctx.restore(); }
-    if (b > 0) { ctx.save(); ctx.translate(0, (1 - b) * 300); ctx.globalAlpha = clamp(b * 2); ctx.rotate(-0.03); sheet(ctx, 345, 800, 390, 520, '✅', 'אישורי הגעה', ['קישור אחד בוואטסאפ', 'מי מגיע וכמה מנות', 'ורגישויות במזון']); ctx.restore(); }
+    if (a > 0) { ctx.save(); ctx.translate(0, (1 - a) * 300); ctx.globalAlpha = clamp(a * 2); ctx.rotate(0.03); sheet(ctx, 750, 800, 390, 520, '💌', 'הזמנה לחתונה', ['שמות, תמונה ותאריך', 'לוואטסאפ, לסטורי', 'ולהדפסה']); ctx.restore(); }
+    if (b > 0) { ctx.save(); ctx.translate(0, (1 - b) * 300); ctx.globalAlpha = clamp(b * 2); ctx.rotate(-0.03); sheet(ctx, 330, 800, 390, 520, '✅', 'אישורי הגעה', ['קישור אחד בוואטסאפ', 'מי מגיע וכמה מנות', 'ורגישויות במזון']); ctx.restore(); }
     const press = t >= ev.printBtn ? 1 - 0.08 * pulse(t, ev.printBtn, 10) : 1;
     if (t >= T(10, 3)) {
       ctx.save(); ctx.translate(W / 2, 1150); ctx.scale(press, press);
