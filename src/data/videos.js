@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'HRaqdRcfNVY', kind: 'tutorial', title: 'כימיה לילדים — 16 שיעורים עם חידון ודף עבודה', paths: ['/learn/chemistry', '/learn/chemistry/kitchen-chemistry'], category: 'learning', date: '2026-12-05',
+    desc: 'מדריך קצר לנושא כימיה לילדים: בוחרים כיתה מה׳ עד ט׳, נכנסים לשיעור כמו כימיה במטבח, עוברים שיעור אינטראקטיבי צעד אחרי צעד, עונים על חידון של 8 שאלות ומדפיסים דף עבודה או מבחן לדוגמה.' },
   { id: 'Zq40zLKUsQc', kind: 'tutorial', title: 'רעש לבן לשינה ולריכוז, עם טיימר', paths: ['/tools/white-noise'], category: 'tools', date: '2026-12-04',
     desc: 'מדריך קצר לרעש לבן: בוחרים צליל (לבן, ורוד, חום או גשם), מכוונים עוצמה נמוכה, קובעים טיימר שינה של 15, 30 או 60 דקות ולוחצים "הפעילו". חינם, ישר בדפדפן.' },
   { id: 'JGJe1wbtBEo', kind: 'tutorial', title: 'פיזיקה לילדים — לחץ, ציפה, כוחות וחשמל עם חידון', paths: ['/learn/physics', '/learn/physics/pressure-density-and-buoyancy'], category: 'learning', date: '2026-12-04',
@@ -168,6 +170,8 @@ export const VIDEOS = [
 
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
+  '/learn/chemistry': 'כימיה לילדים',
+  '/learn/chemistry/kitchen-chemistry': 'כימיה במטבח',
   '/learn/physics': 'פיזיקה לילדים',
   '/learn/physics/pressure-density-and-buoyancy': 'לחץ, צפיפות וציפה',
   '/rare-answer': 'אף אחד לא חשב על זה',
