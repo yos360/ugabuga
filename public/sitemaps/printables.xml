@@ -106,6 +106,7 @@
   <url><loc>https://ugabuga.co.il/booklets/grade-2-prep</loc><lastmod>2026-11-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/booklets/kamatz-accuracy</loc><lastmod>2026-11-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/booklets/hanukkah-nikud-stories-grade-1</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/booklets/what-is-it-riddles</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/booklets/nikud-short-texts</loc><lastmod>2026-11-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/booklets/age-5</loc><lastmod>2026-11-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/booklets/math-grade-3</loc><lastmod>2026-11-02</lastmod><priority>0.8</priority></url>
@@ -129,6 +130,7 @@
   <url><loc>https://ugabuga.co.il/booklets/tanakh-grade-2</loc><lastmod>2026-11-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/booklets/tanakh-grade-9</loc><lastmod>2026-11-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/booklets/tanakh-high-school</loc><lastmod>2026-11-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/booklets/ruth-high-school</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/booklets/history-high-school</loc><lastmod>2026-11-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/booklets/biology-high-school</loc><lastmod>2026-11-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/booklets/literature-high-school</loc><lastmod>2026-11-03</lastmod><priority>0.8</priority></url>
@@ -186,7 +188,7 @@
   <url><loc>https://ugabuga.co.il/printables/letter-flashcards</loc><image:image><image:loc>https://ugabuga.co.il/previews/printables--letter-flashcards.jpg</image:loc><image:title>כרטיסיות אותיות להדפסה חינם</image:title></image:image><priority>0.9</priority></url>
   <url><loc>https://ugabuga.co.il/printables/sensory-communication-cards</loc><lastmod>2026-10-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/printables/emotion-cards</loc><lastmod>2026-10-27</lastmod><priority>0.8</priority></url>
-  <url><loc>https://ugabuga.co.il/printables/word-cards</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/printables/word-cards</loc><video:video><video:thumbnail_loc>https://i.ytimg.com/vi/nsa5kMkMThQ/hqdefault.jpg</video:thumbnail_loc><video:title>כרטיסי מילים להדפסה לגן ולכיתה א׳ — עם תמונה וניקוד</video:title><video:description>מדריך קצר לכרטיסי המילים הראשונות: בוחרים אחד מ־10 נושאים, ומדפיסים כרטיסי תמונה + מילה, משחק התאמה, כרטיסי קריאה בלי תמונה או דף עבודה שבו מותחים קו מהמילה לתמונה — עם ניקוד או בלי, צבעוני או שחור־לבן.</video:description><video:player_loc>https://www.youtube.com/embed/nsa5kMkMThQ</video:player_loc><video:publication_date>2026-12-05T12:00:00+02:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/printables/word-puzzles</loc><lastmod>2026-10-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/printables/sound-position</loc><lastmod>2026-10-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/printables/kindergarten-worksheets</loc><priority>0.8</priority></url>

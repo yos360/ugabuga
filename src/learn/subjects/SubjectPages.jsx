@@ -412,6 +412,7 @@ export function ConceptPage({ subjectKey }) {
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, LEARN_CRUMB, crumb(s), { label: 'מילון מושגים', href: `/learn/${s.key}/concepts` }, { label: c.term }]} />
     <h1 className="text-4xl sm:text-5xl text-center mb-4">{c.title || `מה זה ${c.term}?`}</h1>
     <p className="sj-intro"><Rich text={c.short} /></p>
+    {c.tool && <p className="mt-3 text-center"><Link to={c.tool.href} className="ln-box inline-block font-bold underline">{c.tool.label}</Link></p>}
     <article className="sj-article">{c.body.map((p, i) => <p key={i}><Rich text={p} /></p>)}</article>
     <aside className="sj-facts" aria-labelledby="ex-h"><h2 id="ex-h">🔎 דוגמאות</h2><ul>{c.examples.map((e, i) => <li key={i}><Rich text={e} /></li>)}</ul></aside>
     {c.remember && <p className="ln-box mt-4"><b>💡 איך זוכרים?</b> {c.remember}</p>}
