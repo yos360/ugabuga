@@ -4,6 +4,8 @@
 .ln-btn{min-height:52px;padding:10px 22px;border-radius:14px;border:2px solid var(--border,#1d2233);background:var(--yellow,#ffd23f);font-weight:900;font-size:18px;box-shadow:3px 3px 0 var(--border,#1d2233)}
 .ln-btn.alt{background:var(--card,#fff)}
 .ln-btn.go{background:#7dd87a}
+/* answer feedback: Tailwind bg-* alone loses to .ln-btn.alt */
+.ln-btn.bg-emerald-200{background:#a7f3d0}.ln-btn.bg-rose-200{background:#fecdd3}
 .ln-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--border,#1d2233)}
 .ln-box{border:2px solid var(--border,#1d2233);border-radius:20px;background:var(--card,#fff);padding:18px;box-shadow:4px 4px 0 var(--border,#1d2233)}
 .ln-big{font-size:clamp(44px,12vw,92px);font-weight:900;line-height:1.1;text-align:center;margin:10px 0;word-break:break-word}
