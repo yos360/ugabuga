@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'T3er2r8_tkM', kind: 'tutorial', title: 'משחקי חשבון לפי כיתה, א׳–ו׳ — 3 משחקים אונליין בחינם', paths: ['/math/games', '/math/games/grade-1', '/math/games/grade-2', '/math/games/grade-3', '/math/games/grade-4', '/math/games/grade-5', '/math/games/grade-6'], category: 'learning', date: '2026-12-05',
+    desc: 'מדריך קצר למשחקי החשבון לפי כיתה: בוחרים כיתה, נושא ורמה, ומשחקים במרוץ דקה, בבוגה מטפס להר (10 תרגילים ו־3 לבבות) ובבלוני תשובות. אחרי טעות מופיע הסבר קצר, והשיא האישי נשמר במכשיר.' },
   { id: 'HRaqdRcfNVY', kind: 'tutorial', title: 'כימיה לילדים — 16 שיעורים עם חידון ודף עבודה', paths: ['/learn/chemistry', '/learn/chemistry/kitchen-chemistry'], category: 'learning', date: '2026-12-05',
     desc: 'מדריך קצר לנושא כימיה לילדים: בוחרים כיתה מה׳ עד ט׳, נכנסים לשיעור כמו כימיה במטבח, עוברים שיעור אינטראקטיבי צעד אחרי צעד, עונים על חידון של 8 שאלות ומדפיסים דף עבודה או מבחן לדוגמה.' },
   { id: 'Zq40zLKUsQc', kind: 'tutorial', title: 'רעש לבן לשינה ולריכוז, עם טיימר', paths: ['/tools/white-noise'], category: 'tools', date: '2026-12-04',
@@ -170,6 +172,13 @@ export const VIDEOS = [
 
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
+  '/math/games': 'משחקי חשבון לפי כיתה',
+  '/math/games/grade-1': 'משחקי חשבון לכיתה א׳',
+  '/math/games/grade-2': 'משחקי חשבון לכיתה ב׳',
+  '/math/games/grade-3': 'משחקי חשבון לכיתה ג׳',
+  '/math/games/grade-4': 'משחקי חשבון לכיתה ד׳',
+  '/math/games/grade-5': 'משחקי חשבון לכיתה ה׳',
+  '/math/games/grade-6': 'משחקי חשבון לכיתה ו׳',
   '/learn/chemistry': 'כימיה לילדים',
   '/learn/chemistry/kitchen-chemistry': 'כימיה במטבח',
   '/learn/physics': 'פיזיקה לילדים',
