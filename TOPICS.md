@@ -288,3 +288,7 @@ Note 2026-12-03 (local 08:00 run): per the owner's 30.11 update the 08:00 reel w
 Note 2026-12-04: cloud run, no browser — upload at 08:00 from the owner's Chrome. Files in uploads/2026-12-04/ (reel-upload.mp4, cover.jpg = second 3.9, captions.md); source in examples/hanoi-min-moves/. Facts from src/pages/tools/mini/games.jsx (TowerOfHanoi + guide). Audio -14.0 LUFS; verify in sync.
 
 Note 2026-12-04 (local 08:00 run): per the owner's 30.11 update the 08:00 reel was the supplier-recruitment reel (audience 5, balloons and event design) - see SUPPLIER-TOPICS.md. The hanoi-min-moves reel above was NOT uploaded.
+
+| 2026-12-05 | "צפרדע קופצת, נחש זוחל, פיל צועד — איזה משחק זה?" — 15 משחקי תנועה ליום גשם (hook = real rules of "חיות בסלון", options 1 גשר ומנהרה / 2 חיות בסלון / 3 פסלים מוזיקליים, answer never marked; age filter 3–5 / 6–8 / 9–12, 5 games per age, card with time/players/needs/how, "צריך:" lines, article sections morning/midday/calm, print cards; home, class, afternoon program) | /ideas/what-to-do-rainy-day | ✗ YouTube | ✗ Instagram | ✗ Facebook | ✗ TikTok |
+
+Note 2026-12-05: cloud run, no browser — upload at 08:00 from the owner's Chrome. Files in uploads/2026-12-05/ (reel-upload.mp4, cover.jpg = second 3.9, captions.md); source in examples/rainy-day-games/. Facts from src/data/rainyMovementGames.js, src/components/ideas/RainyMovementGames.jsx and src/data/ideaArticles.js (main d5c1e12). Audio -14.0 LUFS; verify all ✓ in sync.
