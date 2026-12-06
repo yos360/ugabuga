@@ -79,8 +79,25 @@ Data rules: read-only, aggregate numbers and page paths only.
 | 64 | Mobile Google is the leak again: 496 visits/7d, only 29% act, 62% leave at once (desktop Google 46% act). Single-topic pages: `/learn/reading/social-media-age` 27 of 34 entries leave (idea 60 "next passage" link did not move it: 80% -> 79%) - try a "start the quiz" button right under the title | reading passages | mobile Google visits with an action 29% -> 40% | suggested (needs approval: template change) |
 | 65 | `/holidays/hanukkah/kindergarten-stories`: 18 of 21 entries leave; the print button sat under each story. Now also a print-booklet button in each story header | `/holidays/hanukkah/kindergarten-stories` | single-page share 86% -> 65% | done 2.12, measure 9.12 |
 | 66 | `/search` has 6 JS errors (class `type`) in 7d and 67 opens: find the cause (needs error file+line, see ideas 24/57) | `/search` | JS errors 6/week -> 0 | suggested |
+| 67 | `/learn/lashon/text-types` is a new entry (43 entries/7d, 41 leave with no action): the interactive-lesson button and quiz sit below the intro; try a "start the quiz" button right under the title (same template idea as 64: all `/learn/*/<topic>` pages) | `/learn/<subject>/<topic>` | single-page share of entries 95% -> 75% | suggested (template change, needs approval) |
+| 68 | `/` is still the biggest launcher: 227 opens/7d, 3 actions, 106 entries, 31 leave at once, only 12% scroll past half. Show the 4 most used entrances (reading, Hanukkah booklets, coloring, letters) as big tiles above the fold | `/` | home visit -> next-page click 55% -> 70% | suggested (home layout, needs approval) |
+| 69 | `/search` JS errors (class `type`) rose to 12/7d (6 before). Needs file+line to find the cause (ideas 24/57/66) | `/search` | JS errors 12/week -> 0 | suggested (owner decision: store error file+line) |
+| 70 | `/tools/coin-flip` ("הטלת מטבע": 647 Google impressions/7d, 2 clicks, position 10): added 2 activity ideas, 4 tips and 3 FAQ entries (also in FAQPage JSON-LD) | `/tools/coin-flip` | Google clicks, scroll to 50% | done 6.12, measure 20.12 |
 
 ## Data findings
+
+### 2026-12-06 (7d = 30.11-6.12 vs previous 7d; Sunday morning, today partial)
+- Visits 3,594 vs 2,505 (+43%, new high; 29.11-2.12 each ~570-610 people); prints+PDFs 2,006 vs 1,277 (+57%, Hanukkah booklets/coloring); shares 87 vs 57; plays 148 vs 139. Fell on Thu-Fri (464 / 340 people), Fri-Sat are the quietest days. 80 of 3,507 people (2%) appeared on 2+ days (id lives one day, so a floor).
+- Pages per visit: 60% of visits open one page (2,111 of ~3,500), 16% open 3 pages, 6% open 8+.
+- Sources (7d visits / acted / leave): desktop Google 1,077/502/427 (47% act); mobile Google 662/194/393 (29% act, 59% leave - still the biggest leak); desktop Bing 516/221/218; mobile other 374/149/137; mobile direct 320/121/150; mobile WhatsApp 200/56/116 (guest links).
+- Hours (28d visits): 08:00-22:00 flat at 500-690 per hour, peak 17:00; night 02-05 empty.
+- Entries (7d, entries / leave / acted): `/` 106/31/59; hanukkiah coloring 102/13/64; booklets Hanukkah grade 5 102/40/60, grade 4 73/30/33, grade 2 70/20/38; `/learn/reading` 69/9/41; `/learn/lashon/text-types` 43/41/1 (new, 95% leave); `/holidays/hanukkah/greetings` 43/28/14 (65% leave, probably copy-and-go); `/learn/reading/olive-tree` 26/21/1; `/learn/reading/social-media-age` 27/17/5.
+- Open -> action (7d opens / prints / uses): booklets grade 5 145/112/19, grade 2 120/55/20, grade 4 102/56, grade 1 82/52, grade 3 48/41; hanukkiah coloring 148/78 (+ `/1` 52/69); dreidel coloring 96/35; `/learn/reading/grade-7` 89/26/92; `/letters/game` 52/1/157; `/iq-test` 43/1/114. Launchers with 0 actions: `/` 227, `/learn/reading` 178, Hanukkah hub 105 (4 uses), `/printables` 87, `/search` 82, `/en/reading-comprehension` 80, `/kids` 76, `/printables/coloring` 70.
+- Next steps (nav 7d): hanukkiah coloring -> `/1` 48; `/learn/reading` -> grades 6/3/5/1/2 (34/17/17/15/15); Hanukkah hub -> worksheets 13, coloring 10 (the 3 big buttons from idea 59 are used, 23 clicks); `/kids` -> online games 12, ABC game 10; `/printables/coloring` -> hanukkiah 9.
+- Scroll to 50% (7d): `/` 6% (213 views), `/learn/reading` 5% (173), hanukkiah coloring 6%, Hanukkah hub 12%, `/printables` 30%, `/kids` 99 of 73 views (counted per tab; people do scroll there).
+- Search (7d): 112 searches, 13 zero-result (12%, was 17%); no repeated missed term. 404: one invalid path (4). JS errors (7d): `/search` 12 (type), `/letters/nikud` 4, `/letters/vav` 4. 👍/👎: nothing with 4+ votes.
+- Party tools (7d opens / uses): `/rsvp` 13 opens, 155 uses; `/live` 18/14; `/secret-friend` 17/5; `/request` 28/1; `/birthday` 10/0.
+- Small numbers: single days are noise; weekly trends only.
 
 ### 2026-12-02 (7d = 25.11-1.12 vs previous 7d; Wednesday morning, today partial)
 - Visits 3,120 vs 2,077 (+50%, new high; 29.11-1.12 each ~600 people); acted 1,248 (40%) vs 806 (39%); leave with no action 1,454 (47%) vs 975 (47%); deep (4+ pages) 283 vs 198; pages per visit 1.88 vs 1.99. Mobile 1,428 visits (46%), 33% act - same as last week.
