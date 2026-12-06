@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: '-s_hXIAPcdw', kind: 'tutorial', title: 'יצירה לט״ו בשבט לגן ולכיתה — 15 יצירות לפי גיל', paths: ['/holidays/tu-bishvat/crafts'], category: 'holidays', date: '2026-12-06',
+    desc: 'מדריך קצר ליצירות לט״ו בשבט: מוצאים יצירה לפי גיל מתוך 15 יצירות בארבע קבוצות — פעוטון וגן, גן חובה וכיתות א׳–ב׳, יצירה ממחזור וכיתות ג׳–ו׳ — וקוראים בכל כרטיס מה צריך ואיך עושים.' },
   { id: 's0MtBCQQVfU', kind: 'tutorial', title: 'משחקי תנועה ליום גשם בבית — 15 משחקים לפי גיל', paths: ['/ideas/what-to-do-rainy-day'], category: 'classroom', date: '2026-12-06',
     desc: 'מדריך קצר ליום גשום עם ילדים: מחלקים את היום לתנועה, פעילות ארוכה ומשחקים רגועים, בוחרים משחק תנועה לפי גיל מתוך 15 משחקים בלי ריצה ובלי ציוד מיוחד, ומדפיסים את הכרטיסים.' },
   { id: 'nsa5kMkMThQ', kind: 'tutorial', title: 'כרטיסי מילים להדפסה לגן ולכיתה א׳ — עם תמונה וניקוד', paths: ['/printables/word-cards'], category: 'learning', date: '2026-12-05',
@@ -177,6 +179,7 @@ export const VIDEOS = [
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
   '/ideas/what-to-do-rainy-day': 'מה עושים ביום גשום עם ילדים',
+  '/holidays/tu-bishvat/crafts': 'יצירות לט״ו בשבט',
   '/printables/word-cards': 'כרטיסי מילים ראשונות להדפסה',
   '/math/games': 'משחקי חשבון לפי כיתה',
   '/math/games/grade-1': 'משחקי חשבון לכיתה א׳',
