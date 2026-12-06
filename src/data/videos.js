@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 's0MtBCQQVfU', kind: 'tutorial', title: 'משחקי תנועה ליום גשם בבית — 15 משחקים לפי גיל', paths: ['/ideas/what-to-do-rainy-day'], category: 'classroom', date: '2026-12-06',
+    desc: 'מדריך קצר ליום גשום עם ילדים: מחלקים את היום לתנועה, פעילות ארוכה ומשחקים רגועים, בוחרים משחק תנועה לפי גיל מתוך 15 משחקים בלי ריצה ובלי ציוד מיוחד, ומדפיסים את הכרטיסים.' },
   { id: 'nsa5kMkMThQ', kind: 'tutorial', title: 'כרטיסי מילים להדפסה לגן ולכיתה א׳ — עם תמונה וניקוד', paths: ['/printables/word-cards'], category: 'learning', date: '2026-12-05',
     desc: 'מדריך קצר לכרטיסי המילים הראשונות: בוחרים אחד מ־10 נושאים, ומדפיסים כרטיסי תמונה + מילה, משחק התאמה, כרטיסי קריאה בלי תמונה או דף עבודה שבו מותחים קו מהמילה לתמונה — עם ניקוד או בלי, צבעוני או שחור־לבן.' },
   { id: 'T3er2r8_tkM', kind: 'tutorial', title: 'משחקי חשבון לפי כיתה, א׳–ו׳ — 3 משחקים אונליין בחינם', paths: ['/math/games', '/math/games/grade-1', '/math/games/grade-2', '/math/games/grade-3', '/math/games/grade-4', '/math/games/grade-5', '/math/games/grade-6'], category: 'learning', date: '2026-12-05',
@@ -174,6 +176,7 @@ export const VIDEOS = [
 
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
+  '/ideas/what-to-do-rainy-day': 'מה עושים ביום גשום עם ילדים',
   '/printables/word-cards': 'כרטיסי מילים ראשונות להדפסה',
   '/math/games': 'משחקי חשבון לפי כיתה',
   '/math/games/grade-1': 'משחקי חשבון לכיתה א׳',
