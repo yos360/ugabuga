@@ -1,6 +1,7 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-06', emoji: '🛒', title: 'מאמר אורח: מספרים מהחיים', blurb: 'במדור המומחים של עוגה בוגה, אוהד מאיר מצלול מביא חמש משימות חשבון מהשוק, מהקופה ומהדרך הביתה, לילדים, להורים ולסבא וסבתא, עם פתרונות ודרכי חישוב.', to: '/blog/numbers-from-life-family-math-game', kind: 'family' },
   { date: '2026-12-06', emoji: '🃏', title: 'מצא את הזהה לט״ו בשבט', blurb: 'משחק קלפים בסגנון דאבל: בכל שני קלפים תמונה אחת משותפת — שבעת המינים, עצים, שקדייה ופירות. חפיסה לגן וחפיסה גדולה, עם מילים מנוקדות לתרגול קריאה — על המסך ולהדפסה.', to: '/holidays/tu-bishvat/match-game', kind: 'play' },
   { date: '2026-12-06', emoji: '🧩', title: 'חוברת חנוכה קצרה לכיתות ג׳–ה׳', blurb: 'רק שבעה דפי פעילות, בלי דפי צביעה: סיפור עם שאלות, תשבץ, תפזורת, חידות, חשבון נרות וסופגניות וצופן הסביבון — עם דף תשובות.', to: '/booklets/hanukkah-short-grades-3-5', kind: 'print' },
   { date: '2026-12-05', emoji: '🌳', title: 'יצירות לט״ו בשבט לפי גיל', blurb: '15 יצירות לפעוטון, לגן ולכיתה: שקדייה בטביעת פקק, עץ מגליל נייר, אשכול ענבים, חממה מבקבוק, נייר זרעים ממוחזר וגלגל ארבע העונות — עם רשימת חומרים והוראות.', to: '/holidays/tu-bishvat/crafts', kind: 'print' },
