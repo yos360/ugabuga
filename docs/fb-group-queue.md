@@ -42,3 +42,6 @@ Titles are written by the builder; never put request texts, emails, names or ids
 
 ## 2026-12-04
 - חידות "מה זה?" — חוברת שפה לכיתות א׳–ג׳: עשר חידות קריאה עם שאלות הבנה, כתיבה וציור | https://ugabuga.co.il/booklets/what-is-it-riddles
+
+## 2026-12-06
+- חוברת חנוכה קצרה לכיתות ג׳–ה׳ — 7 דפי אתגר: סיפור, תשבץ, תפזורת, חידות, חשבון וצופן | https://ugabuga.co.il/booklets/hanukkah-short-grades-3-5
