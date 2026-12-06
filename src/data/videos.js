@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: '5K9JXaQ-cD4', kind: 'tutorial', title: 'סיפור חנוכה קצר בניקוד לכיתה א׳ — דפי עבודה עם שאלות', paths: ['/booklets/hanukkah-nikud-stories-grade-1'], category: 'holidays', date: '2026-12-06',
+    desc: 'מדריך קצר לחוברת סיפורי חנוכה בניקוד לכיתה א׳: שישה סיפורים קצרים בקמץ, פתח, שווא, חיריק וחולם עם ארבע שאלות אחרי כל סיפור, ואיך מדפיסים הכול, רק לתלמיד, רק את דף התשובות או עמודים בודדים.' },
   { id: '-s_hXIAPcdw', kind: 'tutorial', title: 'יצירה לט״ו בשבט לגן ולכיתה — 15 יצירות לפי גיל', paths: ['/holidays/tu-bishvat/crafts'], category: 'holidays', date: '2026-12-06',
     desc: 'מדריך קצר ליצירות לט״ו בשבט: מוצאים יצירה לפי גיל מתוך 15 יצירות בארבע קבוצות — פעוטון וגן, גן חובה וכיתות א׳–ב׳, יצירה ממחזור וכיתות ג׳–ו׳ — וקוראים בכל כרטיס מה צריך ואיך עושים.' },
   { id: 's0MtBCQQVfU', kind: 'tutorial', title: 'משחקי תנועה ליום גשם בבית — 15 משחקים לפי גיל', paths: ['/ideas/what-to-do-rainy-day'], category: 'classroom', date: '2026-12-06',
@@ -178,6 +180,7 @@ export const VIDEOS = [
 
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
+  '/booklets/hanukkah-nikud-stories-grade-1': 'סיפורי חנוכה בניקוד לכיתה א׳',
   '/ideas/what-to-do-rainy-day': 'מה עושים ביום גשום עם ילדים',
   '/holidays/tu-bishvat/crafts': 'יצירות לט״ו בשבט',
   '/printables/word-cards': 'כרטיסי מילים ראשונות להדפסה',
