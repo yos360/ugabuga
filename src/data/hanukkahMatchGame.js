@@ -73,9 +73,9 @@ export function buildDeck(n) {
   return cards
 }
 
-export function deckCards(deckId) {
+export function deckCards(deckId, symbols = SYMBOLS) {
   const d = DECKS.find(x => x.id === deckId) || DECKS[0]
-  return buildDeck(d.n).map(c => c.map(i => SYMBOLS[i]))
+  return buildDeck(d.n).map(c => c.map(i => symbols[i]))
 }
 
 export const common = (a, b) => a.filter(s => b.includes(s))
@@ -122,3 +122,25 @@ export const FAQ = [
   { q: 'אפשר לשחק בלי להדפיס?', a: 'כן. בראש הדף יש משחק על המסך: מופיעים שני קלפים, ולוחצים על התמונה המשותפת. סבב אחד הוא 10 זוגות, ובסוף רואים כמה זמן זה לקח.' },
   { q: 'איך מדפיסים את הקלפים?', a: 'בוחרים חפיסה ומצב (תמונות, תמונה ומילה או מילים), ולוחצים על "הדפסת הקלפים". בכל עמוד יש 6 קלפים עגולים לגזירה. מומלץ להדפיס על נייר עבה או בריסטול.' },
 ]
+
+// Everything the shared page (pages/holidays/MatchGame.jsx) needs for this deck.
+export const THEME = {
+  path: PATH, symbols: SYMBOLS, teach: TEACH, faq: FAQ, emoji: '🕎', name: 'חנוכה',
+  crumbs: [{ label: 'חנוכה', href: '/holidays/hanukkah' }],
+  seoTitle: 'משחק מצא את הזהה לחנוכה (בסגנון דאבל) — להדפסה ועל המסך',
+  seoDesc: 'משחק קלפים לחנוכה שבו בכל שני קלפים יש תמונה אחת משותפת: חפיסה קטנה לגן (13 קלפים) וחפיסה גדולה (31 קלפים), בתמונות, בתמונה ומילה או במילים לתרגול קריאה. לשחק על המסך או להדפיס ולגזור, בחינם.',
+  h1: '🕎 מצא את הזהה: משחק קלפים לחנוכה',
+  intro: 'בכל שני קלפים יש תמונה אחת בדיוק שמופיעה בשניהם — סביבון, סופגנייה, פך שמן ועוד. משחקים על המסך, או מדפיסים חפיסה שלמה לגזירה, עם מילים בעברית לתרגול קריאה.',
+  more: [
+    { label: 'סביבון וירטואלי', to: '/holidays/hanukkah/sevivon' },
+    { label: 'חדר בריחה', to: '/holidays/hanukkah/escape-room' },
+    { label: 'חידון חנוכה', to: '/holidays/hanukkah/quiz' },
+    { label: 'מצאו את ההבדלים', to: '/printables/activity/find-differences/hanukkah' },
+    { label: 'מצא את הזהה לט״ו בשבט', to: '/holidays/tu-bishvat/match-game' },
+  ],
+  body: [
+    'משחק "מצא את הזהה" הוא משחק מהירות והתבוננות: מניחים שני קלפים עגולים, ומחפשים את התמונה היחידה שמופיעה בשניהם. כאן הוא מגיע בגרסת חנוכה — חנוכייה, סביבון, סופגנייה, לביבה, פך שמן, מטבעות של דמי חנוכה, הפיל של צבא היוונים, ועוד סמלים של החורף כמו מטרייה, צעיף ופתית שלג.',
+    'יש שתי חפיסות: חפיסה קטנה של 13 קלפים עם 4 תמונות בכל קלף, שמתאימה לגן ולמשחק של כולם ביחד, וחפיסה גדולה של 31 קלפים עם 6 תמונות, לכיתות ולמשפחה. אפשר לבחור תמונות בלבד, תמונה עם מילה מתחת, או מילים בלבד — וכך המשחק הופך לתרגול קריאה לכיתות א׳–ב׳. משחקים על המסך בסבבים של 10 זוגות, או מדפיסים 6 קלפים בעמוד, גוזרים ומשחקים במסיבת החנוכה, בגן ובבית.',
+  ],
+  related: [{ label: 'הכול על חנוכה', href: '/holidays/hanukkah' }, { label: 'סיפורי חנוכה לגן', href: '/holidays/hanukkah/kindergarten-stories' }, { label: 'חשבון של חנוכה', href: '/holidays/hanukkah/math' }, { label: 'התאמת מילה לתמונה — חנוכה', href: '/printables/activity/match-word/hanukkah' }],
+}

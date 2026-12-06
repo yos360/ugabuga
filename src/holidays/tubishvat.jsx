@@ -16,6 +16,7 @@ export const TUBISHVAT_H = {
     { to: base + '/worksheets', label: 'דפי עבודה', emoji: '✏️' },
     { to: base + '/what-to-do', label: 'פעילויות', emoji: '💡' },
     { to: base + '/crafts', label: 'יצירה', emoji: '✂️' },
+    { to: base + '/match-game', label: 'מצא את הזהה', emoji: '🃏' },
     { to: base + '/seder', label: 'סדר ט״ו בשבט', emoji: '🍷' },
   ],
   quiz: {
