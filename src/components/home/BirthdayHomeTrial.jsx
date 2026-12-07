@@ -12,7 +12,8 @@ const TOOLS = [
   { to: '/rsvp', label: 'אישורי הגעה בחינם', Icon: CalendarCheck },
   { to: '/tools/bring-list?for=birthday', label: 'מי מביא מה?', Icon: ClipboardList },
 ]
-const FOUNDERS = RSVP_SPONSORS.filter(s => s.active && ['aluf-hamatzgot', 'profeta-photography'].includes(s.id))
+const PROFILE_SLUG = { 'aluf-hamatzgot': 's-7ee7cbae', 'profeta-photography': 'profeta-photography' }
+const FOUNDERS = RSVP_SPONSORS.filter(s => s.active && PROFILE_SLUG[s.id])
 const focus = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#603564]'
 
 export default function BirthdayHomeTrial() {
@@ -51,7 +52,7 @@ export default function BirthdayHomeTrial() {
         <ul className="mt-3 grid list-none gap-2.5 p-0 sm:grid-cols-2">
           {FOUNDERS.map(s => (
             <li key={s.id}>
-              <Link to={`/suppliers/${s.id}`} onClick={() => { try { logSponsorClick(s.id) } catch { /* optional analytics */ } }}
+              <Link to={`/suppliers/${PROFILE_SLUG[s.id]}`} onClick={() => { try { logSponsorClick(s.id) } catch { /* optional analytics */ } }}
                 className={`flex min-h-[66px] min-w-0 items-center gap-3 rounded-2xl border border-[#eadce5] bg-[#fcf8fb] px-3 py-2 text-[#39233b] no-underline hover:bg-[#f7eaf3] ${focus}`}>
                 <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f6e3ee]">{s.id === 'aluf-hamatzgot' ? '🎞️' : '📷'}</span>
                 <span className="min-w-0 flex-1"><strong className="block text-sm font-black">{s.name}</strong><small className="block text-xs leading-relaxed text-[#65485f]">{s.tagline}</small></span>
