@@ -1,9 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import RainBanner from '../components/home/RainBanner'
 import BirthdayHomeTrial from '../components/home/BirthdayHomeTrial'
-
-// Reversible launch: set VITE_BIRTHDAY_HOME_TRIAL=off to restore the original rain banner.
-const BIRTHDAY_HOME_TRIAL = import.meta.env.VITE_BIRTHDAY_HOME_TRIAL !== 'off'
 import { Link, useNavigate } from 'react-router-dom'
 import { Search, Sparkles, ChevronLeft } from 'lucide-react'
 import SEO from '../components/ui/SEO'
@@ -26,6 +23,9 @@ import { KINDS, KIND_DEFAULT } from '../data/homeKinds'
 import HomeStart from '../components/home/HomeStart'
 import HanukkahHome from '../components/home/HanukkahHome'
 import { homeVariant, homeKind, recordHomeKind, recordExperiment } from '../utils/experiments'
+
+// Reversible launch: set VITE_BIRTHDAY_HOME_TRIAL=off to restore the original rain banner.
+const BIRTHDAY_HOME_TRIAL = import.meta.env.VITE_BIRTHDAY_HOME_TRIAL !== 'off'
 
 // Home page: one search (site or BugaPedia), four doors, eight worlds, favourites, news.
 // Each destination appears once. The blog list loads after the first paint.
