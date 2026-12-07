@@ -259,6 +259,7 @@ export function MathHub() {
       <input id="math-q" type="search" className="mth-search" value={q} onChange={e => setQ(e.target.value)} placeholder="חיפוש נושא: שברים, היקף, משוואות…" />
       {term.length >= 2 && <div className="mth-hits" aria-live="polite">{hits.length ? hits.map(({ t, g }) => <Link key={`${g.n}/${t.slug}`} to={topicPath(t)} className="ln-chip"><span aria-hidden="true">{t.emoji}</span> {t.title} · {gradeName(g)}</Link>) : <p className="m-0">לא נמצא נושא כזה. נסו מילה אחרת.</p>}</div>}
       <p className="mt-4 text-center text-xl font-bold"><span aria-hidden="true">🎮 </span><Link to="/math/games" className="underline">משחקי חשבון אונליין לפי כיתה</Link> — מרוץ דקה, בוגה מטפס ובלוני תשובות, כיתות א׳–ו׳</p>
+      <p className="mt-4 text-center text-lg"><span aria-hidden="true">🧮 </span>למורים: <Link to="/math/learning-stations" className="font-bold underline">תחנות למידה בחשבון לכיתות ב׳–ג׳</Link> — כרטיסי תחנה, דף תשובות וטבלת סבב להדפסה</p>
       <p className="mt-4 text-center text-lg"><span aria-hidden="true">❌⭕ </span>למורים: <Link to="/classroom/math-tic-tac-toe" className="font-bold underline">איקס־עיגול חשבוני לכיתה</Link> — משחק קבוצות על המקרן, כיתות א׳–ד׳</p>
     </div>
 
