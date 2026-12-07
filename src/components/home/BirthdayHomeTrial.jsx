@@ -63,7 +63,7 @@ export default function BirthdayHomeTrial() {
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#eddfd3] bg-[#fff8ec] p-2.5">
           <div>
             <p className="m-0 text-sm font-black">יש לכם עסק לאירועים?</p>
-            <p className="m-0 text-xs leading-relaxed text-[#65485f]">כ־600 כניסות ביום בממוצע לכל אתר עוגה בוגה.</p>
+            <p className="m-0 text-xs leading-relaxed text-[#65485f]">כ־18 אלף כניסות בחודש בקצב הנוכחי, לכל אתר עוגה בוגה.</p>
           </div>
           <Link to="/suppliers/join" className={`inline-flex min-h-[44px] items-center gap-1 rounded-xl bg-[#57315b] px-3 text-sm font-black text-white no-underline hover:bg-[#45224a] ${focus}`}>
             פתחו כרטיס ספק <ChevronLeft size={16} aria-hidden="true" />
