@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: '3lOOYqKNzqA', kind: 'tutorial', title: 'חוברת חנוכה לכיתה ג׳–ה׳ להדפסה — סיפור, חידות וצופן', paths: ['/booklets/hanukkah-short-grades-3-5'], category: 'holidays', date: '2026-12-07',
+    desc: 'מדריך קצר לחוברת החנוכה הקצרה לכיתות ג׳–ה׳: עשרה עמודים עם סיפור החג ושאלות, נכון או לא נכון, תשבץ, תפזורת, חידות, חשבון נרות וסופגניות וצופן הסביבון. רואים גם איך מדפיסים הכול, רק לתלמיד, רק את דף התשובות או עמודים בודדים.' },
   { id: 'Mm0dRqpmkHI', kind: 'tutorial', title: 'חידות "מה זה?" לכיתות א׳–ג׳ — דפי עבודה בהבנת הנקרא', paths: ['/booklets/what-is-it-riddles'], category: 'learning', date: '2026-12-07',
     desc: 'מדריך קצר לחוברת חידות "מה זה?" לכיתות א׳–ג׳: עשר חידות קריאה קצרות, ואחרי כל אחת שלוש שאלות לבחירה, כתיבת התשובה וציור. רואים גם איך מדפיסים הכול, רק לתלמיד, רק את דף התשובות או עמודים בודדים.' },
   { id: '5K9JXaQ-cD4', kind: 'tutorial', title: 'סיפור חנוכה קצר בניקוד לכיתה א׳ — דפי עבודה עם שאלות', paths: ['/booklets/hanukkah-nikud-stories-grade-1'], category: 'holidays', date: '2026-12-06',
@@ -183,6 +185,7 @@ export const VIDEOS = [
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
   '/booklets/what-is-it-riddles': 'חוברת חידות "מה זה?"',
+  '/booklets/hanukkah-short-grades-3-5': 'חוברת חנוכה קצרה לכיתות ג׳–ה׳',
   '/booklets/hanukkah-nikud-stories-grade-1': 'סיפורי חנוכה בניקוד לכיתה א׳',
   '/ideas/what-to-do-rainy-day': 'מה עושים ביום גשום עם ילדים',
   '/holidays/tu-bishvat/crafts': 'יצירות לט״ו בשבט',
