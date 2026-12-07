@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import RainBanner from '../components/home/RainBanner'
+import BirthdayHomeTrial from '../components/home/BirthdayHomeTrial'
 import { Link, useNavigate } from 'react-router-dom'
 import { Search, Sparkles, ChevronLeft } from 'lucide-react'
 import SEO from '../components/ui/SEO'
@@ -22,6 +23,9 @@ import { KINDS, KIND_DEFAULT } from '../data/homeKinds'
 import HomeStart from '../components/home/HomeStart'
 import HanukkahHome from '../components/home/HanukkahHome'
 import { homeVariant, homeKind, recordHomeKind, recordExperiment } from '../utils/experiments'
+
+// Reversible launch: set VITE_BIRTHDAY_HOME_TRIAL=off to restore the original rain banner.
+const BIRTHDAY_HOME_TRIAL = import.meta.env.VITE_BIRTHDAY_HOME_TRIAL !== 'off'
 
 // Home page: one search (site or BugaPedia), four doors, eight worlds, favourites, news.
 // Each destination appears once. The blog list loads after the first paint.
@@ -263,7 +267,7 @@ export default function Home() {
   const featured = [<LiveTop key="live" variant={variant} />, request]
   const opening = variant === 'ai' ? [...featured, search, tunnel] : [...featured, tunnel, search]
   return <><SEO counterpartPath="/en" path="/" title="עוגה בוגה — משחקים, דפי פעילות ולמידה לילדים בחינם" description="משחקים לילדים, משחקי אונליין, דפי צביעה ודפי פעילות להדפסה, תרגול חשבון לפי כיתה, אותיות וקריאה — בעברית, בחינם וללא הרשמה." structuredData={faqSchema(homeFaq)} /><div className={`hp hp-v-${variant}`} dir="rtl">
-    <RainBanner />
+    {BIRTHDAY_HOME_TRIAL ? <BirthdayHomeTrial /> : <RainBanner />}
     {new Date() < SEASON_ENDS ? <HanukkahHome /> : <Suspense fallback={null}><SeasonColoring top /></Suspense>}
     <Link to="/iq-test" className="travel-spotlight iq-spotlight" onClick={() => { try { logSponsorClick('home-iq') } catch { /* ignore */ } }} aria-label="מבחן ה־IQ של עוגה בוגה">
       <span className="travel-plane" aria-hidden="true">🧠</span>
