@@ -227,6 +227,8 @@ export const EN_DRAWING_NAMES = {
     'Fish with fins and bubbles', 'Aquarium with two goldfish', 'School of fish over coral', 'Big fish with scales', 'Pufferfish, crab and clam',
     'Clownfish in sea anemones', 'Fish in glasses reading a book', 'Whale spouting water', 'Eel and starfish on the seabed',
     'Fish birthday party at the bottom of the sea',
+    'Goldfish with a veil tail among seaweed', 'Three goldfish in an aquarium with a treasure chest', 'Goldfish leaping over a lily pond',
+    'Mother goldfish and three babies',
   ],
   superhero: [
     'Superhero flying over the city', 'Superhero girl with a cape', 'Superhero rescuing a kitten', 'Two superheroes on a rooftop',

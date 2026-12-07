@@ -333,7 +333,7 @@ const PAGES = [
   { to: '/printables/coloring/dolphin', title: 'דולפין לצביעה — דפי צביעה להדפסה', emoji: '🐬', kind: 'printable', desc: 'דפי צביעה של דולפינים להדפסה בחינם.', keys: 'צביעה דף צביעה דולפינים לצביעה' },
   { to: '/printables/coloring/princess', title: 'דפי צביעה נסיכות להדפסה', emoji: '👸', kind: 'printable', desc: 'דפי צביעה של נסיכות להדפסה בחינם.', keys: 'צביעה דף צביעה נסיכות לצביעה' },
   { to: '/printables/coloring/lion', title: 'אריה לצביעה — דפי צביעה להדפסה', emoji: '🦁', kind: 'printable', desc: 'דפי צביעה של אריות להדפסה בחינם.', keys: 'צביעה דף צביעה אריות לצביעה' },
-  { to: '/printables/coloring/fish', title: 'דג לצביעה — דפי צביעה להדפסה', emoji: '🐟', kind: 'printable', desc: 'דפי צביעה של דגים להדפסה בחינם.', keys: 'צביעה דף צביעה דגים לצביעה' },
+  { to: '/printables/coloring/fish', title: 'דג לצביעה — דפי צביעה להדפסה', emoji: '🐟', kind: 'printable', desc: 'דפי צביעה של דגים ודגי זהב להדפסה בחינם.', keys: 'צביעה דף צביעה דגים לצביעה דג זהב דגי זהב אקווריום' },
   { to: '/printables/coloring/superhero', title: 'גיבור על לצביעה — דפי צביעה להדפסה', emoji: '🦸', kind: 'printable', desc: 'דפי צביעה של גיבורי על להדפסה בחינם.', keys: 'צביעה דף צביעה גיבורי על לצביעה' },
   { to: '/printables/coloring/cake', title: 'עוגה לצביעה — דפי צביעה להדפסה', emoji: '🎂', kind: 'printable', desc: 'דפי צביעה של עוגות להדפסה בחינם.', keys: 'צביעה דף צביעה עוגות לצביעה' },
   { to: '/printables/coloring/airplane', title: 'מטוס לצביעה — דפי צביעה להדפסה', emoji: '✈️', kind: 'printable', desc: 'דפי צביעה של מטוסים להדפסה בחינם.', keys: 'צביעה דף צביעה מטוסים לצביעה' },

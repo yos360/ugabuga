@@ -45,3 +45,6 @@ Titles are written by the builder; never put request texts, emails, names or ids
 
 ## 2026-12-06
 - חוברת חנוכה קצרה לכיתות ג׳–ה׳ — 7 דפי אתגר: סיפור, תשבץ, תפזורת, חידות, חשבון וצופן | https://ugabuga.co.il/booklets/hanukkah-short-grades-3-5
+
+## 2026-12-07
+- דפי צביעה של דגי זהב — דג עם זנב צעיף, אקווריום עם תיבת אוצר, קפיצה מעל בריכת נופר ואמא עם דגיגים | https://ugabuga.co.il/printables/coloring/fish/11
