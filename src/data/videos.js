@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 's8PMaxDvmpc', kind: 'tutorial', title: 'משחק מצא את הזהה לט״ו בשבט — על המסך ולהדפסה', paths: ['/holidays/tu-bishvat/match-game'], category: 'holidays', date: '2026-12-07',
+    desc: 'מדריך קצר למשחק הקלפים לט״ו בשבט: שבעת המינים, עצים ופירות. בוחרים חפיסה קטנה לגן או גדולה, תמונות או מילים לתרגול קריאה, משחקים על המסך בסבב של 10 זוגות או מדפיסים 6 קלפים בעמוד. חינם ובלי הרשמה.' },
   { id: '3lOOYqKNzqA', kind: 'tutorial', title: 'חוברת חנוכה לכיתה ג׳–ה׳ להדפסה — סיפור, חידות וצופן', paths: ['/booklets/hanukkah-short-grades-3-5'], category: 'holidays', date: '2026-12-07',
     desc: 'מדריך קצר לחוברת החנוכה הקצרה לכיתות ג׳–ה׳: עשרה עמודים עם סיפור החג ושאלות, נכון או לא נכון, תשבץ, תפזורת, חידות, חשבון נרות וסופגניות וצופן הסביבון. רואים גם איך מדפיסים הכול, רק לתלמיד, רק את דף התשובות או עמודים בודדים.' },
   { id: 'Mm0dRqpmkHI', kind: 'tutorial', title: 'חידות "מה זה?" לכיתות א׳–ג׳ — דפי עבודה בהבנת הנקרא', paths: ['/booklets/what-is-it-riddles'], category: 'learning', date: '2026-12-07',
@@ -184,6 +186,7 @@ export const VIDEOS = [
 
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
+  '/holidays/tu-bishvat/match-game': 'מצא את הזהה לט״ו בשבט',
   '/booklets/what-is-it-riddles': 'חוברת חידות "מה זה?"',
   '/booklets/hanukkah-short-grades-3-5': 'חוברת חנוכה קצרה לכיתות ג׳–ה׳',
   '/booklets/hanukkah-nikud-stories-grade-1': 'סיפורי חנוכה בניקוד לכיתה א׳',

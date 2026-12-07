@@ -40,7 +40,7 @@ export const SYMBOLS = [
 ]
 
 export const DECKS = [
-  { id: 'small', n: 3, emoji: '🧸', label: 'חפיסה קטנה לגן', desc: '13 קלפים, 4 תמונות בכל קלף · גיל 3–6' },
+  { id: 'small', n: 3, emoji: '🧸', label: 'חפיסה קטנה לגן', desc: '13 קלפים, 4 תמונות בכל קלף · גיל ⁦3–6⁩' },
   { id: 'big', n: 5, emoji: '🎴', label: 'חפיסה גדולה', desc: '31 קלפים, 6 תמונות בכל קלף · גיל 6 ומעלה' },
 ]
 
