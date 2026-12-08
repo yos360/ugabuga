@@ -16,9 +16,9 @@ const CRUMBS = [{ label: 'ראשי', href: '/' }, { label: 'חידות', href: '
 // (owner's request: so people go and play it). This button opens that game.
 export function LivePlayCta({ r }) {
   if (!r.options) return null
-  return <Link to="/live?topic=riddles&difficulty=hard" className="mx-auto mt-4 block max-w-md rounded-2xl border-2 border-slate-800 bg-[#d13c78] px-5 py-3 text-center text-lg font-bold text-white shadow-[0_4px_0_#1e293b]">
+  return <Link to="/live?topic=riddles&difficulty=hard" className="mx-auto mt-4 block max-w-md rounded-2xl border-2 border-slate-800 bg-[#d13c78] px-5 py-3 text-center text-lg font-bold shadow-[0_4px_0_#1e293b]" style={{ color: '#fff' }}>
     🔴 כל החידות האלה — שחקו עכשיו בבוגה לייב
-    <small className="block text-sm font-normal">חידון חי מול חברים, הכיתה או המשפחה. בחינם ובלי הרשמה</small>
+    <small className="block text-sm font-normal" style={{ color: 'inherit' }}>חידון חי מול חברים, הכיתה או המשפחה. בחינם ובלי הרשמה</small>
   </Link>
 }
 
