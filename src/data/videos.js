@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: '2wFEzCDyJsI', kind: 'tutorial', title: 'תחנות למידה בחשבון לכיתות ב׳–ג׳ להדפסה', paths: ['/math/learning-stations'], category: 'classroom', date: '2026-12-08',
+    desc: 'מדריך קצר לתחנות הלמידה בחשבון: בוחרים נושא (חיבור וחיסור עד 100, כפל ראשון, כסף או שעון), מדפיסים שש תחנות עם ארבע משימות בכל אחת, דף תשובות לתלמיד, טבלת סבב לשש קבוצות ומפתח תשובות למורה. חינם ובלי הרשמה.' },
   { id: 's8PMaxDvmpc', kind: 'tutorial', title: 'משחק מצא את הזהה לט״ו בשבט — על המסך ולהדפסה', paths: ['/holidays/tu-bishvat/match-game'], category: 'holidays', date: '2026-12-07',
     desc: 'מדריך קצר למשחק הקלפים לט״ו בשבט: שבעת המינים, עצים ופירות. בוחרים חפיסה קטנה לגן או גדולה, תמונות או מילים לתרגול קריאה, משחקים על המסך בסבב של 10 זוגות או מדפיסים 6 קלפים בעמוד. חינם ובלי הרשמה.' },
   { id: '3lOOYqKNzqA', kind: 'tutorial', title: 'חוברת חנוכה לכיתה ג׳–ה׳ להדפסה — סיפור, חידות וצופן', paths: ['/booklets/hanukkah-short-grades-3-5'], category: 'holidays', date: '2026-12-07',
@@ -216,6 +218,7 @@ export const VIDEO_PAGE_LABELS = {
   '/duel': 'דו-קרב בוגה',
   '/holidays/hanukkah/decorations': 'קישוטי חנוכה להדפסה',
   '/classroom/math-centers': 'מרכזי למידה בחשבון',
+  '/math/learning-stations': 'תחנות למידה בחשבון',
   '/classroom/preschool-math-games': 'משחקי חשבון לגן',
   '/classroom/kids-yoga': 'יוגה ומיינדפולנס לילדים',
   '/printables/healthy-snack-planner': 'ארוחת עשר בריאה',
