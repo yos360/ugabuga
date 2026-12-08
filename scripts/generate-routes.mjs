@@ -7,7 +7,9 @@ import { readFile, writeFile } from 'node:fs/promises'
 // params (/games/:slug) stay 200 — the app itself decides what to show there.
 
 const app = await readFile(new URL('../src/App.jsx', import.meta.url), 'utf8')
-const paths = [...app.matchAll(/<Route\s+path="([^"]+)"/g)].map(m => m[1]).filter(p => p !== '*')
+const { MINI_SLUGS } = await import('../src/pages/tools/mini/routes.js')
+// The quick tools are mapped from MINI_SLUGS in App.jsx, so the regex above can't see them.
+const paths = [...app.matchAll(/<Route\s+path="([^"]+)"/g)].map(m => m[1]).filter(p => p !== '*').concat(MINI_SLUGS.map(s => `/tools/${s}`))
 const toRegex = p => '^' + p
   .replace(/[.+?^${}()|[\]\\]/g, '\\$&')
   .replace(/\/\*$/, '(/.*)?')
