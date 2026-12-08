@@ -258,6 +258,7 @@ const FeelingsCorner = lazy(() => import('./pages/classroom/FeelingsCorner'))
 const PajamaParty = lazy(() => import('./pages/birthday/PajamaParty'))
 const ReadingLog = lazy(() => import('./pages/printables/ReadingLog'))
 const FamilyDay = lazy(() => import('./pages/holidays/FamilyDay'))
+const HebrewLanguageDay = lazy(() => import('./pages/holidays/HebrewLanguageDay'))
 const NovyGod = lazy(() => import('./pages/holidays/NovyGod'))
 const NovyGodGreetings = lazy(() => import('./pages/holidays/NovyGodGreetings'))
 const NovyGodRu = lazy(() => import('./pages/holidays/NovyGodRu'))
@@ -1525,6 +1526,7 @@ export default function App() {
               <Route path="/holidays/blessings" element={<HolidayBlessings />} />
               <Route path="/holidays/blessings/:slug" element={<HolidayBlessings />} />
               <Route path="/holidays/family-day" element={<FamilyDay />} />
+              <Route path="/holidays/hebrew-language-day" element={<HebrewLanguageDay />} />
               <Route path="/holidays/novy-god" element={<NovyGod />} />
               <Route path="/holidays/novy-god/greetings" element={<NovyGodGreetings />} />
               <Route path="/holidays/novy-god/print/:id" element={<NovyGodSheetPage />} />
