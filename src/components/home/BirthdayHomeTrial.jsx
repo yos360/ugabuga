@@ -13,7 +13,18 @@ const TOOLS = [
   { to: '/tools/bring-list?for=birthday', label: 'מי מביא מה?', emoji: '🧺' },
 ]
 const PROFILE_SLUG = { 'aluf-hamatzgot': 's-7ee7cbae', 'profeta-photography': 'profeta-photography' }
-const FOUNDERS = RSVP_SPONSORS.filter(s => s.active && PROFILE_SLUG[s.id])
+const FOUNDERS = [
+  ...RSVP_SPONSORS.filter(s => s.active && PROFILE_SLUG[s.id]).map(s => ({
+    ...s, slug: PROFILE_SLUG[s.id], emoji: s.id === 'aluf-hamatzgot' ? '🎞️' : '📷',
+  })),
+  {
+    id: 'jordi-bar',
+    slug: 's-e425346b',
+    name: 'JORDI-BAR – בר קוקטיילים נייד',
+    tagline: 'בר קוקטיילים נייד ועמדת שייקים טריים לאירועים',
+    emoji: '🍹',
+  },
+]
 const focus = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--violet)]'
 
 export default function BirthdayHomeTrial() {
@@ -49,12 +60,12 @@ export default function BirthdayHomeTrial() {
       </div>
       <div className="border-t border-[color:var(--line)] bg-white px-3 py-2 sm:px-8 sm:py-5">
         <h3 className="m-0 text-sm font-black sm:text-lg">הספקים הראשונים בלוח</h3>
-        <ul className="mb-0 mt-1 grid list-none grid-cols-2 gap-1.5 p-0 sm:mt-3 sm:gap-2.5">
+        <ul className="mb-0 mt-1 grid list-none grid-cols-2 gap-1.5 p-0 sm:mt-3 sm:grid-cols-3 sm:gap-2.5">
           {FOUNDERS.map(s => (
             <li key={s.id}>
-              <Link to={`/suppliers/${PROFILE_SLUG[s.id]}`} onClick={() => { try { logSponsorClick(s.id) } catch { /* optional analytics */ } }}
+              <Link to={`/suppliers/${s.slug}`} onClick={() => { try { logSponsorClick(s.id) } catch { /* optional analytics */ } }}
                 className={`flex min-h-11 min-w-0 items-center gap-1.5 rounded-xl border border-[color:var(--line)] bg-[color:var(--card)] px-2 py-1 sm:min-h-[66px] sm:gap-3 sm:rounded-2xl sm:px-3 sm:py-2 text-[color:var(--ink)] no-underline hover:bg-[#f4f1ff] ${focus}`}>
-                <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center rounded-md text-xs sm:size-9 sm:rounded-xl sm:text-base bg-[#f4f1ff]">{s.id === 'aluf-hamatzgot' ? '🎞️' : '📷'}</span>
+                <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center rounded-md text-xs sm:size-9 sm:rounded-xl sm:text-base bg-[#f4f1ff]">{s.emoji}</span>
                 <span className="min-w-0 flex-1"><strong className="block text-xs font-black leading-tight sm:text-sm">{s.name}</strong><small className="hidden text-xs leading-relaxed text-[color:var(--muted)] sm:block">{s.tagline}</small></span>
                 <ChevronLeft size={17} aria-hidden="true" className="hidden shrink-0 sm:block" />
               </Link>
