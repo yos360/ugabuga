@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import EnglishLanguageLink from './EnglishLanguageLink'
 import { SITE_SLOGAN, CHANNEL_GO } from '../../data/brand'
 import { SOCIAL_LIVE } from '../../data/social'
 import '../mail/mail.css'
@@ -61,7 +62,7 @@ export default function Footer() {
           ))}
         </div>
         <Link to={SITE_MAP_LINK.to} className="mt-6 flex min-h-[44px] items-center text-lg font-bold underline underline-offset-4">🗺️ {SITE_MAP_LINK.label} ←</Link>
-        <Link to="/en" lang="en" className="mt-2 inline-block text-sm underline">English</Link>
+        <EnglishLanguageLink className="mt-2 inline-block text-sm underline" placement="footer" />
         <div className="mt-8 border-t border-[var(--border)] pt-6 text-base">
           <a href="mailto:hellohugabuga@gmail.com" className="flex min-h-[44px] items-center underline decoration-dashed" dir="ltr">✉️ hellohugabuga@gmail.com</a>
           <p className="mt-2">📢 דף חדש כל יום: <a href={CHANNEL_GO} target="_blank" rel="noopener noreferrer" className="font-bold underline decoration-dashed">הצטרפו לערוץ הוואטסאפ שלנו</a></p>

@@ -4,7 +4,7 @@ import { Search, Menu, X, ChevronDown, ArrowLeft } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
 
 import { MENU_DOMAINS, KIDS_ZONE, SITE_MAP_LINK, activeDomainFor } from '../../data/siteMenu'
-import { englishCounterpart } from '../../en/englishLinks'
+import EnglishLanguageLink from './EnglishLanguageLink'
 import { SITE_SLOGAN } from '../../data/brand'
 
 function ItemLink({ item, onClick }) {
@@ -127,7 +127,7 @@ export default function Navbar() {
         </Link>
 
         <div className="site-header-side site-header-end">
-          <Link to={englishCounterpart(pathname) || '/en'} lang="en" hrefLang="en" className="site-language-link" aria-label="English — האתר באנגלית">English</Link>
+          <EnglishLanguageLink className="site-language-link" placement="desktop-nav" />
           <ThemeToggle />
           <Link to="/favorites" className="site-icon-button" aria-label="המועדפים שלי" title="המועדפים שלי"><span aria-hidden="true">❤️</span></Link>
           <Link to="/search" className="site-icon-button" aria-label="חיפוש באתר"><Search size={24} strokeWidth={1.7} /></Link>
@@ -139,7 +139,7 @@ export default function Navbar() {
           aria-label={mobileOpen ? 'סגירת תפריט' : 'פתיחת תפריט'} onClick={() => { if (!mobileOpen) setMobileSection(active); setMobileOpen(o => !o) }}>{mobileOpen ? <X size={25} /> : <Menu size={25} />}</button>
       </div>
 
-      <div className="site-mobile-language"><Link to="/favorites">❤️ המועדפים שלי</Link> · <Link to={englishCounterpart(pathname) || '/en'} lang="en" hrefLang="en" aria-label="English — האתר באנגלית">English <span aria-hidden="true">↗</span></Link></div>
+      <div className="site-mobile-language"><Link to="/favorites">❤️ המועדפים שלי</Link> · <EnglishLanguageLink placement="mobile-nav">English <span aria-hidden="true">↗</span></EnglishLanguageLink></div>
 
       <nav className="site-domains" aria-label="ניווט ראשי">
         <ul>
