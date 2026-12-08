@@ -269,11 +269,6 @@ export default function Home() {
   return <><SEO counterpartPath="/en" path="/" title="עוגה בוגה — משחקים, דפי פעילות ולמידה לילדים בחינם" description="משחקים לילדים, משחקי אונליין, דפי צביעה ודפי פעילות להדפסה, תרגול חשבון לפי כיתה, אותיות וקריאה — בעברית, בחינם וללא הרשמה." structuredData={faqSchema(homeFaq)} /><div className={`hp hp-v-${variant}`} dir="rtl">
     {BIRTHDAY_HOME_TRIAL ? <BirthdayHomeTrial /> : <RainBanner />}
     {new Date() < SEASON_ENDS ? <HanukkahHome /> : <Suspense fallback={null}><SeasonColoring top /></Suspense>}
-    <Link to="/unseen" className="hp-exp hp-exp-live" aria-label="אנסין: קטעי קריאה ותרגול לפי רמה">
-      <span className="hp-exp-ic" aria-hidden="true">📖</span>
-      <span className="hp-exp-copy"><b>אנסין באנגלית ובעברית</b><small>קטעי קריאה עם שאלות, לפי כיתה ולבגרות. בוחרים רמה ומתחילים.</small></span>
-      <span className="hp-exp-cta">לכל קטעי האנסין ←</span>
-    </Link>
     <Link to="/iq-test" className="travel-spotlight iq-spotlight" onClick={() => { try { logSponsorClick('home-iq') } catch { /* ignore */ } }} aria-label="מבחן ה־IQ של עוגה בוגה">
       <span className="travel-plane" aria-hidden="true">🧠</span>
       <span className="travel-copy"><b>חושבים שאתם חכמים? בואו נראה אתכם מנצחים את מבחן ה־IQ שלנו</b><small>30 שאלות, 20 דקות, ציון וטבלת שיאים. מבחן חדש בכל פעם, בחינם ובלי הרשמה</small></span>
