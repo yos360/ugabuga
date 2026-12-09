@@ -178,6 +178,7 @@ const FluencyGrade3 = lazy(() => import('./pages/reading/FluencyGrade3'))
 const ReadingTestGrade4 = lazy(() => import('./pages/reading/ReadingTestGrade4'))
 const ReadingTestGrade6 = lazy(() => import('./pages/reading/ReadingTestGrade6'))
 const MathStations = lazy(() => import('./math/MathStations'))
+const EvenOdd = lazy(() => import('./math/EvenOdd'))
 const ReadingTestGrade5 = lazy(() => import('./pages/reading/ReadingTestGrade5'))
 const RequestPage = lazy(() => import('./pages/RequestPage'))
 const PlayPrintHub = lazy(() => import('./pages/experimental/PlayPrintHub'))
@@ -1393,6 +1394,7 @@ export default function App() {
               <Route path="/family/bedtime-story" element={<BedtimeStory />} />
               <Route path="/math" element={<MathHub />} />
               <Route path="/math/learning-stations" element={<MathStations />} />
+              <Route path="/math/even-odd" element={<EvenOdd />} />
               <Route path="/math/games" element={<MathGamesHub />} />
               <Route path="/math/games/:gradeSlug" element={<MathGamesGrade />} />
               <Route path="/math/fractions" element={<FractionsGuide />} />

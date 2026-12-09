@@ -259,6 +259,7 @@ export function MathHub() {
       <input id="math-q" type="search" className="mth-search" value={q} onChange={e => setQ(e.target.value)} placeholder="חיפוש נושא: שברים, היקף, משוואות…" />
       {term.length >= 2 && <div className="mth-hits" aria-live="polite">{hits.length ? hits.map(({ t, g }) => <Link key={`${g.n}/${t.slug}`} to={topicPath(t)} className="ln-chip"><span aria-hidden="true">{t.emoji}</span> {t.title} · {gradeName(g)}</Link>) : <p className="m-0">לא נמצא נושא כזה. נסו מילה אחרת.</p>}</div>}
       <p className="mt-4 text-center text-xl font-bold"><span aria-hidden="true">🎮 </span><Link to="/math/games" className="underline">משחקי חשבון אונליין לפי כיתה</Link> — מרוץ דקה, בוגה מטפס ובלוני תשובות, כיתות א׳–ו׳</p>
+      <p className="mt-4 text-center text-lg"><span aria-hidden="true">👫 </span><Link to="/math/even-odd" className="font-bold underline">מספרים זוגיים ואי־זוגיים</Link> — הסבר בציור, משחק מיון ודפי עבודה לכיתות א׳–ב׳</p>
       <p className="mt-4 text-center text-lg"><span aria-hidden="true">🧮 </span>למורים: <Link to="/math/learning-stations" className="font-bold underline">תחנות למידה בחשבון לכיתות ב׳–ג׳</Link> — כרטיסי תחנה, דף תשובות וטבלת סבב להדפסה</p>
       <p className="mt-4 text-center text-lg"><span aria-hidden="true">❌⭕ </span>למורים: <Link to="/classroom/math-tic-tac-toe" className="font-bold underline">איקס־עיגול חשבוני לכיתה</Link> — משחק קבוצות על המקרן, כיתות א׳–ד׳</p>
     </div>
@@ -454,6 +455,7 @@ function TopicPage({ topic }) {
       <h1 className="mt-2 text-3xl sm:text-5xl">{h1}</h1>
       <p className="mt-2 font-bold text-[var(--muted-foreground)]">{STRANDS[topic.strand]?.label} · {g.stageLabel}</p>
       {/^word-problems-[23]$/.test(topic.slug) && <p className="mt-3"><Link to={`/math/word-problems/grade-${topic.slug.slice(-1)}`} className="ln-chip">📖 12 שאלות מילוליות עם פתרון מלא ודף להדפסה</Link></p>}
+      {topic.slug === 'even-odd' && <p className="mt-3"><Link to="/math/even-odd" className="ln-chip">🖨️ דפי עבודה להדפסה: לוח המאה, מיון לבתים וזוגות בציור</Link></p>}
     </header>
 
     {solved && <div className="mt-6"><QrAnswers title="✅ הפתרון של הדף שהדפסתם" note="כל תרגיל בסדר שלו בדף, עם התשובה וההסבר."><ol className="mth-review">{solved.map((ex, k) => <SolvedItem key={k} ex={ex} />)}</ol></QrAnswers></div>}
