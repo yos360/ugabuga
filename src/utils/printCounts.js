@@ -1,6 +1,5 @@
 // Successful PDF exports only. Never mix print-dialog opens or inferred button clicks into this.
-const URL = import.meta.env?.VITE_PARTY_DB_URL || 'https://efhgyispuwxcplvzipcy.supabase.co'
-const KEY = import.meta.env?.VITE_PARTY_DB_KEY || 'sb_publishable_xX1CVQ0baMf_k3EDXAUs0A_-O0Kaql7'
+// Counters come through /api/counts (edge-cached), so traffic never multiplies database reads.
 const STORE = 'buga-download-counts-v1'
 const TOTAL_STORE = 'buga-printed-sheets-total-v1'
 const TTL = 5 * 60000
@@ -32,7 +31,7 @@ export function loadPrintCounts() {
     if (saved && Date.now() - saved.at < TTL) { expires = saved.at + TTL; return (pending = Promise.resolve(normalizeCounts(saved.data))) }
   } catch { /* ignore */ }
   expires = Date.now() + TTL
-  pending = fetch(`${URL}/rest/v1/rpc/public_download_counts`, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: '{}' })
+  pending = fetch('/api/counts?fn=public_download_counts')
     .then(r => { if (!r.ok) throw new Error('counts_unavailable'); return r.json() })
     .then(normalizeCounts)
     .then(data => { try { sessionStorage.setItem(STORE, JSON.stringify({ at: Date.now(), data })) } catch { /* ignore */ } return data || {} })
@@ -54,7 +53,7 @@ export function loadTotalPrintedSheets({ fresh = false } = {}) {
     }
   } catch { /* ignore */ }
   totalExpires = Date.now() + TTL
-  totalPending = fetch(`${URL}/rest/v1/rpc/public_total_printed_sheets`, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: '{}' })
+  totalPending = fetch('/api/counts?fn=public_total_printed_sheets')
     .then(r => { if (!r.ok) throw new Error('total_unavailable'); return r.json() })
     .then(validTotal)
     .then(total => { try { sessionStorage.setItem(TOTAL_STORE, JSON.stringify({ at: Date.now(), total })) } catch { /* ignore */ } return total })
@@ -76,7 +75,7 @@ let visitorsPending = null, visitorsExpires = 0
 export function loadTodayVisitors() {
   if (visitorsPending && Date.now() < visitorsExpires) return visitorsPending
   visitorsExpires = Date.now() + 60000
-  visitorsPending = fetch(`${URL}/rest/v1/rpc/public_today_visitors`, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: '{}' })
+  visitorsPending = fetch('/api/counts?fn=public_today_visitors')
     .then(r => { if (!r.ok) throw new Error('visitors_unavailable'); return r.json() })
     .then(n => (validCount(Number(n)) ? Number(n) : null))
     .catch(() => { visitorsExpires = Date.now() + 30000; return null })
@@ -88,7 +87,7 @@ let todayPending = null, todayExpires = 0
 export function loadTodayPrints() {
   if (todayPending && Date.now() < todayExpires) return todayPending
   todayExpires = Date.now() + 60000
-  todayPending = fetch(`${URL}/rest/v1/rpc/public_today_prints`, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: '{}' })
+  todayPending = fetch('/api/counts?fn=public_today_prints')
     .then(r => { if (!r.ok) throw new Error('today_unavailable'); return r.json() })
     .then(d => ({ today: validTotal(d?.today), recent: Array.isArray(d?.recent) ? d.recent.filter(p => typeof p === 'string' && publicDownloadPath(p)) : [] }))
     .catch(() => { todayExpires = Date.now() + 30000; return { today: 0, recent: [] } })

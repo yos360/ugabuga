@@ -4,8 +4,6 @@
 // Until the migration runs the call fails and search keeps its plain relevance order.
 import { countPath } from './printCounts.js'
 
-const URL = import.meta.env?.VITE_PARTY_DB_URL || 'https://efhgyispuwxcplvzipcy.supabase.co'
-const KEY = import.meta.env?.VITE_PARTY_DB_KEY || 'sb_publishable_xX1CVQ0baMf_k3EDXAUs0A_-O0Kaql7'
 const STORE = 'buga-page-popularity'
 
 // { path: visitors } → Map keyed the way search items link (lowercase, no query/hash/trailing slash)
@@ -18,7 +16,7 @@ export function loadPagePopularity() {
     const saved = JSON.parse(sessionStorage.getItem(STORE) || 'null')
     if (saved && Date.now() - saved.at < 30 * 60000) return (pending = Promise.resolve(popularityMap(saved.data)))
   } catch { /* ignore */ }
-  pending = fetch(`${URL}/rest/v1/rpc/public_page_popularity`, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: '{}' })
+  pending = fetch('/api/counts?fn=public_page_popularity')
     .then(r => (r.ok ? r.json() : {}))
     .then(data => { try { sessionStorage.setItem(STORE, JSON.stringify({ at: Date.now(), data })) } catch { /* ignore */ } return popularityMap(data) })
     .catch(() => new Map())
