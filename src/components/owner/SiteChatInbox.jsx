@@ -18,7 +18,7 @@ export default function SiteChatInbox() {
     try { const data = await siteChatDb.ownerList(300); setThreads(data || []); setError('') }
     catch (e) { setError(siteChatErrorText(e.code)) }
   }, [])
-  useEffect(() => { void load(); const id = setInterval(() => void load(), 20000); return () => clearInterval(id) }, [load])
+  useEffect(() => { void load(); const id = setInterval(() => { if (document.visibilityState === 'visible') void load() }, 120000); return () => clearInterval(id) }, [load])
   // Closed conversations are tucked away unless asked for, so the list shows only what needs attention.
   const visible = useMemo(() => (threads || []).filter(thread => showClosed || thread.status !== 'closed'), [threads, showClosed])
   const closedCount = threads?.filter(thread => thread.status === 'closed').length || 0

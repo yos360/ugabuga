@@ -428,39 +428,22 @@ function useSummary(from, to, tick = 0) {
   return { data, error }
 }
 
-// Live refresh shared by the full report and the mini widget: every new event in the database
-// pushes a refresh (Supabase Realtime, owner-only by RLS); polling every 30 seconds while the live link is down,
-// and a slow 5-minute safety refresh while it is up.
+// Refresh shared by the full report and the mini widget: every 5 minutes, plus when the tab comes
+// back into view (at most once a minute). It used to subscribe to every new activity row through
+// Supabase Realtime and re-run ~8 heavy queries after each visit; with the mini window open all day
+// that exhausted the database's Disk IO budget on 9.12.2026 and stalled sign-in for the whole site.
 function useLiveRefresh(background = false) {
   const [tick, setTick] = useState(0), [updated, setUpdated] = useState(() => new Date())
-  const refresh = () => { setTick(t => t + 1); setUpdated(new Date()) }
-  const [live, setLive] = useState(false)
+  const last = useRef(Date.now())
+  const refresh = () => { last.current = Date.now(); setTick(t => t + 1); setUpdated(new Date()) }
   useEffect(() => {
-    let timer = null, last = 0, dropped = false
-    // At most one refresh a minute: every refresh runs about eight heavy database queries, and the
-    // database's Disk IO budget is limited. Bursts of visits are batched into that one refresh.
-    const soon = () => {
-      if (timer) return
-      timer = setTimeout(() => { timer = null; last = Date.now(); refresh() }, Math.max(2000, 60000 - (Date.now() - last)))
-    }
-    const channel = supabase.channel('owner-activity-live-' + Math.random().toString(36).slice(2, 8))
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'owner_site_activity' }, soon)
-      .subscribe(status => {
-        if (status === 'SUBSCRIBED') { setLive(true); if (dropped) refresh() } // reconnected: catch anything missed meanwhile
-        else if (['CHANNEL_ERROR', 'TIMED_OUT', 'CLOSED'].includes(status)) { setLive(false); dropped = true }
-      })
-    const onShow = () => { if (document.visibilityState === 'visible') refresh() }
+    const onShow = () => { if (document.visibilityState === 'visible' && Date.now() - last.current > 60000) refresh() }
     document.addEventListener('visibilitychange', onShow)
-    return () => { clearTimeout(timer); timer = null; document.removeEventListener('visibilitychange', onShow); void supabase.removeChannel(channel) }
-  }, [])
-  // Fallback while the live link is down: poll every minute. While live, a slow 10-minute
-  // safety refresh still runs in case events silently stop arriving.
-  useEffect(() => {
     // With the arrival sound on, keep checking in a background tab too — that's when it's useful.
-    const iv = setInterval(() => { if (background || document.visibilityState === 'visible') refresh() }, live ? 600000 : 60000)
-    return () => clearInterval(iv)
-  }, [live, background])
-  return { tick, updated, refresh, live }
+    const iv = setInterval(() => { if (background || document.visibilityState === 'visible') refresh() }, 300000)
+    return () => { clearInterval(iv); document.removeEventListener('visibilitychange', onShow) }
+  }, [background])
+  return { tick, updated, refresh }
 }
 
 // The headline numbers, shared by the report and the mini widget: [value, label, short label, tone]
@@ -504,13 +487,13 @@ function returningShare(byVisitor, returns) {
 }
 
 // Small always-on-top style widget: today's numbers + the last few actions.
-function MiniWidget({ data, live, updated, onRefresh, onClose, records, returns }) {
+function MiniWidget({ data, updated, onRefresh, onClose, records, returns }) {
   const now = data ? recordValues(data) : []
   const ret = data?.by_visitor ? returningShare(data.by_visitor, returns) : null
   return <div dir="rtl" className="min-h-full bg-white p-3 font-sans text-slate-900">
     <div className="mb-2 flex items-center justify-between gap-2">
       <b className="text-base">🎂 עוגה בוגה · היום</b>
-      <span className="text-[11px] text-slate-500">{live ? '🟢 בלייב' : '⏱️ כל 30 שנ׳'} · {updated.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' })}</span>
+      <span className="text-[11px] text-slate-500">⏱️ כל 5 דק׳ · {updated.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' })}</span>
     </div>
     {!data ? <p className="text-sm">טוענים…</p> : <>
       <div className="grid grid-cols-3 gap-1.5">{statItems(data).slice(0, 9).map(([v, , short, tone], i) => <MiniStat key={short} value={v} short={short} tone={tone} now={now[i]} record={records?.[RECORD_KEYS[i]]} isTime={RECORD_KEYS[i] === 'avg_time'} />)}</div>
@@ -531,14 +514,14 @@ function MiniWidget({ data, live, updated, onRefresh, onClose, records, returns 
 export function OwnerMini() {
   usePageTitles()
   const [sound, setSound] = useSoundSettings()
-  const { tick, updated, refresh, live } = useLiveRefresh(sound.on)
+  const { tick, updated, refresh } = useLiveRefresh(sound.on)
   const day = updated.toDateString()
   const [from, to] = useMemo(() => rangeBounds('today'), [day]) // eslint-disable-line react-hooks/exhaustive-deps
   const { data } = useSummary(from, to, tick)
   const records = useDailyRecords(day)
   const returns = useVisitorReturns(from, to, tick)
   useArrivalSound(data, sound)
-  return <><SEO title="עוגה בוגה — מיני דוח" description="דוח פרטי מקוצר." noindex path="/admin/mini" /><MiniWidget data={data} live={live} updated={updated} onRefresh={refresh} records={records} returns={returns} /><div className="px-3 pb-3" dir="rtl"><SoundSettings settings={sound} update={setSound} compact /></div></>
+  return <><SEO title="עוגה בוגה — מיני דוח" description="דוח פרטי מקוצר." noindex path="/admin/mini" /><MiniWidget data={data} updated={updated} onRefresh={refresh} records={records} returns={returns} /><div className="px-3 pb-3" dir="rtl"><SoundSettings settings={sound} update={setSound} compact /></div></>
 }
 
 // Chrome/Edge (desktop) can open a real always-on-top mini window (Document Picture-in-Picture).
@@ -558,7 +541,7 @@ export default function OwnerActivityReport() {
   usePageTitles()
   const [range, setRange] = useState('today')
   const [sound, setSound] = useSoundSettings()
-  const { tick, updated, refresh, live } = useLiveRefresh(sound.on)
+  const { tick, updated, refresh } = useLiveRefresh(sound.on)
   const [pip, setPip] = useState(null)
   const day = updated.toDateString() // after midnight "today" moves to the new day
   const [from, to] = useMemo(() => rangeBounds(range), [range, day]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -592,7 +575,7 @@ export default function OwnerActivityReport() {
   const returns = useVisitorReturns(from, to, tick)
   const visitorInfo = useMemo(() => ({ entries: visitorEntries(data), returns }), [data, returns])
   return <VisitorInfo.Provider value={visitorInfo}><div className="mx-auto max-w-5xl px-4 py-8" dir="rtl">
-    {pip && createPortal(<MiniWidget data={today.data} live={live} updated={updated} onRefresh={refresh} onClose={() => pip.close()} records={records} returns={todayReturns} />, pip.document.body)}
+    {pip && createPortal(<MiniWidget data={today.data} updated={updated} onRefresh={refresh} onClose={() => pip.close()} records={records} returns={todayReturns} />, pip.document.body)}
     <SEO title="דוח פעילות בעלים" description="דוח פרטי ומפורט של פעילות באתר עוגה בוגה." noindex path="/admin/activity" />
     <div className="rounded-3xl border-2 border-slate-200 bg-white p-6 shadow-[0_7px_0_#e5e7eb] sm:p-9">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
@@ -623,7 +606,7 @@ export default function OwnerActivityReport() {
         </button>)}
         <button onClick={refresh} className="min-h-11 rounded-xl border-2 border-slate-200 bg-white px-4 py-2 font-bold text-slate-700">🔄 רענון</button>
         <button onClick={() => { if (pip) pip.close(); else void openFloating(setPip).catch(() => {}) }} className="min-h-11 rounded-xl border-2 border-violet-300 bg-violet-50 px-4 py-2 font-bold text-violet-700">{pip ? '✕ לסגור חלונית' : '📌 חלונית קטנה צפה'}</button>
-        <span className="self-center text-sm text-slate-500">{live ? '🟢 בלייב — כל פעולה באתר מופיעה מיד' : 'מתעדכן כל 30 שניות'} · עודכן ב-{updated.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</span>
+        <span className="self-center text-sm text-slate-500">מתעדכן כל 5 דקות · עודכן ב-{updated.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</span>
       </div>
 
       <SiteChatInbox />

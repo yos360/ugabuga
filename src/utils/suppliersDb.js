@@ -60,7 +60,7 @@ export const suppliersDb = {
     })).catch(() => {}))
   },
   // Public totals (visitors today, visits in 30 days…) — see 202610100001_public_traffic_and_supplier_searches.sql
-  traffic: () => publicDb.rpc('public_site_traffic').then(run),
+  traffic: () => fetch('/api/counts?fn=public_site_traffic').then(r => { if (!r.ok) throw new Error('traffic_unavailable'); return r.json() }),
   // Founding-supplier places taken out of 50 — see 20261126200000_founding_program.sql
   founding: () => publicDb.rpc('founding_suppliers_status').then(run),
   // signed-in supplier

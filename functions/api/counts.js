@@ -10,6 +10,7 @@ export const TTL = {
   public_download_counts: 600,
   public_total_printed_sheets: 600,
   public_page_popularity: 1800,
+  public_site_traffic: 600,
 }
 const fail = (status, error) => Response.json({ error }, { status, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } })
 
