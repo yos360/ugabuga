@@ -159,7 +159,8 @@ function TopicPage({ subjectKey, slug }) {
     <p className="text-center font-hand text-lg text-[var(--muted-foreground)] mb-4">{s.short} · לכיתות {t.grades}</p>
     <p className="sj-intro">{t.intro}</p>
     {lesson ? <InteractiveLesson t={t} quiz={quiz} onClose={() => setLesson(false)} />
-      : <div className="mb-6 text-center"><button type="button" onClick={() => setLesson(true)} className="min-h-[56px] rounded-3xl bg-violet-600 px-7 text-xl font-black text-white shadow-[0_5px_0_#5b21b6] hover:bg-violet-700">🎓 התחילו שיעור אינטראקטיבי — צעד אחרי צעד</button></div>}
+      : <div className="mb-6 flex flex-wrap items-center justify-center gap-3 text-center"><button type="button" onClick={() => setLesson(true)} className="min-h-[56px] rounded-3xl bg-violet-600 px-7 text-xl font-black text-white shadow-[0_5px_0_#5b21b6] hover:bg-violet-700">🎓 התחילו שיעור אינטראקטיבי — צעד אחרי צעד</button>
+        <a href="#quiz" className="inline-flex min-h-[56px] items-center rounded-3xl border-2 border-violet-600 bg-white px-6 text-lg font-black text-violet-700 hover:bg-violet-50">✅ ישר לחידון ({quiz.length} שאלות)</a></div>}
     <nav className="sj-jump" aria-label="בשיעור הזה">
       {t.sections.map((x, i) => <a key={i} href={`#s${i + 1}`} className="ln-chip">{x.h}</a>)}
       <a href="#quiz" className="ln-chip">✅ חידון</a>
