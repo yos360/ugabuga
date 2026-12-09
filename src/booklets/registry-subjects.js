@@ -6,6 +6,7 @@ import mathGrade5 from './meta/math-grade-5.js'
 import mathGrade6 from './meta/math-grade-6.js'
 import mathGrade7 from './meta/math-grade-7.js'
 import mathGrade8 from './meta/math-grade-8.js'
+import linearFunctionGrade8 from './meta/linear-function-grade-8.js'
 import mathGrade9 from './meta/math-grade-9.js'
 import mathHighSchool from './meta/math-high-school.js'
 import hebrewGrade1 from './meta/hebrew-grade-1.js'
@@ -132,6 +133,7 @@ export const SUBJECT_BOOKLETS = [
   { ...mathGrade6, load: subject(() => import('./content/math-grade-6.js')) },
   { ...mathGrade7, load: subject(() => import('./content/math-grade-7.js')) },
   { ...mathGrade8, load: subject(() => import('./content/math-grade-8.js')) },
+  { ...linearFunctionGrade8, load: subject(() => import('./content/linear-function-grade-8.js')) },
   { ...mathGrade9, load: subject(() => import('./content/math-grade-9.js')) },
   { ...mathHighSchool, load: subject(() => import('./content/math-high-school.js')) },
   { ...hebrewGrade1, load: subject(() => import('./content/hebrew-grade-1.js')) },
