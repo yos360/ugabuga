@@ -48,3 +48,6 @@ Titles are written by the builder; never put request texts, emails, names or ids
 
 ## 2026-12-07
 - דפי צביעה של דגי זהב — דג עם זנב צעיף, אקווריום עם תיבת אוצר, קפיצה מעל בריכת נופר ואמא עם דגיגים | https://ugabuga.co.il/printables/coloring/fish/11
+
+## 2026-12-09
+- פונקציה קווית — חוברת לימוד לכיתה ח׳: שיפוע, נקודת חיתוך, משוואת ישר, חיתוך בין ישרים ובעיות מהחיים | https://ugabuga.co.il/booklets/linear-function-grade-8
