@@ -29,11 +29,20 @@ export default function OwnerLogin({ children }) {
         : 'הכניסה לא הושלמה. היכנסו עם הסיסמה.')
       window.history.replaceState(window.history.state, '', url.pathname)
     }
+    let settled = false
+    // A stale stored session can leave getSession hanging on its token refresh; show the form instead of spinning forever.
+    const stuck = setTimeout(() => {
+      if (!active || settled) return
+      setSession(null)
+      setError('בדיקת הכניסה הקודמת נתקעה. היכנסו שוב עם הסיסמה.')
+    }, 8000)
     ownerSupabase.auth.getSession().then(({ data, error: sessionError }) => {
+      settled = true
       if (!active) return
       setSession(data.session)
       if (sessionError) setError('הכניסה הקודמת פגה. היכנסו שוב עם הסיסמה.')
     }).catch(() => {
+      settled = true
       if (!active) return
       setSession(null)
       setError('לא הצלחנו לבדוק את הכניסה. נסו שוב.')
@@ -41,7 +50,7 @@ export default function OwnerLogin({ children }) {
     const { data: { subscription } } = ownerSupabase.auth.onAuthStateChange((_event, next) => {
       if (active) setSession(next)
     })
-    return () => { active = false; subscription.unsubscribe() }
+    return () => { active = false; clearTimeout(stuck); subscription.unsubscribe() }
   }, [])
   useEffect(() => {
     let live = true
