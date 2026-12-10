@@ -159,6 +159,7 @@ const KindergartenYearPlan = lazy(() => import('./pages/classroom/KindergartenYe
 const MathTicTacToe = lazy(() => import('./pages/classroom/MathTicTacToe'))
 const WarmUp = lazy(() => import('./pages/classroom/WarmUp'))
 const ReportCardComments = lazy(() => import('./pages/classroom/ReportCardComments'))
+const ParentsMeetingKit = lazy(() => import('./pages/classroom/ParentsMeetingKit'))
 const SpaceWeek = lazy(() => import('./pages/classroom/SpaceWeek'))
 const FirstGradeProblemSolving = lazy(() => import('./pages/classroom/FirstGradeProblemSolving'))
 const FirstGradeRegistration = lazy(() => import('./pages/classroom/FirstGradeRegistration'))
@@ -760,6 +761,7 @@ export default function App() {
               <Route path="/classroom/math-tic-tac-toe" element={<MathTicTacToe />} />
               <Route path="/classroom/warm-up" element={<WarmUp />} />
               <Route path="/classroom/report-card-comments" element={<ReportCardComments />} />
+              <Route path="/classroom/parents-meeting-kit" element={<ParentsMeetingKit />} />
               <Route path="/classroom/accepting-differences" element={<AcceptingDifferences />} />
               <Route path="/classroom/feelings-corner" element={<FeelingsCorner />} />
               <Route path="/classroom/math-centers" element={<MathCenters />} />
