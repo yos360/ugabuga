@@ -6,6 +6,7 @@ import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import { Logo, SocialLinks, ContactButtons } from '../../components/suppliers/SupplierBits'
 import SupplierLanding from '../../components/suppliers/SupplierLanding'
 import PremiumShowcase from '../../components/suppliers/PremiumShowcase'
+import ProfetaShowcase from '../../components/suppliers/ProfetaShowcase'
 import { getPremiumExample } from '../../data/premiumSupplierExamples'
 import { suppliersDb } from '../../utils/suppliersDb'
 import { categoryLabel } from '../../data/supplierOptions'
@@ -46,13 +47,14 @@ export default function SupplierPage() {
   </div>
 
   const premiumExample = getPremiumExample(s)
-  const hasContact = s.whatsapp || s.phone
+  const profeta = premiumExample?.tone === 'photo'
+  const hasContact = !profeta && (s.whatsapp || s.phone)
   const cat = categoryPageById(s.category)
   const crumbs = [{ label: 'ראשי', href: '/' }, { label: 'ספקים', href: '/suppliers' }, ...(cat ? [{ label: cat.h1, href: categoryPagePath(cat.slug) }] : []), { label: s.name }]
-  return <div className="mx-auto max-w-5xl px-4 py-6 pb-28 sm:pb-10">
+  return <div className={profeta ? 'mx-auto max-w-[1440px] px-2 py-3 sm:px-6' : 'mx-auto max-w-5xl px-4 py-6 pb-28 sm:pb-10'}>
     <SEO title={supplierPageTitle(s)} description={(premiumExample?.about || s.about || s.tagline || `${s.name} — ${cat?.short || 'ספק לימי הולדת ואירועי ילדים'}`).slice(0, 155)} path={`/suppliers/${s.slug}`} image={s.cover_url || s.logo_url || undefined} structuredData={supplierSchema(s)} />
     <Breadcrumbs items={crumbs} />
-    {premiumExample ? <PremiumShowcase s={s} example={premiumExample} /> : s.plan === 'page' ? <SupplierLanding s={s} /> : <Profile s={s} />}
+    {profeta ? <ProfetaShowcase /> : premiumExample ? <PremiumShowcase s={s} example={premiumExample} /> : s.plan === 'page' ? <SupplierLanding s={s} /> : <Profile s={s} />}
     <nav className="mx-auto mt-8 flex max-w-2xl flex-wrap justify-center gap-2 text-center" aria-label="עוד ספקים">
       {cat && <Link to={categoryPagePath(cat.slug)} className="rounded-2xl border-2 border-[var(--ink)] bg-white px-5 py-3 font-bold">{cat.emoji} עוד {cat.more} ←</Link>}
       <Link to="/suppliers" className="rounded-2xl border-2 border-slate-200 bg-white px-5 py-3 font-bold">לכל הספקים</Link>
