@@ -6,7 +6,7 @@ export const PREMIUM = { name: 'בוגה פרימיום', month: '49.90', year: 
 export const PREMIUM_PITCH = 'בוגה פרימיום הוא לא עוד פרסום. זה עמוד מכירה מקצועי לספקים של ימי הולדת ואירועים לילדים: עמוד שאפשר לשלוח ללקוחות, לשים באינסטגרם או בוואטסאפ, ולהציג בו את העסק בצורה ברורה, יפה ומשכנעת.'
 
 const FREE = ['כרטיס ספק באתר', 'שם העסק, תחום ואזור', 'תמונה ולוגו', 'תיאור קצר', 'פנייה ישירה בוואטסאפ', 'הופעה לפי קטגוריה ואזור']
-const PREM = ['עמוד משלכם באתר, לשימוש גם מחוץ לבוגה: בביו באינסטגרם, בוואטסאפ ובכל מקום', 'דף נחיתה מרשים ומותאם אישית, שבונים בקלות', 'גלריות תמונות ולינקים לסרטונים', 'חבילות, שירותים ומחירים', 'דירוג וביקורות מגוגל, מתעדכנים לבד', 'המלצות מלקוחות', 'כל מה שיש בחינם', 'נראות גבוהה יותר באתר']
+const PREM = ['עמוד משלכם באתר, לשימוש גם מחוץ לבוגה: בביו באינסטגרם, בוואטסאפ ובכל מקום', 'דף נחיתה מרשים ומותאם אישית, שבונים בקלות', 'גלריות תמונות ולינקים לסרטונים', 'חבילות, שירותים ומחירים', 'קישורים להמלצות ולתיק עבודות', 'שאלות נפוצות ופרטי קשר', 'כל מה שיש בחינם']
 
 export const premiumWa = (name, kind = 'want') => waLink(OWNER_WHATSAPP, kind === 'example'
   ? `היי! ${name ? `אני ${name}, ` : ''}אשמח לראות דוגמה לעמוד ${PREMIUM.name} 🙂`
@@ -14,8 +14,11 @@ export const premiumWa = (name, kind = 'want') => waLink(OWNER_WHATSAPP, kind ==
 
 export function PremiumPrice({ className = '' }) {
   return <div className={className}>
-    <p className="font-bold text-slate-700">שדרוג לבחירה, כשייפתח.</p>
-    <p className="mt-0.5 text-sm text-slate-600">נפרסם את המחיר לפני פתיחת המסלול.</p>
+    <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-slate-800">
+      <span><b className="text-lg font-black"><bdi>{PREMIUM.month}</bdi> ₪</b> לחודש</span>
+      <span>או <b className="text-lg font-black"><bdi>{PREMIUM.year}</bdi> ₪</b> לשנה</span>
+    </p>
+    <p className="mt-1 text-sm text-slate-600">להרשמת התעניינות בלבד. אין חיוב או רכישה בשלב זה.</p>
   </div>
 }
 
@@ -37,7 +40,7 @@ export function PlansCompare({ freeCta = true, name = '' }) {
       <PremiumPrice className="mt-2" />
       <ul className="mt-4 flex-1 space-y-1.5 text-[17px]">{PREM.map(t => <Tick key={t}>{t}</Tick>)}</ul>
       <div className="mt-5 flex flex-wrap gap-2">
-        <a href={premiumWa(name)} target="_blank" rel="noopener" className="flex-1 whitespace-nowrap rounded-2xl bg-[var(--ink)] px-5 py-3 text-center text-lg font-bold text-white">{PREMIUM.soon ? 'שמרו לי מקום ←' : 'שדרגו לבוגה פרימיום ←'}</a>
+        <a href={premiumWa(name)} target="_blank" rel="noopener" className="flex-1 whitespace-nowrap rounded-2xl bg-[var(--ink)] px-5 py-3 text-center text-lg font-bold text-white">{PREMIUM.soon ? 'אשמח לשמוע כשייפתח ←' : 'שדרגו לבוגה פרימיום ←'}</a>
         <a href={premiumWa(name, 'example')} target="_blank" rel="noopener" className="whitespace-nowrap rounded-2xl border-2 border-[var(--ink)] bg-white px-4 py-3 text-center font-bold">שלחו לי דוגמה</a>
       </div>
       {PREMIUM.soon && <p className="mt-2 text-sm text-slate-700">הפרימיום נפתח בקרוב. משאירים הודעה ונעדכן אתכם ראשונים.</p>}

@@ -5,6 +5,8 @@ import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import { Logo, SocialLinks, ContactButtons } from '../../components/suppliers/SupplierBits'
 import SupplierLanding from '../../components/suppliers/SupplierLanding'
+import PremiumShowcase from '../../components/suppliers/PremiumShowcase'
+import { getPremiumExample } from '../../data/premiumSupplierExamples'
 import { suppliersDb } from '../../utils/suppliersDb'
 import { categoryLabel } from '../../data/supplierOptions'
 import { categoryPageById, categoryPagePath, supplierPageTitle, supplierSchema } from '../../data/supplierCategoryPages'
@@ -43,13 +45,14 @@ export default function SupplierPage() {
     <Link to="/suppliers" className="mt-6 inline-block rounded-xl border-2 border-slate-800 bg-white px-5 py-3 font-bold">לכל הספקים</Link>
   </div>
 
+  const premiumExample = getPremiumExample(s)
   const hasContact = s.whatsapp || s.phone
   const cat = categoryPageById(s.category)
   const crumbs = [{ label: 'ראשי', href: '/' }, { label: 'ספקים', href: '/suppliers' }, ...(cat ? [{ label: cat.h1, href: categoryPagePath(cat.slug) }] : []), { label: s.name }]
   return <div className="mx-auto max-w-5xl px-4 py-6 pb-28 sm:pb-10">
-    <SEO title={supplierPageTitle(s)} description={(s.about || s.tagline || `${s.name} — ${cat?.short || 'ספק לימי הולדת ואירועי ילדים'}`).slice(0, 155)} path={`/suppliers/${s.slug}`} image={s.cover_url || s.logo_url || undefined} structuredData={supplierSchema(s)} />
+    <SEO title={supplierPageTitle(s)} description={(premiumExample?.about || s.about || s.tagline || `${s.name} — ${cat?.short || 'ספק לימי הולדת ואירועי ילדים'}`).slice(0, 155)} path={`/suppliers/${s.slug}`} image={s.cover_url || s.logo_url || undefined} structuredData={supplierSchema(s)} />
     <Breadcrumbs items={crumbs} />
-    {s.plan === 'page' ? <SupplierLanding s={s} /> : <Profile s={s} />}
+    {premiumExample ? <PremiumShowcase s={s} example={premiumExample} /> : s.plan === 'page' ? <SupplierLanding s={s} /> : <Profile s={s} />}
     <nav className="mx-auto mt-8 flex max-w-2xl flex-wrap justify-center gap-2 text-center" aria-label="עוד ספקים">
       {cat && <Link to={categoryPagePath(cat.slug)} className="rounded-2xl border-2 border-[var(--ink)] bg-white px-5 py-3 font-bold">{cat.emoji} עוד {cat.more} ←</Link>}
       <Link to="/suppliers" className="rounded-2xl border-2 border-slate-200 bg-white px-5 py-3 font-bold">לכל הספקים</Link>

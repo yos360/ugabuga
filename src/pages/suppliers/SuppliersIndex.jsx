@@ -5,6 +5,8 @@ import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import { SupplierCard } from '../../components/suppliers/SupplierBits'
 import TrafficProof from '../../components/suppliers/TrafficProof'
+import { PremiumPrice, premiumWa } from '../../components/suppliers/SupplierPlans'
+import { premiumExamples } from '../../data/premiumSupplierExamples'
 import { suppliersDb } from '../../utils/suppliersDb'
 import { SUPPLIER_AREAS } from '../../data/supplierOptions'
 import { SUPPLIER_CATEGORY_PAGES, categoryPagePath, suppliersForPage } from '../../data/supplierCategoryPages'
@@ -49,6 +51,7 @@ export default function SuppliersIndex() {
     (!area || s.area === area || s.area === 'כל הארץ') &&
     (!q.trim() || `${s.name} ${s.tagline || ''} ${s.about || ''} ${(s.tags || []).join(' ')}`.includes(q.trim()))
   ), [list, area, q])
+  const showcased = premiumExamples.filter(demo => list?.some(s => s.slug === demo.slug && s.plan === 'page'))
   // Log what people search for (owner report), once the typing has settled.
   const lastLogged = useRef('')
   useEffect(() => {
@@ -100,7 +103,14 @@ export default function SuppliersIndex() {
     <section className="wobbly mt-10 border-2 border-[var(--border)] bg-[var(--postit)] p-6 text-center sm:p-8">
       <h2 className="font-display text-3xl font-bold">נותנים שירות לימי הולדת?</h2>
       <p className="mx-auto mt-2 max-w-xl text-lg">כרטיס ספק בעוגה בוגה הוא בחינם: לוגו, תמונה, קצת עליכם ופנייה ישירה בוואטסאפ. ובקרוב ⭐ בוגה פרימיום: עמוד ספק מקצועי שאפשר לשלוח ללקוחות, לשים בביו ובוואטסאפ.</p>
-      <Link to="/suppliers/me" className="mt-5 inline-block rounded-2xl bg-[var(--ink)] px-6 py-3 text-lg font-bold text-white">הצטרפות כספק ←</Link>
+      <PremiumPrice className="mx-auto mt-4 flex w-fit flex-col items-center" />
+      {showcased.length > 0 && <div id="premium-examples" className="mx-auto mt-4 flex max-w-xl flex-wrap justify-center gap-2" aria-label="דוגמאות לבוגה פרימיום">
+        {showcased.map(s => <Link key={s.slug} to={`/suppliers/${s.slug}`} className="inline-flex min-h-11 flex-col justify-center rounded-xl border border-violet-200 bg-white px-4 py-2 text-center font-bold text-slate-900"><span>{s.name} ←</span><span className="text-sm font-normal text-slate-600">{s.subtitle}</span></Link>)}
+      </div>}
+      <div className="mt-4 flex flex-wrap justify-center gap-2">
+        <Link to="/suppliers/me" className="inline-flex min-h-11 items-center rounded-2xl bg-[var(--ink)] px-5 py-2 font-bold text-white">פתיחת כרטיס חינם ←</Link>
+        <a href={premiumWa()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-2xl border border-slate-800 bg-white px-5 py-2 font-bold text-slate-900">מתעניינים בפרימיום ←</a>
+      </div>
     </section>
     <SuppliersGuide />
   </div>

@@ -1,0 +1,55 @@
+// Run against a local Vite instance; HTTP responses are synthetic and no live writes occur.
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright'
+const base = process.env.SUPPLIER_TEST_URL || 'http://127.0.0.1:4394'
+const browser = await chromium.launch({executablePath: process.env.SUPPLIER_TEST_BROWSER || undefined, headless:true})
+const suppliers = [
+  {id:'1', name:'אלוף המצגות', slug:'s-7ee7cbae', category:'video',area:'כל הארץ',plan:'page', whatsapp:'0507772930', phone:'0507772930', website:'https://alufamazagot.com/', founder:true},
+  {id:'2', name:'פרופטה צילום', slug:'profeta-photography',category:'photo',area:'שרון',plan:'page',whatsapp:'0502151011',website:'https://profetaphotographer.com/',founder:true},
+]
+try {
+  for (const width of [320,390,1280]) {
+    const context = await browser.newContext({ viewport:{width,height:850}})
+    await context.route('**/rest/v1/rpc/**', async (route) => {
+      const req = route.request()
+      const name = new URL(req.url()).pathname.split('/').pop()
+      const slug = req.method() === 'POST' ? req.postDataJSON()?.p_slug : null
+      const t = suppliers.find(s=>s.slug===slug)
+      const result = name === 'supplier_public_get' ? t || null : name === 'suppliers_public_list' ? suppliers : null
+      await route.fulfill({ json:result, headers:{'access-control-allow-origin':'*'} })
+    })
+    await context.route(url => /^https?:/.test(url.protocol) && url.origin !== new URL(base).origin, async r => {
+      if(r.request().url().includes('/rest/v1/rpc/')) return r.fallback()
+      return r.abort()
+    })
+    const page=await context.newPage()
+    for (const s of suppliers) {
+      await page.goto(base+'/suppliers/'+s.slug)
+      const title = page.getByRole('heading',{name:s.name,exact:true})
+      await title.waitFor()
+      assert.equal(await page.getByRole('heading',{level:1}).count(),1)
+      await page.getByRole('link',{name:'לתיק העבודות',exact:true}).click()
+      assert.equal(new URL(page.url()).hash,'#portfolio')
+      assert.equal(await page.locator('#portfolio a[href^="https:"]').count(),3)
+      const q=page.locator('#faq summary').first()
+      await q.click()
+      assert.equal(await page.locator('#faq details[open]').count(),1)
+      assert.ok(await page.locator('#contact a[href^="https://wa.me/"]').count())
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth+1),'horizontal overflow '+width+' '+s.slug)
+    }
+    await page.goto(base+'/suppliers')
+    for (const s of suppliers) await page.locator('#premium-examples a[href="/suppliers/'+s.slug+'"]').waitFor()
+    assert.match(await page.locator('#premium-examples').locator('..').innerText(),/49\.90/)
+    assert.match(await page.locator('#premium-examples').locator('..').innerText(),/500/)
+    assert.match(await page.locator('#premium-examples').locator('..').innerText(),/אין חיוב/)
+    const a=suppliers[0]; a.plan='card'
+    await page.goto(base+'/suppliers/'+a.slug)
+    await page.getByRole('heading',{name:a.name,exact:true}).waitFor()
+    assert.equal(await page.locator('#portfolio').count(),0)
+    a.plan='page'
+    await page.goto(base+'/suppliers/this-is-not-a-real-profile')
+    await page.getByRole('heading',{name:'הספק לא נמצא',exact:true}).waitFor()
+    console.log(width+'px: two showcases, nav, FAQ, contact, prices, free fallback, not-found')
+    await context.close()
+  }
+} finally { await browser.close() }
