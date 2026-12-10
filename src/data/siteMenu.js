@@ -265,6 +265,7 @@ export const MENU_DOMAINS = [
           { to: '/learn/history', label: 'היסטוריה', icon: '🏺' },
           { to: '/learn/geography', label: 'גאוגרפיה ומולדת', icon: '🗺️' },
           { to: '/learn/civics', label: 'אזרחות וחברה', icon: '🏛️' },
+          { to: '/learn/life-skills', label: 'רגשות וכישורי חיים', icon: '💛' },
           { to: '/languages', label: 'שפות: ערבית, צרפתית, ספרדית, רוסית, אמהרית', icon: '🌍' },
           { to: '/typing', label: 'הקלדה עיוורת', icon: '⌨️' },
           { to: '/typing/test', label: 'מבחן מהירות הקלדה', icon: '⏱️' },
