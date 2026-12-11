@@ -64,7 +64,7 @@ function PaperSchedule({ slots }) {
     <p style={{ textAlign: 'center', margin: '4px 0 10px' }}>כיתה: ______ · תאריך: ____________ · מקום: ________________</p>
     <table style={{ width: '100%', borderCollapse: 'collapse' }}>
       <thead><tr>{['שעה', 'שם התלמיד/ה', 'הגיעו', 'הערות'].map(h => <th key={h} style={{ border: '1.5px solid #111', background: '#eee', padding: 4 }}>{h}</th>)}</tr></thead>
-      <tbody>{slots.map(s => <tr key={s.from}><td style={{ border: '1.5px solid #111', textAlign: 'center', whiteSpace: 'nowrap', padding: '0 6px', height: '9mm' }}>{s.from}–{s.to}</td><td style={{ border: '1.5px solid #111', width: '38%' }} /><td style={{ border: '1.5px solid #111', width: '10%', textAlign: 'center' }}>☐</td><td style={{ border: '1.5px solid #111' }} /></tr>)}</tbody>
+      <tbody>{slots.map(s => <tr key={s.from}><td dir="ltr" style={{ border: '1.5px solid #111', textAlign: 'center', whiteSpace: 'nowrap', padding: '0 6px', height: '9mm' }}>{s.from}–{s.to}</td><td style={{ border: '1.5px solid #111', width: '38%' }} /><td style={{ border: '1.5px solid #111', width: '10%', textAlign: 'center' }}>☐</td><td style={{ border: '1.5px solid #111' }} /></tr>)}</tbody>
     </table>
   </article>
 }
