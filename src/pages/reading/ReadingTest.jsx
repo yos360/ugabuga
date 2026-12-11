@@ -6,10 +6,10 @@ import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import PrintPreview from '../../components/ui/PrintPreview'
 import { DIMS, BANDS, testById, testQuestions, dimPoints } from '../../data/readingTestsCommon'
 
-// Shared page of /learn/reading/test-grade-4, -5 and -6 — "מבחן בהבנת הנקרא לכיתה X עם מחוון": three original tests of
+// Shared page of /learn/reading/test-grade-3, -4, -5 and -6 — "מבחן בהבנת הנקרא לכיתה X עם מחוון": three original tests of
 // two texts each, 100 points per test, printed as a test paper and as a teacher's rubric (מחוון). Nothing is stored or sent.
-// The per-grade wrappers (ReadingTestGrade4/5/6.jsx) pass the data, so each page loads only its own texts.
-const GRADE = { 4: 'ד׳', 5: 'ה׳', 6: 'ו׳', 7: 'ז׳' }
+// The per-grade wrappers (ReadingTestGrade3/4/5/6.jsx) pass the data, so each page loads only its own texts.
+const GRADE = { 3: 'ג׳', 4: 'ד׳', 5: 'ה׳', 6: 'ו׳', 7: 'ז׳' }
 const listHe = a => a.slice(0, -1).join(', ') + ' ו' + a.at(-1)
 const READ_FONT = { fontFamily: '"Frank Ruhl Libre", "David Libre", Heebo, serif' }
 const LETTERS = ['א', 'ב', 'ג', 'ד']
@@ -139,6 +139,6 @@ export default function ReadingTest({ g, tests, count }) {
     <div className="mt-10"><SeoBody paragraphs={[
       `מבחן בהבנת הנקרא בכיתה ${L} בודק שלושה דברים: האם התלמיד מוצא מידע שכתוב בקטע, האם הוא מבין את מה שלא נאמר במפורש, והאם הוא יודע להביע דעה מנומקת על מה שקרא. המבחנים כאן בנויים לפי שלושת הממדים האלה, ובכל שאלה כתוב לאיזה ממד היא שייכת.`,
       'המחוון חוסך זמן בבדיקה ומאפשר לתת לכל תלמיד משוב מדויק: לא רק ציון, אלא גם באיזה ממד כדאי להתחזק. כל הקטעים מקוריים ונכתבו לאתר, כך שהתלמידים לא פגשו אותם בספר הלימוד.',
-    ]} faq={FAQ} related={[{ label: `הבנת הנקרא כיתה ${L} אונליין`, href: `/learn/reading/grade-${g}` }, ...[4, 5, 6].filter(x => x !== g).map(x => ({ label: `מבחן בהבנת הנקרא לכיתה ${GRADE[x]} עם מחוון`, href: `/learn/reading/test-grade-${x}` })), { label: `הבנת הנקרא כיתה ${GRADE[g + 1]}`, href: `/learn/reading/grade-${g + 1}` }, { label: 'מבחנים מותאמים', href: '/learn/adapted-tests' }]} /></div>
+    ]} faq={FAQ} related={[{ label: `הבנת הנקרא כיתה ${L} אונליין`, href: `/learn/reading/grade-${g}` }, ...[3, 4, 5, 6].filter(x => x !== g).map(x => ({ label: `מבחן בהבנת הנקרא לכיתה ${GRADE[x]} עם מחוון`, href: `/learn/reading/test-grade-${x}` })), { label: `הבנת הנקרא כיתה ${GRADE[g + 1]}`, href: `/learn/reading/grade-${g + 1}` }, { label: 'מבחנים מותאמים', href: '/learn/adapted-tests' }]} /></div>
   </div>
 }
