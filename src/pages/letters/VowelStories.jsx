@@ -95,7 +95,7 @@ export default function VowelStories() {
       {stories.map(s => <PrintStory key={s.id} story={s} stage={stage} />)}
       <PrintKey stage={stage} stories={stories} />
     </PrintPreview>}
-    <p className="mt-8 text-center text-lg">רוצים עוד? <Link to="/booklets/nikud-short-texts" className="font-bold underline">חוברת טקסטים קצרים בניקוד</Link> · <Link to="/letters/reading-practice" className="font-bold underline">דף קריאה רק מהאותיות שלמדנו</Link></p>
+    <p className="mt-8 text-center text-lg">רוצים עוד? <Link to="/booklets/nikud-short-texts" className="font-bold underline">חוברת טקסטים קצרים בניקוד</Link> · <Link to="/letters/reading-practice" className="font-bold underline">דף קריאה רק מהאותיות שלמדנו</Link> · <Link to="/letters/winter-story-few-letters" className="font-bold underline">סיפור חורף בשש אותיות</Link></p>
     <div className="mt-10"><SeoBody paragraphs={[
       'סיפורים לראשית קריאה עובדים הכי טוב כשהם בנויים לפי סדר לימוד התנועות. ילד שלמד רק קמץ ופתח לא יכול לקרוא מילה עם חולם, ולכן סיפור "רגיל" גורם לו לנחש במקום לקרוא. כאן כל שלב מוסיף תנועה: קמץ ופתח, שווא, חיריק, צירה וסגול, חולם, ושורוק וקובוץ — וכל מילה בסיפור (וגם בתשובות) כתובה רק בניקוד של השלב.',
       'אחרי הקריאה עונים על שלוש שאלות הבנה: לחיצה על תשובה מראה מיד אם היא נכונה. בכיתות ב׳ ו־ג׳ הסיפורים ארוכים יותר, בניקוד מלא, עם שאלה שדורשת להסיק ושאלה פתוחה לכתיבה. כל שלב אפשר להדפיס — סיפור בכל דף, ודף תשובות בסוף.',

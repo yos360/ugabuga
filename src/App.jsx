@@ -175,6 +175,7 @@ const EmotionCards = lazy(() => import('./pages/printables/EmotionCards'))
 const WordCards = lazy(() => import('./pages/printables/WordCards'))
 const ReadingByLetters = lazy(() => import('./pages/letters/ReadingByLetters'))
 const VowelStories = lazy(() => import('./pages/letters/VowelStories'))
+const WinterLettersStory = lazy(() => import('./pages/letters/WinterLettersStory'))
 const FluencyGrade3 = lazy(() => import('./pages/reading/FluencyGrade3'))
 const ReadingTestGrade3 = lazy(() => import('./pages/reading/ReadingTestGrade3'))
 const ReadingTestGrade4 = lazy(() => import('./pages/reading/ReadingTestGrade4'))
@@ -937,6 +938,7 @@ export default function App() {
               <Route path="/letters/nikud" element={<NikudKamatzPatach />} />
               <Route path="/letters/reading-practice" element={<ReadingByLetters />} />
               <Route path="/letters/first-reading-stories" element={<VowelStories />} />
+              <Route path="/letters/winter-story-few-letters" element={<WinterLettersStory />} />
               <Route path="/letters/final" element={<FinalLetters />} />
               <Route path="/letters/week" element={<LetterWeek />} />
               <Route path="/letters/:slug" element={<LetterPage />} />
