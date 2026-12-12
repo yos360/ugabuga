@@ -31,8 +31,9 @@ export default function BirthdayHomeTrial() {
   return (
     <section dir="rtl" aria-labelledby="birthday-home-trial-title"
       className="relative isolate mx-auto mb-6 max-w-6xl overflow-hidden rounded-[1.6rem] border border-[color:var(--line)] bg-[color:var(--card)] text-[color:var(--ink)] shadow-[var(--shadow-card)]">
-      <div className="bg-[linear-gradient(120deg,#efe9ff,#e3f7ff)] px-3 py-3 sm:px-8 sm:pb-7 sm:pt-7">
-        <div className="grid grid-cols-[minmax(0,1fr)_52px] items-center gap-2 sm:grid-cols-[minmax(0,1fr)_155px] sm:gap-3 lg:grid-cols-[1fr_185px]">
+      <div className="relative bg-[linear-gradient(120deg,#efe9ff,#e3f7ff)] px-3 py-3 sm:px-8 sm:pb-7 sm:pt-7">
+        <BalloonBackdrop />
+        <div className="relative grid grid-cols-[minmax(0,1fr)_52px] items-center gap-2 sm:grid-cols-[minmax(0,1fr)_155px] sm:gap-3 lg:grid-cols-[1fr_185px]">
           <div className="min-w-0">
             <p className="hp-discover-tag m-0 hidden sm:inline-flex">חוגגים עם עוגה בוגה</p>
             <h2 id="birthday-home-trial-title" className="m-0 text-[clamp(1.35rem,4.25vw,3rem)] sm:mb-1 sm:mt-2 font-black leading-[1.14] tracking-tight">יום הולדת שמתחיל בחיוך</h2>
@@ -41,7 +42,7 @@ export default function BirthdayHomeTrial() {
           <img src="/images/home-mascot-birthday.webp" alt="" width="720" height="720" decoding="async"
             className="aspect-square h-auto w-full object-contain" />
         </div>
-        <nav aria-label="מתחילים לתכנן יום הולדת" className="mt-2 grid grid-cols-2 gap-1.5 sm:mt-4 sm:grid-cols-3 sm:gap-2.5">
+        <nav aria-label="מתחילים לתכנן יום הולדת" className="relative mt-2 grid grid-cols-2 gap-1.5 sm:mt-4 sm:grid-cols-3 sm:gap-2.5">
           {MAIN_LINKS.map(({ to, label, note, emoji, primary }) => (
             <Link key={to} to={to} className={`flex min-h-11 min-w-0 items-center gap-1.5 rounded-xl border px-2 py-1 sm:min-h-[59px] sm:gap-3 sm:rounded-2xl sm:px-3 sm:py-2 no-underline transition-colors ${focus} ${primary ? 'hp-exp-cta col-span-2 justify-start! whitespace-normal! px-2! text-white! hover:brightness-90 sm:col-span-1 sm:px-3!' : 'border-[color:var(--line)] bg-white text-[color:var(--ink)] hover:bg-[#f4f1ff]'}`}>
               <span aria-hidden="true" className={`grid size-7 shrink-0 place-items-center rounded-lg text-base sm:size-9 sm:text-xl ${primary ? 'bg-white/20' : 'bg-[#f4f1ff]'}`}>{emoji}</span>
@@ -50,7 +51,7 @@ export default function BirthdayHomeTrial() {
             </Link>
           ))}
         </nav>
-        <nav aria-label="כלי ארגון למסיבה" className="mt-1.5 grid grid-cols-2 gap-1.5 sm:mt-3 sm:flex sm:flex-wrap sm:gap-2">
+        <nav aria-label="כלי ארגון למסיבה" className="relative mt-1.5 grid grid-cols-2 gap-1.5 sm:mt-3 sm:flex sm:flex-wrap sm:gap-2">
           {TOOLS.map(({ to, label, emoji }) => (
             <Link key={to} to={to} className={`hp-exp-chip min-h-11! justify-center gap-1.5 px-1.5! text-sm! hover:bg-[#f4f1ff] sm:gap-2 sm:px-3! ${focus}`}>
               <span aria-hidden="true" className="shrink-0 text-sm">{emoji}</span>{label}
@@ -83,5 +84,33 @@ export default function BirthdayHomeTrial() {
         </div>
       </div>
     </section>
+  )
+}
+
+// Soft party balloons behind the birthday hero, in the UGABUGA logo colours (purple, yellow, orange, blue, pink, green).
+const BALLOONS = [
+  { x: 4, y: 52, s: 1.15, c: '#6d3ff0', d: 0 }, { x: 13, y: 8, s: 0.8, c: '#ffc93c', d: 1.2 },
+  { x: 22, y: 62, s: 0.7, c: '#29a8ff', d: 2.1 }, { x: 34, y: 2, s: 0.65, c: '#ff4f8b', d: 0.7 },
+  { x: 47, y: 58, s: 0.6, c: '#3ccf6e', d: 1.6 }, { x: 58, y: 4, s: 0.72, c: '#ff8a1e', d: 2.6 },
+  { x: 70, y: 60, s: 0.85, c: '#ffc93c', d: 0.4 }, { x: 80, y: 0, s: 0.62, c: '#29a8ff', d: 1.9 },
+  { x: 91, y: 44, s: 1, c: '#ff4f8b', d: 1.1 },
+]
+function BalloonBackdrop() {
+  return (
+    <div aria-hidden="true" className="ug-balloons pointer-events-none absolute inset-0 overflow-hidden">
+      <style>{`.ug-balloons svg{position:absolute;opacity:.32;animation:ugFloat 7s ease-in-out infinite alternate}
+@keyframes ugFloat{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-14px) rotate(3deg)}}
+@media (max-width:640px){.ug-balloons svg{opacity:.22}}
+@media (prefers-reduced-motion:reduce){.ug-balloons svg{animation:none}}`}</style>
+      {BALLOONS.map((b, i) => (
+        <svg key={i} viewBox="0 0 60 120" width={60 * b.s} height={120 * b.s}
+          style={{ left: `${b.x}%`, top: `${b.y}%`, animationDelay: `-${b.d}s` }}>
+          <path d="M30 76 Q26 92 32 104 Q37 114 30 120" fill="none" stroke={b.c} strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M30 4 C48 4 56 20 56 36 C56 56 40 72 30 74 C20 72 4 56 4 36 C4 20 12 4 30 4 Z" fill={b.c} />
+          <path d="M27 74 L33 74 L31 79 L29 79 Z" fill={b.c} />
+          <ellipse cx="20" cy="24" rx="5" ry="9" fill="#fff" opacity=".45" transform="rotate(-25 20 24)" />
+        </svg>
+      ))}
+    </div>
   )
 }
