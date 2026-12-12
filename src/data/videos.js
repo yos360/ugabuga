@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'xxAxAXjWW2k', kind: 'tutorial', title: 'אסיפת הורים: דף הערכה עצמית לתלמיד ודפי הכנה', paths: ['/classroom/parents-meeting-kit'], category: 'classroom', date: '2026-12-12',
+    desc: 'מדריך קצר לערכה לאסיפת הורים: דף הערכה עצמית לתלמיד לכיתות א׳–ג׳ ולכיתות ד׳–ו׳, לוח פגישות שנבנה לפי שעות, סיכום פגישה עם יעדים ופתקי מחמאה, הכול להדפסה.' },
   { id: 'qq4lbGLX17g', kind: 'tutorial', title: 'מספרים זוגיים ואי־זוגיים: הסבר לילדים ודפי עבודה', paths: ['/math/even-odd'], category: 'learning', date: '2026-12-10',
     desc: 'מדריך קצר לזוגי ואי־זוגי לכיתות א׳–ב׳: הסבר בציור עם עיגולים בזוגות, הטריק של ספרת היחידות, משחק מיון לשני בתים עם הסבר אחרי כל טעות, וארבעה דפי עבודה להדפסה עם דף תשובות. חינם ובלי הרשמה.' },
   { id: '3oJ0pfgYGXA', kind: 'tutorial', title: 'יום השפה העברית בכיתה: פעילויות, חידון ודפי עבודה', paths: ['/holidays/hebrew-language-day'], category: 'holidays', date: '2026-12-09',
@@ -225,6 +227,7 @@ export const VIDEO_PAGE_LABELS = {
   '/math/learning-stations': 'תחנות למידה בחשבון',
   '/holidays/hebrew-language-day': 'יום השפה העברית',
   '/math/even-odd': 'זוגי ואי־זוגי',
+  '/classroom/parents-meeting-kit': 'ערכה לאסיפת הורים',
   '/classroom/preschool-math-games': 'משחקי חשבון לגן',
   '/classroom/kids-yoga': 'יוגה ומיינדפולנס לילדים',
   '/printables/healthy-snack-planner': 'ארוחת עשר בריאה',
