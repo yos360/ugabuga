@@ -20,3 +20,11 @@ export function syllable(word, vav = false) {
   if (vav && chars[i] === 'ו') { i++; while (i < chars.length && marks.test(chars[i])) i++ }
   return chars.slice(0, i).join('')
 }
+
+// Cholam male (וֹ) vs cholam chaser (ֹ above the letter): both sound "o". Only words whose pointed spelling
+// is fixed in dictionaries, so the "which spelling is right" page has one answer. [word, emoji, wrong spelling]
+export const CHOLAM_MALE = [['סוֹס', '🐴', 'סֹס'], ['כּוֹס', '🥛', 'כֹּס'], ['קוֹף', '🐒', 'קֹף'], ['יוֹם', '☀️', 'יֹם'], ['חַלּוֹן', '🪟', 'חַלֹּן'], ['בָּלוֹן', '🎈', 'בָּלֹן']]
+export const CHOLAM_CHASER = [['אֹזֶן', '👂', 'אוֹזֶן'], ['אֹרֶז', '🍚', 'אוֹרֶז'], ['בֹּקֶר', '🌅', 'בּוֹקֶר'], ['חֹרֶף', '❄️', 'חוֹרֶף'], ['אֹכֶל', '🍽️', 'אוֹכֶל'], ['קֹר', '🥶', 'קוֹר']]
+// Sorting page word bank (mixed order on purpose) and reading pairs: male | chaser.
+export const CHOLAM_SORT = ['שָׁלוֹם', 'אֹהֶל', 'מָטוֹס', 'חֹשֶׁךְ', 'רֹאשׁ', 'שָׁעוֹן', 'לֹא', 'עִפָּרוֹן', 'חֹדֶשׁ', 'גָּדוֹל', 'כֹּחַ', 'מָקוֹם']
+export const CHOLAM_PAIRS = [['בּוֹ', 'בֹּ'], ['לוֹ', 'לֹ'], ['מוֹ', 'מֹ'], ['שׁוֹ', 'שֹׁ'], ['סוֹס', 'אֹזֶן'], ['יוֹם', 'בֹּקֶר'], ['שָׁלוֹם', 'אֹהֶל'], ['חַלּוֹן', 'חֹרֶף'], ['גָּדוֹל', 'קֹר']]
