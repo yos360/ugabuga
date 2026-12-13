@@ -4,3 +4,4 @@
 - שינויים נדחפים ישירות ל-`main` (לפי בקשת בעל האתר).
 - לפני דחיפה: `npx vite build` עובר, `npx oxlint` בלי שגיאות, והבדיקות ב-`tests/` עוברות (`node --test tests/*.mjs`).
 - קבצי SQL חדשים ב-`supabase/migrations/` רצים אוטומטית בעת דחיפה ל-`main` דרך `.github/workflows/apply-migrations.yml`; אין צורך שבעל האתר יריץ אותם ידנית. כל קובץ צריך להיות בטוח להרצה חוזרת.
+- סרטונים (בעל האתר, 13.12.2026): כל סרטון חדש של עוגה בוגה נבנה עם הסקיל pixelcore (`.claude/skills/pixelcore/`) — ראו docs/VIDEOS-PIXELCORE.md.
