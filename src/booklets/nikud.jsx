@@ -53,8 +53,8 @@ function CholamPage({ n }) {
     <g fontFamily={FONT} textAnchor="middle" fill="#111" direction="rtl">
       <text x="300" y="140" fontSize="16">בחולם מלא יש ו׳ ועליה נקודה. בחולם חסר אין ו׳ — רק נקודה למעלה, משמאל לאות.</text>
       <text x="300" y="168" fontSize="16">קוראים בקול כל מילה ומחפשים איפה הנקודה של החולם.</text>
-      {col(445, 'חוֹלָם מָלֵא', 'וֹ', CHOLAM_MALE)}
-      {col(155, 'חוֹלָם חָסֵר', '◌ֹ', CHOLAM_CHASER)}
+      {col(445, 'חוֹלָם מָלֵא', 'בּוֹ', CHOLAM_MALE)}
+      {col(155, 'חוֹלָם חָסֵר', 'בֹּ', CHOLAM_CHASER)}
     </g>
   </SvgPage>
 }
@@ -65,7 +65,7 @@ function CholamSortPage({ n }) {
     <g fontFamily={FONT} textAnchor="middle" fill="#111" direction="rtl">
       <rect x="30" y="125" width="540" height="150" rx="14" fill="#fff8dc" stroke="#e0c56e" strokeWidth="2" />
       {CHOLAM_SORT.map((w, i) => <text key={w} x={510 - (i % 4) * 140} y={170 + Math.floor(i / 4) * 45} fontSize="30" fontWeight="800">{w}</text>)}
-      {[[445, 'חוֹלָם מָלֵא — וֹ'], [155, 'חוֹלָם חָסֵר — ◌ֹ']].map(([x, t]) => <g key={x}>
+      {[[445, 'חוֹלָם מָלֵא — בּוֹ'], [155, 'חוֹלָם חָסֵר — בֹּ']].map(([x, t]) => <g key={x}>
         <rect x={x - 135} y="300" width="270" height="490" rx="18" fill="none" stroke="#9aa5b5" strokeWidth="2" />
         <text x={x} y="340" fontSize="24" fontWeight="800">{t}</text>
         {[0, 1, 2, 3, 4, 5].map(i => <path key={i} d={`M${x - 105} ${410 + i * 64} H${x + 105}`} stroke="#111" strokeWidth="1.5" />)}
@@ -90,7 +90,7 @@ export default function NikudBooklet({ seed }) {
     <CholamPage n={P + 3} />
     <CholamSortPage n={P + 4} />
     <ChoicePage n={P + 5} title="איך כותבים נכון?" instruction="מקיפים את המילה שכתובה נכון בניקוד" items={SPELL} />
-    <FillPage n={P + 6} title="קוראים צמדים: וֹ ו־◌ֹ" instruction="מימין חולם מלא, משמאל חולם חסר. קוראים בקול — נשמע אותו דבר!" lines={PAIR_LINES} size={40} />
+    <FillPage n={P + 6} title="קוראים צמדים: בּוֹ ו־בֹּ" instruction="מימין חולם מלא, משמאל חולם חסר. קוראים בקול — נשמע אותו דבר!" lines={PAIR_LINES} size={40} />
     <AnswerKey n={P + 7} sections={[
       { title: `עמוד ${P + 1} — התאמה`, answers: MATCH.map(([s, e]) => `${s} ← ${e}`) },
       { title: `עמוד ${P + 2} — באיזו הברה מתחילה המילה`, answers: CHOICE.map(c => `${c.pic} ${c.answer}`) },
