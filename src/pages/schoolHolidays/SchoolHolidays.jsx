@@ -165,6 +165,13 @@ export function SchoolHolidayPage() {
       <tbody>{LEVELS.map(l => { const x = rangeFor(b, l.id); return <tr key={l.id}><th scope="row">{l.emoji} {l.label}</th><td>{x ? formatRange(x.from, x.to) : 'אין חופשה'}{x?.back && <small>חוזרים: {weekday(x.back)} {formatShort(x.back)}</small>}</td><td>{x ? dayCount(x.from, x.to) : '—'}</td></tr> })}</tbody>
     </table></div>
     {b.notes?.length > 0 && <ul className="sh-notes">{b.notes.map(n => <li key={n}>{n}</li>)}</ul>}
+    {b.timeline?.length > 0 && <section className="mt-8">
+      <h2 className="mb-3 text-center text-2xl font-black">{b.timelineTitle || 'ציר הזמן של החופשה'}</h2>
+      <div className="sh-table-wrap"><table className="sh-table">
+        <thead><tr><th scope="col">מתי</th><th scope="col">מה קורה</th></tr></thead>
+        <tbody>{b.timeline.map(t => <tr key={t.when}><th scope="row">{t.when}</th><td>{t.what}</td></tr>)}</tbody>
+      </table></div>
+    </section>}
     <Verified />
     {b.ideas?.length > 0 && <section className="mt-10">
       <h2 className="text-2xl font-black mb-3">{b.ideasTitle || 'מה עושים בחופשה?'}</h2>
