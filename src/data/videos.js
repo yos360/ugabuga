@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'kodiZVgVCAc', kind: 'tutorial', title: 'רגשות וכישורי חיים: שיעורים, חידון ודף עבודה לכיתות ב׳–ו׳', paths: ['/learn/life-skills'], category: 'learning', date: '2026-12-13',
+    desc: 'מדריך קצר לעמוד רגשות וכישורי חיים: בוחרים כיתה, נכנסים לשיעור כמו ארגז הכלים להירגעות, עוברים שיעור אינטראקטיבי צעד אחרי צעד, עונים על חידון של 8 שאלות עם הסבר ומדפיסים דף עבודה.' },
   { id: 'xxAxAXjWW2k', kind: 'tutorial', title: 'אסיפת הורים: דף הערכה עצמית לתלמיד ודפי הכנה', paths: ['/classroom/parents-meeting-kit'], category: 'classroom', date: '2026-12-12',
     desc: 'מדריך קצר לערכה לאסיפת הורים: דף הערכה עצמית לתלמיד לכיתות א׳–ג׳ ולכיתות ד׳–ו׳, לוח פגישות שנבנה לפי שעות, סיכום פגישה עם יעדים ופתקי מחמאה, הכול להדפסה.' },
   { id: 'qq4lbGLX17g', kind: 'tutorial', title: 'מספרים זוגיים ואי־זוגיים: הסבר לילדים ודפי עבודה', paths: ['/math/even-odd'], category: 'learning', date: '2026-12-10',
@@ -265,6 +267,7 @@ export const VIDEO_PAGE_LABELS = {
   '/holidays/hanukkah/grade/middle-school': 'דפי עבודה לחנוכה לחטיבת ביניים',
   '/math/mixed-numbers': 'מספר מעורב ושבר מדומה',
   '/learn/professions': 'מקצועות לילדים',
+  '/learn/life-skills': 'רגשות וכישורי חיים',
   '/learn/money': 'כסף לילדים',
   '/learn/money/saving': 'חיסכון לילדים',
   '/learn/money/piggy-bank': 'קופת חיסכון לילדים',
