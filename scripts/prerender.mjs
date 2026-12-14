@@ -161,6 +161,7 @@ try {
   })
   snapshots.sort((a, b) => a.index - b.index)
   const titles = new Set()
+  const parents = new Set(snapshots.flatMap(r => r.path.split('/').slice(1, -1).map((_, i, a) => '/' + a.slice(0, i + 1).join('/'))))
   for (const row of snapshots) {
     if (titles.has(row.title)) {
       failures.push({ path: row.path, message: `Duplicate page title: ${row.title}` })
@@ -170,7 +171,10 @@ try {
       const destination = resolve(dist, row.path === '/' ? 'index.html' : row.path.slice(1) + '.html')
       await mkdir(dirname(destination), { recursive: true })
       await writeFile(destination, row.html)
-      if (row.path === '/en' || row.path.startsWith('/en/')) {
+      // The second copy (<path>/index.html) is only written for English pages that also have pages under them
+      // (like /en itself). Writing it for all ~2,200 English pages pushed the deploy past Cloudflare Pages'
+      // 20,000-file limit on 14.12.2026; /en/x is served from en/x.html either way.
+      if ((row.path === '/en' || row.path.startsWith('/en/')) && parents.has(row.path)) {
         const directorySnapshot = resolve(dist, row.path.slice(1), 'index.html')
         await mkdir(dirname(directorySnapshot), { recursive: true })
         await writeFile(directorySnapshot, row.html)
