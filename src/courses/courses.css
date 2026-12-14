@@ -33,3 +33,7 @@
 .cr-lessons a span{font-size:14px;color:var(--muted-foreground,#666)}
 .cr-lessons a.done{border-color:#7dd87a;background:#f3fbf3}
 .cr-lessons a[aria-current="page"]{border-color:var(--ink,#14162d)}
+
+.cr-support { background: #f0fdf4; border: 2px solid #bbf7d0; border-radius: 16px; padding: 16px 18px; }
+.cr-support-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.cr-btn2 { background: #fff !important; color: #1f2937 !important; border: 2px solid #d1d5db; }

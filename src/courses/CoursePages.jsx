@@ -36,6 +36,21 @@ const hrefOf = c => c.href || `${COURSES_BASE}/${c.slug}`
 const Tool = ({ t }) => t.external ? <a href={t.href} target="_blank" rel="noopener noreferrer">✏️ {t.label} ↗</a> : <Link to={t.href}>✏️ {t.label}</Link>
 const crumbs = (...rest) => [{ label: 'ראשי', href: '/' }, { label: 'לומדים', href: '/learn' }, ...rest]
 
+// Owner, 14.12.2026: courses with `support` show WhatsApp (number not printed) and email help on every page.
+const SUPPORT_WA = '972507772930', SUPPORT_MAIL = 'hellohugabuga@gmail.com'
+function Support({ course, lesson }) {
+  if (!course.support) return null
+  const about = lesson ? `${course.title}, שיעור: ${lesson.title}` : course.title
+  return <section className="cr-sec cr-support">
+    <h2>🙋 נתקעתם? יש תמיכה</h2>
+    <p>כתבו לנו מה ניסיתם ומה ראיתם, ונעזור.</p>
+    <div className="cr-support-btns">
+      <a className="cr-btn" href={`https://wa.me/${SUPPORT_WA}?text=${encodeURIComponent(`היי, אני לומד/ת בקורס ${about} ונתקעתי: `)}`} target="_blank" rel="noopener noreferrer">💬 תמיכה בוואטסאפ</a>
+      <a className="cr-btn cr-btn2" href={`mailto:${SUPPORT_MAIL}?subject=${encodeURIComponent('תמיכה: ' + about)}`}>✉️ תמיכה במייל</a>
+    </div>
+  </section>
+}
+
 function Body({ items }) {
   return items.map(([title, body]) => <section key={title} className="cr-sec">
     <h2>{title}</h2>
@@ -115,6 +130,7 @@ export function CourseHome() {
     <h2 className="text-2xl font-bold mt-8 mb-3">כל השיעורים</h2>
     <LessonList course={course} done={done} />
     {course.practiceTool && <p className="mt-4"><Tool t={course.practiceTool} /></p>}
+    <Support course={course} />
     <div className="mt-12"><SeoBody paragraphs={course.about} faq={course.faq} related={course.related} /></div>
   </Page>
 }
@@ -149,6 +165,7 @@ export function CourseLesson() {
         {next ? <Link className="cr-btn" to={`${base}/${next.slug}`}>לשיעור {i + 2}: {next.title} ←</Link> : <b>🏆 סיימתם את כל הקורס!</b>}
       </div>}
     </section>
+    <Support course={course} lesson={lesson} />
     <nav className="flex flex-wrap justify-between gap-2 mt-6" aria-label="שיעורים">
       {prev ? <Link to={`${base}/${prev.slug}`}>→ שיעור {i}: {prev.title}</Link> : <Link to={base}>→ לעמוד הקורס</Link>}
       {next && <Link to={`${base}/${next.slug}`}>שיעור {i + 2}: {next.title} ←</Link>}
