@@ -1,5 +1,19 @@
 # Page requests — built automatically every day
 
+> **Until 1 January 2027 (GitHub Actions minutes ran out on 14.12.2026): read and close requests in Chrome, not
+> through GitHub.** `scripts/requests-inbox.mjs open/read` and new `supabase/migrations/*_page_requests_auto.sql`
+> files need GitHub Actions, which do not run. Instead, with Claude in Chrome on the owner's browser (MONTAGEMASTER,
+> deviceId e97a8d49-5190-4e2c-ac8f-c9af7bcad7d4), open https://ugabuga.co.il/admin/activity (the owner is signed in)
+> and call the owner's own database functions from the page with javascript_tool, using the session the page keeps
+> in `localStorage['ugabuga-owner-auth']` (`access_token`) and the public key `sb_publishable_xX1CVQ0baMf_k3EDXAUs0A_-O0Kaql7`:
+> - read: POST `https://efhgyispuwxcplvzipcy.supabase.co/rest/v1/rpc/page_requests_owner` with
+>   `{"p_from":"<30 days ago>","p_to":"<now>","p_limit":300}`; keep only rows with `status` "new" and, inside the
+>   page script, return **only** `id, request, audience, from_path, source, created_at` (never `email`);
+> - done: `rpc/page_request_done` with `{"p_id":<id>,"p_title":"<public title>","p_path":"/<path>"}`;
+> - planned / declined: `rpc/page_request_set_status` with `{"p_id":<id>,"p_status":"planned"|"declined"}`.
+> Headers: `apikey: <public key>`, `Authorization: Bearer <access_token>`, `Content-Type: application/json`. Close each
+> request only after its page is pushed. Everything else below (live gate, mails, posts) is unchanged.
+
 Visitors ask for pages at /request (and from the request cards and print QR codes). A daily scheduled
 task builds what they ask for and marks each request done, so it shows under "הכנו לפי בקשה" on the site.
 **Nothing goes public before the page is live** (owner's standing rule, migration 20261030130000): a done
