@@ -292,6 +292,7 @@ export const MENU_DOMAINS = [
           { to: '/discover/solar-system', label: 'מערכת השמש', icon: '🪐' },
           { to: '/learn/space', label: 'החלל לילדים', icon: '🚀' },
           { to: '/learn/earth-science', label: 'כדור הארץ — רעידות אדמה, הרי געש ועננים', icon: '🌋' },
+          { to: '/learn/weather', label: 'מזג אוויר ועונות השנה: גשם, רוח, ברקים ותחזית', icon: '🌦️' },
           { to: '/learn/chemistry', label: 'כימיה לילדים: אטומים, יסודות והטבלה המחזורית', icon: '⚗️' },
           { to: '/learn/physics', label: 'פיזיקה לילדים: כוחות, אנרגיה וחשמל', icon: '🧲' },
           { to: '/learn/inventors', label: 'ממציאים והמצאות — מי המציא את המטוס, הטלפון והנורה', icon: '💡' },
