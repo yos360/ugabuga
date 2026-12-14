@@ -7,7 +7,7 @@ import './whatsapp-share.css'
 // title + a clean link (utm-tagged, so visits that come back are counted as WhatsApp).
 // Also private links — a code in the address is the key to someone's event, class or space
 // (RSVP, homework, live games, shared spaces, secret friend, thank-you walls, quiz results), and embeds.
-const HIDDEN = /^\/(admin|account|auth|login|q|l|r|t|g|w|hw|play)(\/|$)|^\/embed\/|^\/en\/play\/|^\/(en\/)?live\/[^/]+\/host|^\/classroom\/quiz\/[^/]+|^\/teachers\/homework\/[^/]+|bring-list/
+const HIDDEN = /^\/(admin|account|auth|login|q|l|r|t|g|w|hw|play)(\/|$)|^\/embed\/|^\/en\/play\/|^\/(en\/)?live\/[^/]+\/host|^\/classroom\/quiz\/[^/]+|^\/teachers\/homework\/[^/]+|bring-list|^\/hr\/|\/tools\/sign-up/
 
 export function WhatsAppIcon({ size = 26 }) {
   return (

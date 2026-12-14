@@ -282,7 +282,7 @@ export default function BringList() {
       </>}
       <PrintExisting selector="main .bring-print-source" className="mt-2 w-full rounded-xl border-2 border-slate-800 bg-white px-4 py-3 font-bold">🖨️ הדפסה</PrintExisting>
       {owner
-        ? <p className="mt-4 text-sm text-slate-600">מי שמקבל את הקישור לא יכול לשנות או למחוק פריטים — רק לתפוס פריט פנוי.</p>
+        ? <p className="mt-4 text-sm text-slate-600">מי שמקבל את הקישור לא יכול לשנות או למחוק פריטים — רק לתפוס פריט פנוי. צריכים שעות או תורנויות? <Link to="/tools/sign-up" className="font-bold underline">רשימת הרשמה עם משבצות</Link></p>
         : <p className="mt-4 text-sm text-slate-600">מארגנים משהו בעצמכם? <Link to="/tools/bring-list" onClick={() => logInviteCta('bring-line', '/tools/bring-list')} className="font-bold underline">פתחו רשימה משלכם</Link></p>}
       {owner && code && <p className="mt-3 text-sm text-slate-600">פותחים את הרשימה מתוך וואטסאפ או מטלפון אחר? <button onClick={copyOrganizerLink} className="font-bold underline">🔑 העתקת קישור ניהול</button> — רק לכם, לא לשלוח לקבוצה.</p>}
       {owner && code && <button onClick={() => setConfirmDelete(true)} className="mt-3 text-sm text-rose-700 underline">🗑️ מחיקת הרשימה</button>}

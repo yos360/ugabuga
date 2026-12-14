@@ -216,7 +216,7 @@ async function handle(context) {
     // The four shared tools (/meet, /parent-meetings, /family-help, /party-album) only show a demo until
     // their server side is switched on (docs/shared-spaces-rollout.md) — keep them out of the index.
     if (noindexPath === '/mail-preferences' || noindexPath === '/search' || ['/meet', '/parent-meetings', '/family-help', '/party-album'].includes(noindexPath) || noindexPath === '/suppliers/me' || noindexPath.startsWith('/suppliers/me/') ||
-        noindexPath.startsWith('/l/') || noindexPath.startsWith('/q/') ||
+        noindexPath.startsWith('/l/') || noindexPath.startsWith('/hr/') || noindexPath.startsWith('/q/') ||
         noindexPath.startsWith('/r/') || noindexPath.startsWith('/g/') || noindexPath.startsWith('/w/') || noindexPath.startsWith('/t/') ||
         // Private game rooms and homework links: content made by visitors, reachable only by link.
         noindexPath.startsWith('/hw/') || noindexPath.startsWith('/play/') || noindexPath.startsWith('/en/play/') || /^\/(en\/)?live\/[^/]+\/host$/.test(noindexPath)) {

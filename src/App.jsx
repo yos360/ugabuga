@@ -567,6 +567,7 @@ const WordSearchMaker = lazy(() => import('./pages/tools/WordSearchMaker'))
 const CrosswordMaker = lazy(() => import('./pages/tools/PuzzleStudio'))
 const CrosswordSolver = lazy(() => import('./pages/tools/CrosswordSolver'))
 const BringList = lazy(() => import('./pages/tools/BringList'))
+const SignupSheet = lazy(() => import('./pages/tools/SignupSheet'))
 const Rsvp = lazy(() => import('./pages/tools/group/Rsvp'))
 const RsvpTypePage = lazy(() => import('./pages/tools/group/Rsvp').then(m => ({ default: m.RsvpTypePage })))
 const EnglishRsvp = lazy(() => import('./pages/tools/group/Rsvp').then(m => ({ default: m.EnglishRsvp })))
@@ -1705,6 +1706,8 @@ export default function App() {
               <Route path="/tools/emoji-studio" element={<EmojiStudio />} />
               <Route path="/bring-list" element={<BringList />} />
               <Route path="/l/:code" element={<BringList />} />
+              <Route path="/tools/sign-up" element={<SignupSheet />} />
+              <Route path="/hr/:code" element={<SignupSheet />} />
               <Route path="/rsvp" element={<Rsvp />} />
               <Route path="/rsvp/:type" element={<RsvpTypePage />} />
               <Route path="/vaad" element={<VaadHub />} />
