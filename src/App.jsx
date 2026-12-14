@@ -254,6 +254,7 @@ const HanukkahKindergartenStories = lazy(() => import('./pages/holidays/Hanukkah
 const HanukkahMatchGame = lazy(() => import('./pages/holidays/HanukkahMatchGame'))
 const TuBishvatMatchGame = lazy(() => import('./pages/holidays/TuBishvatMatchGame'))
 const HanukkahCircleTime = lazy(() => import('./pages/holidays/HanukkahCircleTime'))
+const WinterCircleTime = lazy(() => import('./pages/gan/WinterCircleTime'))
 const HanukkahHomeCamp = lazy(() => import('./pages/schoolHolidays/HanukkahHomeCamp'))
 const AcceptingDifferences = lazy(() => import('./pages/classroom/AcceptingDifferences'))
 const ToddlerColors = lazy(() => import('./pages/toddlers/ToddlerColors'))
@@ -751,6 +752,7 @@ export default function App() {
               <Route path="/gan" element={<GanHub />} />
               <Route path="/gan/activities" element={<GanActivities />} />
               <Route path="/gan/crafts" element={<GanCrafts />} />
+              <Route path="/gan/winter-circle-time" element={<WinterCircleTime />} />
               <Route path="/weather" element={<Weather />} />
               <Route path="/classroom/by-grade" element={<TeacherByGrade />} />
               <Route path="/classroom/subjects" element={<BugaPedia />} />

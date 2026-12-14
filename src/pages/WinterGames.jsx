@@ -76,6 +76,7 @@ export const WINTER_SECTIONS = [
     ['/learn/reading/rainy-day-puddles', '☔ שלוליות של יום גשום', 'קטע הבנת הנקרא עם שאלות.'],
     ['/learn/reading/how-rainbows-form', '🌈 איך נוצרת קשת', 'קטע מידע עם שאלות.'],
     ['/printables/winter-fruits-vegetables', '🍊 פירות וירקות של החורף', 'דפים להדפסה.'],
+    ['/gan/winter-circle-time', '❄️ מערכי מפגש לחורף בגן', 'שישה מערכי מעגל לגננת.'],
     ['/learn/english-reading/hanukkah-lights', '🔤 Hanukkah Lights', 'קריאה באנגלית עם מילון.'],
   ] },
   { id: 'birthday', icon: '🎂', title: 'יום הולדת בחורף', lead: 'מסיבה בבית כשיורד גשם.', items: [

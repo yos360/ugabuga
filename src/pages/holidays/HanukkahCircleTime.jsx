@@ -15,9 +15,9 @@ const pg = { fontFamily: 'Heebo, Arial, sans-serif', justifyContent: 'flex-start
 const sec = { width: '100%', margin: '0 0 2.2mm', fontSize: 12.5, lineHeight: 1.45 }
 const lab = { display: 'block', fontSize: 12.5, fontWeight: 800, color: '#1e3a8a' }
 
-function PlanSheet({ p }) {
+export function PlanSheet({ p, of = 'לחנוכה', path = PATH }) {
   return <article className="buga-a4" style={pg}>
-    <h2 style={{ fontSize: 22, margin: '0 0 1.5mm' }}>{p.emoji} מערך מפגש לחנוכה: {p.title}</h2>
+    <h2 style={{ fontSize: 22, margin: '0 0 1.5mm' }}>{p.emoji} מערך מפגש {of}: {p.title}</h2>
     <p style={{ ...sec, textAlign: 'center', fontSize: 11 }}>גן · גילי 4–6 · 20 דקות · קבוצה: ____________ · תאריך: ____________</p>
     <p style={sec}><b style={lab}>מטרה</b>{p.goal}</p>
     <p style={sec}><b style={lab}>חומרים</b>{p.materials.join(' · ')}</p>
@@ -30,11 +30,11 @@ function PlanSheet({ p }) {
     <p style={sec}><b style={lab}>התאמה לגן תלת־גילי</b>{p.mixed}</p>
     <p style={sec}><b style={lab}>לסטודנטית בתצפית</b>{p.student}</p>
     <div style={{ width: '100%', flex: 1, minHeight: '14mm', border: '1.5px dashed #999', borderRadius: 8, padding: '1.5mm 2mm', fontSize: 11, color: '#555' }}>הערות אחרי המפגש:</div>
-    <footer>ugabuga.co.il{PATH} · מערך מפגש: {p.title}</footer>
+    <footer>ugabuga.co.il{path} · מערך מפגש: {p.title}</footer>
   </article>
 }
 
-function PlanCard({ p, onPrint }) {
+export function PlanCard({ p, onPrint }) {
   const total = p.opening.min + p.steps.reduce((n, s) => n + s.min, 0) + p.closing.min
   const row = 'rounded-2xl p-4'
   return <article id={`p-${p.id}`} className="mb-8 scroll-mt-24 rounded-3xl border-2 border-[var(--border)] bg-white p-5 sketch-shadow-sm" aria-labelledby={`h-${p.id}`}>
