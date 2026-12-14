@@ -7354,6 +7354,66 @@
   <url><loc>https://ugabuga.co.il/learn/life-skills/concepts/decision-making</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/learn/life-skills/concepts/school-counselor</loc><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/learn/life-skills/concepts/help-line</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather</loc><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/what-is-weather</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/temperature-and-thermometer</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/air-pressure</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/wind</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/rain-snow-and-hail</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/thunderstorms-and-lightning</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/hurricanes-and-tornadoes</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/weather-forecast</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/why-seasons</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/seasons-in-israel</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/weather-around-the-world</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/sun-and-heat-safety</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/home-weather-station</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/weather-in-hebrew-and-tradition</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/grade-2</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/grade-2/exam</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/grade-3</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/grade-3/exam</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/grade-4</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/grade-4/exam</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/grade-5</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/grade-5/exam</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/grade-6</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/grade-6/exam</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/thermometer</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/celsius</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/fahrenheit</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/feels-like-temperature</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/barometer</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/high-pressure</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/low-pressure</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/wind-vane</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/anemometer</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/beaufort-scale</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/sea-breeze</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/jet-stream</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/precipitation</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/rain-gauge</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/snowflake</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/dew</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/frost</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/lightning-rod</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/hurricane</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/eye-of-the-storm</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/tornado</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/meteorologist</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/weather-satellite</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/weather-radar</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/solstice</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/equinox</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/mediterranean-climate</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/khamsin</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/monsoon</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/el-nino</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/uv-index</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/heatwave</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/yoreh</loc><priority>0.6</priority></url>
+  <url><loc>https://ugabuga.co.il/learn/weather/concepts/malkosh</loc><priority>0.6</priority></url>
   <!-- learn-subjects:end -->
 
 
