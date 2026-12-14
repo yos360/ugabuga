@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'ok4zjXRwplk', kind: 'tutorial', title: 'ספרות לילדים: משל ונמשל, שירה וסיפור — שיעורים, חידון ודף עבודה לכיתות ג׳–ט׳', paths: ['/learn/literature'], category: 'learning', date: '2026-12-14',
+    desc: 'מדריך קצר לעמוד ספרות לילדים: בוחרים כיתה, נכנסים לשיעור כמו משלים, משל ונמשל ומוסר השכל, עוברים שיעור אינטראקטיבי צעד אחרי צעד, עונים על חידון עם הסבר לכל תשובה, ומדפיסים דף עבודה או מבחן לדוגמה.' },
   { id: 'kodiZVgVCAc', kind: 'tutorial', title: 'רגשות וכישורי חיים: שיעורים, חידון ודף עבודה לכיתות ב׳–ו׳', paths: ['/learn/life-skills'], category: 'learning', date: '2026-12-13',
     desc: 'מדריך קצר לעמוד רגשות וכישורי חיים: בוחרים כיתה, נכנסים לשיעור כמו ארגז הכלים להירגעות, עוברים שיעור אינטראקטיבי צעד אחרי צעד, עונים על חידון של 8 שאלות עם הסבר ומדפיסים דף עבודה.' },
   { id: 'xxAxAXjWW2k', kind: 'tutorial', title: 'אסיפת הורים: דף הערכה עצמית לתלמיד ודפי הכנה', paths: ['/classroom/parents-meeting-kit'], category: 'classroom', date: '2026-12-12',
@@ -268,6 +270,7 @@ export const VIDEO_PAGE_LABELS = {
   '/math/mixed-numbers': 'מספר מעורב ושבר מדומה',
   '/learn/professions': 'מקצועות לילדים',
   '/learn/life-skills': 'רגשות וכישורי חיים',
+  '/learn/literature': 'ספרות לילדים',
   '/learn/money': 'כסף לילדים',
   '/learn/money/saving': 'חיסכון לילדים',
   '/learn/money/piggy-bank': 'קופת חיסכון לילדים',
