@@ -348,6 +348,7 @@ const PAGES = [
   { to: '/printables/coloring/duck', title: 'ברווז לצביעה להדפסה', emoji: '🦆', kind: 'printable', desc: 'דפי צביעה של ברווז להדפסה בחינם.', keys: 'ברווז דפי צביעה ברווז לצביעה ברווזון ברווז גומי בריכה שלולית' },
   { to: '/printables/coloring/hamster', title: 'אוגר לצביעה להדפסה', emoji: '🐹', kind: 'printable', desc: 'דפי צביעה של אוגר להדפסה בחינם.', keys: 'אוגר דפי צביעה אוגר לצביעה גלגל ריצה חיות מחמד חמניה כלוב' },
   { to: '/printables/coloring/watermelon', title: 'אבטיח לצביעה להדפסה', emoji: '🍉', kind: 'printable', desc: 'דפי צביעה של אבטיח להדפסה בחינם.', keys: 'אבטיח דפי צביעה אבטיח לצביעה פרוסת אבטיח פיקניק קיץ פירות' },
+  { to: '/printables/coloring/castles', title: 'ארמונות וטירות לצביעה להדפסה', emoji: '🏰', kind: 'printable', desc: 'דפי צביעה של ארמונות וטירות להדפסה בחינם.', keys: 'ארמון ארמונות טירה טירות לצביעה דפי צביעה ארמון חול מבצר אבירים חפיר' },
   { to: '/printables/coloring/house', title: 'בית לצביעה להדפסה', emoji: '🏠', kind: 'printable', desc: 'דפי צביעה של בית להדפסה בחינם.', keys: 'בית דפי צביעה בית לצביעה בית עץ בקתה גינה דלת חלון גג' },
   { to: '/printables/coloring/cow', title: 'פרה לצביעה — דפי צביעה להדפסה', emoji: '🐄', kind: 'printable', desc: 'דפי צביעה של פרות וחווה להדפסה בחינם.', keys: 'צביעה דף צביעה פרות וחווה לצביעה' },
   { to: '/printables/coloring/birds', title: 'ציפור לצביעה — דפי צביעה להדפסה', emoji: '🐦', kind: 'printable', desc: 'דפי צביעה של ציפורים להדפסה בחינם.', keys: 'צביעה דף צביעה ציפורים לצביעה' },

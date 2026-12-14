@@ -705,4 +705,15 @@ export const EN_DRAWING_NAMES = {
     'A fairy-tale mushroom house',
     'A houseboat floating on calm water',
   ],
+  castles: [
+    'A big castle on a hill with flags',
+    'A palace with domes and a fountain',
+    'A castle with a moat and a drawbridge',
+    'A sandcastle on the beach',
+    'A knights’ fortress with walls and shields',
+    'A palace at night with the moon and stars',
+    'A fairy-tale castle on a cloud with a rainbow',
+    'A winter palace with a snowman',
+    'A little castle by a lake with a sailboat',
+  ],
 }
