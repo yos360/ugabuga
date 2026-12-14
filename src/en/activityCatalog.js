@@ -63,6 +63,7 @@ const TOPICS = {
   hamster: ['Hamsters', 'Color the hamster in soft fur shades, then design the cage with a house, a wheel and a food bowl.'],
   watermelon: ['Watermelon', 'Paint green stripes on the rind and red inside, then draw seeds, and talk about your favorite summer fruit.'],
   house: ['Houses', 'Color each house in its own style, then draw the house you live in and add its front door.'],
+  castles: ['Castles and palaces', 'Color the towers, flags and gates of each castle, then design a coat of arms for the knights who live there.'],
 }
 export const EN_COLORING = COLORING_SUBJECTS.map(s => ({
   slug: s.slug, emoji: s.emoji, count: s.items.length, fmt: s.fmt || 'svg',

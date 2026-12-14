@@ -13,7 +13,7 @@ const GROUPS = {
   farm: ['horse', 'cow', 'bunny', 'birds', 'duck'],
   sea: ['seal', 'seahorse', 'dolphin', 'fish', 'starfish', 'turtle', 'penguin', 'mermaid'],
   bugs: ['butterfly', 'bee', 'flowers'],
-  fantasy: ['unicorn', 'dragon', 'princess', 'superhero', 'mermaid'],
+  fantasy: ['unicorn', 'dragon', 'princess', 'superhero', 'mermaid', 'castles'],
   party: ['cake', 'balloons', 'clown', 'ice-cream', 'sweets', 'hearts'],
   food: ['food', 'ice-cream', 'sweets', 'fruits', 'cake', 'sufganiyah', 'watermelon'],
   nature: ['flowers', 'rainbow-sun', 'umbrella', 'winter', 'birds', 'tu-bishvat'],

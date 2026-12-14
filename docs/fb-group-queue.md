@@ -54,3 +54,6 @@ Titles are written by the builder; never put request texts, emails, names or ids
 
 ## 2026-12-12
 - סיפור חורף לכיתה א׳ רק בשש אותיות (ת, מ, ר, ב, ק, א) — מותאם לחינוך מיוחד ולרצף האוטיסטי, עם שאלות בתמונות וספרון לצביעה | https://ugabuga.co.il/letters/winter-story-few-letters
+
+## 2026-12-14
+- ארמונות וטירות לצביעה — 9 דפי צביעה מקוריים: טירה על גבעה, ארמון חול, מבצר אבירים, ארמון חורף ועוד | https://ugabuga.co.il/printables/coloring/castles
