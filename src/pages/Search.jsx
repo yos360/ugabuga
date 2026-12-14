@@ -45,7 +45,7 @@ export default function Search() {
   }, [q, gamesLoading, results.length])
   const groups = useMemo(() => {
     const by = {}
-    for (const r of results) (by[r.kind] ||= []).push(r)
+    for (const r of results) (by[KINDS[r.kind] ? r.kind : 'page'] ||= []).push(r) // an unknown kind must never break the page
     const top = list => Math.max(...list.map(r => r.score)) // results are ordered by popularity, so not always [0]
     return Object.entries(by).sort((a, b) => top(b[1]) - top(a[1]) || KINDS[a[0]].order - KINDS[b[0]].order)
   }, [results])
