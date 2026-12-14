@@ -1,0 +1,2517 @@
+{
+ "size": [
+  480,
+  270
+ ],
+ "scene": [
+  1,
+  1
+ ],
+ "planes": [
+  "mid",
+  "far"
+ ],
+ "backdrop": true,
+ "shapes": [
+  {
+   "form": "flat",
+   "pattern": "none",
+   "role": "mass",
+   "id": "sky",
+   "plane": "sky",
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "tone": "#22305c"
+  },
+  {
+   "form": "flat",
+   "pattern": {
+    "kind": "panels",
+    "cell": 0.12
+   },
+   "role": "mass",
+   "id": "wall",
+   "plane": "far",
+   "box": [
+    0,
+    0,
+    1,
+    0.8
+   ],
+   "tone": "#b8906c"
+  },
+  {
+   "form": "relief",
+   "pattern": "none",
+   "role": "mass",
+   "id": "win",
+   "plane": "far",
+   "box": [
+    0.39,
+    0.07,
+    0.22,
+    0.38
+   ],
+   "tone": "#6b4a30"
+  },
+  {
+   "form": "flat",
+   "pattern": "none",
+   "role": "opening",
+   "id": "glass",
+   "plane": "far",
+   "box": [
+    0.405,
+    0.09,
+    0.19,
+    0.34
+   ],
+   "tone": "#2c3f7a"
+  },
+  {
+   "form": "relief",
+   "pattern": "none",
+   "role": "mass",
+   "id": "mullV",
+   "plane": "far",
+   "box": [
+    0.497,
+    0.09,
+    0.006,
+    0.34
+   ],
+   "tone": "#6b4a30"
+  },
+  {
+   "form": "relief",
+   "pattern": "none",
+   "role": "mass",
+   "id": "mullH",
+   "plane": "far",
+   "box": [
+    0.405,
+    0.25,
+    0.19,
+    0.012
+   ],
+   "tone": "#6b4a30"
+  },
+  {
+   "form": "flat",
+   "pattern": "none",
+   "role": "light",
+   "id": "moon",
+   "plane": "far",
+   "box": [
+    0.53,
+    0.12,
+    0.035,
+    0.065
+   ],
+   "kind": "ellipse",
+   "tone": "#fff2c0",
+   "emis": 95
+  },
+  {
+   "form": "relief",
+   "pattern": {
+    "kind": "boards",
+    "cell": 0.04
+   },
+   "role": "mass",
+   "id": "caseL",
+   "plane": "mid",
+   "box": [
+    0.02,
+    0.04,
+    0.3,
+    0.76
+   ],
+   "tone": "#7a4526"
+  },
+  {
+   "form": "flat",
+   "pattern": "none",
+   "role": "mass",
+   "id": "boardL0",
+   "plane": "mid",
+   "box": [
+    0.02,
+    0.2,
+    0.3,
+    0.018
+   ],
+   "tone": "#5c321b"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL0_0",
+   "plane": "mid",
+   "box": [
+    0.035,
+    0.0973770644899351,
+    0.011000766984187423,
+    0.1026229355100649
+   ],
+   "tone": "#3f6fb0"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL0_1",
+   "plane": "mid",
+   "box": [
+    0.048000766984187426,
+    0.10901857087110103,
+    0.021211189266392583,
+    0.09098142912889898
+   ],
+   "tone": "#8a4fb8"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL0_2",
+   "plane": "mid",
+   "box": [
+    0.07121195625058001,
+    0.10871449185242621,
+    0.02157104777198799,
+    0.0912855081475738
+   ],
+   "tone": "#2f8f6a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL0_3",
+   "plane": "mid",
+   "box": [
+    0.09478300402256801,
+    0.11773985678923311,
+    0.022434603919011822,
+    0.0822601432107669
+   ],
+   "tone": "#8a4fb8"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL0_4",
+   "plane": "mid",
+   "box": [
+    0.11921760794157983,
+    0.12338338089565905,
+    0.020772639639569743,
+    0.07661661910434096
+   ],
+   "tone": "#e0b84a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL0_5",
+   "plane": "mid",
+   "box": [
+    0.1419902475811496,
+    0.10077773040429584,
+    0.023913625496865078,
+    0.09922226959570417
+   ],
+   "tone": "#2f8f6a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL0_6",
+   "plane": "mid",
+   "box": [
+    0.16790387307801466,
+    0.10434495670690433,
+    0.02392435526984015,
+    0.09565504329309568
+   ],
+   "tone": "#2f8f6a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL0_7",
+   "plane": "mid",
+   "box": [
+    0.19382822834785482,
+    0.0977499751666328,
+    0.023767936971396175,
+    0.10225002483336722
+   ],
+   "tone": "#e0b84a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL0_8",
+   "plane": "mid",
+   "box": [
+    0.219596165319251,
+    0.11503245212139211,
+    0.022720393379088676,
+    0.0849675478786079
+   ],
+   "tone": "#3f6fb0"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL0_9",
+   "plane": "mid",
+   "box": [
+    0.24431655869833968,
+    0.11615379795020159,
+    0.01699857965297931,
+    0.08384620204979842
+   ],
+   "tone": "#2f8f6a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL0_10",
+   "plane": "mid",
+   "box": [
+    0.28452494914015986,
+    0.1081810993017541,
+    0.014828871828424219,
+    0.09181890069824591
+   ],
+   "tone": "#e0b84a"
+  },
+  {
+   "form": "flat",
+   "pattern": "none",
+   "role": "mass",
+   "id": "boardL1",
+   "plane": "mid",
+   "box": [
+    0.02,
+    0.33,
+    0.3,
+    0.018
+   ],
+   "tone": "#5c321b"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL1_0",
+   "plane": "mid",
+   "box": [
+    0.0487012986003893,
+    0.24467632934901695,
+    0.016116488231865917,
+    0.08532367065098308
+   ],
+   "tone": "#d9783a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL1_1",
+   "plane": "mid",
+   "box": [
+    0.06681778683225521,
+    0.2500334879127487,
+    0.018207967972014086,
+    0.07996651208725129
+   ],
+   "tone": "#3f6fb0"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL1_2",
+   "plane": "mid",
+   "box": [
+    0.0870257548042693,
+    0.24228149121500622,
+    0.016102393961093572,
+    0.08771850878499379
+   ],
+   "tone": "#2f8f6a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL1_3",
+   "plane": "mid",
+   "box": [
+    0.10512814876536287,
+    0.24800308235595148,
+    0.019596612436974706,
+    0.08199691764404854
+   ],
+   "tone": "#e0b84a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL1_4",
+   "plane": "mid",
+   "box": [
+    0.12672476120233758,
+    0.23594609207517753,
+    0.023082161707841865,
+    0.09405390792482249
+   ],
+   "tone": "#2f8f6a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL1_5",
+   "plane": "mid",
+   "box": [
+    0.15180692291017944,
+    0.23433014891544832,
+    0.01806929528949284,
+    0.0956698510845517
+   ],
+   "tone": "#e0b84a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL1_6",
+   "plane": "mid",
+   "box": [
+    0.17187621819967228,
+    0.2474663767602604,
+    0.020915244582069684,
+    0.08253362323973962
+   ],
+   "tone": "#e0b84a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL1_7",
+   "plane": "mid",
+   "box": [
+    0.19479146278174198,
+    0.24325704518158786,
+    0.01562839769415017,
+    0.08674295481841217
+   ],
+   "tone": "#d9783a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL1_8",
+   "plane": "mid",
+   "box": [
+    0.24167015015411664,
+    0.2483998351327143,
+    0.024946872141187487,
+    0.08160016486728572
+   ],
+   "tone": "#b8463c"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL1_9",
+   "plane": "mid",
+   "box": [
+    0.26861702229530415,
+    0.23721252252916458,
+    0.017399494307301703,
+    0.09278747747083543
+   ],
+   "tone": "#d9783a"
+  },
+  {
+   "form": "flat",
+   "pattern": "none",
+   "role": "mass",
+   "id": "boardL2",
+   "plane": "mid",
+   "box": [
+    0.02,
+    0.46,
+    0.3,
+    0.018
+   ],
+   "tone": "#5c321b"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL2_0",
+   "plane": "mid",
+   "box": [
+    0.035,
+    0.35776713072916827,
+    0.0233930926799742,
+    0.10223286927083175
+   ],
+   "tone": "#3f6fb0"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL2_1",
+   "plane": "mid",
+   "box": [
+    0.07153990508641112,
+    0.3664947973291831,
+    0.011022171461965036,
+    0.09350520267081688
+   ],
+   "tone": "#8a4fb8"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL2_2",
+   "plane": "mid",
+   "box": [
+    0.08456207654837615,
+    0.3643742404083602,
+    0.017851051666238835,
+    0.09562575959163985
+   ],
+   "tone": "#d9783a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL2_3",
+   "plane": "mid",
+   "box": [
+    0.10441312821461499,
+    0.37378164881783615,
+    0.014292273173710459,
+    0.08621835118216385
+   ],
+   "tone": "#b8463c"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL2_4",
+   "plane": "mid",
+   "box": [
+    0.12070540138832545,
+    0.384910906781401,
+    0.0178496484546222,
+    0.07508909321859902
+   ],
+   "tone": "#2f8f6a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL2_5",
+   "plane": "mid",
+   "box": [
+    0.14055504984294764,
+    0.3843700837992924,
+    0.023909638481638226,
+    0.07562991620070762
+   ],
+   "tone": "#3f6fb0"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL2_6",
+   "plane": "mid",
+   "box": [
+    0.16646468832458589,
+    0.36804156712863667,
+    0.024562320100871064,
+    0.09195843287136332
+   ],
+   "tone": "#3f6fb0"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL2_7",
+   "plane": "mid",
+   "box": [
+    0.19302700842545695,
+    0.3787319609493632,
+    0.014118874581120384,
+    0.08126803905063683
+   ],
+   "tone": "#b8463c"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL2_8",
+   "plane": "mid",
+   "box": [
+    0.20914588300657733,
+    0.363978912219861,
+    0.021771928948709707,
+    0.09602108778013899
+   ],
+   "tone": "#e0b84a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL2_9",
+   "plane": "mid",
+   "box": [
+    0.23291781195528705,
+    0.3816908091337843,
+    0.011458234324333367,
+    0.07830919086621571
+   ],
+   "tone": "#b8463c"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL2_10",
+   "plane": "mid",
+   "box": [
+    0.2670061112716823,
+    0.35915899433854925,
+    0.023363899514248547,
+    0.1008410056614508
+   ],
+   "tone": "#d9783a"
+  },
+  {
+   "form": "flat",
+   "pattern": "none",
+   "role": "mass",
+   "id": "boardL3",
+   "plane": "mid",
+   "box": [
+    0.02,
+    0.5900000000000001,
+    0.3,
+    0.018
+   ],
+   "tone": "#5c321b"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL3_0",
+   "plane": "mid",
+   "box": [
+    0.035,
+    0.5024119446414579,
+    0.021708387839937764,
+    0.08758805535854215
+   ],
+   "tone": "#8a4fb8"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL3_1",
+   "plane": "mid",
+   "box": [
+    0.058708387839937766,
+    0.5030509881340206,
+    0.023351018992416102,
+    0.08694901186597953
+   ],
+   "tone": "#e0b84a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL3_2",
+   "plane": "mid",
+   "box": [
+    0.08405940683235387,
+    0.4982367142770611,
+    0.02341779156700605,
+    0.09176328572293896
+   ],
+   "tone": "#2f8f6a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL3_3",
+   "plane": "mid",
+   "box": [
+    0.10947719839935992,
+    0.5049493213556472,
+    0.021288492313720514,
+    0.08505067864435291
+   ],
+   "tone": "#e0b84a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL3_4",
+   "plane": "mid",
+   "box": [
+    0.13276569071308042,
+    0.5056485652134981,
+    0.013780767775504275,
+    0.084351434786502
+   ],
+   "tone": "#d9783a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL3_5",
+   "plane": "mid",
+   "box": [
+    0.1485464584885847,
+    0.48883426253396756,
+    0.019853704449186896,
+    0.1011657374660325
+   ],
+   "tone": "#3f6fb0"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL3_6",
+   "plane": "mid",
+   "box": [
+    0.1704001629377716,
+    0.5109383040787365,
+    0.02003301573499712,
+    0.07906169592126351
+   ],
+   "tone": "#2f8f6a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL3_7",
+   "plane": "mid",
+   "box": [
+    0.1924331786727687,
+    0.48662703265511764,
+    0.021799621628969732,
+    0.10337296734488241
+   ],
+   "tone": "#3f6fb0"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL3_8",
+   "plane": "mid",
+   "box": [
+    0.21623280030173844,
+    0.5100169644574715,
+    0.017253366181744896,
+    0.07998303554252863
+   ],
+   "tone": "#2f8f6a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL3_9",
+   "plane": "mid",
+   "box": [
+    0.23548616648348333,
+    0.4997978393290183,
+    0.018861313401656837,
+    0.09020216067098182
+   ],
+   "tone": "#e0b84a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL3_10",
+   "plane": "mid",
+   "box": [
+    0.2563474798851402,
+    0.5142194344565364,
+    0.021512308220617615,
+    0.07578056554346371
+   ],
+   "tone": "#2f8f6a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL3_11",
+   "plane": "mid",
+   "box": [
+    0.2798597881057578,
+    0.4933120885856041,
+    0.013838586364331927,
+    0.09668791141439598
+   ],
+   "tone": "#3f6fb0"
+  },
+  {
+   "form": "flat",
+   "pattern": "none",
+   "role": "mass",
+   "id": "boardL4",
+   "plane": "mid",
+   "box": [
+    0.02,
+    0.72,
+    0.3,
+    0.018
+   ],
+   "tone": "#5c321b"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL4_0",
+   "plane": "mid",
+   "box": [
+    0.05523401013819222,
+    0.6203140082467878,
+    0.021820343912029798,
+    0.09968599175321216
+   ],
+   "tone": "#d9783a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL4_1",
+   "plane": "mid",
+   "box": [
+    0.09958701451476058,
+    0.6269687201091874,
+    0.02166772265111456,
+    0.0930312798908126
+   ],
+   "tone": "#d9783a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL4_2",
+   "plane": "mid",
+   "box": [
+    0.12325473716587515,
+    0.6409211990171676,
+    0.011518230703900675,
+    0.07907880098283235
+   ],
+   "tone": "#b8463c"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL4_3",
+   "plane": "mid",
+   "box": [
+    0.13677296786977583,
+    0.6447151097002044,
+    0.01218784631098986,
+    0.07528489029979561
+   ],
+   "tone": "#d9783a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL4_4",
+   "plane": "mid",
+   "box": [
+    0.15096081418076568,
+    0.6409905951963694,
+    0.013688157973200155,
+    0.07900940480363061
+   ],
+   "tone": "#8a4fb8"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL4_5",
+   "plane": "mid",
+   "box": [
+    0.16664897215396585,
+    0.6313092866848732,
+    0.01440562795261183,
+    0.08869071331512682
+   ],
+   "tone": "#e0b84a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL4_6",
+   "plane": "mid",
+   "box": [
+    0.18305460010657768,
+    0.6217696848636352,
+    0.020432548391368495,
+    0.0982303151363648
+   ],
+   "tone": "#e0b84a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL4_7",
+   "plane": "mid",
+   "box": [
+    0.20548714849794616,
+    0.6380960772806294,
+    0.011856501566644992,
+    0.08190392271937054
+   ],
+   "tone": "#d9783a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL4_8",
+   "plane": "mid",
+   "box": [
+    0.21934365006459117,
+    0.6172338750689448,
+    0.013134048760931029,
+    0.10276612493105518
+   ],
+   "tone": "#b8463c"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL4_9",
+   "plane": "mid",
+   "box": [
+    0.2344776988255222,
+    0.6269215139010555,
+    0.013941776439986087,
+    0.09307848609894444
+   ],
+   "tone": "#b8463c"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL4_10",
+   "plane": "mid",
+   "box": [
+    0.2504194752655083,
+    0.6256035173919999,
+    0.014818114576776564,
+    0.09439648260800004
+   ],
+   "tone": "#e0b84a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bL4_11",
+   "plane": "mid",
+   "box": [
+    0.26723758984228485,
+    0.6427430592885907,
+    0.024913432096090836,
+    0.07725694071140929
+   ],
+   "tone": "#3f6fb0"
+  },
+  {
+   "form": "relief",
+   "pattern": {
+    "kind": "boards",
+    "cell": 0.04
+   },
+   "role": "mass",
+   "id": "caseR",
+   "plane": "mid",
+   "box": [
+    0.68,
+    0.04,
+    0.3,
+    0.76
+   ],
+   "tone": "#7a4526"
+  },
+  {
+   "form": "flat",
+   "pattern": "none",
+   "role": "mass",
+   "id": "boardR0",
+   "plane": "mid",
+   "box": [
+    0.68,
+    0.2,
+    0.3,
+    0.018
+   ],
+   "tone": "#5c321b"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR0_0",
+   "plane": "mid",
+   "box": [
+    0.6950000000000001,
+    0.12481541001229335,
+    0.011058314163264964,
+    0.07518458998770666
+   ],
+   "tone": "#b8463c"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR0_1",
+   "plane": "mid",
+   "box": [
+    0.708058314163265,
+    0.09727801964724346,
+    0.014279403636827786,
+    0.10272198035275655
+   ],
+   "tone": "#8a4fb8"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR0_2",
+   "plane": "mid",
+   "box": [
+    0.7243377178000928,
+    0.09935182523185007,
+    0.017115664255859173,
+    0.10064817476814994
+   ],
+   "tone": "#8a4fb8"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR0_3",
+   "plane": "mid",
+   "box": [
+    0.743453382055952,
+    0.10783510198017356,
+    0.020265782726586697,
+    0.09216489801982646
+   ],
+   "tone": "#e0b84a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR0_4",
+   "plane": "mid",
+   "box": [
+    0.7657191647825388,
+    0.1101551720849961,
+    0.017957513392417464,
+    0.08984482791500391
+   ],
+   "tone": "#8a4fb8"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR0_5",
+   "plane": "mid",
+   "box": [
+    0.7856766781749562,
+    0.1060155370230859,
+    0.02031164749307169,
+    0.09398446297691411
+   ],
+   "tone": "#d9783a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR0_6",
+   "plane": "mid",
+   "box": [
+    0.8079883256680279,
+    0.09535264224296094,
+    0.022832559971060866,
+    0.10464735775703907
+   ],
+   "tone": "#e0b84a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR0_7",
+   "plane": "mid",
+   "box": [
+    0.8328208856390887,
+    0.09574726404656995,
+    0.024401062133443105,
+    0.10425273595343006
+   ],
+   "tone": "#b8463c"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR0_8",
+   "plane": "mid",
+   "box": [
+    0.8592219477725318,
+    0.09852048245422566,
+    0.015798736068792053,
+    0.10147951754577435
+   ],
+   "tone": "#8a4fb8"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR0_9",
+   "plane": "mid",
+   "box": [
+    0.8770206838413238,
+    0.10138982494659249,
+    0.024372583928225833,
+    0.09861017505340752
+   ],
+   "tone": "#3f6fb0"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR0_10",
+   "plane": "mid",
+   "box": [
+    0.9033932677695496,
+    0.12187645226571545,
+    0.02217876228093112,
+    0.07812354773428457
+   ],
+   "tone": "#8a4fb8"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR0_11",
+   "plane": "mid",
+   "box": [
+    0.9275720300504807,
+    0.10365615063750008,
+    0.01989272091765549,
+    0.09634384936249993
+   ],
+   "tone": "#e0b84a"
+  },
+  {
+   "form": "flat",
+   "pattern": "none",
+   "role": "mass",
+   "id": "boardR1",
+   "plane": "mid",
+   "box": [
+    0.68,
+    0.33,
+    0.3,
+    0.018
+   ],
+   "tone": "#5c321b"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR1_0",
+   "plane": "mid",
+   "box": [
+    0.6950000000000001,
+    0.24688251327810928,
+    0.023231795570921056,
+    0.08311748672189073
+   ],
+   "tone": "#e0b84a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR1_1",
+   "plane": "mid",
+   "box": [
+    0.7202317955709211,
+    0.249374506359163,
+    0.016531184936655306,
+    0.08062549364083701
+   ],
+   "tone": "#3f6fb0"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR1_2",
+   "plane": "mid",
+   "box": [
+    0.7387629805075764,
+    0.2303382435978103,
+    0.023583775142479585,
+    0.09966175640218972
+   ],
+   "tone": "#8a4fb8"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR1_3",
+   "plane": "mid",
+   "box": [
+    0.7643467556500559,
+    0.251522328200062,
+    0.02328331188870748,
+    0.07847767179993805
+   ],
+   "tone": "#d9783a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR1_4",
+   "plane": "mid",
+   "box": [
+    0.7896300675387634,
+    0.25104558110984304,
+    0.011018435496845485,
+    0.07895441889015697
+   ],
+   "tone": "#b8463c"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR1_5",
+   "plane": "mid",
+   "box": [
+    0.8026485030356089,
+    0.22806448567335705,
+    0.020700039858790133,
+    0.10193551432664297
+   ],
+   "tone": "#3f6fb0"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR1_6",
+   "plane": "mid",
+   "box": [
+    0.825348542894399,
+    0.23400486373761897,
+    0.024262557132757528,
+    0.09599513626238104
+   ],
+   "tone": "#b8463c"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR1_7",
+   "plane": "mid",
+   "box": [
+    0.8516111000271565,
+    0.25452196364734414,
+    0.019772191532315776,
+    0.07547803635265586
+   ],
+   "tone": "#2f8f6a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR1_8",
+   "plane": "mid",
+   "box": [
+    0.8733832915594723,
+    0.2511581520671762,
+    0.021515725165845698,
+    0.07884184793282387
+   ],
+   "tone": "#8a4fb8"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR1_9",
+   "plane": "mid",
+   "box": [
+    0.8968990167253179,
+    0.23856472625563144,
+    0.024370718735908493,
+    0.09143527374436858
+   ],
+   "tone": "#8a4fb8"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR1_10",
+   "plane": "mid",
+   "box": [
+    0.9232697354612264,
+    0.23299024652596112,
+    0.020834846862514897,
+    0.09700975347403891
+   ],
+   "tone": "#b8463c"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR1_11",
+   "plane": "mid",
+   "box": [
+    0.9461045823237413,
+    0.23660190715529117,
+    0.01163524637214618,
+    0.09339809284470886
+   ],
+   "tone": "#2f8f6a"
+  },
+  {
+   "form": "flat",
+   "pattern": "none",
+   "role": "mass",
+   "id": "boardR2",
+   "plane": "mid",
+   "box": [
+    0.68,
+    0.46,
+    0.3,
+    0.018
+   ],
+   "tone": "#5c321b"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR2_0",
+   "plane": "mid",
+   "box": [
+    0.6950000000000001,
+    0.3783088236736641,
+    0.014512888828996982,
+    0.08169117632633595
+   ],
+   "tone": "#2f8f6a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR2_1",
+   "plane": "mid",
+   "box": [
+    0.711512888828997,
+    0.37781566219069795,
+    0.02237962472130527,
+    0.08218433780930207
+   ],
+   "tone": "#b8463c"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR2_2",
+   "plane": "mid",
+   "box": [
+    0.7358925135503023,
+    0.3727983126592815,
+    0.02066964325107152,
+    0.08720168734071855
+   ],
+   "tone": "#2f8f6a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR2_3",
+   "plane": "mid",
+   "box": [
+    0.7585621568013738,
+    0.3818603805531098,
+    0.022265393297777228,
+    0.07813961944689025
+   ],
+   "tone": "#2f8f6a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR2_4",
+   "plane": "mid",
+   "box": [
+    0.7828275500991511,
+    0.3722519790089,
+    0.02252138686716621,
+    0.0877480209911
+   ],
+   "tone": "#8a4fb8"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR2_5",
+   "plane": "mid",
+   "box": [
+    0.8073489369663173,
+    0.3577651725489484,
+    0.021179848252879385,
+    0.1022348274510516
+   ],
+   "tone": "#3f6fb0"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR2_6",
+   "plane": "mid",
+   "box": [
+    0.8305287852191967,
+    0.38036242296237616,
+    0.02107593051720221,
+    0.07963757703762388
+   ],
+   "tone": "#d9783a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR2_7",
+   "plane": "mid",
+   "box": [
+    0.8779716932200696,
+    0.35677806315095073,
+    0.014667589113892796,
+    0.10322193684904926
+   ],
+   "tone": "#d9783a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR2_8",
+   "plane": "mid",
+   "box": [
+    0.9095178314822344,
+    0.368217454214216,
+    0.017577725462884514,
+    0.09178254578578404
+   ],
+   "tone": "#3f6fb0"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR2_9",
+   "plane": "mid",
+   "box": [
+    0.9468287737331488,
+    0.38219468789975847,
+    0.011621485639652929,
+    0.07780531210024157
+   ],
+   "tone": "#e0b84a"
+  },
+  {
+   "form": "flat",
+   "pattern": "none",
+   "role": "mass",
+   "id": "boardR3",
+   "plane": "mid",
+   "box": [
+    0.68,
+    0.5900000000000001,
+    0.3,
+    0.018
+   ],
+   "tone": "#5c321b"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR3_0",
+   "plane": "mid",
+   "box": [
+    0.6950000000000001,
+    0.493156403674817,
+    0.022314225839131615,
+    0.09684359632518309
+   ],
+   "tone": "#8a4fb8"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR3_1",
+   "plane": "mid",
+   "box": [
+    0.7193142258391316,
+    0.4965988006683062,
+    0.016432414305132075,
+    0.09340119933169391
+   ],
+   "tone": "#8a4fb8"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR3_2",
+   "plane": "mid",
+   "box": [
+    0.7377466401442637,
+    0.4936542451934211,
+    0.024468314473269654,
+    0.09634575480657898
+   ],
+   "tone": "#8a4fb8"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR3_3",
+   "plane": "mid",
+   "box": [
+    0.7642149546175334,
+    0.5130370204420933,
+    0.01339655596222568,
+    0.07696297955790674
+   ],
+   "tone": "#2f8f6a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR3_4",
+   "plane": "mid",
+   "box": [
+    0.7796115105797591,
+    0.4986561189655477,
+    0.01703627221660515,
+    0.0913438810344524
+   ],
+   "tone": "#e0b84a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR3_5",
+   "plane": "mid",
+   "box": [
+    0.8113546268997504,
+    0.5046610933540674,
+    0.015959054252579367,
+    0.08533890664593266
+   ],
+   "tone": "#2f8f6a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR3_6",
+   "plane": "mid",
+   "box": [
+    0.8647705088429016,
+    0.5054532593677069,
+    0.02175411763822386,
+    0.08454674063229316
+   ],
+   "tone": "#d9783a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR3_7",
+   "plane": "mid",
+   "box": [
+    0.8885246264811255,
+    0.5146519426161666,
+    0.022154528614671216,
+    0.07534805738383347
+   ],
+   "tone": "#3f6fb0"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR3_8",
+   "plane": "mid",
+   "box": [
+    0.9326790947558729,
+    0.4923402382327898,
+    0.013417955289789453,
+    0.09765976176721032
+   ],
+   "tone": "#3f6fb0"
+  },
+  {
+   "form": "flat",
+   "pattern": "none",
+   "role": "mass",
+   "id": "boardR4",
+   "plane": "mid",
+   "box": [
+    0.68,
+    0.72,
+    0.3,
+    0.018
+   ],
+   "tone": "#5c321b"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR4_0",
+   "plane": "mid",
+   "box": [
+    0.6950000000000001,
+    0.6312230638210768,
+    0.015451028097630957,
+    0.08877693617892309
+   ],
+   "tone": "#3f6fb0"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR4_1",
+   "plane": "mid",
+   "box": [
+    0.7124510280976311,
+    0.6188989500812716,
+    0.023341416105786997,
+    0.10110104991872843
+   ],
+   "tone": "#e0b84a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR4_2",
+   "plane": "mid",
+   "box": [
+    0.737792444203418,
+    0.6204070094020139,
+    0.023133960655021463,
+    0.09959299059798614
+   ],
+   "tone": "#8a4fb8"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR4_3",
+   "plane": "mid",
+   "box": [
+    0.7629264048584395,
+    0.6242599177729617,
+    0.02458491573184026,
+    0.09574008222703825
+   ],
+   "tone": "#8a4fb8"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR4_4",
+   "plane": "mid",
+   "box": [
+    0.7895113205902798,
+    0.6190801517963782,
+    0.015540494789621091,
+    0.10091984820362174
+   ],
+   "tone": "#d9783a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR4_5",
+   "plane": "mid",
+   "box": [
+    0.8070518153799009,
+    0.6205200804376603,
+    0.0202193386066795,
+    0.09947991956233974
+   ],
+   "tone": "#8a4fb8"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR4_6",
+   "plane": "mid",
+   "box": [
+    0.8292711539865804,
+    0.6437233322666601,
+    0.02260353399049655,
+    0.0762766677333399
+   ],
+   "tone": "#3f6fb0"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR4_7",
+   "plane": "mid",
+   "box": [
+    0.8538746879770769,
+    0.6276736266411252,
+    0.011327011699940548,
+    0.09232637335887475
+   ],
+   "tone": "#2f8f6a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR4_8",
+   "plane": "mid",
+   "box": [
+    0.8672016996770174,
+    0.6190361514426936,
+    0.022948242783522345,
+    0.10096384855730638
+   ],
+   "tone": "#3f6fb0"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR4_9",
+   "plane": "mid",
+   "box": [
+    0.8921499424605398,
+    0.631208628437579,
+    0.018874602009483894,
+    0.08879137156242102
+   ],
+   "tone": "#2f8f6a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR4_10",
+   "plane": "mid",
+   "box": [
+    0.9130245444700237,
+    0.6294718561342321,
+    0.021515216663719722,
+    0.09052814386576793
+   ],
+   "tone": "#e0b84a"
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "bR4_11",
+   "plane": "mid",
+   "box": [
+    0.9365397611337434,
+    0.6239002707316076,
+    0.014426658329286919,
+    0.09609972926839241
+   ],
+   "tone": "#3f6fb0"
+  },
+  {
+   "form": {
+    "kind": "plane",
+    "pitch": 70,
+    "yaw": 0,
+    "horizon": 0.8
+   },
+   "pattern": "boards",
+   "role": "mass",
+   "id": "floor",
+   "plane": "play",
+   "box": [
+    0,
+    0.8,
+    1,
+    0.2
+   ],
+   "tone": "#8f5f38",
+   "cast": "form"
+  },
+  {
+   "form": {
+    "kind": "plane",
+    "pitch": 70,
+    "yaw": 0,
+    "horizon": 0.8
+   },
+   "pattern": "weave",
+   "role": "mass",
+   "id": "rug",
+   "plane": "play",
+   "box": [
+    0.28,
+    0.86,
+    0.44,
+    0.1
+   ],
+   "tone": "#2f8f6a"
+  },
+  {
+   "form": "relief",
+   "pattern": "grain",
+   "role": "mass",
+   "id": "desk",
+   "plane": "play",
+   "box": [
+    0.37,
+    0.64,
+    0.26,
+    0.05
+   ],
+   "tone": "#7a4526"
+  },
+  {
+   "form": "relief",
+   "pattern": "none",
+   "role": "mass",
+   "id": "legL",
+   "plane": "play",
+   "box": [
+    0.385,
+    0.69,
+    0.02,
+    0.17
+   ],
+   "tone": "#5c321b"
+  },
+  {
+   "form": "relief",
+   "pattern": "none",
+   "role": "mass",
+   "id": "legR",
+   "plane": "play",
+   "box": [
+    0.595,
+    0.69,
+    0.02,
+    0.17
+   ],
+   "tone": "#5c321b"
+  },
+  {
+   "form": "relief",
+   "pattern": "none",
+   "role": "mass",
+   "id": "bk1",
+   "plane": "play",
+   "box": [
+    0.4,
+    0.605,
+    0.08,
+    0.035
+   ],
+   "tone": "#b8463c"
+  },
+  {
+   "form": "relief",
+   "pattern": "none",
+   "role": "mass",
+   "id": "bk2",
+   "plane": "play",
+   "box": [
+    0.41,
+    0.575,
+    0.065,
+    0.03
+   ],
+   "tone": "#3f6fb0"
+  },
+  {
+   "form": "flat",
+   "pattern": "none",
+   "role": "mass",
+   "id": "open",
+   "plane": "play",
+   "outline": [
+    [
+     0.49,
+     0.64
+    ],
+    [
+     0.525,
+     0.625
+    ],
+    [
+     0.56,
+     0.64
+    ]
+   ],
+   "tone": "#f3ead2"
+  },
+  {
+   "form": "relief",
+   "pattern": "none",
+   "role": "mass",
+   "id": "pole",
+   "plane": "play",
+   "box": [
+    0.578,
+    0.52,
+    0.006,
+    0.12
+   ],
+   "tone": "#3a3a44"
+  },
+  {
+   "form": "relief",
+   "pattern": "none",
+   "role": "mass",
+   "id": "shade",
+   "plane": "play",
+   "outline": [
+    [
+     0.56,
+     0.52
+    ],
+    [
+     0.603,
+     0.52
+    ],
+    [
+     0.592,
+     0.47
+    ],
+    [
+     0.571,
+     0.47
+    ]
+   ],
+   "tone": "#2f8f6a"
+  },
+  {
+   "form": "flat",
+   "pattern": "none",
+   "role": "light",
+   "id": "bulb",
+   "plane": "play",
+   "box": [
+    0.574,
+    0.52,
+    0.014,
+    0.018
+   ],
+   "tone": "#ffe0a0",
+   "emis": 115
+  },
+  {
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": "none",
+   "role": "mass",
+   "id": "pot",
+   "plane": "fore",
+   "outline": [
+    [
+     0.84,
+     1
+    ],
+    [
+     0.83,
+     0.86
+    ],
+    [
+     0.95,
+     0.86
+    ],
+    [
+     0.94,
+     1
+    ]
+   ],
+   "tone": "#b55a34"
+  },
+  {
+   "form": "relief",
+   "pattern": "clumps",
+   "role": "mass",
+   "id": "leaves",
+   "plane": "fore",
+   "outline": [
+    [
+     0.83,
+     0.87
+    ],
+    [
+     0.79,
+     0.7
+    ],
+    [
+     0.83,
+     0.74
+    ],
+    [
+     0.82,
+     0.56
+    ],
+    [
+     0.87,
+     0.68
+    ],
+    [
+     0.89,
+     0.5
+    ],
+    [
+     0.91,
+     0.66
+    ],
+    [
+     0.96,
+     0.55
+    ],
+    [
+     0.95,
+     0.72
+    ],
+    [
+     0.99,
+     0.66
+    ],
+    [
+     0.95,
+     0.87
+    ]
+   ],
+   "tone": "#3c7a3a",
+   "moves": {
+    "op": "warp",
+    "field": "wind",
+    "amp": 0.008,
+    "period": 4
+   }
+  }
+ ],
+ "light": {
+  "key": {
+   "azimuth": 200,
+   "elevation": 35,
+   "behind": false,
+   "color": "#ffe8c8",
+   "intensity": 0.75
+  },
+  "fill": {
+   "near": 0.44,
+   "far": 0.5
+  },
+  "haze": {
+   "color": "#7a6a8a",
+   "from": 0.3,
+   "to": 0.4
+  },
+  "lamps": [
+   {
+    "x": 0.581,
+    "y": 0.535,
+    "radius": 0.5,
+    "color": "#ffc070",
+    "plane": "play"
+   }
+  ],
+  "mirrors": []
+ },
+ "motion": [],
+ "regions": [
+  {
+   "name": "shelves",
+   "box": [
+    0.02,
+    0.04,
+    0.3,
+    0.76
+   ],
+   "shape": "caseL"
+  },
+  {
+   "name": "desk",
+   "box": [
+    0.37,
+    0.47,
+    0.26,
+    0.39
+   ],
+   "shape": "desk"
+  },
+  {
+   "name": "window",
+   "box": [
+    0.39,
+    0.07,
+    0.22,
+    0.38
+   ],
+   "shape": "win"
+  }
+ ]
+}
