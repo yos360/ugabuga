@@ -1,11 +1,14 @@
 import motoBank from './data/il-moto-a2-a1.json';
 import c1Bank from './data/il-c1.json';
 import heavyBank from './data/il-heavy-c.json';
+import ceBank from './data/il-ce-pro.json';
 import { MOTO_KEY, MOTO_TOPICS, MOTO_URL } from './moto-practice.mjs';
 
 export const C1_KEY = 'ugabuga.teoria-il.c1.v1';
 
 export const C_KEY = 'ugabuga.teoria-il.c.v1';
+export const CE_KEY = 'ugabuga.teoria-il.ce.v1';
+const sharedHeavy = heavyBank.filter(q => q.topic === 'hours' || q.topic === 'tachograph');
 
 export const supplemental = {
   moto: {
@@ -33,6 +36,15 @@ export const supplemental = {
     officialHeading: 'התרגול ומסלול הרישוי',
     officialBlurb: 'זהו תרגול משלים מקורי, לא מאגר ממשלתי ולא סימולציה של מבחן הרישוי. במסלול המקצועי יש הכשרה במכללה ובחינות גמר, ובנפרד מבחן תאוריה במרכז מורשה. לא אימתנו פורמט של מבחן רישוי לדרגה C.',
     eligibility: 'תרגול כאן אינו מחליף את ההכשרה, הבחינות או בדיקת הזכאות במשרד התחבורה.',
+    url: 'https://www.gov.il/he/service/training_of_professional_drivers', authority: 'מסלול רישוי מקצועי באתר משרד התחבורה',
+  },
+  ce: {
+    bank: [...ceBank, ...sharedHeavy], storageKey: CE_KEY, name: 'תרגול לגורר־תומך', code: 'C+E',
+    labels: { licensing: 'רישוי והכשרה', 'combination-legal': 'שילוב רכב וגרור', 'loads-and-containers': 'מטענים ומכולות', 'coupling-general': 'צימוד וניתוק', 'walkaround-general': 'בדיקה לפני יציאה', 'road-rules': 'כללי דרך', 'blind-zones': 'שטחים מתים', 'braking-general': 'בלימה ורווח', 'off-tracking-general': 'מסלול הנתמך בפנייה', hours: 'שעות עבודה', tachograph: 'טכוגרף' },
+    introduction: 'מתרגלים צימוד, נסיעה עם גרור או נתמך, אבטחת מטען ובדיקות לפני יציאה.',
+    officialHeading: 'מה כולל התרגול?',
+    officialBlurb: 'תרגול משלים מקורי, לא מבחן רישוי. לא אומת פורמט עיוני נפרד לדרגת C+E. תרגול השימוש בטכוגרף ושעות העבודה כולל שאלות משותפות עם מסלול C, עם התקדמות נפרדת.',
+    eligibility: 'התרגול לא מחליף הוראות יצרן, הכשרה מעשית או אישור לשילוב כלי רכב. המלצת בטיחות אינה דרישה משפטית.',
     url: 'https://www.gov.il/he/service/training_of_professional_drivers', authority: 'מסלול רישוי מקצועי באתר משרד התחבורה',
   },
 };

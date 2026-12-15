@@ -193,7 +193,8 @@ function CarTeoria({ onLicence }) {
           <strong>רכב פרטי (<bdi>B</bdi>)</strong>{' · '}
           <button type="button" className="il-theory-primary" onClick={() => onLicence('moto')}>תרגול אופנוע (<bdi>A2 / A1</bdi>)</button>{' '}
           <button type="button" className="il-theory-primary" onClick={() => onLicence('c1')}>תרגול משאית קלה (<bdi>C1</bdi>)</button>{' '}
-          <button type="button" className="il-theory-primary" onClick={() => onLicence('c')}>תרגול למשאית כבדה (<bdi>C</bdi>)</button>
+          <button type="button" className="il-theory-primary" onClick={() => onLicence('c')}>תרגול למשאית כבדה (<bdi>C</bdi>)</button>{' '}
+          <button type="button" className="il-theory-primary" onClick={() => onLicence('ce')}>תרגול לגורר־תומך (<bdi>C+E</bdi>)</button>
         </nav>
         <section className="il-theory-modes" aria-label="מצבי תרגול">
           {MODES.map(([id, icon, name, text]) => <button type="button" key={id} onClick={() => go(id)}>
