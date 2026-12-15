@@ -5,6 +5,7 @@ import SEO from '../../components/ui/SEO'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import Studio from '../../studio/Studio'
+import { CollageShapeLinks } from './CollageShapePage'
 
 const app = (name, url) => ({ '@context': 'https://schema.org', '@type': 'WebApplication', name, url: `https://ugabuga.co.il${url}`, applicationCategory: 'DesignApplication', operatingSystem: 'Any', inLanguage: 'he', offers: { '@type': 'Offer', price: '0', priceCurrency: 'ILS' } })
 const howTo = (name, steps) => ({ '@context': 'https://schema.org', '@type': 'HowTo', name, step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s })) })
@@ -101,6 +102,7 @@ export function CollagePage() {
       {Object.entries(COLLAGE).filter(([k]) => k).map(([k, x]) => <Link key={k} to={`/tools/collage/${k}`} className={`rounded-full border-2 px-4 py-1.5 font-bold ${k === kind ? 'border-[var(--border)] bg-amber-200' : 'border-slate-300 bg-white'}`}>{x.label}</Link>)}
       <Link to="/tools/image/collage" className="rounded-full border-2 border-slate-300 bg-white px-4 py-1.5 font-bold">קולאז׳ רשת מהיר</Link>
     </nav>
+    {!kind && <CollageShapeLinks />}
     <Studio key={kind + n} product="collage" collage={v.kind} text={n || undefined} storageKey={`collage-${v.kind}`} />
     <div className="mt-12">
       <SeoBody paragraphs={[
