@@ -56,6 +56,13 @@
 .ln-print .qs>li{margin:8px 0;break-inside:avoid}
 .ln-print .qs ul{list-style:none;padding:0;margin:2px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
 .ln-print .write{border-bottom:1px solid #999;height:10mm}
+.ln-print h3{font-size:14pt;margin:12px 0 4px}
+.ln-print :is(.lines,.key,.gaps){list-style:decimal}
+.ln-print .key{padding-inline-start:28px}
+.ln-print .gaps{columns:3;font-size:15pt;line-height:2;margin:0;padding-inline-start:28px}
+.ln-print .sort{width:100%;table-layout:fixed;border-collapse:collapse}
+.ln-print .sort th,.ln-print .sort td{border:1px solid #777;font-size:15pt;text-align:center}
+.ln-print .sort td{height:42mm}
 /* /learn hub: sections built from the "לומדים" menu domain */
 .ln-hub-jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 8px}
 .ln-hub-sec{margin-top:34px;scroll-margin-top:90px}
