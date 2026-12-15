@@ -37,7 +37,7 @@ export default function WinterCircleTime() {
       <PlanSheet p={plan} of="לחורף" path={PATH} />
     </PrintPreview>}
 
-    <p className="mt-8 text-center text-lg">עוד לחורף: <Link className="font-bold underline" to="/winter">משחקי חורף</Link> · <Link className="font-bold underline" to="/printables/winter">דפי צביעה לחורף</Link> · <Link className="font-bold underline" to="/printables/winter-fruits-vegetables">פירות וירקות של החורף</Link> · <Link className="font-bold underline" to="/learn/reading/rainy-day-puddles">שלוליות של יום גשום</Link></p>
+    <p className="mt-8 text-center text-lg">עוד לחורף: <Link className="font-bold underline" to="/gan/winter-songs-toddlers">שירי חורף לפעוטות</Link> · <Link className="font-bold underline" to="/winter">משחקי חורף</Link> · <Link className="font-bold underline" to="/printables/winter">דפי צביעה לחורף</Link> · <Link className="font-bold underline" to="/printables/winter-fruits-vegetables">פירות וירקות של החורף</Link> · <Link className="font-bold underline" to="/learn/reading/rainy-day-puddles">שלוליות של יום גשום</Link></p>
     <div className="mt-10"><SeoBody paragraphs={[
       'מערך חורף לגן הוא אחד הדברים שגננות וסטודנטיות מחפשות בטבת ובשבט, כשהגשם מתחיל והנושא בגן עובר לעונה. כאן יש שישה מערכים של 20 דקות, כל אחד סביב היבט אחר של החורף: הסימנים שרואים בחוץ, בעלי החיים, הגשם, הבגדים, ניסוי קטן ותנועה עם צלילים.',
       'כל מערך בנוי בצורה קבועה: מטרה, חומרים, פתיחה, שאלה מרכזית, שלבים עם דקות, סיום, התאמה לגן תלת־גילי וטיפ לסטודנטית בתצפית. אפשר להעביר מערך אחד בשבוע, או לבנות מהם שבוע חורף שלם בגן.',
