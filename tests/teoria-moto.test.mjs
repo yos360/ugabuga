@@ -54,9 +54,9 @@ test('motorcycle storage and entry are separate from car; existing B bank remain
   const page = read('../src/teoria/TeoriaPage.jsx');
   assert.ok(page.includes("const STORAGE = 'ugabuga.teoria-il.b.v1'"));
   assert.notEqual(MOTO_KEY, 'ugabuga.teoria-il.b.v1');
-  assert.match(page, /<MotoPractice onBack=/);
-  assert.match(read('../src/teoria/MotoPractice.jsx'), /אינו סימולציה מלאה/);
-  assert.match(read('../src/teoria/MotoPractice.jsx'), /✕ יציאה/);
+  assert.match(page, /<SupplementalPractice key=\{licence\}/);
+  assert.match(read('../src/teoria/supplemental-profiles.js'), /אינו סימולציה מלאה/);
+  assert.match(read('../src/teoria/SupplementalPractice.jsx'), /✕ יציאה/);
   const car = read('../src/teoria/data/il-b.json');
   const sha = createHash('sha256').update(car).digest('hex');
   assert.equal(sha, 'db2ada9e4b5d924dedaeb06c3084370078e02e77f557f9b0f7590653b211bd1a');
