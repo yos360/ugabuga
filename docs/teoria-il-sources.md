@@ -28,3 +28,10 @@
 - C/C+E and D/D1/D2 follow [professional licensing](https://www.gov.il/he/service/training_of_professional_drivers). No verified exam-level mapping, timing or pass score for those subgrades yet; D3 separate theory also remains unverified.
 
 Only B is included in this review branch. All future additions require separate source, rights and format checks.
+
+### תרגול אופנוע משלים A2/A1 — 16.12.2026
+
+- נוסף תרגול מקורי, חינמי ועצמאי עם 84 שאלות (84 בדיקות חוזרות, 0 שאלות שהוסרו מהסט הנוכחי): 67 המלצות בטיחות, 15 כללים מחייבים, 2 שאלות רישוי. לכל שאלה מקור רשמי, תאריך וסעיף; קובץ הבקרה: `docs/teoria-il-moto-audit.json`. אלה לא שאלות ממאגר ממשלתי, ולא נעשה שימוש באיור או בלוגו ממשלתי.
+- [רלב״ד](https://ask.ralbad.org.il/what-is-the-motorcycle-theory-test-and-what-is-needed-to-learn-to-ride/) מאשרת פורמט כללי לנבחנים שנדרשים לתאוריה: 30 שאלות, 26 למעבר, 40 דקות. הרכב הנושאים המדויק והמכסה לכל נושא לא אומתו; אין סימולציית אופנוע מלאה ואין שימוש בשאלות B בתרגול אופנוע. [טבלת הדרגות של המשרד](https://www.gov.il/BlobFolder/guide/driving_licence_categories/he/rank_license.pdf#page=1) אינה מציגה חובת מבחן עיוני נפרד לשדרוג לרישיון A.
+- חומרי הסברה פתוחים שימשו לאימות עובדות בלבד; לא העתקנו טקסט או קובץ. לפי בדיקת הזכויות שלעיל, לא נמצא איסור על משחק תרגול מקורי שאינו גם הסמכה, מבחן רשמי, שירות רישוי או לימוד מעשי. פורמט ותנאי קבלה נפרדים ל-C/D/E לא מוצגים.
+- מועמד סקירה מקומי; הרצת בדיקות ממוקדות בלבד. אין פריסה או פרסום.

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import MotoPractice from './MotoPractice';
 import bank from './data/il-b.json';
 import { EXAM, makePlan, newExam, secondsLeft, finishExam, selectExam, grade, validExam } from './engine.mjs';
 import SEO from '../components/ui/SEO';
@@ -77,6 +78,13 @@ function Explanation({ question }) {
 }
 
 export default function TeoriaPage() {
+  const [licence, setLicence] = useState('B');
+  return licence === 'moto'
+    ? <MotoPractice onBack={() => setLicence('B')} />
+    : <CarTeoria onMoto={() => setLicence('moto')} />;
+}
+
+function CarTeoria({ onMoto }) {
   const [data, update] = useState(load);
   const [mode, setMode] = useState(null);
   const [run, setRun] = useState(null);
@@ -179,6 +187,10 @@ export default function TeoriaPage() {
         <p>מתרגלים נהיגה עם קפי, תחנה אחר תחנה, עד שמרגישים מוכנים למבחן.</p>
       </header>
       {!mode && <>
+        <nav className="il-theory-card" aria-label="בחירת דרגת רישיון">
+          <strong>רכב פרטי (<bdi>B</bdi>)</strong>{' · '}
+          <button type="button" className="il-theory-primary" onClick={onMoto}>תרגול אופנוע (<bdi>A2 / A1</bdi>)</button>
+        </nav>
         <section className="il-theory-modes" aria-label="מצבי תרגול">
           {MODES.map(([id, icon, name, text]) => <button type="button" key={id} onClick={() => go(id)}>
             <span className="il-theory-mode-icon" aria-hidden="true">{icon}</span><strong>{name}</strong><span>{text}</span>
