@@ -80,10 +80,39 @@ function Explanation({ question }) {
 
 export default function TeoriaPage() {
   const [licence, setLicence] = useState('B');
+  if (licence === 'a') return <MotorcycleUpgrade onBack={() => setLicence('B')} />;
   const profile = supplemental[licence];
   return profile
     ? <SupplementalPractice key={licence} profile={profile} onBack={() => setLicence('B')} />
     : <CarTeoria onLicence={setLicence} />;
+}
+
+function MotorcycleUpgrade({ onBack }) {
+  const title = useRef(null);
+  useEffect(() => { title.current?.focus(); }, []);
+  return <main className="il-theory" dir="rtl" lang="he">
+    <div className="il-theory-top">
+      <span>עוגה בוגה <span aria-hidden="true">·</span> לומדים לרכוב</span>
+      <a href="/">✕ יציאה</a>
+    </div>
+    <div className="il-theory-shell">
+      <header className="il-theory-hero">
+        <h1 ref={title} tabIndex={-1}>שדרוג לדרגת <bdi>A</bdi></h1>
+        <p>המסלול כאן הוא מידע על שדרוג רישיון, לא מבחן תאוריה.</p>
+        <button type="button" className="il-theory-primary" onClick={onBack}>חזרה לבחירת דרגת רישיון</button>
+      </header>
+      <section className="il-theory-card">
+        <h2>מה בודקים לפני השדרוג?</h2>
+        <ul>
+          <li>לקבלת רישיון <bdi>A</bdi> יש להגיע לגיל 21 ולהחזיק ב־<bdi>A1</bdi> לפחות שנה לפני הגשת הבקשה (תקנה 189(ז)).</li>
+          <li>הרלב״ד מציינת פטור מתאוריה במסלול השדרוג, לצד שיעורי רכיבה ומבחן מעשי. יש לוודא את הדרישות האישיות מול רשות הרישוי.</li>
+        </ul>
+        <p><a href="https://ask.ralbad.org.il/what-types-of-motorcycle-license-exist/">סוגי רישיונות אופנוע באתר הרלב״ד</a></p>
+        <p><a href="https://www.gov.il/he/pages/theory_learning?chapterIndex=2">הכללים לבחינה עיונית ולפטור באתר הרלב״ד</a></p>
+        <p><a href="https://www.gov.il/he/service/apply_for_new_driver_drivers_license">הליך הוצאת רישיון באתר משרד התחבורה</a></p>
+      </section>
+    </div>
+  </main>;
 }
 
 function CarTeoria({ onLicence }) {
@@ -196,7 +225,8 @@ function CarTeoria({ onLicence }) {
           <button type="button" className="il-theory-primary" onClick={() => onLicence('c')}>תרגול למשאית כבדה (<bdi>C</bdi>)</button>{' '}
           <button type="button" className="il-theory-primary" onClick={() => onLicence('ce')}>תרגול לגורר־תומך (<bdi>C+E</bdi>)</button>{' '}
           <button type="button" className="il-theory-primary" onClick={() => onLicence('d')}>תרגול לאוטובוס (<bdi>D</bdi>)</button>{' '}
-          <button type="button" className="il-theory-primary" onClick={() => onLicence('d1')}>תרגול למונית ולאוטובוס זעיר (<bdi>D1</bdi>)</button>
+          <button type="button" className="il-theory-primary" onClick={() => onLicence('d1')}>תרגול למונית ולאוטובוס זעיר (<bdi>D1</bdi>)</button>{' '}
+          <button type="button" className="il-theory-primary" onClick={() => onLicence('a')}>שדרוג לאופנוע כבד (<bdi>A</bdi>)</button>
         </nav>
         <section className="il-theory-modes" aria-label="מצבי תרגול">
           {MODES.map(([id, icon, name, text]) => <button type="button" key={id} onClick={() => go(id)}>
