@@ -20,5 +20,5 @@ export default {
     { q: 'יש תשובות?', a: 'כן. בעמוד 15 יש דף תשובות לכל הדפים, ולשאלות ההבנה מופיעה תשובה אפשרית.' },
     { q: 'איך מורידים כ־PDF?', a: 'לוחצים על "לחוברת המלאה", ובחלון שנפתח בוחרים "שמירה כ־PDF" או מדפיסים ישר.' },
   ],
-  related: [{ label: 'חוברת כתיב', href: '/booklets/spelling' }, { label: 'חוברת חשבון לכיתה ד׳', href: '/booklets/math-grade-4' }, { label: 'חידות לילדים', href: '/riddles' }],
+  related: [{ label: 'חוברת כתיב', href: '/booklets/spelling' }, { label: 'הכתבה לכיתה ד׳', href: '/learn/dictation' }, { label: 'חוברת חשבון לכיתה ד׳', href: '/booklets/math-grade-4' }, { label: 'חידות לילדים', href: '/riddles' }],
 }

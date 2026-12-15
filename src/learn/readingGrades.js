@@ -502,7 +502,7 @@ const BASE_GRADE_PAGES = {
       { q: 'אפשר להדפיס רק קטע אחד ולא את כל החוברת?', a: 'כן. נכנסים לקטע עצמו מהרשימה שבעמוד ומדפיסים אותו עם השאלות שלו. כך אפשר לתת לכל תלמיד או לכל יום קטע אחר, ולשמור את החוברת המלאה לחזרה לפני מבחן.' },
       { q: 'איך מתכוננים למבחן בהבנת הנקרא בכיתה ד׳?', a: 'פותרים קטע אחד או שניים בשבוע, ומקפידים לענות על השאלות הפתוחות במשפט מלא עם ראיה מהקטע. כדאי לתרגל גם קטעי מידע וגם סיפורים, כי במבחנים יש בדרך כלל את שני הסוגים. אחרי הבדיקה עוברים על הטעויות ושואלים: "איפה בקטע הייתה התשובה?"' },
     ],
-    related: [{ label: 'הכנה למבחן מחוננים', href: '/learn/gifted-test' }, { label: 'אתגר לוח הכפל', href: '/learn/times-tables' }, { label: 'הבנת הנקרא כיתה ג׳', href: '/learn/reading/grade-3' }, { label: 'הבנת הנקרא כיתה ה׳', href: '/learn/reading/grade-5' }, { label: 'חשבון לכיתה ד׳', href: '/math/grade-4' }, { label: 'שברים לכיתות ד׳–ה׳', href: '/math/fractions' }, { label: 'הבנת הנקרא באנגלית לכיתה ד׳', href: '/en/reading-comprehension/grade-4' }],
+    related: [{ label: 'הכנה למבחן מחוננים', href: '/learn/gifted-test' }, { label: 'הכתבה לכיתה ד׳', href: '/learn/dictation' }, { label: 'אתגר לוח הכפל', href: '/learn/times-tables' }, { label: 'הבנת הנקרא כיתה ג׳', href: '/learn/reading/grade-3' }, { label: 'הבנת הנקרא כיתה ה׳', href: '/learn/reading/grade-5' }, { label: 'חשבון לכיתה ד׳', href: '/math/grade-4' }, { label: 'שברים לכיתות ד׳–ה׳', href: '/math/fractions' }, { label: 'הבנת הנקרא באנגלית לכיתה ד׳', href: '/en/reading-comprehension/grade-4' }],
   },
   5: {
     seoTitle: 'הבנת הנקרא כיתה ה׳ — 19 קטעים עם שאלות ודף תשובות',

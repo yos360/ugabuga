@@ -12,7 +12,7 @@ import { speak, hasVoice } from '../utils/speak'
 import { usePresentMode } from '../utils/presentMode'
 import { useQrLanding } from '../utils/qrLanding'
 import { qrOffer } from '../data/printMessages'
-import { DICTATION, READING, plainWord } from './learnData'
+import { DICTATION, DICTATION_G4, READING, plainWord } from './learnData'
 import { DICTATION_EN } from './dictationEnglish.js'
 import { GRADED_READING, GRADE_WORDS, READING_GRADE_PAGES } from './readingGrades'
 import { MENU_DOMAINS } from '../data/siteMenu'
@@ -95,14 +95,36 @@ export function LearnHub() {
 }
 
 // ── /learn/dictation ───────────────────────────────
-function DictationPrint({ title, words, name }) {
+function DictationPrint({ title, words, name, sentence }) {
   return <>
     <article className="buga-flow ln-print" dir="rtl"><h2>הכתבה: {title}</h2>
       <div className="meta"><span>שם: {name || '__________________'}</span><span>תאריך: ____________</span><span>הצלחתי: ____ מתוך {words.length}</span></div>
-      <ol className="lines">{words.map((w, i) => <li key={i}>&nbsp;</li>)}</ol></article>
+      <ol className="lines">{words.map((w, i) => <li key={i}>&nbsp;</li>)}</ol>
+      {sentence && <><p className="mt-3"><b>משפט הכתבה:</b></p><div className="write" /><div className="write mb-12" /></>}</article>
     <article className="buga-flow ln-print" dir="rtl"><h2>למבוגר שמקריא — {title}</h2>
       <p>מקריאים כל מילה פעמיים, בקצב רגוע. בסוף בודקים יחד ומסמנים ✓ ליד כל מילה נכונה.</p>
-      <ol className="key">{words.map((w, i) => <li key={i}>{w}</li>)}</ol></article>
+      <ol className="key">{words.map((w, i) => <li key={i}>{w}</li>)}</ol>
+      {sentence && <p className="mt-3"><b>משפט הכתבה:</b> {sentence}</p>}</article>
+  </>
+}
+// Practice sheets for the grade 4 lists (one per spelling mistake), then one answer page for the adult.
+function SpellingSheets({ lists, name }) {
+  return <>
+    {lists.map(d => <article key={d.id} className="buga-flow ln-print" dir="rtl"><h2>דף תרגול: {d.title}</h2>
+      <div className="meta"><span>שם: {name || '__________________'}</span><span>תאריך: ____________</span></div>
+      <p><b>כדאי לזכור:</b> {d.tip}</p>
+      <h3>1. משלימים במילים: {d.bank.join(' / ')}</h3>
+      <ol className="gaps">{d.words.map(w => <li key={w}>{w.replace(d.gap, '___')}</li>)}</ol>
+      <h3>2. ממיינים את המילים לטבלה</h3>
+      <table className="sort"><thead><tr>{d.bank.map(b => <th key={b}>{b}</th>)}</tr></thead><tbody><tr>{d.bank.map(b => <td key={b} />)}</tr></tbody></table>
+      <h3>3. בוחרים שלוש מילים וכותבים משפט עם כל מילה</h3>
+      <div className="write" /><div className="write" /><div className="write" />
+      <h3>4. משפט הכתבה (מבוגר מקריא)</h3>
+      <div className="write" /><div className="write mb-12" /></article>)}
+    <article className="buga-flow ln-print" dir="rtl"><h2>תשובות ומשפטי הכתבה — למבוגר</h2>
+      {lists.map(d => <div key={d.id} className="qs"><h3>{d.title}</h3>
+        <p>{d.bank.map(b => `${b}: ${d.words.filter(w => w.match(d.gap)[0] === b).join(', ')}`).join(' | ')}</p>
+        <p><b>משפט:</b> {d.sentence}</p></div>)}</article>
   </>
 }
 const EN_FAQ = [
@@ -124,8 +146,10 @@ export function Dictation({ lang = 'he' }) {
   const [typed, setTyped] = useState('')
   const [voiceOk, setVoiceOk] = useState(false)
   const [printing, setPrinting] = useState(null)
+  const [sheets, setSheets] = useState(null) // grade 4 lists to print as practice sheets
   const [name, setName] = useState('')
   const inputRef = useRef(null)
+  const toolRef = useRef(null)
   useEffect(() => { hasVoice(VOICE).then(setVoiceOk) }, [VOICE])
   const list = LISTS.find(d => d.id === listId)
   const customWords = custom.split(/[\n,،]+/).map(w => w.trim()).filter(Boolean).slice(0, 30)
@@ -146,12 +170,15 @@ export function Dictation({ lang = 'he' }) {
     { q: 'איך עושים הכתבה בבית?', a: 'בוחרים רשימה, ההורה מקריא כל מילה פעמיים והילד כותב בדף. בסוף פותחים את רשימת המילים ובודקים יחד. אפשר להדפיס דף הכתבה עם שורות ממוספרות ודף תשובות נפרד להורה.' },
     { q: 'הקול במכשיר מבטא מילה לא נכון — מה עושים?', a: 'הקראה קולית משתמשת בקול של המכשיר, ובעברית בלי ניקוד הוא טועה לפעמים בהגייה. לכן מצב "הורה מקריא" הוא ברירת המחדל, ובמצב הקולי תמיד אפשר לבקש מהורה לעזור.' },
     { q: 'אפשר להכניס את המילים מהמחברת?', a: 'כן — בוחרים "רשימה משלי" וכותבים את המילים, כל מילה בשורה או מופרדות בפסיק. עד 30 מילים.' },
+    { q: 'אילו מילים מתאימות להכתבה בכיתה ד׳?', a: 'בוחרים מילים לפי סוג הטעות שחוזרת אצל הילד: ט או ת, כּ או ק, ח או כ, א או ע, ו או וו ואותיות סופיות. בעמוד יש רשימה של 12 מילים לכל סוג טעות, עם משפט הכתבה ודף תרגול להדפסה. עדיף לתרגל סוג אחד בכל שבוע.' },
   ]
   return <Page>
     {en ? <SEO title="הכתבה באנגלית אונליין — מילים לכיתות ג׳–ו׳ עם הקראה ובדיקה" description="הכתבה באנגלית לילדים: 14 רשימות מילים לכיתות ג׳–ו׳ או רשימה משלכם. הקראה באנגלית במכשיר, הקלדה ובדיקה אוטומטית, או דף הכתבה להדפסה עם תשובות." path="/learn/dictation/english" structuredData={faqSchema(EN_FAQ)} />
-      : <SEO title="הכתבה אונליין לילדים — תרגול הכתבה עם בדיקה ודף להדפסה" description="תרגול הכתבה לכיתות א׳–ד׳: רשימות מוכנות (ט/ת, כ/ק, א/ע, ח/כ, אותיות סופיות) או רשימה משלכם. הורה מקריא או הקראה קולית עם בדיקה אוטומטית, ודף הכתבה להדפסה." path="/learn/dictation" structuredData={faqSchema(faq)} />}
+      : <SEO title="הכתבה אונליין לילדים — תרגול הכתבה עם בדיקה ודף להדפסה" description="תרגול הכתבה לכיתות א׳–ד׳: רשימות מוכנות (ט/ת, כ/ק, א/ע, ח/כ, אותיות סופיות) או רשימה משלכם. לכיתה ד׳: מילים, משפט הכתבה ודף תרגול לכל סוג של שגיאת כתיב. הקראה, בדיקה והדפסה." path="/learn/dictation" structuredData={faqSchema(faq)} />}
     <Head emoji={en ? '🇬🇧' : '✍️'} h1={en ? 'הכתבה באנגלית' : 'הכתבה'} sub={en ? 'Dictation — שומעים מילה באנגלית, כותבים, ובסוף בודקים' : 'בוחרים רשימה — ההורה מקריא, הילד כותב, ובסוף בודקים יחד'} crumb={en ? 'הכתבה באנגלית' : 'הכתבה'} />
     <p className="mb-4 text-center">{en ? <Link to="/learn/dictation" className="underline">להכתבה בעברית ←</Link> : <Link to="/learn/dictation/english" className="underline">🇬🇧 חדש: הכתבה באנגלית ←</Link>}</p>
+    {!en && <p className="mb-4 text-center"><a href="#grade-4" className="underline">הכתבה לכיתה ד׳: רשימות לפי סוג הטעות ודפי תרגול ↓</a></p>}
+    <div ref={toolRef} className="scroll-mt-24" />
     {!run && <div className="ln-box space-y-4">
       <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="רשימה">
         {LISTS.map(d => <Chip key={d.id} on={listId === d.id} onClick={() => setListId(d.id)}>{d.title} <small className="opacity-70">· {d.grade}</small></Chip>)}
@@ -160,6 +187,7 @@ export function Dictation({ lang = 'he' }) {
       {listId === 'custom'
         ? <textarea className="ln-ta" value={custom} onChange={e => setCustom(e.target.value)} placeholder={'כותבים את המילים מהמחברת — כל מילה בשורה או עם פסיק'} aria-label="המילים שלי" />
         : <p className="text-center text-lg">{list.words.join(' · ')}</p>}
+      {list?.sentence && <p className="text-center"><b>משפט הכתבה:</b> {list.sentence}</p>}
       <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="איך מקריאים">
         <Chip on={mode === 'parent'} onClick={() => setMode('parent')}>👩 הורה מקריא</Chip>
         <Chip on={mode === 'voice'} onClick={() => setMode('voice')} disabled={!voiceOk} title={voiceOk ? '' : en ? 'אין במכשיר קול באנגלית' : 'אין במכשיר קול בעברית'}>🔊 הקראה קולית והקלדה</Chip>
@@ -192,10 +220,28 @@ export function Dictation({ lang = 'he' }) {
       <div className="flex flex-wrap justify-center gap-3"><button type="button" className="ln-btn go" onClick={start}>🔁 שוב</button><button type="button" className="ln-btn alt" onClick={() => setRun(null)}>רשימה אחרת</button></div>
     </div>}
     {printing && <PrintPreview title={`הכתבה — ${title}`} onClose={() => setPrinting(null)}>
-      <DictationPrint title={title} words={printing} name={name} />
+      <DictationPrint title={title} words={printing} name={name} sentence={list?.sentence} />
+    </PrintPreview>}
+    {sheets && <PrintPreview title={sheets.length > 1 ? 'דפי תרגול כתיב לכיתה ד׳' : `דף תרגול — ${sheets[0].title}`} onClose={() => setSheets(null)}>
+      <SpellingSheets lists={sheets} name={name} />
     </PrintPreview>}
     {!run && <div className="mx-auto mt-3 max-w-xs"><input className="ln-input !text-base" value={name} maxLength={16} onChange={e => setName(e.target.value)} placeholder="שם לדף ההדפסה (לא חובה)" aria-label="שם לדף ההדפסה" /></div>}
-    <div className="mt-12"><SeoBody paragraphs={['הכתבה היא אחת הדרכים הטובות לחזק כתיב: הילד שומע מילה, חושב איך היא נכתבת וכותב אותה בעצמו. הרשימות כאן בנויות לפי הנושאים שמתרגלים בבית הספר — אותיות שנשמעות דומה (ט/ת, כ/ק, א/ע, ח/כ, ס/שׂ, ו/ב) ואותיות סופיות.', 'כל המילים כתובות בכתיב מלא לפי כללי האקדמיה ללשון העברית. אפשר גם להכניס את רשימת המילים מהמחברת ולתרגל בדיוק את מה שהמורה ביקשה.', 'במצב "הורה מקריא" המילה מופיעה בגדול על המסך, וההורה מקריא אותה. במצב הקולי המכשיר מקריא, הילד מקליד, ובסוף מקבלים תוצאה עם התיקונים.']} faq={faq} related={[{ label: 'הבנת הנקרא', href: '/learn/reading' }, { label: 'דפי שורות להדפסה', href: '/printables/lined-paper' }, { label: 'כרטיסיות לימוד', href: '/learn/flashcards' }]} /></div>
+    {!en && !run && <section id="grade-4" className="mt-12 scroll-mt-24" aria-labelledby="grade-4-h">
+      <h2 id="grade-4-h" className="text-center text-3xl">הכתבה לכיתה ד׳ — רשימות מילים לפי סוג הטעות</h2>
+      <p className="my-3 text-center">בודקים איזו טעות חוזרת במחברת, ומתרגלים דווקא אותה. לכל סוג טעות יש 12 מילים, משפט הכתבה ודף תרגול עם תשובות.</p>
+      <div className="mb-5 text-center"><button type="button" className="ln-btn" onClick={() => setSheets(DICTATION_G4)}>🖨️ כל {DICTATION_G4.length} דפי התרגול</button></div>
+      <div className="grid gap-4 sm:grid-cols-2">{DICTATION_G4.map(d => <div key={d.id} className="ln-box space-y-2">
+        <h3 className="text-xl font-black">{d.title}</h3>
+        <p className="text-lg">{d.words.join(' · ')}</p>
+        <p><b>משפט הכתבה:</b> {d.sentence}</p>
+        <p className="text-sm"><b>כדאי לזכור:</b> {d.tip}</p>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className="ln-chip" aria-label={`להכתבה: ${d.title}`} onClick={() => { setListId(d.id); toolRef.current?.scrollIntoView({ behavior: 'smooth' }) }}>✍️ להכתבה</button>
+          <button type="button" className="ln-chip" aria-label={`דף תרגול להדפסה: ${d.title}`} onClick={() => setSheets([d])}>🖨️ דף תרגול</button>
+        </div>
+      </div>)}</div>
+    </section>}
+    <div className="mt-12"><SeoBody paragraphs={['הכתבה היא אחת הדרכים הטובות לחזק כתיב: הילד שומע מילה, חושב איך היא נכתבת וכותב אותה בעצמו. הרשימות כאן בנויות לפי הנושאים שמתרגלים בבית הספר — אותיות שנשמעות דומה (ט/ת, כ/ק, א/ע, ח/כ, ס/שׂ, ו/ב) ואותיות סופיות.', 'כל המילים כתובות בכתיב מלא לפי כללי האקדמיה ללשון העברית. אפשר גם להכניס את רשימת המילים מהמחברת ולתרגל בדיוק את מה שהמורה ביקשה.', 'במצב "הורה מקריא" המילה מופיעה בגדול על המסך, וההורה מקריא אותה. במצב הקולי המכשיר מקריא, הילד מקליד, ובסוף מקבלים תוצאה עם התיקונים.']} faq={faq} related={[{ label: 'הבנת הנקרא', href: '/learn/reading' }, { label: 'חוברת שגיאות כתיב', href: '/booklets/spelling' }, { label: 'דפי שורות להדפסה', href: '/printables/lined-paper' }, { label: 'כרטיסיות לימוד', href: '/learn/flashcards' }]} /></div>
   </Page>
 }
 

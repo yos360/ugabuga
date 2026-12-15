@@ -2,10 +2,11 @@
 # lint, unit tests and the full production build, isolated from live services.
 name: CI
 
+# Push trigger removed 16.12.2026 (Actions budget): the deploy workflow already runs the full build on every push,
+# and lint + tests run locally before each push (CLAUDE.md).
 on:
   pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}

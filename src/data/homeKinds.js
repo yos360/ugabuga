@@ -24,6 +24,7 @@ export const KINDS = {
     doors: ['class', 'print', 'gan', 'play'],
     cardsTitle: 'עוד כלים לשיעור',
     picks: [
+      ['🎒', 'לוח הכיתה', 'טיימר, בוחר שמות, קבוצות ומשחקי כיתה על המקרן', '/classroom/board', 'לכיתה'],
       ['🏃', 'חימום לפני השיעור', '3 דקות של תנועה על המקרן, עם טיימר', '/classroom/warm-up', 'לכיתה'],
       '/live', '/planner', '/tools/team-generator', '/tools/scoreboard', '/tools/bingo-maker', '/tools/experiment-maker', '/tools/nakdan',
       ['🎒', 'כל החומר לפי כיתה', 'חשבון, קריאה ואנגלית לכל כיתה מא׳ עד ח׳', '/classroom/by-grade', 'לכיתה'],

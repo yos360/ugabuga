@@ -24,6 +24,12 @@ All text in Hebrew, right-to-left, mobile first.
   (speeds, distances, alcohol limits, points, ages, new-driver/מלווה rules). A second verification pass on every
   answer; delete anything uncertain.
 
+## 0a. All licence types (owner, 15.12.2026)
+Not only B: every Israeli licence that has a theory test — A2/A1/A (motorcycle), B, C1, C, D (bus/public transport),
+D1, E (trailers), and any other category with its own theory exam (e.g. tractor) — each with its own confirmed format
+and its own question set. Build B first, then the rest. A licence picker on `/teoria`, one page per licence is fine
+(ugabuga has no file limit). Same accuracy, sources and rights rules.
+
 ## 1. Road signs (must be exactly right)
 - ugabuga already has 76 sign SVGs in `public/signs/` with sources in `docs/traffic-signs-sources.md`. Reuse them,
   check each against the official signs table, and add every sign the theory test uses that is missing — drawn by us
@@ -53,7 +59,7 @@ All text in Hebrew, right-to-left, mobile first.
 - `npx vite build`, `npx oxlint` (0 errors) and `node --test tests/*.mjs` must pass. Add
   `tests/teoria-data.test.mjs` (unique ids, 4 unique options, valid answer, explain/source/checked present, every
   sign referenced exists).
-- Target: at least 400 verified questions for licence B, all signs the test uses.
+- Target: at least 400 verified questions for licence B, and a full verified set for every other licence type, all signs the test uses.
 - Write progress in `tools/HANDOFF.md` of thinkabara (same log) with counts written / verified / deleted and the
   rights-check result. Claude reviews, merges and deploys.
 - Free tools only.

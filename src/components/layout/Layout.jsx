@@ -20,6 +20,7 @@ import Navbar from './Navbar'
 import ReturnNavigation from './ReturnNavigation'
 const EnglishLayout = lazy(() => import('../../en/EnglishLayout'))
 import Footer from './Footer'
+import CollageSpotlight, { COLLAGE_PROMO_PATHS } from '../home/CollageSpotlight'
 import ScrollToTop from './ScrollToTop'
 const RecentActivity = lazy(() => import('./RecentActivityWidget'))
 const PrintQrFallback = lazy(() => import('./PrintQrFallback'))
@@ -108,7 +109,7 @@ export default function Layout({ children }) {
       {mounted && <Suspense fallback={null}><NoVoiceNotice /></Suspense>}
       {mounted && !presenting && <MobilePrintBar />}
       {mounted && !presenting && (pathname === '/' || chatWanted) && <Suspense fallback={null}><SiteChatWidget /></Suspense>}
-      <main id="site-content" tabIndex={-1} className="min-h-screen">{!presenting && <ReturnNavigation />}{mounted ? <KidsLockGate>{children}</KidsLockGate> : children}</main>
+      <main id="site-content" tabIndex={-1} className="min-h-screen">{!presenting && <ReturnNavigation />}{mounted ? <KidsLockGate>{children}</KidsLockGate> : children}{mounted && !presenting && COLLAGE_PROMO_PATHS.test(pathname) && <CollageSpotlight compact place={pathname.split('/')[1]} />}</main>
       {!presenting && pathname !== '/' && <Suspense fallback={null}><ToolVideos key={pathname} pathname={pathname} /></Suspense>}
       {mounted && !presenting && feedbackEligible(pathname) && <Suspense fallback={null}><PageFeedback key={pathname} pathname={pathname} /></Suspense>}
       {mounted && !presenting && isUgcPath(pathname) && <ReportContent />}

@@ -31,6 +31,11 @@ jobs:
       - uses: actions/checkout@v4
         if: env.CLOUDFLARE_API_TOKEN != ''
 
+      # IndexNow (moved here 16.12.2026 to save Actions minutes: the separate workflow waited up to an hour per push).
+      - name: Snapshot live sitemap (before deploy)
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: curl -fsS --max-time 30 https://ugabuga.co.il/sitemap-full.xml -o "$RUNNER_TEMP/before.xml" || curl -fsS --max-time 30 https://ugabuga.co.il/sitemap.xml -o "$RUNNER_TEMP/before.xml" || true
+
       - uses: actions/setup-node@v4
         if: env.CLOUDFLARE_API_TOKEN != ''
         with:
@@ -57,3 +62,11 @@ jobs:
       - name: Publish production site
         if: env.CLOUDFLARE_API_TOKEN != ''
         run: npx wrangler@4 pages deploy dist --project-name=ugabuga --branch=main --commit-hash=${{ github.sha }}
+
+      - name: IndexNow: submit new/changed pages
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        continue-on-error: true
+        env:
+          BASELINE_SITEMAP: ${{ runner.temp }}/before.xml
+          NEW_SITEMAP: dist/sitemap-full.xml
+        run: test -s "$BASELINE_SITEMAP" && test -s "$NEW_SITEMAP" && node scripts/indexnow-submit.mjs || echo "skip"
