@@ -41,6 +41,7 @@ const CLOSED_FAMILIES = [
   /^\/emoji\/[^/]+$/,
   /^\/emoji\/for\/[^/]+$/,
   /^\/signs\/[^/]+$/,
+  /^\/teoria\/.+$/,
   /^\/flags\/[^/]+$/,
   /^\/flags\/continents\/[^/]+$/,
   /^\/printables\/coloring\/[^/]+(?:\/[^/]+)?$/,

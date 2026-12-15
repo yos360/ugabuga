@@ -1,0 +1,1043 @@
+{
+  "checked": "2026-12-15",
+  "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf",
+  "caveat": "Official sign table matched individually for the 76 existing primary IDs. Independent redrawing is checked for meaningful colour, symbol and direction, not certified fabrication dimensions. Additional official variants are listed separately; no undocumented artwork is used as a quiz image. The optional yellow-and-white alternate for 149 is not pictured in the referenced official plate and is not included.",
+  "licence": "docs/traffic-signs-sources.md asserts in-repo independently drawn graphics CC0-1.0, echoed in sampled SVGs. This is self-reported provenance, not external certification. Official PDFs used as factual references only; none of their artworks imported.",
+  "inventory": [
+    {
+      "sign": 101,
+      "file": "public/signs/101.svg",
+      "pdfPage": 7,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=7",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 102,
+      "file": "public/signs/102.svg",
+      "pdfPage": 7,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=7",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Official right bend has no arrowhead.",
+      "neutralAlt": "משולש לבן עם מסגרת אדומה וקו שחור עבה המתעקל מן הצד השמאלי התחתון לימין בחלק העליון, ללא ראש חץ."
+    },
+    {
+      "sign": 103,
+      "file": "public/signs/103.svg",
+      "pdfPage": 7,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=7",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Official left bend has no arrowhead.",
+      "neutralAlt": "משולש לבן עם מסגרת אדומה וקו שחור עבה המתעקל מן הצד הימני התחתון לשמאל בחלק העליון, ללא ראש חץ."
+    },
+    {
+      "sign": 104,
+      "file": "public/signs/104.svg",
+      "pdfPage": 7,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=7",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Use solid official-style reverse-curve right then left; remove arrowhead.",
+      "neutralAlt": "משולש לבן עם מסגרת אדומה ובו קו שחור עבה בצורת S זוויתית מעוגלת, מהשמאל התחתון לימין העליון."
+    },
+    {
+      "sign": 105,
+      "file": "public/signs/105.svg",
+      "pdfPage": 7,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=7",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Use solid official-style reverse-curve left then right; remove arrowhead.",
+      "neutralAlt": "משולש לבן עם מסגרת אדומה ובו קו שחור עבה בצורת S זוויתית מעוגלת, מהימין התחתון לשמאל העליון."
+    },
+    {
+      "sign": 106,
+      "file": "public/signs/106.svg",
+      "pdfPage": 7,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=7",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Use official angular switchback rather than sinusoidal arrow.",
+      "neutralAlt": "משולש לבן עם מסגרת אדומה ובו קו שחור שבור בזיגזג, ללא ראש חץ."
+    },
+    {
+      "sign": 107,
+      "file": "public/signs/107.svg",
+      "pdfPage": 7,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=7",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Official black filled chevrons continue to panel edges, not thin outlined arrows on inset white.",
+      "neutralAlt": "לוח מלבני אופקי ובו שיני חץ רחבות בצבעי שחור ולבן הפונות לשמאל ומגיעות לשולי הלוח."
+    },
+    {
+      "sign": 108,
+      "file": "public/signs/108.svg",
+      "pdfPage": 7,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=7",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Official black filled chevrons continue to panel edges, not thin outlined arrows on inset white.",
+      "neutralAlt": "לוח מלבני אופקי ובו שיני חץ רחבות בצבעי שחור ולבן הפונות לימין ומגיעות לשולי הלוח."
+    },
+    {
+      "sign": 109,
+      "file": "public/signs/109.svg",
+      "pdfPage": 8,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=8",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 110,
+      "file": "public/signs/110.svg",
+      "pdfPage": 8,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=8",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 111,
+      "file": "public/signs/111.svg",
+      "pdfPage": 8,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=8",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 112,
+      "file": "public/signs/112.svg",
+      "pdfPage": 8,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=8",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Separate left- and right-side sign images; use correct descending slope toward roadway, not joined panel.",
+      "neutralAlt": "לוח מלבני צר ואנכי עם פסים שחורים ולבנים אלכסוניים היורדים משמאל לימין."
+    },
+    {
+      "sign": 113,
+      "file": "public/signs/113.svg",
+      "pdfPage": 8,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=8",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Invert end stripe colors and remove enclosing black outline.",
+      "neutralAlt": "לוח אופקי ארוך ונמוך, מחולק לפסים אנכיים שחורים ולבנים לסירוגין, עם פס לבן בכל קצה."
+    },
+    {
+      "sign": 114,
+      "file": "public/signs/114.svg",
+      "pdfPage": 8,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=8",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Use diagonal X, not upright +.",
+      "neutralAlt": "תמרור אזהרה משולש עם מסגרת אדומה ובמרכזו איקס שחור אלכסוני."
+    },
+    {
+      "sign": 115,
+      "file": "public/signs/115.svg",
+      "pdfPage": 8,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=8",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 116,
+      "file": "public/signs/116.svg",
+      "pdfPage": 8,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=8",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 117,
+      "file": "public/signs/117.svg",
+      "pdfPage": 9,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=9",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 118,
+      "file": "public/signs/118.svg",
+      "pdfPage": 9,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=9",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Match black field and white chevrons/white central diamond in official panel.",
+      "neutralAlt": "מלבן שחור אופקי, ובו שני שברונים לבנים הפונים החוצה ומעוין לבן במרכז."
+    },
+    {
+      "sign": 119,
+      "file": "public/signs/119.svg",
+      "pdfPage": 9,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=9",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Right-hand branch first (lower when reading from approach), then left; existing 119 and 120 are reversed.",
+      "neutralAlt": "משולש אזהרה עם קו אנכי שחור, זרוע קצרה לימין בחלק התחתון וזרוע קצרה לשמאל בחלק העליון. מימין תחילה, ומשמאל בהמשך."
+    },
+    {
+      "sign": 120,
+      "file": "public/signs/120.svg",
+      "pdfPage": 9,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=9",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Left-hand branch first (lower), then right; existing 119 and 120 are reversed.",
+      "neutralAlt": "משולש אזהרה עם קו אנכי שחור, זרוע קצרה לשמאל בחלק התחתון וזרוע קצרה לימין בחלק העליון. משמאל תחילה, ומימין בהמשך."
+    },
+    {
+      "sign": 121,
+      "file": "public/signs/121.svg",
+      "pdfPage": 9,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=9",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Use three solid counterclockwise arrows with correctly distinct gaps.",
+      "neutralAlt": "משולש לבן עם מסגרת אדומה ובו שלושה חצים שחורים מעוגלים המונחים במעגל נגד כיוון השעון."
+    },
+    {
+      "sign": 122,
+      "file": "public/signs/122.svg",
+      "pdfPage": 9,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=9",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Official shows three unboxed coloured circles; remove black housing.",
+      "neutralAlt": "משולש לבן עם מסגרת אדומה ובו שלושה עיגולים ללא תיבה: אדום מעל צהוב מעל ירוק."
+    },
+    {
+      "sign": 123,
+      "file": "public/signs/123.svg",
+      "pdfPage": 9,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=9",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Official diagram has thick through stroke and diagonal approach from right; no upward arrowhead.",
+      "neutralAlt": "משולש לבן עם מסגרת אדומה ובו גזע שחור אנכי רחב וזרוע שחורה אלכסונית היורדת לימין, ללא ראש חץ."
+    },
+    {
+      "sign": 124,
+      "file": "public/signs/124.svg",
+      "pdfPage": 9,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=9",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Official diagram has thick through stroke and diagonal approach from left; no upward arrowhead.",
+      "neutralAlt": "משולש לבן עם מסגרת אדומה ובו גזע שחור אנכי רחב וזרוע שחורה אלכסונית היורדת לשמאל, ללא ראש חץ."
+    },
+    {
+      "sign": 125,
+      "file": "public/signs/125.svg",
+      "pdfPage": 10,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=10",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Redraw official large merged wedge and vertical lane, not arrow plus hairline branch.",
+      "neutralAlt": "משולש אזהרה עם זרוע שחורה עבה המשתלבת מימין כלפי מעלה וזרוע שחורה צרה ואנכית משמאל. רווח לבן משולש מפריד ביניהן בתחתית."
+    },
+    {
+      "sign": 126,
+      "file": "public/signs/126.svg",
+      "pdfPage": 10,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=10",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Congruent mirror of correct 125, not duplicate of 123.",
+      "neutralAlt": "משולש אזהרה עם זרוע שחורה עבה המשתלבת משמאל כלפי מעלה וזרוע שחורה צרה ואנכית מימין. רווח לבן משולש מפריד ביניהן בתחתית."
+    },
+    {
+      "sign": 127,
+      "file": "public/signs/127.svg",
+      "pdfPage": 10,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=10",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Use three oblique rear-view cars in the official sequence, not two front-view silhouettes; digital variant missing.",
+      "neutralAlt": "משולש לבן עם מסגרת אדומה ובו שלוש מכוניות שחורות מדורגות באלכסון מן השמאל התחתון אל הימין העליון."
+    },
+    {
+      "sign": 128,
+      "file": "public/signs/128.svg",
+      "pdfPage": 10,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=10",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Without 629; combined variant added",
+      "originalAuditNote": "Retain accurate light-rail silhouette and add distinct bidirectional 629 supplemental combination.",
+      "neutralAlt": null
+    },
+    {
+      "sign": 129,
+      "file": "public/signs/129.svg",
+      "pdfPage": 10,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=10",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Without 629; combined variant added",
+      "originalAuditNote": "Correct the steam locomotive silhouette (cab, funnel, steam) vs. delivery-truck rendering; add 629 combination.",
+      "neutralAlt": null
+    },
+    {
+      "sign": 130,
+      "file": "public/signs/130.svg",
+      "pdfPage": 11,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=11",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Right shoulder rendition; left shoulder mirrored in separate file",
+      "originalAuditNote": "Represent both left and right mirror pole variants (three stripes).",
+      "neutralAlt": null
+    },
+    {
+      "sign": 131,
+      "file": "public/signs/131.svg",
+      "pdfPage": 11,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=11",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Right shoulder rendition; left shoulder mirrored in separate file",
+      "originalAuditNote": "Represent both left and right mirror pole variants (two stripes).",
+      "neutralAlt": null
+    },
+    {
+      "sign": 132,
+      "file": "public/signs/132.svg",
+      "pdfPage": 11,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=11",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Right shoulder rendition; left shoulder mirrored in separate file",
+      "originalAuditNote": "Represent both left and right mirror pole variants (one stripe).",
+      "neutralAlt": null
+    },
+    {
+      "sign": 133,
+      "file": "public/signs/133.svg",
+      "pdfPage": 11,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=11",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Add fine mapping/indents on ends instead of two rectangles crossing.",
+      "neutralAlt": null
+    },
+    {
+      "sign": 134,
+      "file": "public/signs/134.svg",
+      "pdfPage": 11,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=11",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Match the linked crossing/half-cross lower component, not two separate crosses.",
+      "neutralAlt": null
+    },
+    {
+      "sign": 135,
+      "file": "public/signs/135.svg",
+      "pdfPage": 11,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=11",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 136,
+      "file": "public/signs/136.svg",
+      "pdfPage": 11,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=11",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Replace walking/crosswalk figures with adult and child standing together.",
+      "neutralAlt": null
+    },
+    {
+      "sign": 137,
+      "file": "public/signs/137.svg",
+      "pdfPage": 12,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=12",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 138,
+      "file": "public/signs/138.svg",
+      "pdfPage": 12,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=12",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Redraw tunnel portal and its black/white inside/outside geometry.",
+      "neutralAlt": "משולש לבן עם מסגרת אדומה ובו פתח קשתי שחור, מוקף בקשת דקה ובתחתיתו פתח לבן קטן."
+    },
+    {
+      "sign": 139,
+      "file": "public/signs/139.svg",
+      "pdfPage": 12,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=12",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Mandatory fix: solid black octagon, no red STOP hand or frame.",
+      "neutralAlt": "משולש אזהרה בעל מסגרת אדומה ובתוכו מתומן שחור מלא. המתומן מזהיר על תמרור עצור בהמשך הדרך."
+    },
+    {
+      "sign": 140,
+      "file": "public/signs/140.svg",
+      "pdfPage": 12,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=12",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 141,
+      "file": "public/signs/141.svg",
+      "pdfPage": 12,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=12",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Match leaning/angled car and sloping twin skid traces.",
+      "neutralAlt": "משולש לבן עם מסגרת אדומה ובו מכונית כהה מוטה קלות לימין, ומתחתיה שני סימני צמיגים גליים שחורים."
+    },
+    {
+      "sign": 142,
+      "file": "public/signs/142.svg",
+      "pdfPage": 12,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=12",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 143,
+      "file": "public/signs/143.svg",
+      "pdfPage": 12,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=12",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 144,
+      "file": "public/signs/144.svg",
+      "pdfPage": 13,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=13",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 145,
+      "file": "public/signs/145.svg",
+      "pdfPage": 13,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=13",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 146,
+      "file": "public/signs/146.svg",
+      "pdfPage": 13,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=13",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Wild-animal variant; camel separate",
+      "originalAuditNote": "Use official animal silhouettes and direction (wild animal facing left; also separate camel variant).",
+      "neutralAlt": null
+    },
+    {
+      "sign": 147,
+      "file": "public/signs/147.svg",
+      "pdfPage": 13,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=13",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Use official open-cab crossing work-vehicle/tractor facing left; local graphic faces right.",
+      "neutralAlt": "משולש לבן עם מסגרת אדומה ובו כלי עבודה שחור בפרופיל הפונה לשמאל, עם גלגל קדמי קטן, גלגל אחורי גדול ונהג גלוי."
+    },
+    {
+      "sign": 148,
+      "file": "public/signs/148.svg",
+      "pdfPage": 13,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=13",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Right road edge version separate",
+      "originalAuditNote": "Create individual shoulder-marker variants: two round reflectors for left; one rectangular reflector for right, with inward-pointing diagonal black area.",
+      "neutralAlt": null
+    },
+    {
+      "sign": 149,
+      "file": "public/signs/149.svg",
+      "pdfPage": 13,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=13",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "The legal row also allows yellow and white; physical color variant not rendered (official plate only illustrates black/white).",
+      "originalAuditNote": "Represent official black/white cylinder; check grey white-band fill and official optional yellow/white version.",
+      "neutralAlt": null
+    },
+    {
+      "sign": 150,
+      "file": "public/signs/150.svg",
+      "pdfPage": 14,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=14",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 151,
+      "file": "public/signs/151.svg",
+      "pdfPage": 14,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=14",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Black electronic backdrop version is 151p",
+      "originalAuditNote": "Official tilted-car scene must replace local upside-down cart-like scene; add black-background variant.",
+      "neutralAlt": null
+    },
+    {
+      "sign": 152,
+      "file": "public/signs/152.svg",
+      "pdfPage": 14,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=14",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Opposite side version separate",
+      "originalAuditNote": "Stripes on windsock are black/white, not red/white; supply both wind directions.",
+      "neutralAlt": null
+    },
+    {
+      "sign": 153,
+      "file": "public/signs/153.svg",
+      "pdfPage": 14,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=14",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 203,
+      "file": "public/signs/203.svg",
+      "pdfPage": 16,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=16",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 204,
+      "file": "public/signs/204.svg",
+      "pdfPage": 17,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=17",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 205,
+      "file": "public/signs/205.svg",
+      "pdfPage": 17,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=17",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 213,
+      "file": "public/signs/213.svg",
+      "pdfPage": 19,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=19",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 214,
+      "file": "public/signs/214.svg",
+      "pdfPage": 20,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=20",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 215,
+      "file": "public/signs/215.svg",
+      "pdfPage": 20,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=20",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 226,
+      "file": "public/signs/226.svg",
+      "pdfPage": 21,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=21",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Official inside blue circle is adult+child standing together; not the walking crossing pictogram.",
+      "neutralAlt": null
+    },
+    {
+      "sign": 227,
+      "file": "public/signs/227.svg",
+      "pdfPage": 21,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=21",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 301,
+      "file": "public/signs/301.svg",
+      "pdfPage": 25,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=25",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 302,
+      "file": "public/signs/302.svg",
+      "pdfPage": 25,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=25",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 303,
+      "file": "public/signs/303.svg",
+      "pdfPage": 25,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=25",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Official has three CCW arrows near perimeter; local arrows CCW but noticeably disconnected/irregular shape.",
+      "neutralAlt": null
+    },
+    {
+      "sign": 306,
+      "file": "public/signs/306.svg",
+      "pdfPage": 26,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=26",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Human/crossing geometry should align with official silhouette; local body and leg arrangement stylized.",
+      "neutralAlt": null
+    },
+    {
+      "sign": 307,
+      "file": "public/signs/307.svg",
+      "pdfPage": 26,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=26",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 308,
+      "file": "public/signs/308.svg",
+      "pdfPage": 26,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=26",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 401,
+      "file": "public/signs/401.svg",
+      "pdfPage": 28,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=28",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 402,
+      "file": "public/signs/402.svg",
+      "pdfPage": 28,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=28",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 412,
+      "file": "public/signs/412.svg",
+      "pdfPage": 29,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=29",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 413,
+      "file": "public/signs/413.svg",
+      "pdfPage": 30,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=30",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Official red ring has adult and child standing together; not walking crosswalk graphic.",
+      "neutralAlt": null
+    },
+    {
+      "sign": 426,
+      "file": "public/signs/426.svg",
+      "pdfPage": 32,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=32",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 432,
+      "file": "public/signs/432.svg",
+      "pdfPage": 33,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=33",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 433,
+      "file": "public/signs/433.svg",
+      "pdfPage": 33,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=33",
+      "meaning": "official_row_checked",
+      "art": "verified_original_redraw",
+      "note": "Original redrawn geometry reviewed against official row.",
+      "originalAuditNote": "Must be a single diagonal red stripe crossed by two parallel fine white stripes (same slant), not a red X.",
+      "neutralAlt": "עיגול כחול עם מסגרת אדומה וקו אדום יחיד מאלכסון שמאל עליון לימין תחתון, תחום בשני קווים לבנים צרים. אסור לעצור או לחנות."
+    },
+    {
+      "sign": 618,
+      "file": "public/signs/618.svg",
+      "pdfPage": 50,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=50",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 623,
+      "file": "public/signs/623.svg",
+      "pdfPage": 51,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=51",
+      "meaning": "official_row_checked",
+      "art": "visually_matches_core_features",
+      "note": "Independent rendering; same core shape, fill, symbol, and facing. No pixel/engineering-size certification."
+    },
+    {
+      "sign": 216,
+      "file": "public/signs/216.svg",
+      "pdfPage": 20,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=20",
+      "art": "verified_original_redraw",
+      "meaning": "official_row_checked",
+      "isNew": true,
+      "neutralAlt": "מלבן כחול עם ציור לבן של כביש כפול וגשר",
+      "note": "New independently drawn quiz asset. כניסה לדרך מהירה. אין כניסה להולכי רגל, לרוכבי אופניים, לעגלות יד, לבעלי חיים ולרכב שאינו מסוגל או אינו מורשה להגיע למהירות הסף שנקבעה."
+    },
+    {
+      "sign": 217,
+      "file": "public/signs/217.svg",
+      "pdfPage": 20,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=20",
+      "art": "verified_original_redraw",
+      "meaning": "official_row_checked",
+      "isNew": true,
+      "neutralAlt": "מלבן כחול עם כביש כפול וגשר בלבן וקו שחור אלכסוני",
+      "note": "New independently drawn quiz asset. סוף הדרך המהירה."
+    },
+    {
+      "sign": 228,
+      "file": "public/signs/228.svg",
+      "pdfPage": 22,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=22",
+      "art": "verified_original_redraw",
+      "meaning": "official_row_checked",
+      "isNew": true,
+      "neutralAlt": "עיגול כחול ובו שתי דמויות אדם מעל אופניים, בלבן",
+      "note": "New independently drawn quiz asset. שביל משותף להולכי רגל ולאופניים."
+    },
+    {
+      "sign": 229,
+      "file": "public/signs/229.svg",
+      "pdfPage": 22,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=22",
+      "art": "verified_original_redraw",
+      "meaning": "official_row_checked",
+      "isNew": true,
+      "neutralAlt": "עיגול כחול: אופניים משמאל, שתי דמויות מימין וקו מפריד לבן מקווקו",
+      "note": "New independently drawn quiz asset. שבילים נפרדים: הצד המצוין להולכי רגל בלבד והצד האחר לאופניים בלבד."
+    },
+    {
+      "sign": 309,
+      "file": "public/signs/309.svg",
+      "pdfPage": 26,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=26",
+      "art": "verified_original_redraw",
+      "meaning": "official_row_checked",
+      "isNew": true,
+      "neutralAlt": "מעוין צהוב בתוך מסגרת לבנה וקו מתאר שחור",
+      "note": "New independently drawn quiz asset. לך זכות קדימה בדרך."
+    },
+    {
+      "sign": 310,
+      "file": "public/signs/310.svg",
+      "pdfPage": 26,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=26",
+      "art": "verified_original_redraw",
+      "meaning": "official_row_checked",
+      "isNew": true,
+      "neutralAlt": "מעוין צהוב עם מסגרת לבנה ואלכסון שחור",
+      "note": "New independently drawn quiz asset. סוף הדרך שבה ניתנה לך זכות קדימה."
+    },
+    {
+      "sign": 404,
+      "file": "public/signs/404.svg",
+      "pdfPage": 28,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=28",
+      "art": "verified_original_redraw",
+      "meaning": "official_row_checked",
+      "isNew": true,
+      "neutralAlt": "מחסום אופקי מלבני, עם חמישה מקטעים מתחלפים באדום ובלבן",
+      "note": "New independently drawn quiz asset. מחסום לפני מפגש מסילת ברזל. אם המחסום יורד, עולה או אופקי, עוצרים לפניו ולא ממשיכים כל עוד הוא במצב זה."
+    },
+    {
+      "sign": 405,
+      "file": "public/signs/405.svg",
+      "pdfPage": 28,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=28",
+      "art": "verified_original_redraw",
+      "meaning": "official_row_checked",
+      "isNew": true,
+      "neutralAlt": "עיגול לבן עם שוליים אדומים, מכונית שחורה מעל אופנוע שחור",
+      "note": "New independently drawn quiz asset. אסורה הכניסה לכל רכב מנועי."
+    },
+    {
+      "sign": 416,
+      "file": "public/signs/416.svg",
+      "pdfPage": 30,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=30",
+      "art": "verified_original_redraw",
+      "meaning": "official_row_checked",
+      "isNew": true,
+      "neutralAlt": "עיגול עם שוליים אדומים, 4.6 במרכז ושני משולשים שחורים מעליו ומתחתיו",
+      "note": "New independently drawn quiz asset. אסורה כניסת רכב שגובהו, כולל מטענו, עולה על הגובה במטרים הרשום בתמרור."
+    },
+    {
+      "sign": 417,
+      "file": "public/signs/417.svg",
+      "pdfPage": 30,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=30",
+      "art": "verified_original_redraw",
+      "meaning": "official_row_checked",
+      "isNew": true,
+      "neutralAlt": "עיגול עם שוליים אדומים, 2.1 במרכז ושני משולשים שחורים משני צדדיו",
+      "note": "New independently drawn quiz asset. אסורה כניסת רכב שרוחבו, כולל מטענו, עולה על הרוחב במטרים הרשום בתמרור."
+    },
+    {
+      "sign": 420,
+      "file": "public/signs/420.svg",
+      "pdfPage": 31,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=31",
+      "art": "verified_original_redraw",
+      "meaning": "official_row_checked",
+      "isNew": true,
+      "neutralAlt": "עיגול לבן המוקף באדום, עם מכונית אדומה משמאל ומכונית שחורה מימין",
+      "note": "New independently drawn quiz asset. אסור לעקוף או לעבור על פני רכב מנועי בעל יותר משני גלגלים הנוסע באותו כיוון."
+    },
+    {
+      "sign": 421,
+      "file": "public/signs/421.svg",
+      "pdfPage": 31,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=31",
+      "art": "verified_original_redraw",
+      "meaning": "official_row_checked",
+      "isNew": true,
+      "neutralAlt": "עיגול לבן דק עם שתי מכוניות שחורות וקו שחור אלכסוני",
+      "note": "New independently drawn quiz asset. סוף קטע הדרך שעליו חל איסור העקיפה."
+    },
+    {
+      "sign": 427,
+      "file": "public/signs/427.svg",
+      "pdfPage": 32,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=32",
+      "art": "verified_original_redraw",
+      "meaning": "official_row_checked",
+      "isNew": true,
+      "neutralAlt": "עיגול לבן דק עם המספר 40 וקו שחור אלכסוני",
+      "note": "New independently drawn quiz asset. סוף קטע המהירות המיוחדת."
+    },
+    {
+      "sign": 428,
+      "file": "public/signs/428.svg",
+      "pdfPage": 33,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=33",
+      "art": "verified_original_redraw",
+      "meaning": "official_row_checked",
+      "isNew": true,
+      "neutralAlt": "עיגול עם שוליים אדומים, חץ שחור מכופף לימין וקו אדום אלכסוני",
+      "note": "New independently drawn quiz asset. פנייה ימינה בפנייה הקרובה אסורה, לרבות פניית פרסה ימינה."
+    },
+    {
+      "sign": 429,
+      "file": "public/signs/429.svg",
+      "pdfPage": 33,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=33",
+      "art": "verified_original_redraw",
+      "meaning": "official_row_checked",
+      "isNew": true,
+      "neutralAlt": "עיגול עם שוליים אדומים, חץ שחור מכופף לשמאל וקו אדום אלכסוני",
+      "note": "New independently drawn quiz asset. פנייה שמאלה בפנייה הקרובה אסורה, לרבות פניית פרסה שמאלה."
+    },
+    {
+      "sign": 430,
+      "file": "public/signs/430.svg",
+      "pdfPage": 33,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=33",
+      "art": "verified_original_redraw",
+      "meaning": "official_row_checked",
+      "isNew": true,
+      "neutralAlt": "עיגול עם שוליים אדומים וחץ שחור בצורת קשת שחוזר למטה בצד ימין, עם קו אדום אלכסוני",
+      "note": "New independently drawn quiz asset. פניית פרסה לימין בפנייה הקרובה אסורה."
+    },
+    {
+      "sign": 431,
+      "file": "public/signs/431.svg",
+      "pdfPage": 33,
+      "source": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9D_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=33",
+      "art": "verified_original_redraw",
+      "meaning": "official_row_checked",
+      "isNew": true,
+      "neutralAlt": "עיגול עם שוליים אדומים וחץ שחור בצורת קשת שחוזר למטה בצד שמאל, עם קו אדום אלכסוני",
+      "note": "New independently drawn quiz asset. פניית פרסה לשמאל בפנייה הקרובה אסורה."
+    }
+  ],
+  "variants": [
+    {
+      "id": "112-right",
+      "file": "112-right.svg",
+      "sign": "112",
+      "pdfPage": 8,
+      "printedPage": 8,
+      "officialSource": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=8",
+      "alt": "לוח מלבני צר ואנכי עם פסים שחורים ולבנים אלכסוניים היורדים מימין לשמאל.",
+      "note": "Right-side version (stripes descend to the left).",
+      "checked": "2026-12-15",
+      "review": "Official visual shape, direction, contrasting colors and layout checked; original vector; not an engineering or colorimetric specification."
+    },
+    {
+      "id": "127-digital",
+      "file": "127-digital.svg",
+      "sign": "127פ",
+      "pdfPage": 10,
+      "printedPage": 10,
+      "officialSource": "https://www.gov.il/BlobFolder/policy/tamrurim_7924_01_18/he/1694327856_%D7%9C%D7%95%D7%AA_%D7%9E%D7%A9%D7%95%D7%9C%D7%91_0922.pdf#page=10",
+      "alt": "לוח שחור שעליו משולש אדום ובתוכו שלוש מכוניות בהירות מדורגות באלכסון מן השמאל התחתון אל הימין העליון.",
+      "note": "Official 127פ visual variant, black board; not the white 127.",
+      "checked": "2026-12-15",
+      "review": "Official visual shape, direction, contrasting colors and layout checked; original vector; not an engineering or colorimetric specification."
+    },
+    {
+      "id": "128-629",
+      "pdfPage": 10,
+      "description": "Light rail crossing with two-way rail supplement",
+      "variantNote": "Independent combined teaching rendition; not engineering sign dimensions"
+    },
+    {
+      "id": "129-629",
+      "pdfPage": 10,
+      "description": "Railway level crossing with two-way rail supplement",
+      "variantNote": "Independent combined teaching rendition; not engineering sign dimensions"
+    },
+    {
+      "id": "130-left",
+      "pdfPage": 11,
+      "description": "Advance railway marker, 3 bars on left shoulder",
+      "variantNote": ""
+    },
+    {
+      "id": "131-left",
+      "pdfPage": 11,
+      "description": "Advance railway marker, 2 bars on left shoulder",
+      "variantNote": ""
+    },
+    {
+      "id": "132-left",
+      "pdfPage": 11,
+      "description": "Advance railway marker, 1 bars on left shoulder",
+      "variantNote": ""
+    },
+    {
+      "id": "146-camel",
+      "pdfPage": 13,
+      "description": "Animal crossing warning, camel",
+      "variantNote": ""
+    },
+    {
+      "id": "148-right",
+      "pdfPage": 13,
+      "description": "Right road edge reflector with one rectangle",
+      "variantNote": ""
+    },
+    {
+      "id": "151p",
+      "pdfPage": 14,
+      "description": "Crash ahead, electronic sign",
+      "variantNote": ""
+    },
+    {
+      "id": "152-mirror",
+      "pdfPage": 14,
+      "description": "Side-wind warning, opposite wind direction",
+      "variantNote": ""
+    }
+  ]
+}

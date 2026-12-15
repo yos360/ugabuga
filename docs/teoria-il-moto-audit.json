@@ -1,0 +1,211 @@
+{
+  "counts": {
+    "n": 84,
+    "unique": 84,
+    "distractorDuplicates": 0,
+    "answerPos": [
+      21,
+      21,
+      21,
+      21
+    ],
+    "longest": 22,
+    "shortest": 30,
+    "kind": {
+      "safe-riding": 67,
+      "law": 15,
+      "administrative": 2
+    }
+  },
+  "date": "2026-12-16 (Asia/Jerusalem)",
+  "scope": "Original Hebrew motorcycle-focused supplementary questions for A2/A1, not an official question bank or a stand-alone mandatory exam. On first and second pass the answer was checked against the cited official paragraphs; recommendations adapted to new scenarios remain safe-riding, not legal obligations. Source.recheck identifies the second official reference consulted; it provides context, while exact detailed advice generally comes from source.url, reviewed again in place. A few sources (including the old education PDF) use superseded numbering in some places; contemporary RALBAD helmet page and official advice were used to check the factual rules. No official question bank or art opened, used or copied. No code changes, data collection or production action.",
+  "exam": "RALBAD says the motorcycle theory uses the same format as B: 30 multiple-choice/26 pass, 40 minutes, with no fresh theory required for a B holder or someone who already passed the relevant theory; do not make an entire official replica from 84 moto-only supplemental cards. Full A is not a mandatory stand-alone theory exam for A1 upgraders; official Ministry class table lists exemption. The special 3-year-B streamlined A2 practical route is a distinct rule and is not applied as a threshold for generic A1 theoretical exemption.",
+  "countsByGroup": {
+    "V": {
+      "section": "שדה ראייה ומיקום בנתיב",
+      "primary": "https://ask.ralbad.org.il/how-to-keep-a-safe-field-of-vision-while-riding/",
+      "second": "https://ask.ralbad.org.il/how-to-avoid-risky-situations-when-riding-a-motorcycle/"
+    },
+    "M": {
+      "section": "כיוון מראות בתנוחת רכיבה",
+      "primary": "https://ask.ralbad.org.il/how-to-adjust-motorcycle-mirrors-correctly/",
+      "second": "https://ask.ralbad.org.il/how-to-keep-a-safe-field-of-vision-while-riding/"
+    },
+    "H": {
+      "section": "שטחים מתים סביב רכב כבד",
+      "primary": "https://ask.ralbad.org.il/how-to-ride-next-to-a-heavy-vehicle/",
+      "second": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "R": {
+      "section": "רכיבה בגשם וברטיבות",
+      "primary": "https://ask.ralbad.org.il/how-to-improve-visibility-when-riding-a-motorcycle-in-the-rain/",
+      "second": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "N": {
+      "section": "רכיבה בחושך וסנוור",
+      "primary": "https://ask.ralbad.org.il/how-to-ride-a-motorcycle-in-the-dark/",
+      "second": "https://ask.ralbad.org.il/how-to-choose-the-right-riding-speed/"
+    },
+    "F": {
+      "section": "ראות ומרחק בערפל",
+      "primary": "https://ask.ralbad.org.il/how-to-ride-a-motorcycle-in-fog/",
+      "second": "https://ask.ralbad.org.il/how-to-choose-the-right-riding-speed/"
+    },
+    "S": {
+      "section": "מהירות המותאמת לתנאים",
+      "primary": "https://ask.ralbad.org.il/how-to-choose-the-right-riding-speed/",
+      "second": "https://ask.ralbad.org.il/how-to-avoid-risky-situations-when-riding-a-motorcycle/"
+    },
+    "D": {
+      "section": "תפיסת סיכון ברכיבה",
+      "primary": "https://ask.ralbad.org.il/how-to-avoid-risky-situations-when-riding-a-motorcycle/",
+      "second": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "P": {
+      "section": "תדרוך נוסע, עלייה וירידה, איזון ומיגון",
+      "primary": "https://ask.ralbad.org.il/how-to-carry-a-passenger-safely-on-a-motorcycle/",
+      "second": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "PL": {
+      "section": "תקנות התעבורה 119(ב1), 120",
+      "primary": "https://ask.ralbad.org.il/how-to-carry-a-passenger-safely-on-a-motorcycle/",
+      "second": "https://meyda.education.gov.il/files/Curriculum/high-school/download/traffic-s07-two-wheeled.pdf#page=33"
+    },
+    "L": {
+      "section": "תקנה 119(ג), קסדת מגן",
+      "primary": "https://www.gov.il/he/pages/helmet_regulations",
+      "second": "https://www.gov.il/he/pages/helmet_and_protection"
+    },
+    "G": {
+      "section": "התאמת ציוד מגן",
+      "primary": "https://ask.ralbad.org.il/how-to-choose-motorcycle-protective-gear/",
+      "second": "https://www.gov.il/he/pages/helmet_and_protection"
+    },
+    "A": {
+      "section": "מערכות ABS, CBS, TCS ו-EBA",
+      "primary": "https://ask.ralbad.org.il/what-automatic-systems-exist-on-motorcycles/",
+      "second": "https://ask.ralbad.org.il/what-safety-systems-exist-for-motorcycles/"
+    },
+    "T": {
+      "section": "תקנה 121, הובלת חפצים",
+      "primary": "https://ask.ralbad.org.il/can-a-motorcycle-carry-cargo/",
+      "second": "https://meyda.education.gov.il/files/Curriculum/high-school/download/traffic-s07-two-wheeled.pdf#page=33"
+    },
+    "U": {
+      "section": "איזון ועיגון מטען",
+      "primary": "https://ask.ralbad.org.il/can-a-motorcycle-carry-cargo/",
+      "second": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "B": {
+      "section": "תמרור 501, הרשאה לנת״צ",
+      "primary": "https://ask.ralbad.org.il/can-motorcycles-use-public-transport-lanes/",
+      "second": "https://www.gov.il/he/pages/tamrurim_7924_01_18"
+    },
+    "K": {
+      "section": "מבחן עיוני ופטור לבעל רישיון B",
+      "primary": "https://ask.ralbad.org.il/what-is-the-motorcycle-theory-test-and-what-is-needed-to-learn-to-ride/",
+      "second": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=6"
+    },
+    "K2": {
+      "section": "דרגה A ומסלול שדרוג מרישיון A1",
+      "primary": "https://data.gov.il/he/datasets/ministry_of_transport/driving_license_ranks/c680ada6-9af1-47ab-9acf-d6585df6ad47",
+      "second": "https://www.gov.il/blobFolder/service/driving_license_renewal/he/RISHUY_rank_license.pdf#page=1"
+    },
+    "Q": {
+      "section": "תקנה 122, נסיעה לצדו של רכב אחר",
+      "primary": "https://ask.ralbad.org.il/can-motorcycles-use-public-transport-lanes/",
+      "second": "https://meyda.education.gov.il/files/Curriculum/high-school/download/traffic-s07-two-wheeled.pdf#page=33"
+    }
+  },
+  "chunks": [
+    "/agent_notes/teoria-il-moto-a2-a1-1.json",
+    "/agent_notes/teoria-il-moto-a2-a1-2.json",
+    "/agent_notes/teoria-il-moto-a2-a1-3.json"
+  ],
+  "recheckedIds": [
+    "il-a-moto-001",
+    "il-a-moto-002",
+    "il-a-moto-003",
+    "il-a-moto-004",
+    "il-a-moto-005",
+    "il-a-moto-006",
+    "il-a-moto-007",
+    "il-a-moto-008",
+    "il-a-moto-009",
+    "il-a-moto-010",
+    "il-a-moto-011",
+    "il-a-moto-012",
+    "il-a-moto-013",
+    "il-a-moto-014",
+    "il-a-moto-015",
+    "il-a-moto-016",
+    "il-a-moto-017",
+    "il-a-moto-018",
+    "il-a-moto-019",
+    "il-a-moto-020",
+    "il-a-moto-021",
+    "il-a-moto-022",
+    "il-a-moto-023",
+    "il-a-moto-024",
+    "il-a-moto-025",
+    "il-a-moto-026",
+    "il-a-moto-027",
+    "il-a-moto-028",
+    "il-a-moto-029",
+    "il-a-moto-030",
+    "il-a-moto-031",
+    "il-a-moto-032",
+    "il-a-moto-033",
+    "il-a-moto-034",
+    "il-a-moto-035",
+    "il-a-moto-036",
+    "il-a-moto-037",
+    "il-a-moto-038",
+    "il-a-moto-039",
+    "il-a-moto-040",
+    "il-a-moto-041",
+    "il-a-moto-042",
+    "il-a-moto-043",
+    "il-a-moto-044",
+    "il-a-moto-045",
+    "il-a-moto-046",
+    "il-a-moto-047",
+    "il-a-moto-048",
+    "il-a-moto-049",
+    "il-a-moto-050",
+    "il-a-moto-051",
+    "il-a-moto-052",
+    "il-a-moto-053",
+    "il-a-moto-054",
+    "il-a-moto-055",
+    "il-a-moto-056",
+    "il-a-moto-057",
+    "il-a-moto-058",
+    "il-a-moto-059",
+    "il-a-moto-060",
+    "il-a-moto-061",
+    "il-a-moto-062",
+    "il-a-moto-063",
+    "il-a-moto-064",
+    "il-a-moto-065",
+    "il-a-moto-066",
+    "il-a-moto-067",
+    "il-a-moto-068",
+    "il-a-moto-069",
+    "il-a-moto-070",
+    "il-a-moto-071",
+    "il-a-moto-072",
+    "il-a-moto-073",
+    "il-a-moto-074",
+    "il-a-moto-075",
+    "il-a-moto-076",
+    "il-a-moto-077",
+    "il-a-moto-078",
+    "il-a-moto-079",
+    "il-a-moto-080",
+    "il-a-moto-081",
+    "il-a-moto-082",
+    "il-a-moto-083",
+    "il-a-moto-084"
+  ]
+}

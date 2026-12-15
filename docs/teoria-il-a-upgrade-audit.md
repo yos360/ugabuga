@@ -1,0 +1,3 @@
+# שדרוג לאופנוע כבד A — 16 בדצמבר 2026
+
+[A באתר הרלב״ד](https://ask.ralbad.org.il/what-types-of-motorcycle-license-exist/) מציג פטור מתאוריה ושדרוג מעשי. תקנה 189(ז) קובעת גיל 21 ושנה של A1 לפני הבקשה; [טבלת משרד התחבורה](https://data.gov.il/he/datasets/ministry_of_transport/driving_license_ranks/c680ada6-9af1-47ab-9acf-d6585df6ad47) מאשרת תנאים אלה. [הדף הרשמי של הרלב״ד על כללי התאוריה](https://www.gov.il/he/pages/theory_learning?chapterIndex=2) מביא את הפטור שבתקנה 203(ב) לבעלי B שבאים להוציא דרגת אופנוע. לא נמצא מפרט של מבחן נפרד לדרגת A, ומוצג מסך מידע עם מקורות בלבד, בלי שאלות או סימולציה. תנאים פרטניים נשארים לבדיקה מול הרשות. מסלול A2/A1 הקיים ללא שינוי.
