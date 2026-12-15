@@ -2,6 +2,7 @@
 // Components get { d, set, say, kb } — d = this widget's saved data, set(patch) saves it, say(text) makes the capybara talk.
 import { useEffect, useRef, useState } from 'react'
 import { loadLists, saveLists, parseNames, rand, shuffle, tone, noise } from './classList.js'
+const kbd = f => ({ role: 'button', tabIndex: 0, onKeyDown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f() } } })
 
 const pad = n => String(n).padStart(2, '0')
 const mmss = s => `${s < 0 ? '-' : ''}${Math.floor(Math.abs(s) / 60)}:${pad(Math.abs(s) % 60)}`
@@ -10,7 +11,7 @@ const buzz = () => tone(140, 0, 0.6, 'sawtooth', 0.2)
 const pop = () => tone(660, 0, 0.12, 'triangle', 0.18)
 const useTick = (on, ms = 250) => { const [, f] = useState(0); useEffect(() => { if (!on) return; const t = setInterval(() => f(x => x + 1), ms); return () => clearInterval(t) }, [on, ms]) }
 const Btn = ({ children, ...p }) => <button type="button" className="cc-b" {...p}>{children}</button>
-const Edit = ({ v, on, ph, rows }) => rows ? <textarea className="cc-in" value={v} placeholder={ph} rows={rows} onChange={e => on(e.target.value)} /> : <input className="cc-in" value={v} placeholder={ph} onChange={e => on(e.target.value)} />
+const Edit = ({ v, on, ph, rows }) => rows ? <textarea className="cc-in" value={v} placeholder={ph} aria-label={ph} rows={rows} onChange={e => on(e.target.value)} /> : <input className="cc-in" value={v} placeholder={ph} aria-label={ph} onChange={e => on(e.target.value)} />
 const useNames = () => { const [db, setDb] = useState(() => loadLists()); const list = db.lists[db.cur] || db.lists[0]; return { db, list, names: parseNames(list.names), save: v => { setDb(v); saveLists(v) } } }
 
 // ---------- time ----------
@@ -107,7 +108,7 @@ const Banner = ({ d, set }) => <div className="cc-banner" onDoubleClick={() => s
 
 // ---------- class ----------
 const MODES = [['🤫', 'עבודה שקטה', 'כל אחד לבד'], ['👥', 'בזוגות', 'עובדים עם בן זוג'], ['🧩', 'קבוצות', 'עובדים בקבוצה'], ['🙋', 'כל הכיתה', 'עיניים לדובר'], ['🎧', 'תחנות', 'מחליפים כשהטיימר מצלצל']]
-const WorkMode = ({ d, set }) => { const m = MODES[d.m % MODES.length]; return <div className="cc-col" onClick={() => set({ m: d.m + 1 })} title="לחצו כדי להחליף"><div className="cc-emo">{m[0]}</div><div className="cc-mid">{m[1]}</div><div className="cc-sub">{m[2]}</div></div> }
+const WorkMode = ({ d, set }) => { const m = MODES[d.m % MODES.length]; return <div className="cc-col" {...kbd(() => set({ m: d.m + 1 }))} onClick={() => set({ m: d.m + 1 })} title="לחצו כדי להחליף"><div className="cc-emo">{m[0]}</div><div className="cc-mid">{m[1]}</div><div className="cc-sub">{m[2]}</div></div> }
 const VOICES = [['0', 'שקט', '#4a5bd6'], ['1', 'לחישה', '#11806b'], ['2', 'קול של זוג', '#7aa62a'], ['3', 'קול של קבוצה', '#f28c28'], ['4', 'מציג', '#d0453b']]
 const Voice = ({ d, set }) => <div className="cc-voice">{VOICES.map((v, i) => <button key={i} className={d.l === i ? 'on' : ''} style={{ '--c': v[2] }} onClick={() => set({ l: i })}><b>{v[0]}</b><span>{v[1]}</span></button>)}</div>
 const Light = ({ d, set }) => <div className="cc-light">{['r', 'y', 'g'].map((c, i) => <button key={c} className={'l' + c + (d.l === i ? ' on' : '')} onClick={() => set({ l: i })} aria-label={['עצור', 'המתן', 'קדימה'][i]} />)}<div className="cc-sub">{['עוצרים ומקשיבים', 'קולות שקטים', 'אפשר להתחיל'][d.l]}</div></div>
@@ -195,13 +196,13 @@ function Buzzer({ d, set, say }) {
 function Qr({ d, set }) {
   const [svg, setSvg] = useState('')
   useEffect(() => { let live = true; if (!d.u) { setSvg(''); return } import('qrcode').then(({ default: Q }) => Q.toString(d.u, { type: 'svg', margin: 1 })).then(s => { if (live) setSvg(s) }).catch(() => {}); return () => { live = false } }, [d.u])
-  return <div className="cc-col">{svg ? <div className="cc-qr" dangerouslySetInnerHTML={{ __html: svg }} /> : <div className="cc-emo">🔗</div>}<input className="cc-in" value={d.u} placeholder="הדביקו קישור" onChange={e => set({ u: e.target.value.trim() })} /></div>
+  return <div className="cc-col">{svg ? <div className="cc-qr" dangerouslySetInnerHTML={{ __html: svg }} /> : <div className="cc-emo">🔗</div>}<input className="cc-in" value={d.u} placeholder="הדביקו קישור" aria-label="הדביקו קישור" onChange={e => set({ u: e.target.value.trim() })} /></div>
 }
 const okUrl = u => /^https:\/\/[^\s"'<>]+$/i.test(u || '')
-const Img = ({ d, set }) => <div className="cc-col">{okUrl(d.u) ? <img className="cc-img" src={d.u} alt="" referrerPolicy="no-referrer" /> : <div className="cc-emo">🖼️</div>}<input className="cc-in" value={d.u} placeholder="קישור לתמונה (https://…)" onChange={e => set({ u: e.target.value.trim() })} /></div>
+const Img = ({ d, set }) => <div className="cc-col">{okUrl(d.u) ? <img className="cc-img" src={d.u} alt="" referrerPolicy="no-referrer" /> : <div className="cc-emo">🖼️</div>}<input className="cc-in" value={d.u} placeholder="קישור לתמונה (https://…)" aria-label="קישור לתמונה (https://…)" onChange={e => set({ u: e.target.value.trim() })} /></div>
 const ytId = u => (String(u || '').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/) || [])[1]
-const Video = ({ d, set }) => { const id = ytId(d.u); return <div className="cc-col">{id ? <iframe className="cc-img" src={`https://www.youtube-nocookie.com/embed/${id}`} title="סרטון" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen /> : <div className="cc-emo">🎬</div>}<input className="cc-in" value={d.u} placeholder="קישור ליוטיוב" onChange={e => set({ u: e.target.value.trim() })} /></div> }
-const LinkW = ({ d, set }) => <div className="cc-col"><input className="cc-in" value={d.t} placeholder="כותרת" onChange={e => set({ t: e.target.value })} /><input className="cc-in" value={d.u} placeholder="https://…" onChange={e => set({ u: e.target.value.trim() })} />{okUrl(d.u) && <a className="cc-b go" href={d.u} target="_blank" rel="noopener">פתיחה ↗</a>}</div>
+const Video = ({ d, set }) => { const id = ytId(d.u); return <div className="cc-col">{id ? <iframe className="cc-img" src={`https://www.youtube-nocookie.com/embed/${id}`} title="סרטון" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen /> : <div className="cc-emo">🎬</div>}<input className="cc-in" value={d.u} placeholder="קישור ליוטיוב" aria-label="קישור ליוטיוב" onChange={e => set({ u: e.target.value.trim() })} /></div> }
+const LinkW = ({ d, set }) => <div className="cc-col"><input className="cc-in" value={d.t} placeholder="כותרת" aria-label="כותרת" onChange={e => set({ t: e.target.value })} /><input className="cc-in" value={d.u} placeholder="https://…" aria-label="https://…" onChange={e => set({ u: e.target.value.trim() })} />{okUrl(d.u) && <a className="cc-b go" href={d.u} target="_blank" rel="noopener">פתיחה ↗</a>}</div>
 
 // ---------- math & check-ins ----------
 function Calc({ d, set }) {

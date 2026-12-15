@@ -8,8 +8,10 @@ export const LIB = [
   ['♟️ חשיבה', [['♟️', 'שחמט', '/chess'], ['🧩', 'פאזלים בשחמט', '/chess/puzzles'], ['🤔', 'חידות', '/riddles/daily'], ['⌨️', 'משחק הקלדה', '/typing/game']]],
 ]
 
+// Only pages from LIB may open on the board (a shared #b= link could otherwise frame any site).
+const OK = new Set(LIB.flatMap(([, items]) => items.map(i => i[2])))
 export function Library({ d, set }) {
-  if (d.p) return <div className="cc-lib"><div className="cc-row sm"><button type="button" className="cc-b" onClick={() => set({ p: '' })}>› ספרייה</button><b className="cc-libt">{d.t}</b><a className="cc-b" href={d.p} target="_blank" rel="noopener">↗</a></div>
+  if (d.p && OK.has(d.p)) return <div className="cc-lib"><div className="cc-row sm"><button type="button" className="cc-b" onClick={() => set({ p: '' })}>› ספרייה</button><b className="cc-libt">{d.t}</b><a className="cc-b" href={d.p} target="_blank" rel="noopener">↗</a></div>
     <iframe src={d.p} title={d.t} allow="fullscreen; microphone; autoplay" /></div>
   return <div className="cc-libpick">{LIB.map(([g, items]) => <div key={g}><h4>{g}</h4><div className="cc-libgrid">{items.map(([e, t, p]) => <button key={p} onClick={() => set({ p, t })}><span>{e}</span>{t}</button>)}</div></div>)}</div>
 }

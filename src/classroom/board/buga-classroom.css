@@ -219,3 +219,7 @@ p.cc-help { font-size: .88rem; opacity: .8; margin: 8px 0 0; }
 .cc-tiles button.o { opacity: 0; transform: scale(.6); pointer-events: none; }
 .cc-scr { display: flex; gap: 1.5cqmin; flex-wrap: wrap; justify-content: center; }
 .cc-scr span { width: 11cqmin; height: 13cqmin; display: grid; place-items: center; background: var(--o); color: #fff; border-radius: 10px; font-size: 8cqmin; font-weight: 800; text-transform: uppercase; box-shadow: 0 1cqmin 0 rgba(0, 0, 0, .2); }
+
+/* Accessibility (16.12.2026 audit): visible keyboard focus, and calm motion for people who ask for it. */
+.cc-shell :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .cc-shell *, .cc-shell *::before, .cc-shell *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }

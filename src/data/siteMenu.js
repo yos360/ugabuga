@@ -758,6 +758,7 @@ export const FOOTER_COLUMNS = [
       ['/tools', 'מפת האתר'],
       ['/terms', 'תנאי שימוש'],
       ['/privacy', 'מדיניות פרטיות'],
+      ['/accessibility', 'הצהרת נגישות'],
     ],
   },
 ]

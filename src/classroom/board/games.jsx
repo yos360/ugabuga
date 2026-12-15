@@ -2,6 +2,7 @@
 // content only. Same widget contract as widgets.jsx: { d, set, say }.
 import { useEffect, useState } from 'react'
 import { rand, shuffle, tone } from './classList.js'
+const kbd = f => ({ role: 'button', tabIndex: 0, onKeyDown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f() } } })
 
 const Btn = ({ children, ...p }) => <button type="button" className="cc-b" {...p}>{children}</button>
 const yay = () => { tone(784, 0, 0.12); tone(988, 0.1, 0.12); tone(1319, 0.2, 0.35) }
@@ -38,7 +39,7 @@ function Bingo({ d, set, say }) {
   const called = d.c || [], left = pool.filter(x => !called.includes(x))
   const call = () => { if (!left.length) return say('🎉 כל הפריטים הוכרזו!'); const x = left[Math.floor(rand() * left.length)]; set({ c: [...called, x] }); tone(660, 0, 0.1); tone(990, 0.1, 0.25); say(`🎱 ${d.words ? x : ('BINGO'[Math.floor((+x - 1) / 15)] + ' ' + x)}`) }
   const [edit, setEdit] = useState(false)
-  if (edit) return <div className="cc-col"><textarea className="cc-text s" rows={8} placeholder="ריק = מספרים 1–75, או מילה אחת בכל שורה" value={d.words || ''} onChange={e => set({ words: e.target.value, c: [] })} /><Btn className="cc-b go" onClick={() => setEdit(false)}>סיום</Btn></div>
+  if (edit) return <div className="cc-col"><textarea className="cc-text s" rows={8} placeholder="ריק = מספרים 1–75, או מילה אחת בכל שורה" aria-label="ריק = מספרים 1–75, או מילה אחת בכל שורה" value={d.words || ''} onChange={e => set({ words: e.target.value, c: [] })} /><Btn className="cc-b go" onClick={() => setEdit(false)}>סיום</Btn></div>
   const last = called[called.length - 1]
   return <div className="cc-col"><div className="cc-ball">{last ? (d.words ? last : <><small>{'BINGO'[Math.floor((+last - 1) / 15)]}</small>{last}</>) : '🎱'}</div>
     <div className="cc-row"><Btn className="cc-b go" onClick={call}>הבא בתור</Btn><Btn onClick={() => setEdit(true)}>✏️ מילים</Btn><Btn onClick={() => set({ c: [] })}>↺</Btn></div>
@@ -64,7 +65,7 @@ function Memory({ d, set, say }) {
   const tap = i => { if (flip.length === 2 || flip.includes(i) || (d.got || []).includes(d.cards[i].k)) return; const f = [...flip, i]; setFlip(f); tone(600, 0, 0.06, 'triangle')
     if (f.length === 2) { const [a, b] = f.map(j => d.cards[j]); setTimeout(() => { if (a.k === b.k) { const got = [...(d.got || []), a.k]; set({ got, moves: (d.moves || 0) + 1 }); yay(); if (got.length * 2 === d.cards.length) say(`🧠 כל הזוגות ב-${(d.moves || 0) + 1} מהלכים!`) } else { set({ moves: (d.moves || 0) + 1 }); nope() } setFlip([]) }, 900) } }
   const [edit, setEdit] = useState(false)
-  if (edit) return <div className="cc-col"><textarea className="cc-text s" rows={8} placeholder={'ריק = זוגות אימוג׳י. או זוג אחד בכל שורה:\nחתול = cat\n3 × 4 = 12'} value={d.words || ''} onChange={e => set({ words: e.target.value })} /><Btn className="cc-b go" onClick={() => { setEdit(false); deal() }}>חלוקה</Btn></div>
+  if (edit) return <div className="cc-col"><textarea className="cc-text s" rows={8} placeholder={'ריק = זוגות אימוג׳י. או זוג אחד בכל שורה:\nחתול = cat\n3 × 4 = 12'} aria-label={'ריק = זוגות אימוג׳י. או זוג אחד בכל שורה:\nחתול = cat\n3 × 4 = 12'} value={d.words || ''} onChange={e => set({ words: e.target.value })} /><Btn className="cc-b go" onClick={() => { setEdit(false); deal() }}>חלוקה</Btn></div>
   return <div className="cc-col"><div className="cc-mem" style={{ gridTemplateColumns: `repeat(${(d.cards || []).length > 16 ? 6 : 4},1fr)` }}>{(d.cards || []).map((c, i) => { const up = flip.includes(i) || (d.got || []).includes(c.k); return <button key={i} className={up ? 'up' : ''} onClick={() => tap(i)}>{up ? c.t : '🦫'}</button> })}</div>
     <div className="cc-row sm"><span>Moves: {d.moves || 0}</span><Btn onClick={deal}>משחק חדש</Btn><Btn onClick={() => setEdit(true)}>✏️</Btn></div></div>
 }
@@ -80,8 +81,8 @@ function GuessIt({ d, set, say }) {
   const deck = (d.deck === 'משלכם' ? d.custom || '' : DECKS[d.deck] || DECKS['בעלי חיים']).split(/,|\n/).map(s => s.trim()).filter(Boolean)
   const next = ok => { if (ok) { set({ s: (d.s || 0) + 1 }); yay() } else nope(); set({ w: deck[Math.floor(rand() * deck.length)] }) }
   return <div className="cc-col"><select className="cc-in" value={d.deck} onChange={e => set({ deck: e.target.value, w: '' })}>{[...Object.keys(DECKS), 'משלכם'].map(k => <option key={k}>{k}</option>)}</select>
-    {d.deck === 'משלכם' && <textarea className="cc-text s" rows={2} placeholder="מילה, מילה, מילה" value={d.custom || ''} onChange={e => set({ custom: e.target.value })} />}
-    <div className="cc-big name" style={{ fontSize: '14cqmin', filter: d.hide ? 'blur(18px)' : 'none' }} onClick={() => set({ hide: !d.hide })}>{d.w || 'מוכנים?'}</div>
+    {d.deck === 'משלכם' && <textarea className="cc-text s" rows={2} placeholder="מילה, מילה, מילה" aria-label="מילה, מילה, מילה" value={d.custom || ''} onChange={e => set({ custom: e.target.value })} />}
+    <div className="cc-big name" style={{ fontSize: '14cqmin', filter: d.hide ? 'blur(18px)' : 'none' }} {...kbd(() => set({ hide: !d.hide }))} onClick={() => set({ hide: !d.hide })}>{d.w || 'מוכנים?'}</div>
     <div className="cc-row"><Btn className="cc-b go" onClick={() => next(true)}>✓ ניחשו</Btn><Btn onClick={() => next(false)}>דילוג</Btn><b>⭐ {d.s || 0}</b><Btn onClick={() => set({ s: 0 })}>↺</Btn></div><div className="cc-small">לחצו על המילה כדי להסתיר אותה מהכיתה</div></div>
 }
 
@@ -108,7 +109,7 @@ function Mystery({ d, set, say }) {
   const pick = () => set({ x: MYST[Math.floor(rand() * MYST.length)], open: [] })
   useEffect(() => { if (!d.x && !d.u) pick() }, [])
   return <div className="cc-col"><div className="cc-myst">{d.u ? <img src={d.u} alt="" /> : <span>{d.x}</span>}<div className="cc-tiles">{Array.from({ length: 16 }, (_, i) => <button key={i} className={open.includes(i) || all ? 'o' : ''} onClick={() => { set({ open: [...open, i] }); tone(500 + i * 20, 0, 0.08) }}>{i + 1}</button>)}</div></div>
-    <div className="cc-row sm"><Btn className="cc-b go" onClick={() => { set({ open: Array.from({ length: 16 }, (_, i) => i) }); yay(); say('🎉 ניחשתם?') }}>לחשוף הכול</Btn><Btn onClick={pick}>חדש</Btn><input className="cc-in" style={{ width: '40%' }} placeholder="או קישור לתמונה https://…" value={d.u || ''} onChange={e => set({ u: /^https:\/\//.test(e.target.value) ? e.target.value : '', open: [] })} /></div></div>
+    <div className="cc-row sm"><Btn className="cc-b go" onClick={() => { set({ open: Array.from({ length: 16 }, (_, i) => i) }); yay(); say('🎉 ניחשתם?') }}>לחשוף הכול</Btn><Btn onClick={pick}>חדש</Btn><input className="cc-in" style={{ width: '40%' }} placeholder="או קישור לתמונה https://…" aria-label="או קישור לתמונה https://…" value={d.u || ''} onChange={e => set({ u: /^https:\/\//.test(e.target.value) ? e.target.value : '', open: [] })} /></div></div>
 }
 
 // Fact sprint: big math facts, flip for the answer; choose the operation and the top number.
@@ -117,7 +118,7 @@ function Facts({ d, set }) {
   const mk = () => { const op = d.op || '×', m = d.max || 10, a = 1 + Math.floor(rand() * m), b = 1 + Math.floor(rand() * m)
     const q = op === '+' ? [a, b, a + b] : op === '−' ? [Math.max(a, b), Math.min(a, b), Math.max(a, b) - Math.min(a, b)] : op === '÷' ? [a * b, b, a] : [a, b, a * b]; set({ q, n: (d.n || 0) + 1 }); setShow(false) }
   const q = d.q || [6, 7, 42]
-  return <div className="cc-col"><div className="cc-big">{q[0]} {d.op || '×'} {q[1]}</div><div className="cc-mid" style={{ opacity: show ? 1 : 0.15, cursor: 'pointer' }} onClick={() => setShow(!show)}>= {show ? q[2] : '?'}</div>
+  return <div className="cc-col"><div className="cc-big">{q[0]} {d.op || '×'} {q[1]}</div><div className="cc-mid" style={{ opacity: show ? 1 : 0.15, cursor: 'pointer' }} {...kbd(() => setShow(!show))} onClick={() => setShow(!show)}>= {show ? q[2] : '?'}</div>
     <div className="cc-row"><Btn className="cc-b go" onClick={mk}>הבא ›</Btn>{['+', '−', '×', '÷'].map(o => <Btn key={o} style={d.op === o || (!d.op && o === '×') ? { borderColor: 'var(--o)' } : null} onClick={() => set({ op: o })}>{o}</Btn>)}<select className="cc-in" style={{ width: 'auto' }} value={d.max || 10} onChange={e => set({ max: +e.target.value })}>{[5, 10, 12, 20, 50, 100].map(m => <option key={m} value={m}>to {m}</option>)}</select></div><div className="cc-small">{d.n || 0} facts</div></div>
 }
 
@@ -129,7 +130,7 @@ function Scramble({ d, set, say }) {
   useEffect(() => { if (!d.w) next() }, [])
   return <div className="cc-col"><div className="cc-scr">{(d.m || '').split('').map((c, i) => <span key={i}>{c}</span>)}</div>{d.show ? <div className="cc-mid">{d.w}</div> : null}
     <div className="cc-row"><Btn onClick={() => { set({ show: 1 }); yay(); say(`🔤 ${d.w}!`) }}>חשיפה</Btn><Btn className="cc-b go" onClick={next}>המילה הבאה</Btn></div>
-    <textarea className="cc-text s" rows={2} placeholder="המילים שלכם, מופרדות בפסיקים" value={d.words || ''} onChange={e => set({ words: e.target.value })} /></div>
+    <textarea className="cc-text s" rows={2} placeholder="המילים שלכם, מופרדות בפסיקים" aria-label="המילים שלכם, מופרדות בפסיקים" value={d.words || ''} onChange={e => set({ words: e.target.value })} /></div>
 }
 
 export const GAMES = {

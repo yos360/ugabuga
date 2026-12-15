@@ -607,6 +607,7 @@ const GuidePage = lazy(() => import('./pages/guides/GuidePage'))
 const FAQ = lazy(() => import('./pages/FAQ'))
 const Terms = lazy(() => import('./pages/Terms'))
 const Privacy = lazy(() => import('./pages/Privacy'))
+const Accessibility = lazy(() => import('./pages/Accessibility'))
 const About = lazy(() => import('./pages/About'))
 const Advertise = lazy(() => import('./pages/Advertise'))
 const Contact = lazy(() => import('./pages/Contact'))
@@ -1774,6 +1775,7 @@ export default function App() {
               <Route path="/faq/:topic" element={<FaqTopic />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="/privacy" element={<Privacy />} />
+              <Route path="/accessibility" element={<Accessibility />} />
               <Route path="/admin/login" element={<OwnerLogin><OwnerActivityReport /></OwnerLogin>} />
               <Route path="/admin/activity" element={<OwnerLogin><OwnerActivityReport /></OwnerLogin>} />
               <Route path="/admin/recordings" element={<OwnerLogin><OwnerRecordings /></OwnerLogin>} />
