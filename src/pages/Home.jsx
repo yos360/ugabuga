@@ -18,6 +18,7 @@ import { LiveTop, RequestTop } from '../components/home/HomeTopVariant'
 import DoneRequests from '../components/ui/DoneRequests'
 import HomeSpotlight from '../components/home/HomeSpotlight'
 import BugaCarRun from '../components/home/BugaCarRun'
+import CollageSpotlight from '../components/home/CollageSpotlight'
 import HomeKindCards from '../components/home/HomeKindCards'
 import { KINDS, KIND_DEFAULT } from '../data/homeKinds'
 import HomeStart from '../components/home/HomeStart'
@@ -269,6 +270,7 @@ export default function Home() {
   return <><SEO counterpartPath="/en" path="/" title="עוגה בוגה — משחקים, דפי פעילות ולמידה לילדים בחינם" description="משחקים לילדים, משחקי אונליין, דפי צביעה ודפי פעילות להדפסה, תרגול חשבון לפי כיתה, אותיות וקריאה — בעברית, בחינם וללא הרשמה." structuredData={faqSchema(homeFaq)} /><div className={`hp hp-v-${variant}`} dir="rtl">
     {BIRTHDAY_HOME_TRIAL ? <BirthdayHomeTrial /> : <RainBanner />}
     {new Date() < SEASON_ENDS ? <HanukkahHome /> : <Suspense fallback={null}><SeasonColoring top /></Suspense>}
+    <CollageSpotlight />
     <Link to="/iq-test" className="travel-spotlight iq-spotlight" onClick={() => { try { logSponsorClick('home-iq') } catch { /* ignore */ } }} aria-label="מבחן ה־IQ של עוגה בוגה">
       <span className="travel-plane" aria-hidden="true">🧠</span>
       <span className="travel-copy"><b>חושבים שאתם חכמים? בואו נראה אתכם מנצחים את מבחן ה־IQ שלנו</b><small>30 שאלות, 20 דקות, ציון וטבלת שיאים. מבחן חדש בכל פעם, בחינם ובלי הרשמה</small></span>
