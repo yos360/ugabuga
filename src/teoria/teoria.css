@@ -1,0 +1,60 @@
+.il-theory { --il-night:#241447; --il-text:#231638; --il-purple:#6437ac; --il-accent:#ffda77; --il-line:#ded0f2; color:var(--il-text); background:radial-gradient(ellipse at 95% 2%,#ede1ff 0,transparent 40%),linear-gradient(140deg,#fff7e5,#f8f4ff 66%,#eeedf9); min-height:100svh; }
+.il-theory *, .il-theory *::before, .il-theory *::after { box-sizing:border-box; }
+.il-theory-top { position:sticky; top:0; z-index:15; display:flex; gap:1rem; align-items:center; justify-content:space-between; padding:.45rem clamp(.8rem,4vw,2.5rem); background:var(--il-night); color:white; font-weight:750; }
+.il-theory-top :is(a,button) { display:inline-flex; align-items:center; color:white; background:#4b2d71; border:1px solid #bba1e0; text-decoration:none; }
+.il-theory-shell { max-width:72rem; margin:auto; padding:clamp(.8rem,4vw,2rem); }
+.il-theory-hero { display:grid; align-content:center; position:relative; isolation:isolate; overflow:hidden; min-height:15rem; color:white; padding:clamp(1.1rem,6vw,4rem); border-radius:1.75rem; background:linear-gradient(155deg,#251644,#6631a6); }
+.il-theory-hero::before { content:""; position:absolute; z-index:-1; inline-size:26rem; block-size:15rem; inset-inline-end:-5rem; inset-block-end:-9rem; transform:rotate(-20deg); border-radius:65% 35% 0 0; background:#ad65d7; opacity:.55; }
+.il-theory-hero::after { content:""; position:absolute; z-index:-1; border:2px dashed #ffdf8e; border-radius:50%; inline-size:20rem; block-size:6rem; transform:rotate(-24deg); inset-inline-end:-6rem; inset-block-end:3rem; opacity:.65; }
+.il-theory-hero h1 { margin:.15em 0; color:inherit; font-size:clamp(2.45rem,7.5vw,4.75rem); line-height:1.12; font-weight:900; }
+.il-theory-hero p { max-inline-size:40ch; font-size:1.1rem; }
+.il-theory-kicker { color:var(--il-accent); font-weight:850; }
+.il-theory-modes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.8rem; margin-block:1rem; }
+.il-theory button, .il-theory-top a { min-block-size:44px; padding:.55rem .9rem; border:1px solid var(--il-line); border-radius:.8rem; cursor:pointer; font:inherit; font-weight:700; }
+.il-theory button:disabled { cursor:not-allowed; opacity:.55; }
+.il-theory-modes button { display:grid; gap:.45rem; align-content:start; text-align:start; padding:1rem; background:#fff; color:inherit; }
+.il-theory-modes button:hover { border-color:var(--il-purple); background:#fbf8ff; }
+.il-theory-modes strong { font-size:1.1rem; }
+.il-theory-mode-icon { font-size:1.6rem; }
+.il-theory-card { margin-block:1rem; padding:clamp(1rem,4vw,2.25rem); border:1px solid var(--il-line); border-radius:1.35rem; background:white; box-shadow:0 .75rem 2rem #2e105415; }
+.il-theory-card h2 { margin-block:0 .75rem; font-size:clamp(1.45rem,4vw,2.2rem); }
+.il-theory-card h3 { margin-block:1rem .35rem; font-size:1.2rem; }
+.il-theory-card p { margin-block:.5rem .8rem; }
+.il-theory-faq details,.il-theory-review details { border-block-end:1px solid var(--il-line); padding-block:.6rem; }
+.il-theory summary { min-block-size:44px; font-weight:750; padding-block:.5rem; cursor:pointer; }
+.il-theory-road { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13.5rem),1fr)); gap:.65rem; list-style:none; padding:.7rem; border-radius:1rem; background:repeating-linear-gradient(151deg,#e5eee7 0 4rem,#e0eaf6 4rem 8rem,#f3e7cd 8rem 12rem); }
+.il-theory-road button { display:flex; inline-size:100%; min-block-size:60px; gap:.6rem; align-items:center; color:inherit; background:white; text-align:start; }
+.il-theory-station { flex-shrink:0; display:grid; place-items:center; inline-size:2.25rem; block-size:2.25rem; border-radius:50%; background:var(--il-purple); color:white; }
+.il-theory-stars { color:#7b4900; margin-inline-start:auto; white-space:nowrap; }
+.il-theory-status { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem; margin-block:.65rem 1rem; padding:.6rem; border-radius:.65rem; background:#f2e9fd; }
+.il-theory-status [role=timer] { font-size:1.15rem; font-variant-numeric:tabular-nums; font-weight:850; }
+.il-theory-question { min-inline-size:0; border:0; margin:0; padding:0; }
+.il-theory-question legend { font-weight:850; color:inherit; font-size:clamp(1.2rem,3vw,1.65rem); }
+.il-theory-sign { display:grid; place-items:center; background:#f8f3ff; border-radius:1rem; padding:1rem; margin-block:1rem; }
+.il-theory-sign img { inline-size:min(45vw,9rem); max-block-size:9rem; object-fit:contain; }
+.il-theory-options { display:grid; gap:.6rem; margin-block:.85rem; }
+.il-theory-options label { display:flex; gap:.7rem; align-items:center; min-block-size:52px; padding:.65rem; border:1px solid var(--il-line); border-radius:.75rem; cursor:pointer; }
+.il-theory-options input { inline-size:1.1rem; block-size:1.1rem; flex-shrink:0; accent-color:var(--il-purple); }
+.il-theory-options label:has(:checked) { border-color:var(--il-purple); background:#f1e7ff; }
+.il-theory-options label.il-theory-correct { border-color:#217649; background:#e6f7ec; }
+.il-theory-actions,.il-theory-numbers { display:flex; gap:.45rem; flex-wrap:wrap; margin-block:.6rem; }
+.il-theory-numbers button { min-inline-size:44px; }
+.il-theory-numbers button[data-answered=true] { background:#f1e7ff; }
+.il-theory-numbers button[aria-current=step] { border:2px solid var(--il-purple); }
+.il-theory .il-theory-primary { color:white; background:#55289b; border-color:#55289b; }
+.il-theory-explain { padding:.85rem; margin-block:.8rem; border-radius:.75rem; background:#f2ebfb; }
+.il-theory-source { display:block; overflow-wrap:anywhere; }
+.il-theory-source a { color:#4b1f92; text-decoration:underline; }
+.il-theory-review { margin-block:.65rem 1rem; padding-inline-start:1.5rem; }
+.il-theory-disclaimer { margin-block:1.15rem; color:#4d4060; font-size:.91rem; }
+.il-theory :focus-visible { outline:3px solid #a14400; outline-offset:2px; }
+.il-theory-top :focus-visible { outline-color:#ffda77; }
+.il-theory-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+@media (max-width:38rem) { .il-theory-hero { min-height:12rem; } .il-theory-card { padding:.9rem; } .il-theory-actions button { flex:1 0 auto; } }
+
+.il-theory-road-banner { display:grid; justify-items:center; gap:.2rem; padding:.25rem .75rem .65rem; background:linear-gradient(118deg,#def4ee,#f9e8c9); border-radius:1rem; font-weight:750; }
+.il-theory-road-banner svg { display:block; width:min(100%,35rem); height:auto; }
+.il-theory :is(.il-theory-faq,.il-theory-disclaimer) a { color:#4b1f92; text-decoration:underline; }
+
+.il-theory-road-banner svg{display:block;width:min(100%,530px);height:auto;margin-inline:auto}
+.il-theory-town{display:block;color:#506768;font-size:.74rem;font-weight:550;margin-block-start:.15rem}
