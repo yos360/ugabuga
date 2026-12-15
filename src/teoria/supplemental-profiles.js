@@ -2,6 +2,7 @@ import motoBank from './data/il-moto-a2-a1.json';
 import c1Bank from './data/il-c1.json';
 import heavyBank from './data/il-heavy-c.json';
 import ceBank from './data/il-ce-pro.json';
+import busBank from './data/il-d-pro.json';
 import { MOTO_KEY, MOTO_TOPICS, MOTO_URL } from './moto-practice.mjs';
 
 export const C1_KEY = 'ugabuga.teoria-il.c1.v1';
@@ -9,6 +10,15 @@ export const C1_KEY = 'ugabuga.teoria-il.c1.v1';
 export const C_KEY = 'ugabuga.teoria-il.c.v1';
 export const CE_KEY = 'ugabuga.teoria-il.ce.v1';
 const sharedHeavy = heavyBank.filter(q => q.topic === 'hours' || q.topic === 'tachograph');
+export const D_KEY = 'ugabuga.teoria-il.d.v1';
+export const D1_KEY = 'ugabuga.teoria-il.d1.v1';
+const busLabels = { licensing: 'רישוי והכשרה', 'bus-driving': 'נהיגה באוטובוס', students: 'הסעות תלמידים', access: 'נסיעה נגישה', line: 'קו שירות', shift: 'נהלים לפני יציאה', taxi: 'מונית ושירות' };
+const busProfile = {
+  labels: busLabels, officialHeading: 'התרגול ומסלול הרישוי',
+  officialBlurb: 'תרגול משלים מקורי, לא מאגר ממשלתי ולא סימולציה של מבחן הרישוי. לימודי הנהיגה ברכב ציבורי כוללים הכשרה מקצועית ובחינות, ובנפרד מבחן תאוריה במרכז מורשה. לא אומת פורמט של מבחן עיוני נפרד לכל אחת מהדרגות.',
+  eligibility: 'יש לבדוק זכאות ותנאים לרכב ולסוג השירות מול משרד התחבורה. דגשים לקו מסוים או נוהל לדוגמה אינם חלים בהכרח על כל נסיעה.',
+  url: 'https://www.gov.il/he/service/training_of_professional_drivers', authority: 'מסלול רישוי מקצועי באתר משרד התחבורה',
+};
 
 export const supplemental = {
   moto: {
@@ -46,5 +56,13 @@ export const supplemental = {
     officialBlurb: 'תרגול משלים מקורי, לא מבחן רישוי. לא אומת פורמט עיוני נפרד לדרגת C+E. תרגול השימוש בטכוגרף ושעות העבודה כולל שאלות משותפות עם מסלול C, עם התקדמות נפרדת.',
     eligibility: 'התרגול לא מחליף הוראות יצרן, הכשרה מעשית או אישור לשילוב כלי רכב. המלצת בטיחות אינה דרישה משפטית.',
     url: 'https://www.gov.il/he/service/training_of_professional_drivers', authority: 'מסלול רישוי מקצועי באתר משרד התחבורה',
+  },
+  d: {
+    ...busProfile, bank: busBank.filter(q => q.licenceScope !== 'd1'), storageKey: D_KEY, name: 'תרגול לאוטובוס', code: 'D',
+    introduction: 'מתרגלים נהיגה באוטובוס, עצירות בתחנות, שירות נגיש, הסעת תלמידים ונהלי משמרת.',
+  },
+  d1: {
+    ...busProfile, bank: busBank.filter(q => q.licenceScope !== 'd'), storageKey: D1_KEY, name: 'תרגול למונית ולאוטובוס זעיר', code: 'D1',
+    introduction: 'מתרגלים תרחישי מונית, רכב סיור ואוטובוס זעיר, והנחיות רלוונטיות להסעת תלמידים.',
   },
 };
