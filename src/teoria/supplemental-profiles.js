@@ -1,8 +1,11 @@
 import motoBank from './data/il-moto-a2-a1.json';
 import c1Bank from './data/il-c1.json';
+import heavyBank from './data/il-heavy-c.json';
 import { MOTO_KEY, MOTO_TOPICS, MOTO_URL } from './moto-practice.mjs';
 
 export const C1_KEY = 'ugabuga.teoria-il.c1.v1';
+
+export const C_KEY = 'ugabuga.teoria-il.c.v1';
 
 export const supplemental = {
   moto: {
@@ -22,5 +25,14 @@ export const supplemental = {
     eligibility: 'התרגול אינו אישור לנהוג ברכב מסוים או לגרור מטען; לתנאי הרישוי יש לבדוק מול משרד התחבורה.',
     url: 'https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=6',
     authority: 'דרגות רישיון באתר משרד התחבורה',
+  },
+  c: {
+    bank: heavyBank, storageKey: C_KEY, name: 'תרגול למשאית כבדה', code: 'C',
+    labels: { licensing: 'רישוי והכשרה מקצועית', hours: 'שעות עבודה', tachograph: 'טכוגרף', load: 'משקל ואבטחת מטען', control: 'נהיגה ותחזוקה' },
+    introduction: 'מתרגלים נהיגה במשאית כבדה, חלוקת עומסים, בטיחות מטענים ושימוש בטכוגרף.',
+    officialHeading: 'התרגול ומסלול הרישוי',
+    officialBlurb: 'זהו תרגול משלים מקורי, לא מאגר ממשלתי ולא סימולציה של מבחן הרישוי. במסלול המקצועי יש הכשרה במכללה ובחינות גמר, ובנפרד מבחן תאוריה במרכז מורשה. לא אימתנו פורמט של מבחן רישוי לדרגה C.',
+    eligibility: 'תרגול כאן אינו מחליף את ההכשרה, הבחינות או בדיקת הזכאות במשרד התחבורה.',
+    url: 'https://www.gov.il/he/service/training_of_professional_drivers', authority: 'מסלול רישוי מקצועי באתר משרד התחבורה',
   },
 };

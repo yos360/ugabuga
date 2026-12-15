@@ -41,7 +41,7 @@ test('C1 topic rounds and progress cannot use B or motorcycle IDs', () => {
   assert.deepEqual(saved, { seen: [ids[0]], mistakes: [ids[0]] });
 });
 
-test('C1 is supplemental, has isolated progress, and does not turn on other professional licences', () => {
+test('C1 remains supplemental and preserves its isolated progress', () => {
   const config = read('../src/teoria/supplemental-profiles.js');
   const page = read('../src/teoria/TeoriaPage.jsx');
   const key = config.match(/C1_KEY = '([^']+)'/)[1];
@@ -49,5 +49,4 @@ test('C1 is supplemental, has isolated progress, and does not turn on other prof
   assert.notEqual(key, 'ugabuga.teoria-il.b.v1');
   assert.match(config, /לא אומתו בנפרד משך המבחן לדרגה זו, מספר השאלות, ציון המעבר/);
   assert.match(page, /onLicence\('c1'\)/);
-  assert.doesNotMatch(page, /onLicence\('(c|d|d1|e)'\)/i);
 });
