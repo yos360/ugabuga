@@ -382,14 +382,14 @@
     "options": [
       "מהדקים יותר על הטבעת המעוותת",
       "עוטפים את הטבעת ביריעה נוספת",
-      "מהדקים יותר על הטבעת למרות שהתעוותה",
+      "משתמשים בטבעת רק עם רצועה דקה",
       "בוחרים נקודת עיגון תקינה"
     ],
     "answer": 3,
     "explain": "אין להסתמך על נקודת עיגון פגומה או לא מתאימה.",
     "source": {
-      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=32",
-      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; נקודות עיגון; אמצעי עזר לריתום, עמ׳ 34–43"
+      "url": "https://www.gov.uk/guidance/securing-loads-on-hgvs-and-goods-vehicles/4-ways-to-secure-a-load-in-an-hgv-or-goods-vehicle#anchorage-points",
+      "section": "DVSA, בדיקת התאמה, תקינות ועיוות בנקודות עיגון; הנחיית בטיחות משלימה"
     },
     "checked": "2026-12-16"
   },
@@ -620,8 +620,8 @@
     "answer": 3,
     "explain": "חסימה מתאימה מגבילה תנועה לפנים; היא אינה פוטרת מבדיקת הריתום הכולל.",
     "source": {
-      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=33",
-      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כללי ברזל להעמסה, עמ׳ 64–65"
+      "url": "https://www.gov.uk/guidance/securing-loads-on-hgvs-and-goods-vehicles/4-ways-to-secure-a-load-in-an-hgv-or-goods-vehicle",
+      "section": "DVSA, חסימה בין המטען לדופן הקדמית; הנחיית בטיחות משלימה"
     },
     "checked": "2026-12-16"
   },
@@ -867,8 +867,8 @@
     "answer": 0,
     "explain": "ריווח מאפשר יותר שדה ראייה וזמן תגובה לשינויים.",
     "source": {
-      "url": "https://www.gov.il/he/pages/safety_rules_distance",
-      "section": "הרלב״ד, שמירת מרחק"
+      "url": "https://meyda.education.gov.il/files/YeledNoarBesikun/goldenlearning.pdf#page=57",
+      "section": "משרד החינוך, שמירת רווח משפרת את שדה הראייה, עמ׳ PDF 57"
     },
     "checked": "2026-12-16"
   },
@@ -880,14 +880,14 @@
     "options": [
       "ממתינים עד שהפער כמעט נסגר",
       "עוברים נתיב בלי לבחון את המצב",
-      "מתחילים להאט ושומרים רווח",
+      "מאטים בהדרגה ושומרים מרחק עצירה",
       "משאירים קצב עד שנדלק אור בלם"
     ],
     "answer": 2,
     "explain": "ראיית האטה מראש מאפשרת להגיב באופן חלק ולשמור מרחב לעצירה.",
     "source": {
       "url": "https://www.gov.il/he/pages/safety_rules_distance",
-      "section": "הרלב״ד, שמירת מרחק"
+      "section": "הרלב״ד, מרחק עצירה בטוח והתאמת הרווח לקצב התנועה"
     },
     "checked": "2026-12-16"
   },
@@ -962,8 +962,8 @@
     "answer": 2,
     "explain": "מניעת נעילה מסייעת להשאיר יותר יכולת היגוי; המערכת אינה מבטיחה מרחק בלימה קבוע.",
     "source": {
-      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=16",
-      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כוחות הפועלים, אמצעי עזר למניעת סבסוב, עמ׳ 30–33"
+      "url": "https://www.gov.il/he/pages/safe_winter_2017",
+      "section": "הרלב״ד, ABS ומניעת נעילת גלגלים בבלימה"
     },
     "checked": "2026-12-16"
   },
@@ -981,8 +981,8 @@
     "answer": 1,
     "explain": "מערכת היציבות משווה את כיוון הנסיעה הרצוי לתגובה בפועל ויכולה לסייע בתיקון.",
     "source": {
-      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=16",
-      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כוחות הפועלים, אמצעי עזר למניעת סבסוב, עמ׳ 30–33"
+      "url": "https://www.gov.il/BlobFolder/policy/cargo-harnessing/he/%D7%A1%D7%A4%D7%A8%20%D7%93%D7%A8%D7%9A%20%D7%A8%D7%99%D7%AA%D7%95%D7%9D%20%D7%9E%D7%98%D7%A2%D7%A0%D7%99%D7%9D%20-%20%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98%202023%20%281%29.pdf#page=17",
+      "section": "משרד התחבורה, בקרת יציבות והשוואה בין המסלול הרצוי לתנועה בפועל"
     },
     "checked": "2026-12-16"
   },
@@ -1000,8 +1000,8 @@
     "answer": 3,
     "explain": "בקרת משיכה מסייעת להגביל סחרור של הגלגלים המניעים.",
     "source": {
-      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=17",
-      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כוחות הפועלים, מערכת בקרת משיכה, עמ׳ 32–33"
+      "url": "https://www.gov.il/BlobFolder/reports/state-revenues-report-2007/he/state-revenues-report_2007_Report2007_14.pdf#page=8",
+      "section": "משרד האוצר, תיאור פעולת בקרת משיכה בגלגלים המניעים"
     },
     "checked": "2026-12-16"
   },
@@ -1019,8 +1019,8 @@
     "answer": 0,
     "explain": "מערכות העזר פועלות בתוך גבולות האחיזה ואינן גוברות על מגבלות פיזיות.",
     "source": {
-      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=17",
-      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כוחות הפועלים, עמ׳ 32–33"
+      "url": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=42",
+      "section": "הרלב״ד, מערכות עזר אינן תחליף לנהיגה מותאמת"
     },
     "checked": "2026-12-16"
   },
@@ -1038,8 +1038,8 @@
     "answer": 2,
     "explain": "רוח צד יכולה להפעיל כוח משמעותי על דופן רחבה, במיוחד במשבים.",
     "source": {
-      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=16",
-      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כוחות הפועלים, סעיף 5, עמ׳ 30–31"
+      "url": "https://www.gov.uk/guidance/the-highway-code/driving-in-adverse-weather-conditions-226-to-237#rule-232",
+      "section": "UK Highway Code, השפעת רוח על כלי רכב גבוהים; מקור בטיחות משלים"
     },
     "checked": "2026-12-16"
   },
@@ -1095,8 +1095,8 @@
     "answer": 0,
     "explain": "כשיש חשש לתקלה בטיחותית, פותרים אותו לפני חשיפה של משתמשי דרך לסיכון.",
     "source": {
-      "url": "https://www.gov.il/he/pages/emergency_situation_driving",
-      "section": "הרלב״ד, מצבי חירום בנהיגה, תחזוקה לפי הוראות היצרן ועדכון 11.3.2026"
+      "url": "https://www.gov.uk/government/publications/guide-to-maintaining-roadworthiness/guide-to-maintaining-roadworthiness-commercial-goods-and-passenger-carrying-vehicles",
+      "section": "DVSA, אי-יציאה לדרך עם ליקוי בטיחותי; הנחיית בטיחות משלימה"
     },
     "checked": "2026-12-16"
   },
@@ -1114,8 +1114,8 @@
     "answer": 2,
     "explain": "מים וחצץ משנים את המגע בין הצמיג לאספלט; מתאימים את הנסיעה.",
     "source": {
-      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=16",
-      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כוחות הפועלים, תאחיזה, עמ׳ 30–31"
+      "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=22",
+      "section": "משרד התחבורה, משטח הדרך, מים וחצץ ומרחק הבלימה"
     },
     "checked": "2026-12-16"
   },
@@ -1421,8 +1421,8 @@
     "answer": 2,
     "explain": "בדיקה באמצעות מד לחץ כשהצמיג קר נותנת נתון להשוואה להוראות היצרן. מראה חיצוני לבדו אינו מספיק.",
     "source": {
-      "url": "https://meyda.education.gov.il/files/YeledNoarBesikun/goldenlearning.pdf#page=59",
-      "section": "משרד החינוך, גורמי בלימה וצמיג תקין, עמ׳ 57 במקור"
+      "url": "https://meyda.education.gov.il/files/Curriculum/high-school/download/traffic-s18-operating-safely.pdf#page=4",
+      "section": "משרד החינוך, בדיקת צמיגים קרים לפי הוראות יצרן הרכב"
     },
     "checked": "2026-12-16"
   },
@@ -1440,8 +1440,8 @@
     "answer": 1,
     "explain": "ירידה באחיזה עלולה להאריך את מרחק הבלימה. בתנאים אמיתיים יש להתאים מראש את המהירות ואת הרווח.",
     "source": {
-      "url": "https://meyda.education.gov.il/files/YeledNoarBesikun/goldenlearning.pdf#page=59",
-      "section": "משרד החינוך, גורמי בלימה וצמיג תקין, עמ׳ 57 במקור"
+      "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=22",
+      "section": "משרד התחבורה, הגדרת מרחק בלימה והשפעת פני הדרך"
     },
     "checked": "2026-12-16"
   },
@@ -1459,8 +1459,9 @@
     "answer": 3,
     "explain": "מסתמכים על הוראות הצמיגים והרכב עבור תנאי ההפעלה וההעמסה, לא על ערך אקראי או רכב אחר.",
     "source": {
-      "url": "https://meyda.education.gov.il/files/YeledNoarBesikun/goldenlearning.pdf#page=59",
-      "section": "משרד החינוך, גורמי בלימה וצמיג תקין, עמ׳ 57 במקור"
+      "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=126",
+      "section": "משרד התחבורה, לחץ ניפוח לפי מדבקה וספר הרכב",
+      "recheck": "https://www.nhtsa.gov/interpretations/1651y"
     },
     "checked": "2026-12-16"
   },

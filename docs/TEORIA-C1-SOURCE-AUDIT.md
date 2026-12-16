@@ -9,3 +9,5 @@ No edition-level sign-off for every cargo/manual citation yet. Check these sourc
 Tests: focused theory suite before commit; no full build or deployment.
 
 Follow-up: verified official references and updated links for 024, 029, 059, 069 and 071. The other source checks listed above remain open. No answer keys or answer wording changed.
+
+Second follow-up: reviewed question, keyed choice and rationale against official safety or technical guidance for 14 more items: 020, 032, 045, 046, 050–054, 057–058 and 074–076. UK and US pages are cited only for general technical/safety facts; no foreign legal rule is asserted. Removed a duplicate distractor in 020 and clarified the wording of 046. No keyed positions changed. Item 055 (dynamic axle load transfer) remains open for a direct authoritative source.
