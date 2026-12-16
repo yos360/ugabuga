@@ -5,7 +5,7 @@
 import { seeded } from './vocabQuiz.js'
 import { ANALOGIES, ODD_ONES } from '../data/iqWords.js'
 
-export const TEST_SECONDS = 20 * 60
+export const TEST_SECONDS = 17 * 60
 export const LETTERS = 'אבגדהוזחטיכלמנסעפצקרשת'
 
 const ri = (rng, a, b) => a + Math.floor(rng() * (b - a + 1))
@@ -246,8 +246,8 @@ export const KIND_NAMES = { series: 'סדרות מספרים', matrix: 'מטרי
 // Four abilities for the profile shown with the result.
 export const KIND_DOMAIN = { series: 'numbers', operator: 'numbers', function: 'numbers', numgrid: 'numbers', scales: 'numbers', matrix: 'visual', rotation: 'visual', shapeseq: 'visual', grid: 'logic', order: 'logic', letters: 'logic', analogy: 'words', oddone: 'words' }
 export const DOMAIN_NAMES = { numbers: 'חשיבה כמותית', visual: 'תפיסה חזותית', logic: 'היגיון וסדר', words: 'חשיבה מילולית' }
-// Thirty questions, like the well-known online tests: ten easy (1), ten medium (2–3), ten very hard (4–5).
-const PLAN = { series: [1, 3, 5], matrix: [1, 2, 4, 5], grid: [2, 4, 5], rotation: [1, 3, 4], order: [1], operator: [3, 5], function: [1], letters: [1], numgrid: [2, 4], scales: [1, 3], shapeseq: [1, 2, 4], analogy: [1, 2, 4], oddone: [1, 3] }
+// 25 questions, the same count as Thinkabara's test (owner 16.12.2026; it was 30 before).
+const PLAN = { series: [1, 3, 5], matrix: [1, 3, 5], grid: [2, 5], rotation: [1, 4], order: [1], operator: [3, 5], function: [1], letters: [1], numgrid: [2, 4], scales: [1, 3], shapeseq: [2, 4], analogy: [1, 4], oddone: [1, 3] }
 
 export function buildTest(seed) {
   const rng = seeded(`iq|${seed}`)

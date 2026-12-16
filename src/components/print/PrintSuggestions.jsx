@@ -12,12 +12,13 @@ import './print-suggest.css'
 export default function PrintSuggestions({ detail, onFinish }) {
   const dialog = useRef(null)
   // Until Hanukkah ends, the holiday leads the card on every page that isn't already about it.
-  const items = useMemo(() => { const season = seasonPrintOffer(detail.path); const rest = recommendPrintables(detail.path, { search: detail.search || '', limit: 2 }).filter(item => item.path !== season?.path); return season ? [season, ...rest] : rest }, [detail])
+  const items = useMemo(() => { const season = seasonPrintOffer(detail.path); const rest = recommendPrintables(detail.path, { search: detail.search || '', limit: 2 }).filter(item => item.path !== season?.path); const iq = detail.path.startsWith('/iq-test') ? [] : [{ id: 'iq', path: '/iq-test', emoji: '🧠', title: 'מבחן IQ: חושבים שאתם חכמים?', desc: 'מבחן ה־IQ של עוגה בוגה, בחינם', go: 'למבחן ←' }]; return [...iq, ...(season ? [season, ...rest] : rest)].slice(0, 3) }, [detail])
   const done = useRef(false)
   const [host] = useState(() => document.querySelector('dialog.buga-print-dialog[open]'))
   const close = (reason, target) => {
     if (done.current) return
     done.current = true
+    if (target === '/iq-test') try { localStorage.setItem('buga-iq-nudge', String(Date.now())) } catch { /* ignore */ }
     if (reason === 'clicked') trackPrintEvent('print_recommendation_clicked', { source_path: detail.path, target_path: target })
     else trackPrintEvent('print_recommendation_dismissed', { source_path: detail.path })
     if (!host) try { dialog.current?.hidePopover() } catch { /* unmounted by onFinish */ }
@@ -47,7 +48,7 @@ export default function PrintSuggestions({ detail, onFinish }) {
       </div>
       <ul className="buga-suggest-list">{items.map(item => <li key={item.id} className={item.season ? "is-season" : undefined}>
         <Link to={item.path} onClick={() => close('clicked', item.path)} title={item.desc}>
-          <span aria-hidden="true">{item.emoji}</span><b>{item.title}</b><span className="buga-suggest-go">להדפסה ←</span>
+          <span aria-hidden="true">{item.emoji}</span><b>{item.title}</b><span className="buga-suggest-go">{item.go || 'להדפסה ←'}</span>
         </Link>
       </li>)}</ul>
       <button type="button" className="buga-suggest-no" onClick={() => close('dismissed')}>לא תודה</button>

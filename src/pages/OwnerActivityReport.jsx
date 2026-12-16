@@ -18,6 +18,7 @@ import SocialShares from '../components/owner/SocialShares'
 import SponsorClicks from '../components/owner/SponsorClicks'
 import { SupplierExperiment, PollSummary } from '../components/owner/SupplierExperiment'
 import ExpertViews from '../components/owner/ExpertViews'
+import Payments, { usePayments } from '../components/owner/Payments'
 import RsvpSteps from '../components/owner/RsvpSteps'
 import CalendarReminders from '../components/owner/CalendarReminders'
 import ClassroomShares from '../components/owner/ClassroomShares'
@@ -564,6 +565,7 @@ export default function OwnerActivityReport() {
 
   const creations = useCreations(from, to, tick)
   const things = useCreatedThings(from, to, tick)
+  const payments = usePayments(from, to, tick)
   const rsvpTitles = useRsvpEventTitles(data)
   const pageStats = useMemo(() => buildPageStats(data), [data])
   const english = useMemo(() => englishSummary(data || {}, pageStats), [data, pageStats])
@@ -623,6 +625,9 @@ export default function OwnerActivityReport() {
         </div>
 
         <ReportSections sections={[
+          { id: 'payments', title: '💰 תשלומים · עוגה בוגה פרו', badge: payments?.rows?.length || null,
+            preview: (payments?.rows || []).slice(0, 3).map(r => <span key={r.id + r.ts}><b>{r.pack}</b> · ₪{r.sum} · {r.status === 'paid' ? '✅ שילם' : r.status === 'new' ? '⏳ לא שילם' : r.status}</span>),
+            render: () => <Payments d={payments} /> },
           { id: 'things', title: '🎉 אירועים ודברים שיצרו (אישורי הגעה, קירות, מבחנים…)', badge: things.rows?.length || null, empty: things.error ? 'צריך להריץ ב-Supabase את supabase/migrations/202610190003_owner_created_things.sql.' : 'לא נוצר כלום בתקופה הזו.',
             preview: (things.rows || []).slice(0, 3).map((r, i) => <span key={i}><b>{THING_KINDS[r.kind]?.split(' ')[0]} {r.title}</b> · {thingSummary(r)}</span>),
             render: () => <CreatedThings rows={things.rows} error={things.error} /> },
