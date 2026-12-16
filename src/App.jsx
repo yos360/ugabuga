@@ -436,6 +436,8 @@ const SixthGradeGraduation = lazy(() => import('./pages/school/SchoolSeason').th
 const SchoolSuppliesList = lazy(() => import('./pages/school/SchoolSeason').then(m => ({ default: m.SchoolSuppliesList })))
 const GanBirthdayGuide = lazy(() => import('./pages/school/SchoolSeason').then(m => ({ default: m.GanBirthdayGuide })))
 const HanukkahSongs = lazy(() => import('./pages/holidays/HanukkahSongs'))
+const BooksHub = lazy(() => import('./pages/books/Books').then(m => ({ default: m.BooksHub })))
+const BookPage = lazy(() => import('./pages/books/Books').then(m => ({ default: m.BookPage })))
 const StoriesHub = lazy(() => import('./pages/stories/Stories').then(m => ({ default: m.StoriesHub })))
 const StoryPage = lazy(() => import('./pages/stories/Stories').then(m => ({ default: m.StoryPage })))
 const CarGames = lazy(() => import('./family/FamilyTools').then(m => ({ default: m.CarGames })))
@@ -1461,6 +1463,8 @@ export default function App() {
               <Route path="/toddlers/buga-games" element={<BugaGamesPage />} />
               <Route path="/toddlers/colors" element={<ToddlerColors />} />
               <Route path="/toddlers/:slug" element={<ToddlerPage />} />
+              <Route path="/books" element={<BooksHub />} />
+              <Route path="/books/:slug" element={<BookPage />} />
               <Route path="/stories" element={<StoriesHub />} />
               <Route path="/stories/:slug" element={<StoryPage />} />
               <Route path="/family/car-games" element={<CarGames />} />

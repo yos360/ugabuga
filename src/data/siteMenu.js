@@ -491,6 +491,7 @@ export const MENU_DOMAINS = [
         title: 'לפני השינה', icon: '🌙',
         items: [
           { to: '/stories', label: 'סיפורים לפני השינה', icon: '📚' },
+          { to: '/books', label: 'ספרייה: ספרים לקריאה חינם', icon: '📖' },
           { to: '/family/bedtime-story', label: 'סיפור עם השם של הילד', icon: '🌙' },
         ],
       },
