@@ -1295,7 +1295,7 @@
       "source": {
         "name": "משרד התחבורה, נוהגים אחרת נוהגים נכון",
         "section": "תקנות 40–43, בחירת נתיב ופנייה",
-        "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=46"
+        "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=47"
       },
       "checked": "2026-12-15"
     },
@@ -1314,7 +1314,7 @@
       "source": {
         "name": "משרד התחבורה, נוהגים אחרת נוהגים נכון",
         "section": "תקנות 40–43, בחירת נתיב ופנייה",
-        "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=46"
+        "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=47"
       },
       "checked": "2026-12-15"
     },
@@ -1447,14 +1447,14 @@
       "source": {
         "name": "משרד התחבורה, נוהגים אחרת נוהגים נכון",
         "section": "תקנות 40–43, בחירת נתיב ופנייה",
-        "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=46"
+        "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=47"
       },
       "checked": "2026-12-15"
     },
     {
       "id": "il-b-032",
       "topic": "lanes",
-      "q": "כדי לפנות שמאלה תצטרך לקפוץ ברגע האחרון בין שני נתיבים תפוסים. מה התגובה הנכונה?",
+      "q": "אתה בנתיב שמותר להמשיך ממנו ישר. כדי לפנות שמאלה תצטרך לעבור ברגע האחרון בין שני נתיבים תפוסים. מה תעשה?",
       "options": [
         "לעצור בנתיב הישר עד שיאפשרו לך לעבור",
         "לעבור אם תפעיל מחוון לשמאל",
@@ -1466,7 +1466,7 @@
       "source": {
         "name": "משרד התחבורה, נוהגים אחרת נוהגים נכון",
         "section": "תקנות 40–43, בחירת נתיב ופנייה",
-        "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=46"
+        "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=47"
       },
       "checked": "2026-12-15"
     },
@@ -1542,7 +1542,7 @@
       "source": {
         "name": "משרד התחבורה, נוהגים אחרת נוהגים נכון",
         "section": "תקנות 40–43, בחירת נתיב ופנייה",
-        "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=46"
+        "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=28"
       },
       "checked": "2026-12-15"
     },
@@ -1561,7 +1561,7 @@
       "source": {
         "name": "משרד התחבורה, נוהגים אחרת נוהגים נכון",
         "section": "תקנה 45, נסיעה לאחור",
-        "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=29"
+        "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=30"
       },
       "checked": "2026-12-15"
     },
@@ -1580,7 +1580,7 @@
       "source": {
         "name": "משרד התחבורה, נוהגים אחרת נוהגים נכון",
         "section": "תקנה 45, נסיעה לאחור",
-        "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=29"
+        "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=30"
       },
       "checked": "2026-12-15"
     },
@@ -1599,7 +1599,7 @@
       "source": {
         "name": "משרד התחבורה, נוהגים אחרת נוהגים נכון",
         "section": "תקנה 45, נסיעה לאחור",
-        "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=29"
+        "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=30"
       },
       "checked": "2026-12-15"
     },
@@ -1614,7 +1614,7 @@
         "מנתיב אחר שמתיר ישר, אם אפשר לעבור אליו בבטחה"
       ],
       "answer": 3,
-      "explain": "חץ מחייב נשאר בתוקף גם כשהתנועה דלילה.",
+      "explain": "אם אין דרך בטוחה וחוקית לעבור לפני הצומת לנתיב שמתיר נסיעה ישר, ממשיכים בכיוון שמורה החץ ומתכננים את המסלול מחדש.",
       "source": {
         "name": "משרד התחבורה, נוהגים אחרת נוהגים נכון",
         "section": "תקנות 40–43, בחירת נתיב ופנייה",
@@ -1625,7 +1625,7 @@
     {
       "id": "il-b-041",
       "topic": "lanes",
-      "q": "תחנת היעד נמצאת מעבר לפנייה ימינה. רכבים מימין לנתיב שלך עוד נעים ואין דרך בטוחה להתקרב לשפה. מה עדיף?",
+      "q": "אתה בנתיב שמאפשר להמשיך ישר. היעד נמצא מימין, אבל כלי רכב נעים מימינך ואי אפשר לעבור בבטחה לנתיב הפנייה. מה עדיף?",
       "options": [
         "להמשיך ולפנות בנתיב מתאים בהזדמנות אחרת",
         "לפנות מעליהם כשהם רואים את האיתות",
@@ -1637,7 +1637,7 @@
       "source": {
         "name": "משרד התחבורה, נוהגים אחרת נוהגים נכון",
         "section": "תקנות 40–43, בחירת נתיב ופנייה",
-        "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=46"
+        "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=47"
       },
       "checked": "2026-12-15"
     },
@@ -1656,14 +1656,14 @@
       "source": {
         "name": "משרד התחבורה, נוהגים אחרת נוהגים נכון",
         "section": "תקנות 40–43, בחירת נתיב ופנייה",
-        "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=46"
+        "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=47"
       },
       "checked": "2026-12-15"
     },
     {
       "id": "il-b-043",
       "topic": "lanes",
-      "q": "תמרון חניה דורש תנועה לאחור מעבר לנקודה שנחוצה לך רק כדי לקצר את הנסיעה הבאה. מה נכון?",
+      "q": "כבר גיבית מספיק כדי לצאת מהחניה ואפשר להתקדם בבטחה. עוד כמה מטרים לאחור רק יחסכו לך זמן בהמשך. מה נכון לעשות?",
       "options": [
         "לנסוע לאחור כל עוד השול פנוי",
         "להגביל את הנסיעה לאחור למידה הדרושה",
@@ -1694,7 +1694,7 @@
       "source": {
         "name": "משרד התחבורה, נוהגים אחרת נוהגים נכון",
         "section": "תקנות 40–43, בחירת נתיב ופנייה",
-        "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=46"
+        "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=47"
       },
       "checked": "2026-12-15"
     },
