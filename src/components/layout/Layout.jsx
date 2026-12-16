@@ -5,8 +5,9 @@ const RsvpOffer = lazy(() => import('../ui/RsvpOffer'))
 // Birthday, greeting, bar/bat mitzvah and wedding pages get the free-RSVP offer (not the RSVP / invitation pages themselves, kids zone or English).
 const RSVP_OFFER = /(birthday|greeting|yom-huledet|party|mitzv|wedding|henna|\/brit(?:\/|$)|^\/cakes(?:\/|$))/i
 const RSVP_OFFER_SKIP = /^\/(?:rsvp|r|kids|en|admin|embed|play|live|birthday-invitation|invitation|party-album)(?:\/|$)/
-// thinking pages where the IQ test invitation may pop up (see ui/IqNudge)
-const IQ_NUDGE = /^\/(?:riddles|sudoku|chess|brain-games|logic-puzzles|trivia|games\/(?:trivia|riddles|buga-trivia)|tools\/(?:riddles|trivia|trivia-quiz|escape-rooms?|secret-codes|rubiks-cube))(?:\/|$)/
+// The IQ test invitation (ui/IqNudge) is offered on every page except these: the test itself, the kids zone,
+// English, admin, embeds, live games, the classroom board and RSVP pages (they have their own offer).
+const IQ_NUDGE_SKIP = /^\/(?:iq-test|kids|en|admin|embed|play|live|classroom|rsvp|r)(?:\/|$)/
 const IqNudge = lazy(() => import('../ui/IqNudge'))
 const rsvpOfferWanted =path => RSVP_OFFER.test(path) && !RSVP_OFFER_SKIP.test(path)
 // Lazy (with PresentMode below): shown only after mount, and the entry sits at its 150 KB budget.
@@ -115,7 +116,7 @@ export default function Layout({ children }) {
       {mounted && !presenting && isUgcPath(pathname) && <ReportContent />}
       {/* Personal tools send what was created to the owner's report: say so where it happens. */}
       {mounted && creatorTool(pathname) && <p className="no-print no-present mx-auto max-w-3xl px-4 pb-6 text-center text-xs text-[var(--muted-foreground)]">✍️ מה שיוצרים כאן נשמר אצלנו (בלי מספרי טלפון וכתובות) כדי לשפר את הכלים, ונמחק אחרי 90 יום. <a href="/privacy" className="underline">מדיניות הפרטיות</a></p>}
-      {mounted && !presenting && IQ_NUDGE.test(pathname) && <Suspense fallback={null}><IqNudge /></Suspense>}
+      {mounted && !presenting && !IQ_NUDGE_SKIP.test(pathname) && !rsvpOfferWanted(pathname) && <Suspense fallback={null}><IqNudge /></Suspense>}
       {mounted && !presenting && rsvpOfferWanted(pathname) &&<Suspense fallback={null}><RsvpOffer pathname={pathname} /></Suspense>}
       {!presenting && <Suspense fallback={null}><EmojiRelated pathname={pathname} /></Suspense>}
       <PrintPreviewFigure pathname={pathname} />
