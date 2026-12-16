@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'vLg0rmpr1S8', kind: 'tutorial', title: 'הכתבה לכיתה ד׳: מילים לפי סוג הטעות ודף תרגול', paths: ['/learn/dictation'], category: 'learning', date: '2026-12-16',
+    desc: 'מדריך קצר להכתבה בעברית: בוחרים את הטעות שחוזרת במחברת, ההורה מקריא 12 מילים או שהמכשיר מקריא והילד מקליד, בודקים יחד, ומדפיסים דף תרגול עם תשובות. אפשר גם לכתוב רשימה משלכם.' },
   { id: 'dFGiStHHqS0', kind: 'tutorial', title: 'רשימת הרשמה אונליין לשיחות הורים ותורנויות', paths: ['/tools/sign-up'], category: 'classroom', date: '2026-12-15',
     desc: 'מדריך קצר לרשימת ההרשמה: בוחרים מה מארגנים, יוצרים שעות לשיחות הורים אוטומטית, שולחים קישור אחד בוואטסאפ, כל הורה בוחר שעה פנויה בלחיצה, ורואים מי נרשם. חינם עד 50 הרשמות.' },
   { id: 'ok4zjXRwplk', kind: 'tutorial', title: 'ספרות לילדים: משל ונמשל, שירה וסיפור — שיעורים, חידון ודף עבודה לכיתות ג׳–ט׳', paths: ['/learn/literature'], category: 'learning', date: '2026-12-14',
@@ -201,6 +203,7 @@ export const VIDEOS = [
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
   '/tools/sign-up': 'רשימת הרשמה',
+  '/learn/dictation': 'הכתבה',
   '/holidays/tu-bishvat/match-game': 'מצא את הזהה לט״ו בשבט',
   '/booklets/what-is-it-riddles': 'חוברת חידות "מה זה?"',
   '/booklets/hanukkah-short-grades-3-5': 'חוברת חנוכה קצרה לכיתות ג׳–ה׳',
