@@ -1,4 +1,4 @@
-// Capy Classroom whole-class games (owner 15.12.2026: games to play on the board with the class). Original names and
+// Classroom board whole-class games (owner 15.12.2026: games to play on the board with the class). Original names and
 // content only. Same widget contract as widgets.jsx: { d, set, say }.
 import { useEffect, useState } from 'react'
 import { rand, shuffle, tone } from './classList.js'
@@ -11,7 +11,7 @@ const TEAMC = ['#f28c28', '#11806b', '#4a5bd6', '#d0453b']
 
 // Quiz grid: categories x points; click a tile, read, reveal, give the points to a team.
 const QG = { cats: ['בעלי חיים', 'חשבון', 'חלל', 'מילים'], qs: [
-  [['כמה רגליים יש לעכביש?', '8'], ['איך נקרא גור של קנגורו?', 'ג׳ואי'], ['מהי החיה הגדולה ביותר על כדור הארץ?', 'הלווייתן הכחול'], ['הקפיברות הן המכרסמים… מה?', 'הגדולים בעולם']],
+  [['כמה רגליים יש לעכביש?', '8'], ['איך נקרא גור של קנגורו?', 'ג׳ואי'], ['מהי החיה הגדולה ביותר על כדור הארץ?', 'הלווייתן הכחול'], ['כמה צבעים יש בקשת?', '7']],
   [['7 + 8 = ?', '15'], ['6 × 7 = ?', '42'], ['כמה זה חצי מ-150?', '75'], ['כמה זה 25% מ-80?', '20']],
   [['מהו הכוכב הקרוב ביותר לכדור הארץ?', 'השמש'], ['איזה כוכב לכת נקרא ״הכוכב האדום״?', 'מאדים'], ['לאיזה כוכב לכת יש את הטבעות המפורסמות?', 'שבתאי'], ['כמה כוכבי לכת יש במערכת השמש?', '8']],
   [['ההפך של ״עתיק״?', 'מודרני'], ['מה הרבים של ״ילד״?', 'ילדים'], ['מילה שנשמעת כמו ״עט״?', 'עת'], ['איך קוראים למילה שפירושה זהה למילה אחרת?', 'מילה נרדפת']],
@@ -51,13 +51,13 @@ const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8],
 function TicTac({ d, set, say }) {
   const b = d.b || Array(9).fill(''), turn = b.filter(Boolean).length % 2 ? 'O' : 'X', win = LINES.find(l => b[l[0]] && l.every(i => b[i] === b[l[0]]))
   const play = i => { if (b[i] || win) return; const nb = b.map((x, j) => j === i ? turn : x); set({ b: nb }); tone(turn === 'X' ? 520 : 390, 0, 0.12)
-    const w = LINES.find(l => nb[l[0]] && l.every(k => nb[k] === nb[l[0]])); if (w) { yay(); say(`🏆 ${nb[w[0]] === 'X' ? '🦫 הקפיברות' : '🍊 התפוזים'} ניצחו!`); set({ b: nb, s: { ...(d.s || {}), [nb[w[0]]]: ((d.s || {})[nb[w[0]]] || 0) + 1 } }) } else if (nb.every(Boolean)) say('🤝 תיקו!') }
-  return <div className="cc-col"><div className="cc-ttt">{b.map((x, i) => <button key={i} className={win?.includes(i) ? 'w' : ''} onClick={() => play(i)}>{x === 'X' ? '🦫' : x === 'O' ? '🍊' : ''}</button>)}</div>
-    <div className="cc-row sm"><span>🦫 {(d.s || {}).X || 0} – {(d.s || {}).O || 0} 🍊</span><Btn onClick={() => set({ b: Array(9).fill('') })}>סיבוב חדש</Btn></div></div>
+    const w = LINES.find(l => nb[l[0]] && l.every(k => nb[k] === nb[l[0]])); if (w) { yay(); say(`🏆 ${nb[w[0]] === 'X' ? '🎂 העוגות' : '🍊 התפוזים'} ניצחו!`); set({ b: nb, s: { ...(d.s || {}), [nb[w[0]]]: ((d.s || {})[nb[w[0]]] || 0) + 1 } }) } else if (nb.every(Boolean)) say('🤝 תיקו!') }
+  return <div className="cc-col"><div className="cc-ttt">{b.map((x, i) => <button key={i} className={win?.includes(i) ? 'w' : ''} onClick={() => play(i)}>{x === 'X' ? '🎂' : x === 'O' ? '🍊' : ''}</button>)}</div>
+    <div className="cc-row sm"><span>🎂 {(d.s || {}).X || 0} – {(d.s || {}).O || 0} 🍊</span><Btn onClick={() => set({ b: Array(9).fill('') })}>סיבוב חדש</Btn></div></div>
 }
 
 // Memory match: pairs of emoji or your own word pairs.
-const EMO = ['🦫', '🍊', '🚀', '🌈', '🐙', '🎸', '🍕', '⚽', '🦋', '🌵', '🐢', '🎨']
+const EMO = ['🎂', '🍊', '🚀', '🌈', '🐙', '🎸', '🍕', '⚽', '🦋', '🌵', '🐢', '🎨']
 function Memory({ d, set, say }) {
   const [flip, setFlip] = useState([])
   const deal = () => { const pairs = d.words ? d.words.split('\n').map(l => l.split('=').map(s => s.trim())).filter(p => p.length === 2 && p[0] && p[1]).slice(0, 12) : EMO.slice(0, d.n || 8).map(e => [e, e]); set({ cards: shuffle(pairs.flatMap((p, i) => [{ t: p[0], k: i }, { t: p[1], k: i }])), got: [], moves: 0 }); setFlip([]) }
@@ -66,13 +66,13 @@ function Memory({ d, set, say }) {
     if (f.length === 2) { const [a, b] = f.map(j => d.cards[j]); setTimeout(() => { if (a.k === b.k) { const got = [...(d.got || []), a.k]; set({ got, moves: (d.moves || 0) + 1 }); yay(); if (got.length * 2 === d.cards.length) say(`🧠 כל הזוגות ב-${(d.moves || 0) + 1} מהלכים!`) } else { set({ moves: (d.moves || 0) + 1 }); nope() } setFlip([]) }, 900) } }
   const [edit, setEdit] = useState(false)
   if (edit) return <div className="cc-col"><textarea className="cc-text s" rows={8} placeholder={'ריק = זוגות אימוג׳י. או זוג אחד בכל שורה:\nחתול = cat\n3 × 4 = 12'} aria-label={'ריק = זוגות אימוג׳י. או זוג אחד בכל שורה:\nחתול = cat\n3 × 4 = 12'} value={d.words || ''} onChange={e => set({ words: e.target.value })} /><Btn className="cc-b go" onClick={() => { setEdit(false); deal() }}>חלוקה</Btn></div>
-  return <div className="cc-col"><div className="cc-mem" style={{ gridTemplateColumns: `repeat(${(d.cards || []).length > 16 ? 6 : 4},1fr)` }}>{(d.cards || []).map((c, i) => { const up = flip.includes(i) || (d.got || []).includes(c.k); return <button key={i} className={up ? 'up' : ''} onClick={() => tap(i)}>{up ? c.t : '🦫'}</button> })}</div>
+  return <div className="cc-col"><div className="cc-mem" style={{ gridTemplateColumns: `repeat(${(d.cards || []).length > 16 ? 6 : 4},1fr)` }}>{(d.cards || []).map((c, i) => { const up = flip.includes(i) || (d.got || []).includes(c.k); return <button key={i} className={up ? 'up' : ''} onClick={() => tap(i)}>{up ? c.t : '🎂'}</button> })}</div>
     <div className="cc-row sm"><span>Moves: {d.moves || 0}</span><Btn onClick={deal}>משחק חדש</Btn><Btn onClick={() => setEdit(true)}>✏️</Btn></div></div>
 }
 
 // Guess it: a word appears big for the class to act out, draw or describe; timer and team score.
 const DECKS = {
-  'בעלי חיים': 'פיל,קנגורו,פינגווין,תמנון,ג׳ירפה,קפיברה,נחש,צפרדע,נשר,סרטן,קוף,כריש,צב,ינשוף,דבורה,גמל,סוס,דולפין,אריה,עטלף',
+  'בעלי חיים': 'פיל,קנגורו,פינגווין,תמנון,ג׳ירפה,זברה,נחש,צפרדע,נשר,סרטן,קוף,כריש,צב,ינשוף,דבורה,גמל,סוס,דולפין,אריה,עטלף',
   'פעולות': 'שוחים,מצחצחים שיניים,רוכבים על אופניים,אופים עוגה,מעיפים עפיפון,מתעטשים,מלהטטים,מטפסים,דגים,צובעים קיר,גולשים,רוקדים,מחליקים,קוראים,ישנים',
   'חפצים': 'מטרייה,מברשת שיניים,סולם,טיל,תיק גב,מספריים,פיצה,גיטרה,מצלמה,בלון,כריך,שעון,משקפיים,מפתח,סירה',
   'מקצועות': 'רופא,כבאי,שף,טייס,מורה,חקלאי,אסטרונאוט,רופא שיניים,בנאי,צייר,דוור,וטרינר,שוטר,מדען,אופה',
@@ -97,9 +97,9 @@ function Wyr({ d, set }) {
 function Four({ d, set, say }) {
   const b = d.b || Array(42).fill(''), n = b.filter(Boolean).length, turn = n % 2 ? 'O' : 'X'
   const won = (bb, i) => { const r = Math.floor(i / 7), c = i % 7, p = bb[i]; return [[0, 1], [1, 0], [1, 1], [1, -1]].some(([dr, dc]) => { let k = 1; for (const s of [1, -1]) { let rr = r + dr * s, cc = c + dc * s; while (rr >= 0 && rr < 6 && cc >= 0 && cc < 7 && bb[rr * 7 + cc] === p) { k++; rr += dr * s; cc += dc * s } } return k >= 4 }) }
-  const drop = c => { if (d.win) return; for (let r = 5; r >= 0; r--) { const i = r * 7 + c; if (!b[i]) { const nb = b.map((x, j) => j === i ? turn : x); tone(300 + r * 40, 0, 0.1, 'triangle'); if (won(nb, i)) { set({ b: nb, win: turn }); yay(); say(`🏆 ${turn === 'X' ? '🦫 הקפיברות' : '🍊 התפוזים'} חיברו ארבע!`) } else set({ b: nb }); return } } }
-  return <div className="cc-col"><div className="cc-four">{b.map((x, i) => <button key={i} onClick={() => drop(i % 7)} className={x}>{x === 'X' ? '🦫' : x === 'O' ? '🍊' : ''}</button>)}</div>
-    <div className="cc-row sm"><span>{d.win ? 'ניצחון!' : `תור: ${turn === 'X' ? '🦫' : '🍊'}`}</span><Btn onClick={() => set({ b: Array(42).fill(''), win: '' })}>משחק חדש</Btn></div></div>
+  const drop = c => { if (d.win) return; for (let r = 5; r >= 0; r--) { const i = r * 7 + c; if (!b[i]) { const nb = b.map((x, j) => j === i ? turn : x); tone(300 + r * 40, 0, 0.1, 'triangle'); if (won(nb, i)) { set({ b: nb, win: turn }); yay(); say(`🏆 ${turn === 'X' ? '🎂 העוגות' : '🍊 התפוזים'} חיברו ארבע!`) } else set({ b: nb }); return } } }
+  return <div className="cc-col"><div className="cc-four">{b.map((x, i) => <button key={i} onClick={() => drop(i % 7)} className={x}>{x === 'X' ? '🎂' : x === 'O' ? '🍊' : ''}</button>)}</div>
+    <div className="cc-row sm"><span>{d.win ? 'ניצחון!' : `תור: ${turn === 'X' ? '🎂' : '🍊'}`}</span><Btn onClick={() => set({ b: Array(42).fill(''), win: '' })}>משחק חדש</Btn></div></div>
 }
 
 // Mystery reveal: a hidden picture (big emoji or an image link) under tiles; reveal one tile at a time.
@@ -123,7 +123,7 @@ function Facts({ d, set }) {
 }
 
 // Word scramble: class unscrambles; your own list or a built-in one.
-const SCR = 'planet,rainbow,library,volcano,dolphin,teacher,pencil,butterfly,mountain,ocean,capybara,science,triangle,friend,winter'
+const SCR = 'planet,rainbow,library,volcano,dolphin,teacher,pencil,butterfly,mountain,ocean,elephant,science,triangle,friend,winter'
 function Scramble({ d, set, say }) {
   const list = (d.words || SCR).split(/,|\n/).map(s => s.trim().toLowerCase()).filter(w => w.length > 2)
   const next = () => { const w = list[Math.floor(rand() * list.length)]; let m = w; for (let i = 0; i < 6 && m === w; i++) m = shuffle(w.split('')).join(''); set({ w, m, show: 0 }) }
