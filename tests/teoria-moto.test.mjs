@@ -50,7 +50,7 @@ test('question plans stay in the selected motorcycle topic, and a wrong answer c
   assert.deepEqual(progress, { seen: [q.id], mistakes: [q.id] });
   assert.deepEqual(saveMotoAnswer(progress, q, q.answer), { seen: [q.id], mistakes: [] });
 });
-test('motorcycle storage and entry are separate from car; existing B bank remains byte-for-byte unchanged', () => {
+test('motorcycle storage and entry are separate from car; B bank matches the separately reviewed revision', () => {
   const page = read('../src/teoria/TeoriaPage.jsx');
   assert.ok(page.includes("const STORAGE = 'ugabuga.teoria-il.b.v1'"));
   assert.notEqual(MOTO_KEY, 'ugabuga.teoria-il.b.v1');
@@ -59,5 +59,5 @@ test('motorcycle storage and entry are separate from car; existing B bank remain
   assert.match(read('../src/teoria/SupplementalPractice.jsx'), /✕ יציאה/);
   const car = read('../src/teoria/data/il-b.json');
   const sha = createHash('sha256').update(car).digest('hex');
-  assert.equal(sha, 'db2ada9e4b5d924dedaeb06c3084370078e02e77f557f9b0f7590653b211bd1a');
+  assert.equal(sha, '6bb6e2653943332c054d352ca2eac8f269db6a4801ebb1ed48dd2bd72fc7f5dc');
 });

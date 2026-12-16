@@ -51,3 +51,13 @@ test('the Hebrew simulator is linked from the router, search, signs hub and site
   assert.match(get('../src/signs/SignsPages.jsx'),/to="\/teoria"/)
   assert.match(get('../public/sitemap-static.xml'),/<loc>https:\/\/ugabuga\.co\.il\/teoria<\/loc>/)
 })
+
+test('class B limits both answer-length cues in the question bank and exam subset',()=>{
+  const rows=Array.isArray(bank)?bank:bank.questions;
+  for(const pool of [rows,rows.filter(q=>q.examEligible!==false)]){
+    for(const boundary of [Math.min,Math.max]){
+      const hits=pool.filter(q=>q.options[q.answer].trim().length===boundary(...q.options.map(s=>s.trim().length))).length;
+      assert.ok(hits/pool.length<=.38,hits+'/'+pool.length+' answers signal their position by length');
+    }
+  }
+});
