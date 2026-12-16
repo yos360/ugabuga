@@ -3,13 +3,13 @@ import { Link } from 'react-router-dom'
 import SEO from '../../../components/ui/SEO'
 import Breadcrumbs from '../../../components/ui/Breadcrumbs'
 import SeoBody, { faqSchema } from '../../../components/ui/SeoBody'
-import { buildTest, scoreTest, newSeed, clock, KIND_NAMES } from '../../../utils/iqTest'
+import { nextQuestion, scoreTest, newSeed, clock, KIND_NAMES } from '../../../utils/iqTest'
 import { payVisitor } from '../../../utils/payVisitor'
 import { Stem, Option } from '../IqTest'
 import { createQuestScene, WORLD_COLORS } from './questScene'
 import './quest.css'
 
-// מסע ה־IQ של בוגה (/iq-test/quest, owner 16.12.2026): the same 25 questions and scoring as /iq-test, played as a
+// מסע ה־IQ של בוגה (/iq-test/quest, owner 16.12.2026): the same 25 adaptive questions and scoring as /iq-test, played as a
 // journey through five 3D worlds (ported from Thinkabara's Capy IQ Quest, with UGABUGA's own texts and guide).
 // The exact score is UGABUGA Pro (₪9.99, pack "iq"): the result is kept like /iq-test keeps it, so after paying the
 // visitor lands on /iq-test with the exact score open. No timer, no right/wrong during the quest.
@@ -19,12 +19,12 @@ const WORLDS = [
   { name: 'מפל המספרים', line: 'כל מספר מסתיר חוק.' },
   { name: 'יער הצורות', line: 'מה מסתתר בתוך הדוגמה?' },
   { name: 'תחנת הסיבובים', line: 'כאן כבר צריך להתרכז.' },
-  { name: 'פסגת הגאונים', line: 'השאלות הכי קשות. מי מגיע לקריסטל?' },
+  { name: 'פסגת הגאונים', line: 'האתגרים האחרונים. מי מגיע לקריסטל?' },
 ]
 const hex = n => '#' + n.toString(16).padStart(6, '0')
 const lo = iq => Math.max(60, Math.min(140, Math.floor((iq - 10) / 5) * 5))
 const FAQ = [
-  { q: 'מה ההבדל בין המסע למבחן ה־IQ הרגיל?', a: 'השאלות והציון זהים: 25 שאלות חשיבה מ־13 סוגים, מהקלה לקשה. במסע עוברים חמישה עולמות מונפשים עם בוגה, אוספים יהלומים, ואין שעון שלוחץ.' },
+  { q: 'מה ההבדל בין המסע למבחן ה־IQ הרגיל?', a: 'השאלות והציון זהים: 25 שאלות חשיבה מ־13 סוגים, שמתאימות את עצמן אליכם. במסע עוברים חמישה עולמות מונפשים עם בוגה, אוספים יהלומים, ואין שעון שלוחץ.' },
   { q: 'כמה זה עולה?', a: 'המסע בחינם, וגם טווח הציון בסוף. הציון המדויק, התעודה והכניסה ללוח השיאים הם חלק מעוגה בוגה פרו ועולים 9.99 ₪ בתשלום חד־פעמי.' },
   { q: 'האם זה מבחן IQ רשמי?', a: 'לא. זה מבחן חשיבה להנאה ולאתגר, ולא אבחון של פסיכולוג.' },
 ]
@@ -45,7 +45,7 @@ export default function IqQuest() {
   const showWorld = w => { sc.current && sc.current.world(w); setBanner(w); setTimeout(() => setBanner(b => (b === w ? null : b)), 2300) }
   const start = () => {
     const sd = newSeed()
-    setSeed(sd); setQs(buildTest(sd).slice(0, N)); setAnswers([]); setResult(null); setSecs(0); t0.current = Date.now()
+    setSeed(sd); setQs([nextQuestion(sd, 0)]); setAnswers([]); setResult(null); setSecs(0); t0.current = Date.now()
     sc.current && sc.current.reset(); setPhase('q'); showWorld(0)
     try { window.gtag?.('event', 'iq_quest_start') } catch { /* ignore */ }
     setTimeout(() => top.current && top.current.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
@@ -61,6 +61,7 @@ export default function IqQuest() {
       try { window.gtag?.('event', 'iq_quest_done') } catch { /* ignore */ }
       return
     }
+    setQs(list => [...list, nextQuestion(seed, a.length, list, a)])
     if (a.length % PER === 0) showWorld(a.length / PER)
   }
   const buy = async () => {
@@ -78,7 +79,7 @@ export default function IqQuest() {
       <p className="cq-kicker">הרפתקת IQ מונפשת</p>
       <h1 className="cq-title" aria-label="מסע ה־IQ של בוגה">{'מסע ה־IQ של בוגה'.split(' ').map((w, i) => <span key={i} style={{ animationDelay: `${i * 120}ms` }}>{w}&nbsp;</span>)}</h1>
       <p className="cq-sub">יוצאים עם בוגה לחמישה עולמות מרחפים. פותרים <b>25 אתגרי חשיבה</b>, אוספים יהלומים ומגיעים לקריסטל הזהב.</p>
-      <div className="cq-chips"><span>🧠 אותן שאלות כמו מבחן ה־IQ</span><span>⏳ בלי שעון</span><span>💎 יהלום על כל שאלה</span></div>
+      <div className="cq-chips"><span>🧠 אותן שאלות כמו מבחן ה־IQ</span><span>🎯 מתאים את עצמו אליכם</span><span>⏳ בלי שעון</span><span>💎 יהלום על כל שאלה</span></div>
       <div className="cq-worlds">{WORLDS.map((w, i) => <span key={w.name} style={{ '--c': hex(WORLD_COLORS[i].gem) }}>{w.name}</span>)}</div>
       <button type="button" className="cq-go" onClick={start}>יוצאים למסע ✨</button>
       <p className="cq-fine">בערך 15–20 דקות. בחינם. טווח הציון בחינם; הציון המדויק בעוגה בוגה פרו (9.99 ₪). לא מבחן IQ רשמי.</p>
@@ -129,7 +130,7 @@ export default function IqQuest() {
     <p className="text-center"><Link to="/iq-test" className="underline">למבחן ה־IQ הרגיל, עם שעון</Link> · <Link to="/iq-test/motion" className="underline">מירוצי תנועה</Link> · <Link to="/personality-test" className="underline">מבחן אישיות</Link></p>
     <div className="mt-8"><SeoBody paragraphs={[
       'מסע ה־IQ של בוגה הוא מבחן ה־IQ של עוגה בוגה בגרסת הרפתקה: אותן 25 שאלות חשיבה, מסדרות מספרים ומטריצות צורות ועד סיבוב בדמיון ויחסי מילים, מחולקות לחמישה עולמות מונפשים.',
-      'בכל עולם חמישה אתגרים, והם נעשים קשים יותר מעולם לעולם. אין שעון ואין תשובה נכונה או לא נכונה באמצע הדרך: רק בסוף רואים את טווח הציון.',
+      'בכל עולם חמישה אתגרים, והם מתאימים את עצמם אליכם: כשפותרים נכון, האתגר הבא קשה יותר. אין שעון ואין תשובה נכונה או לא נכונה באמצע הדרך: רק בסוף רואים את טווח הציון.',
     ]} faq={FAQ} /></div>
   </div>
 }

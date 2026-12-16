@@ -4,10 +4,10 @@ import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import { isLocalHost } from '../../utils/liveActivity'
-import { buildTest, scoreTest, iqTitle, randomNick, nickText, clock, TEST_SECONDS, KIND_NAMES, DOMAIN_NAMES, newSeed } from '../../utils/iqTest'
+import { nextQuestion, replayTest, N_QUESTIONS, scoreTest, iqTitle, randomNick, nickText, clock, TEST_SECONDS, KIND_NAMES, DOMAIN_NAMES, newSeed } from '../../utils/iqTest'
 import { payVisitor } from '../../utils/payVisitor'
 
-// The hard IQ test (/iq-test): 25 generated questions (was 30), 17 minutes, a score of 60–160 and a leaderboard
+// The hard IQ test (/iq-test): 25 adaptive questions (since 16.12.2026, like Thinkabara; was 30 fixed), 17 minutes, a score of 60–160 and a leaderboard
 // (owner's request, 1.12.2026: very hard, with scores, so people want to beat whoever came before them).
 // Nicknames on the board are drawn, never typed. A local build never writes to the live database.
 const DB = import.meta.env?.VITE_PARTY_DB_URL || 'https://efhgyispuwxcplvzipcy.supabase.co'
@@ -150,8 +150,8 @@ function saveCertificate(result, name) {
 }
 
 const FAQ = [
-  { q: 'כמה שאלות יש במבחן וכמה זמן הוא נמשך?', a: '25 שאלות ב־17 דקות. תשע הראשונות קלות, שמונה האמצעיות בינוניות ושמונה האחרונות קשות מאוד: סדרות מספרים, מטריצות צורות, לוגיקה של לוחות, סיבוב צורות בדמיון, הסקה, פעולות סודיות וסדרות אותיות.' },
-  { q: 'איך מחושב הציון?', a: 'שאלה קשה שווה יותר משאלה קלה. הציון נע בין 60 ל־160: מי שלא ענה נכון על אף שאלה מקבל 60, ומי שפתר את כל 30 השאלות מקבל 160. בשוויון ציונים מנצח מי שסיים מהר יותר.' },
+  { q: 'כמה שאלות יש במבחן וכמה זמן הוא נמשך?', a: '25 שאלות ב־17 דקות. המבחן מתאים את עצמו אליכם: כשעונים נכון השאלה הבאה קשה יותר, וכשטועים היא קלה יותר. יש בו סדרות מספרים, מטריצות צורות, לוגיקה של לוחות, סיבוב צורות בדמיון, הסקה, פעולות סודיות וסדרות אותיות.' },
+  { q: 'איך מחושב הציון?', a: 'הציון מחושב כמו במבחנים מותאמים: לא רק כמה תשובות נכונות, אלא גם כמה קשות היו השאלות שפתרתם. הציון נע בין 60 ל־160. בשוויון ציונים מנצח מי שסיים מהר יותר.' },
   { q: 'כמה זה עולה?', a: 'המבחן עצמו בחינם, וגם טווח הציון, פרופיל היכולות וההסברים לכל שאלה. הציון המדויק, התעודה האישית והכניסה ללוח השיאים עולים 9.99 ₪ בתשלום חד־פעמי ומאובטח, בלי מנוי.' },
   { q: 'האם זה מבחן IQ רשמי?', a: 'לא. זה מבחן חשיבה בסגנון מבחני IQ, להנאה ולאתגר. הציון אינו אבחון מקצועי ואינו מחליף מבחן שמעביר פסיכולוג. מבחן IQ רשמי נעשה רק אצל איש מקצוע.' },
   { q: 'איך נכנסים ללוח השיאים?', a: 'בסוף המבחן מקבלים כינוי מוגרל (למשל "ינשוף חכם 42") ולוחצים על "הכניסו אותי ללוח". לא מקלידים שם ולא נשמר שום פרט אישי. יש לוח יומי, לוח שבועי ולוח של כל הזמנים.' },
@@ -188,7 +188,7 @@ export default function IqTest() {
     try { last = JSON.parse(localStorage.getItem(LAST_KEY) || 'null') } catch { /* none */ }
     fetch(`/api/pay?o=${o}`).then(r => r.json()).then(j => {
       if (!j?.ok || j.pack !== 'iq' || j.status !== 'paid' || !last?.seed) return
-      const qs = buildTest(last.seed)
+      const qs = replayTest(last.seed, last.answers)
       setSeed(last.seed); setRanked(true); setQuestions(qs); setAnswers(last.answers); setResult(last.result); setPhase('done'); setPaid(true)
     }).catch(() => {})
   }, [])
@@ -200,7 +200,11 @@ export default function IqTest() {
 
   const finish = given => {
     const seconds = Math.max(1, Math.min(TEST_SECONDS, Math.round((Date.now() - started.current) / 1000)))
-    const r = { ...scoreTest(questions, given), seconds }
+    // Time up before the end: the questions not reached count as wrong (the paper is rebuilt to its full 25).
+    given = [...given, ...Array(Math.max(0, N_QUESTIONS - given.length)).fill(null)].slice(0, N_QUESTIONS)
+    const qs = replayTest(seed, given)
+    setQuestions(qs); setAnswers(given)
+    const r = { ...scoreTest(qs, given), seconds }
     setResult(r); setPhase('done'); setSaved(null); setPaid(false)
     try { localStorage.setItem(LAST_KEY, JSON.stringify({ seed, answers: given, result: r })) } catch { /* private mode */ }
     const old = readStore().best
@@ -226,15 +230,16 @@ export default function IqTest() {
   const start = fromFriend => {
     const mine = typeof fromFriend === 'string' ? fromFriend : newSeed()
     setSeed(mine); setRanked(typeof fromFriend !== 'string')
-    const qs = buildTest(mine)
-    setQuestions(qs); setAnswers(qs.map(() => null)); setAt(0); setLeft(TEST_SECONDS); setResult(null)
+    setQuestions([nextQuestion(mine, 0)]); setAnswers([]); setAt(0); setLeft(TEST_SECONDS); setResult(null)
     started.current = Date.now(); setPhase('run')
     top.current?.scrollIntoView({ block: 'start' })
   }
+  // Adaptive (owner 16.12.2026, like Thinkabara): the next question is made from the answers so far.
   const answer = choice => {
-    const next = answers.map((a, i) => (i === at ? choice : a))
+    const next = [...answers.slice(0, at), choice]
     setAnswers(next)
-    if (at + 1 >= questions.length) finish(next); else setAt(at + 1)
+    if (at + 1 >= N_QUESTIONS) { finish(next); return }
+    setQuestions(qs => [...qs.slice(0, at + 1), nextQuestion(seed, at + 1, qs.slice(0, at + 1), next)]); setAt(at + 1)
   }
   const save = () => {
     if (!result || saved) return
@@ -269,8 +274,8 @@ export default function IqTest() {
         {challenge && <p className="mb-4 rounded-xl border-2 border-slate-800 bg-white px-3 py-3 text-center text-lg font-black">🥊 חבר אתגר אתכם!{challenge.score ? ` הוא קיבל ${challenge.score}.` : ''} תקבלו בדיוק את אותן 30 שאלות. מצליחים לעקוף?</p>}
         <ul className="space-y-2 text-lg font-bold">
           <li>⏱️ 17 דקות לכל המבחן, השעון לא עוצר</li>
-          <li>📈 9 שאלות קלות, 8 בינוניות ו־8 שרק מעטים פותרים</li>
-          <li>🎯 ציון מ־60 עד 160, שאלה קשה שווה יותר</li>
+          <li>📈 המבחן מתאים את עצמו: עונים נכון, השאלות מתקשות</li>
+          <li>🎯 ציון מ־60 עד 160, לפי כמה קשות השאלות שפתרתם</li>
           <li>↩️ אין חזרה אחורה. אפשר לדלג, אבל דילוג הוא טעות</li>
           <li>🏆 עם הציון המדויק (עוגה בוגה פרו) נכנסים ללוח השיאים עם כינוי מוגרל</li>
         </ul>
@@ -288,11 +293,11 @@ export default function IqTest() {
 
     {phase === 'run' && q && <div aria-live="polite">
       <div className="mb-3 flex items-center justify-between gap-3 text-lg font-black">
-        <span>שאלה {at + 1} מתוך {questions.length}</span>
+        <span>שאלה {at + 1} מתוך {N_QUESTIONS}</span>
         <span aria-label={`רמת קושי ${q.level} מתוך 5`}>{'★'.repeat(q.level)}<span className="text-slate-300">{'★'.repeat(5 - q.level)}</span></span>
         <span dir="ltr" className={`rounded-xl border-2 border-slate-800 px-3 py-1 ${left <= 60 ? 'bg-red-600 text-white' : 'bg-white text-slate-900'}`}>{clock(left)}</span>
       </div>
-      <div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-slate-900" style={{ width: `${(at / questions.length) * 100}%` }} /></div>
+      <div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-slate-900" style={{ width: `${(at / N_QUESTIONS) * 100}%` }} /></div>
       <div className="mt-4 rounded-3xl border-2 border-slate-800 bg-[var(--postit)] p-4 text-slate-900 sketch-shadow">
         <p className="mb-1 text-center text-sm font-bold text-slate-600">{KIND_NAMES[q.kind]}</p>
         <h2 className="mb-4 text-center text-xl font-black">{q.prompt}</h2>
