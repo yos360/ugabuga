@@ -1,5 +1,6 @@
-/* Capy Classroom. The stage is a size container: widget text scales with the widget (cqmin), so boards look the same on any screen. */
-.cc-shell { --o: #f28c28; --b: #5b3416; --t: #11806b; --ink: #2a1d12; --soft: #ffe7cc; font-family: inherit; }
+/* UGABUGA classroom board. The stage is a size container: widget text scales with the widget (cqmin), so boards look the same on any screen. */
+.cc-shell { --o: #f28c28; --b: #5b3416; --t: #11806b; --ink: #2a1d12; --soft: #ffe7cc; font-family: 'Fredoka', 'Heebo', system-ui, sans-serif; }
+.cc-shell input, .cc-shell textarea, .cc-shell button, .cc-shell select { font-family: inherit; }
 .cc-shell:fullscreen { background: #000; display: flex; flex-direction: column; justify-content: center; padding: 0; }
 .cc-shell:fullscreen .cc-top, .cc-shell:fullscreen .cc-help { display: none; }
 .cc-shell:fullscreen .cc-stage { width: min(100vw, 177.78vh); margin: auto; border-radius: 0; border: 0; }
@@ -141,9 +142,9 @@
 .cc-sketch { width: 100%; flex: 1; min-height: 0; background: #fff; border-radius: 10px; border: 2px solid var(--line); touch-action: none; cursor: crosshair; }
 .cc-sw { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #eadccb; cursor: pointer; padding: 0; } .cc-sw.on { outline: 3px solid var(--o); outline-offset: 2px; }
 .cc-empty { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-size: 2.2cqw; opacity: .7; } .cc-empty div { font-size: 8cqw; }
-.cc-capy { position: absolute; right: 1.2cqw; bottom: 1.2cqw; z-index: 100001; display: flex; align-items: flex-end; gap: 6px; pointer-events: none; }
-.cc-capy img { width: 4.6cqw; height: 4.6cqw; min-width: 38px; min-height: 38px; border-radius: 30%; box-shadow: 0 4px 12px rgba(0, 0, 0, .2); pointer-events: auto; cursor: pointer; transition: transform .2s; }
-.cc-capy.talk img { animation: ccHop .5s 2; }
+.cc-buga { position: absolute; right: 1.2cqw; bottom: 1.2cqw; z-index: 100001; display: flex; align-items: flex-end; gap: 6px; pointer-events: none; }
+.cc-buga img { width: 4.6cqw; height: 4.6cqw; min-width: 38px; min-height: 38px; border-radius: 30%; box-shadow: 0 4px 12px rgba(0, 0, 0, .2); pointer-events: auto; cursor: pointer; transition: transform .2s; }
+.cc-buga.talk img { animation: ccHop .5s 2; }
 @keyframes ccHop { 50% { transform: translateY(-30%) rotate(-6deg); } }
 .cc-bubble { background: #fff; color: #2a1d12; border: 3px solid var(--o); border-radius: 18px 18px 4px 18px; padding: .8cqw 1.4cqw; font-weight: 800; font-size: max(13px, 1.7cqw); max-width: 32cqw; animation: ccPop .3s; box-shadow: 0 4px 14px rgba(0, 0, 0, .2); }
 .cc-wb { position: absolute; inset: 0; z-index: 100000; }
@@ -223,3 +224,28 @@ p.cc-help { font-size: .88rem; opacity: .8; margin: 8px 0 0; }
 /* Accessibility (16.12.2026 audit): visible keyboard focus, and calm motion for people who ask for it. */
 .cc-shell :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .cc-shell *, .cc-shell *::before, .cc-shell *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+/* Clock looks (16.12.2026) */
+.cc-clock { position: relative; width: 100%; height: 100%; }
+.cc-clock .cc-big { font-size: 30cqmin; }
+.cc-secs { font-size: .38em; opacity: .55; }
+.cc-flipclock { display: flex; align-items: center; gap: 1.2cqmin; }
+.cc-flipclock > b { font-size: 12cqmin; line-height: 1; opacity: .7; }
+.cc-flipclock .flip-counter { gap: .8cqmin; perspective: 60cqmin; }
+.cc-flipclock .flip-card { width: 12cqmin; height: 18cqmin; font: 700 14cqmin/18cqmin 'Fredoka', 'Heebo', sans-serif; border-radius: 1.6cqmin; }
+.cc-flipclock .flip-half > span { height: 18cqmin; }
+.cc-flipclock .flip-top { border-radius: 1.6cqmin 1.6cqmin 0 0; } .cc-flipclock .flip-bottom { border-radius: 0 0 1.6cqmin 1.6cqmin; }
+.cc-dial { width: min(86cqmin, 100%); height: min(86cqmin, 100%); filter: drop-shadow(0 1cqmin 1.5cqmin rgba(0, 0, 0, .25)); }
+.cc-dialn { font: 700 15px 'Fredoka', 'Heebo', sans-serif; fill: #5b3416; }
+.cc-dial.vin .cc-dialn { font: 600 13px 'Frank Ruhl Libre', Georgia, 'Times New Roman', serif; fill: #3a2808; letter-spacing: -.5px; }
+.cc-dialb { font: 600 8px 'Frank Ruhl Libre', Georgia, serif; fill: #7a5a1c; letter-spacing: 1px; }
+.cc-clockbar { position: absolute; bottom: 1cqmin; inset-inline: 0; display: flex; justify-content: center; gap: .8cqmin; opacity: 0; transition: opacity .2s; }
+.cc-w:hover .cc-clockbar, .cc-clockbar:focus-within { opacity: 1; }
+@media (hover: none) { .cc-clockbar { opacity: .85; } }
+.cc-clockbar button { border: 2px solid var(--line); background: var(--card, #fff); border-radius: 999px; font-size: max(13px, 5cqmin); line-height: 1; padding: .8cqmin 1.6cqmin; cursor: pointer; }
+.cc-clockbar button.on { border-color: var(--o); background: var(--soft); }
+/* Today's date */
+.cc-date { gap: 1cqmin; }
+.cc-dateday { font-size: 12cqmin; font-weight: 700; color: var(--o); line-height: 1.1; }
+.cc-datenum { font-size: 34cqmin; font-weight: 700; line-height: .95; }
+.cc-date .cc-sub.heb { font-size: max(11px, 6cqmin); opacity: .65; }

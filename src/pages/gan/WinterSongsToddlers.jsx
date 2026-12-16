@@ -61,6 +61,17 @@ export default function WinterSongsToddlers() {
       <p className="mt-3"><b>בטיחות:</b> בלי צמר גפן, חוטים או טיפות קטנות בהישג יד, כי בגיל הזה הכול נכנס לפה. צעיפים רק ביד ובהשגחה, לא סביב הצוואר.</p>
     </section>
 
+    <section className="mb-8 rounded-3xl border-2 border-[var(--border)] bg-white p-5 sketch-shadow-sm">
+      <h2 className="mb-2 text-2xl font-bold">🎶 איך מלמדים פעוטות שיר חדש בשלושה ימים</h2>
+      <ol className="mb-4 list-decimal space-y-1 pr-6 text-lg">
+        <li><b>יום ראשון:</b> רק התנועה, בלי מילים. מראים את הידיים ושרים בשקט לצד התנועה.</li>
+        <li><b>יום שני:</b> אותה תנועה עם המילים. עוצרים לפני המילה האחרונה בשורה, ומחכים שהפעוטות ישלימו.</li>
+        <li><b>יום שלישי:</b> הילדים מובילים. מי שרוצה מראה תנועה, וכולם חוזרים עליה.</li>
+      </ol>
+      <p className="mb-4 text-lg">שיר אחד ליום מספיק. כשהפעוטות מבקשים "עוד פעם", זה סימן שהשיר נקלט.</p>
+      <div className="text-center"><button type="button" onClick={() => setPrint(true)} className="min-h-[48px] rounded-xl border-2 border-[var(--border)] bg-white px-5 font-bold">🖨️ מדפיסים את השירים והמפגש (2 דפים) לתלות בגן</button></div>
+    </section>
+
     {print && <PrintPreview title="שירי חורף לפעוטות" onClose={() => setPrint(false)}>
       <article className="buga-a4">
         <h2 style={{ fontSize: 24, margin: '0 0 4mm' }}>🌧️ שירי חורף לפעוטות</h2>

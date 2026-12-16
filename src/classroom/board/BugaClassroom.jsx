@@ -1,4 +1,4 @@
-// UGABUGA classroom board (owner 16.12.2026): the Thinkabara Capy Classroom in Hebrew, all features free for now.
+// UGABUGA classroom board (owner 16.12.2026): a projector board in Hebrew, all features free for now.
 // Widgets live on a 16:9 stage in percent units; saved in this browser; "Share" puts the board in the link hash.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { W as BASE, chime } from './widgets.jsx'
@@ -14,6 +14,38 @@ const KEY = 'ugabuga-classroom-v1'
 const THEMES = { cream: 'קרם', orange: 'כתום', mint: 'מנטה', sky: 'שמיים', night: 'עת', chalk: 'לוח גיר', snow: 'חורף', cork: 'לוח שעם' }
 const ACCENTS = ['', '#f28c28', '#11806b', '#4a5bd6', '#d0453b', '#c9568f', '#7aa62a', '#5b3416']
 let uid = Date.now() % 100000
+// Layout (owner 16.12.2026: a new widget must fit in with the others, not land on top of them).
+const G = 1.5 // gap between widgets, % of the board
+const hits = (a, b) => a.x < b.x + b.w + G && b.x < a.x + a.w + G && a.y < b.y + b.h + G && b.y < a.y + a.h + G
+// First free spot for a w×h widget, scanning from the top right (the board reads right to left).
+function freeSpot(ws, w, h) {
+  const live = ws.filter(o => !o.max)
+  for (let y = G; y + h <= 100 - G + 0.01; y += 1) for (let x = 100 - G - w; x >= G - 0.01; x -= 1) {
+    const c = { x, y, w, h }
+    if (!live.some(o => hits(c, o))) return c
+  }
+  return null
+}
+// Tidy every widget into an even grid (right to left, top to bottom), each in its own cell.
+function tile(ws) {
+  const list = ws.filter(o => !o.max), n = list.length
+  if (!n) return ws
+  const cols = Math.ceil(Math.sqrt(n * 1.4)), rows = Math.ceil(n / cols)
+  const cw = (100 - G * (cols + 1)) / cols, ch = (100 - G * (rows + 1)) / rows
+  const pos = new Map(list.map((o, i) => { const c = i % cols, r = Math.floor(i / cols); return [o.id, { x: +(100 - G - (c + 1) * cw - c * G).toFixed(2), y: +(G + r * (ch + G)).toFixed(2), w: +cw.toFixed(2), h: +ch.toFixed(2) }] }))
+  return ws.map(o => pos.has(o.id) ? { ...o, ...pos.get(o.id) } : o)
+}
+// After a drag: pull the widget's edges onto the nearest edges of the others (and the board), so rows line up.
+function snapEdges(w, ws) {
+  const T = 2, xs = [G, 100 - G], ys = [G, 100 - G]
+  for (const o of ws) if (o.id !== w.id && !o.max) { xs.push(o.x, o.x + o.w, o.x - G, o.x + o.w + G); ys.push(o.y, o.y + o.h, o.y - G, o.y + o.h + G) }
+  const near = (v, list) => { let b = null; for (const t of list) if (Math.abs(t - v) <= T && (b === null || Math.abs(t - v) < Math.abs(b - v))) b = t; return b }
+  let { x, y } = w
+  const l = near(x, xs), r = near(x + w.w, xs), t = near(y, ys), b = near(y + w.h, ys)
+  if (l !== null && (r === null || Math.abs(l - x) <= Math.abs(r - x - w.w))) x = l; else if (r !== null) x = r - w.w
+  if (t !== null && (b === null || Math.abs(t - y) <= Math.abs(b - y - w.h))) y = t; else if (b !== null) y = b - w.h
+  return { ...w, x: +x.toFixed(2), y: +y.toFixed(2) }
+}
 const mk = (type, x, y, w, h, d) => ({ id: ++uid, type, x, y, w: w ?? W[type].w, h: h ?? W[type].h, d: { ...W[type].d, ...(d || {}) } })
 const TEMPLATES = {
   morning: ['☀️ מפגש בוקר', () => [mk('banner', 2, 3, 62, 13, { t: 'בוקר טוב, כוכבים! ☀️' }), mk('date', 66, 3, 32, 24), mk('schedule', 2, 19, 30, 62), mk('mood', 34, 19, 30, 30), mk('vocab', 34, 52, 30, 38), mk('clock', 66, 30, 32, 22), mk('names', 66, 55, 32, 35)]],
@@ -21,7 +53,7 @@ const TEMPLATES = {
   groups: ['🧩 עבודה בקבוצות', () => [mk('text', 2, 4, 40, 42, { t: 'משימה לקבוצה:\n1. קוראים את הכרטיס\n2. מחליטים יחד\n3. אחד כותב\n4. מוכנים לשתף' }), mk('groups', 44, 4, 54, 52), mk('timer', 2, 50, 30, 46, { left: 900, total: 900 }), mk('voice', 34, 60, 30, 36, { l: 3 }), mk('names', 66, 60, 32, 36)]],
   test: ['📝 יום מבחן', () => [mk('banner', 2, 3, 96, 14, { t: 'מבחן מתקיים, בבקשה לשמור על שקט 🤫', c: 2 }), mk('timer', 2, 20, 46, 50, { left: 2400, total: 2400 }), mk('checklist', 50, 20, 48, 50, { items: [{ x: 'שם על כל דף' }, { x: 'לענות על כל שאלה' }, { x: 'לבדוק את העבודה' }, { x: 'לקרוא ספר בסיום' }] }), mk('light', 2, 73, 14, 24, { l: 0 }), mk('signals', 18, 73, 40, 24), mk('clock', 60, 73, 38, 24)]],
   game: ['🏆 שעשועון', () => [mk('quizgrid', 2, 3, 62, 94), mk('timer', 66, 3, 32, 40, { left: 30, total: 30 }), mk('buzzer', 66, 46, 32, 51, { teams: ['קבוצה 1', 'קבוצה 2', 'קבוצה 3'] })]],
-  review: ['🎯 משחקי חזרה', () => [mk('score', 2, 3, 56, 34, { t: [{ n: 'קפיברות', s: 0 }, { n: 'תפוזים', s: 0 }] }), mk('spinner', 60, 3, 38, 52), mk('facts', 2, 40, 28, 57), mk('scramble', 32, 40, 26, 57), mk('reveal', 60, 58, 38, 39)]],
+  review: ['🎯 משחקי חזרה', () => [mk('score', 2, 3, 56, 34, { t: [{ n: 'עוגות', s: 0 }, { n: 'תפוזים', s: 0 }] }), mk('spinner', 60, 3, 38, 52), mk('facts', 2, 40, 28, 57), mk('scramble', 32, 40, 26, 57), mk('reveal', 60, 58, 38, 39)]],
   play: ['🎲 שישי כיפי', () => [mk('tictac', 2, 3, 30, 60), mk('four', 34, 3, 36, 64), mk('wyr', 72, 3, 26, 46), mk('mystery', 72, 52, 26, 45), mk('dice', 2, 66, 30, 31)]],
   learn: ['📚 לומדים עם האתר', () => [mk('lib', 2, 3, 70, 94), mk('timer', 74, 3, 24, 40), mk('names', 74, 46, 24, 51)]],
   brain: ['🤸 הפסקת תנועה', () => [mk('brain', 4, 6, 56, 44), mk('vtimer', 64, 6, 32, 60, { left: 120, total: 120 }), mk('dice', 4, 54, 28, 40), mk('coin', 34, 54, 26, 40)]],
@@ -75,7 +107,14 @@ export default function BugaClassroom() {
   const setD = id => p => setS(o => ({ ...o, ws: o.ws.map(w => w.id === id ? { ...w, d: { ...w.d, ...p } } : w) }))
   // Bring to front with a z number, never by reordering (moving DOM nodes mid-press cancels the click).
   const front = id => setS(o => { const top = Math.max(0, ...o.ws.map(x => x.z0 || 0)), w = o.ws.find(x => x.id === id); return !w || ((w.z0 || 0) === top && top > 0) ? o : { ...o, ws: o.ws.map(x => x.id === id ? { ...x, z0: top + 1 } : x) } })
-  const add = type => { if (!FREE.has(type) && !gate(type)) return; const n = s.ws.length, w = { ...mk(type, 6 + (n * 4) % 40, 6 + (n * 5) % 30), z0: Math.max(0, ...s.ws.map(x => x.z0 || 0)) + 1 }; setS(o => ({ ...o, ws: [...o.ws, w] })); setMenu(''); say(`${W[type].e} ${W[type].n} נוסף!`) }
+  const add = type => {
+    if (!FREE.has(type) && !gate(type)) return
+    const bw = W[type].w, bh = W[type].h, z0 = Math.max(0, ...s.ws.map(x => x.z0 || 0)) + 1
+    const spot = freeSpot(s.ws, bw, bh) || freeSpot(s.ws, bw * 0.75, bh * 0.75) || freeSpot(s.ws, bw * 0.55, bh * 0.55)
+    const w = { ...mk(type, 0, 0), z0, ...(spot || {}) }
+    setS(o => ({ ...o, ws: spot ? [...o.ws, w] : tile([...o.ws, w]) })); setMenu(''); say(`${W[type].e} ${W[type].n} נוסף!`)
+  }
+  const arrange = () => { setS(o => ({ ...o, ws: tile(o.ws) })); say('🧩 הלוח מסודר!') }
   const sn = v => snap ? Math.round(v / 2) * 2 : v
   const drag = (e, w, mode) => {
     if (e.button !== 0 || (w.lock && mode === 'move')) return
@@ -84,7 +123,7 @@ export default function BugaClassroom() {
     const mv = ev => { const dx = (ev.clientX - sx) / r.width * 100, dy = (ev.clientY - sy) / r.height * 100
       if (mode === 'move') upW(w.id, { x: sn(clamp(o.x + dx, -o.w + 6, 94)), y: sn(clamp(o.y + dy, 0, 94)) })
       else upW(w.id, { w: sn(clamp(o.w + dx, 8, 100 - Math.max(0, o.x))), h: sn(clamp(o.h + dy, 8, 100 - o.y)) }) }
-    const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up) }
+    const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); if (mode === 'move') setS(o => ({ ...o, ws: o.ws.map(x => x.id === w.id && !x.max ? snapEdges(x, o.ws) : x) })) }
     addEventListener('pointermove', mv); addEventListener('pointerup', up)
   }
   const maxi = w => upW(w.id, w.max ? { ...w.max, max: null } : { max: { x: w.x, y: w.y, w: w.w, h: w.h }, x: 0, y: 0, w: 100, h: 100, z0: 9999 })
@@ -108,6 +147,7 @@ export default function BugaClassroom() {
       <button className={'cc-t' + (menu === 'theme' ? ' on' : '')} onClick={() => tog('theme')} title="עיצוב">🎨</button>
       <button className={'cc-t' + (wb ? ' on' : '')} onClick={() => { if (gate('wb')) setWb(!wb) }} title="לוח ציור (W)">🖊️</button>
       <button className="cc-t" onClick={share} title="שיתוף">🔗</button>
+      <button className="cc-t" onClick={arrange} title="סידור כל הווידג׳טים ברשת">🧩 סידור</button>
       <button className={'cc-t' + (snap ? ' on' : '')} onClick={() => setSnap(!snap)} title="הצמדה לרשת">🧲</button>
       <button className="cc-t go" onClick={() => fullscreen(shell.current)} title="מסך מלא (F)">⛶</button>
     </div>
@@ -130,12 +170,12 @@ export default function BugaClassroom() {
           <div className="cc-row sm">{ACCENTS.map(c => <button key={c || 'x'} className={'cc-sw' + ((w.a || '') === c ? ' on' : '')} style={{ background: c || 'linear-gradient(135deg,#fff 45%,#d0453b 50%,#fff 55%)' }} onClick={() => upW(w.id, { a: c })} aria-label="צבע" />)}</div>
           <div className="cc-row sm"><button className="cc-b" onClick={() => upW(w.id, { z: Math.max(0.6, +((w.z || 1) - 0.1).toFixed(1)) })}>A−</button><b>{Math.round((w.z || 1) * 100)}%</b><button className="cc-b" onClick={() => upW(w.id, { z: Math.min(2, +((w.z || 1) + 0.1).toFixed(1)) })}>A+</button></div>
           <div className="cc-row sm"><button className="cc-b" onClick={() => { setS(o => ({ ...o, ws: [...o.ws, { ...w, id: ++uid, x: Math.min(90, w.x + 3), y: Math.min(90, w.y + 3), max: null, z0: (w.z0 || 0) + 1 }] })); setOpt(null) }}>⧉ העתקה</button><button className="cc-b" onClick={() => maxi(w)}>{w.max ? '🗗 שחזור' : '⛶ גדול'}</button><button className="cc-b" onClick={() => upW(w.id, { lock: !w.lock })}>{w.lock ? '🔓 שחרור' : '📌 נעיצה'}</button></div></div>}
-        <div className="cc-body" style={w.z && w.z !== 1 ? { zoom: w.z } : undefined}>{locked ? <div className="cc-col"><div className="cc-emo">🔒</div></div> : <R d={w.d} set={setD(w.id)} say={say} kb={kb} />}</div>
+        <div className="cc-body" style={w.z && w.z !== 1 ? { zoom: w.z } : undefined}>{locked ? <div className="cc-col"><div className="cc-emo">🔒</div></div> : <R d={w.d} set={setD(w.id)} say={say} kb={kb} big={() => maxi(w)} isMax={!!w.max} />}</div>
         <i className="cc-rs" onPointerDown={e => drag(e, w, 'size')} aria-hidden="true" />
       </section> })}
-      {!s.ws.length && <div className="cc-empty"><div>🦫</div><p>הלוח ריק. לחצו <b>➕ הוספה</b>, <b>🎮 משחקי כיתה</b> או <b>✨ תבניות</b>.</p></div>}
+      {!s.ws.length && <div className="cc-empty"><div>🎂</div><p>הלוח ריק. לחצו <b>➕ הוספה</b>, <b>🎮 משחקי כיתה</b> או <b>✨ תבניות</b>.</p></div>}
       {wb && <Whiteboard onClose={() => setWb(false)} />}
-      <div className={'cc-capy' + (bubble ? ' talk' : '')} aria-live="polite">{bubble && <span key={bubble.k} className="cc-bubble">{bubble.t}</span>}<img src="/favicon.svg" alt="" width="64" height="64" onClick={() => say(['🦫 אתם תותחים!', '🍊 איזה כיף שיש שיעור!', '🌟 עבודה מצוינת, כולם!', '🤫 קפיברות רגועות. ואתם?', '📚 ללמוד זה החטיף האהוב עליי.'][Math.floor(Math.random() * 5)])} /></div>
+      <div className={'cc-buga' + (bubble ? ' talk' : '')} aria-live="polite">{bubble && <span key={bubble.k} className="cc-bubble">{bubble.t}</span>}<img src="/favicon.svg" alt="" width="64" height="64" onClick={() => say(['🎂 אתם תותחים!', '🍊 איזה כיף שיש שיעור!', '🌟 עבודה מצוינת, כולם!', '🤫 בוגה בשקט. ואתם?', '📚 ללמוד זה החטיף האהוב עליי.'][Math.floor(Math.random() * 5)])} /></div>
     </div>
     <p className="cc-help no-print">גוררים ווידג׳ט מהפס העליון, משנים גודל מהפינה, לחיצה כפולה על הפס מגדילה. <b>⋯</b> = כותרת, צבע, גודל טקסט, העתקה, נעיצה. מקשים: <kbd>חלל</kbd> טיימר · <kbd>N</kbd> שם · <kbd>W</kbd> לוח ציור · <kbd>F</kbd> מסך מלא.</p>
   </div>

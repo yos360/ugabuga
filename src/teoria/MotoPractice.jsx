@@ -40,7 +40,7 @@ export default function MotoPractice({ onBack }) {
     <div className="il-theory-shell">
       <header className="il-theory-hero">
         <span className="il-theory-kicker">תרגול משלים ל־<bdi>A2 / A1</bdi></span>
-        <h1 ref={!plan ? title : null} tabIndex={-1}>תאוריה לאופנוע עם קפי</h1>
+        <h1 ref={!plan ? title : null} tabIndex={-1}>תאוריה לאופנוע עם בוגה</h1>
         <p>מתרגלים תרחישי רכיבה, זיהוי סיכונים ודיני תעבורה לרוכבים.</p>
         <button type="button" className="il-theory-primary" onClick={onBack}>מעבר לתרגול רכב פרטי (<bdi>B</bdi>)</button>
       </header>
