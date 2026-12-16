@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 test('every recorded clip is uploaded to the audio bucket', () => {
   const root = fileURLToPath(new URL('../public/audio/', import.meta.url))
   const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)])
-  const uploaded = new Set(readFileSync(new URL('../scripts/audio/r2-uploaded.txt', import.meta.url), 'utf8').split('\n').filter(Boolean))
+  const uploaded = new Set(readFileSync(new URL('../scripts/audio/r2-uploaded.txt', import.meta.url), 'utf8').split(/\r?\n/).filter(Boolean))
   const missing = walk(root).filter(f => f.endsWith('.mp3')).map(f => 'audio/' + relative(root, f).replaceAll('\\', '/')).filter(k => !uploaded.has(k))
   assert.deepEqual(missing.slice(0, 20), [], `${missing.length} clips are not uploaded — run: node scripts/upload-audio.mjs`)
 })

@@ -1,3 +1,4 @@
+import tractorBank from './data/il-tractor.json';
 import motoBank from './data/il-moto-a2-a1.json';
 import c1Bank from './data/il-c1.json';
 import heavyBank from './data/il-heavy-c.json';
@@ -21,6 +22,15 @@ const busProfile = {
 };
 
 export const supplemental = {
+  tractor: {
+    bank: tractorBank, storageKey: 'ugabuga.teoria-il.tractor.v1', name: 'תרגול לנהיגה בטרקטור', code: '1',
+    labels: { licensing: 'רישוי והכשרה', road: 'נהיגה וגרירה', safety: 'בטיחות בעבודה' },
+    introduction: 'תרגול ראשוני בדרגה 1 עם שאלות מקוריות על רישוי, גרירה ובטיחות בטרקטור.',
+    officialHeading: 'מה צריך לדעת לפני המבחן?',
+    officialBlurb: 'זהו תרגול משלים, לא מבחן רשמי או סימולציה של מבחן שלם. מספר השאלות, ציון המעבר וזמן הבחינה לדרגה 1 לא אומתו בנפרד.',
+    eligibility: 'לפי משרד התחבורה, אפשר להתחיל ללמוד בגיל 15, להיבחן בעיוני בגיל 15 וחצי, ולהיבחן במעשי מגיל 16, בכפוף לשאר דרישות הרישוי.',
+    url: 'https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=5', authority: 'דרגה 1 באתר משרד התחבורה',
+  },
   moto: {
     bank: motoBank, storageKey: MOTO_KEY, labels: MOTO_TOPICS, name: 'תאוריה לאופנוע', code: 'A2 / A1',
     introduction: 'מתרגלים תרחישי רכיבה, זיהוי סיכונים ודיני תעבורה לרוכבים.',
