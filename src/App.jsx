@@ -507,6 +507,7 @@ const ChessPrintablePage = lazy(() => import('./pages/chess/ChessPrintablePage')
 const OnlineGamesHub = lazy(() => import('./pages/arcade/OnlineGamesHub'))
 const BrainGamesPage = lazy(() => import('./pages/arcade/BrainGamesPage'))
 const DailyChallenge = lazy(() => import('./pages/arcade/DailyChallenge'))
+const CapyQuestDaily = lazy(() => import('./pages/arcade/CapyQuestDaily'))
 const MarathonPage = lazy(() => import('./pages/arcade/MarathonPage'))
 const OnlineGamePage = lazy(() => import('./pages/arcade/OnlineGamePage'))
 const SudokuHub = lazy(() => import('./pages/sudoku/SudokuPages').then(m => ({ default: m.SudokuHub })))
@@ -1005,6 +1006,7 @@ export default function App() {
               <Route path="/brain-games/logic" element={<BrainGamesPage topic="logic" />} />
               <Route path="/brain-games/kids" element={<BrainGamesPage topic="kids" />} />
               <Route path="/online-games/today" element={<DailyChallenge />} />
+              <Route path="/online-games/capy-quest-daily" element={<CapyQuestDaily />} />
               <Route path="/online-games/marathon" element={<MarathonPage />} />
               <Route path="/online-games/:slug" element={<OnlineGamePage />} />
               <Route path="/printables/roots-project" element={<RootsProject />} />
