@@ -435,6 +435,7 @@ const GananetGiftPage = lazy(() => import('./pages/school/SchoolSeason').then(m 
 const HanukkahStaffGift = lazy(() => import('./pages/gifts/HanukkahStaffGift'))
 const SiddurPartyGift = lazy(() => import('./pages/gifts/SiddurPartyGift'))
 const HanukkahKidsGift = lazy(() => import('./pages/gifts/HanukkahKidsGift'))
+const TuBishvatKidsGift = lazy(() => import('./pages/gifts/TuBishvatKidsGift'))
 const KindergartenGraduation = lazy(() => import('./pages/school/SchoolSeason').then(m => ({ default: m.KindergartenGraduation })))
 const SixthGradeGraduation = lazy(() => import('./pages/school/SchoolSeason').then(m => ({ default: m.SixthGradeGraduation })))
 const SchoolSuppliesList = lazy(() => import('./pages/school/SchoolSeason').then(m => ({ default: m.SchoolSuppliesList })))
@@ -1770,6 +1771,7 @@ export default function App() {
               <Route path="/gifts/hanukkah-staff" element={<HanukkahStaffGift />} />
               <Route path="/gifts/siddur-party" element={<SiddurPartyGift />} />
               <Route path="/gifts/hanukkah-kids" element={<HanukkahKidsGift />} />
+              <Route path="/gifts/tu-bishvat-kids" element={<TuBishvatKidsGift />} />
               <Route path="/gifts/:age" element={<AgeGiftPage />} />
               <Route path="/recommended" element={<RecommendedHub />} />
               <Route path="/recommended/travel" element={<RecommendedGuide id="travel" />} />
