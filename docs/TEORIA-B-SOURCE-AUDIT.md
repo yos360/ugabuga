@@ -5,3 +5,7 @@ Correct-choice length audit with ties: full bank 188/446 shortest before, 161/44
 ## Right of way (2026-12-16)
 
 Reviewed all 22 items in this topic (il-b-001 through il-b-022) against public Ministry of Transport teaching material, RALBAD regulation summary for sign 303, and municipal/police guidance for regulation 65. Compared each prompt, keyed choice and rationale. Groups: 001–004, 018 and 022 (uncontrolled junction); 005–006 (exiting premises); 007–008 (roundabout); 009–011 and 019–021 (yield/stop and collision avoidance); 012–017 (junction occupancy, police and signal phases). Clarified wording in 009, 014, 017 and 022; updated the 012 source. No choices, answer positions or eligibility flags changed. Other topics were not part of this pass.
+
+## Speed and following distance (2026-12-16)
+
+Reviewed all 23 prompts, keyed choices and explanations in the speed topic. Cross-check groupings: 060–065 (regulation 54, Ministry of Transport driving textbook and Ministry of Education 2026 traffic education materials); 066 (Ministry of Transport maximum-speed technical specification, page 11, signs 222/223); 067–072 and 103 (regulations 51–52, Ministry textbook page 89); 073–077 (regulation 49 and RALBAD safe following-distance guidance); 078–081 (Ministry textbook stopping distance, page 22). Clarified the wording of 074 and 078 and updated the citation for 066. No choices, keyed positions or eligibility flags changed.
