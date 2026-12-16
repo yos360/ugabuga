@@ -98,8 +98,8 @@ export default function Navbar() {
 
   const closeMobile = () => setMobileOpen(false)
   const kidsActive = pathname === KIDS_ZONE.to
-  // Buga Live and "ask for a page", highlighted in the header and atop the phone menu.
-  const features = onClick => [['live', '⚡ בוגה לייב'], ['request', '📝 מבקשים דף']].map(([p, l]) => <Link key={p} to={'/' + p} className={'site-feature-pill site-feature-' + p} onClick={onClick}>{l}</Link>)
+  // The IQ test (owner 16.12.2026: promote it everywhere), Buga Live and "ask for a page", highlighted in the header and atop the phone menu.
+  const features = onClick => [['iq-test', '🧠 מבחן IQ'], ['live', '⚡ בוגה לייב'], ['request', '📝 מבקשים דף']].map(([p, l]) => <Link key={p} to={'/' + p} className={'site-feature-pill site-feature-' + p} onClick={onClick}>{l}</Link>)
 
   return (
     <header className="site-header no-print">

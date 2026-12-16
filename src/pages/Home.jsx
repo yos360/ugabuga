@@ -22,7 +22,8 @@ import CollageSpotlight from '../components/home/CollageSpotlight'
 import HomeKindCards from '../components/home/HomeKindCards'
 import { KINDS, KIND_DEFAULT } from '../data/homeKinds'
 import HomeStart from '../components/home/HomeStart'
-import HanukkahHome from '../components/home/HanukkahHome'
+import HolidayHome from '../components/home/HolidayHome'
+import { currentSeason } from '../data/holidaySeason'
 import { homeVariant, homeKind, recordHomeKind, recordExperiment } from '../utils/experiments'
 
 // Reversible launch: set VITE_BIRTHDAY_HOME_TRIAL=off to restore the original rain banner.
@@ -85,8 +86,10 @@ const WORLDS = [
 // Quick links at the top: the pages visitors open most (real counts, last 30 days — see
 // utils/pagePopularity.js), with the season's holiday always in. The order below is the fallback
 // for the prerendered page and for when the counts can't load.
-const SEASON = ['🕎', 'חנוכה', '/holidays/hanukkah']
-const SEASON_ENDS = new Date('2026-12-13T00:00:00+02:00') // the day after the last night of Hanukkah 2026
+// The season's holiday (data/holidaySeason.js: Tu BiShvat, then Purim, then Pesach — owner 16.12.2026).
+const season = currentSeason()
+const SEASON = season ? [season.icon, season.name, season.hub] : null
+const SEASON_ENDS = season ? season.ends : new Date(0)
 const QUICK = [
   ['💌', 'אישורי הגעה', '/rsvp'],
   ['📖', 'הבנת הנקרא', '/learn/reading'],
@@ -268,14 +271,14 @@ export default function Home() {
   const featured = [<LiveTop key="live" variant={variant} />, request]
   const opening = variant === 'ai' ? [...featured, search, tunnel] : [...featured, tunnel, search]
   return <><SEO counterpartPath="/en" path="/" title="עוגה בוגה — משחקים, דפי פעילות ולמידה לילדים בחינם" description="משחקים לילדים, משחקי אונליין, דפי צביעה ודפי פעילות להדפסה, תרגול חשבון לפי כיתה, אותיות וקריאה — בעברית, בחינם וללא הרשמה." structuredData={faqSchema(homeFaq)} /><div className={`hp hp-v-${variant}`} dir="rtl">
-    {BIRTHDAY_HOME_TRIAL ? <BirthdayHomeTrial /> : <RainBanner />}
-    {new Date() < SEASON_ENDS ? <HanukkahHome /> : <Suspense fallback={null}><SeasonColoring top /></Suspense>}
-    <CollageSpotlight />
     <Link to="/iq-test" className="travel-spotlight iq-spotlight" onClick={() => { try { logSponsorClick('home-iq') } catch { /* ignore */ } }} aria-label="מבחן ה־IQ של עוגה בוגה">
       <span className="travel-plane" aria-hidden="true">🧠</span>
-      <span className="travel-copy"><b>חושבים שאתם חכמים? בואו נראה אתכם מנצחים את מבחן ה־IQ שלנו</b><small>30 שאלות, 20 דקות, ציון וטבלת שיאים. מבחן חדש בכל פעם, בחינם ובלי הרשמה</small></span>
+      <span className="travel-copy"><b>חושבים שאתם חכמים? בואו נראה אתכם מנצחים את מבחן ה־IQ שלנו</b><small>25 שאלות שמתאימות את עצמן אליכם. מבחן חדש בכל פעם, בחינם ובלי הרשמה. או כהרפתקה מונפשת: מסע ה־IQ של בוגה</small></span>
       <span className="travel-cta">למבחן ←</span>
     </Link>
+    {BIRTHDAY_HOME_TRIAL ? <BirthdayHomeTrial /> : <RainBanner />}
+    {new Date() < SEASON_ENDS ? <HolidayHome /> : <Suspense fallback={null}><SeasonColoring top /></Suspense>}
+    <CollageSpotlight />
     <Link to="/printables/calendar-2027" className="travel-spotlight" aria-label="לוח שנה עם כל ימי ההולדת של המשפחה והחברים, להדפסה ולטלפון">
       <span className="travel-plane" aria-hidden="true">📅</span>
       <span className="travel-copy"><b>כל ימי ההולדת של המשפחה והחברים, בלוח שנה אחד</b><small>מוסיפים פעם אחת, וזה מופיע לבד בכל שנה: בלוח המודפס וגם ביומן בטלפון. עברי ולועזי, עם כל החגים, בחינם</small></span>

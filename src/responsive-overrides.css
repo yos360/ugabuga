@@ -48,6 +48,7 @@ canvas {
 .site-feature-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; border-radius: 30px; font-weight: 800; white-space: nowrap; color: #fff; }
 .site-feature-live { background: linear-gradient(120deg, #e8336d, #ff7a3d); box-shadow: 0 4px 12px #e8336d40; }
 .site-feature-request { background: linear-gradient(120deg, #6d3ff0, #2f8cff); box-shadow: 0 4px 12px #6d3ff040; }
+.site-feature-iq-test { background: linear-gradient(120deg, #0f766e, #22c55e); box-shadow: 0 4px 12px #0f766e40; }
 .site-feature-pill:hover { filter: brightness(1.08); color: #fff; }
 @media (max-width: 1280px) { .site-header-start .site-feature-request { display: none; } }
 @media (max-width: 1000px) { .site-header-start .site-feature-live { display: none; } }

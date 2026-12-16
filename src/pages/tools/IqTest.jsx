@@ -261,7 +261,9 @@ export default function IqTest() {
     setPaying(false); alert('לא הצלחנו לפתוח את דף התשלום. נסו שוב בעוד רגע.')
   }
   const q = questions[at]
-  const share = result ? `https://wa.me/?text=${encodeURIComponent(`קיבלתי ${result.iq} במבחן ה־IQ הקשה של עוגה בוגה 🧠\nנראה אתכם עוקפים אותי באותו מבחן בדיוק:\nhttps://ugabuga.co.il/iq-test?c=${seed}&s=${result.iq}`)}` : ''
+  // Sharing is free for everyone (owner 16.12.2026: bring people to the test): before paying it shows the free range.
+  const shareScore = result ? (paid ? String(result.iq) : `בין ${lo(result.iq)} ל־${lo(result.iq) + 20}`) : ''
+  const share = result ? `https://wa.me/?text=${encodeURIComponent(`קיבלתי ${shareScore} במבחן ה־IQ הקשה של עוגה בוגה 🧠\nנראה אתכם עוקפים אותי באותו מבחן בדיוק:\nhttps://ugabuga.co.il/iq-test?c=${seed}${paid ? `&s=${result.iq}` : ''}`)}` : ''
 
   return <div className="mx-auto max-w-3xl px-4 py-8" dir="rtl" ref={top}>
     <SEO title="מבחן IQ חינם בעברית — מבחן איי קיו קשה עם ציון ולוח שיאים" description="מבחן IQ קשה במיוחד, בחינם ובעברית: 25 שאלות חשיבה ב־17 דקות, ציון מ־60 עד 160 ולוח שיאים יומי, שבועי וכללי. בכל ניסיון מבחן חדש. בלי הרשמה." path="/iq-test" structuredData={faqSchema(FAQ)} />
@@ -359,7 +361,7 @@ export default function IqTest() {
           <a href="#iq-review-h" className="rounded-xl border-2 border-slate-800 bg-amber-300 px-5 py-3 text-lg font-black text-slate-900">📖 איפה טעיתי?</a>
           <button type="button" onClick={() => start()} className="rounded-xl border-2 border-slate-800 bg-white px-5 py-3 text-lg font-black">🔁 מבחן חדש</button>
           {paid && <button type="button" onClick={() => saveCertificate(result, saved?.me ? nickText(nick) : '')} className="rounded-xl border-2 border-slate-800 bg-white px-5 py-3 text-lg font-black">🏅 תעודה להורדה</button>}
-          {paid && <a href={share} target="_blank" rel="noopener noreferrer" className="rounded-xl border-2 border-slate-800 bg-green-600 px-5 py-3 text-lg font-black text-white">אתגרו חברים בוואטסאפ</a>}
+          {<a href={share} target="_blank" rel="noopener noreferrer" className="rounded-xl border-2 border-slate-800 bg-green-600 px-5 py-3 text-lg font-black text-white">אתגרו חברים בוואטסאפ</a>}
         </p>
         {paid && <PersonalityOffer />}
         <p className="mt-3 text-sm text-slate-700">מבחן חשיבה להנאה ולאתגר. הציון אינו אבחון מקצועי.</p>
