@@ -222,6 +222,7 @@ function CarTeoria({ onLicence }) {
       {!mode && <>
         <nav className="il-theory-card" aria-label="בחירת דרגת רישיון">
           <strong>רכב פרטי (<bdi>B</bdi>)</strong>{' · '}
+          <button type="button" className="il-theory-primary" onClick={() => onLicence('tractor')}>תרגול לטרקטור (<bdi>1</bdi>)</button>{' '}
           <button type="button" className="il-theory-primary" onClick={() => onLicence('moto')}>תרגול אופנוע (<bdi>A2 / A1</bdi>)</button>{' '}
           <button type="button" className="il-theory-primary" onClick={() => onLicence('c1')}>תרגול משאית קלה (<bdi>C1</bdi>)</button>{' '}
           <button type="button" className="il-theory-primary" onClick={() => onLicence('c')}>תרגול למשאית כבדה (<bdi>C</bdi>)</button>{' '}

@@ -1,0 +1,238 @@
+[
+  {
+    "id": "il-tractor-001",
+    "topic": "licensing",
+    "detail": "רישוי ונהיגה",
+    "q": "רוני בן 15 וחמישה חודשים ומתכונן למבחן העיוני לטרקטור. מהו הגיל הראשון שבו יוכל להיבחן?",
+    "options": [
+      "15 שנים ו־6 חודשים",
+      "15 שנים ו־9 חודשים",
+      "16 שנים בדיוק",
+      "16 שנים ו־6 חודשים"
+    ],
+    "answer": 0,
+    "explain": "גיל הסף למבחן העיוני בדרגה 1 הוא 15 וחצי.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=5",
+      "section": "דרגה 1, תקנה 179",
+      "recheck": "https://data.gov.il/he/datasets/ministry_of_transport/driving_license_ranks/c680ada6-9af1-47ab-9acf-d6585df6ad47"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-002",
+    "topic": "licensing",
+    "detail": "רישוי ונהיגה",
+    "q": "דנה עברה את המבחן העיוני לטרקטור בגיל 15 וחצי. מתי תעמוד בדרישת הגיל למבחן המעשי?",
+    "options": [
+      "בתחילת שנת הלימודים",
+      "ביום הולדתה ה־16",
+      "ביום שתסיים את הקורס",
+      "ביום הולדתה ה־17"
+    ],
+    "answer": 1,
+    "explain": "הגיל המינימלי למבחן המעשי הוא 16, בלי לגרוע משאר התנאים.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=5",
+      "section": "דרגה 1, תקנה 179",
+      "recheck": "https://data.gov.il/he/datasets/ministry_of_transport/driving_license_ranks/c680ada6-9af1-47ab-9acf-d6585df6ad47"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-003",
+    "topic": "licensing",
+    "detail": "רישוי ונהיגה",
+    "q": "תלמיד רוצה להתחיל ללמוד נהיגה בטרקטור לפני הגיל שבו מותר להיבחן בעיוני. מאיזה גיל אפשר להתחיל ללמוד?",
+    "options": [
+      "מגיל 14 וחצי",
+      "מגיל 15 וחצי בלבד",
+      "מגיל 15",
+      "מגיל 16 בלבד"
+    ],
+    "answer": 2,
+    "explain": "לימוד אפשרי מגיל 15; גיל המבחן העיוני הוא 15 וחצי.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=5",
+      "section": "דרגה 1, תקנה 179",
+      "recheck": "https://data.gov.il/he/datasets/ministry_of_transport/driving_license_ranks/c680ada6-9af1-47ab-9acf-d6585df6ad47"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-004",
+    "topic": "licensing",
+    "detail": "רישוי ונהיגה",
+    "q": "איזה חומר כדאי לבדוק אם מוסד ההכשרה אומר שקורס הטרקטור דורש אישור לימודים?",
+    "options": [
+      "את תנאי השכרת הטרקטור אצל הספק",
+      "את רישיון הגרור שמשמש בקורס",
+      "את דרישות דרגה B לרכב פרטי",
+      "את דרישות דרגה 1 של משרד התחבורה"
+    ],
+    "answer": 3,
+    "explain": "דרישות דרגה 1 כוללות אישור לימוד מבית ספר לנהיגה לטרקטור.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=5",
+      "section": "דרגה 1, תקנה 179",
+      "recheck": "https://data.gov.il/he/datasets/ministry_of_transport/driving_license_ranks/c680ada6-9af1-47ab-9acf-d6585df6ad47"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-005",
+    "topic": "road",
+    "detail": "רישוי ונהיגה",
+    "q": "נהגת עם דרגה 1 בלבד רוצה להשתמש בטרקטור משא בכביש בין שני יישובים. מה מותר במסגרת ההגבלה הזאת?",
+    "options": [
+      "לחצות את הכביש, לא לנסוע לאורכו",
+      "לנסוע בו עד היישוב הבא",
+      "לנסוע בשול הימני לכל האורך",
+      "לנסוע בו כשאין תנועה נגדית"
+    ],
+    "answer": 0,
+    "explain": "דרגה 1 בלבד אינה מתירה נסיעה שגרתית בטרקטור משא בכביש מחוץ למושב או לקיבוץ; אפשר לחצות אותו.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=5",
+      "section": "דרגה 1, תקנה 179",
+      "recheck": "https://www.gov.il/BlobFolder/generalpage/table-ranks/he/license-ranks-list.pdf#page=1"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-006",
+    "topic": "road",
+    "detail": "רישוי ונהיגה",
+    "q": "לנהג דרגה 1 בלבד. באיזה מהמצבים הבאים מותר לו לנסוע בטרקטור משא בכביש עצמו, מעבר לחצייה?",
+    "options": [
+      "בכביש בין שני מושבים",
+      "בכביש שבתחום המושב",
+      "בדרך מהירה עם שוליים",
+      "בכל כביש שבו מוצב תמרור האטה"
+    ],
+    "answer": 1,
+    "explain": "הכלל מתיר נסיעה בכביש שבתחום מושב או קיבוץ.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=5",
+      "section": "דרגה 1, תקנה 179",
+      "recheck": "https://www.gov.il/BlobFolder/generalpage/table-ranks/he/license-ranks-list.pdf#page=1"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-007",
+    "topic": "road",
+    "detail": "רישוי ונהיגה",
+    "q": "בדף הרישוי של גרור רשום משקל כולל מותר 10,200 ק״ג. מה המשמעות לבעל דרגה 1 שרוצה לחבר אותו לטרקטור רגיל?",
+    "options": [
+      "מותר אם הוא נוסע רק ביום",
+      "מותר כל עוד הגרור ריק",
+      "הגרור מעל תקרת דרגה 1",
+      "מותר אם מותקנים בו בלמים"
+    ],
+    "answer": 2,
+    "explain": "בוחנים את המשקל הכולל המותר הרשום, והתקרה היא 10,000 ק״ג לגרור בקטגוריה זו.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=5",
+      "section": "דרגה 1, תקנה 179",
+      "recheck": "https://www.gov.il/BlobFolder/generalpage/table-ranks/he/license-ranks-list.pdf#page=1"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-008",
+    "topic": "road",
+    "detail": "רישוי ונהיגה",
+    "q": "הטרקטור המיועד אינו טרקטור משא, והגרור רשום ל־10,000 ק״ג בדיוק. איך הגרור עומד במגבלת המשקל של דרגה 1?",
+    "options": [
+      "הוא חורג במשקל קטן",
+      "הוא מתאים רק לטרקטור משא",
+      "הוא מוגבל ליציאה מחוץ לדרך",
+      "הוא בגבול העליון המותר"
+    ],
+    "answer": 3,
+    "explain": "המגבלה כוללת משקל כולל מותר של 10,000 ק״ג בדיוק; יתר התנאים עדיין חלים.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=5",
+      "section": "דרגה 1, תקנה 179",
+      "recheck": "https://www.gov.il/BlobFolder/generalpage/table-ranks/he/license-ranks-list.pdf#page=1"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-009",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "לקראת עבודה חקלאית נמצא שמסגרת הבטיחות של הטרקטור התעקמה. מה עושים?",
+    "options": [
+      "משביתים את הכלי עד לבדיקה ותיקון",
+      "ממשיכים רק על קרקע מישורית",
+      "נוסעים לאט עם מסגרת פתוחה",
+      "מפעילים אותו רק בסוף המשמרת"
+    ],
+    "answer": 0,
+    "explain": "מסגרת מעוותת עלולה לא להגן; אין להמשיך להפעיל כלי שאיבד הגנה נאותה.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/safety-booklet-ornamental-horticulture/he/mea_safety-booklet-ornamental-horticulture.pdf#page=53",
+      "section": "בטיחות בטרקטורים חקלאיים"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-010",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "מבקשים לעבוד בטרקטור חקלאי במקום שמסגרת המגן לא יכולה לעבור בו. מה הצעד הנכון לפני שימוש ללא מסגרת?",
+    "options": [
+      "מסירים את המסגרת בעזרת מכונאי וממשיכים בנסיעה",
+      "בודקים אם מתקיימים תנאי היתר ופונים למשרד העבודה",
+      "מסתפקים באישור כתוב מבעל המשק המקומי",
+      "מחליפים את המסגרת בחגורה חזקה יותר לפני העבודה"
+    ],
+    "answer": 1,
+    "explain": "הפעלה חקלאית ללא מסגרת מחייבת עמידה בתנאים ובהיתר מתאים; אישור בעל המשק אינו תחליף.",
+    "source": {
+      "url": "https://www.gov.il/he/service/tractor-operating-permit-without-safety-frame",
+      "section": "בטיחות בטרקטורים חקלאיים"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-011",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "נהג בדק שיש מסגרת הגנה תקינה לפני שיצא לעבוד. איזה צעד נוסף שומר עליו בתוך אזור ההגנה?",
+    "options": [
+      "להשאיר את המושב משוחרר",
+      "לפתוח את חלון התא",
+      "לחגור את חגורת הבטיחות",
+      "להניח משקל על רצפת התא"
+    ],
+    "answer": 2,
+    "explain": "מסגרת ההגנה אינה תחליף לחגורה. החגורה מסייעת להשאיר את הנהג בתא.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/safety-booklet-ornamental-horticulture/he/mea_safety-booklet-ornamental-horticulture.pdf#page=249",
+      "section": "בטיחות בטרקטורים חקלאיים"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-012",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "כלי שמחובר למעביר הכוח של הטרקטור נסתם. מה עושים לפני ניסיון לפתוח את הסתימה?",
+    "options": [
+      "משאירים את המנוע פועל בסל״ד נמוך",
+      "מעבירים להילוך סרק וניגשים לכלי",
+      "מגבירים לרגע את הסיבוב ומקישים עליו",
+      "מפסיקים את ההפעלה ומדוממים את המנוע"
+    ],
+    "answer": 3,
+    "explain": "אין לטפל במעביר כוח כשהטרקטור פועל. המתינו שכל החלקים הנעים ייעצרו ופעלו לפי הוראות היצרן.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/safety-booklet-ornamental-horticulture/he/mea_safety-booklet-ornamental-horticulture.pdf#page=249",
+      "section": "בטיחות בטרקטורים חקלאיים"
+    },
+    "checked": "2026-12-16"
+  }
+]
