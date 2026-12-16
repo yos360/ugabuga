@@ -1,6 +1,7 @@
-// Classroom board widgets (Hebrew port of Thinkabara's Capy Classroom, 16.12.2026).
-// Components get { d, set, say, kb } — d = this widget's saved data, set(patch) saves it, say(text) makes the capybara talk.
+// UGABUGA classroom board widgets (16.12.2026).
+// Components get { d, set, say, kb } — d = this widget's saved data, set(patch) saves it, say(text) makes Buga talk.
 import { useEffect, useRef, useState } from 'react'
+import FlipCounter from '../../components/ui/FlipCounter.jsx'
 import { loadLists, saveLists, parseNames, rand, shuffle, tone, noise } from './classList.js'
 const kbd = f => ({ role: 'button', tabIndex: 0, onKeyDown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f() } } })
 
@@ -48,17 +49,54 @@ function Stopwatch({ d, set }) {
     <div className="cc-row"><Btn className="cc-b go" onClick={() => d.run ? set({ run: 0, acc: ms }) : set({ run: 1, start: Date.now() })}>{d.run ? '⏸' : '▶'}</Btn><Btn onClick={() => set({ laps: [ms, ...(d.laps || [])].slice(0, 5) })}>הקפה</Btn><Btn onClick={() => set({ run: 0, acc: 0, laps: [] })}>↺</Btn></div>
     {d.laps?.length > 0 && <div className="cc-small">{d.laps.map((l, i) => <span key={i}>{mmss(Math.floor(l / 1000))}</span>)}</div>}</div>
 }
-function Clock({ d, set }) {
-  useTick(true, 1000)
-  const n = new Date(), h = n.getHours(), m = n.getMinutes()
-  return <div className="cc-col" onDoubleClick={() => set({ h24: !d.h24 })} title="לחיצה כפולה: 12/24 שעות">
-    <div className="cc-big">{!d.h24 ? pad(h) : (h % 12 || 12)}:{pad(m)}<small>{!d.h24 ? '' : h < 12 ? ' AM' : ' PM'}</small></div>
-    <div className="cc-sub">{n.toLocaleDateString('he-IL', { weekday: 'long' })}</div></div>
+// Clock (owner 16.12.2026): several looks — digital, flip cards like UGABUGA's counters, classic dial, vintage dial —
+// and one tap to fill the whole board.
+const CLOCKS = [['digital', '🔢', 'דיגיטלי'], ['flip', '🎴', 'כרטיסים מתהפכים'], ['analog', '🕐', 'קלאסי'], ['vintage', '🕰️', 'וינטג׳']]
+const ROMAN = ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI']
+function Dial({ n, vintage }) {
+  const h = n.getHours() % 12, m = n.getMinutes(), sec = n.getSeconds() + n.getMilliseconds() / 1000
+  const ha = (h + m / 60) * 30, ma = (m + sec / 60) * 6, sa = sec * 6
+  const at = (i, r) => [100 + r * Math.sin(i * Math.PI / 6), 100 - r * Math.cos(i * Math.PI / 6)]
+  return <svg className={'cc-dial' + (vintage ? ' vin' : '')} viewBox="0 0 200 200" role="img" aria-label={n.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' })}>
+    <defs>
+      <radialGradient id="ccFace" cx="45%" cy="40%" r="70%"><stop offset="0" stopColor={vintage ? '#fbf1d6' : '#ffffff'} /><stop offset="1" stopColor={vintage ? '#e6cf9c' : '#fff3e3'} /></radialGradient>
+      <linearGradient id="ccRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={vintage ? '#d9b25c' : '#ffb266'} /><stop offset=".5" stopColor={vintage ? '#8a6420' : '#f28c28'} /><stop offset="1" stopColor={vintage ? '#e8c977' : '#ffb266'} /></linearGradient>
+    </defs>
+    <circle cx="100" cy="100" r="97" fill="url(#ccRim)" />
+    <circle cx="100" cy="100" r="88" fill="url(#ccFace)" stroke={vintage ? '#7a5a1c' : '#c96a10'} strokeWidth={vintage ? 1.5 : 0} />
+    {vintage && <circle cx="100" cy="100" r="80" fill="none" stroke="#7a5a1c" strokeWidth=".8" />}
+    {Array.from({ length: 60 }, (_, i) => { const big = i % 5 === 0, [x1, y1] = at(i / 5, big ? 72 : 77), [x2, y2] = at(i / 5, 82); return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={vintage ? '#4a3510' : '#5b3416'} strokeWidth={big ? 3 : 1.2} strokeLinecap="round" /> })}
+    {Array.from({ length: 12 }, (_, i) => { const [x, y] = at(i, vintage ? 60 : 59); return <text key={i} x={x} y={y} dy=".35em" textAnchor="middle" className="cc-dialn">{vintage ? ROMAN[i] : i || 12}</text> })}
+    {vintage && <text x="100" y="140" textAnchor="middle" className="cc-dialb">עוגה בוגה</text>}
+    <g strokeLinecap="round">
+      <line x1="100" y1="112" x2="100" y2="52" stroke={vintage ? '#2b1d08' : '#2a1d12'} strokeWidth="7" transform={`rotate(${ha} 100 100)`} />
+      <line x1="100" y1="114" x2="100" y2="30" stroke={vintage ? '#2b1d08' : '#2a1d12'} strokeWidth="4.5" transform={`rotate(${ma} 100 100)`} />
+      <g transform={`rotate(${sa} 100 100)`}><line x1="100" y1="122" x2="100" y2="24" stroke={vintage ? '#9c2b14' : '#f28c28'} strokeWidth="2" />{!vintage && <circle cx="100" cy="30" r="5" fill="#f28c28" />}</g>
+    </g>
+    <circle cx="100" cy="100" r="6" fill={vintage ? '#8a6420' : '#f28c28'} stroke="#fff" strokeWidth="2" />
+  </svg>
+}
+function Clock({ d, set, big, isMax }) {
+  const st = d.st || 'digital'
+  useTick(true, st === 'analog' || st === 'vintage' ? 200 : 1000)
+  const n = new Date(), h = n.getHours(), m = n.getMinutes(), hh = d.h24 ? pad(h % 12 || 12) : pad(h)
+  return <div className={'cc-col cc-clock st-' + st} onDoubleClick={() => set({ h24: !d.h24 })} title="לחיצה כפולה: 12/24 שעות">
+    {st === 'digital' && <div className="cc-big">{hh}:{pad(m)}<small className="cc-secs">:{pad(n.getSeconds())}</small></div>}
+    {st === 'flip' && <div className="cc-flipclock" dir="ltr"><FlipCounter value={hh} /><b>:</b><FlipCounter value={pad(m)} /><b>:</b><FlipCounter value={pad(n.getSeconds())} /></div>}
+    {(st === 'analog' || st === 'vintage') && <Dial n={n} vintage={st === 'vintage'} />}
+    {st !== 'analog' && st !== 'vintage' && <div className="cc-sub">{n.toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'long' })}</div>}
+    <div className="cc-clockbar" onDoubleClick={e => e.stopPropagation()}>{CLOCKS.map(([k, e, t]) => <button key={k} type="button" className={st === k ? 'on' : ''} onClick={() => set({ st: k })} title={t} aria-label={'שעון ' + t}>{e}</button>)}
+      {big && <button type="button" onClick={big} title={isMax ? 'חזרה לגודל רגיל' : 'שעון על כל הלוח'} aria-label={isMax ? 'חזרה לגודל רגיל' : 'שעון על כל הלוח'}>{isMax ? '🗗' : '⛶'}</button>}</div></div>
 }
 function DateW() {
   useTick(true, 60000)
   const n = new Date()
-  return <div className="cc-col"><div className="cc-sub">היום</div><div className="cc-mid">{n.toLocaleDateString('he-IL', { weekday: 'long' })}</div><div className="cc-sub">{n.toLocaleDateString('he-IL', { month: 'long', day: 'numeric', year: 'numeric' })}</div></div>
+  let heb = ''
+  try { heb = n.toLocaleDateString('he-IL-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric' }) } catch {}
+  return <div className="cc-col cc-date"><div className="cc-dateday">{n.toLocaleDateString('he-IL', { weekday: 'long' })}</div>
+    <div className="cc-datenum">{n.getDate()}</div>
+    <div className="cc-sub">{n.toLocaleDateString('he-IL', { month: 'long', year: 'numeric' })}</div>
+    {heb && <div className="cc-sub heb">{heb}</div>}</div>
 }
 function Calendar({ d, set }) {
   const now = new Date(), base = new Date(now.getFullYear(), now.getMonth() + (d.off || 0), 1)
@@ -128,8 +166,8 @@ function Noise({ d, set, say }) {
   return <div className="cc-col">{on ? <><div className="cc-meter"><i style={{ height: lv + '%', background: c }} /><b style={{ bottom: d.max + '%' }} /></div><div className="cc-sub">{lv > d.max ? '🙉 רועש מדי' : lv > d.max * 0.7 ? '😬 מתחיל להיות רועש' : '😌 בדיוק טוב'}</div>
     <input type="range" min="15" max="95" value={d.max} onChange={e => set({ max: +e.target.value })} aria-label="סף" /></> : <><div className="cc-emo">🎤</div><Btn className="cc-b go" onClick={start}>להתחיל להקשיב</Btn><div className="cc-small">שום דבר לא מוקלט ולא נשלח.</div></>}</div>
 }
-const BREAKS = ['עומדים ונמתחים לשמיים 10 שניות 🙆', '10 קפיצות פיסוק 🤸', 'קופאים כמו פסל עד שהמורה סופרת עד 5 🗿', 'ספרו לשכן על החיה האהובה עליכם ולמה 🦁', '3 נשימות איטיות של קפיברה 🦫', 'מציירים צורה באוויר עם המרפק ✍️', 'הולכים במקום כמו פינגווין 15 שניות 🐧', 'נוגעים במשהו כחול ואז במשהו עגול 🔵', 'כיף לשלושה חברים (גם באוויר נחשב!) ✋', 'עומדים על רגל אחת וסופרים עד 10 🦩', 'מריעים לעצמכם בשקט: ידיים למעלה, בלי קול 🙌', 'מנערים ידיים ורגליים 10 שניות 💃', 'אמרו 3 דברים שאתם שומעים עכשיו 👂', 'מזיזים אצבעות כמו טיפות גשם 🌧️', 'ריצה בהילוך איטי 10 שניות 🏃', 'עושים את הפרצוף הכי מצחיק ואז פרצוף רגוע 😜']
-function BrainBreak({ d, set, say }) { return <div className="cc-col"><div className="cc-mid c">{BREAKS[d.i % BREAKS.length]}</div><Btn className="cc-b go" onClick={() => { const i = Math.floor(rand() * BREAKS.length); set({ i }); pop(); say('🦫 הפסקת תנועה!') }}>🎲 הפסקה חדשה</Btn></div> }
+const BREAKS = ['עומדים ונמתחים לשמיים 10 שניות 🙆', '10 קפיצות פיסוק 🤸', 'קופאים כמו פסל עד שהמורה סופרת עד 5 🗿', 'ספרו לשכן על החיה האהובה עליכם ולמה 🦁', '3 נשימות איטיות כמו בלון 🎈', 'מציירים צורה באוויר עם המרפק ✍️', 'הולכים במקום כמו פינגווין 15 שניות 🐧', 'נוגעים במשהו כחול ואז במשהו עגול 🔵', 'כיף לשלושה חברים (גם באוויר נחשב!) ✋', 'עומדים על רגל אחת וסופרים עד 10 🦩', 'מריעים לעצמכם בשקט: ידיים למעלה, בלי קול 🙌', 'מנערים ידיים ורגליים 10 שניות 💃', 'אמרו 3 דברים שאתם שומעים עכשיו 👂', 'מזיזים אצבעות כמו טיפות גשם 🌧️', 'ריצה בהילוך איטי 10 שניות 🏃', 'עושים את הפרצוף הכי מצחיק ואז פרצוף רגוע 😜']
+function BrainBreak({ d, set, say }) { return <div className="cc-col"><div className="cc-mid c">{BREAKS[d.i % BREAKS.length]}</div><Btn className="cc-b go" onClick={() => { const i = Math.floor(rand() * BREAKS.length); set({ i }); pop(); say('🤸 הפסקת תנועה!') }}>🎲 הפסקה חדשה</Btn></div> }
 const SIGNALS = [['✋', 'שאלה'], ['✌️', 'שירותים'], ['🤞', 'מים'], ['👍', 'מסכים'], ['🤟', 'צריך עזרה'], ['✊', 'סיימתי']]
 const Signals = () => <div className="cc-grid3">{SIGNALS.map(s => <div key={s[1]}><b>{s[0]}</b><span>{s[1]}</span></div>)}</div>
 function Expect({ d, set }) { return <div className="cc-list">{d.items.map((x, i) => <div key={i} className="cc-li"><b>{i + 1}.</b><input className="cc-in" value={x} onChange={e => set({ items: d.items.map((y, j) => j === i ? e.target.value : y) })} /></div>)}<Btn onClick={() => set({ items: [...d.items, ''] })}>+ הוספה</Btn></div> }
@@ -163,7 +201,7 @@ function Dice({ d, set, say }) {
 function Coin({ d, set, say }) {
   const [f, setF] = useState(false)
   const go = () => { setF(true); tone(1200, 0, 0.08, 'triangle'); setTimeout(() => { const h = rand() < 0.5; setF(false); set({ h }); say(h ? '🪙 עץ!' : '🪙 פלי!') }, 700) }
-  return <div className="cc-col"><div className={'cc-coin' + (f ? ' flip' : '')}>{d.h ? '🦫' : '🍊'}</div><div className="cc-sub">{f ? '…' : d.h ? 'עץ' : 'פלי'}</div><Btn className="cc-b go" onClick={go}>הטלה</Btn></div>
+  return <div className="cc-col"><div className={'cc-coin' + (f ? ' flip' : '')}>{d.h ? '🎂' : '🍊'}</div><div className="cc-sub">{f ? '…' : d.h ? 'עץ' : 'פלי'}</div><Btn className="cc-b go" onClick={go}>הטלה</Btn></div>
 }
 const WCOL = ['#f28c28', '#11806b', '#5b3416', '#4a5bd6', '#d0453b', '#7aa62a', '#c9568f', '#2a8fbf']
 function Spinner({ d, set, say }) {
@@ -235,8 +273,8 @@ export const W = {
   timer: { e: '⏱️', n: 'טיימר', cat: 'זמן', w: 24, h: 36, d: { left: 300, total: 300 }, R: Timer },
   vtimer: { e: '🥧', n: 'טיימר עוגה', cat: 'זמן', w: 22, h: 40, d: { left: 180, total: 180 }, R: VisualTimer },
   stopwatch: { e: '⏲️', n: 'שעון עצר', cat: 'זמן', w: 22, h: 28, d: { acc: 0 }, R: Stopwatch },
-  clock: { e: '🕐', n: 'שעון', cat: 'זמן', w: 20, h: 20, d: {}, R: Clock },
-  date: { e: '📅', n: 'התאריך היום', cat: 'זמן', w: 22, h: 22, d: {}, R: DateW },
+  clock: { e: '🕐', n: 'שעון', cat: 'זמן', w: 24, h: 34, d: { st: 'digital' }, R: Clock },
+  date: { e: '📅', n: 'התאריך היום', cat: 'זמן', w: 20, h: 30, d: {}, R: DateW },
   calendar: { e: '🗓️', n: 'לוח שנה', cat: 'זמן', w: 24, h: 40, d: {}, R: Calendar },
   countdown: { e: '⏳', n: 'ימים עד…', cat: 'זמן', w: 20, h: 34, d: { what: 'חופשת חנוכה', date: '' }, R: Countdown },
   schedule: { e: '🗒️', n: 'מערכת שעות', cat: 'זמן', w: 26, h: 44, d: { rows: [{ t: '08:30', x: 'מפגש בוקר' }, { t: '09:00', x: 'קריאה' }, { t: '10:15', x: 'הפסקה' }, { t: '10:30', x: 'חשבון' }] }, R: Schedule },
@@ -247,7 +285,7 @@ export const W = {
   checklist: { e: '✅', n: 'רשימת משימות', cat: 'מילים', w: 26, h: 38, d: { items: [{ x: 'שם על הדף' }, { x: 'לקרוא את השאלה פעמיים' }, { x: 'לבדוק את העבודה' }] }, R: Checklist },
   sticky: { e: '🟨', n: 'פתק דביק', cat: 'מילים', w: 18, h: 26, d: { t: 'תזכורת: להחזיר ספרי ספרייה ביום שישי!', c: 0 }, R: Sticky },
   reveal: { e: '🎁', n: 'חשיפת תשובה', cat: 'מילים', w: 28, h: 32, d: { q: 'כמה זה 7 × 8?', a: '56', open: 0 }, R: Reveal },
-  vocab: { e: '📖', n: 'המילה היומית', cat: 'מילים', w: 28, h: 34, d: { w: 'סקרן', m: 'רוצה לדעת או ללמוד משהו', ex: 'הקפיברה הסקרנית הריחה את התפוז.' }, R: Vocab },
+  vocab: { e: '📖', n: 'המילה היומית', cat: 'מילים', w: 28, h: 34, d: { w: 'סקרן', m: 'רוצה לדעת או ללמוד משהו', ex: 'הילדה הסקרנית פתחה את הקופסה.' }, R: Vocab },
   exit: { e: '🚪', n: 'כרטיס יציאה', cat: 'מילים', w: 28, h: 30, d: { q: 'דבר אחד שלמדתי היום הוא…' }, R: Exit },
   banner: { e: '📣', n: 'כרזה', cat: 'מילים', w: 60, h: 14, d: { t: 'ברוכים השבים, כוכבים! 🌟', c: 0 }, R: Banner },
   workmode: { e: '🤝', n: 'מצב עבודה', cat: 'כיתה', w: 20, h: 28, d: { m: 0 }, R: WorkMode },
@@ -264,7 +302,7 @@ export const W = {
   coin: { e: '🪙', n: 'הטלת מטבע', cat: 'הגרלה', w: 16, h: 30, d: { h: true }, R: Coin },
   spinner: { e: '🎡', n: 'גלגל מזל', cat: 'הגרלה', w: 24, h: 46, d: { o: 'קריאה בקול\nשיתוף בזוג\nלצייר את זה\nלהציג את זה\nכתיבה מהירה\nללמד מישהו אחר' }, R: Spinner },
   number: { e: '🔢', n: 'מספר אקראי', cat: 'הגרלה', w: 18, h: 30, d: { a: 1, b: 30 }, R: RandNum },
-  score: { e: '🏆', n: 'לוח ניקוד', cat: 'משחק', w: 40, h: 34, d: { t: [{ n: 'קפיברות', s: 0 }, { n: 'תפוזים', s: 0 }] }, R: Score },
+  score: { e: '🏆', n: 'לוח ניקוד', cat: 'משחק', w: 40, h: 34, d: { t: [{ n: 'עוגות', s: 0 }, { n: 'תפוזים', s: 0 }] }, R: Score },
   buzzer: { e: '🚨', n: 'באזרים', cat: 'משחק', w: 34, h: 30, d: { teams: ['קבוצה 1', 'קבוצה 2', 'קבוצה 3', 'קבוצה 4'], w: null }, R: Buzzer },
   poll: { e: '📊', n: 'סקר מהיר', cat: 'משחק', w: 28, h: 36, d: { q: 'לאיזה כוכב לכת הייתם טסים?', o: [{ t: 'מאדים', v: 0 }, { t: 'שבתאי', v: 0 }, { t: 'צדק', v: 0 }] }, R: Poll },
   qr: { e: '🔳', n: 'קוד QR', cat: 'מדיה', w: 18, h: 38, d: { u: 'https://thinkabara.com' }, R: Qr },

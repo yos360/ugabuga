@@ -58,6 +58,8 @@ async function enrich(people, signal) {
     titles: people.map(p => p.title || p.name).join('|'),
     prop: 'pageimages|pageprops',
     piprop: 'thumbnail',
+    // Only freely licensed images (never Hebrew Wikipedia's fair-use files), credited on the card (16.12.2026 audit).
+    pilicense: 'free',
     pithumbsize: '400',
     ppprop: 'disambiguation',
     redirects: '1',
@@ -201,6 +203,9 @@ export default function BirthdayFamous() {
                       className="h-56 w-full object-cover object-top"
                       loading="lazy"
                     />
+                  ) : null}
+                  {person.image ? (
+                    <p className="px-5 pt-1 text-xs text-[var(--muted-foreground)]">📷 תמונה מוויקיפדיה, ברישיון חופשי (פרטי הרישיון בערך בוויקיפדיה)</p>
                   ) : (
                     <div className="flex h-56 items-center justify-center bg-violet-100 text-6xl">{person.emoji || '🌟'}</div>
                   )}

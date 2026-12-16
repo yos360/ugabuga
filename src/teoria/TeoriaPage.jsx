@@ -4,6 +4,7 @@ import { supplemental } from './supplemental-profiles';
 import bank from './data/il-b.json';
 import { EXAM, makePlan, newExam, secondsLeft, finishExam, selectExam, grade, validExam } from './engine.mjs';
 import SEO from '../components/ui/SEO';
+import BugaCarRun from '../components/home/BugaCarRun';
 import { faqSchema } from '../components/ui/SeoBody';
 import './teoria.css';
 
@@ -206,7 +207,7 @@ function CarTeoria({ onLicence }) {
   const lastCheck = questions.map((q) => q.checked).filter(Boolean).sort().at(-1);
 
   return <main className="il-theory" dir="rtl" lang="he">
-    <SEO title="מבחן תאוריה 2026 לרכב פרטי – תרגול חינם עם קפי" description="תרגול תאוריה בחינם לרישיון B: 30 שאלות ב־40 דקות, מבחן תמרורים, הסברים ומד מוכנות. בלי הרשמה." path="/teoria" structuredData={faqSchema(THEORY_FAQ)} />
+    <SEO title="מבחן תאוריה 2026 לרכב פרטי – תרגול חינם עם בוגה" description="תרגול תאוריה בחינם לרישיון B: 30 שאלות ב־40 דקות, מבחן תמרורים, הסברים ומד מוכנות. בלי הרשמה." path="/teoria" structuredData={faqSchema(THEORY_FAQ)} />
     <div className="il-theory-top">
       <span>עוגה בוגה <span aria-hidden="true">·</span> לומדים לנהוג</span>
       {mode ? <button type="button" onClick={() => go(null)}>✕ יציאה</button> : <a href="/">✕ יציאה</a>}
@@ -214,9 +215,10 @@ function CarTeoria({ onLicence }) {
     <div className="il-theory-shell">
       <header className="il-theory-hero">
         <span className="il-theory-kicker">תרגול חינם לרישיון B</span>
-        <h1 ref={!mode ? title : null} tabIndex={-1}>תאוריה עם קפי</h1>
-        <p>מתרגלים נהיגה עם קפי, תחנה אחר תחנה, עד שמרגישים מוכנים למבחן.</p>
+        <h1 ref={!mode ? title : null} tabIndex={-1}>תאוריה עם בוגה</h1>
+        <p>מתרגלים עם בוגה, תחנה אחר תחנה, עד שמרגישים מוכנים למבחן.</p>
       </header>
+      {!mode && <BugaCarRun />}
       {!mode && <>
         <nav className="il-theory-card" aria-label="בחירת דרגת רישיון">
           <strong>רכב פרטי (<bdi>B</bdi>)</strong>{' · '}

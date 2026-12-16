@@ -3,7 +3,7 @@ import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import BugaClassroom from '../../classroom/board/BugaClassroom.jsx'
 
-// "לוח הכיתה" (owner 16.12.2026): the Thinkabara Capy Classroom projector board, in Hebrew and free for now.
+// "לוח הכיתה" (owner 16.12.2026): the projector board, in Hebrew and free for now.
 const FAQ = [
   { q: 'מה זה לוח הכיתה?', a: 'לוח למקרן או ללוח החכם שבונים בגרירה: טיימר, שעון, בוחר שמות, יוצר קבוצות, רמזור, מד רעש, משימת פתיחה, כרטיס יציאה ועוד עשרות כלים, יחד עם משחקי כיתה ותכנים מהאתר.' },
   { q: 'זה בחינם?', a: 'כן. כל הכלים, המשחקים והתבניות פתוחים בחינם, בלי הרשמה.' },

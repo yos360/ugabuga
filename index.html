@@ -111,7 +111,10 @@
       (function () {
         function load() { var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-5XK1W5R504'; document.head.appendChild(s); }
         function idle() { if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 3000 }); else setTimeout(load, 1500); }
-        if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
+        // Google's script loads only after the visitor agrees (16.12.2026 audit): no pings to Google before consent.
+        function start() { if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle); }
+        if (consented) start();
+        else window.addEventListener('buga:consent', function on(e) { if (e.detail === 'yes') { window.removeEventListener('buga:consent', on); start(); } });
       })();
     </script>
     <!-- Schema.org WebSite/Organization data lives in src/components/ui/SEO.jsx and is

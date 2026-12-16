@@ -34,13 +34,13 @@ export default function SupplementalPractice({ profile, onBack }) {
   function next() { setIndex(i => i + 1); setChoice(null); }
   return <main className="il-theory" dir="rtl" lang="he">
     <div className="il-theory-top">
-      <span>עוגה בוגה · {name}</span>
+      <span>עוגה בוגה · {name} עם בוגה</span>
       {plan ? <button type="button" onClick={() => setPlan(null)}>✕ יציאה</button> : <a href="/">✕ יציאה</a>}
     </div>
     <div className="il-theory-shell">
       <header className="il-theory-hero">
         <span className="il-theory-kicker">תרגול משלים ל־<bdi>{code}</bdi></span>
-        <h1 ref={!plan ? title : null} tabIndex={-1}>{name} עם קפי</h1>
+        <h1 ref={!plan ? title : null} tabIndex={-1}>{name}</h1>
         <p>{introduction}</p>
         <button type="button" className="il-theory-primary" onClick={onBack}>מעבר לתרגול רכב פרטי (<bdi>B</bdi>)</button>
       </header>

@@ -257,6 +257,8 @@ const TuBishvatMatchGame = lazy(() => import('./pages/holidays/TuBishvatMatchGam
 const HanukkahCircleTime = lazy(() => import('./pages/holidays/HanukkahCircleTime'))
 const WinterCircleTime = lazy(() => import('./pages/gan/WinterCircleTime'))
 const WinterSongsToddlers = lazy(() => import('./pages/gan/WinterSongsToddlers'))
+const WinterCrafts = lazy(() => import('./pages/gan/WinterCrafts'))
+const DageshLetters = lazy(() => import('./pages/letters/DageshLetters'))
 const HanukkahHomeCamp = lazy(() => import('./pages/schoolHolidays/HanukkahHomeCamp'))
 const AcceptingDifferences = lazy(() => import('./pages/classroom/AcceptingDifferences'))
 const ToddlerColors = lazy(() => import('./pages/toddlers/ToddlerColors'))
@@ -492,12 +494,12 @@ const SpeechGrammar = lazy(() => import('./pages/speech/language/Grammar'))
 const SpeechPrepositions = lazy(() => import('./pages/speech/language/Prepositions'))
 const FinalLetters = lazy(() => import('./pages/letters/LetterPractice').then(m => ({ default: m.FinalLetters })))
 const LetterStrip = lazy(() => import('./pages/printables/LetterStrip'))
-const TimesTableStrips = lazy(() => import('./pages/printables/MathDeskStrips').then(m => ({ default: m.TimesTableStrips })))
-const NumberStripPage = lazy(() => import('./pages/printables/MathDeskStrips').then(m => ({ default: m.NumberStripPage })))
+const TimesTableStrips = lazy(() => import('./pages/printables/MathDeskStrips.jsx').then(m => ({ default: m.TimesTableStrips })))
+const NumberStripPage = lazy(() => import('./pages/printables/MathDeskStrips.jsx').then(m => ({ default: m.NumberStripPage })))
 const WordPairsPage = lazy(() => import('./pages/words/WordPairsPage'))
 const BoardGamesHub = lazy(() => import('./pages/boardgames/BoardGamesHub'))
 const BoardGamePage = lazy(() => import('./pages/boardgames/BoardGamePage'))
-const SnakesLaddersMath = lazy(() => import('./pages/printables/SnakesLaddersMath'))
+const SnakesLaddersMath = lazy(() => import('./pages/printables/SnakesLaddersMath.jsx'))
 const ChessPage = lazy(() => import('./pages/chess/ChessPage'))
 const OrigamiHub = lazy(() => import('./pages/origami/OrigamiPages').then(m => ({ default: m.OrigamiHub })))
 const OrigamiModelPage = lazy(() => import('./pages/origami/OrigamiPages').then(m => ({ default: m.OrigamiModelPage })))
@@ -758,6 +760,7 @@ export default function App() {
               <Route path="/gan/crafts" element={<GanCrafts />} />
               <Route path="/gan/winter-circle-time" element={<WinterCircleTime />} />
               <Route path="/gan/winter-songs-toddlers" element={<WinterSongsToddlers />} />
+              <Route path="/gan/winter-crafts" element={<WinterCrafts />} />
               <Route path="/weather" element={<Weather />} />
               <Route path="/classroom/by-grade" element={<TeacherByGrade />} />
               <Route path="/classroom/subjects" element={<BugaPedia />} />
@@ -950,6 +953,7 @@ export default function App() {
               <Route path="/letters/first-reading-stories" element={<VowelStories />} />
               <Route path="/letters/winter-story-few-letters" element={<WinterLettersStory />} />
               <Route path="/letters/final" element={<FinalLetters />} />
+              <Route path="/letters/dagesh" element={<DageshLetters />} />
               <Route path="/letters/week" element={<LetterWeek />} />
               <Route path="/letters/:slug" element={<LetterPage />} />
               <Route path="/letters/:slug/week" element={<LetterWeek />} />
