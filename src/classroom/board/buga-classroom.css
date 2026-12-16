@@ -26,6 +26,9 @@
 .cc-stage[data-theme=chalk] { --bg: #23463a radial-gradient(circle at 50% 0, #2f5a4b, #1e3b31); --card: #2b5245; --line: #4f7a6a; color: #f5f2e8; }
 .cc-stage[data-theme=snow] { --bg: #e8f3ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ctext x='10' y='30' font-size='18' opacity='.35'%3E❄%3C/text%3E%3Ctext x='50' y='70' font-size='12' opacity='.3'%3E❄%3C/text%3E%3C/svg%3E"); --line: #b9d4ee; }
 .cc-stage[data-theme=cork] { --bg: #c79a63 radial-gradient(#b5874f 1px, transparent 1.5px) 0 0 / 9px 9px; --line: #8a5a2b; }
+.cc-w { transition: left .3s ease, top .3s ease, width .3s ease, height .3s ease; }
+.cc-w.dragging { transition: none; }
+@media (prefers-reduced-motion: reduce) { .cc-w { transition: none; } }
 .cc-w { position: absolute; display: flex; flex-direction: column; background: var(--card); border: 2px solid var(--line); border-radius: 2.2cqmin; box-shadow: 0 1cqmin 2.5cqmin rgba(42, 29, 18, .16); overflow: hidden; container-type: size; }
 .cc-w header { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 1.2cqmin; height: max(22px, 3.6cqh); font-size: max(11px, 1.6cqh); font-weight: 700; cursor: grab; background: color-mix(in srgb, var(--o) 14%, transparent); }
 .cc-w header:active { cursor: grabbing; }
