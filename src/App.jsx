@@ -148,6 +148,7 @@ const ShirtDesigner = lazy(() => import('./pages/tools/ShirtDesigner'))
 const FlipClock = lazy(() => import('./pages/tools/FlipClock'))
 const AlbumPage = lazy(() => import('./pages/tools/PhotoStudioPages').then(m => ({ default: m.AlbumPage })))
 const CollagePage = lazy(() => import('./pages/tools/PhotoStudioPages').then(m => ({ default: m.CollagePage })))
+const CollageShapePage = lazy(() => import('./pages/tools/CollageShapePage'))
 const CalendarPrint = lazy(() => import('./pages/printables/CalendarPrint'))
 const PurimMasks = lazy(() => import('./pages/printables/MasksAndCrowns').then(m => ({ default: m.PurimMasks })))
 const BirthdayCrown = lazy(() => import('./pages/printables/MasksAndCrowns').then(m => ({ default: m.BirthdayCrown })))
@@ -1643,6 +1644,7 @@ export default function App() {
               <Route path="/tools/album/:event" element={<AlbumPage />} />
               <Route path="/tools/collage" element={<CollagePage />} />
               <Route path="/tools/collage/:kind" element={<CollagePage />} />
+              <Route path="/tools/collage/:family/:slug" element={<CollageShapePage />} />
               <Route path="/tools/stopwatch" element={<Stopwatch />} />
               <Route path="/tools/qr-code" element={<QrCodeMaker />} />
               <Route path="/tools/resume" element={<ResumeBuilder />} />

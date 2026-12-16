@@ -1,3 +1,4 @@
+import { COLLAGE_SHAPE_SEARCH } from './collageShapes.js'
 import { TRAVEL_PAGES as EN_TRAVEL_PAGES } from '../en/travel/catalog.js'
 import { FAMILY_NAMES, NAME_CATEGORIES, familyNamePath } from './familyNames.js'
 import { BUYING_HUB, BUYING_GUIDES, buyingPath } from './buyingGuides.js'
@@ -6014,4 +6015,4 @@ function buildStatic() {
   return out.filter(x => { if (seen.has(x.to)) return false; seen.add(x.to); return true })
     .map(x => BEST[x.to] ? { ...x, best: BEST[x.to] } : x)
 }
-export const STATIC_ITEMS = buildStatic()
+export const STATIC_ITEMS = [...buildStatic(), ...COLLAGE_SHAPE_SEARCH]
