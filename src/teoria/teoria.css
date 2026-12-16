@@ -58,3 +58,5 @@
 
 .il-theory-road-banner svg{display:block;width:min(100%,530px);height:auto;margin-inline:auto}
 .il-theory-town{display:block;color:#506768;font-size:.74rem;font-weight:550;margin-block-start:.15rem}
+
+.il-theory-vector{margin:.45rem 0 .85rem;max-inline-size:28rem}.il-theory-vector svg{width:100%;height:auto;display:block;border-radius:14px}.il-theory-vector figcaption{color:inherit;opacity:.85;font-size:.82rem;margin-block-start:.25rem}.il-theory-vector-sign{display:grid;place-items:center;background:#eaf2ed;border-radius:14px;min-block-size:112px;padding:.5rem}.il-theory-vector-sign img{width:92px;height:92px;object-fit:contain}

@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import TheoryVisual from './TheoryVisual';
+import { getTheoryVisual } from './theory-visuals.mjs';
 import SupplementalPractice from './SupplementalPractice';
 import { supplemental } from './supplemental-profiles';
 import bank from './data/il-b.json';
@@ -67,12 +69,6 @@ function Source({ question }) {
   return <small className="il-theory-source">{typeof source === 'string' ? source.split(/https?:\/\//)[0].trim() : label}{' '}
     {url && /^https:\/\//.test(url) && <a href={url} target="_blank" rel="noreferrer">מקור רשמי<span className="il-theory-sr"> (נפתח בחלון חדש)</span></a>}
     {' · '}נבדק בתאריך <bdi>{question.checked}</bdi></small>;
-}
-function SignPicture({ id, description }) {
-  const [failed, setFailed] = useState(false);
-  if (!id || !/^[A-Za-z0-9_-]+$/.test(String(id))) return null;
-  if (failed) return <p role="status">תמונת התמרור אינה זמינה כרגע.</p>;
-  return <div className="il-theory-sign"><img src={'/signs/' + id + '.svg'} alt={description || "תמרור לזיהוי"} onError={() => setFailed(true)} /></div>;
 }
 function Explanation({ question }) {
   return <div className="il-theory-explain"><strong>התשובה הנכונה: {question.options[question.answer]}</strong>
@@ -197,7 +193,7 @@ function CarTeoria({ onLicence }) {
     }
   }
   const seenTopics = useMemo(() => new Set(data.seen.map((id) => lookup.get(id)?.topic).filter(Boolean)), [data.seen]);
-  const signQuestions = questions.filter((q) => q.signId);
+  const signQuestions = questions.filter((q) => getTheoryVisual(q)?.sign);
   const mistakes = data.mistakes.map((id) => lookup.get(id)).filter(Boolean);
   const practiceRow = run?.plan[run.index];
   const examRow = exam?.plan[exam.index];
@@ -330,7 +326,7 @@ function CarTeoria({ onLicence }) {
 function Question({ question, row, choice, onSelect, locked = false }) {
   return <fieldset className="il-theory-question">
     <legend>{question.q}</legend>
-    <SignPicture key={question.signId || question.id} id={question.signId} description={question.signDescription} />
+    <TheoryVisual question={question} answered={locked} />
     <div className="il-theory-options">
       {row.order.map((i) => <label key={i} className={locked && i === question.answer ? 'il-theory-correct' : undefined}>
         <input type="radio" name={'theory-' + question.id} checked={choice === i} disabled={locked} onChange={() => onSelect(i)} />
@@ -349,7 +345,7 @@ function ExamResults({ exam, restart }) {
     <ol className="il-theory-review">
       {review.map(({ question, option, correct }) => <li key={question.id}>
         <details><summary>{correct ? 'נכון' : option === undefined ? 'לא נענתה' : 'שגוי'}: {question.q}</summary>
-          <SignPicture id={question.signId} description={question.signDescription} />
+          <TheoryVisual question={question} answered />
           <p>התשובה שלכם: {question.options[option] || 'לא נבחרה תשובה'}</p>
           <Explanation question={question} />
         </details></li>)}

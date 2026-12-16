@@ -1,3 +1,4 @@
+import TheoryVisual from './TheoryVisual';
 import { useEffect, useRef, useState } from 'react';
 import { makeMotoPlan, restoreMotoProgress, saveMotoAnswer } from './moto-practice.mjs';
 
@@ -73,6 +74,7 @@ export default function SupplementalPractice({ profile, onBack }) {
         {q ? <>
           <fieldset className="il-theory-question">
             <legend>{q.q}</legend>
+            <TheoryVisual question={q} answered={choice !== null} />
             <div className="il-theory-options">
               {row.order.map(i => <label key={i} className={choice !== null && i === q.answer ? 'il-theory-correct' : undefined}>
                 <input type="radio" name={q.id} checked={choice === i} disabled={choice !== null} onChange={() => choose(i)} />
