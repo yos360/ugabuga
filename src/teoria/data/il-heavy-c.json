@@ -45,7 +45,7 @@
     "id": "il-heavy-c-003",
     "topic": "licensing",
     "detail": "סיווג",
-    "q": "בדיוק איזה משקל כולל מותר של רכב מסחרי תואם לסעיף הכבד של C?",
+    "q": "איזו ממשאיות החלוקה הבאות עוברת את סף המשקל הכולל המותר שבסעיף הרכב הכבד של דרגה C?",
     "options": [
       "12,001 ק״ג",
       "12,000 ק״ג",
@@ -77,9 +77,9 @@
     "explain": "תנאי הסף הוא שנה לפחות בדרגת C1 לפני הבקשה. ותק אחר אינו מחליף אותו בכלל זה.",
     "kind": "law",
     "source": {
-      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94",
-      "section": "תקנות התעבורה, סייגים למתן רישיונות, תקנה; 189(ב)(2)",
-      "recheck": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/a444-4/he/manpower-training_adults_maagar_04_a444.pdf#page=2"
+      "url": "https://data.gov.il/he/datasets/ministry_of_transport/driving_license_ranks/c680ada6-9af1-47ab-9acf-d6585df6ad47",
+      "section": "מאגר משרד התחבורה: דרגה C, ותק של 12 חודשים בדרגה C1",
+      "recheck": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94"
     },
     "checked": "2026-12-16"
   },
@@ -98,9 +98,9 @@
     "explain": "ברישוי C, גיל המינימום לפי התקנה הוא 19 ותנאי הגיל נבדק בפני עצמו.",
     "kind": "law",
     "source": {
-      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94",
-      "section": "תקנות התעבורה, סייגים למתן רישיונות, תקנה; 189(ב)(1)",
-      "recheck": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/a444-4/he/manpower-training_adults_maagar_04_a444.pdf#page=2"
+      "url": "https://data.gov.il/he/datasets/ministry_of_transport/driving_license_ranks/c680ada6-9af1-47ab-9acf-d6585df6ad47",
+      "section": "מאגר משרד התחבורה: דרגה C, גיל מזערי לקבלת רישיון",
+      "recheck": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94"
     },
     "checked": "2026-12-16"
   },
@@ -221,9 +221,9 @@
     "explain": "הגדרת נהיגה בתקנה זו כוללת טיפול במטען, טעינה וסידור ופריקה, ולא רק זמן שבו הגלגלים נעים.",
     "kind": "law",
     "source": {
-      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94",
-      "section": "תקנות התעבורה, שעות נהיגה; תקנה 168(ג)",
-      "recheck": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/a440-27-4/he/manpower-training_adults_maagar_04_c440.pdf#page=35"
+      "url": "https://www.gov.il/BlobFolder/generalpage/forms_traffic_safety/he/mitanim_Regulation_168_hours_driving%5B1%5D.pdf#page=1",
+      "section": "משרד התחבורה, תקנה 168(ג): פריקה וסידור מטען",
+      "recheck": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94"
     },
     "checked": "2026-12-16"
   },
@@ -242,9 +242,9 @@
     "explain": "הגורם השולט ברכב או בנהג אינו יכול להתעלם מהתקנה, והגדרתה כוללת פעולות הקשורות במטען.",
     "kind": "law",
     "source": {
-      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94",
-      "section": "תקנות התעבורה, שעות נהיגה; תקנה 168(ב)–(ג)",
-      "recheck": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/a440-27-4/he/manpower-training_adults_maagar_04_c440.pdf#page=35"
+      "url": "https://www.gov.il/BlobFolder/generalpage/forms_traffic_safety/he/mitanim_Regulation_168_hours_driving%5B1%5D.pdf#page=1",
+      "section": "משרד התחבורה, תקנה 168(ג): נסיעה וטיפול במטען",
+      "recheck": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94"
     },
     "checked": "2026-12-16"
   },
@@ -263,9 +263,9 @@
     "explain": "המתנה הקשורה במישרין או בעקיפין לפעולה שנכללת בתקנה עשויה להיכלל במניין הנהיגה.",
     "kind": "law",
     "source": {
-      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94",
-      "section": "תקנות התעבורה, שעות נהיגה; תקנה 168(ג)",
-      "recheck": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/a440-27-4/he/manpower-training_adults_maagar_04_c440.pdf#page=35"
+      "url": "https://www.gov.il/BlobFolder/generalpage/forms_traffic_safety/he/mitanim_Regulation_168_hours_driving%5B1%5D.pdf#page=1",
+      "section": "משרד התחבורה, תקנה 168(ג): המתנה הכרוכה בפעולות",
+      "recheck": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94"
     },
     "checked": "2026-12-16"
   },
@@ -733,10 +733,10 @@
     "id": "il-heavy-c-036",
     "topic": "load",
     "detail": "כיסוי",
-    "q": "אחרי כמה קילומטרים מבחינים בבדיקה בזמן עצירה בטוחה שקצה כיסוי הארגז הולך ומשתחרר. מה נכון לעשות?",
+    "q": "בבדיקה במקום עצירה בטוח מתברר שקצה כיסוי הארגז הולך ומשתחרר. מה עושים לפני שממשיכים?",
     "options": [
       "לפתוח חלק נוסף כדי לאזן את הלחץ",
-      "לעצור בבטחה ולחזק את הכיסוי",
+      "מחזקים את הכיסוי לפני היציאה",
       "להגביר מהירות כדי להחזירו למרכז",
       "להניח שהמתח נובע מהשיפוע ולהמשיך"
     ],
@@ -1411,9 +1411,9 @@
     "explain": "כרטיס האחזקה משמש לתפקיד האחזקה שהוגדר. הוא אינו כרטיס אישי לרישום נהיגה או רישיון נהיגה.",
     "kind": "law",
     "source": {
-      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94",
-      "section": "תקנות התעבורה, טכוגרף; תקנה 364ד(ד1)(4)",
-      "recheck": "https://www.gov.il/he/service/digital-tachograph-card"
+      "url": "https://www.gov.il/he/service/digital-tachograph-card",
+      "section": "משרד התחבורה, כרטיס אחזקה למוסך מורשה",
+      "recheck": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94"
     },
     "checked": "2026-12-16"
   },
@@ -1515,9 +1515,9 @@
     "explain": "הגדרת הנהיגה לצורך הסעיף כוללת סידור מטען, לא רק את משך התנועה של הרכב.",
     "kind": "law",
     "source": {
-      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94",
-      "section": "תקנות התעבורה, שעות נהיגה; תקנה 168(ג)",
-      "recheck": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/a440-27-4/he/manpower-training_adults_maagar_04_c440.pdf#page=35"
+      "url": "https://www.gov.il/BlobFolder/generalpage/forms_traffic_safety/he/mitanim_Regulation_168_hours_driving%5B1%5D.pdf#page=1",
+      "section": "משרד התחבורה, תקנה 168(ג): סידור מטען",
+      "recheck": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94"
     },
     "checked": "2026-12-16"
   },
