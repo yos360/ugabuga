@@ -1,0 +1,1766 @@
+[
+  {
+    "id": "il-a-moto-001",
+    "topic": "visibility",
+    "kind": "safe-riding",
+    "q": "טנדר לפניכם מסתיר מעבר חציה. איך תשפרו את היכולת לזהות אדם שעומד לחצות?",
+    "options": [
+      "עקבו רק אחר אורות הבלם",
+      "הציצו מעבר לקו הנתיב",
+      "הגדילו מרחק וסרקו לצדדים",
+      "התקרבו כדי לראות מעליו"
+    ],
+    "answer": 2,
+    "explain": "מרווח מהטנדר פותח זווית ראייה ומותיר מקום לתגובה.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "שדה ראייה ומיקום בנתיב",
+      "url": "https://ask.ralbad.org.il/how-to-keep-a-safe-field-of-vision-while-riding/",
+      "recheck": "https://ask.ralbad.org.il/how-to-avoid-risky-situations-when-riding-a-motorcycle/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-002",
+    "topic": "visibility",
+    "kind": "safe-riding",
+    "q": "בצד הימני של הנתיב יש שורת מכוניות חונות, ובאמצעו שדה הראייה פתוח. כיצד תבחרו מיקום?",
+    "options": [
+      "רכבו סמוך לדלתות כדי להתגלות",
+      "הישארו במרכז בלי לבדוק את הצד",
+      "הצמידו את הגלגל לקו השמאלי",
+      "התרחקו ממכוניות חונות בתוך הנתיב"
+    ],
+    "answer": 3,
+    "explain": "מיקום מודע בתוך הנתיב נותן מרחק מדלת שעלולה להיפתח.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "שדה ראייה ומיקום בנתיב",
+      "url": "https://ask.ralbad.org.il/how-to-keep-a-safe-field-of-vision-while-riding/",
+      "recheck": "https://ask.ralbad.org.il/how-to-avoid-risky-situations-when-riding-a-motorcycle/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-003",
+    "topic": "visibility",
+    "kind": "safe-riding",
+    "q": "רכב גבוה מסתיר לכם את המשך העיקול. מה כדאי לשנות קודם?",
+    "options": [
+      "הגדילו את המרחק ממנו",
+      "עברו לקצה הנתיב לצד הרכב",
+      "התאימו את המבט לתנועת גלגליו",
+      "התקרבו אל הפינה האחורית שלו"
+    ],
+    "answer": 0,
+    "explain": "רווח גדול יותר פותח את שדה הראייה בלי להיכנס לצדו של הרכב.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "שדה ראייה ומיקום בנתיב",
+      "url": "https://ask.ralbad.org.il/how-to-keep-a-safe-field-of-vision-while-riding/",
+      "recheck": "https://ask.ralbad.org.il/how-to-avoid-risky-situations-when-riding-a-motorcycle/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-004",
+    "topic": "visibility",
+    "kind": "safe-riding",
+    "q": "אתם רואים מכונית מחכה בפתח חניה, והרוכב שלפניכם מושך את המבט. לאן להפנות קשב?",
+    "options": [
+      "לתנועת רגלי הרוכב שלפניכם",
+      "לדרך קדימה וגם לפתח החניה",
+      "לקו שבמרכז הכביש בלבד",
+      "למראה האחורית לכל אורך הקטע"
+    ],
+    "answer": 1,
+    "explain": "סריקה לצדדים מגלה מוקדם מכונית שעלולה לצאת מהחניה.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "שדה ראייה ומיקום בנתיב",
+      "url": "https://ask.ralbad.org.il/how-to-keep-a-safe-field-of-vision-while-riding/",
+      "recheck": "https://ask.ralbad.org.il/how-to-avoid-risky-situations-when-riding-a-motorcycle/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-005",
+    "topic": "visibility",
+    "kind": "safe-riding",
+    "q": "בקטע ישר אתם מרגישים שהמבט ננעל על הפגוש לפניכם. מה יעזור?",
+    "options": [
+      "הביטו בעיקר במראת שמאל",
+      "סרקו מעבר לרכב ובצדי הדרך",
+      "סרקו את הכביש מול הגלגל בלבד",
+      "המשיכו לעקוב אחרי הפגוש בלבד"
+    ],
+    "answer": 1,
+    "explain": "מבט רחוק וסריקה מרחבית מסייעים להבחין באיומים מוקדם.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "שדה ראייה ומיקום בנתיב",
+      "url": "https://ask.ralbad.org.il/how-to-keep-a-safe-field-of-vision-while-riding/",
+      "recheck": "https://ask.ralbad.org.il/how-to-avoid-risky-situations-when-riding-a-motorcycle/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-006",
+    "topic": "visibility",
+    "kind": "safe-riding",
+    "q": "קו המכוניות לידכם זז לאט ואתם עומדים להחליף נתיב. בדיקת מראה אינה מראה רכב. מה חסר?",
+    "options": [
+      "הבהוב באור גבוה לפני מעבר",
+      "מבט על הגלגל הקדמי בעת הסטייה",
+      "בדיקה קצרה של השטח המת",
+      "המתנה עד שתשמעו מנוע סמוך"
+    ],
+    "answer": 2,
+    "explain": "מראה אינה מציגה בהכרח את כל השטח לצד האופנוע.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "שדה ראייה ומיקום בנתיב",
+      "url": "https://ask.ralbad.org.il/how-to-keep-a-safe-field-of-vision-while-riding/",
+      "recheck": "https://ask.ralbad.org.il/how-to-avoid-risky-situations-when-riding-a-motorcycle/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-007",
+    "topic": "visibility",
+    "kind": "safe-riding",
+    "q": "רכב מאחוריכם מתקרב והנתיב לפניכם מצטמצם. מה לאפשר לעצמכם?",
+    "options": [
+      "מהירות זהה לרכב שמאחור",
+      "מקום רק בצד השמאלי של הנתיב",
+      "מרווח קדמי גדול יותר לתגובה",
+      "מרווח קטן כדי לא להשאיר פתח"
+    ],
+    "answer": 2,
+    "explain": "מרווח מלפנים מאפשר האטה הדרגתית במקום בלימה פתאומית כשנצמדים אליכם.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "שדה ראייה ומיקום בנתיב",
+      "url": "https://ask.ralbad.org.il/how-to-keep-a-safe-field-of-vision-while-riding/",
+      "recheck": "https://ask.ralbad.org.il/how-to-avoid-risky-situations-when-riding-a-motorcycle/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-008",
+    "topic": "visibility",
+    "kind": "safe-riding",
+    "q": "בכניסה לכיכר מכונית חונה מסתירה חלק מהדרך. איזה שינוי עוזר לזהות תנועה בלי לחרוג מהנתיב?",
+    "options": [
+      "בחירת המסלול הקצר ביותר סביב החניה",
+      "היצמדות לימין גם אם הראייה מוסתרת",
+      "בחירת מיקום שנותן זווית ראייה ומרחק",
+      "התקדמות ליד המכונית בלי לשנות מהירות"
+    ],
+    "answer": 2,
+    "explain": "המיקום נבחר לפי מה שניתן לראות ולפי מרחב מילוט בטוח.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "שדה ראייה ומיקום בנתיב",
+      "url": "https://ask.ralbad.org.il/how-to-keep-a-safe-field-of-vision-while-riding/",
+      "recheck": "https://ask.ralbad.org.il/how-to-avoid-risky-situations-when-riding-a-motorcycle/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-009",
+    "topic": "hazards",
+    "kind": "safe-riding",
+    "q": "ביציאה מחניה נהג רק מסובב את ראשו כלפיכם בלי להאט. מה ההנחה הבטוחה ברכיבה?",
+    "options": [
+      "ייתכן שלא הבחין באופנוע",
+      "מיקום הפנס מבטיח שראה אתכם",
+      "סיבוב הראש מבטיח שזיהה את המהירות",
+      "המבט שלו מאשר שייתן לכם לעבור"
+    ],
+    "answer": 0,
+    "explain": "הפניית ראש אינה מוכיחה שהאופנוע זוהה; מעריכים את תנועת הרכב ומשאירים מרווח.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תפיסת סיכון ברכיבה",
+      "url": "https://ask.ralbad.org.il/how-to-avoid-risky-situations-when-riding-a-motorcycle/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-010",
+    "topic": "visibility",
+    "kind": "safe-riding",
+    "q": "אחרי שכיוונתם מראות על רגלית הצד, ישבתם בתנוחת רכיבה והתמונה השתנתה. איך לתקן?",
+    "options": [
+      "לכוון בעודכם עומדים לצד האופנוע",
+      "לכוון בישיבה טבעית כשהכלי יציב",
+      "לכוון כשהכידון מסובב עד הסוף",
+      "לכוון אחרי תחילת הרכיבה בכביש"
+    ],
+    "answer": 1,
+    "explain": "המראות צריכות לשרת את תנוחת הרכיבה בפועל; מכוונים לפני הנסיעה.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "כיוון מראות בתנוחת רכיבה",
+      "url": "https://ask.ralbad.org.il/how-to-adjust-motorcycle-mirrors-correctly/",
+      "recheck": "https://ask.ralbad.org.il/how-to-keep-a-safe-field-of-vision-while-riding/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-011",
+    "topic": "visibility",
+    "kind": "safe-riding",
+    "q": "חלק גדול מתמונת המראה הימנית הוא הכתף שלכם. מה המטרה בכיוון מחדש?",
+    "options": [
+      "להרחיב את השטח הנראה מאחור",
+      "להפנות את המראה לכביש מתחת",
+      "להציג בעיקר את ידית המצערת",
+      "להציג את הכתף בכל המראה"
+    ],
+    "answer": 0,
+    "explain": "מראה שנכבשת על ידי גוף הרוכב משאירה פחות תמונת תנועה שימושית.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "כיוון מראות בתנוחת רכיבה",
+      "url": "https://ask.ralbad.org.il/how-to-adjust-motorcycle-mirrors-correctly/",
+      "recheck": "https://ask.ralbad.org.il/how-to-keep-a-safe-field-of-vision-while-riding/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-012",
+    "topic": "visibility",
+    "kind": "safe-riding",
+    "q": "מראה זזה שוב אחרי כל מהמורה. מה עדיף לעשות לפני המשך רכיבה?",
+    "options": [
+      "להחזיק את המראה ביד בזמן הנסיעה",
+      "לעצור בבטחה ולטפל בחיבור הרופף",
+      "להסתכל רק במראה השנייה עד סוף היום",
+      "לסובב את הגוף בכל פעם שצריך ראייה"
+    ],
+    "answer": 1,
+    "explain": "מראה שאינה מחזיקה כיוון דורשת טיפול, לא אלתור בתנועה.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "כיוון מראות בתנוחת רכיבה",
+      "url": "https://ask.ralbad.org.il/how-to-adjust-motorcycle-mirrors-correctly/",
+      "recheck": "https://ask.ralbad.org.il/how-to-keep-a-safe-field-of-vision-while-riding/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-013",
+    "topic": "visibility",
+    "kind": "safe-riding",
+    "q": "אתם ליד החלק האחורי הימני של משאית מאותתת ימינה. מה עדיף?",
+    "options": [
+      "להיצמד לדופן כדי לקצר את השהות",
+      "להישאר מאחור ולתת לה מרחב",
+      "לרכוב לצד הגלגלים עד שתסיים",
+      "לעבור מימין לפני תחילת הפנייה"
+    ],
+    "answer": 1,
+    "explain": "נהג המשאית עלול לא לראות אתכם, ופנייה ימינה עלולה לסגור את המרווח.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "שטחים מתים סביב רכב כבד",
+      "url": "https://ask.ralbad.org.il/how-to-ride-next-to-a-heavy-vehicle/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-014",
+    "topic": "visibility",
+    "kind": "safe-riding",
+    "q": "משאית ממלאת את המראות כשלידכם נתיב נוסף. מה יפחית זמן בשטח המת שלה?",
+    "options": [
+      "להתאים מהירות ולשמור מיקום ליד הדופן",
+      "להימנע משהייה ממושכת לצד המשאית",
+      "להישאר ליד מרכז המרכב כדי להיות גלויים",
+      "לרכוב סמוך לציר האחורי עד הפנייה הבאה"
+    ],
+    "answer": 1,
+    "explain": "שהייה לאורך הדופן משאירה את הרוכב באזור שנהג המשאית עלול לא לראות.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "שטחים מתים סביב רכב כבד",
+      "url": "https://ask.ralbad.org.il/how-to-ride-next-to-a-heavy-vehicle/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-015",
+    "topic": "visibility",
+    "kind": "safe-riding",
+    "q": "אתם רואים רק את דופן האוטובוס ולא את אזור מראות הנהג. מה להסיק?",
+    "options": [
+      "ייתכן שהנהג לא רואה אתכם",
+      "האור הקדמי מבטיח שהבחינו בכם",
+      "האוטובוס אינו יכול לשנות נתיב",
+      "גובה הנהג מבטיח שהוא רואה אתכם"
+    ],
+    "answer": 0,
+    "explain": "המבנה הגדול יוצר שטחים מתים גם כאשר הפנס פועל.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "שטחים מתים סביב רכב כבד",
+      "url": "https://ask.ralbad.org.il/how-to-ride-next-to-a-heavy-vehicle/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-016",
+    "topic": "visibility",
+    "kind": "safe-riding",
+    "q": "בתחנה אוטובוס מתחיל לצאת, ואתם מתקרבים מאחור בנתיב הסמוך. איזו הכנה בטוחה?",
+    "options": [
+      "לשמור מהירות ולהיצמד לדופן",
+      "להשתמש בתנועה שלו כמחסום לרוח",
+      "לכוון לפער הצר שליד חלקו הקדמי",
+      "להאט ולהשאיר מרחב לתנועה שלו"
+    ],
+    "answer": 3,
+    "explain": "אוטובוס שיוצא מהתחנה יכול להתקרב לנתיב הסמוך; לא בונים על כך שראה אתכם.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "שטחים מתים סביב רכב כבד",
+      "url": "https://ask.ralbad.org.il/how-to-ride-next-to-a-heavy-vehicle/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-017",
+    "topic": "visibility",
+    "kind": "safe-riding",
+    "q": "האור מתחלף לאדום כשאתם מתקרבים למשאית העומדת לפני הפנייה. איפה מחכים?",
+    "options": [
+      "במרווח בין המשאית לשפת הכביש",
+      "מימינה צמוד לקבינה הגבוהה",
+      "מימינה מול הגלגל האחורי",
+      "מאחורי המשאית עם מרווח"
+    ],
+    "answer": 3,
+    "explain": "להישאר מאחור מחוץ לשטח המת במקום שבו המשאית עלולה לסגור את הנתיב בפנייה.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "שטחים מתים סביב רכב כבד",
+      "url": "https://ask.ralbad.org.il/how-to-ride-next-to-a-heavy-vehicle/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-018",
+    "topic": "braking",
+    "kind": "safe-riding",
+    "q": "על האספלט נותרו טיפות ראשונות אחרי שבוע יבש. מה הסיכון הייחודי בתחילת הגשם?",
+    "options": [
+      "אבק ושמן עלולים להפוך לשכבה חלקה",
+      "הסכנה מתמקדת בטיפות על המראות",
+      "האחיזה טובה יותר לפני הצטברות מים",
+      "רק כביש ישן מושפע מהטיפות"
+    ],
+    "answer": 0,
+    "explain": "ערבוב מים עם משקעי דרך מוריד אחיזה; עדיף לוותר על הרכיבה בגשם הראשון.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "רכיבה בגשם וברטיבות",
+      "url": "https://ask.ralbad.org.il/how-to-improve-visibility-when-riding-a-motorcycle-in-the-rain/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-019",
+    "topic": "braking",
+    "kind": "safe-riding",
+    "q": "אתם מתקרבים לקו עצירה על כביש רטוב. איזו בלימה עדיפה בשגרה?",
+    "options": [
+      "האטה רק אחרי חציית הקו",
+      "בלימה מוקדמת והדרגתית בשני הבלמים",
+      "בלימה חזקה ואז שחרור מיידי",
+      "בלימה מאוחרת ומהירה בבלם אחד"
+    ],
+    "answer": 1,
+    "explain": "הפעלת בלמים מדורגת ומוקדמת מותירה מרווח כשאחיזת הכביש נמוכה.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "רכיבה בגשם וברטיבות",
+      "url": "https://ask.ralbad.org.il/how-to-improve-visibility-when-riding-a-motorcycle-in-the-rain/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-020",
+    "topic": "braking",
+    "kind": "safe-riding",
+    "q": "עברתם מצומת יבש לקטע רטוב. מה כדאי לשנות ביחס לרכב שלפניכם?",
+    "options": [
+      "לשמור אותו מרווח בכל מצב",
+      "להקטין מרווח כדי להישאר גלויים",
+      "להחליף מרווח בהאצה קצרה",
+      "להגדיל את המרווח ממנו"
+    ],
+    "answer": 3,
+    "explain": "בדרך רטובה יש פחות אחיזה והבלימה עשויה להתארך.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "רכיבה בגשם וברטיבות",
+      "url": "https://ask.ralbad.org.il/how-to-improve-visibility-when-riding-a-motorcycle-in-the-rain/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-021",
+    "topic": "braking",
+    "kind": "safe-riding",
+    "q": "נקודת הכניסה לכיכר מכוסה חצי בצבע כביש רטוב. איך לצמצם סיכון?",
+    "options": [
+      "לבלום בחוזקה על הצבע כדי לייצב",
+      "להוסיף הטיה בזמן חציית הפס כדי לזרז",
+      "להישאר על הצבע כדי להיראות טוב יותר",
+      "לבחור נתיב חוקי שאינו דורש הטיה על הצבע"
+    ],
+    "answer": 3,
+    "explain": "סימון רטוב עשוי להיות חלק במיוחד בעת הטיה.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "רכיבה בגשם וברטיבות",
+      "url": "https://ask.ralbad.org.il/how-to-improve-visibility-when-riding-a-motorcycle-in-the-rain/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-022",
+    "topic": "braking",
+    "kind": "safe-riding",
+    "q": "אחרי עצירה הגלגל הקדמי מונח על חץ צבוע ורטוב. איך מתחילים תנועה?",
+    "options": [
+      "להגביר כוח בהדרגה",
+      "לפתוח מצערת בבת אחת",
+      "להטות מיד את האופנוע בחדות",
+      "להמשיך בבלם קדמי לחוץ חזק"
+    ],
+    "answer": 0,
+    "explain": "האצה מדורגת מפחיתה סיכון לאיבוד אחיזה על צבע רטוב.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "רכיבה בגשם וברטיבות",
+      "url": "https://ask.ralbad.org.il/how-to-improve-visibility-when-riding-a-motorcycle-in-the-rain/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-023",
+    "topic": "protection",
+    "kind": "safe-riding",
+    "q": "המשקף נשרט, ובגשם האורות נמרחים על פניו. איך להתכונן לרכיבה הבאה?",
+    "options": [
+      "להסתמך על האור הגבוה דרך השריטות",
+      "להכהות את המשקף מעל השריטות",
+      "להחליף במשקף תקין ולנקות אותו",
+      "להרים את המשקף בכל קטע מהיר"
+    ],
+    "answer": 2,
+    "explain": "משקף נקי ותקין תומך בראייה; ליקויים בו מתבלטים מול תאורה וגשם.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "רכיבה בגשם וברטיבות",
+      "url": "https://ask.ralbad.org.il/how-to-improve-visibility-when-riding-a-motorcycle-in-the-rain/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-024",
+    "topic": "braking",
+    "kind": "safe-riding",
+    "q": "בחרתם לעבוד על תפעול חלק בנסיעה בגשם. איזה שינוי במצערת מצמצם סיכון?",
+    "options": [
+      "פתיחה מדורגת של המצערת",
+      "פתיחה חזקה לפני כל פנייה",
+      "פתיחה וסגירה לסירוגין בבת אחת",
+      "פתיחה מהירה כדי לקצר זמן החלקה"
+    ],
+    "answer": 0,
+    "explain": "שינויי כוח חלקים מגינים טוב יותר על האחיזה ברטיבות.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "רכיבה בגשם וברטיבות",
+      "url": "https://ask.ralbad.org.il/how-to-improve-visibility-when-riding-a-motorcycle-in-the-rain/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-025",
+    "topic": "braking",
+    "kind": "safe-riding",
+    "q": "אתם מכירים שתי דרכים. אחת מחוספסת ותקינה, והשנייה חלקה ונוטה להבריק בגשם. מה עדיף בשיקול אחיזה?",
+    "options": [
+      "לבחור בדרך החלקה כדי לקצר את הרכיבה",
+      "לבחור בכביש מבריק כי רואים את המים",
+      "לבחור בדרך החלקה בגלל הפניות",
+      "לבחור בדרך המחוספסת התקינה"
+    ],
+    "answer": 3,
+    "explain": "אספלט מחוספס בדרך תקינה עשוי לספק אחיזה טובה יותר מהמשטח הרטוב והשחוק.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "רכיבה בגשם וברטיבות",
+      "url": "https://ask.ralbad.org.il/how-to-improve-visibility-when-riding-a-motorcycle-in-the-rain/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-026",
+    "topic": "protection",
+    "kind": "safe-riding",
+    "q": "כפפות הרכיבה ספגו מים והאחיזה בידית נפגעה. איך להתכונן לגשם הבא?",
+    "options": [
+      "להצטייד בכפפות רכיבה עמידות למים",
+      "לרכוב בלי כפפות כדי לשפר רגש",
+      "לעטוף את ידית הגז בבד רך",
+      "להעדיף כפפות רחבות שאינן ייעודיות"
+    ],
+    "answer": 0,
+    "explain": "כפפות רכיבה מתאימות מסייעות באחיזה ומגינות מהרטיבות והקור.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "רכיבה בגשם וברטיבות",
+      "url": "https://ask.ralbad.org.il/how-to-improve-visibility-when-riding-a-motorcycle-in-the-rain/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-027",
+    "topic": "maintenance",
+    "kind": "safe-riding",
+    "q": "לפני יציאה ליום גשום לחץ האוויר אינו ידוע. מהו בסיס הבדיקה?",
+    "options": [
+      "הוראות היצרן לאופנוע ולצמיגים",
+      "הורדת לחץ קבועה לפני כל גשם",
+      "הערכת הלחץ לפי מראה הדופן",
+      "לחץ של צמיג ברכב המשפחתי"
+    ],
+    "answer": 0,
+    "explain": "בודקים את מצב הצמיג ואת לחץ האוויר לפי ההנחיות הרלוונטיות לכלי.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "רכיבה בגשם וברטיבות",
+      "url": "https://ask.ralbad.org.il/how-to-improve-visibility-when-riding-a-motorcycle-in-the-rain/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-028",
+    "topic": "visibility",
+    "kind": "safe-riding",
+    "q": "בכביש חשוך אתם מבחינים בבור רק כשהוא נכנס לאלומת האור. מה לשנות להמשך הקטע?",
+    "options": [
+      "להפחית מהירות בהתאם לטווח הראייה",
+      "להישאר באותה מהירות ולהביט קרוב",
+      "להתקדם על הקו הצבוע כדי לכוון",
+      "להיצמד לרכב אחר כדי להיעזר בתאורה"
+    ],
+    "answer": 0,
+    "explain": "טווח ראייה קצר דורש מהירות שמשאירה זמן לתגובה.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "רכיבה בחושך וסנוור",
+      "url": "https://ask.ralbad.org.il/how-to-ride-a-motorcycle-in-the-dark/",
+      "recheck": "https://ask.ralbad.org.il/how-to-choose-the-right-riding-speed/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-029",
+    "topic": "visibility",
+    "kind": "safe-riding",
+    "q": "מכונית שמגיעה ממול מסנוורת אתכם. מה עדיף לעשות במבט?",
+    "options": [
+      "להפנות את המבט לרכב שמאחור",
+      "להתמקד בתאורה כדי להתרגל אליה",
+      "להימנע ממבט ישיר לפנסים",
+      "להביט בפנסים עד שתעבור"
+    ],
+    "answer": 2,
+    "explain": "מבט ישיר מגביר את הסנוור ואת הזמן הדרוש לחזרה לראייה טובה.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "רכיבה בחושך וסנוור",
+      "url": "https://ask.ralbad.org.il/how-to-ride-a-motorcycle-in-the-dark/",
+      "recheck": "https://ask.ralbad.org.il/how-to-choose-the-right-riding-speed/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-030",
+    "topic": "visibility",
+    "kind": "safe-riding",
+    "q": "בדרך הביתה בירידה חשוכה אתם פחות ערניים. מה לעשות לפני המשך הרכיבה?",
+    "options": [
+      "לעצור במקום בטוח ולהעריך כשירות",
+      "להעלות מהירות כדי לשמור על ריכוז",
+      "לכוון את המבט לנקודה אחת",
+      "להישאר בקצב הרגיל בלי לשנות דבר"
+    ],
+    "answer": 0,
+    "explain": "בחושך הערנות עלולה לרדת; עייפות ממשית אינה נפתרת בהאצה.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "רכיבה בחושך וסנוור",
+      "url": "https://ask.ralbad.org.il/how-to-ride-a-motorcycle-in-the-dark/",
+      "recheck": "https://ask.ralbad.org.il/how-to-choose-the-right-riding-speed/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-031",
+    "topic": "visibility",
+    "kind": "safe-riding",
+    "q": "ביציאה ממנהרה צפויה שמש נמוכה ומסנוורת. איך להיערך?",
+    "options": [
+      "להאיץ כדי לקצר את המעבר לאור",
+      "להסתמך על הפנס כדי לנטרל סנוור",
+      "להרים את המשקף לפני המעבר",
+      "להשתמש בהגנת שמש מתאימה ולהתאים מהירות"
+    ],
+    "answer": 3,
+    "explain": "סנוור במעבר חד בין תאורה וצל מקצר זמנית את יכולת הראייה.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "רכיבה בחושך וסנוור",
+      "url": "https://ask.ralbad.org.il/how-to-ride-a-motorcycle-in-the-dark/",
+      "recheck": "https://ask.ralbad.org.il/how-to-choose-the-right-riding-speed/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-032",
+    "topic": "visibility",
+    "kind": "safe-riding",
+    "q": "לפני יציאה קיבלתם דיווח על ערפל כבד בכל המסלול. מה הבחירה הבטוחה?",
+    "options": [
+      "לדחות את הרכיבה",
+      "לרכוב צמוד לרכב מוכר",
+      "לבחור נתיב מהיר כדי לסיים מהר",
+      "להסתמך על פנס גבוה לכל הדרך"
+    ],
+    "answer": 0,
+    "explain": "בערפל כבד הראייה מתקצרת ולעיתים גם האחיזה יורדת; עדיף לא לצאת.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "ראות ומרחק בערפל",
+      "url": "https://ask.ralbad.org.il/how-to-ride-a-motorcycle-in-fog/",
+      "recheck": "https://ask.ralbad.org.il/how-to-choose-the-right-riding-speed/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-033",
+    "topic": "visibility",
+    "kind": "safe-riding",
+    "q": "במהלך נסיעה נכנסתם לערפל בלתי צפוי. איזה שילוב מפחית סיכון?",
+    "options": [
+      "להסתכל למטה ולהחזיק מהירות",
+      "להתקרב לפנסים של הרכב הקדמי",
+      "להאיץ ולשמור מרחק כמו קודם",
+      "להאט ולהגדיל את המרווח קדימה"
+    ],
+    "answer": 3,
+    "explain": "ראייה קצרה מחייבת יותר זמן ומרחב להגיב לסכנה.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "ראות ומרחק בערפל",
+      "url": "https://ask.ralbad.org.il/how-to-ride-a-motorcycle-in-fog/",
+      "recheck": "https://ask.ralbad.org.il/how-to-choose-the-right-riding-speed/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-034",
+    "topic": "hazards",
+    "kind": "safe-riding",
+    "q": "המהירות מותרת לפי התמרור, אבל ראייתכם בעיקול מוגבלת. איזה שיקול קובע את מהירות הרכיבה הבטוחה?",
+    "options": [
+      "יכולת המנוע לשמור על קצב",
+      "מהירות הרכב שנעלם בעיקול",
+      "יכולת לראות ולהגיב בזמן",
+      "מהירות מרבית בלי תלות בראות"
+    ],
+    "answer": 2,
+    "explain": "המהירות המותרת היא תקרה, לא המלצה לרכוב בה בכל מצב.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "מהירות המותאמת לתנאים",
+      "url": "https://ask.ralbad.org.il/how-to-choose-the-right-riding-speed/",
+      "recheck": "https://ask.ralbad.org.il/how-to-avoid-risky-situations-when-riding-a-motorcycle/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-035",
+    "topic": "hazards",
+    "kind": "safe-riding",
+    "q": "בכביש פתוח מתחילים להופיע יותר פתחי חניה והולכי רגל. מה משתנה בתכנון?",
+    "options": [
+      "צריך להתקרב לקצה הימני בכל מצב",
+      "מספיק לעקוב אחרי המכונית הראשונה",
+      "נדרש יותר זמן קליטה ותגובה",
+      "אפשר לשמור מהירות כי הנתיב פנוי"
+    ],
+    "answer": 2,
+    "explain": "סביבה צפופה מרחיבה את מעגל הסכנות ומצדיקה התאמת מהירות.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "מהירות המותאמת לתנאים",
+      "url": "https://ask.ralbad.org.il/how-to-choose-the-right-riding-speed/",
+      "recheck": "https://ask.ralbad.org.il/how-to-avoid-risky-situations-when-riding-a-motorcycle/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-036",
+    "topic": "hazards",
+    "kind": "safe-riding",
+    "q": "לפניכם פנייה עיוורת עם חול סמוך לשפה. מתי כדאי להתאים את הקצב?",
+    "options": [
+      "רק לאחר שתרגישו תזוזה בצמיג",
+      "לפני הכניסה לפנייה",
+      "בנקודת ההטיה הגדולה ביותר",
+      "אחרי שתעברו את קצה החול"
+    ],
+    "answer": 1,
+    "explain": "האטה לפני אי-ודאות מפחיתה צורך במענה חד בתוך הפנייה.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "מהירות המותאמת לתנאים",
+      "url": "https://ask.ralbad.org.il/how-to-choose-the-right-riding-speed/",
+      "recheck": "https://ask.ralbad.org.il/how-to-avoid-risky-situations-when-riding-a-motorcycle/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-037",
+    "topic": "hazards",
+    "kind": "safe-riding",
+    "q": "כמה מכוניות מתחילות להשתלב מתור חניה במרחק קצר. מהי מטרת ההאטה המוקדמת?",
+    "options": [
+      "לוותר על הצורך לבחון נתיב פנוי",
+      "לאפשר להתקרב בלי לשנות מיקום",
+      "לחייב את המשתלבים לעצור באמצעות הקצב",
+      "לקנות זמן להבחין ולבחור תגובה"
+    ],
+    "answer": 3,
+    "explain": "מהירות שנבחרה מראש קובעת כמה זמן יש להעריך סכנה ולפעול.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "מהירות המותאמת לתנאים",
+      "url": "https://ask.ralbad.org.il/how-to-choose-the-right-riding-speed/",
+      "recheck": "https://ask.ralbad.org.il/how-to-avoid-risky-situations-when-riding-a-motorcycle/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-038",
+    "topic": "hazards",
+    "kind": "safe-riding",
+    "q": "אחרי הפסקה ארוכה חבר מציע לחזור בכל הכוח למסלול עמוס. מה עדיף?",
+    "options": [
+      "לתרגל לראשונה בפקק כבד",
+      "להתאים את הקצב לרוכב מנוסה",
+      "לבדוק יכולת בבלימות פתאומיות בכביש",
+      "לחזור בהדרגה ולהשלים אימון מתאים"
+    ],
+    "answer": 3,
+    "explain": "הכישורים וההרגלים משתנים; עדיף לאתגר אותם בהדרגה ובאימון מתאים.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תפיסת סיכון ברכיבה",
+      "url": "https://ask.ralbad.org.il/how-to-avoid-risky-situations-when-riding-a-motorcycle/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-039",
+    "topic": "hazards",
+    "kind": "safe-riding",
+    "q": "בכניסה למתחם מסחרי יש רמז למכונית מוסתרת: צל זז על הכביש. מהו שימוש נכון ברמז?",
+    "options": [
+      "לנסות לגלות מה זז תוך היצמדות לצד",
+      "להאט ולהכין חלופה לנתיב נסיעה",
+      "לשמור מהירות כי אין תמרור אזהרה",
+      "להתעלם עד שהמכונית נראית בשלמותה"
+    ],
+    "answer": 1,
+    "explain": "תפיסת סיכון היא תגובה מוקדמת לרמז, לא המתנה לאירוע שכבר התפתח.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תפיסת סיכון ברכיבה",
+      "url": "https://ask.ralbad.org.il/how-to-avoid-risky-situations-when-riding-a-motorcycle/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-040",
+    "topic": "hazards",
+    "kind": "safe-riding",
+    "q": "אתם מרגישים חוסר ריכוז אחרי ויכוח לפני נסיעה. מה עדיף?",
+    "options": [
+      "להתמקד רק בכביש מול הגלגל",
+      "לבחור מסלול מהיר יותר כדי לא לחשוב",
+      "להמתין עד שחוזרת היכולת להתרכז",
+      "לסמוך על ניסיון שיחליף תשומת לב"
+    ],
+    "answer": 2,
+    "explain": "הסחת דעת משפיעה על גילוי והערכת סיכונים גם ברכיבה מוכרת.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תפיסת סיכון ברכיבה",
+      "url": "https://ask.ralbad.org.il/how-to-avoid-risky-situations-when-riding-a-motorcycle/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-041",
+    "topic": "passengers",
+    "kind": "safe-riding",
+    "q": "נוסעת עומדת לעלות על האופנוע בזמן שאתם מחפשים את נקודת האיזון. מה לבקש ממנה?",
+    "options": [
+      "להישען על הכידון בזמן העלייה",
+      "לחכות לאישור לפני העלייה",
+      "לעלות כשכף רגל אחת באוויר",
+      "לעלות ברגע שהמנוע דולק"
+    ],
+    "answer": 1,
+    "explain": "עלייה מוסיפה משקל ומשנה את האיזון; מתאמים אותה רק כשהרוכב מוכן.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תדרוך נוסע, עלייה וירידה, איזון ומיגון",
+      "url": "https://ask.ralbad.org.il/how-to-carry-a-passenger-safely-on-a-motorcycle/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-042",
+    "topic": "passengers",
+    "kind": "safe-riding",
+    "q": "אתם מגיעים לחניה עם נוסע. הוא שולח רגל לקרקע לפני שהודעתם שאפשר לרדת. מה הייתם מתדרכים מראש?",
+    "options": [
+      "לרדת כשהאופנוע עוד מתגלגל לאט",
+      "לרדת רק אחרי עצירה ואישור",
+      "להניח רגל על הקרקע בכל האטה",
+      "להחליט על הירידה לפי המהירות בלבד"
+    ],
+    "answer": 1,
+    "explain": "תנועה לא מתואמת של הנוסע בשלב העצירה עלולה לערער את הכלי.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תדרוך נוסע, עלייה וירידה, איזון ומיגון",
+      "url": "https://ask.ralbad.org.il/how-to-carry-a-passenger-safely-on-a-motorcycle/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-043",
+    "topic": "passengers",
+    "kind": "safe-riding",
+    "q": "מישהו עולה כנוסע בפעם הראשונה. איפה עדיף לאחוז אם יש ידיות ייעודיות?",
+    "options": [
+      "בידיות האחיזה של הנוסע",
+      "בשוליים הרופפים של המעיל",
+      "במראת הצד הקרובה אליו",
+      "ביד ימין של הרוכב"
+    ],
+    "answer": 0,
+    "explain": "נקודות האחיזה המובנות מיועדות לנוסע ואינן מפריעות להפעלת הכידון.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תדרוך נוסע, עלייה וירידה, איזון ומיגון",
+      "url": "https://ask.ralbad.org.il/how-to-carry-a-passenger-safely-on-a-motorcycle/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-044",
+    "topic": "passengers",
+    "kind": "safe-riding",
+    "q": "הרגלתם את עצמכם לבלום באותה נקודה מדי יום. היום יש נוסע מאחור. מה להתאים?",
+    "options": [
+      "לשמור נקודת בלימה מפני שזה אותו כלי",
+      "להשאיר יותר מרווח ולבלום בהדרגה",
+      "להשתמש בבלם בפעימה חזקה וקצרה",
+      "להסתמך על משקל הנוסע לבלימה מהירה"
+    ],
+    "answer": 1,
+    "explain": "תוספת המשקל משנה את תגובת האופנוע ואת יכולת הבלימה; עדיף לתכנן מוקדם.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תדרוך נוסע, עלייה וירידה, איזון ומיגון",
+      "url": "https://ask.ralbad.org.il/how-to-carry-a-passenger-safely-on-a-motorcycle/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-045",
+    "topic": "passengers",
+    "kind": "safe-riding",
+    "q": "ביציאה מכיכר נוסע יושב מאחור. כיצד רצוי לפתוח מצערת?",
+    "options": [
+      "בפתיחה וסגירה מהירות לסירוגין",
+      "בפתיחה חזקה יותר מרכיבה לבד",
+      "בהדרגה, בהתחשב בתוספת המשקל",
+      "בפתיחה חדה כדי לייצב את האופנוע"
+    ],
+    "answer": 2,
+    "explain": "בקרות חלקות מקלות על איזון הכלי ועל תגובת הנוסע.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תדרוך נוסע, עלייה וירידה, איזון ומיגון",
+      "url": "https://ask.ralbad.org.il/how-to-carry-a-passenger-safely-on-a-motorcycle/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-046",
+    "topic": "passengers",
+    "kind": "safe-riding",
+    "q": "לפני יציאה אתם מסבירים לנוסעת איך להסתכל בדרך. מה ההנחיה המועילה?",
+    "options": [
+      "להביט קדימה להמשך הדרך",
+      "להביט רק במושב שלפניה",
+      "להתמקד בשפת הכביש הקרובה",
+      "לבחון כל העת את רגליה"
+    ],
+    "answer": 0,
+    "explain": "מבט קדימה עוזר לנוסעת לצפות שינויים ולהימנע מתנועות מפתיעות.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תדרוך נוסע, עלייה וירידה, איזון ומיגון",
+      "url": "https://ask.ralbad.org.il/how-to-carry-a-passenger-safely-on-a-motorcycle/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-047",
+    "topic": "passengers",
+    "kind": "safe-riding",
+    "q": "קיבלתם אישור חוקי להסיע נוסע והוא מביא קסדה. איזה ציוד משלים מומלץ לו?",
+    "options": [
+      "רק מעיל רחב בלי מגנים צמודים",
+      "רק נעליים פתוחות ליציבות בעמידה",
+      "ביגוד קל ככל האפשר בכל מזג אוויר",
+      "מיגון רכיבה לידיים, לרגליים ולגוף"
+    ],
+    "answer": 3,
+    "explain": "מיגון משלים לרוכב וגם לנוסע מפחית פציעות, מעבר לחובת הקסדה.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תדרוך נוסע, עלייה וירידה, איזון ומיגון",
+      "url": "https://ask.ralbad.org.il/how-to-carry-a-passenger-safely-on-a-motorcycle/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-048",
+    "topic": "passengers",
+    "kind": "safe-riding",
+    "q": "הנוסע מנסה לזוז על המושב כל פעם שאתם מתקרבים לפנייה. מה כדאי להסביר?",
+    "options": [
+      "להחליף צד לפני כל שינוי כיוון",
+      "להישען בפתאומיות נגד הרוכב",
+      "להתרחק מהמושב כדי להקל על ההטיה",
+      "לתאם תנועה ולהימנע מהזזה פתאומית"
+    ],
+    "answer": 3,
+    "explain": "תנועה בלתי צפויה משנה את העומס ואת נקודת האיזון של האופנוע.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תדרוך נוסע, עלייה וירידה, איזון ומיגון",
+      "url": "https://ask.ralbad.org.il/how-to-carry-a-passenger-safely-on-a-motorcycle/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-049",
+    "topic": "passengers",
+    "kind": "law",
+    "q": "מבוגר בעל A1 קיבל את רישיונו לפני שבועיים ומתבקש לקחת חבר כנוסע בכביש. מה חל?",
+    "options": [
+      "עליו להמתין עד שיש לו ותק של חודשיים",
+      "מותר מיד אחרי קבלת הרישיון",
+      "מותר אם מדובר בנסיעה קצרה",
+      "מותר כבר היום אם החבר בגיר"
+    ],
+    "answer": 0,
+    "explain": "הדרישה היא גיל 18 וותק של חודשיים, לפי המאוחר מביניהם.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תקנה 120(ג), גיל וותק להרכבה",
+      "url": "https://ask.ralbad.org.il/how-to-carry-a-passenger-safely-on-a-motorcycle/",
+      "recheck": "https://meyda.education.gov.il/files/Curriculum/high-school/download/traffic-s07-two-wheeled.pdf#page=33"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-050",
+    "topic": "passengers",
+    "kind": "law",
+    "q": "רוכבת A2 בת 17 עם ותק של שנה רוצה להסיע נוסע על מושב ייעודי. מה חל?",
+    "options": [
+      "די במושב ייעודי ובשנת ניסיון",
+      "די בכך שהנוסע גדול ממנה",
+      "די בהסכמת אחד ההורים",
+      "עליה להמתין עד שתהיה בת 18"
+    ],
+    "answer": 3,
+    "explain": "וותק אינו מחליף את גיל הסף להרכבת אדם נוסף בדרגה A2.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תקנה 120(ג), גיל וותק להרכבה",
+      "url": "https://ask.ralbad.org.il/how-to-carry-a-passenger-safely-on-a-motorcycle/",
+      "recheck": "https://meyda.education.gov.il/files/Curriculum/high-school/download/traffic-s07-two-wheeled.pdf#page=33"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-051",
+    "topic": "passengers",
+    "kind": "law",
+    "q": "רוכב ותיק ובן 19 רוצה להסיע ילד שאינו מגיע לתומכי הרגליים באופנוע. מה נדרש?",
+    "options": [
+      "להסיע אם הותקנה קסדה קלה במיוחד",
+      "להסיע אם הילד מניח רגל אחת על התומך",
+      "לא להסיע בלי הנחת שתי רגליים על התומכים",
+      "להסיע אם הילד נאחז מספיק חזק"
+    ],
+    "answer": 2,
+    "explain": "לצורך ההרכבה שתי רגלי הנוסע צריכות להיות על התומכים המיועדים.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תקנה 119(ב1), תומכי רגלי הנוסע",
+      "url": "https://ask.ralbad.org.il/how-to-carry-a-passenger-safely-on-a-motorcycle/",
+      "recheck": "https://meyda.education.gov.il/files/Curriculum/high-school/download/traffic-s07-two-wheeled.pdf#page=33"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-052",
+    "topic": "passengers",
+    "kind": "law",
+    "q": "לחבר יש קסדה מתאימה, אבל בקטנוע אין מושב נוסע קבוע. מה המסקנה?",
+    "options": [
+      "אפשר להסיע בעמידה מאחור",
+      "אפשר להסיע אם הדרך איטית",
+      "אפשר להסיע על ארגז שטוח",
+      "אין להסיע אותו כך"
+    ],
+    "answer": 3,
+    "explain": "קסדה אינה מחליפה את החובה למושב מיועד וקבוע מאחורי הרוכב.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תקנה 120(א), מושב נוסע ייעודי",
+      "url": "https://ask.ralbad.org.il/how-to-carry-a-passenger-safely-on-a-motorcycle/",
+      "recheck": "https://meyda.education.gov.il/files/Curriculum/high-school/download/traffic-s07-two-wheeled.pdf#page=33"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-053",
+    "topic": "protection",
+    "kind": "law",
+    "q": "נוסע חובש קסדה מתאימה אבל משאיר את הרצועה פתוחה. מה צריך לקרות לפני היציאה?",
+    "options": [
+      "לרכוס את הרצועה לפני רכיבה",
+      "להחזיק בקסדה ביד לפני פניות",
+      "לסגור את המשקף במקום הרצועה",
+      "להדק רק כשהדרך נעשית מהירה"
+    ],
+    "answer": 0,
+    "explain": "התקנה דורשת שהקסדה תהיה קשורה כדי שלא תיפול בנסיעה.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תקנה 119(ג), קסדת מגן",
+      "url": "https://www.gov.il/he/pages/helmet_regulations",
+      "recheck": "https://www.gov.il/he/pages/helmet_and_protection"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-054",
+    "topic": "protection",
+    "kind": "law",
+    "q": "רוכב יוצא לנסיעה קצרה כשהקסדה מכסה רק את קודקוד הראש ולא את האפרכסת. מה חסר?",
+    "options": [
+      "קסדה שמכסה גם את האפרכסת",
+      "רצועה ארוכה יותר לאותה קסדה",
+      "משקף כהה שיכסה את העיניים",
+      "כובע בד שיכסה את האפרכסת"
+    ],
+    "answer": 0,
+    "explain": "מבנה קסדת המגן הנדרש כולל כיסוי לאפרכסת; כיסוי בד אינו הופך קסדה לתקינה.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תקנה 119(ג), קסדת מגן",
+      "url": "https://www.gov.il/he/pages/helmet_regulations",
+      "recheck": "https://www.gov.il/he/pages/helmet_and_protection"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-055",
+    "topic": "protection",
+    "kind": "law",
+    "q": "נוסעת מציעה להשתמש בכובע מגן שאינו מסומן כקסדת אופנוע במקום קסדה. מה נדרש?",
+    "options": [
+      "קסדת אופניים עם משקף גדול",
+      "קסדת אופנוע בסימון הנדרש",
+      "קסדת אופנוע רק לנהג עצמו",
+      "כל כובע קשה עם סגירת סנטר"
+    ],
+    "answer": 1,
+    "explain": "גם נוסע חייב בקסדת מגן העומדת בדרישות לאופנוע.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תקנה 119(ג), קסדת מגן",
+      "url": "https://www.gov.il/he/pages/helmet_regulations",
+      "recheck": "https://www.gov.il/he/pages/helmet_and_protection"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-056",
+    "topic": "protection",
+    "kind": "law",
+    "q": "הקסדה של הנוסע נפלה לתוך תא המטען רגע לפני נסיעה קצרה. מה חובת הרוכב?",
+    "options": [
+      "להרשות לו להחזיק את הקסדה ביד",
+      "להסיע בנסיעות קצרות ללא קסדה",
+      "לאפשר נסיעה רק כשהנוסע חובש קסדה כנדרש",
+      "לדרוש רק מהנהג עצמו לחבוש קסדה"
+    ],
+    "answer": 2,
+    "explain": "הרוכב אינו רשאי להרשות לנוסע לרכוב ללא קסדה העומדת בתנאים.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תקנה 119(ג), קסדת מגן",
+      "url": "https://www.gov.il/he/pages/helmet_regulations",
+      "recheck": "https://www.gov.il/he/pages/helmet_and_protection"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-057",
+    "topic": "protection",
+    "kind": "safe-riding",
+    "q": "במדידת קסדה היא מסתובבת על הראש גם אחרי הידוק. מה עדיף?",
+    "options": [
+      "להסתמך על הידוק חזק יותר בלבד",
+      "לבחור לפי צבע ולא לפי התאמה",
+      "למדוד מידה ודגם שיושבים יציב",
+      "להוסיף כובע עבה מתחתיה בקביעות"
+    ],
+    "answer": 2,
+    "explain": "התאמת הקסדה לראש חשובה ליציבות ולמיקום המיגון.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "התאמת ציוד מגן",
+      "url": "https://ask.ralbad.org.il/how-to-choose-motorcycle-protective-gear/",
+      "recheck": "https://www.gov.il/he/pages/helmet_and_protection"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-058",
+    "topic": "protection",
+    "kind": "safe-riding",
+    "q": "אתם רוכבים עם משקפי ראייה. מה לבדוק כשמודדים קסדה חדשה?",
+    "options": [
+      "שהמשקף החיצוני מסתיר את המסגרת",
+      "שהקסדה לוחצת על זרועות המשקפיים",
+      "שהמשקפיים יושבים נכון עם הקסדה",
+      "שאפשר להרכיב את המשקפיים רק אחרי ההגעה"
+    ],
+    "answer": 2,
+    "explain": "מודדים את הקסדה עם המשקפיים כדי לוודא שאינם זזים ומתאימים בזמן הרכיבה.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "התאמת ציוד מגן",
+      "url": "https://ask.ralbad.org.il/how-to-choose-motorcycle-protective-gear/",
+      "recheck": "https://www.gov.il/he/pages/helmet_and_protection"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-059",
+    "topic": "protection",
+    "kind": "safe-riding",
+    "q": "מגן המרפק במעיל זז אל צד הזרוע כשאוחזים בכידון. מה עדיף?",
+    "options": [
+      "לבחור מעיל שמחזיק את המגן במקומו",
+      "לסמן איפה המגן היה לפני הלבישה",
+      "להוציא את המגן כדי להתאים את המעיל",
+      "לבחור מידה גדולה עוד יותר"
+    ],
+    "answer": 0,
+    "explain": "מיגון יכול לסייע כשהוא יושב מעל האזור שאותו נועד להגן.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "התאמת ציוד מגן",
+      "url": "https://ask.ralbad.org.il/how-to-choose-motorcycle-protective-gear/",
+      "recheck": "https://www.gov.il/he/pages/helmet_and_protection"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-060",
+    "topic": "protection",
+    "kind": "safe-riding",
+    "q": "יש שני מעילים דומים. באחד המיגון מתאים, ובשני קשה להגיע לידיות. מה עדיף?",
+    "options": [
+      "מעיל מגביל עם מראה מקצועי יותר",
+      "מעיל ממוגן שמאפשר שליטה מלאה",
+      "מעיל ממוגן רק לנסיעות ארוכות",
+      "מעיל רופף בלי התאמה לאיברים"
+    ],
+    "answer": 1,
+    "explain": "המעיל צריך להחזיק מגנים במקום ולא להפריע לתפעול.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "התאמת ציוד מגן",
+      "url": "https://ask.ralbad.org.il/how-to-choose-motorcycle-protective-gear/",
+      "recheck": "https://www.gov.il/he/pages/helmet_and_protection"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-061",
+    "topic": "protection",
+    "kind": "safe-riding",
+    "q": "לחבר יש כפפות רכיבה שמחליקות מהיד כשהוא מנסה למשוך אותן. מה עדיף?",
+    "options": [
+      "להסתמך על אחיזה חזקה בידית",
+      "לעטוף את היד בלי מנגנון סגירה",
+      "להחליף לכפפה רחבה עוד יותר",
+      "לבחור כפפה מתאימה עם סגירה בטוחה"
+    ],
+    "answer": 3,
+    "explain": "ציוד שנשאר במקומו מגן טוב יותר, כל עוד אינו מפריע לתפעול.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "התאמת ציוד מגן",
+      "url": "https://ask.ralbad.org.il/how-to-choose-motorcycle-protective-gear/",
+      "recheck": "https://www.gov.il/he/pages/helmet_and_protection"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-062",
+    "topic": "protection",
+    "kind": "safe-riding",
+    "q": "מציעים לכם להגיע לנסיעה קצרה בנעליים פתוחות. מה מומלץ?",
+    "options": [
+      "לרכוב בנעליים פתוחות בגלל האוורור",
+      "ללבוש גרב עבה במקום נעל",
+      "לנעול נעלי רכיבה סגורות ומגנות",
+      "לקשור שרוך רופף מעל הסנדל"
+    ],
+    "answer": 2,
+    "explain": "הנעלה ייעודית מגינה על כף הרגל ועל אזור הקרסול בלי לפגוע בתפעול.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "מיגון משלים לרוכב או לנוסע",
+      "url": "https://ask.ralbad.org.il/how-to-carry-a-passenger-safely-on-a-motorcycle/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-063",
+    "topic": "protection",
+    "kind": "safe-riding",
+    "q": "אחרי החלפת מעיל בצבע כהה, אתם מתכננים רכיבה בין רכבים בשעת דמדומים. איזה ציוד יסייע שיבחינו בכם?",
+    "options": [
+      "מעיל ארוך שמכסה את כל מחזירי האור",
+      "משקף כהה שמסתיר את הפנים",
+      "פריט רכיבה בולט עם חומר מחזיר אור",
+      "מעיל שחור שמיטשטש בנוף"
+    ],
+    "answer": 2,
+    "explain": "ביגוד בולט ומחזיר אור משפר נראות, בלי להבטיח זיהוי.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "ביגוד בולט ומחזיר אור",
+      "url": "https://ask.ralbad.org.il/how-to-ride-next-to-a-heavy-vehicle/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-064",
+    "topic": "braking",
+    "kind": "safe-riding",
+    "q": "במהלך בלימת חירום על אופנוע תקין, מה מיועד לעשות ABS?",
+    "options": [
+      "לצמצם את הסיכון לנעילת הגלגלים",
+      "לפנות אוטומטית סביב המכשול",
+      "להגדיל את שטח המגע של הצמיג",
+      "להחליף את בחירת המהירות של הרוכב"
+    ],
+    "answer": 0,
+    "explain": "ABS מווסת בלימה למניעת נעילת גלגלים; הוא אינו בוחר מסלול בטוח.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "מערכות ABS, CBS, TCS ו-EBA",
+      "url": "https://ask.ralbad.org.il/what-automatic-systems-exist-on-motorcycles/",
+      "recheck": "https://ask.ralbad.org.il/what-safety-systems-exist-for-motorcycles/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-065",
+    "topic": "braking",
+    "kind": "safe-riding",
+    "q": "לחבר אופנוע עם ABS והוא רוצה לקצר מרווח בכביש רטוב. מה להסביר?",
+    "options": [
+      "להחליף מרווח בהפעלת בלם חזקה",
+      "לשמור מרווח גם כשיש ABS",
+      "לשמור מרווח רק אם החיישן נדלק",
+      "לקצר מרווח מפני שהגלגל אינו ננעל"
+    ],
+    "answer": 1,
+    "explain": "ABS אינו מסלק את מגבלות האחיזה בזמן בלימה או את זמן התגובה.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "מערכות ABS, CBS, TCS ו-EBA",
+      "url": "https://ask.ralbad.org.il/what-automatic-systems-exist-on-motorcycles/",
+      "recheck": "https://ask.ralbad.org.il/what-safety-systems-exist-for-motorcycles/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-066",
+    "topic": "braking",
+    "kind": "safe-riding",
+    "q": "במפרט מופיעה מערכת CBS. מה תפקידה העיקרי?",
+    "options": [
+      "לשלוט במהירות הסיבוב של המנוע בלבד",
+      "לזהות חפץ מרחוק ולהפעיל את הצופר",
+      "לבטל את הצורך באחיזה מספקת בעת בלימה",
+      "לחלק את פעולת הבלימה בין הגלגלים"
+    ],
+    "answer": 3,
+    "explain": "CBS משלבת את פעולת הבלמים; אין להסיק ממנה בהכרח שקיימת ABS.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "מערכות ABS, CBS, TCS ו-EBA",
+      "url": "https://ask.ralbad.org.il/what-automatic-systems-exist-on-motorcycles/",
+      "recheck": "https://ask.ralbad.org.il/what-safety-systems-exist-for-motorcycles/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-067",
+    "topic": "braking",
+    "kind": "safe-riding",
+    "q": "אופנוע מצויד בבקרת משיכה. מהי התגובה שהיא מיועדת לתת כשגלגל מניע מתחיל לפרפר?",
+    "options": [
+      "לכוון את בלם החניה בעצירה",
+      "להפחית כוח או לבלום את הגלגל",
+      "לשנות את הכיוון אל השוליים",
+      "להוסיף כוח כדי להעביר את האופנוע"
+    ],
+    "answer": 1,
+    "explain": "מערכת TCS מסייעת לשמור על אחיזת הגלגל המניע; היא אינה מחליפה זהירות.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "מערכות ABS, CBS, TCS ו-EBA",
+      "url": "https://ask.ralbad.org.il/what-automatic-systems-exist-on-motorcycles/",
+      "recheck": "https://ask.ralbad.org.il/what-safety-systems-exist-for-motorcycles/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-068",
+    "topic": "braking",
+    "kind": "safe-riding",
+    "q": "היצרן מציין מערכת עזר לבלימת חירום EBA. מה משמעותה בעת בלימה חלשה מדי במצב חירום?",
+    "options": [
+      "היא בוחרת אם להחליף נתיב",
+      "היא נותנת כוח למנוע בזמן בלימה",
+      "היא מחליטה אם מותר לעקוף",
+      "היא עשויה לסייע בעוצמת הבלימה"
+    ],
+    "answer": 3,
+    "explain": "זו תמיכה בפעולת הבלימה במצבים מסוימים, לא תחליף לתגובה של הרוכב.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "מערכות ABS, CBS, TCS ו-EBA",
+      "url": "https://ask.ralbad.org.il/what-automatic-systems-exist-on-motorcycles/",
+      "recheck": "https://ask.ralbad.org.il/what-safety-systems-exist-for-motorcycles/"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-069",
+    "topic": "cargo",
+    "kind": "law",
+    "q": "שקית שתליתם מלפנים מונעת סיבוב מלא של הכידון בחניה. מה הדין לגבי נסיעה כך?",
+    "options": [
+      "מותר אם נוהגים במהירות נמוכה",
+      "מותר אם שקית קלה ואטומה",
+      "מותר אם רוכבים רק ישר",
+      "אסור לשאת אותה במיקום הזה"
+    ],
+    "answer": 3,
+    "explain": "האיסור חל על חפץ שעלול להפריע לשליטה מלאה, גם אם הוא קל.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תקנה 121, הובלת חפצים",
+      "url": "https://ask.ralbad.org.il/can-a-motorcycle-carry-cargo/",
+      "recheck": "https://meyda.education.gov.il/files/Curriculum/high-school/download/traffic-s07-two-wheeled.pdf#page=33"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-070",
+    "topic": "cargo",
+    "kind": "law",
+    "q": "גליל קצר מאוחסן כך שהוא בולט מעבר לחלק האחורי ביותר של האופנוע. מה נדרש?",
+    "options": [
+      "להדק אותו בלי לשנות את מקומו",
+      "להצמיד מחזיר אור לקצה הבולט",
+      "לשנות אחסון או להוביל בדרך אחרת",
+      "להסתמך על כך שהגליל עצמו קצר"
+    ],
+    "answer": 2,
+    "explain": "מגבלת הבליטה נפרדת מאורך החפץ; קשירה אינה מבטלת אותה.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תקנה 121, הובלת חפצים",
+      "url": "https://ask.ralbad.org.il/can-a-motorcycle-carry-cargo/",
+      "recheck": "https://meyda.education.gov.il/files/Curriculum/high-school/download/traffic-s07-two-wheeled.pdf#page=33"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-071",
+    "topic": "cargo",
+    "kind": "safe-riding",
+    "q": "ארגז קיים מתאים לפי הוראות היצרן, אבל המטען בתוכו קופץ בכל האטה. מה עדיף?",
+    "options": [
+      "להאט מהר כדי שהחפץ יתיישב מלפנים",
+      "לעגן את המטען לפני היציאה",
+      "לשמור את המטען בצד הכבד בלבד",
+      "להשאיר אותו חופשי כי הארגז סגור"
+    ],
+    "answer": 1,
+    "explain": "מטען חופשי מזיז את נקודת הכובד ויכול להפריע לשליטה.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "איזון ועיגון מטען",
+      "url": "https://ask.ralbad.org.il/can-a-motorcycle-carry-cargo/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-072",
+    "topic": "lane-position",
+    "kind": "law",
+    "q": "בתחילת נתיב אוטובוסים מסומן בתמרור גם סמל אופנוע. מה ניתן להסיק, בהיעדר הגבלה נוספת החלה עליכם?",
+    "options": [
+      "האופנוע מורשה בו רק בעת פקק",
+      "האופנוע צריך לנסוע בו תמיד",
+      "האופנוע מורשה להשתמש בנתיב המסומן",
+      "האופנוע רשאי להשתמש בכל נתיב אוטובוסים בעיר"
+    ],
+    "answer": 2,
+    "explain": "ההרשאה היא לנתיב ולתנאים של התמרור המסוים, לא לכל נתיבי התחבורה הציבורית.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תמרור 501, הרשאה לנת״צ",
+      "url": "https://ask.ralbad.org.il/can-motorcycles-use-public-transport-lanes/",
+      "recheck": "https://www.gov.il/he/pages/tamrurim_7924_01_18"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-073",
+    "topic": "lane-position",
+    "kind": "law",
+    "q": "תמרור נתיב התחבורה הציבורית בכניסה מציג אוטובוסים ומוניות בלבד. מה משמעותו לרוכב אופנוע שאין לו היתר מיוחד?",
+    "options": [
+      "להיכנס אם עומס התנועה גדול",
+      "להיכנס אם נשמר מרווח לאוטובוס",
+      "להיכנס רק בין תחנות האוטובוס",
+      "להישאר בנתיב המותר לאופנוע"
+    ],
+    "answer": 3,
+    "explain": "האופנוע אינו ברשימת הכלים המותרים בתמרור הזה; עומס לא יוצר היתר.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תמרור 501, הרשאה לנת״צ",
+      "url": "https://ask.ralbad.org.il/can-motorcycles-use-public-transport-lanes/",
+      "recheck": "https://www.gov.il/he/pages/tamrurim_7924_01_18"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-074",
+    "topic": "licensing",
+    "kind": "administrative",
+    "q": "מבקש A1 מחזיק ברישיון B ישראלי תקף ורוצה לדעת מה הפטור נותן לו. מה להסביר?",
+    "options": [
+      "פטור מעשי בלבד, מבחן עיוני נשאר",
+      "פטור עיוני, בכפוף לדרישות המעשיות",
+      "פטור מכל שלב, לרבות רישוי האופנוע",
+      "פטור רק אם כבר יש לו דרגת אופנוע"
+    ],
+    "answer": 1,
+    "explain": "פטור עיוני לבעל B אינו פטור אוטומטי מדרישות מעשיות.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "מבחן עיוני ופטור לבעל רישיון B",
+      "url": "https://ask.ralbad.org.il/what-is-the-motorcycle-theory-test-and-what-is-needed-to-learn-to-ride/",
+      "recheck": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=6"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-075",
+    "topic": "licensing",
+    "kind": "administrative",
+    "q": "מה נכון לומר על תרגול בטיחות מתקדם למי שמשדרג מדרגת A1 לדרגת A?",
+    "options": [
+      "זו בחינה עיונית נפרדת לכל אופנוע עם הילוכים",
+      "זה תנאי למבחן העיוני רק למחזיקי A1 ותיקים",
+      "זה תרגול משלים, לא בחינה עיונית נפרדת שחובה לעבור",
+      "זה מבחן עיוני חדש שמחליף את המבחן המעשי"
+    ],
+    "answer": 2,
+    "explain": "הדרגה A היא שלב שדרוג עם דרישות מעשיות; אין להציג תרגול מתקדם כחובת בחינה עיונית חדשה.",
+    "source": {
+      "name": "משרד התחבורה",
+      "section": "דרגה A ומסלול שדרוג מרישיון A1",
+      "url": "https://data.gov.il/he/datasets/ministry_of_transport/driving_license_ranks/c680ada6-9af1-47ab-9acf-d6585df6ad47",
+      "recheck": "https://www.gov.il/blobFolder/service/driving_license_renewal/he/RISHUY_rank_license.pdf#page=1"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-076",
+    "topic": "cargo",
+    "kind": "safe-riding",
+    "q": "תיבת מטען קטנה מונחת על חלק האופנוע שאינו מיועד לאחסון. מהו השיקול הבטיחותי הראשון?",
+    "options": [
+      "להניח את התיבה ליד ידית המצערת",
+      "מקום ייעודי עם אבטחה ושליטה מלאה",
+      "להשאיר את התיבה זמינה להחזקה ביד",
+      "להצמיד את התיבה עד שנוגעת בצמיג"
+    ],
+    "answer": 1,
+    "explain": "מקום אחסון מתאים ואבטחת החפץ מפחיתים תנועה והפרעה להפעלה.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "איזון ועיגון מטען",
+      "url": "https://ask.ralbad.org.il/can-a-motorcycle-carry-cargo/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-077",
+    "topic": "maintenance",
+    "kind": "safe-riding",
+    "q": "בבדיקה לפני רכיבה בגשם אור הבלם אינו מגיב. מה עדיף?",
+    "options": [
+      "להזהיר נהגים בהבהוב מצופר",
+      "לטפל בתקלה לפני יציאה לכביש",
+      "להסתמך על אור הדרך הקדמי",
+      "לרכוב ביום כי אין צורך באור בלם"
+    ],
+    "answer": 1,
+    "explain": "בדיקת אורות לפני יציאה מאפשרת לזהות תקלה שמשפיעה על היכולת לראות את האופנוע ולהבחין בהאטה.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "רכיבה בגשם וברטיבות",
+      "url": "https://ask.ralbad.org.il/how-to-improve-visibility-when-riding-a-motorcycle-in-the-rain/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-078",
+    "topic": "braking",
+    "kind": "safe-riding",
+    "q": "בגשם עליכם להאט בכל מקרה לקראת פנייה. איפה עדיף לבצע את ההאטה המשמעותית?",
+    "options": [
+      "לפני ההטיה, בבלימה מדורגת",
+      "אחרי שזווית ההטיה כבר גדולה",
+      "על החלק הצבוע ביותר בכביש",
+      "רק אחרי הפנייה בעוצמה גבוהה"
+    ],
+    "answer": 0,
+    "explain": "האטה מוקדמת משאירה פחות צורך בהפעלת בלמים חדה בעת הטיה.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "רכיבה בגשם וברטיבות",
+      "url": "https://ask.ralbad.org.il/how-to-improve-visibility-when-riding-a-motorcycle-in-the-rain/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-079",
+    "topic": "protection",
+    "kind": "safe-riding",
+    "q": "אתם מתכננים לצאת בגשם עם מגפיים שהסוליות שלהם אינן אוחזות בקרקע. מה עדיף?",
+    "options": [
+      "להוסיף כיסוי שמפריע להנחת הרגל",
+      "לרכוב עם סוליה חלקה כי קל להזיז רגל",
+      "לבחור מגפי רכיבה מתאימים עם אחיזה",
+      "להעדיף נעל ספורט שסופגת מים"
+    ],
+    "answer": 2,
+    "explain": "הנעלה בעלת אחיזה מועילה בביסוס הרגל, במיוחד על משטח רטוב.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "רכיבה בגשם וברטיבות",
+      "url": "https://ask.ralbad.org.il/how-to-improve-visibility-when-riding-a-motorcycle-in-the-rain/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-080",
+    "topic": "hazards",
+    "kind": "safe-riding",
+    "q": "אותו פתח מוסתר בכביש מוכר לכם, אך היום משאית מסתירה אותו יותר. איך להימנע משאננות?",
+    "options": [
+      "לחשב את הסיכון מחדש לפי מה שרואים עכשיו",
+      "לרכוב לפי ההרגל שהצליח אתמול",
+      "להשתמש בנסיעה קודמת כתחליף לסריקה",
+      "לסמוך על כך שלא זכורה תקרית שם"
+    ],
+    "answer": 0,
+    "explain": "תפיסת סיכון מסתמכת על המצב הנוכחי ולא על תחושת היכרות עם המסלול.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תפיסת סיכון ברכיבה",
+      "url": "https://ask.ralbad.org.il/how-to-avoid-risky-situations-when-riding-a-motorcycle/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-081",
+    "topic": "passengers",
+    "kind": "safe-riding",
+    "q": "נוסע מזיז יד אחת להתעסק בטלפון בזמן תנועה ואתם חשים שינוי ביציבות. מהו תדריך מועיל לפני הרכיבה הבאה?",
+    "options": [
+      "להישען על הרוכב ביד אחת ולהרחיק את המרפק",
+      "להוציא את הטלפון רק כשהרוכב מאט",
+      "לשמור ידיים בנקודות האחיזה ולהתעסק בטלפון רק בעצירה",
+      "להחליף יד בכל פעם שהאופנוע נכנס לפנייה"
+    ],
+    "answer": 2,
+    "explain": "אחיזה ותנועה צפויה של הנוסע עוזרות לשמור על איזון האופנוע.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תדרוך נוסע, עלייה וירידה, איזון ומיגון",
+      "url": "https://ask.ralbad.org.il/how-to-carry-a-passenger-safely-on-a-motorcycle/",
+      "recheck": "https://www.gov.il/BlobFolder/reports/safety_rules_book/he/publications_safety_rules_book.pdf#page=31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-082",
+    "topic": "cargo",
+    "kind": "law",
+    "q": "חפץ שאורכו 75 ס״מ נקשר בלי לבלוט ובלי לחסום את הכידון. מה הדין?",
+    "options": [
+      "מותר כי החפץ לא בולט מלפנים",
+      "אסור להוביל אותו על האופנוע",
+      "מותר כי ההיגוי חופשי במצב זה",
+      "מותר אם הגליל צמוד לאורך המושב"
+    ],
+    "answer": 1,
+    "explain": "חפץ שאורכו עולה על 70 ס״מ אסור בהובלה על אופנוע גם אם אינו מפריע לשליטה.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תקנה 121, הובלת חפצים",
+      "url": "https://ask.ralbad.org.il/can-a-motorcycle-carry-cargo/",
+      "recheck": "https://meyda.education.gov.il/files/Curriculum/high-school/download/traffic-s07-two-wheeled.pdf#page=33"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-083",
+    "topic": "lane-position",
+    "kind": "law",
+    "q": "אופנוע אחר מבקש לרכוב לצדכם באותו נתיב במשך כל הקטע, בלי לעקוף. מה הכלל?",
+    "options": [
+      "מותר אם שני האופנועים צרים",
+      "מותר אם שניכם באותו מועדון",
+      "מותר אם לשניכם אותו קצב",
+      "אין להמשיך לרכוב בצדו כך"
+    ],
+    "answer": 3,
+    "explain": "רכיבה בצד רכב אחר מותרת לצורך עקיפה או מעבר על פניו כדין, לא לנסיעה מקבילה ממושכת.",
+    "source": {
+      "name": "הרשות הלאומית לבטיחות בדרכים",
+      "section": "תקנה 122, נסיעה לצדו של רכב אחר",
+      "url": "https://ask.ralbad.org.il/can-motorcycles-use-public-transport-lanes/",
+      "recheck": "https://meyda.education.gov.il/files/Curriculum/high-school/download/traffic-s07-two-wheeled.pdf#page=33"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-a-moto-084",
+    "topic": "passengers",
+    "kind": "law",
+    "q": "קטנוע מיועד לפי רישיונו לרוכב ולנוסע אחד. שני חברים מבקשים להצטרף ומתאימים בגובה ובקסדה. מה הדין?",
+    "options": [
+      "להסיע שניים אם שניהם קלים",
+      "להסיע שניים אם יש מקום על המושב",
+      "להסיע שניים אם נותרו תומכי רגליים",
+      "לא להסיע שני נוסעים בכלי הזה"
+    ],
+    "answer": 3,
+    "explain": "הכלי צריך להיות מתאים למספר האנשים הרוכבים עליו.",
+    "source": {
+      "name": "משרד החינוך",
+      "section": "תקנה 120(ב), מספר נוסעים מותר",
+      "url": "https://meyda.education.gov.il/files/Curriculum/high-school/download/traffic-s07-two-wheeled.pdf#page=33",
+      "recheck": "https://ask.ralbad.org.il/how-to-carry-a-passenger-safely-on-a-motorcycle/"
+    },
+    "checked": "2026-12-16"
+  }
+]

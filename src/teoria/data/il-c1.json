@@ -1,0 +1,1487 @@
+[
+  {
+    "id": "il-c1-001",
+    "topic": "licensing",
+    "detail": "רכב עבודה",
+    "q": "רכב עבודה רשום למשקל כולל מותר של 12,000 ק״ג. כיצד הוא עומד במגבלת המשקל הכללית ל-C1?",
+    "options": [
+      "בדיוק בגבול העליון",
+      "מעבר לגבול העליון",
+      "מתחת לגבול התחתון",
+      "בדיוק בגבול התחתון"
+    ],
+    "answer": 0,
+    "explain": "המגבלה העליונה כוללת את הערך 12,000 ק״ג.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=6",
+      "section": "משרד התחבורה, שורת C1, תקנה 181",
+      "recheck": "https://data.gov.il/he/datasets/ministry_of_transport/driving_license_ranks/c680ada6-9af1-47ab-9acf-d6585df6ad47"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-002",
+    "topic": "licensing",
+    "detail": "גבול עליון",
+    "q": "רכב מסחרי ריק שוקל 7,400 ק״ג, וברישיון הרכב מצוין משקל כולל מותר של 12,100 ק״ג. איזה נתון פוסל אותו מטווח המשקל הכללי של C1?",
+    "options": [
+      "7,400 ק״ג בשקילה",
+      "היעדר מטען בארגז",
+      "12,100 ק״ג ברישיון",
+      "מועד השקילה האחרונה"
+    ],
+    "answer": 2,
+    "explain": "דרגת הרישיון נבדקת לפי המשקל הכולל המותר, לא לפי משקל רגעי.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=6",
+      "section": "משרד התחבורה, שורת C1, תקנה 181",
+      "recheck": "https://data.gov.il/he/datasets/ministry_of_transport/driving_license_ranks/c680ada6-9af1-47ab-9acf-d6585df6ad47"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-003",
+    "topic": "licensing",
+    "detail": "גבול תחתון",
+    "q": "מה מתאר את הטווח במשקל הכולל המותר של רכב עבודה לפי סעיף המשקל הייעודי ל-C1?",
+    "options": [
+      "מעל 3,500 ומתחת ל-12,000 ק״ג",
+      "מעל 3,500 ועד 12,000 ק״ג",
+      "מ-3,500 ועד 12,000 ק״ג",
+      "מעל 3,000 ועד 12,500 ק״ג"
+    ],
+    "answer": 1,
+    "explain": "הגבול התחתון אינו כלול, והגבול העליון כלול.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=6",
+      "section": "משרד התחבורה, שורת C1, תקנה 181",
+      "recheck": "https://data.gov.il/he/datasets/ministry_of_transport/driving_license_ranks/c680ada6-9af1-47ab-9acf-d6585df6ad47"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-004",
+    "topic": "licensing",
+    "detail": "גרור",
+    "q": "לרכב C1 חיברו גרור הרשום ל-3,600 ק״ג, שעכשיו שוקל 1,800 ק״ג. איזה נתון קובע אם הגרור בטווח המשקל של הדרגה?",
+    "options": [
+      "1,800 ק״ג לפי משקל עכשווי",
+      "1,800 ק״ג לפי ההפרש ביניהם",
+      "3,500 ק״ג לפי משקל הרכב הגורר",
+      "3,600 ק״ג לפי רישיון הגרור"
+    ],
+    "answer": 3,
+    "explain": "מגבלת הגרור מתייחסת למשקל הכולל המותר ברישיון שלו, ולא למשקלו בפועל.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=6",
+      "section": "משרד התחבורה, שורת C1, תקנה 181",
+      "recheck": "https://data.gov.il/he/datasets/ministry_of_transport/driving_license_ranks/c680ada6-9af1-47ab-9acf-d6585df6ad47"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-005",
+    "topic": "licensing",
+    "detail": "גרור בגבול",
+    "q": "כל מגבלות הרכב והחיבור מתקיימות, ולגרור משקל כולל מותר 3,500 ק״ג. מה נכון לגבי מגבלת הגרור של C1 בלבד?",
+    "options": [
+      "הגרור נמצא בגבול המותר",
+      "הגרור מעל הגבול המותר",
+      "הגרור מחוץ לדרגה תמיד",
+      "הגרור גבוה מהגבול של דרגת הרישיון"
+    ],
+    "answer": 0,
+    "explain": "תקרת 3,500 ק״ג כוללת גרור שערכו הרשום שווה לגבול.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=6",
+      "section": "משרד התחבורה, שורת C1, תקנה 181",
+      "recheck": "https://data.gov.il/he/datasets/ministry_of_transport/driving_license_ranks/c680ada6-9af1-47ab-9acf-d6585df6ad47"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-006",
+    "topic": "licensing",
+    "detail": "סוג רכב",
+    "q": "איזה צמד פריטים צריך לבדוק ברישיון הרכב כשבודקים התאמה לסעיף המשא הקל ב-C1?",
+    "options": [
+      "גיל הרכב וצבעו",
+      "אורך הרכב ורוחב הארגז שלו",
+      "סיווג הרכב ומשקלו המותר",
+      "סוג הרכב וקיבולת המנוע שלו"
+    ],
+    "answer": 2,
+    "explain": "הסעיף קובע הן סוג רכב והן משקל כולל מותר.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=6",
+      "section": "משרד התחבורה, שורת C1, תקנה 181",
+      "recheck": "https://data.gov.il/he/datasets/ministry_of_transport/driving_license_ranks/c680ada6-9af1-47ab-9acf-d6585df6ad47"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-007",
+    "topic": "licensing",
+    "detail": "אוטובוס זעיר",
+    "q": "בעל C1 מתבקש לנהוג באוטובוס זעיר. מה בודקים מעבר למשקל?",
+    "options": [
+      "אם קיימת רשות בעל האוטובוס",
+      "אם קיימת דרגת אוטובוס מתאימה",
+      "אם נערכה שקילת נוסעים לפני היציאה",
+      "אם הנסיעה אורכת פחות משעה"
+    ],
+    "answer": 1,
+    "explain": "לפי פרטי C1, נדרש גם רישיון לפי דרגת האוטובוס המתאימה.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=6",
+      "section": "משרד התחבורה, שורת C1, תקנה 181"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-008",
+    "topic": "licensing",
+    "detail": "בחירת רכב",
+    "q": "לעבודה נדרש רכב מסחרי. איזה רכב עומד בטווח C1 לפי המשקל המותר הרשום, בלי להסתמך על חריג אישי?",
+    "options": [
+      "רכב של 12,100 ק״ג",
+      "רכב של 12,500 ק״ג",
+      "רכב מסחרי של 12,001 ק״ג",
+      "רכב של 11,900 ק״ג"
+    ],
+    "answer": 3,
+    "explain": "11,900 גדול מ-3,500 ואינו עולה על 12,000.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=6",
+      "section": "משרד התחבורה, שורת C1, תקנה 181",
+      "recheck": "https://data.gov.il/he/datasets/ministry_of_transport/driving_license_ranks/c680ada6-9af1-47ab-9acf-d6585df6ad47"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-009",
+    "topic": "licensing",
+    "detail": "הפרדה",
+    "q": "מנהל מוסך מציע להסתמך על חשבונית ההובלה כדי לקבוע אם המשאית שייכת לטווח C1. מה עדיף לבדוק?",
+    "options": [
+      "משקל כולל מותר ברישיון",
+      "משקל עצמי בפועל",
+      "משקל עצמי בתעודת הטיפול",
+      "משקל בפועל במסוף הכניסה"
+    ],
+    "answer": 0,
+    "explain": "התקנה מפנה למשקל הכולל המותר הרשום, שאינו זהה למשקל המטען או למשקל בשקילה.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=6",
+      "section": "משרד התחבורה, שורת C1, תקנה 181",
+      "recheck": "https://data.gov.il/he/datasets/ministry_of_transport/driving_license_ranks/c680ada6-9af1-47ab-9acf-d6585df6ad47"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-010",
+    "topic": "load",
+    "detail": "משקל בפועל",
+    "q": "המשאית נמצאת בטווח C1, אך שקילתה עם המטען חורגת מהמשקל הכולל המותר לה. איך מתקדמים?",
+    "options": [
+      "ממשיכים אם הנסיעה קצרה",
+      "ממשיכים עם רצועות נוספות",
+      "פורקים עד לעמידה במגבלות",
+      "ממתינים לאישור ממנהל המשלוח"
+    ],
+    "answer": 2,
+    "explain": "היכולת לנהוג בדרגת הרכב אינה מתירה לחרוג ממגבלת הרישיון של הרכב.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=46",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; נספח, תקנה 85(א)(5)",
+      "recheck": "https://www.gov.il/BlobFolder/generalpage/instructors_in_traffic_engineering/he/%D7%A8%D7%9B%D7%91%D7%99%D7%9D%20%D7%9C%D7%AA%D7%9B%D7%9F%20-%202025.pdf#page=16"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-011",
+    "topic": "load",
+    "detail": "סרנים",
+    "q": "המשקל הכולל תקין, אבל שקילת הסרן האחורי מעל המותר. מה עושים לפני יציאה?",
+    "options": [
+      "מכסים את המטען ביריעה",
+      "מתקנים את חלוקת העומס",
+      "מהדקים את רצועות הצד",
+      "מצרפים את מסמך השקילה בלי להזיז את המטען"
+    ],
+    "answer": 1,
+    "explain": "גם מגבלת כל סרן חלה בנפרד, ולא רק התקרה הכוללת.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=46",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; נספח, תקנה 85(א)(5)",
+      "recheck": "https://www.gov.il/BlobFolder/generalpage/instructors_in_traffic_engineering/he/%D7%A8%D7%9B%D7%91%D7%99%D7%9D%20%D7%9C%D7%AA%D7%9B%D7%9F%20-%202025.pdf#page=16"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-012",
+    "topic": "load",
+    "detail": "תקן מול יצרן",
+    "q": "לסרן נקבעו מגבלות שונות בתקנות ובהוראות היצרן. איזו מגבלה שולטת בהעמסה?",
+    "options": [
+      "הגבוהה מביניהן",
+      "ממוצע שתי המגבלות שנקבעו",
+      "ערך שנבחר לפי אורך הנסיעה",
+      "הנמוכה מבין שתי המגבלות"
+    ],
+    "answer": 3,
+    "explain": "על העומס לעמוד בשני הערכים, ולכן הנמוך הוא הקובע.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=46",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; נספח, תקנה 85(א)(5)",
+      "recheck": "https://www.gov.il/BlobFolder/generalpage/instructors_in_traffic_engineering/he/%D7%A8%D7%9B%D7%91%D7%99%D7%9D%20%D7%9C%D7%AA%D7%9B%D7%9F%20-%202025.pdf#page=16"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-013",
+    "topic": "load",
+    "detail": "חשבונאות",
+    "q": "משקל המשאית עם הצוות לפני העמסה הוא 5,000 ק״ג. ערך כולל מותר 8,000 ק״ג. למה תוספת 3,100 ק״ג אינה אפשרית?",
+    "options": [
+      "המשקל הכולל יגיע ל-8,100 ק״ג",
+      "משקל המטען יגיע ל-8,000 ק״ג",
+      "משקל הצוות יגיע ל-3,100 ק״ג",
+      "המשקל הכולל המותר יעלה ל-8,000 ק״ג לפי השקילה"
+    ],
+    "answer": 0,
+    "explain": "5,000 ו-3,100 יחד הם 8,100, מעל המשקל הכולל המותר.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=46",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; נספח, תקנה 85(א)(5)",
+      "recheck": "https://www.gov.il/BlobFolder/generalpage/instructors_in_traffic_engineering/he/%D7%A8%D7%9B%D7%91%D7%99%D7%9D%20%D7%9C%D7%AA%D7%9B%D7%9F%20-%202025.pdf#page=16"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-014",
+    "topic": "load",
+    "detail": "בדיקה כפולה",
+    "q": "הורידו ארגז אחד ממשאית חורגת. מה צריך לבדוק שוב?",
+    "options": [
+      "צבע הכיסוי ומספרו",
+      "כמות הרצועות וצבע הכיסוי",
+      "משקל כולל ועומס סרנים",
+      "כמות הרצועות וצבע הכיסוי שעל המטען"
+    ],
+    "answer": 2,
+    "explain": "גם אם ההפחתה הספיקה למשקל הכולל, יש לבדוק את חלוקת העומס לסרנים.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=46",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; נספח, תקנה 85(א)(3), (5)",
+      "recheck": "https://www.gov.il/BlobFolder/generalpage/instructors_in_traffic_engineering/he/%D7%A8%D7%9B%D7%91%D7%99%D7%9D%20%D7%9C%D7%AA%D7%9B%D7%9F%20-%202025.pdf#page=16"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-015",
+    "topic": "load",
+    "detail": "התאמת מרכב",
+    "q": "ציוד ארוך יונח על חלק שאינו מיועד לנשיאה לפי מבנה הרכב. מה הפתרון הנכון?",
+    "options": [
+      "מצרפים שילוט אזהרה",
+      "בוחרים רכב מתאים לציוד",
+      "מכסים את הציוד ביריעה עבה",
+      "נוסעים בשעות תנועה חלשה"
+    ],
+    "answer": 1,
+    "explain": "ריתום אינו תחליף למרכב ולמשטח שמתאימים למטען.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=45",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; תקנה 85(א), כותרת; כללי ברזל להעמסה",
+      "recheck": "https://www.gov.il/BlobFolder/generalpage/instructors_in_traffic_engineering/he/%D7%A8%D7%9B%D7%91%D7%99%D7%9D%20%D7%9C%D7%AA%D7%9B%D7%9F%20-%202025.pdf#page=16"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-016",
+    "topic": "load",
+    "detail": "מרכז כובד",
+    "q": "אפשר להציב ציוד כבד באחד משני גבהים בטוחים מבחינת הארגז. מה מסייע ליציבות?",
+    "options": [
+      "להעמיסו גבוה יותר",
+      "להעמיסו בכל גובה זמין",
+      "להעמיסו סמוך לכיסוי העליון",
+      "להעמיסו במיקום הנמוך"
+    ],
+    "answer": 3,
+    "explain": "שמירת מרכז הכובד נמוך מסייעת ליציבות, בכפוף לחלוקת עומס ואבטחה תקינות.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=33",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כללי ברזל להעמסה ורתום, עמ׳ 64–65"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-017",
+    "topic": "load",
+    "detail": "פנייה",
+    "q": "מדוע מטען שמרוכז גבוה מצריך זהירות מיוחדת בגישה לעקומה?",
+    "options": [
+      "גובהו מקטין את שולי היציבות",
+      "גובהו מגדיל את אחיזת הצמיגים",
+      "גובהו מקצר את זמן התגובה",
+      "גובהו מפחית את השפעת הרוח"
+    ],
+    "answer": 0,
+    "explain": "מרכז כובד גבוה מגדיל את הנטייה להטיה בפנייה; יש להתאים מהירות מוקדם.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=16",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כוחות הפועלים על המטען והרכב, עמ׳ 30–35"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-018",
+    "topic": "load",
+    "detail": "הכנה",
+    "q": "לפני הגעת הציוד הנהג רואה שמשטח ההטענה וציוד העיגון עוד לא נבדקו. מה נכון לעשות?",
+    "options": [
+      "בודקים אחרי סגירת הארגז",
+      "בודקים בתום הקטע הראשון",
+      "בודקים לפני תחילת ההעמסה",
+      "בודקים רק אחרי נסיעה בגשם"
+    ],
+    "answer": 2,
+    "explain": "בדיקה מראש מונעת הצבת מטען על משטח או נקודה שאינם תקינים.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=33",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כללי ברזל להעמסה, עמ׳ 64–65"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-019",
+    "topic": "load",
+    "detail": "בחירת עיגון",
+    "q": "איזו נקודה מיועדת להעברת הכוחות של אמצעי ריתום אל הרכב?",
+    "options": [
+      "תושבת של פנס אחורי",
+      "נקודת עיגון מתאימה",
+      "ציר של דלת הארגז",
+      "מגן השפה של המרכב"
+    ],
+    "answer": 1,
+    "explain": "נקודות עיגון מותקנות כדי לשאת את דרישות חיבור אמצעי האבטחה.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/anchor_points_installation_info",
+      "section": "משרד התחבורה, נקודות עיגון לאבטחת מטענים"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-020",
+    "topic": "load",
+    "detail": "נקודה פגומה",
+    "q": "בבדיקה זוהתה טבעת עיגון מעוותת. מהו צעד מתאים לפני הובלה?",
+    "options": [
+      "מהדקים יותר על הטבעת המעוותת",
+      "עוטפים את הטבעת ביריעה נוספת",
+      "מהדקים יותר על הטבעת למרות שהתעוותה",
+      "בוחרים נקודת עיגון תקינה"
+    ],
+    "answer": 3,
+    "explain": "אין להסתמך על נקודת עיגון פגומה או לא מתאימה.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=32",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; נקודות עיגון; אמצעי עזר לריתום, עמ׳ 34–43"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-021",
+    "topic": "load",
+    "detail": "לאחר אירוע",
+    "q": "הנהג נאלץ לבלום בפתאומיות. מה נכון לעשות כשהרכב יכול לעמוד במקום בטוח?",
+    "options": [
+      "לבדוק שוב את הריתום",
+      "לתעד את האירוע בלבד",
+      "לתעד רק את שעת הבלימה",
+      "מתעדים את הבלימה ומחכים לבדיקה במחסן"
+    ],
+    "answer": 0,
+    "explain": "אירוע חריג עלול לשנות את מצב המטען או הריתום, ולכן מבצעים בדיקה חוזרת בבטחה.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=32",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כללי בטיחות לאבטחת מטענים, עמ׳ 62–63"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-022",
+    "topic": "load",
+    "detail": "בחירת מקום",
+    "q": "בנסיעה יש חשש שרצועה התרופפה. איזה מקום עדיף לבדיקה?",
+    "options": [
+      "הנתיב הפעיל לפני צומת",
+      "כתף צרה בתוך עקומה",
+      "מקום בטוח ומותר לעצירה",
+      "השול במקום שבו הראות חסומה"
+    ],
+    "answer": 2,
+    "explain": "עוצרים לבדיקה במקום שיציאה מהתנועה בו בטוחה, לא במקום שמסכן את הנהג או את הדרך.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=32",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כללי בטיחות לאבטחת מטענים, עמ׳ 62–63"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-023",
+    "topic": "load",
+    "detail": "מניעת נזק",
+    "q": "פינת מטען חדה לוחצת על רצועת בד. מה מתאים למנוע פגיעה במגע?",
+    "options": [
+      "קשר כפול באותו מקום",
+      "מגן פינה מתאים לרצועה",
+      "כיסוי האריזה ביריעה דקה",
+      "הידוק נוסף בלי מגן"
+    ],
+    "answer": 1,
+    "explain": "מגן מתאים מפריד בין הקצה לרצועה. עיגון תקין עדיין נדרש.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=32",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כללי בטיחות לאבטחת מטענים, עמ׳ 62–63"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-024",
+    "topic": "load",
+    "detail": "מטען גלילי",
+    "q": "סליל כבד נוטה להתגלגל על משטח שטוח. מהו רכיב מועיל באבטחה ייעודית?",
+    "options": [
+      "יריעה מעל לסליל",
+      "תווית אזהרה לפניו",
+      "פס צבע משני צדדיו",
+      "עריסה תואמת לסליל"
+    ],
+    "answer": 3,
+    "explain": "עריסה שתוכננה למטען מסייעת להגביל גלגול; שיטת הריתום כולה חייבת להתאים לרכב ולציוד.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=22",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; אמצעי עזר לעיגון וריתום, עמ׳ 42–43"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-025",
+    "topic": "load",
+    "detail": "תאוצה",
+    "q": "איזה סגנון נסיעה מסייע לשמור על מטען שכבר אובטח כדין?",
+    "options": [
+      "האצה עדינה ופניות מדודות",
+      "האצה חזקה מיד אחרי פנייה",
+      "בלימה חדה ליד כל צומת",
+      "פנייה מהירה אחרי האטה קצרה"
+    ],
+    "answer": 0,
+    "explain": "הקטנת שינויי המהירות והכיוון הפתאומיים מפחיתה את הכוחות על המטען.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=32",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כללי בטיחות לאבטחת מטענים, עמ׳ 62–63"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-026",
+    "topic": "load",
+    "detail": "תכנון",
+    "q": "איזה נתון על הציוד צריך לדעת לפני קביעת שיטת ההעמסה והריתום?",
+    "options": [
+      "מחיר הציוד",
+      "מועד הזמנת הציוד מהספק",
+      "משקלו הכולל של הציוד",
+      "מחיר הציוד במסמכי העסקה"
+    ],
+    "answer": 2,
+    "explain": "משקל המטען משפיע על התאמת הרכב, חלוקת העומס והריתום.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=33",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כללי ברזל להעמסה ורתום, עמ׳ 64–65"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-027",
+    "topic": "load",
+    "detail": "כיסוי וריתום",
+    "q": "העמיסו ארגזים תחת יריעה נגד גשם. מה עדיין צריך לעשות?",
+    "options": [
+      "לפתוח את הדלת",
+      "לאבטח את הארגזים נגד תזוזה",
+      "להשאיר אותם חופשיים מתחת ליריעה",
+      "לחכות לרוח כדי לבדוק את הכיסוי"
+    ],
+    "answer": 1,
+    "explain": "כיסוי מזג אוויר אינו אמצעי שמונע בהכרח מהארגזים לנוע.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=46",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; תקנה 85(א)(4) וכללי בטיחות, עמ׳ 62–63",
+      "recheck": "https://www.gov.il/BlobFolder/generalpage/instructors_in_traffic_engineering/he/%D7%A8%D7%9B%D7%91%D7%99%D7%9D%20%D7%9C%D7%AA%D7%9B%D7%9F%20-%202025.pdf#page=16"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-028",
+    "topic": "load",
+    "detail": "כיסוי",
+    "q": "לאחר קשירת הציוד, החלק החופשי של הכיסוי מתנופף החוצה. מה מתקנים לפני נסיעה?",
+    "options": [
+      "משאירים פתח גדול יותר",
+      "מרכזים רק את הציוד",
+      "מדביקים שלט אזהרה על הכיסוי",
+      "מאבטחים היטב את הכיסוי"
+    ],
+    "answer": 3,
+    "explain": "גם הכיסוי צריך להישאר במקומו בזמן תנועה ורוח.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=46",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; תקנה 85(א)(4), נספח",
+      "recheck": "https://www.gov.il/BlobFolder/generalpage/instructors_in_traffic_engineering/he/%D7%A8%D7%9B%D7%91%D7%99%D7%9D%20%D7%9C%D7%AA%D7%9B%D7%9F%20-%202025.pdf#page=16"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-029",
+    "topic": "load",
+    "detail": "זיהוי הרכב",
+    "q": "משטח טעינה מסתיר את לוחית הרישוי של הרכב. מה הדרך הבטוחה והתקינה?",
+    "options": [
+      "מסדרים את המטען כך שהלוחית תיראה",
+      "מניחים העתק נייר על הדלת האחורית",
+      "מעבירים את הלוחית לתא הנהג",
+      "מוסיפים כיסוי צבעוני מסביב ללוחית"
+    ],
+    "answer": 0,
+    "explain": "הסידור חייב להשאיר את לוחיות הזיהוי גלויות.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=45",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; תקנה 85(א)(2)(ג), נספח",
+      "recheck": "https://www.gov.il/BlobFolder/generalpage/instructors_in_traffic_engineering/he/%D7%A8%D7%9B%D7%91%D7%99%D7%9D%20%D7%9C%D7%AA%D7%9B%D7%9F%20-%202025.pdf#page=16"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-030",
+    "topic": "load",
+    "detail": "חלוקה",
+    "q": "בשני מצבי ההעמסה המשקל הכולל זהה. באיזה אופן בוחרים את הפריסה?",
+    "options": [
+      "לפי סדר הגעת הארגזים למחסן",
+      "לפי מראה אחיד מצד הכביש",
+      "לפי יציבות ומגבלות הסרנים",
+      "לפי אורך הרצועה הראשונה בלבד"
+    ],
+    "answer": 2,
+    "explain": "משקל כולל זהה אינו מלמד בהכרח על פיזור בטוח ועמידה במגבלות הסרנים.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=33",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; תקנות 85(א)(3)–(5) וכללי ברזל, עמ׳ 64–65"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-031",
+    "topic": "load",
+    "detail": "רוחב",
+    "q": "קרש במטען רגיל בולט מעבר לדופן הצדדית של משאית C1. מה עושים?",
+    "options": [
+      "מוסיפים לקצה הקרש בד אדום",
+      "מסדרים את המטען בתוך הדפנות",
+      "משאירים אותו אם נקשר חזק",
+      "נוסעים רק בנתיב הימני לאורך כל המסלול"
+    ],
+    "answer": 1,
+    "explain": "בתרחיש של מטען רגיל אין להסתמך על סימון בלבד כשיש בליטת צד.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=45",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; תקנה 85(א)(1)(א), נספח",
+      "recheck": "https://www.gov.il/BlobFolder/generalpage/instructors_in_traffic_engineering/he/%D7%A8%D7%9B%D7%91%D7%99%D7%9D%20%D7%9C%D7%AA%D7%9B%D7%9F%20-%202025.pdf#page=16"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-032",
+    "topic": "load",
+    "detail": "חסימה",
+    "q": "לא ניתן להצמיד את המטען הכבד אל הדופן הקדמית. מהו אמצעי מתאים כחלק ממערך ריתום שנקבע מראש?",
+    "options": [
+      "תוספת בד דק לכיסוי",
+      "כרטיס המציין את משקל הארגז",
+      "צביעת רצפת הארגז מאחור",
+      "סד עצירה קדמי מתאים"
+    ],
+    "answer": 3,
+    "explain": "חסימה מתאימה מגבילה תנועה לפנים; היא אינה פוטרת מבדיקת הריתום הכולל.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=33",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כללי ברזל להעמסה, עמ׳ 64–65"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-033",
+    "topic": "load",
+    "detail": "משטח חיכוך",
+    "q": "מה תפקידו של משטח חיכוך מתאים בין המטען לרצפה?",
+    "options": [
+      "לעזור בהתנגדות להחלקת המטען",
+      "לציין כמה משקל מותר בסרן",
+      "למדוד את המתיחה של הרצועה",
+      "לבטל את הצורך בקשירה ובחסימה"
+    ],
+    "answer": 0,
+    "explain": "המשטח משלים אמצעי אבטחה מתאימים ואינו מחליף אותם.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=32",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כללי בטיחות לאבטחת מטענים, עמ׳ 62–63"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-034",
+    "topic": "load",
+    "detail": "כוחות",
+    "q": "בבלימה, ארגז חופשי נוטה להמשיך לאיזה צד ביחס לרכב?",
+    "options": [
+      "לאחור, נגד כיוון הנסיעה",
+      "למעלה בניצב למשטח",
+      "לפנים, בכיוון הנסיעה",
+      "לשמאל בלבד, לצד הנהג"
+    ],
+    "answer": 2,
+    "explain": "המטען מתמיד בתנועתו כשהרכב מאט; הריתום אמור להתנגד לתזוזה היחסית לפנים.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=18",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; נקודות עיגון, עמ׳ 34–35"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-035",
+    "topic": "load",
+    "detail": "כוח בתאוצה",
+    "q": "כשהרכב מתחיל להאיץ קדימה, לאיזה צד יכול מטען לא מאובטח להחליק ביחס לארגז?",
+    "options": [
+      "לכיוון מכסה המנוע",
+      "לכיוון החלק האחורי",
+      "לצד ימין בכל מצב",
+      "לצד ימין בלי קשר לכיוון הנסיעה"
+    ],
+    "answer": 1,
+    "explain": "כשהארגז מאיץ קדימה והמטען מתמיד במצבו, התזוזה היחסית עלולה להיות אחורה.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=18",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; נקודות עיגון, עמ׳ 34–35"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-036",
+    "topic": "spacing",
+    "detail": "עצירה",
+    "q": "מדידת ניסוי מתחילה ברגע זיהוי הסכנה ומסתיימת כשהרכב אינו נע. מה נמדד?",
+    "options": [
+      "מרחק הבלימה בלבד",
+      "מרחק התגובה בלבד",
+      "המרווח בין הרכב לבין הרכב המוביל",
+      "מרחק העצירה הכולל"
+    ],
+    "answer": 3,
+    "explain": "מרחק העצירה כולל את המרחק לפני שמתחילים לבלום וגם את מרחק הבלימה.",
+    "source": {
+      "url": "https://meyda.education.gov.il/files/YeledNoarBesikun/goldenlearning.pdf#page=57",
+      "section": "משרד החינוך, מרחק תגובה, בלימה ועצירה, עמ׳ PDF 57"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-037",
+    "topic": "spacing",
+    "detail": "תגובה",
+    "q": "איזה מרחק מתאר את הנסיעה מזיהוי הסכנה עד תחילת הפעולה על הבלם?",
+    "options": [
+      "מרחק התגובה",
+      "מרחק העצירה",
+      "מרחק העקיפה",
+      "מרחק הבלימה"
+    ],
+    "answer": 0,
+    "explain": "מדובר בשלב לפני שהנהג מפעיל את הבלמים.",
+    "source": {
+      "url": "https://meyda.education.gov.il/files/YeledNoarBesikun/goldenlearning.pdf#page=57",
+      "section": "משרד החינוך, מרחק תגובה, בלימה ועצירה, עמ׳ PDF 57"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-038",
+    "topic": "spacing",
+    "detail": "בלימה",
+    "q": "איזה מרחק נמדד מרגע הפעלת הבלם ועד שהגלגלים חדלים להתקדם?",
+    "options": [
+      "מרחק התגובה",
+      "מרחק הזיהוי",
+      "מרחק הבלימה",
+      "מרחק העקיפה"
+    ],
+    "answer": 2,
+    "explain": "זהו החלק של העצירה לאחר שהבלימה מתחילה.",
+    "source": {
+      "url": "https://meyda.education.gov.il/files/YeledNoarBesikun/goldenlearning.pdf#page=57",
+      "section": "משרד החינוך, מרחק תגובה, בלימה ועצירה, עמ׳ PDF 57"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-039",
+    "topic": "spacing",
+    "detail": "חיבור מרחקים",
+    "q": "איזה מרחק נמדד מרגע הפעלת הבלם ועד לעמידה מוחלטת של הרכב?",
+    "options": [
+      "24 מטר",
+      "36 מטר",
+      "18 מטר",
+      "12 מטר"
+    ],
+    "answer": 1,
+    "explain": "מרחק עצירה שווה 12 ועוד 24 בדוגמה הזאת; אין כאן קביעה למרחק בפועל.",
+    "source": {
+      "url": "https://meyda.education.gov.il/files/YeledNoarBesikun/goldenlearning.pdf#page=57",
+      "section": "משרד החינוך, מרחק תגובה, בלימה ועצירה, עמ׳ PDF 57"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-040",
+    "topic": "spacing",
+    "detail": "זמן תגובה",
+    "q": "בדוגמה לימודית מרחק התגובה הוא 12 מטר ומרחק הבלימה 24 מטר. כמה רחוק נסע הרכב לפני עצירה?",
+    "options": [
+      "רוחב נתיב הנסיעה",
+      "עומס הסרן האחורי",
+      "כושר החיכוך של הצמיג",
+      "מרחק התגובה"
+    ],
+    "answer": 3,
+    "explain": "עד תחילת הבלימה הרכב מתקדם, ולכן זמן תגובה ארוך מגדיל את מרחק התגובה.",
+    "source": {
+      "url": "https://meyda.education.gov.il/files/YeledNoarBesikun/goldenlearning.pdf#page=57",
+      "section": "משרד החינוך, מרחק תגובה, בלימה ועצירה, עמ׳ PDF 57"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-041",
+    "topic": "spacing",
+    "detail": "תנאים",
+    "q": "המרחק עבד בכביש יבש, אך גשם החל והראות התקצרה. מה נכון לשנות?",
+    "options": [
+      "מורידים מהירות ומגדילים רווח",
+      "שומרים מהירות ומקטינים רווח",
+      "מגבירים מהירות ומשאירים רווח",
+      "מגדילים רווח רק כשמתקרבים לצומת מרומזר"
+    ],
+    "answer": 0,
+    "explain": "כשהכביש רטוב והראות פחותה צריך יותר מרחב וזמן לתגובה בטוחה.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/safety_rules_distance",
+      "section": "הרלב״ד, שמירת מרחק"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-042",
+    "topic": "spacing",
+    "detail": "אומדן",
+    "q": "בנסיעה יציבה מחפשים דרך להעריך פער זמן מהרכב המוביל. במה מסתייעים?",
+    "options": [
+      "ברכב שנוסע בנתיב השכן",
+      "בנורה שדולקת בלוח המחוונים",
+      "בנקודה קבועה לצד הדרך",
+      "במספר הקילומטרים מאז היציאה"
+    ],
+    "answer": 2,
+    "explain": "מודדים את הזמן בין מעבר שני כלי הרכב על פני אותה נקודה נייחת.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/safety_rules_distance",
+      "section": "הרלב״ד, שמירת מרחק"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-043",
+    "topic": "spacing",
+    "detail": "השתלבות",
+    "q": "רכב נכנס לפער ששמרת מלפנים. מה נכון לעשות?",
+    "options": [
+      "להיצמד כדי למנוע כניסה נוספת",
+      "להחזיר רווח בהאטה הדרגתית",
+      "לעקוף ברגע שנוצר פתח צר",
+      "לשמור על קצב בלי לבדוק רווח"
+    ],
+    "answer": 1,
+    "explain": "יש לבנות מחדש מרווח שמאפשר להגיב בבטחה בלי להפתיע את התנועה.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/safety_rules_distance",
+      "section": "הרלב״ד, שמירת מרחק"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-044",
+    "topic": "spacing",
+    "detail": "ריכוז",
+    "q": "הנהג מסיט את עיניו אל מסך ההזמנות תוך כדי נסיעה. מה עלול לקרות לשלב הראשון של העצירה?",
+    "options": [
+      "האחיזה בצמיגים עלולה להשתפר",
+      "גובה המטען עלול לרדת מיד",
+      "פעולת הבלמים תתחיל מוקדם יותר",
+      "בנקודה קבועה לצד הכביש"
+    ],
+    "answer": 3,
+    "explain": "הסחת דעת מאחרת את גילוי הסכנה ועלולה להאריך את הדרך עד תחילת הבלימה.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=96",
+      "section": "נהיגה נכונה, אומדן רווח זמן באמצעות נקודה נייחת"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-045",
+    "topic": "spacing",
+    "detail": "שדה ראייה",
+    "q": "רכב גבוה לפניך מסתיר את התנועה מעבר לו. מה משפר את היכולת לראות ולהגיב?",
+    "options": [
+      "להאט בהדרגה ולהחזיר רווח",
+      "נסיעה קרוב לצדו הימני",
+      "שמירה על אותו מרווח קצר",
+      "נסיעה בהיצמדות למרכז רכבו"
+    ],
+    "answer": 0,
+    "explain": "ריווח מאפשר יותר שדה ראייה וזמן תגובה לשינויים.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/safety_rules_distance",
+      "section": "הרלב״ד, שמירת מרחק"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-046",
+    "topic": "spacing",
+    "detail": "קצב",
+    "q": "מה נכון כשנסיעה בטור יורדת מגשר והטור מלפנים מאט?",
+    "options": [
+      "ממתינים עד שהפער כמעט נסגר",
+      "עוברים נתיב בלי לבחון את המצב",
+      "מתחילים להאט ושומרים רווח",
+      "משאירים קצב עד שנדלק אור בלם"
+    ],
+    "answer": 2,
+    "explain": "ראיית האטה מראש מאפשרת להגיב באופן חלק ולשמור מרחב לעצירה.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/safety_rules_distance",
+      "section": "הרלב״ד, שמירת מרחק"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-047",
+    "topic": "control",
+    "detail": "ירידה",
+    "q": "בירידה ממושכת יש סייע האטה מתאים. לשם מה משתמשים בו לפי הוראות היצרן?",
+    "options": [
+      "להפעלת האורות בעת ירידה",
+      "להפחתת העומס על בלמי השירות",
+      "לביטול הצורך בשליטה במהירות",
+      "להגברת החיכוך בין הארגז לכביש"
+    ],
+    "answer": 1,
+    "explain": "סייע האטה והילוך מתאים מצמצמים שימוש רצוף בבלמי השירות, בלי לבטל את תפקידם.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=17",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כוחות הפועלים, סעיפים 7–8, עמ׳ 32–33"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-048",
+    "topic": "control",
+    "detail": "חימום",
+    "q": "מה עלול לקרות אם נשענים על בלמי השירות ברציפות בירידה ארוכה?",
+    "options": [
+      "יעילות המתלים עלולה להשתפר",
+      "זמן התגובה עלול להיעלם",
+      "יעילות המתלים הקדמיים עלולה להשתפר",
+      "יעילות הבלימה עלולה להיחלש"
+    ],
+    "answer": 3,
+    "explain": "שימוש רצוף עלול לחמם את מערכת הבלימה עד לירידה ביעילות.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=17",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כוחות הפועלים, סעיף 7, עמ׳ 32–33"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-049",
+    "topic": "control",
+    "detail": "הכנה לירידה",
+    "q": "לפני תחילתה של ירידה ארוכה, איזו החלטה מקלה על שמירת מהירות נשלטת?",
+    "options": [
+      "לבחור הילוך וסיוע מראש",
+      "להמתין לתאוצה",
+      "לעבור לגלישה ללא הילוך משולב",
+      "להסתמך על עצירה יזומה אחרי תום הירידה"
+    ],
+    "answer": 0,
+    "explain": "מתכננים מוקדם מהירות, הילוך וסייע האטה לפי הרכב ותנאי הדרך.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=17",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כוחות הפועלים, סעיפים 7–8, עמ׳ 32–33"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-050",
+    "topic": "control",
+    "detail": "ABS",
+    "q": "מה המטרה העיקרית של ABS בעת בלימה?",
+    "options": [
+      "לנעול גלגלים בצורה אחידה",
+      "לשפר את כושר הנשיאה של הסרן",
+      "לסייע למנוע נעילת גלגלים",
+      "להחליף את בדיקת הבלמים לפני יציאה"
+    ],
+    "answer": 2,
+    "explain": "מניעת נעילה מסייעת להשאיר יותר יכולת היגוי; המערכת אינה מבטיחה מרחק בלימה קבוע.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=16",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כוחות הפועלים, אמצעי עזר למניעת סבסוב, עמ׳ 30–33"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-051",
+    "topic": "control",
+    "detail": "ESP",
+    "q": "מה עוקבת אחריו מערכת בקרת יציבות כדי לזהות סטייה?",
+    "options": [
+      "רמת הדלק מול יעד הנסיעה",
+      "המסלול המבוקש מול תנועת הרכב",
+      "משקל המטען מול כושר המנוע",
+      "מרווח הזמן מול תחזית מזג האוויר"
+    ],
+    "answer": 1,
+    "explain": "מערכת היציבות משווה את כיוון הנסיעה הרצוי לתגובה בפועל ויכולה לסייע בתיקון.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=16",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כוחות הפועלים, אמצעי עזר למניעת סבסוב, עמ׳ 30–33"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-052",
+    "topic": "control",
+    "detail": "ASR",
+    "q": "מערכת בקרת משיכה נכנסת לפעולה בעיקר בסימנים של מה?",
+    "options": [
+      "התרופפות של קשר ברצועה",
+      "סתימה במסנן האוויר של התא",
+      "חסימה בקו הראייה מהחלון",
+      "סחרור של גלגל מניע"
+    ],
+    "answer": 3,
+    "explain": "בקרת משיכה מסייעת להגביל סחרור של הגלגלים המניעים.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=17",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כוחות הפועלים, מערכת בקרת משיכה, עמ׳ 32–33"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-053",
+    "topic": "control",
+    "detail": "מגבלת עזר",
+    "q": "לנהג יש בקרת יציבות ובקרת משיכה. מה עדיין אינו משתנה?",
+    "options": [
+      "הצורך להתאים את המהירות לאחיזה",
+      "המיקום המדויק של כל נקודת עיגון",
+      "מרחק העצירה בכל תנאי כביש",
+      "זמן ההגעה של המטען ליעדו"
+    ],
+    "answer": 0,
+    "explain": "מערכות העזר פועלות בתוך גבולות האחיזה ואינן גוברות על מגבלות פיזיות.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=17",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כוחות הפועלים, עמ׳ 32–33"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-054",
+    "topic": "control",
+    "detail": "רוח צד",
+    "q": "ביציאה מאזור מוגן לכביש חשוף לרוח, איזו תכונה מצדיקה תשומת לב מיוחדת של נהג משאית?",
+    "options": [
+      "מיכל דלק רחב בתחתית",
+      "כביש המסומן בקווים בהירים",
+      "דופן גבוהה ושטח צד גדול",
+      "לוח מחוונים בצבע כהה"
+    ],
+    "answer": 2,
+    "explain": "רוח צד יכולה להפעיל כוח משמעותי על דופן רחבה, במיוחד במשבים.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=16",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כוחות הפועלים, סעיף 5, עמ׳ 30–31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-055",
+    "topic": "control",
+    "detail": "העברת משקל",
+    "q": "בעת בלימה, לאיזה כיוון עובר חלק מעומס הרכב הדינמי?",
+    "options": [
+      "לכיוון הסרן האחורי",
+      "לכיוון הסרן הקדמי",
+      "לכיוון הדופן השמאלית",
+      "לכיוון הדופן הימנית"
+    ],
+    "answer": 1,
+    "explain": "בבלימה עומס העובר לפנים מגדיל זמנית את העומס על החלק הקדמי.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=16",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כוחות הפועלים, סעיפים 5–6, עמ׳ 30–33"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-056",
+    "topic": "control",
+    "detail": "תחזוקה",
+    "q": "מהו הבסיס לקביעת טיפולים שוטפים של דגם משאית מסוים?",
+    "options": [
+      "רוחב מיכל הדלק",
+      "מועד חידוש הביטוח השנתי",
+      "מיכל דלק רחב הנמצא בתחתית המשאית",
+      "דופן גבוהה ושטח צד גדול"
+    ],
+    "answer": 3,
+    "explain": "היצרן מגדיר טיפולים לפי הדגם ותנאי שימוש; לא משתמשים במרווח אחיד לכל משאית.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/emergency_situation_driving",
+      "section": "הרלב״ד, מצבי חירום בנהיגה, תחזוקה לפי הוראות היצרן ועדכון 11.3.2026"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-057",
+    "topic": "control",
+    "detail": "תקלה",
+    "q": "בבדיקה לפני יציאה מופיע חשש ממשי לתקלה במערכת בטיחות. מה עושים?",
+    "options": [
+      "לא מתחילים עד בדיקה מתאימה",
+      "בודקים את התקלה אחרי סיום הקו",
+      "מנסים להתרשם בבלימה חזקה בכביש",
+      "נוסעים בקטע קצר לראות אם תחלוף"
+    ],
+    "answer": 0,
+    "explain": "כשיש חשש לתקלה בטיחותית, פותרים אותו לפני חשיפה של משתמשי דרך לסיכון.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/emergency_situation_driving",
+      "section": "הרלב״ד, מצבי חירום בנהיגה, תחזוקה לפי הוראות היצרן ועדכון 11.3.2026"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-058",
+    "topic": "control",
+    "detail": "אחיזה",
+    "q": "אחרי מעבר בכביש יבש עוברים לקטע עם מים וחצץ. מה צפוי להשתנות?",
+    "options": [
+      "המשקל הרשום עולה",
+      "ההגה נעשה קצר יותר",
+      "האחיזה עלולה לרדת",
+      "טווח הרישיון משתנה"
+    ],
+    "answer": 2,
+    "explain": "מים וחצץ משנים את המגע בין הצמיג לאספלט; מתאימים את הנסיעה.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=16",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כוחות הפועלים, תאחיזה, עמ׳ 30–31"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-059",
+    "topic": "control",
+    "detail": "נסיעה חלקה",
+    "q": "באיזה שלב נכון לגמור את עיקר ההאטה לעקומה רגילה?",
+    "options": [
+      "רק ביציאה מהעקומה",
+      "לפני הכניסה לעקומה",
+      "בדיוק באמצע העקומה",
+      "אחרי שחוזרים לכביש ישר"
+    ],
+    "answer": 1,
+    "explain": "האטה מראש עוזרת להימנע מתיקונים חדים או בלימה חזקה בתוך הפנייה.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=32",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כללי בטיחות לאבטחת מטענים, עמ׳ 62–63"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-060",
+    "topic": "spacing",
+    "detail": "השוואה",
+    "q": "אותו נהג מזהה סכנה באותו זמן תגובה, אך נוסע מהר יותר. מה קורה למרחק התגובה?",
+    "options": [
+      "הוא קטן באותה מידה",
+      "הוא נשאר ללא שינוי",
+      "הוא הופך למרחק האצה",
+      "הוא גדל עם המהירות"
+    ],
+    "answer": 3,
+    "explain": "עם זמן תגובה זהה, מהירות גבוהה יותר פירושה יותר מרחק באותו פרק זמן.",
+    "source": {
+      "url": "https://meyda.education.gov.il/files/YeledNoarBesikun/goldenlearning.pdf#page=57",
+      "section": "משרד החינוך, מרחק תגובה, בלימה ועצירה, עמ׳ PDF 57"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-061",
+    "topic": "spacing",
+    "detail": "ריווח ביום עמוס",
+    "q": "למה לא מספיק לבחור רווח לפי המהירות בלבד?",
+    "options": [
+      "גם הראות והדרך משפיעות",
+      "רק רוחב תא הנהג קובע",
+      "רק אורך המרכב משפיע",
+      "רק תדירות העצירה המתוכננת במסלול קובעת"
+    ],
+    "answer": 0,
+    "explain": "מרחק בטוח תלוי גם במצב הכביש, בראות ובתנועה.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/safety_rules_distance",
+      "section": "הרלב״ד, שמירת מרחק"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-062",
+    "topic": "load",
+    "detail": "טעינה חוזרת",
+    "q": "בהפצה פורקים חלק מהמטען באמצע הקו. מה נכון לבדוק לפני שממשיכים?",
+    "options": [
+      "שכיסוי הארגז עדיין באותו צבע",
+      "שהעמדה תספיק למשאית הבאה",
+      "שהמטען שנותר מאובטח מחדש",
+      "שמספר הרצועות לא השתנה כלל"
+    ],
+    "answer": 2,
+    "explain": "פריקה חלקית יכולה לשנות את סידור המטען או ליצור חללים; בודקים מחדש את האבטחה.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=32",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כללי בטיחות לאבטחת מטענים, עמ׳ 62–63"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-063",
+    "topic": "load",
+    "detail": "חלל בארגז",
+    "q": "אחרי סידור יחידות האריזה נותר חלל שבו הן עלולות להחליק. מה יכול לעזור כחלק מתכנית ריתום?",
+    "options": [
+      "צילום החלל לפני היציאה",
+      "שהמטען שנותר אובטח מחדש",
+      "יריעה מעל המטען בלבד",
+      "הצמדת מדבקה לכל ארגז"
+    ],
+    "answer": 1,
+    "explain": "רכיב חסימה או מילוי מתאים מצמצם תנועת יחידות במסגרת תכנון אבטחה מלא.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=22",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; אמצעי עזר לעיגון וריתום; כללי בטיחות, עמ׳ 42–43 ו-62–63"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-064",
+    "topic": "load",
+    "detail": "גובה העמסה",
+    "q": "איזו חלוקה צפויה לשמור על מרכז כובד נמוך יותר, כששאר תנאי ההעמסה תקינים?",
+    "options": [
+      "ציוד קל למטה וכבד יותר למעלה",
+      "כל הציוד הכבד במדף העליון",
+      "כל הציוד הכבד מונח על המדף הגבוה ביותר",
+      "ציוד כבד למטה וקל יותר למעלה"
+    ],
+    "answer": 3,
+    "explain": "מיקום החלק הכבד נמוך יותר מצמצם את גובה מרכז הכובד, בכפוף לאבטחה ויכולת העמסה.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=33",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כללי ברזל, עמ׳ 64–65"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-065",
+    "topic": "load",
+    "detail": "הגבלת מטען",
+    "q": "מותר לשאת פחות מטען לפי רישיון הרכב מאשר מה שהלקוח ביקש. מה קובע אם יוצאים עם המשלוח?",
+    "options": [
+      "המטען המורשה ברישיון הרכב",
+      "הכמות שסוכמה עם הלקוח",
+      "המחיר שרשום בטופס ההובלה",
+      "הניסיון הקודם עם אותו מטען ברכב אחר"
+    ],
+    "answer": 0,
+    "explain": "אין להוביל מעבר למטען המורשה או מעבר למשקל הכולל ולעומסי הסרנים המותרים.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=46",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; תקנה 85(א)(5), נספח",
+      "recheck": "https://www.gov.il/BlobFolder/generalpage/instructors_in_traffic_engineering/he/%D7%A8%D7%9B%D7%91%D7%99%D7%9D%20%D7%9C%D7%AA%D7%9B%D7%9F%20-%202025.pdf#page=16"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-066",
+    "topic": "load",
+    "detail": "התאמה לדגם",
+    "q": "ספר הרכב מנחה לטפל בתנאי שימוש מאומצים בתדירות שונה. לאיזה מידע נותנים עדיפות?",
+    "options": [
+      "הכמות המבוקשת",
+      "העדפת המוביל בנסיעות קצרות",
+      "הכמות לפי רישיון הרכב",
+      "מועד אקראי לפני סוף החודש"
+    ],
+    "answer": 2,
+    "explain": "המלצת התחזוקה הרלוונטית היא זו של היצרן לדגם ולתנאי ההפעלה.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/emergency_situation_driving",
+      "section": "הרלב״ד, מצבי חירום בנהיגה, תחזוקה לפי הוראות היצרן ועדכון 11.3.2026"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-067",
+    "topic": "spacing",
+    "detail": "חישוב תרגול",
+    "q": "משאית עוברת 20 מטר עד להפעלת הבלם ו-35 מטר מההפעלה עד עצירה. מה מרחק העצירה בדוגמה?",
+    "options": [
+      "35 מטר",
+      "55 מטר",
+      "25 מטר",
+      "15 מטר"
+    ],
+    "answer": 1,
+    "explain": "מחברים את שני השלבים: 20 ועוד 35 שווה 55 מטר.",
+    "source": {
+      "url": "https://meyda.education.gov.il/files/YeledNoarBesikun/goldenlearning.pdf#page=57",
+      "section": "משרד החינוך, מרחק תגובה, בלימה ועצירה, עמ׳ PDF 57"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-068",
+    "topic": "spacing",
+    "detail": "פער בתנאים משתנים",
+    "q": "נהג מצא מרווח זמן מסוים בתנועה קלה. מה יעשה כשערפל מצמצם את הטווח שרואים?",
+    "options": [
+      "ישמור מהירות כי המרווח כבר נמדד",
+      "יקצר את המרווח כדי לראות פנסים",
+      "ימשיך ללא שינוי כל עוד הטור נוסע",
+      "יתאים את המרווח והמהירות מחדש"
+    ],
+    "answer": 3,
+    "explain": "אומדן קודם נעשה בתנאים אחרים. התאמת המהירות והרווח נמשכת לאורך הנסיעה.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/safety_rules_distance",
+      "section": "הרלב״ד, שמירת מרחק"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-069",
+    "topic": "control",
+    "detail": "טלטול",
+    "q": "בסיום קטע כביש משובש מורגש שינוי בתנועת המטען. מה נכון לפני שחוזרים לקצב נסיעה רגיל?",
+    "options": [
+      "לאתר מקום בטוח ולבדוק את האבטחה",
+      "להגדיל מהירות כדי לבדוק אם יהיה רעש",
+      "לעבור לנתיב אחר בלי לעצור לבדיקה",
+      "לבדוק רק אחרי הגעה ללקוח"
+    ],
+    "answer": 0,
+    "explain": "שינוי מורגש מצדיק בדיקה חוזרת של מצב המטען והריתום במקום בטוח.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=46",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; תקנה 85(א)(3) וכללי בטיחות, עמ׳ 62–63",
+      "recheck": "https://www.gov.il/BlobFolder/generalpage/instructors_in_traffic_engineering/he/%D7%A8%D7%9B%D7%91%D7%99%D7%9D%20%D7%9C%D7%AA%D7%9B%D7%9F%20-%202025.pdf#page=16"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-070",
+    "topic": "control",
+    "detail": "תפקיד",
+    "q": "למה נקודת עיגון מתאימה עדיפה על חלק אקראי בארגז?",
+    "options": [
+      "היא גורמת למטען לשקול פחות",
+      "היא משנה את סיווג הרכב",
+      "היא מיועדת לחיבור אמצעי אבטחה",
+      "היא מחליפה את אמצעי הריתום המחברים את המטען"
+    ],
+    "answer": 2,
+    "explain": "התקן החיבור צריך להתאים לכוחות האבטחה. נקודה לבדה אינה תחליף לריתום.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/anchor_points_installation_info",
+      "section": "משרד התחבורה, נקודות עיגון לאבטחת מטענים"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-071",
+    "topic": "control",
+    "detail": "האטה",
+    "q": "איזו אמירה נכונה על בלם מנוע ברכב שמצויד בו?",
+    "options": [
+      "הוא משמש רק להחזקה בעמידה",
+      "הוא מסייע בהאטה ובשמירת המהירות",
+      "הוא מבטל את הצורך בבלמי שירות",
+      "הוא משמש רק להחזקה ממושכת בעמידה"
+    ],
+    "answer": 1,
+    "explain": "בלם מנוע הוא סייען האטה ולא תחליף למערכת הבלימה הרגילה.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=17",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כוחות הפועלים, סעיפים 7–8, עמ׳ 32–33"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-072",
+    "topic": "control",
+    "detail": "אחריות",
+    "q": "מישהו אחר העמיס. מה על הנהג לעשות אם הוא מגלה אריזה לא מאובטחת?",
+    "options": [
+      "לצאת לאחר צילום",
+      "לצאת אחרי צילום תעודת המטען",
+      "לבקש בדיקה רק בתחנת הפריקה",
+      "לדאוג לתיקון לפני ההובלה"
+    ],
+    "answer": 3,
+    "explain": "איסור ההובלה במצב לא בטוח חל גם כשהנהג לא היה זה שהעמיס.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=46",
+      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; נספח, תקנה 85(א), (א)(3), (א)(4)",
+      "recheck": "https://www.gov.il/BlobFolder/generalpage/instructors_in_traffic_engineering/he/%D7%A8%D7%9B%D7%91%D7%99%D7%9D%20%D7%9C%D7%AA%D7%9B%D7%9F%20-%202025.pdf#page=16"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-073",
+    "topic": "spacing",
+    "detail": "עומס תגובה",
+    "q": "מלפנים נראים אורות בלם בכמה כלי רכב רצופים. איזו תגובה משאירה זמן לתקן?",
+    "options": [
+      "להפחית קצב מוקדם ולשמור מרווח",
+      "להמתין שהרכב הקרוב יבלום בחדות",
+      "להיצמד כדי לעבור עם כל הטור",
+      "לשמור מהירות ולהביט רק על הנתיב"
+    ],
+    "answer": 0,
+    "explain": "תגובה מוקדמת משאירה יותר זמן ורווח, ועוזרת להימנע מבלימה מאוחרת.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/safety_rules_distance",
+      "section": "הרלב״ד, שמירת מרחק"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-074",
+    "topic": "control",
+    "detail": "צמיגים",
+    "q": "איך בודקים את לחץ האוויר לפני משמרת?",
+    "options": [
+      "מתרשמים לפי צורת הדופן בלבד",
+      "מודדים רק אחרי קטע נסיעה מהיר וממושך",
+      "מודדים כשהצמיגים קרים ומשווים להוראות היצרן",
+      "מקישים על הצמיג ומשווים לגלגל השני"
+    ],
+    "answer": 2,
+    "explain": "בדיקה באמצעות מד לחץ כשהצמיג קר נותנת נתון להשוואה להוראות היצרן. מראה חיצוני לבדו אינו מספיק.",
+    "source": {
+      "url": "https://meyda.education.gov.il/files/YeledNoarBesikun/goldenlearning.pdf#page=59",
+      "section": "משרד החינוך, גורמי בלימה וצמיג תקין, עמ׳ 57 במקור"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-075",
+    "topic": "control",
+    "detail": "תנאי דרך",
+    "q": "בזמן נסיעה שאר התנאים לא השתנו, אבל פני הכביש נעשו חלקים. איזה שלב של העצירה מושפע ישירות מירידת האחיזה?",
+    "options": [
+      "זמן החיפוש אחר נקודת פריקה מתאימה",
+      "המרחק מהפעלת הבלמים עד העצירה",
+      "זמן ההכנה לפני הכניסה אל תא הנהג",
+      "המרחק שנסע הרכב לפני זיהוי הסכנה"
+    ],
+    "answer": 1,
+    "explain": "ירידה באחיזה עלולה להאריך את מרחק הבלימה. בתנאים אמיתיים יש להתאים מראש את המהירות ואת הרווח.",
+    "source": {
+      "url": "https://meyda.education.gov.il/files/YeledNoarBesikun/goldenlearning.pdf#page=59",
+      "section": "משרד החינוך, גורמי בלימה וצמיג תקין, עמ׳ 57 במקור"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-076",
+    "topic": "control",
+    "detail": "צמיגים",
+    "q": "הנהג גילה מדבקת יצרן ללחצי אוויר שונים לפי העמסה. במה משתמשים לפני יציאה עם מטען?",
+    "options": [
+      "בערך הנהוג ברכב פרטי של הנהג",
+      "בערך המינימלי שרואים על מד הלחץ",
+      "בערך הרצוי לפי משך המשמרת",
+      "בערך היצרן המתאים למצב ההעמסה"
+    ],
+    "answer": 3,
+    "explain": "מסתמכים על הוראות הצמיגים והרכב עבור תנאי ההפעלה וההעמסה, לא על ערך אקראי או רכב אחר.",
+    "source": {
+      "url": "https://meyda.education.gov.il/files/YeledNoarBesikun/goldenlearning.pdf#page=59",
+      "section": "משרד החינוך, גורמי בלימה וצמיג תקין, עמ׳ 57 במקור"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-c1-077",
+    "topic": "spacing",
+    "detail": "ריווח",
+    "q": "הנהג נוסע בעקבות רכב באותו נתיב. מה נכון גם כשהוא עומד בפער הזמן המזערי לפי תקנה 49?",
+    "options": [
+      "נדרש גם רווח שיספיק לעצירה בטוחה",
+      "מותר להיצמד כל עוד רואים את פנסי הבלם",
+      "יש לאמוד רווח רק לפי אורך המשאית",
+      "מותר לקצר את הפער כשנוסעים לאט"
+    ],
+    "answer": 0,
+    "explain": "פער זמן מזערי אינו גובר על החובה להשאיר רווח המאפשר לעצור ולמנוע תאונה.",
+    "source": {
+      "url": "https://meyda.education.gov.il/files/YeledNoarBesikun/goldenlearning.pdf#page=58",
+      "section": "משרד החינוך, מרחק מינימלי; תקנות התעבורה 49(א)–(ב)",
+      "recheck": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94"
+    },
+    "checked": "2026-12-16"
+  }
+]

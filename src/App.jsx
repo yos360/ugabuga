@@ -159,6 +159,7 @@ const MemoryGame = lazy(() => import('./pages/printables/PaperGames').then(m => 
 const KindergartenYearPlan = lazy(() => import('./pages/classroom/KindergartenYearPlan'))
 const MathTicTacToe = lazy(() => import('./pages/classroom/MathTicTacToe'))
 const WarmUp = lazy(() => import('./pages/classroom/WarmUp'))
+const ClassBoard = lazy(() => import('./pages/classroom/ClassBoard'))
 const ReportCardComments = lazy(() => import('./pages/classroom/ReportCardComments'))
 const ParentsMeetingKit = lazy(() => import('./pages/classroom/ParentsMeetingKit'))
 const SpaceWeek = lazy(() => import('./pages/classroom/SpaceWeek'))
@@ -444,6 +445,7 @@ const IsraelMapPage = lazy(() => import('./discover/DiscoverPages').then(m => ({
 const CapitalsPage = lazy(() => import('./discover/DiscoverPages').then(m => ({ default: m.CapitalsPage })))
 const SolarSystem = lazy(() => import('./discover/DiscoverPages').then(m => ({ default: m.SolarSystem })))
 const HumanBody = lazy(() => import('./discover/DiscoverPages').then(m => ({ default: m.HumanBody })))
+const TeoriaPage = lazy(() => import('./teoria/TeoriaPage'))
 const SignsHub = lazy(() => import('./signs/SignsPages').then(m => ({ default: m.SignsHub })))
 const SignsGame = lazy(() => import('./signs/SignsPages').then(m => ({ default: m.SignsGame })))
 const SignsTheory = lazy(() => import('./signs/SignsPages').then(m => ({ default: m.SignsTheory })))
@@ -491,12 +493,12 @@ const SpeechGrammar = lazy(() => import('./pages/speech/language/Grammar'))
 const SpeechPrepositions = lazy(() => import('./pages/speech/language/Prepositions'))
 const FinalLetters = lazy(() => import('./pages/letters/LetterPractice').then(m => ({ default: m.FinalLetters })))
 const LetterStrip = lazy(() => import('./pages/printables/LetterStrip'))
-const TimesTableStrips = lazy(() => import('./pages/printables/MathDeskStrips').then(m => ({ default: m.TimesTableStrips })))
-const NumberStripPage = lazy(() => import('./pages/printables/MathDeskStrips').then(m => ({ default: m.NumberStripPage })))
+const TimesTableStrips = lazy(() => import('./pages/printables/MathDeskStrips.jsx').then(m => ({ default: m.TimesTableStrips })))
+const NumberStripPage = lazy(() => import('./pages/printables/MathDeskStrips.jsx').then(m => ({ default: m.NumberStripPage })))
 const WordPairsPage = lazy(() => import('./pages/words/WordPairsPage'))
 const BoardGamesHub = lazy(() => import('./pages/boardgames/BoardGamesHub'))
 const BoardGamePage = lazy(() => import('./pages/boardgames/BoardGamePage'))
-const SnakesLaddersMath = lazy(() => import('./pages/printables/SnakesLaddersMath'))
+const SnakesLaddersMath = lazy(() => import('./pages/printables/SnakesLaddersMath.jsx'))
 const ChessPage = lazy(() => import('./pages/chess/ChessPage'))
 const OrigamiHub = lazy(() => import('./pages/origami/OrigamiPages').then(m => ({ default: m.OrigamiHub })))
 const OrigamiModelPage = lazy(() => import('./pages/origami/OrigamiPages').then(m => ({ default: m.OrigamiModelPage })))
@@ -607,6 +609,7 @@ const GuidePage = lazy(() => import('./pages/guides/GuidePage'))
 const FAQ = lazy(() => import('./pages/FAQ'))
 const Terms = lazy(() => import('./pages/Terms'))
 const Privacy = lazy(() => import('./pages/Privacy'))
+const Accessibility = lazy(() => import('./pages/Accessibility'))
 const About = lazy(() => import('./pages/About'))
 const Advertise = lazy(() => import('./pages/Advertise'))
 const Contact = lazy(() => import('./pages/Contact'))
@@ -769,6 +772,7 @@ export default function App() {
               <Route path="/classroom/kindergarten-year-plan" element={<KindergartenYearPlan />} />
               <Route path="/classroom/math-tic-tac-toe" element={<MathTicTacToe />} />
               <Route path="/classroom/warm-up" element={<WarmUp />} />
+              <Route path="/classroom/board" element={<ClassBoard />} />
               <Route path="/classroom/report-card-comments" element={<ReportCardComments />} />
               <Route path="/classroom/parents-meeting-kit" element={<ParentsMeetingKit />} />
               <Route path="/classroom/accepting-differences" element={<AcceptingDifferences />} />
@@ -1468,6 +1472,7 @@ export default function App() {
               <Route path="/emoji/israeli" element={<IsraeliIcons />} />
               <Route path="/emoji/for/:slug" element={<EmojiSituation />} />
               <Route path="/emoji/:category" element={<EmojiLibrary />} />
+              <Route path="/teoria" element={<TeoriaPage />} />
               <Route path="/signs" element={<SignsHub />} />
               <Route path="/signs/game" element={<SignsGame />} />
               <Route path="/signs/theory" element={<SignsTheory />} />
@@ -1774,6 +1779,7 @@ export default function App() {
               <Route path="/faq/:topic" element={<FaqTopic />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="/privacy" element={<Privacy />} />
+              <Route path="/accessibility" element={<Accessibility />} />
               <Route path="/admin/login" element={<OwnerLogin><OwnerActivityReport /></OwnerLogin>} />
               <Route path="/admin/activity" element={<OwnerLogin><OwnerActivityReport /></OwnerLogin>} />
               <Route path="/admin/recordings" element={<OwnerLogin><OwnerRecordings /></OwnerLogin>} />

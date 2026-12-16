@@ -6,9 +6,8 @@ name: IndexNow — submit changed pages
 # are new or whose <lastmod> changed to IndexNow (Bing → ChatGPT search). Never blocks
 # or affects the deploy itself.
 
+# Push trigger removed 16.12.2026: IndexNow now runs at the end of the deploy workflow (saves ~1 h of Actions per push).
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
