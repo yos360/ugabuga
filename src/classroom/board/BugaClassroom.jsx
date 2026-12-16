@@ -35,6 +35,21 @@ function tile(ws) {
   const pos = new Map(list.map((o, i) => { const c = i % cols, r = Math.floor(i / cols); return [o.id, { x: +(100 - G - (c + 1) * cw - c * G).toFixed(2), y: +(G + r * (ch + G)).toFixed(2), w: +cw.toFixed(2), h: +ch.toFixed(2) }] }))
   return ws.map(o => pos.has(o.id) ? { ...o, ...pos.get(o.id) } : o)
 }
+// After a drag or resize, the widgets it now covers move aside to the nearest free spot (owner 16.12.2026: "when I bring
+// the voice widget there, it should make room"). A widget that finds no spot at its size tries smaller; if none, tidy all.
+function makeRoom(ws, id) {
+  const me = ws.find(o => o.id === id)
+  if (!me || me.max) return ws
+  let out = ws
+  for (const o of ws) {
+    if (o.id === id || o.max || o.lock || !hits(me, o)) continue
+    const rest = out.filter(x => x.id !== o.id)
+    const spot = freeSpot(rest, o.w, o.h) || freeSpot(rest, o.w * 0.8, o.h * 0.8) || freeSpot(rest, o.w * 0.6, o.h * 0.6)
+    if (!spot) return tile(ws)
+    out = out.map(x => (x.id === o.id ? { ...x, ...spot } : x))
+  }
+  return out
+}
 // After a drag: pull the widget's edges onto the nearest edges of the others (and the board), so rows line up.
 function snapEdges(w, ws) {
   const T = 2, xs = [G, 100 - G], ys = [G, 100 - G]
@@ -72,6 +87,7 @@ function useKb() {
   return useMemo(() => ({ on: (k, f) => { (subs.current[k] ||= new Set()).add(f) }, off: (k, f) => subs.current[k]?.delete(f), fire: k => { const s = subs.current[k]; if (s?.size) { [...s][0](); return true } return false } }), [])
 }
 export default function BugaClassroom() {
+  const [dragId, setDragId] = useState(null)
   const [db, setDb] = useState(null), [menu, setMenu] = useState(''), [wb, setWb] = useState(false), [bubble, setBubble] = useState(null), [msg, setMsg] = useState('')
   const [snap, setSnap] = useState(true), [opt, setOpt] = useState(null)
   const stage = useRef(null), shell = useRef(null), kb = useKb(), saveT = useRef(0)
@@ -118,12 +134,12 @@ export default function BugaClassroom() {
   const sn = v => snap ? Math.round(v / 2) * 2 : v
   const drag = (e, w, mode) => {
     if (e.button !== 0 || (w.lock && mode === 'move')) return
-    e.preventDefault(); front(w.id)
+    e.preventDefault(); front(w.id); setDragId(w.id)
     const r = stage.current.getBoundingClientRect(), sx = e.clientX, sy = e.clientY, o = { ...w }
     const mv = ev => { const dx = (ev.clientX - sx) / r.width * 100, dy = (ev.clientY - sy) / r.height * 100
       if (mode === 'move') upW(w.id, { x: sn(clamp(o.x + dx, -o.w + 6, 94)), y: sn(clamp(o.y + dy, 0, 94)) })
       else upW(w.id, { w: sn(clamp(o.w + dx, 8, 100 - Math.max(0, o.x))), h: sn(clamp(o.h + dy, 8, 100 - o.y)) }) }
-    const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); if (mode === 'move') setS(o => ({ ...o, ws: o.ws.map(x => x.id === w.id && !x.max ? snapEdges(x, o.ws) : x) })) }
+    const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); setDragId(null); setS(o => { const ws = mode === 'move' ? o.ws.map(x => x.id === w.id && !x.max ? snapEdges(x, o.ws) : x) : o.ws; return { ...o, ws: makeRoom(ws, w.id) } }) }
     addEventListener('pointermove', mv); addEventListener('pointerup', up)
   }
   const maxi = w => upW(w.id, w.max ? { ...w.max, max: null } : { max: { x: w.x, y: w.y, w: w.w, h: w.h }, x: 0, y: 0, w: 100, h: 100, z0: 9999 })
@@ -162,7 +178,7 @@ export default function BugaClassroom() {
       <button onClick={() => { if (confirm('לנקות את כל הווידג׳טים מהלוח?')) setS(o => ({ ...o, ws: [] })); setMenu('') }}>🧹 ניקוי הלוח</button></div>}
     {msg && <div className="cc-msg">{msg}</div>}
     <div className="cc-stage" ref={stage} data-theme={s.theme} onPointerDown={() => { if (menu) setMenu(''); if (opt) setOpt(null) }}>
-      {s.ws.map(w => { const R = W[w.type].R, locked = !P && !FREE.has(w.type); return <section key={w.id} className={'cc-w' + (w.max ? ' max' : '')} style={{ left: w.x + '%', top: w.y + '%', width: w.w + '%', height: w.h + '%', zIndex: (w.z0 || 0) + 1, '--o': w.a || undefined }} onPointerDown={() => front(w.id)}>
+      {s.ws.map(w => { const R = W[w.type].R, locked = !P && !FREE.has(w.type); return <section key={w.id} className={'cc-w' + (w.max ? ' max' : '') + (dragId === w.id ? ' dragging' : '')} style={{ left: w.x + '%', top: w.y + '%', width: w.w + '%', height: w.h + '%', zIndex: (w.z0 || 0) + 1, '--o': w.a || undefined }} onPointerDown={() => front(w.id)}>
         <header onPointerDown={e => drag(e, w, 'move')} onDoubleClick={() => maxi(w)}><span>{W[w.type].e} {w.t || W[w.type].n}{w.lock ? ' 📌' : ''}</span>
           <span className="cc-hb"><button onPointerDown={e => e.stopPropagation()} onClick={e => { e.stopPropagation(); setOpt(opt === w.id ? null : w.id) }} aria-label="אפשרויות">⋯</button><button onPointerDown={e => e.stopPropagation()} onClick={() => setS(o => ({ ...o, ws: o.ws.filter(x => x.id !== w.id) }))} aria-label={'הסרת ' + W[w.type].n}>×</button></span></header>
         {opt === w.id && <div className="cc-opt" onPointerDown={e => e.stopPropagation()}>

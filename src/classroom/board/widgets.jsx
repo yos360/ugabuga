@@ -148,7 +148,43 @@ const Banner = ({ d, set }) => <div className="cc-banner" onDoubleClick={() => s
 const MODES = [['🤫', 'עבודה שקטה', 'כל אחד לבד'], ['👥', 'בזוגות', 'עובדים עם בן זוג'], ['🧩', 'קבוצות', 'עובדים בקבוצה'], ['🙋', 'כל הכיתה', 'עיניים לדובר'], ['🎧', 'תחנות', 'מחליפים כשהטיימר מצלצל']]
 const WorkMode = ({ d, set }) => { const m = MODES[d.m % MODES.length]; return <div className="cc-col" {...kbd(() => set({ m: d.m + 1 }))} onClick={() => set({ m: d.m + 1 })} title="לחצו כדי להחליף"><div className="cc-emo">{m[0]}</div><div className="cc-mid">{m[1]}</div><div className="cc-sub">{m[2]}</div></div> }
 const VOICES = [['0', 'שקט', '#4a5bd6'], ['1', 'לחישה', '#11806b'], ['2', 'קול של זוג', '#7aa62a'], ['3', 'קול של קבוצה', '#f28c28'], ['4', 'מציג', '#d0453b']]
-const Voice = ({ d, set }) => <div className="cc-voice">{VOICES.map((v, i) => <button key={i} className={d.l === i ? 'on' : ''} style={{ '--c': v[2] }} onClick={() => set({ l: i })}><b>{v[0]}</b><span>{v[1]}</span></button>)}</div>
+// Microphone level 0–100 (smoothed). Nothing is recorded or sent: only the loudness is read, in the browser.
+function useMicLevel() {
+  const [lv, setLv] = useState(0), [on, setOn] = useState(false), st = useRef({})
+  useEffect(() => () => { st.current.stop?.() }, [])
+  const start = async () => {
+    const s = await navigator.mediaDevices.getUserMedia({ audio: true }), a = new (window.AudioContext || window.webkitAudioContext)(), an = a.createAnalyser()
+    a.createMediaStreamSource(s).connect(an); an.fftSize = 512; const buf = new Uint8Array(an.fftSize); let raf, sm = 0, t = 0
+    const loop = () => { an.getByteTimeDomainData(buf); let sum = 0; for (const v of buf) sum += (v - 128) ** 2; const r = Math.min(100, Math.sqrt(sum / buf.length) * 3.2)
+      sm = r > sm ? sm * 0.6 + r * 0.4 : sm * 0.92 + r * 0.08 // rises fast, falls slowly, so it moves smoothly
+      const now = performance.now(); if (now - t > 50) { t = now; setLv(sm) } raf = requestAnimationFrame(loop) }
+    loop(); st.current.stop = () => { cancelAnimationFrame(raf); s.getTracks().forEach(x => x.stop()); a.close(); setOn(false); setLv(0) }; setOn(true)
+  }
+  return { lv, on, start, stop: () => st.current.stop?.() }
+}
+// Voice level (owner 16.12.2026: "it has to move: when I raise my voice it should go to the right place"). The teacher picks
+// the allowed level; with the microphone on, the live marker moves up and down the five levels with the room's loudness,
+// each row fills as the sound reaches it, and above the allowed level the board turns red and Buga asks for quiet.
+const VOICE_STEPS = [0, 7, 18, 34, 55] // where each level starts on the 0–100 meter, at sensitivity 1
+function Voice({ d, set, say }) {
+  const mic = useMicLevel(), last = useRef(0), sens = d.s || 1
+  const lvl = Math.min(100, mic.lv * sens)
+  const live = mic.on ? VOICE_STEPS.reduce((k, v, i) => (lvl >= v ? i : k), 0) : -1
+  const over = mic.on && live > d.l
+  useEffect(() => {
+    if (over && Date.now() - last.current > 5000) { last.current = Date.now(); buzz(); say(`🤫 ${VOICES[d.l][1]} בבקשה!`) }
+  }, [over, d.l, say])
+  const fill = i => { if (!mic.on) return 0; const a = VOICE_STEPS[i], b = VOICE_STEPS[i + 1] ?? 100; return Math.max(0, Math.min(1, (lvl - a) / (b - a))) }
+  const listen = async () => { try { await mic.start() } catch { say('🎤 צריך את המיקרופון כדי להקשיב.') } }
+  return <div className={'cc-voice' + (mic.on ? ' listening' : '') + (over ? ' over' : '')}>
+    {[...VOICES.keys()].reverse().map(i => { const v = VOICES[i]; return <button key={i} className={(d.l === i ? 'on' : '') + (live === i ? ' live' : '') + (mic.on && i <= live ? ' lit' : '')} style={{ '--c': v[2], '--f': fill(i) }} onClick={() => set({ l: i })} title="לחיצה קובעת את הרמה המותרת עכשיו">
+      <b>{v[0]}</b><span>{v[1]}</span>{d.l === i && <em>✓ מותר</em>}{live === i && <i aria-hidden="true">◀</i>}
+    </button> })}
+    <div className="cc-voice-bar">{mic.on
+      ? <><Btn onClick={mic.stop}>⏹ להפסיק להקשיב</Btn><label className="cc-small">רגישות <input type="range" min="0.4" max="3" step="0.1" value={sens} onChange={e => set({ s: +e.target.value })} aria-label="רגישות המיקרופון" /></label><span className="cc-small">{over ? '🙉 חזק מדי' : '😌 בסדר'}</span></>
+      : <><Btn className="cc-b go" onClick={listen}>🎤 להקשיב לכיתה</Btn><span className="cc-small">הסמן זז לפי עוצמת הקול. שום דבר לא מוקלט ולא נשלח.</span></>}</div>
+  </div>
+}
 const Light = ({ d, set }) => <div className="cc-light">{['r', 'y', 'g'].map((c, i) => <button key={c} className={'l' + c + (d.l === i ? ' on' : '')} onClick={() => set({ l: i })} aria-label={['עצור', 'המתן', 'קדימה'][i]} />)}<div className="cc-sub">{['עוצרים ומקשיבים', 'קולות שקטים', 'אפשר להתחיל'][d.l]}</div></div>
 function Noise({ d, set, say }) {
   const [lv, setLv] = useState(0), [on, setOn] = useState(false), st = useRef({})
@@ -289,7 +325,7 @@ export const W = {
   exit: { e: '🚪', n: 'כרטיס יציאה', cat: 'מילים', w: 28, h: 30, d: { q: 'דבר אחד שלמדתי היום הוא…' }, R: Exit },
   banner: { e: '📣', n: 'כרזה', cat: 'מילים', w: 60, h: 14, d: { t: 'ברוכים השבים, כוכבים! 🌟', c: 0 }, R: Banner },
   workmode: { e: '🤝', n: 'מצב עבודה', cat: 'כיתה', w: 20, h: 28, d: { m: 0 }, R: WorkMode },
-  voice: { e: '🔊', n: 'עוצמת קול', cat: 'כיתה', w: 22, h: 40, d: { l: 1 }, R: Voice },
+  voice: { e: '🔊', n: 'עוצמת קול', cat: 'כיתה', w: 22, h: 44, d: { l: 1, s: 1 }, R: Voice },
   light: { e: '🚦', n: 'רמזור', cat: 'כיתה', w: 14, h: 44, d: { l: 2 }, R: Light },
   noise: { e: '🎤', n: 'מד רעש', cat: 'כיתה', w: 18, h: 44, d: { max: 60 }, R: Noise },
   brain: { e: '🤸', n: 'הפסקת תנועה', cat: 'כיתה', w: 26, h: 28, d: { i: 0 }, R: BrainBreak },

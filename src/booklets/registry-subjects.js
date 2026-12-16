@@ -33,6 +33,7 @@ import scienceGrade9 from './meta/science-grade-9.js'
 import enzymesGrade9 from './meta/enzymes-grade-9.js'
 import tanakhGrade2 from './meta/tanakh-grade-2.js'
 import tanakhGrade3 from './meta/tanakh-grade-3.js'
+import shemotChapters1to4 from './meta/shemot-chapters-1-4.js'
 import tanakhGrade4 from './meta/tanakh-grade-4.js'
 import tanakhGrade5 from './meta/tanakh-grade-5.js'
 import tanakhGrade6 from './meta/tanakh-grade-6.js'
@@ -160,6 +161,7 @@ export const SUBJECT_BOOKLETS = [
   { ...enzymesGrade9, load: subject(() => import('./content/enzymes-grade-9.js')) },
   { ...tanakhGrade2, load: subject(() => import('./content/tanakh-grade-2.js')) },
   { ...tanakhGrade3, load: subject(() => import('./content/tanakh-grade-3.js')) },
+  { ...shemotChapters1to4, load: subject(() => import('./content/shemot-chapters-1-4.js')) },
   { ...tanakhGrade4, load: subject(() => import('./content/tanakh-grade-4.js')) },
   { ...tanakhGrade5, load: subject(() => import('./content/tanakh-grade-5.js')) },
   { ...tanakhGrade6, load: subject(() => import('./content/tanakh-grade-6.js')) },
