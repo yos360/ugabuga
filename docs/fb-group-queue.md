@@ -58,3 +58,9 @@ Titles are written by the builder; never put request texts, emails, names or ids
 ## 2026-12-14
 - ארמונות וטירות לצביעה — 9 דפי צביעה מקוריים: טירה על גבעה, ארמון חול, מבצר אבירים, ארמון חורף ועוד | https://ugabuga.co.il/printables/coloring/castles
 - חוברת עבודה לשבועות — 16 עמודים לגן ולכיתות א׳–ב׳: מתן תורה, שבעת המינים, מגילת רות, חידון וצביעה | https://ugabuga.co.il/booklets/shavuot
+
+## 2026-12-16
+- מבחן IQ חדש בעברית, בחינם — 25 שאלות שמתאימות את עצמן אליכם, ואפשר לאתגר חברים בוואטסאפ | https://ugabuga.co.il/iq-test
+- מסע ה־IQ של בוגה — מבחן ה־IQ כהרפתקה מונפשת בתלת־ממד, בלי שעון | https://ugabuga.co.il/iq-test/quest
+- מירוצי תנועה — חידות מונפשות: מי יגיע ראשון? מהירות, זמן ומרחק | https://ugabuga.co.il/iq-test/motion
+- מבחן אישיות בעברית — חמשת הגורמים הגדולים, 50 משפטים, התוצאה בחינם | https://ugabuga.co.il/personality-test
