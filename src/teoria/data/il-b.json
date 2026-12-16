@@ -1715,7 +1715,7 @@
         "section": "תקנה 47, עקיפה ומעבר לצד רכב",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=99"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-046",
@@ -1734,7 +1734,7 @@
         "section": "סייגים לעקיפה מימין ותנועה בטורים",
         "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/drivingteacher-09-24-type2/he/final-exams_drivingteacher-09-24-type2-answers.pdf#page=1"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-047",
@@ -1753,7 +1753,7 @@
         "section": "סייגים לעקיפה מימין ותנועה בטורים",
         "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/drivingteacher-09-24-type2/he/final-exams_drivingteacher-09-24-type2-answers.pdf#page=1"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-048",
@@ -1772,7 +1772,7 @@
         "section": "תקנה 47, עקיפה ומעבר לצד רכב",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=99"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-049",
@@ -1791,7 +1791,7 @@
         "section": "תקנה 47, עקיפה ומעבר לצד רכב",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=99"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-050",
@@ -1810,7 +1810,7 @@
         "section": "תקנה 47, עקיפה ומעבר לצד רכב",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=99"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-051",
@@ -1829,12 +1829,12 @@
         "section": "תקנה 47, עקיפה ומעבר לצד רכב",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=99"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-052",
       "topic": "passing",
-      "q": "נתיבך סמוך לקו רצוף, ולצידו קו קטעים רק בצד השני. מה נכון?",
+      "q": "מימינך שפת הכביש, ומשמאלך קו הפרדה רצוף. הקו המקוטע נמצא רק מעבר לקו הרצוף, בצד של התנועה הנגדית. האם מותר לחצות כדי לעקוף?",
       "options": [
         "אפשר תמיד לחצות כי קיים קו קטעים",
         "אפשר לחצות רק אם הרכב לפניך איטי מאוד",
@@ -1842,13 +1842,13 @@
         "אין לחצות את הקו הרצוף לעקיפה מהצד שלך"
       ],
       "answer": 3,
-      "explain": "הקו הקטוע מקל רק מצד שבו הוא סמוך לימין הקו הרצוף מבחינת הנהג העוקף.",
+      "explain": "הקו המקוטע מאפשר לשקול חצייה רק לנהג שהקו המקוטע נמצא בצד שלו, לפני הקו הרצוף. לנהג בתרחיש הזה אסור לחצות.",
       "source": {
         "name": "משרד התחבורה, נוהגים אחרת נוהגים נכון",
         "section": "תקנה 47, עקיפה ומעבר לצד רכב",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=99"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-053",
@@ -1867,7 +1867,7 @@
         "section": "תקנה 47, עקיפה ומעבר לצד רכב",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=99"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-054",
@@ -1886,7 +1886,7 @@
         "section": "ביצוע וסיום עקיפה בטוחה",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=101"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-055",
@@ -1905,12 +1905,12 @@
         "section": "ביצוע וסיום עקיפה בטוחה",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=100"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-056",
       "topic": "passing",
-      "q": "העקיפה כבר מתוכננת, אבל חלקה האחרון יתקיים בתוך צומת דו־סטרי רגיל עם נתיב אחד בכיוונך. מה נכון?",
+      "q": "אתה שוקל לעקוף רכב לפני צומת. בכיוון הנסיעה שלך יש נתיב אחד, ולא תוכל להשלים את העקיפה לפני הצומת. מה נכון?",
       "options": [
         "להתחיל אם הסימון קטוע כרגע",
         "להתחיל ולסיים בתוך הצומת אם אין רמזור",
@@ -1924,7 +1924,7 @@
         "section": "תקנה 47, עקיפה ומעבר לצד רכב",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=99"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-057",
@@ -1943,7 +1943,7 @@
         "section": "ביצוע וסיום עקיפה בטוחה",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=100"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-058",
@@ -1962,7 +1962,7 @@
         "section": "ביצוע וסיום עקיפה בטוחה",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=99"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-059",
@@ -1981,7 +1981,7 @@
         "section": "איסור עקיפה סמוך למפגש מסילה",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=82"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-060",

@@ -9,3 +9,7 @@ Reviewed all 22 items in this topic (il-b-001 through il-b-022) against public M
 ## Speed and following distance (2026-12-16)
 
 Reviewed all 23 prompts, keyed choices and explanations in the speed topic. Cross-check groupings: 060–065 (regulation 54, Ministry of Transport driving textbook and Ministry of Education 2026 traffic education materials); 066 (Ministry of Transport maximum-speed technical specification, page 11, signs 222/223); 067–072 and 103 (regulations 51–52, Ministry textbook page 89); 073–077 (regulation 49 and RALBAD safe following-distance guidance); 078–081 (Ministry textbook stopping distance, page 22). Clarified the wording of 074 and 078 and updated the citation for 066. No choices, keyed positions or eligibility flags changed.
+
+## Passing and overtaking (2026-12-16)
+
+Rechecked 15 prompts, keyed choices and explanations, il-b-045–059. Checked Ministry of Transport public driving guidance on regulations 47 and 48 (left-side rule and right-side exceptions, sight distance, crosswalk/junction/continuous line restrictions, and passing safely), and railway-crossing rules on p. 82 for 059. Clarified which side of the continuous line the dashed marking is on (052), and that the manoeuvre cannot be completed before the one-lane junction (056). No answer choices, keys or eligibility changed.
