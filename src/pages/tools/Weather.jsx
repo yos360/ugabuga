@@ -5,6 +5,7 @@ import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import PuddleJump from './PuddleJump'
 import WeatherLearn from './WeatherLearn'
+import WeatherSky from './WeatherSky'
 import { WEATHER_KEY, WEATHER_CITIES, describe, umbrella, dayName, storedCity, findCity, fetchForecast } from './weatherCore'
 
 // /weather — "מזג האוויר היום: צריך מטרייה?" for a chosen city: today's forecast, an umbrella verdict a child
@@ -110,6 +111,7 @@ export default function Weather() {
     </>}
 
     <WeatherLearn />
+    <WeatherSky />
     <PuddleJump />
     <p className="mt-6 text-center text-xs text-slate-500">נתוני מזג האוויר: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" className="underline">Open-Meteo.com</a> (CC BY 4.0). תחזית ממוחשבת — לאזהרות רשמיות ראו את השירות המטאורולוגי.</p>
     <div className="mt-10"><SeoBody paragraphs={[
