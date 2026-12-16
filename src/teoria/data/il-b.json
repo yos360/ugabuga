@@ -879,7 +879,7 @@
         "section": "תקנה 64(א), זכות קדימה בצומת",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=63"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-002",
@@ -898,7 +898,7 @@
         "section": "תקנה 64(א), זכות קדימה בצומת",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=63"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-003",
@@ -917,7 +917,7 @@
         "section": "תקנה 64(א), זכות קדימה בצומת",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=63"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-004",
@@ -936,7 +936,7 @@
         "section": "תקנה 64(א), זכות קדימה בצומת",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=63"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-005",
@@ -955,7 +955,7 @@
         "section": "תקנה 64(ב): יציאה מחצרים וממקום חניה",
         "url": "https://www.gov.il/BlobFolder/policy/tamrurim_takanot_hanhayot_2018/he/2020.pdf#page=160"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-006",
@@ -974,7 +974,7 @@
         "section": "תקנה 64(ב): יציאה מחצרים וממקום חניה",
         "url": "https://www.gov.il/BlobFolder/policy/tamrurim_takanot_hanhayot_2018/he/2020.pdf#page=160"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-007",
@@ -993,7 +993,7 @@
         "section": "תקנה 64(ז), זכות קדימה במעגל תנועה",
         "url": "https://www.gov.il/he/pages/20180501_regulations_update"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-008",
@@ -1012,12 +1012,12 @@
         "section": "תמרור 303, מתן זכות קדימה",
         "url": "https://www.gov.il/BlobFolder/policy/tamrurim_takanot_hanhayot_2018/he/2020.pdf#page=155"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-009",
       "topic": "right-of-way",
-      "q": "יש תמרור מתן זכות קדימה לפני השתלבות. רכב בדרך החוצה ייאלץ לבלום אם תמשיך. מה נכון?",
+      "q": "לפני ההשתלבות יש תמרור תן זכות קדימה. נהג בכביש שאליו אתה נכנס ייאלץ לבלום אם תמשיך. מה נכון?",
       "options": [
         "להאט ולעצור אם נחוץ עד שנוצר מרווח",
         "להמשיך ולהשאיר לו אחריות לבלום",
@@ -1031,7 +1031,7 @@
         "section": "תמרורי עצור ומתן זכות קדימה",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=68"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-010",
@@ -1050,7 +1050,7 @@
         "section": "תמרורי עצור ומתן זכות קדימה",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=68"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-011",
@@ -1069,7 +1069,7 @@
         "section": "תמרורי עצור ומתן זכות קדימה",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=68"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-012",
@@ -1084,11 +1084,11 @@
       "answer": 3,
       "explain": "אור ירוק אינו היתר להיכנס לצומת שאי אפשר לפנות.",
       "source": {
-        "name": "משרד התחבורה, נוהגים אחרת נוהגים נכון",
-        "section": "כניסה לצומת פנוי",
-        "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=65"
+        "name": "עיריית תל אביב-יפו ומשטרת ישראל",
+        "section": "תקנה 65: איסור כניסה לצומת שאינו פנוי",
+        "url": "https://www.tel-aviv.gov.il/Pages/MainItemPage.aspx?ItemID=2843&ListID=81e17809-311d-4bba-9bf1-2363bb9debcd&WebID=3af57d92-807c-43c5-8d5f-6fd455eb2776"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-013",
@@ -1107,12 +1107,12 @@
         "section": "הוראות שוטר ומכוון תנועה",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=75"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-014",
       "topic": "right-of-way",
-      "q": "הרמזור מהבהב בצהוב ובצומת יש הולך רגל שחוצה. כיצד מתקרבים?",
+      "q": "הרמזור מהבהב בצהוב, והולך רגל כבר חוצה במעבר חצייה בכניסה לצומת. כיצד מתקרבים?",
       "options": [
         "נוסעים כאילו מוצג ירוק קבוע",
         "עוצרים רק אם מגיעה גם מכונית",
@@ -1120,13 +1120,13 @@
         "נכנסים ונעצרים במעבר עצמו"
       ],
       "answer": 2,
-      "explain": "צהוב מהבהב מחייב זהירות ומתן אפשרות להשלים את החצייה.",
+      "explain": "בצהוב מהבהב מאטים, ובמידת הצורך עוצרים כדי שהולך הרגל ישלים את החצייה בבטחה.",
       "source": {
         "name": "משרד התחבורה, נוהגים אחרת נוהגים נכון",
         "section": "הוראות רמזור בצומת",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=73"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-015",
@@ -1145,7 +1145,7 @@
         "section": "תמרור 704, אור אדום וצהוב יחד",
         "url": "https://www.gov.il/BlobFolder/policy/2020_tamrur_0/he/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA%20%D7%95%D7%94%D7%A0%D7%97%D7%99%D7%95%D7%AA%20%D7%9C%D7%94%D7%A6%D7%91%D7%AA%20%D7%AA%D7%9E%D7%A8%D7%95%D7%A8%D7%99%D7%9D%202024.pdf#page=337"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-016",
@@ -1164,12 +1164,12 @@
         "section": "הוראות רמזור בצומת",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=73"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-017",
       "topic": "right-of-way",
-      "q": "אור צהוב קבוע נדלק כשאפשר לעצור לפנים בצורה בטוחה. מה נכון?",
+      "q": "אור צהוב קבוע נדלק, ואפשר עדיין לעצור בבטחה לפני קו העצירה. מה נכון?",
       "options": [
         "לעצור בבטחה לפני קו העצירה",
         "להמשיך כי האדום עוד לא נדלק",
@@ -1183,7 +1183,7 @@
         "section": "הוראות רמזור בצומת",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=73"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-018",
@@ -1202,7 +1202,7 @@
         "section": "תקנה 64(א), זכות קדימה בצומת",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=63"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-019",
@@ -1221,7 +1221,7 @@
         "section": "תמרורי עצור ומתן זכות קדימה",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=68"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-020",
@@ -1240,7 +1240,7 @@
         "section": "תמרורי עצור ומתן זכות קדימה",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=68"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-021",
@@ -1259,12 +1259,12 @@
         "section": "תמרורי עצור ומתן זכות קדימה",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=68"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-022",
       "topic": "right-of-way",
-      "q": "אתה פונה שמאלה בצומת לא מתומרר. רכב אחד מגיע מימינך ורכב נוסף ממול. מי רלוונטי לזכות הקדימה שלך?",
+      "q": "אתה פונה שמאלה בצומת לא מתומרר. רכב אחד מגיע מימינך ורכב נוסף ממול. למי צריך לתת זכות קדימה?",
       "options": [
         "רק הרכב מימין",
         "רק הרכב ממול",
@@ -1278,7 +1278,7 @@
         "section": "תקנה 64(א), זכות קדימה בצומת",
         "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=63"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "il-b-023",
