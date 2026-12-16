@@ -1,0 +1,22 @@
+.mq { color: #5b3416; margin: 12px 0 22px; }
+.mq-nav { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 10px; }
+.mq .nb { border: 2px solid #e8d3bd; background: #fff; border-radius: 12px; padding: 7px 12px; font-weight: 800; cursor: pointer; color: #5b3416; }
+.mq .nb.on { background: #f28c28; color: #fff; border-color: #f28c28; }
+.mq-ttl { font-weight: 900; font-size: 1.15rem; margin-bottom: 8px; }
+.mq-stage { position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 22px; overflow: hidden; background: #fdeedd; box-shadow: 0 12px 34px rgba(91, 52, 22, .18); }
+.mq-stage canvas { width: 100% !important; height: 100% !important; display: block; }
+.mq-ov { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.mq-q { font-size: 1.1rem; font-weight: 800; margin: 14px 0 8px; }
+.mq-opts { display: flex; gap: 10px; flex-wrap: wrap; }
+.mq .opt { flex: 1; min-width: 110px; min-height: 72px; border: 3px solid #e8d3bd; background: #fff; border-radius: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #2b2040; transition: transform .12s, box-shadow .12s; }
+.mq .opt:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(91, 52, 22, .15); }
+.mq .opt.ok { border-color: #11806b; background: #e3f5f0; } .mq .opt.bad { border-color: #d9452b; background: #fde7e2; }
+.mq .sw { display: inline-block; width: 40px; height: 40px; border-radius: 10px; box-shadow: inset 0 -4px 0 #0002; }
+.mq-bar { display: flex; gap: 10px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+.mq-b { border: 0; border-radius: 12px; padding: 11px 18px; font-size: 1rem; font-weight: 800; cursor: pointer; background: #f28c28; color: #fff; }
+.mq-b.dark { background: #5b3416; }
+.mq-msg { flex: 1; min-width: 200px; }
+
+/* Accessibility (16.12.2026 audit): visible keyboard focus, and calm motion for people who ask for it. */
+.mq :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .mq *, .mq *::before, .mq *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }

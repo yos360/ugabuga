@@ -4,10 +4,10 @@ import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import { isLocalHost } from '../../utils/liveActivity'
-import { buildTest, scoreTest, iqTitle, randomNick, nickText, clock, TEST_SECONDS, KIND_NAMES, DOMAIN_NAMES, newSeed } from '../../utils/iqTest'
+import { nextQuestion, replayTest, N_QUESTIONS, scoreTest, iqTitle, randomNick, nickText, clock, TEST_SECONDS, KIND_NAMES, DOMAIN_NAMES, newSeed } from '../../utils/iqTest'
 import { payVisitor } from '../../utils/payVisitor'
 
-// The hard IQ test (/iq-test): 25 generated questions (was 30), 17 minutes, a score of 60–160 and a leaderboard
+// The hard IQ test (/iq-test): 25 adaptive questions (since 16.12.2026, like Thinkabara; was 30 fixed), 17 minutes, a score of 60–160 and a leaderboard
 // (owner's request, 1.12.2026: very hard, with scores, so people want to beat whoever came before them).
 // Nicknames on the board are drawn, never typed. A local build never writes to the live database.
 const DB = import.meta.env?.VITE_PARTY_DB_URL || 'https://efhgyispuwxcplvzipcy.supabase.co'
@@ -56,7 +56,7 @@ const bits = (value, side) => Array.from({ length: side * side }, (_, i) => (val
 const Missing = ({ px = 76 }) => <span className="flex items-center justify-center rounded-xl border-2 border-dashed border-slate-500 bg-amber-50 text-4xl font-black text-slate-700" style={{ width: px, height: px }}>?</span>
 const Box = ({ children }) => <span className="flex min-w-12 items-center justify-center rounded-xl border-2 border-slate-800 bg-white px-3 py-2 text-2xl font-black text-slate-900">{children}</span>
 
-function Stem({ q }) {
+export function Stem({ q }) {
   const d = q.data
   if (q.kind === 'series') return <p dir="ltr" className="flex flex-wrap justify-center gap-2">{d.terms.map((t, i) => <Box key={i}>{t}</Box>)}<Box>?</Box></p>
   if (q.kind === 'letters') return <p className="flex flex-wrap justify-center gap-2">{d.terms.map((t, i) => <Box key={i}>{t}</Box>)}<Box>?</Box></p>
@@ -76,7 +76,7 @@ function Stem({ q }) {
     <p className="rounded-xl bg-amber-100 px-3 py-1">{d.ask} {d.arrow ? '→' : '='} ?</p>
   </div>
 }
-function Option({ q, value }) {
+export function Option({ q, value }) {
   if (q.kind === 'matrix') return <Shape cell={value} px={70} />
   if (q.kind === 'grid') return <Board cells={bits(value, q.data.side)} side={q.data.side} px={70} />
   if (q.kind === 'rotation' || q.kind === 'shapeseq') return <Board cells={value} side={q.data.side} px={78} />
@@ -150,8 +150,8 @@ function saveCertificate(result, name) {
 }
 
 const FAQ = [
-  { q: 'כמה שאלות יש במבחן וכמה זמן הוא נמשך?', a: '25 שאלות ב־17 דקות. עשר הראשונות קלות, עשר האמצעיות בינוניות ועשר האחרונות קשות מאוד: סדרות מספרים, מטריצות צורות, לוגיקה של לוחות, סיבוב צורות בדמיון, הסקה, פעולות סודיות וסדרות אותיות.' },
-  { q: 'איך מחושב הציון?', a: 'שאלה קשה שווה יותר משאלה קלה. הציון נע בין 60 ל־160: מי שלא ענה נכון על אף שאלה מקבל 60, ומי שפתר את כל 30 השאלות מקבל 160. בשוויון ציונים מנצח מי שסיים מהר יותר.' },
+  { q: 'כמה שאלות יש במבחן וכמה זמן הוא נמשך?', a: '25 שאלות ב־17 דקות. המבחן מתאים את עצמו אליכם: כשעונים נכון השאלה הבאה קשה יותר, וכשטועים היא קלה יותר. יש בו סדרות מספרים, מטריצות צורות, לוגיקה של לוחות, סיבוב צורות בדמיון, הסקה, פעולות סודיות וסדרות אותיות.' },
+  { q: 'איך מחושב הציון?', a: 'הציון מחושב כמו במבחנים מותאמים: לא רק כמה תשובות נכונות, אלא גם כמה קשות היו השאלות שפתרתם. הציון נע בין 60 ל־160. בשוויון ציונים מנצח מי שסיים מהר יותר.' },
   { q: 'כמה זה עולה?', a: 'המבחן עצמו בחינם, וגם טווח הציון, פרופיל היכולות וההסברים לכל שאלה. הציון המדויק, התעודה האישית והכניסה ללוח השיאים עולים 9.99 ₪ בתשלום חד־פעמי ומאובטח, בלי מנוי.' },
   { q: 'האם זה מבחן IQ רשמי?', a: 'לא. זה מבחן חשיבה בסגנון מבחני IQ, להנאה ולאתגר. הציון אינו אבחון מקצועי ואינו מחליף מבחן שמעביר פסיכולוג. מבחן IQ רשמי נעשה רק אצל איש מקצוע.' },
   { q: 'איך נכנסים ללוח השיאים?', a: 'בסוף המבחן מקבלים כינוי מוגרל (למשל "ינשוף חכם 42") ולוחצים על "הכניסו אותי ללוח". לא מקלידים שם ולא נשמר שום פרט אישי. יש לוח יומי, לוח שבועי ולוח של כל הזמנים.' },
@@ -188,7 +188,7 @@ export default function IqTest() {
     try { last = JSON.parse(localStorage.getItem(LAST_KEY) || 'null') } catch { /* none */ }
     fetch(`/api/pay?o=${o}`).then(r => r.json()).then(j => {
       if (!j?.ok || j.pack !== 'iq' || j.status !== 'paid' || !last?.seed) return
-      const qs = buildTest(last.seed)
+      const qs = replayTest(last.seed, last.answers)
       setSeed(last.seed); setRanked(true); setQuestions(qs); setAnswers(last.answers); setResult(last.result); setPhase('done'); setPaid(true)
     }).catch(() => {})
   }, [])
@@ -200,7 +200,11 @@ export default function IqTest() {
 
   const finish = given => {
     const seconds = Math.max(1, Math.min(TEST_SECONDS, Math.round((Date.now() - started.current) / 1000)))
-    const r = { ...scoreTest(questions, given), seconds }
+    // Time up before the end: the questions not reached count as wrong (the paper is rebuilt to its full 25).
+    given = [...given, ...Array(Math.max(0, N_QUESTIONS - given.length)).fill(null)].slice(0, N_QUESTIONS)
+    const qs = replayTest(seed, given)
+    setQuestions(qs); setAnswers(given)
+    const r = { ...scoreTest(qs, given), seconds }
     setResult(r); setPhase('done'); setSaved(null); setPaid(false)
     try { localStorage.setItem(LAST_KEY, JSON.stringify({ seed, answers: given, result: r })) } catch { /* private mode */ }
     const old = readStore().best
@@ -226,15 +230,16 @@ export default function IqTest() {
   const start = fromFriend => {
     const mine = typeof fromFriend === 'string' ? fromFriend : newSeed()
     setSeed(mine); setRanked(typeof fromFriend !== 'string')
-    const qs = buildTest(mine)
-    setQuestions(qs); setAnswers(qs.map(() => null)); setAt(0); setLeft(TEST_SECONDS); setResult(null)
+    setQuestions([nextQuestion(mine, 0)]); setAnswers([]); setAt(0); setLeft(TEST_SECONDS); setResult(null)
     started.current = Date.now(); setPhase('run')
     top.current?.scrollIntoView({ block: 'start' })
   }
+  // Adaptive (owner 16.12.2026, like Thinkabara): the next question is made from the answers so far.
   const answer = choice => {
-    const next = answers.map((a, i) => (i === at ? choice : a))
+    const next = [...answers.slice(0, at), choice]
     setAnswers(next)
-    if (at + 1 >= questions.length) finish(next); else setAt(at + 1)
+    if (at + 1 >= N_QUESTIONS) { finish(next); return }
+    setQuestions(qs => [...qs.slice(0, at + 1), nextQuestion(seed, at + 1, qs.slice(0, at + 1), next)]); setAt(at + 1)
   }
   const save = () => {
     if (!result || saved) return
@@ -256,7 +261,9 @@ export default function IqTest() {
     setPaying(false); alert('לא הצלחנו לפתוח את דף התשלום. נסו שוב בעוד רגע.')
   }
   const q = questions[at]
-  const share = result ? `https://wa.me/?text=${encodeURIComponent(`קיבלתי ${result.iq} במבחן ה־IQ הקשה של עוגה בוגה 🧠\nנראה אתכם עוקפים אותי באותו מבחן בדיוק:\nhttps://ugabuga.co.il/iq-test?c=${seed}&s=${result.iq}`)}` : ''
+  // Sharing is free for everyone (owner 16.12.2026: bring people to the test): before paying it shows the free range.
+  const shareScore = result ? (paid ? String(result.iq) : `בין ${lo(result.iq)} ל־${lo(result.iq) + 20}`) : ''
+  const share = result ? `https://wa.me/?text=${encodeURIComponent(`קיבלתי ${shareScore} במבחן ה־IQ הקשה של עוגה בוגה 🧠\nנראה אתכם עוקפים אותי באותו מבחן בדיוק:\nhttps://ugabuga.co.il/iq-test?c=${seed}${paid ? `&s=${result.iq}` : ''}`)}` : ''
 
   return <div className="mx-auto max-w-3xl px-4 py-8" dir="rtl" ref={top}>
     <SEO title="מבחן IQ חינם בעברית — מבחן איי קיו קשה עם ציון ולוח שיאים" description="מבחן IQ קשה במיוחד, בחינם ובעברית: 25 שאלות חשיבה ב־17 דקות, ציון מ־60 עד 160 ולוח שיאים יומי, שבועי וכללי. בכל ניסיון מבחן חדש. בלי הרשמה." path="/iq-test" structuredData={faqSchema(FAQ)} />
@@ -269,25 +276,30 @@ export default function IqTest() {
         {challenge && <p className="mb-4 rounded-xl border-2 border-slate-800 bg-white px-3 py-3 text-center text-lg font-black">🥊 חבר אתגר אתכם!{challenge.score ? ` הוא קיבל ${challenge.score}.` : ''} תקבלו בדיוק את אותן 30 שאלות. מצליחים לעקוף?</p>}
         <ul className="space-y-2 text-lg font-bold">
           <li>⏱️ 17 דקות לכל המבחן, השעון לא עוצר</li>
-          <li>📈 10 שאלות קלות, 10 בינוניות ו־10 שרק מעטים פותרים</li>
-          <li>🎯 ציון מ־60 עד 160, שאלה קשה שווה יותר</li>
+          <li>📈 המבחן מתאים את עצמו: עונים נכון, השאלות מתקשות</li>
+          <li>🎯 ציון מ־60 עד 160, לפי כמה קשות השאלות שפתרתם</li>
           <li>↩️ אין חזרה אחורה. אפשר לדלג, אבל דילוג הוא טעות</li>
-          <li>🏆 בסוף נכנסים ללוח השיאים עם כינוי מוגרל</li>
+          <li>🏆 עם הציון המדויק (עוגה בוגה פרו) נכנסים ללוח השיאים עם כינוי מוגרל</li>
         </ul>
         {best && <p className="mt-4 rounded-xl bg-white px-3 py-2 text-center font-black">השיא שלכם: {best.iq} · {clock(best.seconds)}. מוכנים לשבור אותו?</p>}
         <button type="button" onClick={() => start(challenge?.seed)} className="mt-5 w-full rounded-2xl border-2 border-slate-800 bg-slate-900 px-6 py-4 text-2xl font-black text-white">מתחילים את המבחן ←</button>
         <p className="mt-3 text-center text-sm text-slate-700">מבחן חשיבה להנאה ולאתגר. הציון אינו אבחון מקצועי.</p>
+      </div>
+      <div className="mx-auto mt-5 grid max-w-xl gap-3 sm:grid-cols-2">
+        <Link to="/iq-test/quest" className="rounded-2xl border-2 border-slate-800 bg-sky-100 p-3 text-center text-slate-900"><b className="block text-lg">✨ מסע ה־IQ של בוגה</b><span className="text-sm">אותן שאלות, כהרפתקה מונפשת ובלי שעון</span></Link>
+        <Link to="/iq-test/motion" className="rounded-2xl border-2 border-slate-800 bg-amber-100 p-3 text-center text-slate-900"><b className="block text-lg">🏁 מירוצי תנועה</b><span className="text-sm">מי יגיע ראשון? חידות מהירות וזמן</span></Link>
+        <Link to="/personality-test" className="rounded-2xl border-2 border-slate-800 bg-violet-100 p-3 text-center text-slate-900 sm:col-span-2"><b className="block text-lg">🧩 מבחן אישיות</b><span className="text-sm">חמש התכונות הגדולות, 50 משפטים</span></Link>
       </div>
       <Leaderboard me={me} refresh={refresh} />
     </>}
 
     {phase === 'run' && q && <div aria-live="polite">
       <div className="mb-3 flex items-center justify-between gap-3 text-lg font-black">
-        <span>שאלה {at + 1} מתוך {questions.length}</span>
+        <span>שאלה {at + 1} מתוך {N_QUESTIONS}</span>
         <span aria-label={`רמת קושי ${q.level} מתוך 5`}>{'★'.repeat(q.level)}<span className="text-slate-300">{'★'.repeat(5 - q.level)}</span></span>
         <span dir="ltr" className={`rounded-xl border-2 border-slate-800 px-3 py-1 ${left <= 60 ? 'bg-red-600 text-white' : 'bg-white text-slate-900'}`}>{clock(left)}</span>
       </div>
-      <div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-slate-900" style={{ width: `${(at / questions.length) * 100}%` }} /></div>
+      <div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-slate-900" style={{ width: `${(at / N_QUESTIONS) * 100}%` }} /></div>
       <div className="mt-4 rounded-3xl border-2 border-slate-800 bg-[var(--postit)] p-4 text-slate-900 sketch-shadow">
         <p className="mb-1 text-center text-sm font-bold text-slate-600">{KIND_NAMES[q.kind]}</p>
         <h2 className="mb-4 text-center text-xl font-black">{q.prompt}</h2>
@@ -349,7 +361,7 @@ export default function IqTest() {
           <a href="#iq-review-h" className="rounded-xl border-2 border-slate-800 bg-amber-300 px-5 py-3 text-lg font-black text-slate-900">📖 איפה טעיתי?</a>
           <button type="button" onClick={() => start()} className="rounded-xl border-2 border-slate-800 bg-white px-5 py-3 text-lg font-black">🔁 מבחן חדש</button>
           {paid && <button type="button" onClick={() => saveCertificate(result, saved?.me ? nickText(nick) : '')} className="rounded-xl border-2 border-slate-800 bg-white px-5 py-3 text-lg font-black">🏅 תעודה להורדה</button>}
-          {paid && <a href={share} target="_blank" rel="noopener noreferrer" className="rounded-xl border-2 border-slate-800 bg-green-600 px-5 py-3 text-lg font-black text-white">אתגרו חברים בוואטסאפ</a>}
+          {<a href={share} target="_blank" rel="noopener noreferrer" className="rounded-xl border-2 border-slate-800 bg-green-600 px-5 py-3 text-lg font-black text-white">אתגרו חברים בוואטסאפ</a>}
         </p>
         {paid && <PersonalityOffer />}
         <p className="mt-3 text-sm text-slate-700">מבחן חשיבה להנאה ולאתגר. הציון אינו אבחון מקצועי.</p>

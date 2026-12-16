@@ -260,19 +260,66 @@ export function buildTest(seed) {
   return slots.map(s => ({ ...MAKERS[s.kind](rng, s.level), level: s.level }))
 }
 
-// Harder questions are worth more (level + 1), so the ten easy ones are about a fifth of the points.
-// Points 0–100 → score 60–160.
+// Adaptive test (owner 16.12.2026: "like Thinkabara"). The order of question TYPES is fixed per seed (the same mix
+// as PLAN, 25 questions); the LEVEL of each question follows the running ability estimate, so a strong test-taker
+// quickly gets hard questions and a weaker one is not buried. Scoring is an item-response model (3-parameter
+// logistic, like Thinkabara's score.js): each level has a difficulty on the IQ scale and a guessing floor of
+// 1 ÷ options. Difficulties are set by design, not by a norming study, so the score is an estimate.
+export const N_QUESTIONS = 25
+const bOf = level => 46 + 19 * level // level 1 → 65 … level 5 → 141
+const SLOPE = 0.09
+const pCorrect = (theta, level, n) => { const c = 1 / n; return c + (1 - c) / (1 + Math.exp(-SLOPE * (theta - bOf(level)))) }
+export function estimate(responses, mu = 100, sd = 18) {
+  let sw = 0, sx = 0, sxx = 0
+  for (let th = 20; th <= 200; th += 0.5) {
+    let lw = -((th - mu) ** 2) / (2 * sd * sd)
+    for (const x of responses) { const p = pCorrect(th, x.level, x.n); lw += Math.log(x.ok ? p : 1 - p) }
+    const w = Math.exp(lw); sw += w; sx += w * th; sxx += w * th * th
+  }
+  const theta = sx / sw
+  return { theta, se: Math.sqrt(Math.max(0, sxx / sw - theta * theta)) }
+}
+export const levelFor = theta => Math.max(1, Math.min(5, Math.round((theta - 46) / 19)))
+const responsesOf = (questions, answers) => questions.map((q, i) => ({ level: q.level, n: q.options.length, ok: answers[i] === q.answer }))
+
+// The 25 question types for a seed: PLAN's mix, shuffled, never the same type twice in a row.
+export function kindOrder(seed) {
+  const rng = seeded(`iqkinds|${seed}`)
+  const kinds = shuffle(rng, Object.entries(PLAN).flatMap(([kind, levels]) => levels.map(() => kind)))
+  for (let i = 1; i < kinds.length; i++) {
+    if (kinds[i] !== kinds[i - 1]) continue
+    const j = kinds.findIndex((x, k) => k > i && x !== kinds[i] && x !== kinds[i - 1] && x !== kinds[i + 1])
+    if (j > 0) [kinds[i], kinds[j]] = [kinds[j], kinds[i]]
+  }
+  return kinds
+}
+// Question k, given the questions already asked and the answers to them. Deterministic: the same seed and the same
+// answers always give the same paper (the paid-score page and a friend's challenge rebuild it this way).
+export function nextQuestion(seed, k, asked = [], answers = []) {
+  const kind = kindOrder(seed)[k]
+  const theta = k ? estimate(responsesOf(asked, answers)).theta : 95
+  const level = k === 0 ? 2 : Math.max(1, Math.min(5, levelFor(theta) + (k % 4 === 3 ? 1 : 0)))
+  return { ...MAKERS[kind](seeded(`iq|${seed}|${k}`), level), level }
+}
+export function replayTest(seed, answers) {
+  const qs = []
+  for (let k = 0; k < N_QUESTIONS; k++) qs.push(nextQuestion(seed, k, qs, answers))
+  return qs
+}
+
+// Score 60–160 from the ability estimate; `points` (0–100) is what the leaderboard stores (score = 60 + points).
 export function scoreTest(questions, answers) {
-  let got = 0, all = 0, correct = 0
+  let correct = 0
   const kinds = {}, domains = {}
   questions.forEach((q, i) => {
     const ok = answers[i] === q.answer
-    all += q.level + 1; if (ok) { got += q.level + 1; correct++ }
+    if (ok) correct++
     const k = kinds[q.kind] || (kinds[q.kind] = { right: 0, total: 0 }); k.total++; if (ok) k.right++
     const d = domains[KIND_DOMAIN[q.kind]] || (domains[KIND_DOMAIN[q.kind]] = { got: 0, all: 0 }); d.all += q.level + 1; if (ok) d.got += q.level + 1
   })
-  const points = all ? Math.round(got * 100 / all) : 0
-  return { correct, total: questions.length, points, iq: 60 + points, kinds, domains }
+  const { theta, se } = estimate(responsesOf(questions, answers))
+  const iq = Math.max(60, Math.min(160, Math.round(theta)))
+  return { correct, total: questions.length, points: iq - 60, iq, se: Math.round(se), kinds, domains }
 }
 export const iqTitle = iq => (iq >= 150 ? 'אגדה' : iq >= 135 ? 'גאון' : iq >= 120 ? 'מבריק' : iq >= 105 ? 'חד כתער' : iq >= 90 ? 'בדרך הנכונה' : 'מתחמם')
 

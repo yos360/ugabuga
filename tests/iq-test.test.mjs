@@ -1,9 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { ANALOGIES, ODD_ONES } from '../src/data/iqWords.js'
-import { buildTest, scoreTest, rotate, mirror, OPERATORS, FUNCTIONS, NICK_ANIMALS, NICK_TRAITS, nickText, iqTitle } from '../src/utils/iqTest.js'
+import { buildTest, replayTest, nextQuestion, kindOrder, scoreTest, rotate, mirror, OPERATORS, FUNCTIONS, NICK_ANIMALS, NICK_TRAITS, nickText, iqTitle } from '../src/utils/iqTest.js'
 
 const key = v => JSON.stringify(v)
+// Adaptive papers for one seed: someone who gets everything right, everything wrong, and a random mix.
+const adaptivePapers = seed => {
+  let x = 7; const rnd = () => (x = (x * 1103515245 + 12345) % 2147483648) / 2147483648
+  const play = choose => { const qs = [], ans = []; for (let k = 0; k < 25; k++) { const q = nextQuestion(seed, k, qs, ans); qs.push(q); ans.push(choose(q)) } return qs }
+  return [play(q => q.answer), play(() => -1), play(q => (rnd() < 0.5 ? q.answer : -1))]
+}
 
 test('every paper: thirty questions, one right option each, no repeated options, rising difficulty', () => {
   for (let s = 0; s < 150; s++) {
@@ -27,7 +33,7 @@ test('the same seed gives the same paper, another seed a different one', () => {
 
 test('the marked answers are really right', () => {
   const GRID = [(a, b) => a ^ b, (a, b) => a & b, (a, b) => a | b, (a, b) => a & ~b]
-  for (let s = 0; s < 80; s++) for (const q of buildTest(`check-${s}`)) {
+  for (let s = 0; s < 80; s++) for (const q of [...buildTest(`check-${s}`), ...adaptivePapers(`check-${s}`).flat()]) {
     const right = q.options[q.answer]
     if (q.kind === 'grid') {
       const [r1, r2, r3] = q.data.rows
@@ -76,20 +82,32 @@ test('the hand-written word questions are well formed', () => {
   assert.equal(kinds.size, 13)
 })
 
-test('scoring: nothing right is 60, everything right is 160, harder questions weigh more', () => {
-  const qs = buildTest('score')
-  assert.equal(scoreTest(qs, qs.map(() => null)).iq, 60)
-  const full = scoreTest(qs, qs.map(q => q.answer))
-  assert.equal(full.iq, 160); assert.equal(full.correct, 25)
-  const easy = scoreTest(qs, qs.map((q, i) => (i === 0 ? q.answer : null))).points
-  const hard = scoreTest(qs, qs.map((q, i) => (i === 24 ? q.answer : null))).points
-  assert.ok(hard > easy)
+test('adaptive: questions follow the answers, every paper is valid and replays the same', () => {
+  for (let s = 0; s < 60; s++) {
+    const seed = `ad-${s}`, kinds = kindOrder(seed)
+    assert.equal(kinds.length, 25); assert.equal(new Set(kinds).size, 13)
+    const [good, bad, mixed] = adaptivePapers(seed)
+    for (const qs of [good, bad, mixed]) for (const q of qs) {
+      assert.ok(q.options.length >= 4 && q.options.length <= 7, `${q.kind} L${q.level}: ${q.options.length} options`)
+      assert.equal(new Set(q.options.map(key)).size, q.options.length, `${q.kind} L${q.level} repeats an option`)
+      assert.ok(q.answer >= 0 && q.answer < q.options.length)
+      assert.ok(typeof q.why === 'string' && q.why.length > 15 && !/undefined|NaN/.test(q.why), `${q.kind} L${q.level} has no explanation`)
+    }
+    assert.deepEqual(good.map(q => q.kind), kinds)
+    assert.ok(good.slice(-5).every(q => q.level >= 4), 'all right → hard questions at the end')
+    assert.ok(bad.slice(-5).every(q => q.level <= 2), 'all wrong → easy questions at the end')
+    assert.deepEqual(replayTest(seed, good.map(q => q.answer)), good)
+  }
+})
+
+test('scoring: all wrong is low, all right is very high, more right is never lower', () => {
+  const [good, bad] = adaptivePapers('score')
+  const top = scoreTest(good, good.map(q => q.answer)), low = scoreTest(bad, bad.map(() => -1))
+  assert.ok(top.iq >= 140, `all right gives ${top.iq}`); assert.ok(low.iq <= 75, `all wrong gives ${low.iq}`)
+  assert.equal(top.correct, 25); assert.equal(top.points, top.iq - 60)
+  const some = scoreTest(good, good.map((q, i) => (i % 2 ? q.answer : -1)))
+  assert.ok(some.iq < top.iq && some.iq > low.iq)
   assert.equal(iqTitle(160), 'אגדה')
-  // 25 questions: nine easy, eight medium, eight hard; all the easy ones alone give about 80.
-  const levels = qs.map(q => q.level)
-  assert.equal(levels.filter(l => l === 1).length, 9); assert.equal(levels.filter(l => l >= 4).length, 8)
-  const warm = scoreTest(qs, qs.map(q => (q.level === 1 ? q.answer : null))).iq
-  assert.ok(warm >= 75 && warm <= 84, `easy third gives ${warm}`)
 })
 
 test('nicknames: 24 animals and 24 traits, the same lists as the database function', async () => {
