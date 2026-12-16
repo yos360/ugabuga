@@ -5,8 +5,9 @@ import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import { isLocalHost } from '../../utils/liveActivity'
 import { buildTest, scoreTest, iqTitle, randomNick, nickText, clock, TEST_SECONDS, KIND_NAMES, DOMAIN_NAMES, newSeed } from '../../utils/iqTest'
+import { payVisitor } from '../../utils/payVisitor'
 
-// The hard IQ test (/iq-test): 30 generated questions, 20 minutes, a score of 60–160 and a leaderboard
+// The hard IQ test (/iq-test): 25 generated questions (was 30), 17 minutes, a score of 60–160 and a leaderboard
 // (owner's request, 1.12.2026: very hard, with scores, so people want to beat whoever came before them).
 // Nicknames on the board are drawn, never typed. A local build never writes to the live database.
 const DB = import.meta.env?.VITE_PARTY_DB_URL || 'https://efhgyispuwxcplvzipcy.supabase.co'
@@ -149,7 +150,7 @@ function saveCertificate(result, name) {
 }
 
 const FAQ = [
-  { q: 'כמה שאלות יש במבחן וכמה זמן הוא נמשך?', a: '30 שאלות ב־20 דקות. עשר הראשונות קלות, עשר האמצעיות בינוניות ועשר האחרונות קשות מאוד: סדרות מספרים, מטריצות צורות, לוגיקה של לוחות, סיבוב צורות בדמיון, הסקה, פעולות סודיות וסדרות אותיות.' },
+  { q: 'כמה שאלות יש במבחן וכמה זמן הוא נמשך?', a: '25 שאלות ב־17 דקות. עשר הראשונות קלות, עשר האמצעיות בינוניות ועשר האחרונות קשות מאוד: סדרות מספרים, מטריצות צורות, לוגיקה של לוחות, סיבוב צורות בדמיון, הסקה, פעולות סודיות וסדרות אותיות.' },
   { q: 'איך מחושב הציון?', a: 'שאלה קשה שווה יותר משאלה קלה. הציון נע בין 60 ל־160: מי שלא ענה נכון על אף שאלה מקבל 60, ומי שפתר את כל 30 השאלות מקבל 160. בשוויון ציונים מנצח מי שסיים מהר יותר.' },
   { q: 'כמה זה עולה?', a: 'המבחן עצמו בחינם, וגם טווח הציון, פרופיל היכולות וההסברים לכל שאלה. הציון המדויק, התעודה האישית והכניסה ללוח השיאים עולים 9.99 ₪ בתשלום חד־פעמי ומאובטח, בלי מנוי.' },
   { q: 'האם זה מבחן IQ רשמי?', a: 'לא. זה מבחן חשיבה בסגנון מבחני IQ, להנאה ולאתגר. הציון אינו אבחון מקצועי ואינו מחליף מבחן שמעביר פסיכולוג. מבחן IQ רשמי נעשה רק אצל איש מקצוע.' },
@@ -249,7 +250,7 @@ export default function IqTest() {
     setPaying(true)
     try { window.gtag?.('event', 'iq_buy_click') } catch { /* ignore */ }
     try {
-      const j = await (await fetch('/api/pay', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pack: 'iq', meta: JSON.stringify({ iq: result.iq, seed }) }) })).json()
+      const j = await (await fetch('/api/pay', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ vid: payVisitor(), pack: 'iq', meta: JSON.stringify({ iq: result.iq, seed }) }) })).json()
       if (j?.url) { location.href = j.url; return }
     } catch { /* below */ }
     setPaying(false); alert('לא הצלחנו לפתוח את דף התשלום. נסו שוב בעוד רגע.')
@@ -258,16 +259,16 @@ export default function IqTest() {
   const share = result ? `https://wa.me/?text=${encodeURIComponent(`קיבלתי ${result.iq} במבחן ה־IQ הקשה של עוגה בוגה 🧠\nנראה אתכם עוקפים אותי באותו מבחן בדיוק:\nhttps://ugabuga.co.il/iq-test?c=${seed}&s=${result.iq}`)}` : ''
 
   return <div className="mx-auto max-w-3xl px-4 py-8" dir="rtl" ref={top}>
-    <SEO title="מבחן IQ חינם בעברית — מבחן איי קיו קשה עם ציון ולוח שיאים" description="מבחן IQ קשה במיוחד, בחינם ובעברית: 30 שאלות חשיבה ב־20 דקות, ציון מ־60 עד 160 ולוח שיאים יומי, שבועי וכללי. בכל ניסיון מבחן חדש. בלי הרשמה." path="/iq-test" structuredData={faqSchema(FAQ)} />
+    <SEO title="מבחן IQ חינם בעברית — מבחן איי קיו קשה עם ציון ולוח שיאים" description="מבחן IQ קשה במיוחד, בחינם ובעברית: 25 שאלות חשיבה ב־17 דקות, ציון מ־60 עד 160 ולוח שיאים יומי, שבועי וכללי. בכל ניסיון מבחן חדש. בלי הרשמה." path="/iq-test" structuredData={faqSchema(FAQ)} />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'משחקי חשיבה', href: '/online-games' }, { label: 'מבחן IQ' }]} />
 
     {phase === 'intro' && <>
       <h1 className="mb-2 text-center text-4xl font-black">🧠 מבחן IQ קשה במיוחד</h1>
-      <p className="mb-6 text-center text-lg text-[var(--muted-foreground)]">30 שאלות. 20 דקות. רוב האנשים לא עוברים את 110. ואתם?</p>
+      <p className="mb-6 text-center text-lg text-[var(--muted-foreground)]">25 שאלות. 17 דקות. רוב האנשים לא עוברים את 110. ואתם?</p>
       <div className="mx-auto max-w-xl rounded-3xl border-2 border-slate-800 bg-[var(--postit)] p-5 text-slate-900 sketch-shadow">
         {challenge && <p className="mb-4 rounded-xl border-2 border-slate-800 bg-white px-3 py-3 text-center text-lg font-black">🥊 חבר אתגר אתכם!{challenge.score ? ` הוא קיבל ${challenge.score}.` : ''} תקבלו בדיוק את אותן 30 שאלות. מצליחים לעקוף?</p>}
         <ul className="space-y-2 text-lg font-bold">
-          <li>⏱️ 20 דקות לכל המבחן, השעון לא עוצר</li>
+          <li>⏱️ 17 דקות לכל המבחן, השעון לא עוצר</li>
           <li>📈 10 שאלות קלות, 10 בינוניות ו־10 שרק מעטים פותרים</li>
           <li>🎯 ציון מ־60 עד 160, שאלה קשה שווה יותר</li>
           <li>↩️ אין חזרה אחורה. אפשר לדלג, אבל דילוג הוא טעות</li>
@@ -360,7 +361,7 @@ export default function IqTest() {
     {phase !== 'run' && <>
       <p className="mt-8 text-center"><Link to="/online-games/buga-iq" className="underline">בוגה IQ: 500 אתגרי מוח</Link> · <Link to="/tools/riddles" className="underline">חידות</Link></p>
       <div className="mt-10"><SeoBody paragraphs={[
-        'מבחן ה־IQ של עוגה בוגה הוא מבחן חשיבה קשה בעברית, בחינם ובלי הרשמה. יש בו 30 שאלות מ־13 סוגים בארבעה תחומים: חשיבה כמותית (סדרות, טבלאות מספרים, פעולות סודיות), תפיסה חזותית (מטריצות צורות כמו במבחני רייבן, סיבוב צורות, סדרות לוחות), היגיון וסדר, וחשיבה מילולית (יחסי מילים ויוצא דופן). בסוף מקבלים בחינם טווח ציון, פרופיל יכולות בארבעת התחומים והסבר לכל שאלה. הציון המדויק, התעודה והכניסה ללוח השיאים הם חלק מעוגה בוגה פרו, ב־9.99 ₪ בתשלום חד־פעמי.',
+        'מבחן ה־IQ של עוגה בוגה הוא מבחן חשיבה קשה בעברית, בחינם ובלי הרשמה. יש בו 25 שאלות מ־13 סוגים בארבעה תחומים: חשיבה כמותית (סדרות, טבלאות מספרים, פעולות סודיות), תפיסה חזותית (מטריצות צורות כמו במבחני רייבן, סיבוב צורות, סדרות לוחות), היגיון וסדר, וחשיבה מילולית (יחסי מילים ויוצא דופן). בסוף מקבלים בחינם טווח ציון, פרופיל יכולות בארבעת התחומים והסבר לכל שאלה. הציון המדויק, התעודה והכניסה ללוח השיאים הם חלק מעוגה בוגה פרו, ב־9.99 ₪ בתשלום חד־פעמי.',
         'בכל ניסיון המבחן נבנה מחדש, כך שאי אפשר ללמוד את התשובות בעל פה. השאלות הראשונות קלות יחסית, והאחרונות קשות גם למבוגרים. הציון נע בין 60 ל־160, ובלוח השיאים רואים מי הגיע הכי גבוה היום, השבוע ובכל הזמנים.',
         'חשוב לדעת: זה מבחן להנאה ולאתגר. הוא לא מחליף מבחן IQ רשמי שמעביר פסיכולוג, והציון אינו אבחון.',
       ]} faq={FAQ} /></div>

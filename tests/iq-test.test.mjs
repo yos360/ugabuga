@@ -8,7 +8,7 @@ const key = v => JSON.stringify(v)
 test('every paper: thirty questions, one right option each, no repeated options, rising difficulty', () => {
   for (let s = 0; s < 150; s++) {
     const qs = buildTest(`seed-${s}`)
-    assert.equal(qs.length, 30)
+    assert.equal(qs.length, 25)
     assert.deepEqual(qs.map(q => q.level), [...qs.map(q => q.level)].sort((a, b) => a - b))
     assert.ok(qs.filter((q, i) => i && q.kind === qs[i - 1].kind).length <= 3, 'the same kind too often in a row')
     for (const q of qs) {
@@ -80,16 +80,16 @@ test('scoring: nothing right is 60, everything right is 160, harder questions we
   const qs = buildTest('score')
   assert.equal(scoreTest(qs, qs.map(() => null)).iq, 60)
   const full = scoreTest(qs, qs.map(q => q.answer))
-  assert.equal(full.iq, 160); assert.equal(full.correct, 30)
+  assert.equal(full.iq, 160); assert.equal(full.correct, 25)
   const easy = scoreTest(qs, qs.map((q, i) => (i === 0 ? q.answer : null))).points
-  const hard = scoreTest(qs, qs.map((q, i) => (i === 29 ? q.answer : null))).points
+  const hard = scoreTest(qs, qs.map((q, i) => (i === 24 ? q.answer : null))).points
   assert.ok(hard > easy)
   assert.equal(iqTitle(160), 'אגדה')
-  // Ten easy, ten medium, ten hard; all the easy ones alone give about 78.
+  // 25 questions: nine easy, eight medium, eight hard; all the easy ones alone give about 80.
   const levels = qs.map(q => q.level)
-  assert.equal(levels.filter(l => l === 1).length, 10); assert.equal(levels.filter(l => l >= 4).length, 10)
+  assert.equal(levels.filter(l => l === 1).length, 9); assert.equal(levels.filter(l => l >= 4).length, 8)
   const warm = scoreTest(qs, qs.map(q => (q.level === 1 ? q.answer : null))).iq
-  assert.ok(warm >= 75 && warm <= 82, `easy third gives ${warm}`)
+  assert.ok(warm >= 75 && warm <= 84, `easy third gives ${warm}`)
 })
 
 test('nicknames: 24 animals and 24 traits, the same lists as the database function', async () => {

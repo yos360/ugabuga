@@ -15,8 +15,11 @@ export default function IqNudge() {
   const [printed, setPrinted] = useState(false)
   useEffect(() => {
     if (snoozed()) return
-    const t = setTimeout(() => setOpen(true), 20000)
-    const afterPrint = () => { if (snoozed()) return; clearTimeout(t); setPrinted(true); setOpen(true) }
+    // After printing, the "already printing?" card leads with the IQ test (owner 16.12.2026: the two cards overlapped),
+    // so the corner card only shows here when that card is not on screen.
+    const busy = () => !!document.querySelector('.buga-suggest')
+    const t = setTimeout(() => { if (!busy()) setOpen(true) }, 20000)
+    const afterPrint = () => { if (snoozed()) return; clearTimeout(t); setTimeout(() => { if (!busy()) { setPrinted(true); setOpen(true) } }, 1500) }
     window.addEventListener('afterprint', afterPrint)
     return () => { clearTimeout(t); window.removeEventListener('afterprint', afterPrint) }
   }, [])

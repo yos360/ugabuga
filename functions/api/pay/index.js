@@ -18,7 +18,9 @@ export async function onRequestPost({ request, env }) {
   const v = await hash(`ug|${request.headers.get('cf-connecting-ip') || ''}`)
   const many = await env.DB.prepare('SELECT COUNT(*) n FROM ug_orders WHERE v = ? AND ts > ?').bind(v, now - 3600).first()
   if ((many?.n || 0) >= 12) return Response.json({ ok: false, error: 'slow' }, { status: 429 })
-  await env.DB.prepare('INSERT INTO ug_orders (token, ts, pack, sum, meta, v, country) VALUES (?, ?, ?, ?, ?, ?, ?)').bind(t, now, b.pack, p.sum, meta, v, request.cf?.country || '').run()
+  // tv = the visitor code the owner report shows (first 6 of the browser's daily id), so a payment has a visitor name.
+  const tv = /^[0-9a-f]{6}$/.test(String(b.vid || '')) ? b.vid : ''
+  await env.DB.prepare('INSERT INTO ug_orders (token, ts, pack, sum, meta, v, country, tv) VALUES (?, ?, ?, ?, ?, ?, ?, ?)').bind(t, now, b.pack, p.sum, meta, v, request.cf?.country || '', tv).run()
   return Response.json({ ok: true, order: t, url: `${new URL(request.url).origin}/api/pay/go?o=${t}` })
 }
 export function payUrl(origin, t, p) {

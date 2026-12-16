@@ -4,6 +4,7 @@ import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import { ITEMS, SCALE, TRAITS, TRAIT, score, level, style, FREE, FULL } from './personalityData'
+import { payVisitor } from '../../utils/payVisitor'
 
 // Hebrew Big Five personality test (owner 16.12.2026). The five scores, the style and one line per trait are free;
 // the full report is UGABUGA Pro, ₪9.99 (pack "ocean"). Answers never leave the browser unless the visitor buys.
@@ -68,7 +69,7 @@ export default function PersonalityTest() {
   const buy = async () => {
     setBusy(true); setMsg('')
     try {
-      const j = await (await fetch('/api/pay', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pack: 'ocean', meta: JSON.stringify({ s: sc }) }) })).json()
+      const j = await (await fetch('/api/pay', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ vid: payVisitor(), pack: 'ocean', meta: JSON.stringify({ s: sc }) }) })).json()
       if (j?.url) { location.href = j.url; return }
       setMsg('משהו השתבש. נסו שוב בעוד רגע.')
     } catch { setMsg('בעיית רשת. נסו שוב.') }

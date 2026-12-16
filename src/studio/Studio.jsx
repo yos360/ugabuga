@@ -11,6 +11,7 @@ import { effectiveDpi, dpiLevel, freeSpot } from './geometry'
 import Inspector, { Slider, EMOJI } from './Inspector'
 import { exportPdf, exportZip, exportImage, printDpi } from './exportStudio'
 import { downloadBlob, canShareFiles, shareBlob } from '../office/image/imageIO'
+import { payVisitor } from '../utils/payVisitor'
 
 // sample photos in /public/studio-demo (generated for us), per event: how many
 const DEMO = { wedding: 8, 'bar-mitzvah': 8, 'bat-mitzvah': 6, birthday: 5 }
@@ -311,7 +312,7 @@ export default function Studio({ product = 'album', event = 'wedding', collage =
     setPaying(true)
     try { localStorage.setItem('ug-collage-kind', location.pathname) } catch { /* ignore */ }
     try {
-      const j = await (await fetch('/api/pay', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pack: 'collage', meta: String(collage || '').slice(0, 40) }) })).json()
+      const j = await (await fetch('/api/pay', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ vid: payVisitor(), pack: 'collage', meta: String(collage || '').slice(0, 40) }) })).json()
       if (j?.url) { location.href = j.url; return }
     } catch { /* below */ }
     setPaying(false); setExportMsg('לא הצלחנו לפתוח את דף התשלום. נסו שוב בעוד רגע.')
