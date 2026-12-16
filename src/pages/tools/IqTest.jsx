@@ -56,7 +56,7 @@ const bits = (value, side) => Array.from({ length: side * side }, (_, i) => (val
 const Missing = ({ px = 76 }) => <span className="flex items-center justify-center rounded-xl border-2 border-dashed border-slate-500 bg-amber-50 text-4xl font-black text-slate-700" style={{ width: px, height: px }}>?</span>
 const Box = ({ children }) => <span className="flex min-w-12 items-center justify-center rounded-xl border-2 border-slate-800 bg-white px-3 py-2 text-2xl font-black text-slate-900">{children}</span>
 
-function Stem({ q }) {
+export function Stem({ q }) {
   const d = q.data
   if (q.kind === 'series') return <p dir="ltr" className="flex flex-wrap justify-center gap-2">{d.terms.map((t, i) => <Box key={i}>{t}</Box>)}<Box>?</Box></p>
   if (q.kind === 'letters') return <p className="flex flex-wrap justify-center gap-2">{d.terms.map((t, i) => <Box key={i}>{t}</Box>)}<Box>?</Box></p>
@@ -76,7 +76,7 @@ function Stem({ q }) {
     <p className="rounded-xl bg-amber-100 px-3 py-1">{d.ask} {d.arrow ? '→' : '='} ?</p>
   </div>
 }
-function Option({ q, value }) {
+export function Option({ q, value }) {
   if (q.kind === 'matrix') return <Shape cell={value} px={70} />
   if (q.kind === 'grid') return <Board cells={bits(value, q.data.side)} side={q.data.side} px={70} />
   if (q.kind === 'rotation' || q.kind === 'shapeseq') return <Board cells={value} side={q.data.side} px={78} />
@@ -150,7 +150,7 @@ function saveCertificate(result, name) {
 }
 
 const FAQ = [
-  { q: 'כמה שאלות יש במבחן וכמה זמן הוא נמשך?', a: '25 שאלות ב־17 דקות. עשר הראשונות קלות, עשר האמצעיות בינוניות ועשר האחרונות קשות מאוד: סדרות מספרים, מטריצות צורות, לוגיקה של לוחות, סיבוב צורות בדמיון, הסקה, פעולות סודיות וסדרות אותיות.' },
+  { q: 'כמה שאלות יש במבחן וכמה זמן הוא נמשך?', a: '25 שאלות ב־17 דקות. תשע הראשונות קלות, שמונה האמצעיות בינוניות ושמונה האחרונות קשות מאוד: סדרות מספרים, מטריצות צורות, לוגיקה של לוחות, סיבוב צורות בדמיון, הסקה, פעולות סודיות וסדרות אותיות.' },
   { q: 'איך מחושב הציון?', a: 'שאלה קשה שווה יותר משאלה קלה. הציון נע בין 60 ל־160: מי שלא ענה נכון על אף שאלה מקבל 60, ומי שפתר את כל 30 השאלות מקבל 160. בשוויון ציונים מנצח מי שסיים מהר יותר.' },
   { q: 'כמה זה עולה?', a: 'המבחן עצמו בחינם, וגם טווח הציון, פרופיל היכולות וההסברים לכל שאלה. הציון המדויק, התעודה האישית והכניסה ללוח השיאים עולים 9.99 ₪ בתשלום חד־פעמי ומאובטח, בלי מנוי.' },
   { q: 'האם זה מבחן IQ רשמי?', a: 'לא. זה מבחן חשיבה בסגנון מבחני IQ, להנאה ולאתגר. הציון אינו אבחון מקצועי ואינו מחליף מבחן שמעביר פסיכולוג. מבחן IQ רשמי נעשה רק אצל איש מקצוע.' },
@@ -269,14 +269,19 @@ export default function IqTest() {
         {challenge && <p className="mb-4 rounded-xl border-2 border-slate-800 bg-white px-3 py-3 text-center text-lg font-black">🥊 חבר אתגר אתכם!{challenge.score ? ` הוא קיבל ${challenge.score}.` : ''} תקבלו בדיוק את אותן 30 שאלות. מצליחים לעקוף?</p>}
         <ul className="space-y-2 text-lg font-bold">
           <li>⏱️ 17 דקות לכל המבחן, השעון לא עוצר</li>
-          <li>📈 10 שאלות קלות, 10 בינוניות ו־10 שרק מעטים פותרים</li>
+          <li>📈 9 שאלות קלות, 8 בינוניות ו־8 שרק מעטים פותרים</li>
           <li>🎯 ציון מ־60 עד 160, שאלה קשה שווה יותר</li>
           <li>↩️ אין חזרה אחורה. אפשר לדלג, אבל דילוג הוא טעות</li>
-          <li>🏆 בסוף נכנסים ללוח השיאים עם כינוי מוגרל</li>
+          <li>🏆 עם הציון המדויק (עוגה בוגה פרו) נכנסים ללוח השיאים עם כינוי מוגרל</li>
         </ul>
         {best && <p className="mt-4 rounded-xl bg-white px-3 py-2 text-center font-black">השיא שלכם: {best.iq} · {clock(best.seconds)}. מוכנים לשבור אותו?</p>}
         <button type="button" onClick={() => start(challenge?.seed)} className="mt-5 w-full rounded-2xl border-2 border-slate-800 bg-slate-900 px-6 py-4 text-2xl font-black text-white">מתחילים את המבחן ←</button>
         <p className="mt-3 text-center text-sm text-slate-700">מבחן חשיבה להנאה ולאתגר. הציון אינו אבחון מקצועי.</p>
+      </div>
+      <div className="mx-auto mt-5 grid max-w-xl gap-3 sm:grid-cols-2">
+        <Link to="/iq-test/quest" className="rounded-2xl border-2 border-slate-800 bg-sky-100 p-3 text-center text-slate-900"><b className="block text-lg">✨ מסע ה־IQ של בוגה</b><span className="text-sm">אותן שאלות, כהרפתקה מונפשת ובלי שעון</span></Link>
+        <Link to="/iq-test/motion" className="rounded-2xl border-2 border-slate-800 bg-amber-100 p-3 text-center text-slate-900"><b className="block text-lg">🏁 מירוצי תנועה</b><span className="text-sm">מי יגיע ראשון? חידות מהירות וזמן</span></Link>
+        <Link to="/personality-test" className="rounded-2xl border-2 border-slate-800 bg-violet-100 p-3 text-center text-slate-900 sm:col-span-2"><b className="block text-lg">🧩 מבחן אישיות</b><span className="text-sm">חמש התכונות הגדולות, 50 משפטים</span></Link>
       </div>
       <Leaderboard me={me} refresh={refresh} />
     </>}

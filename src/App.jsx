@@ -357,6 +357,8 @@ const TutoringSkill = lazy(() => import('./pages/tutoring/TutoringSkill'))
 const EnglishGradesHub = lazy(() => import('./learn/englishGrades/EnglishGradePages').then(m => ({ default: m.EnglishGradesHub })))
 const EnglishGradePage = lazy(() => import('./learn/englishGrades/EnglishGradePages').then(m => ({ default: m.EnglishGradePage })))
 const IqTest = lazy(() => import('./pages/tools/IqTest'))
+const IqQuest = lazy(() => import('./pages/tools/iqquest/IqQuest'))
+const MotionRaces = lazy(() => import('./pages/tools/iqquest/MotionRaces'))
 const ProPage = lazy(() => import('./pages/pro/ProPage'))
 const PersonalityTest = lazy(() => import('./pages/tools/PersonalityTest'))
 const RareAnswer = lazy(() => import('./pages/games/RareAnswer'))
@@ -1707,6 +1709,8 @@ export default function App() {
               <Route path="/iq-test" element={<IqTest />} />
               <Route path="/personality-test" element={<PersonalityTest />} />
               <Route path="/pro" element={<ProPage />} />
+              <Route path="/iq-test/quest" element={<IqQuest />} />
+              <Route path="/iq-test/motion" element={<MotionRaces />} />
               <Route path="/rare-answer" element={<RareAnswer />} />
               <Route path="/tools/nikud-keyboard" element={<NikudKeyboard />} />
               <Route path="/tools/nakdan" element={<Nakdan />} />
