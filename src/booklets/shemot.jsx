@@ -71,7 +71,7 @@ const events = slug => WORKBOOK[slug].events
 const seqOrder = (slug, seed, n) => scramble(events(slug).length, seed, n * 13)
 
 function ParashotList({ n }) {
-  return <Sheet n={n} title="📜 12 הפרשות של ספר בראשית" instruction="ספר בראשית הוא הספר הראשון בחמשת חומשי התורה. קוראים את הסדר ומסמנים V ליד כל פרשה שקראנו">
+  return <Sheet n={n} title="📜 11 הפרשות של ספר שמות" instruction="ספר שמות הוא הספר השני בחמשת חומשי התורה. קוראים את הסדר ומסמנים V ליד כל פרשה שקראנו">
     <Rows count={PARASHOT.length}>
       {PARASHOT.map(([slug, name, about], i) => <Row key={slug} last={i === PARASHOT.length - 1}>
         <span style={{ flex: 'none', width: '9mm', height: '9mm', borderRadius: '50%', border: '0.5mm solid #111', display: 'grid', placeItems: 'center', fontSize: '12pt', fontWeight: 800 }}>{i + 1}</span>
