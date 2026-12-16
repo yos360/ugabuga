@@ -33,7 +33,7 @@ export async function recordVideo(canvas, draw, audio, dur, onProgress) {
 }
 
 // Mix the music with a voice track: the music dips under the voice. Both are AudioBuffers.
-export function mixVoice(music, voice, at = 0.6) {
+export function mixVoice(music, voice, at = 0.6) { // `at` matches engine VOICE_AT
   if (!voice) return music
   const out = new AudioBuffer({ length: music.length, numberOfChannels: 2, sampleRate: music.sampleRate })
   const sr = music.sampleRate, start = Math.round(at * sr), vr = voice.sampleRate / sr

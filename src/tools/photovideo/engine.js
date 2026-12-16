@@ -186,9 +186,52 @@ export function drawFrame(g, t, design, photos, timing, opts = {}) {
       g.strokeText(design.title, W / 2, y); g.fillStyle = P[3] === '#ffffff' ? '#222' : (P[3] || '#222'); g.fillText(design.title, W / 2, y)
     } else paperWord(g, design.title, W / 2, y, size, P, opts.rtl)
   }
+  // captions of the narration (voice starts at VOICE_AT seconds): one line at a time, at the bottom
+  const cap = (design.captions || []).find(c => t - VOICE_AT >= c.t0 && t - VOICE_AT <= c.t1 + 0.25)
+  if (cap?.text) caption(g, cap.text, opts.rtl)
   // closing fade on the last half second
   if (timing.dur && t > timing.dur - 0.6) { g.globalAlpha = clamp((t - (timing.dur - 0.6)) / 0.6, 0, 1); g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.globalAlpha = 1 }
   if (opts.watermark) watermark(g, opts.watermark)
+}
+
+export const VOICE_AT = 0.6
+// A caption box near the bottom: wrapped to two lines at most, white on a soft dark box.
+function caption(g, text, rtl) {
+  g.save(); g.direction = rtl ? 'rtl' : 'ltr'; g.textAlign = 'center'; g.textBaseline = 'middle'
+  const size = 58; g.font = `800 ${size}px "Heebo", "Arial", sans-serif`
+  const words = text.split(/\s+/), lines = ['']
+  for (const w of words) { const tryL = lines[lines.length - 1] ? lines[lines.length - 1] + ' ' + w : w; if (g.measureText(tryL).width > W * 0.84 && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = tryL }
+  const show = lines.slice(-2), lh = size * 1.25, boxW = Math.min(W * 0.92, Math.max(...show.map(l => g.measureText(l).width)) + 60), boxH = show.length * lh + 36, y0 = H * 0.86 - boxH / 2
+  g.fillStyle = 'rgba(15,15,25,.62)'; rr(g, (W - boxW) / 2, y0, boxW, boxH, 28); g.fill()
+  g.fillStyle = '#fff'; show.forEach((l, i) => g.fillText(l, W / 2, y0 + 18 + lh * (i + 0.5)))
+  g.restore()
+}
+
+// Captions for typed narration: the text split into sentences, timed by length over the voice's duration.
+export function captionsFromText(text, dur) {
+  const parts = text.split(/(?<=[.!?…])\s+|\n+/).map(x => x.trim()).filter(Boolean)
+  const total = parts.reduce((n, p) => n + p.length, 0) || 1; let t = 0
+  return parts.map(p => { const d = dur * p.length / total, c = { t0: t, t1: t + d, text: p }; t += d; return c })
+}
+
+// Live captions while recording, with the browser's own speech recognition (Chrome; free, no service of ours).
+// Returns { stop() → captions } or null when the browser has none.
+export function startCaptions(lang) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition
+  if (!SR) return null
+  const r = new SR(), t0 = performance.now(), caps = [], open = {}
+  r.lang = lang; r.continuous = true; r.interimResults = true
+  r.onresult = e => {
+    const now = (performance.now() - t0) / 1000
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      if (open[i] == null) open[i] = Math.max(0, now - 0.8)
+      if (e.results[i].isFinal) { const text = e.results[i][0].transcript.trim(); if (text) caps.push({ t0: open[i], t1: now, text }); open[i] = undefined; delete open[i] }
+    }
+  }
+  let alive = true
+  r.onend = () => { if (alive) try { r.start() } catch { /* already running */ } }
+  try { r.start() } catch { return null }
+  return { stop: () => new Promise(res => { alive = false; r.onend = () => res(caps); try { r.stop() } catch { res(caps) } setTimeout(() => res(caps), 1500) }) }
 }
 
 function watermark(g, text) {

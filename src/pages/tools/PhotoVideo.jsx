@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
-import { W, H, BACKGROUNDS, SHAPES, DECOR, PALETTES, EMOJI, drawFrame, loadPhoto, hitTest } from '../../tools/photovideo/engine'
+import { W, H, BACKGROUNDS, SHAPES, DECOR, PALETTES, EMOJI, drawFrame, loadPhoto, hitTest, startCaptions, captionsFromText } from '../../tools/photovideo/engine'
 import { TRACKS, trackById, renderTrack } from '../../tools/photovideo/music'
 import { saveProject, loadProject, recordVideo, mixVoice } from '../../tools/photovideo/store'
 import { VOICES } from '../../tools/photovideo/voices'
@@ -46,7 +46,8 @@ export default function PhotoVideo() {
 
   const shown = photos.length ? photos : demo
   const beat = 60 / trackById(music).bpm, slide = beat * beats
-  const dur = Math.max(6, shown.length * slide + 0.6)
+  // the video lasts for all the photos, and at least as long as the narration
+  const dur = Math.max(6, shown.length * slide + 0.6, voiceBuf ? voiceBuf.duration + 1.6 : 0)
   const timing = useMemo(() => ({ slide, beat, dur }), [slide, beat, dur])
 
   // demo photos of the chosen design, until the visitor adds their own
@@ -138,8 +139,14 @@ export default function PhotoVideo() {
     if (recording) { recording.stop(); return }
     try {
       const st = await navigator.mediaDevices.getUserMedia({ audio: true }), mr = new MediaRecorder(st), parts = []
+      const live = startCaptions('he-IL')
       mr.ondataavailable = e => parts.push(e.data)
-      mr.onstop = async () => { st.getTracks().forEach(x => x.stop()); setRecording(null); setVoiceBuf(await decode(new Blob(parts))); setMsg('🎙️ ההקלטה נוספה לסרטון. לחצו נגן כדי לשמוע.') }
+      mr.onstop = async () => {
+        st.getTracks().forEach(x => x.stop()); setRecording(null); setVoiceBuf(await decode(new Blob(parts)))
+        const caps = live ? await live.stop() : []
+        set('captions', caps)
+        setMsg(caps.length ? '🎙️ ההקלטה והכתוביות נוספו לסרטון. אפשר לתקן כל משפט למטה.' : live ? '🎙️ ההקלטה נוספה. לא זיהינו מילים לכתוביות, אפשר להוסיף אותן ידנית.' : '🎙️ ההקלטה נוספה. כתוביות אוטומטיות עובדות בכרום.')
+      }
       mr.start(); setRecording(mr)
     } catch { setMsg('לא קיבלנו גישה למיקרופון.') }
   }
@@ -148,7 +155,7 @@ export default function PhotoVideo() {
     const r = await fetch('/api/voice', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ o: order, text: vText, voice: vId }) }).catch(() => null)
     setBusy('')
     if (!r?.ok) { setMsg(r?.status === 429 ? 'הגעתם למספר הקריינויות לסרטון הזה.' : 'הקריינות לא הצליחה. נסו שוב בעוד רגע.'); return }
-    setVoiceBuf(await decode(await r.blob())); setMsg(`🎙️ הקריינות נוספה. נשארו ${r.headers.get('x-takes-left')} ניסיונות.`)
+    const vb = await decode(await r.blob()); setVoiceBuf(vb); set('captions', captionsFromText(vText, vb.duration)); setMsg(`🎙️ הקריינות והכתוביות נוספו. נשארו ${r.headers.get('x-takes-left')} ניסיונות.`)
   }
 
   const pay = async () => {
@@ -218,7 +225,12 @@ export default function PhotoVideo() {
             {design.stickers.length > 0 && <button type="button" onClick={() => set('stickers', design.stickers.slice(0, -1))} className="mt-2 text-sm underline">להסיר את המדבקה האחרונה</button>}
           </>}
           {tab === 'voice' && <>
-            <Row label="מקליטים בעצמכם (חינם)"><button type="button" onClick={record} className={chip(Boolean(recording))}>{recording ? '⏹️ לעצור הקלטה' : '🎙️ להקליט ברכה'}</button>{voiceBuf && <button type="button" onClick={() => setVoiceBuf(null)} className="text-sm underline">להסיר קריינות</button>}</Row>
+            <Row label="מקליטים בעצמכם (חינם)"><button type="button" onClick={record} className={chip(Boolean(recording))}>{recording ? '⏹️ לעצור הקלטה' : '🎙️ להקליט ברכה'}</button>{voiceBuf && <button type="button" onClick={() => { setVoiceBuf(null); set('captions', []) }} className="text-sm underline">להסיר קריינות</button>}</Row>
+            <p className="-mt-2 mb-4 text-sm text-slate-600">מדברים לטלפון, והמילים נכתבות לבד ככתוביות על הסרטון (בכרום).</p>
+            {(design.captions || []).length > 0 && <Row label="כתוביות (אפשר לתקן)"><div className="grid w-full gap-2">{design.captions.map((c, i) => <div key={i} className="flex gap-2">
+              <input value={c.text} onChange={e => set('captions', design.captions.map((x, k) => k === i ? { ...x, text: e.target.value } : x))} className="min-w-0 flex-1 rounded-xl border-2 border-slate-300 p-2" aria-label={`כתובית ${i + 1}`} />
+              <button type="button" onClick={() => set('captions', design.captions.filter((_, k) => k !== i))} aria-label="למחוק כתובית">🗑️</button>
+            </div>)}</div></Row>}
             <Row label="או קריין מקצועי (עשרה קולות, אחרי התשלום)">
               {!voiceOn ? <p className="text-sm text-slate-600">הקריינים יעלו ממש בקרוב.</p> : !paid ? <p className="text-sm text-slate-600">אחרי התשלום אפשר לכתוב טקסט ולבחור קריין: ליאם, דניאל, שרה, מטילדה ועוד. עד 6 ניסיונות לסרטון.</p> : <>
                 <textarea value={vText} onChange={e => setVText(e.target.value)} maxLength={600} rows={3} placeholder="מה הקריין יגיד? למשל: נועה, מזל טוב ליום ההולדת! אוהבים אותך מאוד." className="w-full rounded-xl border-2 border-slate-300 p-2" />
