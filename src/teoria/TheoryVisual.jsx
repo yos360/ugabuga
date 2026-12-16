@@ -47,6 +47,42 @@ function Scene({scene, answered}) {
     </g>}
   </svg>;
 }
+function SignalHead({lamps, besideRoad}) {
+  const flash = lamps.endsWith('-flash');
+  const single = lamps === 'amber-flash';
+  const left = lamps === 'green-left';
+  const lenses = single ? [['amber', 42]] : [['red', 42], ['amber', 86], ['green', 130]];
+  const active = color => lamps.startsWith(color) || (color === 'amber' && lamps === 'red-amber');
+  const colors = { red: '#ec6158', amber: '#ffc553', green: '#61df9e' };
+  return <g transform={besideRoad ? 'translate(302 13)' : 'translate(174 7)'}>
+    <rect x="7" y={single ? 12 : 16} width="63" height={single ? 63 : 151} rx="14" fill="#b9c9bc" opacity=".52"/>
+    <rect x="0" y="10" width="64" height={single ? 64 : 151} rx="14" fill="#263d38"/>
+    {lenses.map(([color, y]) => <g key={color}>
+      <circle cx="32" cy={y} r="16" fill={active(color) && !left ? colors[color] : '#48605a'}/>
+      {left && color === 'green' && <path d="M44 127H31V120L18 130L31 140V133H44Z" fill={colors.green}/>}
+      {flash && active(color) && <path d={`M-13 ${y}h7m-5-14 6 4m-6 24 6-4m75-10h7m-7-10 6-4m-6 24 6 4`} fill="none" stroke="#536e60" strokeWidth="2.4" strokeLinecap="round"/>}
+    </g>)}
+  </g>;
+}
+function SignalScene({visual}) {
+  const road=visual.road;
+  const line=road==='line'||road==='line-crossing';
+  const crossing=['line-crossing','crossing','pedestrian'].includes(road);
+  const carY=road==='inside'?35:road==='line-crossing'?126:119;
+  return <svg viewBox="0 0 420 194" aria-hidden="true">
+    <rect width="420" height="194" fill="#edf2e7"/>
+    {road && <>
+      <path d="M10 46H268V99H10ZM80 0H250V194H80Z" fill="#d2ded9"/>
+      <path d="M149 0V43m0 108v43M16 72h56m184 0h12" stroke="#fafaf2" strokeWidth="2" strokeDasharray="11 8"/>
+      {line && <path d={`M151 ${crossing ? 122 : 108}H247`} stroke="#fffdf6" strokeWidth="4"/>}
+      {crossing && Array.from({length:12},(_,i)=><rect key={i} x={84+i*14} y="100" width="8" height="13" rx=".5" fill="#fcfbf2"/>)}
+      {road==='lane-arrow' && <path d="M195 116V103Q195 94 204 94H217m-6-7 7 7-7 7" stroke="#fffdf6" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" fill="none"/>}
+      {road !== 'bare' || visual.lamps!=='amber-flash' ? <g transform={`translate(177 ${carY}) scale(.68)`}><Car x={0} y={0} color="#7092ac"/></g> : null}
+      {road==='pedestrian' && <g stroke="#384d43" strokeWidth="3" strokeLinecap="round" fill="none"><circle cx="215" cy="94" r="4" fill="#986b56" stroke="none"/><path d="m215 101 1 8m-7-4 7-3 6 4m-6 2-5 7m5-7 6 6"/></g>}
+    </>}
+    <SignalHead lamps={visual.lamps} besideRoad={Boolean(road)}/>
+  </svg>;
+}
 function SignGraphic({sign,description}) {
   const [failed,setFailed]=useState(false);
   if (failed) return <p role="status">תרשים התמרור לא נטען.</p>;
@@ -55,6 +91,10 @@ function SignGraphic({sign,description}) {
 export default function TheoryVisual({question,answered=false}) {
   const visual=getTheoryVisual(question);
   if (!visual) return null;
+  if (visual.signal) return <figure className="il-theory-vector">
+    <SignalScene visual={visual.signal}/>
+    <figcaption>{visual.signal.label}</figcaption>
+  </figure>;
   if (visual.sign) return <SignGraphic key={visual.sign} sign={visual.sign} description={question.signDescription} />;
   return <figure className="il-theory-vector">
     <Scene scene={visual.scene} answered={answered}/>

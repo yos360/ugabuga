@@ -11,9 +11,24 @@ export const scenes = Object.freeze({
   'il-c-034':'tire', 'il-c-035':'tire-worn', 'il-c-036':'tire', 'il-c-041':'tire-cracks', 'il-c-046':'tire',
   'il-c-039':'steering', 'il-c-043':'engine',
 });
+export const signalScenes = Object.freeze({
+  'il-e-001': { lamps: 'red', road: 'line-crossing', label: 'אור אדום. קו העצירה מסומן לפני מעבר החציה.' },
+  'il-e-002': { lamps: 'red', road: 'crossing', label: 'אור אדום ומעבר חציה ללא קו עצירה. הרכב מתקרב.' },
+  'il-e-003': { lamps: 'red', road: 'bare', label: 'אור אדום בצומת ללא קו עצירה וללא מעבר חציה.' },
+  'il-e-004': { lamps: 'red-amber', road: 'line', label: 'אור אדום וצהוב דולקים יחד. הרכב ממתין לפני הקו.' },
+  'il-e-005': { lamps: 'green-flash', road: 'bare', label: 'אור ירוק מהבהב; הרכב עדיין לפני הצומת.' },
+  'il-e-006': { lamps: 'green', road: 'lane-arrow', label: 'אור ירוק עגול. על הנתיב שבו נמצא הרכב מסומן חץ ימינה.' },
+  'il-e-007': { lamps: 'green-left', label: 'ברמזור דולק חץ ירוק שמאלה בלבד.' },
+  'il-e-008': { lamps: 'amber', road: 'line', label: 'אור צהוב קבוע; הרכב מתקרב לקו העצירה.' },
+  'il-e-009': { lamps: 'amber', road: 'inside', label: 'אור צהוב קבוע; הרכב כבר בתוך הצומת.' },
+  'il-e-010': { lamps: 'amber-flash', road: 'pedestrian', label: 'אור צהוב מהבהב ליד מעבר חציה. הולך רגל נמצא בנתיב הרכב.' },
+  'il-e-011': { lamps: 'amber-flash', road: 'bare', label: 'אור צהוב מהבהב בצומת.' },
+});
 export function getTheoryVisual(question) {
   const sign = question.signId ?? signFallback[question.id];
   if (sign && /^[0-9A-Za-z_-]+$/.test(sign)) return { sign };
+  const signal = signalScenes[question.id];
+  if (signal) return { signal };
   const scene = scenes[question.id];
   return scene ? { scene } : null;
 }
