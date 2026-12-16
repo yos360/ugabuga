@@ -234,5 +234,537 @@
       "section": "בטיחות בטרקטורים חקלאיים"
     },
     "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-013",
+    "topic": "licensing",
+    "detail": "רישוי ונהיגה",
+    "q": "אביגיל בת 16 ומגישה בקשה לדרגה 1. איזו הסכמה נדרשת בגלל גילה?",
+    "options": [
+      "של מנהל בית הספר לנהיגה",
+      "של בעל הכלי",
+      "של הורה או אפוטרופוס",
+      "של המדריך בקורס"
+    ],
+    "answer": 2,
+    "explain": "מי שטרם מלאו לו 17 נדרש להסכמת הורה או אפוטרופוס.",
+    "source": {
+      "url": "https://data.gov.il/he/datasets/ministry_of_transport/driving_license_ranks/c680ada6-9af1-47ab-9acf-d6585df6ad47",
+      "section": "דרגה 1, שורה 13"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-014",
+    "topic": "road",
+    "detail": "רישוי ונהיגה",
+    "q": "לנהג רישיון דרגה 1 ראשון מלפני חודש. משקל הטרקטור עצמו 3,400 ק״ג ואין גרור. איזו מגבלה חלה?",
+    "options": [
+      "משקל הטרקטור חורג מהמותר",
+      "המגבלה חלה רק כשמחברים גרור",
+      "די לנהוג בדרך לא סלולה",
+      "די לצאת בליווי נהג ותיק"
+    ],
+    "answer": 0,
+    "explain": "בחצי השנה הראשונה חלה מגבלת משקל עצמי של 3,200 ק״ג לטרקטור.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=5",
+      "section": "הגבלת משקל עצמי בחצי השנה הראשונה"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-015",
+    "topic": "road",
+    "detail": "רישוי ונהיגה",
+    "q": "לנהגת רישיון דרגה 1 ראשון מלפני חודשיים. הטרקטור עצמו שוקל 2,700 ק״ג ולגרור משקל כולל מותר של 4,400 ק״ג. מה מונע את הנהיגה?",
+    "options": [
+      "המשקל העצמי של הטרקטור",
+      "אין מניעה כל עוד הגרור ריק",
+      "הגבלת המשקל חלה רק אחרי שנה",
+      "המשקל הכולל המותר של הגרור"
+    ],
+    "answer": 3,
+    "explain": "משקל הטרקטור בדוגמה אינו הבעיה. בחצי השנה הראשונה תקרת המשקל הכולל המותר לגרור היא 4,000 ק״ג.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=5",
+      "section": "הגבלת הגרור בחצי השנה הראשונה"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-016",
+    "topic": "road",
+    "detail": "רישוי ונהיגה",
+    "q": "ממתי סופרים את תקופת ההגבלה המיוחדת על משקל הטרקטור והגרור ברישיון ראשון?",
+    "options": [
+      "מהיום הראשון של הלימודים",
+      "ממועד קבלת הרישיון",
+      "מתשלום אגרת הגרור",
+      "מתום שנת הביטוח הראשונה"
+    ],
+    "answer": 1,
+    "explain": "משרד התחבורה מציין שתקופת ששת החודשים מתחילה בקבלת הרישיון.",
+    "source": {
+      "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=5",
+      "section": "תקופת ההגבלה ברישיון ראשון"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-017",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "משק שוכר טרקטור לעונה. מי יכול להגיש בקשה להיתר מתאים להפעלה ללא מסגרת, אם מתקיימים התנאים?",
+    "options": [
+      "רק היצרן",
+      "גם שוכר הטרקטור",
+      "רק הבעלים הרשום בפנקס",
+      "רק ספק ציוד המגן החקלאי"
+    ],
+    "answer": 1,
+    "explain": "לפי משרד העבודה, בעל הטרקטור או השוכר רשאים להגיש את הבקשה; הגשתה אינה היתר.",
+    "source": {
+      "url": "https://www.gov.il/he/service/tractor-operating-permit-without-safety-frame",
+      "section": "זכאות להגיש בקשה"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-018",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "לטרקטור יש מסגרת מתקפלת שסופקה איתו במקור. האם ההיתר שבשירות משרד העבודה חל על מסגרת זו?",
+    "options": [
+      "כן, אם היא הותקנה לפני הקציר",
+      "כן, אם הנהג גם בעל הטרקטור",
+      "כן, כאשר גרור מנותק מן הכלי",
+      "לא, מסגרת כזאת מוחרגת מההיתר"
+    ],
+    "answer": 3,
+    "explain": "משרד העבודה מחריג מהיתר זה מסגרות מתקפלות שסופקו במקור עם הכלי.",
+    "source": {
+      "url": "https://www.gov.il/he/service/tractor-operating-permit-without-safety-frame",
+      "section": "חריג למסגרת מתקפלת שסופקה במקור"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-019",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "שוכר קיבל היתר להפעלה ללא מסגרת ומחזיר את הטרקטור לבעליו. למי עליו להודיע?",
+    "options": [
+      "למפקח העבודה האזורי",
+      "לבית הספר שבו למד",
+      "לרשות המקומית בלבד",
+      "לספק החלפים של הטרקטור"
+    ],
+    "answer": 0,
+    "explain": "המחזיק בהיתר צריך להודיע למפקח העבודה האזורי במקרה של החזרת הכלי לבעליו.",
+    "source": {
+      "url": "https://www.gov.il/he/service/tractor-operating-permit-without-safety-frame",
+      "section": "הודעה על החזרת הטרקטור"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-020",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "המפעילה מתכוננת למשמרת ושמה לב שתוקף הביטוח של הטרקטור פג. מה מתאים לבדיקת הבטיחות?",
+    "options": [
+      "להפעיל רק כשאין גרור מחובר",
+      "להפעיל עד תום המשמרת בלבד",
+      "לא להפעיל עד להסדרת הביטוח",
+      "להפעיל אם המסגרת נבדקה הבוקר"
+    ],
+    "answer": 2,
+    "explain": "בהכנה לעבודה מוודאים שגם הרישוי וגם הביטוח בתוקף.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/safety-booklet-ornamental-horticulture/he/mea_safety-booklet-ornamental-horticulture.pdf#page=249",
+      "section": "הנחיות בטיחות 6.1.2"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-021",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "עובד שמכיר טרקטור קטן קיבל דגם שלא הפעיל בעבר ואינו מכיר את בקריו. איך נכון לפעול?",
+    "options": [
+      "להתחיל במטלה קצרה על סמך הניסיון הישן",
+      "להתקדם אם שמות הכפתורים דומים",
+      "להסתמך על כך שהשדה פתוח וריק",
+      "ללמוד את ההוראות ולהתאמן לפני העבודה"
+    ],
+    "answer": 3,
+    "explain": "מיומנות בדגם אחר אינה מחליפה היכרות עם ההפעלה והבטיחות של הכלי שבשימוש.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/safety-booklet-ornamental-horticulture/he/mea_safety-booklet-ornamental-horticulture.pdf#page=249",
+      "section": "הנחיות בטיחות 6.1.3"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-022",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "מפעיל מרגיש סחרחורת עוד לפני העלייה לטרקטור. מה ההחלטה הנכונה?",
+    "options": [
+      "לפתוח חלון",
+      "לנסוע בקצב קבוע ונמוך",
+      "להימנע מהפעלת הטרקטור",
+      "להפעיל רק בלי ציוד נלווה"
+    ],
+    "answer": 2,
+    "explain": "מפעילים טרקטור רק במצב שמאפשר נהיגה בטוחה; סחרחורת היא סיבה שלא להתחיל.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/safety-booklet-ornamental-horticulture/he/mea_safety-booklet-ornamental-horticulture.pdf#page=249",
+      "section": "הנחיות בטיחות 6.1.4"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-023",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "איזו בחירת הנעלה מתאימה למשמרת עם טרקטור חקלאי?",
+    "options": [
+      "סנדלים עם רצועה אחורית",
+      "נעלי בטיחות מתאימות לעבודה",
+      "נעלי בד חלקות ללא מגן",
+      "כל נעל כל עוד היא יבשה"
+    ],
+    "answer": 1,
+    "explain": "מדריך הבטיחות מנחה לבחור נעלי בטיחות לעבודה זו.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/safety-booklet-ornamental-horticulture/he/mea_safety-booklet-ornamental-horticulture.pdf#page=249",
+      "section": "הנחיות בטיחות 6.1.6"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-024",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "בתא שאינו מבודד מרעש, מה במדריך נועד להגן על שמיעת המפעיל?",
+    "options": [
+      "אוזניות מגן מתאימות לעבודה",
+      "חלון פתוח",
+      "כובע עבודה עבה",
+      "מראה פנימית נוספת בגובה העיניים"
+    ],
+    "answer": 0,
+    "explain": "בתא שאינו מבודד, המדריך ממליץ על הגנה מתאימה לאוזניים.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/safety-booklet-ornamental-horticulture/he/mea_safety-booklet-ornamental-horticulture.pdf#page=249",
+      "section": "הנחיות בטיחות 6.1.7"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-025",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "עמית מבקש לנסוע מהמחסן לשדה בטרקטור שאין בו מושב נוסע מאושר. איך יגיע?",
+    "options": [
+      "יבחר דרך הגעה אחרת",
+      "יעמוד על המדרגה",
+      "ישב על אחת הכנפיים",
+      "יחזיק בדופן תא המפעיל בזמן הנסיעה"
+    ],
+    "answer": 0,
+    "explain": "אין להסיע אדם נוסף בלי מקום ישיבה ייעודי ומאושר לכלי.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/safety-booklet-ornamental-horticulture/he/mea_safety-booklet-ornamental-horticulture.pdf#page=249",
+      "section": "הנחיות בטיחות 6.1.8"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-026",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "הגיע מועד טיפול תקופתי בטרקטור. לפי מה מתכננים את הטיפול?",
+    "options": [
+      "לפי מרווחי הטיפול ברכב פרטי",
+      "לפי הוראות היצרן לדגם",
+      "לפי סוג הגרור שנמצא בחצר",
+      "לפי מספר העובדים במשמרת"
+    ],
+    "answer": 1,
+    "explain": "הוראות היצרן הן הבסיס לתחזוקה של הכלי המסוים.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/safety-booklet-ornamental-horticulture/he/mea_safety-booklet-ornamental-horticulture.pdf#page=249",
+      "section": "הנחיות בטיחות 6.1.9"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-027",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "צוות מטפל במערכת ההעמסה כשהכף מורמת. מה חשוב למנוע ומה נדרש מהציוד?",
+    "options": [
+      "להשאיר אדם מתחת לכף כדי שיאותת למפעיל",
+      "להסתמך על הלחץ במערכת בלי חסימה נוספת",
+      "לא לאפשר כניסה מתחת לכף, ולאבטח אותה מכנית",
+      "להשאיר את כף ההעמסה חופשית לתנועה"
+    ],
+    "answer": 2,
+    "explain": "אבטחה מכנית מפחיתה סכנת נפילה פתאומית; אין לאפשר לאיש להימצא מתחת לכף.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/safety-booklet-ornamental-horticulture/he/mea_safety-booklet-ornamental-horticulture.pdf#page=249",
+      "section": "הנחיות בטיחות 6.1.10"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-028",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "מגן הרצועה השתחרר לפני ההפעלה. מה עושים?",
+    "options": [
+      "מסירים את המגן עד סוף היום",
+      "משאירים את המגן ליד הרצועה",
+      "מפעילים רק אם אין אנשים ליד הכלי",
+      "לא מפעילים עד שהמגן מקובע"
+    ],
+    "answer": 3,
+    "explain": "המגן צריך להיות במקומו ומקובע היטב לפני הפעלת המערכת.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/safety-booklet-ornamental-horticulture/he/mea_safety-booklet-ornamental-horticulture.pdf#page=249",
+      "section": "הנחיות בטיחות 6.1.11"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-029",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "הטרקטור עצר והמפעיל צריך לרדת לרצפה נמוכה. כיצד נכון לרדת?",
+    "options": [
+      "בקפיצה קצרה עם שתי רגליים",
+      "דרך המדרגות ותוך אחיזה בידיות",
+      "מהכנף כדי להימנע מהמדרגה",
+      "במשיכה בכבל סמוך לתא"
+    ],
+    "answer": 1,
+    "explain": "ידיות האחיזה מסייעות לרדת בשליטה. אין לקפוץ מהטרקטור.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/safety-booklet-ornamental-horticulture/he/mea_safety-booklet-ornamental-horticulture.pdf#page=249",
+      "section": "הנחיות בטיחות 6.1.13–6.1.14"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-030",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "הטרקטור עדיין מתגלגל לאט ומישהו מבקש מהנהגת לרדת. מה עליה לעשות קודם?",
+    "options": [
+      "לעצור עצירה מלאה",
+      "לפתוח דלת ולהחליק החוצה",
+      "להאט ולרדת תוך כדי תנועה",
+      "לבקש מהאדם לתפוס אותה"
+    ],
+    "answer": 0,
+    "explain": "יורדים רק אחרי שהכלי הפסיק לנוע.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/safety-booklet-ornamental-horticulture/he/mea_safety-booklet-ornamental-horticulture.pdf#page=249",
+      "section": "הנחיות בטיחות 6.1.15"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-031",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "מפעיל עוזב את הטרקטור ללא השגחה כדי לחזור למחסן. מה עושים עם המנוע והמפתח?",
+    "options": [
+      "משאירים מנוע עובד ולוקחים מפתח",
+      "מדוממים ומשאירים מפתח במתג",
+      "מורידים הילוך ומשאירים מנוע עובד",
+      "מדוממים ולוקחים את המפתח"
+    ],
+    "answer": 3,
+    "explain": "אין להשאיר כלי מונע או מפתחות בטרקטור כשאין עליו השגחה.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/safety-booklet-ornamental-horticulture/he/mea_safety-booklet-ornamental-horticulture.pdf#page=249",
+      "section": "הנחיות בטיחות 6.1.16–6.1.17"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-032",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "עובדת מגלה פגם בטרקטור השייך למשק בזמן הבדיקה. מה עליה לעשות בנוסף להימנעות מהפעלה לא בטוחה?",
+    "options": [
+      "להמתין עד שיחליפו את הכלי",
+      "לציין אותו רק בעת חידוש הרישוי",
+      "לדווח לממונה על הפגם",
+      "להשאיר אותו לטיפול במשמרת הבאה"
+    ],
+    "answer": 2,
+    "explain": "דיווח לממונה מאפשר לטפל בפגם לפני שמפעיל אחר ייתקל בו.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/safety-booklet-ornamental-horticulture/he/mea_safety-booklet-ornamental-horticulture.pdf#page=249",
+      "section": "הנחיות בטיחות 6.1.18"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-033",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "מה בודקים לפני יציאה עם טרקטור שלא הופעל היום?",
+    "options": [
+      "רק את כמות הדלק במכל",
+      "רק את החלון",
+      "גם צמיגים, בלמים ואורות",
+      "רק את וו הגרירה ואת הכבל החשמלי"
+    ],
+    "answer": 2,
+    "explain": "המדריך כולל את הצמיגים, הבלמים והאורות ברשימת הבדיקות שלפני ההפעלה.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/safety-booklet-ornamental-horticulture/he/mea_safety-booklet-ornamental-horticulture.pdf#page=249",
+      "section": "הנחיות בטיחות 6.2.1"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-034",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "המנוע כובה זה עתה, אבל עודנו חם. מה עושים לפני מילוי דלק?",
+    "options": [
+      "ממלאים כעת כשהמתג כבוי",
+      "מוסיפים מעט דלק וממתינים ליד המכל",
+      "ממלאים מיד בחצר",
+      "ממתינים לקירור ונמנעים מהצתה"
+    ],
+    "answer": 3,
+    "explain": "מנוע כבוי אינו בהכרח מנוע קר; ממתינים לקירור ולא מעשנים ליד המכל.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/safety-booklet-ornamental-horticulture/he/mea_safety-booklet-ornamental-horticulture.pdf#page=249",
+      "section": "הנחיות בטיחות 6.2.2"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-035",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "אחרי שמשנים את תנוחת המושב, המראות מלוכלכות ומכוונות למפעיל הקודם. מה נכון לעשות לפני נסיעה?",
+    "options": [
+      "לנקות ולכוון אותן מחדש",
+      "לכוון רק את המראה הנקייה",
+      "לנסות קודם נסיעה במהירות נמוכה",
+      "להסתכל רק דרך החלון הקדמי"
+    ],
+    "answer": 0,
+    "explain": "המראות צריכות להיות נקיות ומכוונות מהמקום שבו יושב המפעיל.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/safety-booklet-ornamental-horticulture/he/mea_safety-booklet-ornamental-horticulture.pdf#page=249",
+      "section": "הנחיות בטיחות 6.2.3"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-036",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "איזה צמד פריטים נכלל בבדיקת ציוד החירום לפני העבודה?",
+    "options": [
+      "מצפן ופנקס טיפולים",
+      "ערכת עזרה ראשונה ומטף",
+      "דלי מים ומברשת ניקוי",
+      "נתיכים וערכת מדבקות"
+    ],
+    "answer": 1,
+    "explain": "מדריך הבטיחות מציין ציוד עזרה ראשונה ומטף כחלק מההכנה.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/safety-booklet-ornamental-horticulture/he/mea_safety-booklet-ornamental-horticulture.pdf#page=249",
+      "section": "הנחיות בטיחות 6.2.4"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-037",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "הטרקטור חונה בחצר. האם נכון להתניע אותו בעמידה על הקרקע לצדו?",
+    "options": [
+      "כן, כל עוד ההילוך סרק",
+      "כן, אם בלם החניה מופעל",
+      "כן, אם חוסמים גלגל אחד",
+      "לא, מתניעים ממושב המפעיל"
+    ],
+    "answer": 3,
+    "explain": "כלי חקלאי שמסוגל לנוע בכוחות עצמו מותנע ממושב המפעיל, ולא מבחוץ.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/safety-booklet-ornamental-horticulture/he/mea_safety-booklet-ornamental-horticulture.pdf#page=53",
+      "section": "הנעת מכונה חקלאית ממושב המפעיל"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-038",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "איך מתחילים את הנסיעה בתחילת משמרת כדי להתרשם מתפקוד הבלמים?",
+    "options": [
+      "מאיצים ורק אז בודקים את הבלמים",
+      "מתקדמים בזהירות ובמהירות נמוכה",
+      "ממתינים לעצירה הראשונה בכביש",
+      "מתחילים בירידה כדי לחסוך זמן"
+    ],
+    "answer": 1,
+    "explain": "תחילת נסיעה איטית וזהירה מאפשרת להתרשם מיכולת הבלימה מוקדם.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/safety-booklet-ornamental-horticulture/he/mea_safety-booklet-ornamental-horticulture.pdf#page=249",
+      "section": "הנחיות בטיחות 6.3.2"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-039",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "בסיום יום עבודה מציעים לעובדים לעמוד על גרור המשמש למטען ולהיתפס בדפנותיו. מה נכון?",
+    "options": [
+      "להסיע רק בקצב של הליכה",
+      "להסיע אם הגרור ריק ממטען",
+      "לא להסיע אנשים על הגרור",
+      "להסיע רק בתוך שטח המשק"
+    ],
+    "answer": 2,
+    "explain": "אין להשתמש בגרור מטען להסעת אנשים לפי הנחיות העבודה במדריך.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/safety-booklet-ornamental-horticulture/he/mea_safety-booklet-ornamental-horticulture.pdf#page=250",
+      "section": "הנחיות בטיחות 6.3.16"
+    },
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "il-tractor-040",
+    "topic": "safety",
+    "detail": "בטיחות בעבודה",
+    "q": "המפעיל עוצר את הטרקטור כדי להמתין להעמסה. איזה בלם נועד לשמור על מקומו בעצירה?",
+    "options": [
+      "בלם החניה של הטרקטור",
+      "דוושת התאוצה",
+      "בלם היד של הגרור בלבד",
+      "ידית בחירת כיוון הנסיעה"
+    ],
+    "answer": 0,
+    "explain": "בהעמדת הטרקטור מפעילים את בלם החניה.",
+    "source": {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/safety-booklet-ornamental-horticulture/he/mea_safety-booklet-ornamental-horticulture.pdf#page=250",
+      "section": "הנחיות בטיחות 6.3.18"
+    },
+    "checked": "2026-12-16"
   }
 ]
