@@ -21,6 +21,7 @@ export const ACTIVITY_LABELS = Object.freeze({
   'hidden-object':'מציאת חפצים','mixed-activities':'דף פעילות משולב','missing-picture':'השלמת תמונה חסרה','odd-one-out':'מה יוצא דופן',
   game:'משחקים',worksheet:'דפי פעילות',tool:'כלי משחק',calculator:'מחשבון למסיבה',
   invitation:'הזמנות',greeting:'ברכות',printables:'דפים להדפסה',create:'יוצרים',classroom:'פעילויות לכיתה',birthday:'פעילויות ליום הולדת',
+  'iq-test':'מבחן IQ','iq-quest':'מסע ה־IQ','motion-races':'מירוצי תנועה','personality-test':'מבחן אישיות',pro:'עוגה בוגה פרו',
   suppliers:'ספקים','emoji-studio':'אימוג׳י סטודיו',page:'עמודים באתר',
   'online-games':'משחקי אונליין','flying-cubes':'קוביות מעופפות','ball-sort':'מיון כדורים','merge-2048':'מכפילים עד 2048','block-puzzle':'מסיבת בלוקים','traffic-jam':'פקק תנועה',solitaire:'סוליטר',battleship:'צוללות',marathon:'מרתון משחקים','falling-blocks':'בלוקים נופלים','whack-a-mole':'הכה בחפרפרת','find-buga':'מצאו את בוגה','sliding-puzzle':'פאזל הזזה','word-guess':'ניחוש מילים — 5 אותיות',today:'אתגר היום','spider-solitaire':'סוליטר עכביש',minesweeper:'שולה מוקשים',memory:'משחק הזיכרון',snake:'נחש',
 })
@@ -28,6 +29,8 @@ const ALIASES = {bingo:'bingo-maker','word-search':'word-search-maker','escape-r
 export function activityForPath(path) {
   const parts = path.split('/').filter(Boolean), slug = parts.at(-1)
   if (['admin','account','auth','login','q'].includes(parts[0])) return null
+  // The IQ area has its own names in the owner report (owner 16.12.2026: "why don't I see anyone in the IQ test?").
+  if (parts[0] === 'iq-test') return parts[1] === 'quest' ? 'iq-quest' : parts[1] === 'motion' ? 'motion-races' : 'iq-test'
   if (Object.hasOwn(ALIASES, slug)) return ALIASES[slug]
   if (Object.hasOwn(ACTIVITY_LABELS, slug)) return slug
   if (parts[0] === 'en' && parts[1] === 'travel') return 'tool'
