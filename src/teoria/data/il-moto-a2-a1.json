@@ -1011,7 +1011,7 @@
     "id": "il-a-moto-049",
     "topic": "passengers",
     "kind": "law",
-    "q": "מבוגר בעל A1 קיבל את רישיונו לפני שבועיים ומתבקש לקחת חבר כנוסע בכביש. מה חל?",
+    "q": "נהג בגיר קיבל לפני שבועיים רישיון אופנוע ראשון, בדרגה A1. חבר מבקש להצטרף כנוסע. מה חל?",
     "options": [
       "עליו להמתין עד שיש לו ותק של חודשיים",
       "מותר מיד אחרי קבלת הרישיון",
@@ -1019,7 +1019,7 @@
       "מותר כבר היום אם החבר בגיר"
     ],
     "answer": 0,
-    "explain": "הדרישה היא גיל 18 וותק של חודשיים, לפי המאוחר מביניהם.",
+    "explain": "רק כשמתקיימים שני התנאים יחד: הרוכב בן 18 לפחות, וחלפו חודשיים מקבלת רישיון האופנוע.",
     "source": {
       "name": "הרשות הלאומית לבטיחות בדרכים",
       "section": "תקנה 120(ג), גיל וותק להרכבה",
@@ -1084,10 +1084,10 @@
     "answer": 3,
     "explain": "קסדה אינה מחליפה את החובה למושב מיועד וקבוע מאחורי הרוכב.",
     "source": {
-      "name": "הרשות הלאומית לבטיחות בדרכים",
-      "section": "תקנה 120(א), מושב נוסע ייעודי",
-      "url": "https://ask.ralbad.org.il/how-to-carry-a-passenger-safely-on-a-motorcycle/",
-      "recheck": "https://meyda.education.gov.il/files/Curriculum/high-school/download/traffic-s07-two-wheeled.pdf#page=33"
+      "name": "משרד החינוך",
+      "section": "תקנה 120(א), מושב ייעודי וקבוע לנוסע",
+      "url": "https://meyda.education.gov.il/files/Curriculum/high-school/download/traffic-s07-two-wheeled.pdf#page=33",
+      "recheck": "https://ask.ralbad.org.il/how-to-carry-a-passenger-safely-on-a-motorcycle/"
     },
     "checked": "2026-12-16"
   },
@@ -1105,10 +1105,10 @@
     "answer": 0,
     "explain": "התקנה דורשת שהקסדה תהיה קשורה כדי שלא תיפול בנסיעה.",
     "source": {
-      "name": "הרשות הלאומית לבטיחות בדרכים",
-      "section": "תקנה 119(ג), קסדת מגן",
-      "url": "https://www.gov.il/he/pages/helmet_regulations",
-      "recheck": "https://www.gov.il/he/pages/helmet_and_protection"
+      "name": "משרד החינוך",
+      "section": "תקנה 119(ג)–(ד), חובת קשירת קסדת הנוסע",
+      "url": "https://meyda.education.gov.il/files/Curriculum/high-school/download/traffic-s07-two-wheeled.pdf#page=33",
+      "recheck": "https://ask.ralbad.org.il/what-is-the-difference-between-half-and-full-face-motorcycle-helmets/"
     },
     "checked": "2026-12-16"
   },
@@ -1126,10 +1126,10 @@
     "answer": 0,
     "explain": "מבנה קסדת המגן הנדרש כולל כיסוי לאפרכסת; כיסוי בד אינו הופך קסדה לתקינה.",
     "source": {
-      "name": "הרשות הלאומית לבטיחות בדרכים",
-      "section": "תקנה 119(ג), קסדת מגן",
-      "url": "https://www.gov.il/he/pages/helmet_regulations",
-      "recheck": "https://www.gov.il/he/pages/helmet_and_protection"
+      "name": "משרד החינוך",
+      "section": "תקנה 119(ג), כיסוי האפרכסת",
+      "url": "https://meyda.education.gov.il/files/Curriculum/high-school/download/traffic-s07-two-wheeled.pdf#page=33",
+      "recheck": "https://ask.ralbad.org.il/what-is-the-difference-between-half-and-full-face-motorcycle-helmets/"
     },
     "checked": "2026-12-16"
   },
@@ -1147,10 +1147,10 @@
     "answer": 1,
     "explain": "גם נוסע חייב בקסדת מגן העומדת בדרישות לאופנוע.",
     "source": {
-      "name": "הרשות הלאומית לבטיחות בדרכים",
-      "section": "תקנה 119(ג), קסדת מגן",
-      "url": "https://www.gov.il/he/pages/helmet_regulations",
-      "recheck": "https://www.gov.il/he/pages/helmet_and_protection"
+      "name": "משרד החינוך",
+      "section": "תקנה 119(ג)–(ד), תקן וסימון קסדת הנוסע",
+      "url": "https://meyda.education.gov.il/files/Curriculum/high-school/download/traffic-s07-two-wheeled.pdf#page=33",
+      "recheck": "https://ask.ralbad.org.il/what-is-the-difference-between-half-and-full-face-motorcycle-helmets/"
     },
     "checked": "2026-12-16"
   },
@@ -1168,10 +1168,10 @@
     "answer": 2,
     "explain": "הרוכב אינו רשאי להרשות לנוסע לרכוב ללא קסדה העומדת בתנאים.",
     "source": {
-      "name": "הרשות הלאומית לבטיחות בדרכים",
-      "section": "תקנה 119(ג), קסדת מגן",
-      "url": "https://www.gov.il/he/pages/helmet_regulations",
-      "recheck": "https://www.gov.il/he/pages/helmet_and_protection"
+      "name": "משרד החינוך",
+      "section": "תקנה 119(ד), חובת קסדת נוסע",
+      "url": "https://meyda.education.gov.il/files/Curriculum/high-school/download/traffic-s07-two-wheeled.pdf#page=33",
+      "recheck": "https://ask.ralbad.org.il/what-is-the-difference-between-half-and-full-face-motorcycle-helmets/"
     },
     "checked": "2026-12-16"
   },
@@ -1547,9 +1547,9 @@
     "explain": "פטור עיוני לבעל B אינו פטור אוטומטי מדרישות מעשיות.",
     "source": {
       "name": "הרשות הלאומית לבטיחות בדרכים",
-      "section": "מבחן עיוני ופטור לבעל רישיון B",
-      "url": "https://ask.ralbad.org.il/what-is-the-motorcycle-theory-test-and-what-is-needed-to-learn-to-ride/",
-      "recheck": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=6"
+      "section": "תקנה 203(ב), פטור עיוני למחזיק בדרגה B",
+      "url": "https://www.gov.il/he/pages/theory_learning?chapterIndex=2",
+      "recheck": "https://ask.ralbad.org.il/what-is-the-motorcycle-theory-test-and-what-is-needed-to-learn-to-ride/"
     },
     "checked": "2026-12-16"
   },
@@ -1557,18 +1557,18 @@
     "id": "il-a-moto-075",
     "topic": "licensing",
     "kind": "administrative",
-    "q": "מה נכון לומר על תרגול בטיחות מתקדם למי שמשדרג מדרגת A1 לדרגת A?",
+    "q": "רוכב בן 23 מחזיק ברישיון A1 כבר שמונה חודשים. מבחינת הוותק, מה עדיין חסר לו כדי לקבל רישיון A?",
     "options": [
-      "זו בחינה עיונית נפרדת לכל אופנוע עם הילוכים",
-      "זה תנאי למבחן העיוני רק למחזיקי A1 ותיקים",
-      "זה תרגול משלים, לא בחינה עיונית נפרדת שחובה לעבור",
-      "זה מבחן עיוני חדש שמחליף את המבחן המעשי"
+      "חודשיים נוספים של ותק בדרגה A1",
+      "שישה חודשי ותק בדרגה A2",
+      "ארבעה חודשים נוספים של ותק בדרגה A1",
+      "שנה נוספת של ותק בדרגה A1"
     ],
     "answer": 2,
-    "explain": "הדרגה A היא שלב שדרוג עם דרישות מעשיות; אין להציג תרגול מתקדם כחובת בחינה עיונית חדשה.",
+    "explain": "לדרגה A נדרשת לפחות שנה בדרגה A1. אחרי שמונה חודשים חסרים ארבעה להשלמת שנת הוותק.",
     "source": {
       "name": "משרד התחבורה",
-      "section": "דרגה A ומסלול שדרוג מרישיון A1",
+      "section": "דרגה A: גיל מינימלי ודרישת שנת ותק ב-A1",
       "url": "https://data.gov.il/he/datasets/ministry_of_transport/driving_license_ranks/c680ada6-9af1-47ab-9acf-d6585df6ad47",
       "recheck": "https://www.gov.il/blobFolder/service/driving_license_renewal/he/RISHUY_rank_license.pdf#page=1"
     },
