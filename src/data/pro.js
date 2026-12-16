@@ -7,10 +7,11 @@ export const PRO_ITEMS = [
   { id: 'course', icon: '🚀', name: 'קורס: בונים אתר עם Claude', price: '299', to: '/courses/claude-website', free: 'השיעור הראשון: מה זה אתר ואיך מתחילים, מאפס', paid: '28 שיעורים בארבעה שלבים, ספריית פרומפטים, תבניות אתר, צ׳קליסט ופתרון תקלות, ותמיכה בוואטסאפ' },
   { id: 'rsvp', icon: '✅', name: 'אישורי הגעה פרו', price: '19.99', to: '/rsvp', free: 'אירוע עם עד 30 תשובות, כל הכלים, ייצוא לאקסל ושיבוץ לשולחנות', paid: 'תשובות בלי מגבלה לאירוע אחד, תשלום אחד' },
   { id: 'signup', icon: '📝', name: 'רשימת הרשמה פרו', price: '19.99', to: '/tools/sign-up', free: 'רשימה עם עד 30 הרשמות', paid: 'הרשמות בלי מגבלה (עד 150 מקומות) לרשימה אחת, תשלום אחד' },
+  { id: 'video', icon: '🎬', name: 'סרטון מתמונות', price: '9.99', to: '/tools/photo-video', free: 'ארבעה עיצובים, כל העריכה, ארבעה שירים מקוריים, הקלטה שלכם ותצוגה מלאה עם סימן מים', paid: 'הורדת הסרטון בלי סימן מים באיכות גבוהה, ועשרה קריינים מקצועיים' },
   { id: 'collage', icon: '🖼️', name: 'קולאז׳ באיכות הדפסה', price: '9.99', to: '/tools/collage', free: 'עיצוב הקולאז׳ והורדה באיכות מסך, בלי סימן מים', paid: 'קובץ 300 DPI להדפסה ב־A4, A3 או פוסטר, פתוח ל־48 שעות' },
 ]
 export const PRO_PAGES = ['/iq-test', '/personality-test', '/tools/collage', '/tools/collage/heart', '/tools/collage/name', '/tools/collage/number', '/tools/collage/photo-in-text',
-  '/courses/claude-website', '/tools/sign-up', '/rsvp', ...['adult-birthday', 'bar-mitzvah', 'bat-mitzvah', 'bbq', 'brit', 'class-party', 'class-reunion', 'class-trip', 'company-event', 'end-of-year-party', 'henna', 'parents-meeting', 'shabbat-dinner', 'teacher-gift', 'wedding'].map(t => `/rsvp/${t}`)]
+  '/courses/claude-website', '/tools/sign-up', '/tools/photo-video', '/rsvp', ...['adult-birthday', 'bar-mitzvah', 'bat-mitzvah', 'bbq', 'brit', 'class-party', 'class-reunion', 'class-trip', 'company-event', 'end-of-year-party', 'henna', 'parents-meeting', 'shabbat-dinner', 'teacher-gift', 'wedding'].map(t => `/rsvp/${t}`)]
 export const SITE_PAGES = 12847
 export const PRO_SHARE = PRO_PAGES.length / SITE_PAGES * 100
 // Shown rounded up to one decimal place so it never undersells the paid part.
