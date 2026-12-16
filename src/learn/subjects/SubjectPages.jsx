@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import AdaptedExam from './AdaptedExam'
 import { adaptQuestion } from './adaptQuestion'
@@ -16,6 +16,9 @@ import '../learn.css'
 // "ב" + subject name; subjects whose short name doesn't take a plain prefix (החלל, מה זה) carry inShort.
 const inSubject = s => s.inShort || `ב${s.short}`
 import './subjects.css'
+
+// Extra printable sheets for one lesson, loaded only there.
+const SensesSheets = lazy(() => import('./SensesSheets'))
 
 // Each subject's lessons (and glossary) are separate chunks, loaded only on that subject's pages.
 function useLoaded(load, key) {
@@ -161,6 +164,7 @@ function TopicPage({ subjectKey, slug }) {
     {lesson ? <InteractiveLesson t={t} quiz={quiz} onClose={() => setLesson(false)} />
       : <div className="mb-6 flex flex-wrap items-center justify-center gap-3 text-center"><button type="button" onClick={() => setLesson(true)} className="min-h-[56px] rounded-3xl bg-violet-600 px-7 text-xl font-black text-white shadow-[0_5px_0_#5b21b6] hover:bg-violet-700">🎓 התחילו שיעור אינטראקטיבי — צעד אחרי צעד</button>
         <a href="#quiz" className="inline-flex min-h-[56px] items-center rounded-3xl border-2 border-violet-600 bg-white px-6 text-lg font-black text-violet-700 hover:bg-violet-50">✅ ישר לחידון ({quiz.length} שאלות)</a></div>}
+    {path === '/learn/science/senses' && <Suspense fallback={<Loading />}><SensesSheets /></Suspense>}
     <nav className="sj-jump" aria-label="בשיעור הזה">
       {t.sections.map((x, i) => <a key={i} href={`#s${i + 1}`} className="ln-chip">{x.h}</a>)}
       <a href="#quiz" className="ln-chip">✅ חידון</a>

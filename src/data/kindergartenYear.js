@@ -16,7 +16,7 @@ export const GAN_YEAR = [
     links: [['חנוכה לילדים', '/holidays/hanukkah'], ['זמני הדלקת נרות', '/holidays/hanukkah/candle-times'], ['סביבון וירטואלי', '/holidays/hanukkah/sevivon'], ['דף צביעה: סופגנייה', '/printables/coloring/sufganiyah']] },
   { month: 'Tevet', name: 'טבת', emoji: '🧤', themes: ['חורף: קור, בגדים חמים ושמיכות', 'אני וגופי', 'חמשת החושים'],
     idea: 'שק הפתעות: ממששים חפץ בלי להסתכל ומנחשים מה זה — לומדים על חוש המישוש.',
-    links: [['מערכי מפגש לחורף', '/gan/winter-circle-time'], ['פאזל מילה: איברי הגוף', '/printables/word-puzzles'], ['חוברת עבודה לגן חובה', '/booklets/kindergarten'], ['כרטיסיות רגשות', '/printables/emotion-cards']] },
+    links: [['מערכי מפגש לחורף', '/gan/winter-circle-time'], ['חמשת החושים: דפי עבודה', '/learn/science/senses'], ['פאזל מילה: איברי הגוף', '/printables/word-puzzles'], ['חוברת עבודה לגן חובה', '/booklets/kindergarten'], ['כרטיסיות רגשות', '/printables/emotion-cards']] },
   { month: "Sh'vat", name: 'שבט', emoji: '🌳', themes: ['ט״ו בשבט — ראש השנה לאילנות', 'עצים, זרעים ונטיעה', 'שבעת המינים'],
     idea: 'זורעים עדשים על צמר גפן רטוב ומציירים כל יומיים כמה גדלו.',
     links: [['ט״ו בשבט לילדים', '/holidays/tu-bishvat'], ['שבעת המינים', '/holidays/tu-bishvat/seven-species'], ['דפי צביעה לט״ו בשבט', '/holidays/tu-bishvat/coloring']] },
