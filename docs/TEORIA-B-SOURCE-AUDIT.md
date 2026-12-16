@@ -21,3 +21,7 @@ Verified the 14 prompts, selected answers and rationales in the parking topic (i
 ## Lane choice, turns and reversing (2026-12-16)
 
 Verified all 22 prompts, keyed choices and rationales (il-b-023-044). Sources: Ministry of Transport driving textbook pp. 47-49 for turns, parallel turns and positioning, p. 28 for cornering speed, pp. 29-30 for reversing and spotting, and Ministry signs guidance on arrows (sign 813). Verified U-turn restrictions separately against the RALBAD regulation 44 amendment and the published regulation text in the Ministry teaching guidance. Clarified 032 and 041 (straight travel permitted in the current lane), 040 (what to do if a safe lane change is unavailable) and 043 (reversing farther when already able to exit safely). Tightened textbook page anchors. No options, keyed positions or eligibility flags changed. Cumulative: 96/446.
+
+## Driver distraction (2026-12-16)
+
+Compared the prompts, selected choices and explanations for all 15 items: il-d-050-059 and il-d-081-085. Checked the RALBAD text of regulations 28 and 169, the Ministry of Transport report reproducing regulation 28a, RALBAD family travel and March 2026 safe-stopping/noise guidelines, and RALBAD and Ministry of Education distraction material. Clarified prompts 051 and 057 and explanations 054, 084 and 085; tightened four citations (057-059, 085). No answer choices, answer slots or exam-eligibility settings changed. Cumulative: 111/446.
