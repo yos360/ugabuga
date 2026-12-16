@@ -464,8 +464,8 @@
     "answer": 3,
     "explain": "עריסה שתוכננה למטען מסייעת להגביל גלגול; שיטת הריתום כולה חייבת להתאים לרכב ולציוד.",
     "source": {
-      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=22",
-      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; אמצעי עזר לעיגון וריתום, עמ׳ 42–43"
+      "url": "https://www.gov.il/BlobFolder/policy/cargo-harnessing/he/%D7%A1%D7%A4%D7%A8%20%D7%93%D7%A8%D7%9A%20%D7%A8%D7%99%D7%AA%D7%95%D7%9D%20%D7%9E%D7%98%D7%A2%D7%A0%D7%99%D7%9D%20-%20%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98%202023%20%281%29.pdf#page=22",
+      "section": "משרד התחבורה, עריסה להובלת גלילי פלדה"
     },
     "checked": "2026-12-16"
   },
@@ -561,8 +561,8 @@
     "answer": 0,
     "explain": "הסידור חייב להשאיר את לוחיות הזיהוי גלויות.",
     "source": {
-      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=45",
-      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; תקנה 85(א)(2)(ג), נספח",
+      "url": "https://www.police.gov.il/menifa/07.02.231.24_2.pdf#page=5",
+      "section": "משטרת ישראל, עבירת הסתרת לוחית הזיהוי באמצעות מטען",
       "recheck": "https://www.gov.il/BlobFolder/generalpage/instructors_in_traffic_engineering/he/%D7%A8%D7%9B%D7%91%D7%99%D7%9D%20%D7%9C%D7%AA%D7%9B%D7%9F%20-%202025.pdf#page=16"
     },
     "checked": "2026-12-16"
@@ -1133,8 +1133,8 @@
     "answer": 1,
     "explain": "האטה מראש עוזרת להימנע מתיקונים חדים או בלימה חזקה בתוך הפנייה.",
     "source": {
-      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=32",
-      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כללי בטיחות לאבטחת מטענים, עמ׳ 62–63"
+      "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=116",
+      "section": "נהיגה נכונה, האטה לפני כניסה לעקומה"
     },
     "checked": "2026-12-16"
   },
@@ -1324,8 +1324,8 @@
     "answer": 0,
     "explain": "שינוי מורגש מצדיק בדיקה חוזרת של מצב המטען והריתום במקום בטוח.",
     "source": {
-      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=46",
-      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; תקנה 85(א)(3) וכללי בטיחות, עמ׳ 62–63",
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=32",
+      "section": "משרד התחבורה, בדיקה חוזרת של אבטחת המטען לאחר אירוע חריג",
       "recheck": "https://www.gov.il/BlobFolder/generalpage/instructors_in_traffic_engineering/he/%D7%A8%D7%9B%D7%91%D7%99%D7%9D%20%D7%9C%D7%AA%D7%9B%D7%9F%20-%202025.pdf#page=16"
     },
     "checked": "2026-12-16"
@@ -1363,8 +1363,8 @@
     "answer": 1,
     "explain": "בלם מנוע הוא סייען האטה ולא תחליף למערכת הבלימה הרגילה.",
     "source": {
-      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=17",
-      "section": "ספר דרך ממשלתי לאבטחת מטענים ברכב מסחרי; כוחות הפועלים, סעיפים 7–8, עמ׳ 32–33"
+      "url": "https://www.gov.il/BlobFolder/policy/securing_cargo_in_commercial_vehicles/he/Securing%20cargo%20in%20commercial%20vehicles.pdf#page=18",
+      "section": "משרד התחבורה, שימוש בסייעני האטה ובבלם מנוע"
     },
     "checked": "2026-12-16"
   },

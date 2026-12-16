@@ -7,3 +7,5 @@ The Ministry of Transport C1 table confirms the ordinary commercial/work vehicle
 No edition-level sign-off for every cargo/manual citation yet. Check these source alignments on the next pass: 020 (damaged anchorage), 024 (coil cradle), 029 (plate visibility), 032 (front blocking), 045–046 (spacing scenarios), 050–055 (systems/dynamics), 057–059 (pre-drive fault, grip and curve), 069 (restraint after movement), 071 (engine braking), 074–076 (tyre pressure/grip). No unsupported format/official exam claim.
 
 Tests: focused theory suite before commit; no full build or deployment.
+
+Follow-up: verified official references and updated links for 024, 029, 059, 069 and 071. The other source checks listed above remain open. No answer keys or answer wording changed.
