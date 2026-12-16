@@ -323,6 +323,7 @@ export default function SensoryCommunicationCards() {
     faq={faq}
     related={[
       { label: 'לוחות לבית — מטלות ושגרה', href: '/printables/home-charts' },
+      { label: 'חמשת החושים: דפי עבודה וניסויים', href: '/learn/science/senses' },
       { label: 'מוטוריקה עדינה — דפי תרגול', href: '/printables/fine-motor' },
       { label: 'כרטיסיות אותיות', href: '/printables/letter-flashcards' },
       { label: 'דפי עבודה לגן חובה', href: '/printables/kindergarten-worksheets' },
