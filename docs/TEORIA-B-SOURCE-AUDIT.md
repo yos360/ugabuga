@@ -13,3 +13,7 @@ Reviewed all 23 prompts, keyed choices and explanations in the speed topic. Cros
 ## Passing and overtaking (2026-12-16)
 
 Rechecked 15 prompts, keyed choices and explanations, il-b-045–059. Checked Ministry of Transport public driving guidance on regulations 47 and 48 (left-side rule and right-side exceptions, sight distance, crosswalk/junction/continuous line restrictions, and passing safely), and railway-crossing rules on p. 82 for 059. Clarified which side of the continuous line the dashed marking is on (052), and that the manoeuvre cannot be completed before the one-lane junction (056). No answer choices, keys or eligibility changed.
+
+## Parking and stopping (2026-12-16)
+
+Verified the 14 prompts, selected answers and rationales in the parking topic (il-b-082–095): Ministry of Transport driving material p. 55 on regulation 72, with the current ministry disability parking guidance used to cross-check marked hydrant zones and bus-stop limits, and the government legislative explanatory material used to cross-check the existing crossing rule. Clarified the marked zone, roadside measurement, blocked pedestrian passage and pedestrian railing in 085, 086, 092 and 094. No answers, answer slots or eligibility flags changed.
