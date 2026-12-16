@@ -33,3 +33,22 @@
 .cr-lessons a span{font-size:14px;color:var(--muted-foreground,#666)}
 .cr-lessons a.done{border-color:#7dd87a;background:#f3fbf3}
 .cr-lessons a[aria-current="page"]{border-color:var(--ink,#14162d)}
+
+.cr-support { background: #f0fdf4; border: 2px solid #bbf7d0; border-radius: 16px; padding: 16px 18px; }
+.cr-support-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.cr-btn2 { background: #fff !important; color: #1f2937 !important; border: 2px solid #d1d5db; }
+
+/* paid course: buy box, access link, lock (owner 16.12.2026) */
+.cr-buy{margin:18px 0;padding:16px 18px;border:2px solid var(--ink,#14162d);border-radius:18px;background:#fff8e6;box-shadow:4px 4px 0 var(--ink,#14162d)}
+.cr-buy p{margin:6px 0 10px;line-height:1.7}
+.cr-owned{background:#eef8ee}
+.cr-price{display:block;font-size:22px}
+.cr-small{font-size:14px;color:var(--muted-foreground,#666)}
+.cr-link{width:100%;padding:8px 10px;border:2px solid #d8d2c4;border-radius:10px;font:14px ui-monospace,Consolas,monospace;background:#fff}
+.cr-recover{margin-top:8px}
+.cr-recover summary{cursor:pointer;font-weight:700}
+.cr-recover form{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cr-recover input{padding:8px 10px;border:2px solid #d8d2c4;border-radius:10px;min-width:220px}
+.cr-badge{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:999px;background:#fff3c4;border:1px solid #f0b429;color:#14162d!important;font-weight:700}
+.cr-locked{font-weight:800}
+.cr-stage{grid-column:1/-1;margin:14px 0 0;font-size:19px;font-weight:900}

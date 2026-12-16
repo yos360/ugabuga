@@ -8,6 +8,8 @@ import { partyDb, partyMemory, newId } from '../../utils/partyDb'
 import useModalDialog from '../../hooks/useModalDialog'
 import { groupSlots, slotsToItems, slotId, signupLink, joinTaker, splitTaker, makeTimeSlots, makeDaySlots, packKind, unpackKind, templateOf,
   TEMPLATES, SIGNUP_FREE_MAX, SIGNUP_SLOT_MAX, SIGNUP_PLACES_MAX, MAX_NAME, MAX_NOTE } from '../../utils/signupSheet'
+import { useProUnlock } from '../../utils/proUnlock'
+import ProUnlockBox from '../../components/ui/ProUnlockBox'
 
 // רשימת הרשמה (owner, 14.12.2026: "like the sign-up sheet in Thinkabara", the free part only for now). It runs on
 // the live "מי מביא מה" lists (party_lists): every place in a slot is one list item, grouped by `cat` = "s:<slot id>".
@@ -23,7 +25,7 @@ const errorText = code => ({
   inappropriate: 'הטקסט כולל מילים שלא מתאימות לאתר. נסחו אחרת, בבקשה.',
   no_contact: 'אי אפשר לכתוב מספר טלפון. כתבו טקסט בלבד.',
   full: 'המשבצת מלאה. בחרו משבצת אחרת.',
-  sheet_full: `הרשימה מלאה: ברשימה חינמית יש מקום ל־${SIGNUP_FREE_MAX} הרשמות.`,
+  sheet_full: `הרשימה מלאה: ברשימה חינמית יש מקום ל־${SIGNUP_FREE_MAX} הרשמות. המארגנים יכולים לפתוח עוד מקומות בעוגה בוגה פרו.`,
 }[code] || 'משהו השתבש בחיבור. נסו שוב בעוד רגע.')
 function tokenFromHash(code) {
   const m = code && /[#&]k=([\w-]{8,64})/.exec(location.hash)
@@ -141,6 +143,7 @@ export default function SignupSheet() {
   const { code: code0 } = useParams()
   const [params] = useSearchParams()
   const [code, setCode] = useState(code0 || null)
+  const pro = useProUnlock('signup', code)
   const [token0] = useState(() => code0 ? tokenFromHash(code0) || partyMemory.ownerToken(code0) : null)
   const ownerToken = useRef(token0)
   const [owner, setOwner] = useState(!code0 || Boolean(token0))
@@ -235,14 +238,15 @@ export default function SignupSheet() {
   }
 
   const taken = slots.reduce((n, s) => n + s.taken.length, 0), total = slots.reduce((n, s) => n + s.places.length, 0)
-  const full = taken >= SIGNUP_FREE_MAX
+  const limit = pro.pro ? SIGNUP_PLACES_MAX : SIGNUP_FREE_MAX
+  const full = taken >= limit
   // Sign up: take the first free place of the slot; if someone took it a moment earlier, try the next one.
   const claim = async (slot, who, note) => {
     setPending(slot.id)
     try {
       const c = await ensureCreated()
       const fresh = groupSlots((await partyDb.get(c)).items)
-      if (fresh.reduce((n, s) => n + s.taken.length, 0) >= SIGNUP_FREE_MAX) throw Object.assign(new Error('sheet_full'), { code: 'sheet_full' })
+      if (fresh.reduce((n, s) => n + s.taken.length, 0) >= limit) throw Object.assign(new Error('sheet_full'), { code: 'sheet_full' })
       const free = (fresh.find(s => s.id === slot.id)?.places || []).filter(p => !p.takenBy)
       if (!free.length) throw Object.assign(new Error('full'), { code: 'full' })
       let row = null, lastErr = null
@@ -305,8 +309,8 @@ export default function SignupSheet() {
           <span className="rounded-full bg-emerald-100 px-3 py-2 font-bold text-emerald-800">{taken}/{total} נרשמו</span>
         </div>
         {details.note && <p className="mt-3 whitespace-pre-line rounded-xl bg-[var(--postit)] px-3 py-2">{details.note}</p>}
-        {full && <p className="mt-3 rounded-xl bg-amber-100 px-3 py-2 font-bold">הרשימה מלאה: ברשימה חינמית יש מקום ל־{SIGNUP_FREE_MAX} הרשמות.</p>}
-        {owner && !full && taken >= SIGNUP_FREE_MAX - 10 && <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-sm font-bold">{taken} מתוך {SIGNUP_FREE_MAX} הרשמות ברשימה חינמית.</p>}
+        {full && <p className="mt-3 rounded-xl bg-amber-100 px-3 py-2 font-bold">{pro.pro ? 'הרשימה מלאה.' : `הרשימה מלאה: ברשימה חינמית יש מקום ל־${SIGNUP_FREE_MAX} הרשמות.${owner ? '' : ' המארגנים יכולים לפתוח עוד מקומות בעוגה בוגה פרו.'}`}</p>}
+        {owner && code && (pro.pro || pro.waiting || taken >= SIGNUP_FREE_MAX - 10) && <div className="mt-3"><ProUnlockBox kind="signup" code={code} used={taken} pro={pro.pro} waiting={pro.waiting} what="הרשמות" /></div>}
         <ul className="mt-4 space-y-3">
           {slots.filter(s => s.places.length).map(s => <SlotRow key={s.id} slot={s} tpl={tpl} hide={kind.hide} mine={mine} isOwner={owner} closed={full} busy={pending === s.id} asking={asking === s.id}
             onStart={() => setAsking(s.id)} onConfirm={(who, note) => claim(s, who, note)} onCancel={() => setAsking(null)}
@@ -330,8 +334,8 @@ export default function SignupSheet() {
       </>}
       <button onClick={() => window.print()} className="no-print mt-2 w-full rounded-xl border-2 border-slate-800 bg-white px-4 py-3 font-bold">🖨️ הדפסה</button>
       {owner
-        ? <p className="mt-4 text-sm text-slate-600">חינם עד {SIGNUP_FREE_MAX} הרשמות. מי שמקבל את הקישור יכול רק להירשם ולבטל את ההרשמה של עצמו.</p>
-        : <p className="mt-4 text-sm text-slate-600">צריכים רשימה כזאת בעצמכם? <Link to="/tools/sign-up" className="font-bold underline">פתחו רשימת הרשמה בחינם</Link></p>}
+        ? <p className="mt-4 text-sm text-slate-600">{pro.pro ? '⭐ פרו: בלי מגבלת הרשמות.' : `חינם עד ${SIGNUP_FREE_MAX} הרשמות, ויותר מזה בעוגה בוגה פרו.`} מי שמקבל את הקישור יכול רק להירשם ולבטל את ההרשמה של עצמו.</p>
+        : <p className="mt-4 text-sm text-slate-600">צריכים רשימה כזאת בעצמכם? <Link to="/tools/sign-up" className="font-bold underline">פתחו רשימת הרשמה</Link></p>}
       {owner && code && <p className="mt-3 text-sm text-slate-600">פותחים מטלפון אחר? <button onClick={copyOrganizerLink} className="font-bold underline">🔑 העתקת קישור ניהול</button> — רק לכם, לא לשלוח לקבוצה.</p>}
       {owner && code && <button onClick={() => setConfirmDelete(true)} className="mt-3 text-sm text-rose-700 underline">🗑️ מחיקת הרשימה</button>}
       {owner && !code && myLists.length > 0 && <p className="mt-4 text-sm"><b>הרשימות שלי:</b> {myLists.map((l, n) => <span key={l.code}>{n > 0 && ' · '}<a className="underline" href={`/hr/${l.code}`}>{l.title}</a></span>)}</p>}

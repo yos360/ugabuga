@@ -1,3 +1,4 @@
+import { FREE_PCT } from '../../data/pro'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { logInviteCta } from '../../utils/liveActivity'
@@ -56,18 +57,18 @@ const CONTEXTS = {
     title: 'בזמן שאתם כאן 🎈',
     text: 'עוגה בוגה — אתר חינמי למשפחה עם כל מה שצריך למסיבה הבאה.',
     links: [['/games/birthday', '🎲', 'משחקים ליום הולדת'], ['/invitation', '💌', 'הזמנה מעוצבת בחינם'], ['/printables/coloring', '🖍️', 'דפי צביעה להדפסה']],
-    own: ['/rsvp', 'גם לכם יש אירוע? יוצרים אישור הגעה בחינם'],
+    own: ['/rsvp', 'גם לכם יש אירוע? יוצרים אישור הגעה'],
   },
   event: {
     title: 'בזמן שאתם כאן ✨',
     text: 'עוגה בוגה — כלים חינמיים לאירועים, ומשחקים ודפי פעילות לילדים.',
     links: [['/invitation', '💌', 'הזמנה מעוצבת'], ['/tools', '🧰', 'כל הכלים למארגנים'], ['/games', '🎲', 'משחקים לילדים']],
-    own: ['/rsvp', 'גם לכם יש אירוע? יוצרים אישור הגעה בחינם'],
+    own: ['/rsvp', 'גם לכם יש אירוע? יוצרים אישור הגעה'],
   },
   bring: {
     title: 'בזמן שאתם כאן 🧺',
     text: 'עוגה בוגה — אתר חינמי למשפחה עם כל מה שצריך למסיבה הבאה.',
-    links: [['/games/birthday', '🎲', 'משחקים למסיבה'], ['/invitation', '💌', 'הזמנה מעוצבת בחינם'], ['/rsvp', '✅', 'אישורי הגעה בחינם']],
+    links: [['/games/birthday', '🎲', 'משחקים למסיבה'], ['/invitation', '💌', 'הזמנה מעוצבת בחינם'], ['/rsvp', '✅', 'אישורי הגעה']],
     own: ['/tools/bring-list', 'מארגנים אירוע? פותחים רשימת "מי מביא מה" בחינם'],
   },
   teacher: {
@@ -134,7 +135,7 @@ export default function SiteInvite({ context = 'party', className = '', compact 
       <span className="flex-1"><b className="block text-lg">{label}</b><small className="text-sm text-slate-600">{sub}</small></span>
       <span className="text-2xl text-slate-500" aria-hidden="true">‹</span>
     </Link>)}</div>
-    <p className="mt-3 text-sm text-slate-500">בחינם לגמרי · בלי הרשמה</p>
+    <p className="mt-3 text-sm text-slate-500">{FREE_PCT}% מהאתר בחינם · בלי הרשמה</p>
     <p className="mt-2 text-sm"><Link to="/" className="font-bold underline">🎂 לכל האתר</Link></p>
   </nav>
   return <aside className={`rounded-3xl border-2 border-violet-200 bg-gradient-to-b from-violet-50 to-white p-5 text-center ${className}`} aria-label="עוד באתר עוגה בוגה" dir="rtl">

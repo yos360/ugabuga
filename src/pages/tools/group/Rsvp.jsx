@@ -1,4 +1,4 @@
-import { createContext, lazy, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import SEO from '../../../components/ui/SEO'
 import SeoBody, { faqSchema } from '../../../components/ui/SeoBody'
@@ -6,6 +6,8 @@ import QuickAnswer from '../../../components/ui/QuickAnswer'
 import Breadcrumbs from '../../../components/ui/Breadcrumbs'
 import PrintPreview from '../../../components/ui/PrintPreview'
 import { rsvpDb, groupMemory, groupErrorText, newToken, tokenFromHash } from '../../../utils/groupDb'
+import { useProUnlock } from '../../../utils/proUnlock'
+import ProUnlockBox from '../../../components/ui/ProUnlockBox'
 import { LIMITS, cleanText, parseNames, validateRsvpAnswer, rsvpTotals, missingInvitees, guestPicks } from '../../../utils/groupTools'
 import { card, input, btn, btnMain, btnWa, useToast, copyText, openWhatsApp, ConfirmDialog, ErrorPanel, Stepper, Field, OrganizerTools } from './GroupUi'
 import { isRsvpV2, RESPONSE_FILTERS, filterResponses, responseCsv } from '../../../utils/rsvpExperience'
@@ -18,7 +20,6 @@ import BirthdayCalendarReminder from './BirthdayCalendarReminder'
 import { isBirthdayEvent } from '../../../utils/holidayCalendar'
 import { parsePhoneBook, savePhoneText } from '../../../utils/personalReminders'
 import { trackRsvp, claimFirstAnswer } from '../../../utils/rsvpFunnel'
-const RsvpUpgradePanel = lazy(() => import('./RsvpUpgradePanel'))
 import { RSVP_TYPES, rsvpType } from '../../../utils/rsvpTypes'
 import { RSVP_TYPES_EN, rsvpTypeEn } from '../../../utils/rsvpTypesEn'
 import { RSVP_LANGS, t, translateError } from '../../../utils/rsvpI18n'
@@ -311,6 +312,7 @@ function HostView({ ev, setEv, token, show, reload, onDeleted }) {
   const [printing, setPrinting] = useState(false)
   const [confirm, setConfirm] = useState(null)
   const responses = useMemo(() => ev.responses || [], [ev.responses])
+  const pro = useProUnlock('rsvp', site === 'he' ? ev.code : null)
   const totals = useMemo(() => rsvpTotals(responses), [responses])
   const missing = useMemo(() => missingInvitees(ev.invitees || [], responses), [ev.invitees, responses])
   const link = guestLink(site, ev.code)
@@ -435,7 +437,7 @@ function HostView({ ev, setEv, token, show, reload, onDeleted }) {
         <Link to={invitation.to} className={`${btn} mt-3 w-full`}>{invitation.label}</Link>
         {S.bringList && <Link to={S.bringList.to} className={`${btn} mt-2 w-full`}>{S.bringList.label}</Link>}
       </section>
-      {site === 'he' && <Suspense fallback={null}><RsvpUpgradePanel code={ev.code} /></Suspense>}
+      {site === 'he' && <ProUnlockBox kind="rsvp" code={ev.code} used={responses.length} pro={pro.pro} waiting={pro.waiting} />}
       <section className={card}>
         <h2 className="text-xl font-bold">{S.reminderTitle}</h2>
         {ev.invitees?.length > 0

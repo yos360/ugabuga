@@ -22,6 +22,9 @@ for (const meta of own) {
     for (const l of c.lessons) {
       assert.ok(!slugs.has(l.slug), `duplicate ${l.slug}`); slugs.add(l.slug)
       assert.ok(l.title && l.short && l.seo && l.emoji, l.slug)
+      // Paid lessons (owner 16.12.2026) carry titles only here; their content is checked in course-paid.test.mjs
+      // and they stay out of the sitemap (noindex).
+      if (l.paid) { assert.ok(!sitemap.includes(`https://ugabuga.co.il/courses/${c.slug}/${l.slug}<`), `${l.slug} paid, not in sitemap`); continue }
       assert.ok(l.body.length >= 3 && l.practice.length >= 2, l.slug)
       assert.ok(l.quiz.length >= 3, l.slug)
       for (const [q, opts, ok, why] of l.quiz) {

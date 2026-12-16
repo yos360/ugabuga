@@ -20,6 +20,7 @@ export const COURSES = [
   { slug: 'piano', emoji: '🎹', title: 'פסנתר למתחילים', short: 'המקלדת, שמות התווים, שיר ראשון, קצב ושתי ידיים', who: 'לילדים ולמבוגרים, על אורגנית או פסנתר באתר' },
   { slug: 'first-grade', emoji: '🎒', title: 'הכנה לכיתה א׳ להורים', short: 'צלילים ואותיות, מספרים, מוטוריקה, עצמאות ותוכנית לקיץ', who: 'להורים לילדי גן חובה' },
   { slug: 'spanish', emoji: '🇪🇸', title: 'ספרדית למתחילים', short: 'הגייה, ברכות, מספרים, אוכל, ser ו־estar ו־50 משפטים לטיול', who: 'לנוער ולמבוגרים מאפס' },
+  { slug: 'claude-website', emoji: '🚀', title: 'בונים אתר עם Claude מא׳ עד ת׳', short: 'מאפס: אתר חי, חיבור לכל השירותים, קריינות וסרטונים שעולים לבד', who: 'למבוגרים ולבעלי עסקים, בלי ידע בתכנות', price: 299 },
   { slug: 'excel', href: '/excel', emoji: '📗', title: 'קורס אקסל', short: '10 שיעורים עם גיליון חי שבודק כל משימה', who: 'למתחילים מאפס' },
   { slug: 'typing', href: '/typing', emoji: '⌨️', title: 'הקלדה עיוורת', short: '25 שיעורים, מקלדת צבעונית ומילים לדקה', who: 'לילדים ולמבוגרים' },
 ]
@@ -42,6 +43,7 @@ export const LOAD = {
   piano: () => import('./data/piano.js'),
   'first-grade': () => import('./data/first-grade.js'),
   spanish: () => import('./data/spanish.js'),
+  'claude-website': () => import('./data/claude-website.js'),
 }
 
 export const courseMeta = slug => COURSES.find(c => c.slug === slug && !c.href)

@@ -2,7 +2,7 @@
 // A slot with N places is stored as N list items with the same text and cat "s:<slot id>"; each item holds one name.
 // The free sheet matches Thinkabara's free sign-up sheet (owner, 14.12.2026): up to 50 sign-ups, slots with a date,
 // a time and room for several people, a note next to each name, and an option to hide names. Paid extras come later.
-export const SIGNUP_FREE_MAX = 50 // sign-ups per free sheet
+export const SIGNUP_FREE_MAX = 30 // sign-ups per free sheet (owner 16.12.2026; Pro opens up to SIGNUP_PLACES_MAX)
 export const SIGNUP_SLOT_MAX = 50 // places in one slot
 export const SIGNUP_PLACES_MAX = 150 // places on one sheet (list items)
 const SLOT = /^s:([\w-]{1,24})$/

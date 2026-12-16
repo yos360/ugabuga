@@ -1,6 +1,8 @@
 // Tranzila's server-to-server notice after a payment. Marks the order paid only when: the order exists and is unpaid,
 // Response is 000, the sum matches the order, and the currency is shekels (1). Card details are never stored.
 import { tokenOk } from './_packs.js'
+import { sendAccess } from '../course/_access.js'
+import { rsvpProSync } from '../pro.js'
 const run = async ({ request, env }) => {
   const u = new URL(request.url), f = Object.fromEntries(u.searchParams)
   try {
@@ -10,7 +12,7 @@ const run = async ({ request, env }) => {
   } catch { return new Response('bad', { status: 400 }) }
   const o = String(f.order || f.o || '')
   if (!tokenOk(o)) return new Response('no order', { status: 400 })
-  const r = await env.DB.prepare('SELECT sum, status FROM ug_orders WHERE token = ?').bind(o).first()
+  const r = await env.DB.prepare('SELECT sum, status, pack, meta FROM ug_orders WHERE token = ?').bind(o).first()
   if (!r) return new Response('unknown', { status: 404 })
   if (r.status === 'paid') return new Response('ok')
   const now = Math.floor(Date.now() / 1000), asn = Number(request.cf?.asn) || 0
@@ -18,6 +20,10 @@ const run = async ({ request, env }) => {
   if (!good) { await env.DB.prepare("UPDATE ug_orders SET status = ?, asn = ?, tz_code = ? WHERE token = ? AND status != 'paid'").bind(String(f.Response) === '000' ? 'check' : 'failed', asn, String(f.Response || '').slice(0, 8), o).run(); return new Response('ok') }
   const email = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(String(f.email || '')) ? String(f.email).trim().toLowerCase().slice(0, 120) : ''
   await env.DB.prepare("UPDATE ug_orders SET status = 'paid', paid_ts = ?, tz_index = ?, tz_code = ?, asn = ?, email = ? WHERE token = ? AND status != 'paid'").bind(now, String(f.index || '').slice(0, 20), String(f.ConfirmationCode || '').slice(0, 20), asn, email, o).run()
+  // A course buyer gets the personal access link by email too, so access survives a new browser or phone.
+  if (r.pack === 'course_cw' && email) await sendAccess(env, email, 'claude-website', o, u.origin)
+  // RSVP Pro: the answer limit lives in Supabase, so the paid event is marked there too.
+  if (r.pack === 'rsvp_pro') await rsvpProSync(env, r.meta)
   return new Response('ok')
 }
 export const onRequestGet = run
