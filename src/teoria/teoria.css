@@ -58,3 +58,16 @@
 
 .il-theory-road-banner svg{display:block;width:min(100%,530px);height:auto;margin-inline:auto}
 .il-theory-town{display:block;color:#506768;font-size:.74rem;font-weight:550;margin-block-start:.15rem}
+
+/* Keep the in-session action reachable even inside the app's overflow wrapper. */
+.il-theory-top > button {
+  position:fixed;
+  inset-inline-end:max(.75rem, env(safe-area-inset-left));
+  inset-block-end:max(.75rem, env(safe-area-inset-bottom));
+  z-index:25;
+  white-space:nowrap;
+  box-shadow:0 3px 12px #21133560;
+}
+.il-theory:has(.il-theory-top > button) .il-theory-shell {
+  padding-block-end:calc(4.5rem + env(safe-area-inset-bottom));
+}
