@@ -292,6 +292,30 @@ export default function Studio({ product = 'album', event = 'wedding', collage =
   // ---------- export ----------
   const [exportMsg, setExportMsg] = useState('')
   const lowCount = useMemo(() => doc.pages.reduce((n, p) => n + p.items.filter(it => { const ph = it.type === 'photo' && it.photo && getPhoto(it.photo); return ph && dpiLevel(effectiveDpi(ph.w, ph.h, it.w, it.h, it.zoom)) === 'low' }).length, 0), [doc])
+  // Collage print quality (300 DPI) is UGABUGA Pro, ₪9.99 (owner 16.12.2026): one payment unlocks it on this device
+  // for 48 hours. The free download stays, at screen quality (100 DPI), which is plenty for WhatsApp and the phone.
+  const proCollage = product === 'collage'
+  const [pro, setPro] = useState(false), [paying, setPaying] = useState(false)
+  useEffect(() => {
+    if (!proCollage) return
+    try { const v = JSON.parse(localStorage.getItem('ug-collage-pro') || 'null'); if (v && v.until > Date.now()) setPro(true) } catch { /* private mode */ }
+    const o = new URLSearchParams(location.search).get('paid') || ''
+    if (!/^[a-f0-9]{24}$/.test(o)) return
+    fetch(`/api/pay?o=${o}`).then(r => r.json()).then(j => {
+      if (!j?.ok || j.pack !== 'collage' || j.status !== 'paid') return
+      try { localStorage.setItem('ug-collage-pro', JSON.stringify({ o, until: Date.now() + 48 * 3600e3 })) } catch { /* ignore */ }
+      setPro(true); setExportMsg('תודה! ⭐ איכות ההדפסה פתוחה במכשיר הזה ל־48 שעות. לחצו על אחד מכפתורי ההורדה.')
+    }).catch(() => {})
+  }, [proCollage])
+  const buyPro = async () => {
+    setPaying(true)
+    try { localStorage.setItem('ug-collage-kind', location.pathname) } catch { /* ignore */ }
+    try {
+      const j = await (await fetch('/api/pay', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pack: 'collage', meta: String(collage || '').slice(0, 40) }) })).json()
+      if (j?.url) { location.href = j.url; return }
+    } catch { /* below */ }
+    setPaying(false); setExportMsg('לא הצלחנו לפתוח את דף התשלום. נסו שוב בעוד רגע.')
+  }
   const doExport = async fmt => {
     setSel(null)
     try {
@@ -300,7 +324,7 @@ export default function Studio({ product = 'album', event = 'wedding', collage =
         setExportMsg(`הקובץ ירד ✔️ רזולוציה: ${dpi} DPI${dpi < 300 ? ' (המכשיר הזה מגביל את הגודל; במחשב יוצא 300 DPI)' : ''}.`)
       } else {
         setBusy('מכינים את התמונה…')
-        const { blob, dpi } = await exportImage(doc, fmt, doc.sizeId === 'story' || doc.sizeId === 'sq' ? 200 : 300)
+        const { blob, dpi } = await exportImage(doc, fmt, proCollage && !pro ? 100 : doc.sizeId === 'story' || doc.sizeId === 'sq' ? 200 : 300)
         const name = `collage-${doc.collage}.${fmt}`
         if (fmt !== 'png' && canShareFiles() && /Android|iPhone|iPad/.test(navigator.userAgent)) await shareBlob(blob, name); else downloadBlob(blob, name)
         setExportMsg(`התמונה ירדה ✔️ (${dpi} DPI)`)
@@ -478,8 +502,14 @@ export default function Studio({ product = 'album', event = 'wedding', collage =
               <p className="m-0 mt-2 text-xs text-slate-500">{printDpi(doc.size, doc.bleed)} DPI · sRGB · הקבצים ממוספרים 001, 002… כמו שמעבדות האלבומים מבקשות.</p>
             </details>
           </> : <div className="grid gap-2">
-            {!doc.transparent && <button type="button" disabled={!!busy} onClick={() => doExport('jpg')} className="min-h-[52px] rounded-xl bg-rose-500 px-4 py-2 text-lg font-bold text-white disabled:opacity-60">⬇️ JPG באיכות גבוהה</button>}
-            <button type="button" disabled={!!busy} onClick={() => doExport('png')} className={doc.transparent ? 'min-h-[52px] rounded-xl bg-rose-500 px-4 py-2 text-lg font-bold text-white' : btn}>⬇️ PNG{doc.transparent ? ' שקוף' : ''}</button>
+            {proCollage && pro && <p className="m-0 rounded-lg bg-amber-100 px-2 py-1 text-sm font-black">⭐ עוגה בוגה פרו: איכות הדפסה פתוחה</p>}
+            {!doc.transparent && <button type="button" disabled={!!busy} onClick={() => doExport('jpg')} className="min-h-[52px] rounded-xl bg-rose-500 px-4 py-2 text-lg font-bold text-white disabled:opacity-60">⬇️ JPG {proCollage && !pro ? 'בחינם (איכות מסך)' : 'באיכות גבוהה'}</button>}
+            <button type="button" disabled={!!busy} onClick={() => doExport('png')} className={doc.transparent ? 'min-h-[52px] rounded-xl bg-rose-500 px-4 py-2 text-lg font-bold text-white' : btn}>⬇️ PNG{doc.transparent ? ' שקוף' : ''}{proCollage && !pro ? ' בחינם' : ''}</button>
+            {proCollage && !pro && <div className="rounded-xl border-2 border-amber-400 bg-amber-50 p-2">
+              <p className="m-0 text-xs font-black text-amber-700">⭐ עוגה בוגה פרו</p>
+              <button type="button" disabled={paying || !!busy} onClick={buyPro} className="mt-1 min-h-[48px] w-full rounded-xl bg-orange-500 px-3 py-2 font-black text-white disabled:opacity-60">{paying ? 'פותח תשלום…' : 'איכות הדפסה 300 DPI · ₪9.99'}</button>
+              <p className="m-0 mt-1 text-xs text-slate-600">להדפסה בגודל A4, A3 או פוסטר. תשלום חד־פעמי, פתוח ל־48 שעות במכשיר הזה.</p>
+            </div>}
           </div>}
           {exportMsg && <p className="m-0 mt-2 text-sm font-bold" role="status">{exportMsg}</p>}
         </div>
