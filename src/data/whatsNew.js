@@ -1,6 +1,7 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-17', emoji: '🧭', title: 'מיפוי שפה וקריאה לכיתה ב׳', blurb: 'ערכה להדפסה למורות: הברות ומילים, שלושה טקסטים קצרים מנוקדים, משימות שפה, הכתבה, דף רישום וטבלה לכל הכיתה.', to: '/learn/reading/mapping-grade-2', kind: 'learn' },
   { date: '2026-12-17', emoji: '💐', title: 'מתנה ליום המחנך עד 30 ₪', blurb: 'עשרה רעיונות לצוות הגן ולמורים שמתאימים לכולם, מחשבון כמה יוצא לכל משפחה וכרטיס תודה להדפסה.', to: '/gifts/teacher-day', kind: 'family' },
   { date: '2026-12-17', emoji: '🔐', title: 'חדר בריחה לט״ו בשבט', blurb: 'השתיל נעלם והדוכיפת השאירה פתק: חמש תחנות על עצים, פירות ושבעת המינים, לגן חובה ולכיתות ג׳–ו׳. על המקרן או להדפסה עם מנעול מנייר.', to: '/holidays/tu-bishvat/escape-room', kind: 'play' },
   { date: '2026-12-17', emoji: '🧮', title: 'חשבון של ט״ו בשבט מגן עד כיתה ו׳', blurb: 'שש בעיות לכל שכבה עם פירות, שתילים ומטעים, דף תשובות להדפסה ומשחק מטע של כפל, חיבור ואחוזים.', to: '/holidays/tu-bishvat/math', kind: 'print' },
