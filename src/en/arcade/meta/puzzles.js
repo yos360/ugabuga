@@ -2,6 +2,17 @@
 // Key = the Hebrew slug (/online-games/<slug>). Add a game here ONLY once its component is fully translated.
 // { emoji, name, tagline, title, description (<=160 chars), how:[], tips:[], skills:[], faq?:[{q,a}] }
 export const PUZZLES = {
+  'pairs-to-ten': {
+    emoji: "🔟",
+    name: "Pairs to Ten",
+    tagline: "Match equals or make ten",
+    title: "Pairs to Ten – 30 free number matching puzzles",
+    description: "Which numbers make a pair? Join equal digits or two numbers adding to ten across an open line. Clear 30 original grids and try two free move-limit challenges.",
+    ages: "6+",
+    how: ["Pick two equal numbers or two numbers totaling ten, such as 4 and 6 or 4 and 4.","Use a straight row, column or diagonal with only empty squares between the digits.","The button beside a row shifts it left by one. The first square wraps to the other end. Empty the entire grid.","In expert challenges a row shift and a cleared pair each cost one move."],
+    tips: ["A pair in the middle may open a clear line between distant numbers.","In a move-limit challenge, reserve one move for every remaining pair."],
+    skills: ["Adding to ten","Planning moves","Pattern recognition"],
+  },
   'ball-sort': {
     emoji: '🧪',
     name: 'Ball Sort',

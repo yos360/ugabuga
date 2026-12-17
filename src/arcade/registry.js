@@ -5,6 +5,21 @@ import { BRAIN_GAMES } from './brainRegistry.js'
 // classic, generic puzzle mechanic (tap-away blocks, sorting, doubling numbers, block
 // placing, sliding cars) — no names, graphics or levels taken from any existing app.
 export const ARCADE = [
+  {
+    slug: "pairs-to-ten",
+    mood: "breezy",
+    emoji: "🔟",
+    color: "#a3cee0",
+    name: "זוגות לעשר",
+    tagline: "מצאו זוגות שווים או סכום עשר",
+    seoTitle: "זוגות לעשר – משחק התאמת מספרים עם 30 לוחות בחינם",
+    description: "אילו זוגות נעלמים? בחרו שני מספרים שווים או שני מספרים שסכומם עשר לאורך קו פנוי. 30 לוחות מקוריים ושתי חידות לדוגמה עם מגבלת מהלכים.",
+    ages: "6+",
+    how: ["בחרו מספר ואחריו מספר שווה לו או משלים לעשר. למשל 4 עם 6, או 4 עם 4.","אפשר לחבר בשורה, בטור או באלכסון ישר. בין המספרים מותרות רק משבצות ריקות.","הכפתור בקצה השורה מזיז אותה צעד שמאלה. המשבצת הראשונה עוברת לקצה השני. פנו את הלוח כולו.","בחידות המומחים גם הזזת שורה וגם הסרת זוג עולות מהלך אחד."],
+    tips: ["הסרת זוג באמצע עשויה לחבר שני מספרים שהיו רחוקים.","בלוח עם הגבלת מהלכים, השאירו מהלך אחד לכל זוג שעדיין לא הוסר."],
+    skills: ["חיבור עד עשר","תכנון מהלכים","זיהוי קווים"],
+    component: lazy(() => import('./games/TensGarden')),
+  },
   ...BRAIN_GAMES,
   {
     slug: 'flying-cubes',
