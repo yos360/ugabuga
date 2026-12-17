@@ -86,7 +86,7 @@ export default function Search() {
           <h2>{KINDS[kind].label} <small>({list.length})</small></h2>
           <ul>
             {list.slice(0, visibleFor(kind)).map(r => (
-              <li key={r.to}><Link to={r.to}><span className="site-search-emoji" aria-hidden="true">{r.emoji}</span><span><b>{r.title}</b>{r.desc && <small>{r.desc}</small>}</span></Link></li>
+              <li key={r.to}><Link to={r.to} reloadDocument={r.fullPage === true} data-full-page={r.fullPage === true ? "" : undefined}><span className="site-search-emoji" aria-hidden="true">{r.emoji}</span><span><b>{r.title}</b>{r.desc && <small>{r.desc}</small>}</span></Link></li>
             ))}
           </ul>
           {list.length > visibleFor(kind) && <button type="button" className="site-search-more" onClick={() => showMore(kind)}>הצגת תוצאות נוספות — מוצגות {visibleFor(kind)} מתוך {list.length}</button>}

@@ -72,7 +72,7 @@ export default function OnlineGamesHub() {
         <span className="arc-play-chip">לעמוד</span>
       </Link>
       <div className="arc-grid">
-        <a href="/online-games/arrow-maze-3d/" className="arc-card" style={{ '--game-color': '#77c4aa' }}>
+        <a href="/online-games/arrow-maze-3d/" data-full-page className="arc-card" style={{ '--game-color': '#77c4aa' }}>
           <span className="arc-card-art" aria-hidden="true">✦</span>
           <h2>מבוך האור בתלת־ממד</h2>
           <p>פנו שלוש שכבות של חצים, שחררו את עמודי האבן וחשפו את התמונה.</p>
