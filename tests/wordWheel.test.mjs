@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { wheels } from '../src/arcade/games/wheels.mjs'
-import { fold, layout, shuffle, spell } from '../src/arcade/games/wordWheelLogic.mjs'
+import { classify, fold, layout, shuffle, spell } from '../src/arcade/games/wordWheelLogic.mjs'
 for (const [lang, rows] of Object.entries(wheels)) {
   test('Word Wheel ' + lang + ' has 30 playable, connected crosswords', () => {
     assert.equal(new Set(rows).size, 30)
@@ -30,4 +30,17 @@ for (const [lang, rows] of Object.entries(wheels)) {
 test('Final forms share their base key, but a button may only be used once', () => {
   assert.equal(fold('ךםןףץ'), 'כמנפצ')
   assert.equal(spell(['A','B'], 'ABA'), null)
+})
+
+test('accept whole words while preserving ambiguous prefixes in both languages',()=>{
+  const he=wheels.he[2].split(' ')
+  assert.equal(classify(he,[],'א'),'partial')
+  assert.equal(classify(he,[],'אב'),'ambiguous')
+  assert.equal(classify(he,[],'אבנ'),'accept')
+  assert.equal(classify(he,['אבן'],'אב'),'accept')
+  assert.equal(classify(he,['אב'],'אב'),'partial')
+  assert.equal(classify(he,['אבן'],'אבן'),'duplicate')
+  assert.equal(classify(he,[],'בנא'),'invalid')
+  assert.equal(classify(['FLOW','FLOWER'],[],'FLOW'),'ambiguous')
+  assert.equal(classify(['FLOW','FLOWER'],[],'FLOWER'),'accept')
 })

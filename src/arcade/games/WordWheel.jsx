@@ -1,21 +1,21 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowRight, Check, ChevronLeft, ChevronRight, Lightbulb, RotateCcw, Shuffle, Undo2, ZoomIn, ZoomOut } from 'lucide-react'
-import { fold, layout, shuffle } from './wordWheelLogic.mjs'
+import { ArrowRight, ChevronLeft, ChevronRight, Lightbulb, RotateCcw, Shuffle, Undo2, ZoomIn, ZoomOut } from 'lucide-react'
+import { classify, fold, layout, shuffle } from './wordWheelLogic.mjs'
 import { wheels } from './wheels.mjs'
 import './wordWheel.css'
 
 const labels = {
   he: {
     title:'גלגל מילים ותשבץ', level:'שלב', undo:'ביטול', zoom:'הגדלה', mix:'ערבוב', reset:'התחלה מחדש',
-    hint:'רמז', start:'גררו בין האותיות או הקישו עליהן לפי הסדר', send:'בדיקה', next:'לשלב הבא',
+    hint:'רמז', start:'גררו בין האותיות או הקישו עליהן לפי הסדר', next:'לשלב הבא',
     missing:'המילה לא בתשבץ הזה', duplicate:'כבר מצאתם את המילה', done:'פתרתם את התשבץ!', words:'מילים',
-    last:'פתרתם את כל התשבצים!', prev:'הקודם', later:'הבא', space:'אותיות סופיות מתחלפות אוטומטית',
+    last:'פתרתם את כל התשבצים!', finish:'השלמתם את השלב האחרון!', prev:'הקודם', later:'הבא', space:'אותיות סופיות מתחלפות אוטומטית',
   },
   en: {
     title:'Word Wheel Crossword', level:'Level', undo:'Undo', zoom:'Zoom', mix:'Shuffle', reset:'Restart',
-    hint:'Hint', start:'Swipe through the letters or tap them in order', send:'Check', next:'Next puzzle',
+    hint:'Hint', start:'Swipe through the letters or tap them in order', next:'Next puzzle',
     missing:'Not in this crossword', duplicate:'You already found that word', done:'Crossword complete!', words:'words',
-    last:'You solved every crossword!', prev:'Previous', later:'Next', space:'Type letters and press Enter to check',
+    last:'You solved every crossword!', finish:'Final crossword complete!', prev:'Previous', later:'Next', space:'Type, tap or swipe to find words',
   },
 }
 function read(key, rows) {
@@ -29,7 +29,10 @@ function read(key, rows) {
   return { index:0, solved:rows.map(() => []) }
 }
 const point = (i,n) => [50 + 36*Math.sin(i*2*Math.PI/n),50 - 36*Math.cos(i*2*Math.PI/n)]
-export default function WordWheel({lang='en',onReport}) {
+export default function WordWheel(props) {
+  return <Puzzle key={props.lang} {...props} />
+}
+function Puzzle({lang='en',onReport}) {
   const he = lang === 'he', t = he ? labels.he : labels.en
   const rows = he ? wheels.he : wheels.en
   const key = 'word-wheel:1:' + (he ? 'he' : 'en')
@@ -39,17 +42,33 @@ export default function WordWheel({lang='en',onReport}) {
   const [note, setNote] = useState('')
   const [zoom, setZoom] = useState(false)
   const [shown, setShown] = useState([])
+  const pending = useRef(null), advance = useRef(null), feedback = useRef(null)
   const wheel = useRef(null), gesture = useRef(null), root = useRef(null)
   const row = rows[index], found = solved[index], words = row.split(' ')
   const puzzle = useMemo(() => layout(row,he), [row,he])
   const letters = shuffle(fold(words[0]),index + turn)
   const done = found.length === words.length
-  const unfinished = solved.findIndex((list,i) => list.length < rows[i].split(' ').length)
   const total = solved.filter((list,i) => list.length === rows[i].split(' ').length).length
   const wordAt = p => p.map(i => letters[i]).join('')
   const selected = wordAt(path)
   const coords = letters.map((_,i) => point(i,letters.length))
-  const message = done ? unfinished === -1 ? t.last : t.done : note || t.start
+  const last = index === rows.length - 1
+  const message = done ? total === rows.length ? t.last : last ? t.finish : t.done : note || t.start
+  useEffect(() => () => {
+    clearTimeout(pending.current)
+    clearTimeout(advance.current)
+    clearTimeout(feedback.current)
+  }, [])
+  function cancelInput() {
+    clearTimeout(pending.current)
+    clearTimeout(feedback.current)
+    setNote('')
+  }
+  function announce(text) {
+    clearTimeout(feedback.current)
+    setNote(text)
+    feedback.current = setTimeout(() => setNote(''), 1400)
+  }
 
   useEffect(() => {
     try { localStorage.setItem(key,JSON.stringify({index,solved})) } catch { /* Play in memory. */ }
@@ -59,7 +78,8 @@ export default function WordWheel({lang='en',onReport}) {
 
   function change(i, list) {
     gesture.current = null
-    setNote('')
+    clearTimeout(advance.current)
+    cancelInput()
     setShown([])
     setPath([])
     if (i !== index) setTurn(0)
@@ -67,20 +87,30 @@ export default function WordWheel({lang='en',onReport}) {
   }
   function submit(p) {
     if (!p.length || done) return
+    cancelInput()
     root.current?.focus({preventScroll:true})
     const word = words.find(w => fold(w) === wordAt(p))
     setPath([])
-    if (!word || found.includes(word)) { setNote(word ? t.duplicate : t.missing); return }
-    change(index,[...found,word])
-    setNote('✓ ' + word)
+    if (!word || found.includes(word)) { announce(word ? t.duplicate : t.missing); return }
+    const answers = [...found,word]
+    change(index,answers)
+    if (answers.length === words.length && !last) {
+      // Only a newly completed word schedules navigation. Restored boards stay put.
+      advance.current = setTimeout(() => {
+        setTurn(0)
+        save(current => current.index === index && current.solved[index].length === words.length
+          ? {...current,index:index+1} : current)
+      }, 1050)
+    } else announce('✓ ' + word)
   }
   function undo() {
-    setNote('')
+    cancelInput()
     if (path.length) setPath(path.slice(0,-1))
     else if (shown.length) setShown(shown.slice(0,-1))
     else if (found.length) change(index,found.slice(0,-1))
   }
   function hint() {
+    cancelInput()
     setPath([])
     const next = puzzle.cells.find(c => !shown.includes(c) && !c.words.some(w => found.includes(w)))
     if (next) { setShown([...shown,next]); setNote(t.hint + ' · ' + next.letter) }
@@ -88,15 +118,22 @@ export default function WordWheel({lang='en',onReport}) {
   }
   function add(i) {
     if (done || i < 0) return
-    setNote('')
-    if (path.at(-1) === i) setPath(path.slice(0,-1))
-    else if (!path.includes(i)) setPath([...path,i])
+    cancelInput()
+    if (path.at(-1) === i) { setPath(path.slice(0,-1)); return }
+    if (path.includes(i)) return
+    const nextPath = [...path,i]
+    const kind = classify(words,found,wordAt(nextPath))
+    if (kind === 'accept') { submit(nextPath); return }
+    setPath(nextPath)
+    if (kind === 'partial') return
+    if (nextPath.length === letters.length) submit(nextPath)
+    else pending.current = setTimeout(() => submit(nextPath),kind === 'ambiguous' ? 1150 : 850)
   }
   function start(e,i) {
     if (done || !e.isPrimary || e.button) return
     e.currentTarget.setPointerCapture(e.pointerId)
+    cancelInput()
     gesture.current = { id:e.pointerId, start:i, trail:[i] }
-    setNote('')
   }
   function move(e) {
     const g = gesture.current
@@ -117,7 +154,7 @@ export default function WordWheel({lang='en',onReport}) {
     else add(g.start)
   }
   function keydown(e) {
-    if (e.altKey || e.metaKey || e.ctrlKey || e.repeat) return
+    if (gesture.current || e.altKey || e.metaKey || e.ctrlKey || e.repeat) return
     if (e.key === 'Backspace') { e.preventDefault(); undo() }
     else if (e.key === 'Enter' && path.length) { e.preventDefault(); submit(path) }
     else if (/^[a-zA-Zא-ת]$/.test(e.key)) {
@@ -125,8 +162,7 @@ export default function WordWheel({lang='en',onReport}) {
       add(letters.findIndex((c,i) => c === fold(e.key) && !path.includes(i)))
     }
   }
-  const next = solved.findIndex((list,i) => i>index && list.length<rows[i].split(' ').length)
-  return <section className={'ww-root'+(zoom?' ww-zoom':'')} tabIndex={-1} ref={root} dir={he?'rtl':'ltr'} onKeyDown={keydown} data-done={done}>
+  return <section className={'ww-root'+(zoom?' ww-zoom':'')} tabIndex={-1} ref={root} dir={he?'rtl':'ltr'} onKeyDown={keydown} data-done={done} data-level={index+1} aria-label={t.title+' · '+t.level+' '+(index+1)}>
 
     <div className="ww-wrap">
       <header className="ww-strip">
@@ -141,7 +177,7 @@ export default function WordWheel({lang='en',onReport}) {
             style={{gridColumn:c.x+1,gridRow:c.y+1}}>{filled || shown.includes(c) ? c.letter : ''}</span>
         })}
       </div>
-      <div className="ww-note" role="status">{message}</div>
+      <div className="ww-note" role="status" aria-atomic="true"><span className="ww-announce">{t.level} {index+1}. </span>{message}</div>
       <div className="ww-play">
         <div className="ww-word" aria-live="polite">{selected || (done ? '★' : '···')}</div>
         <div className="ww-wheel" ref={wheel} dir="ltr" onPointerMove={move} onPointerUp={release}
@@ -153,14 +189,12 @@ export default function WordWheel({lang='en',onReport}) {
           {letters.map((letter,i) => <button key={i} className="ww-key" aria-pressed={path.includes(i)}
             disabled={done} style={{left:coords[i][0]+'%',top:coords[i][1]+'%'}}
             onPointerDown={e => start(e,i)} onClick={e => { if (!e.detail) add(i) }}>{letter}</button>)}
-          <button className="ww-mix" disabled={done} aria-label={t.mix} onClick={() => { setPath([]); setTurn(turn+1) }}><Shuffle /></button>
+          <button className="ww-mix" disabled={done} aria-label={t.mix} onClick={() => { cancelInput(); setPath([]); setTurn(turn+1) }}><Shuffle /></button>
         </div>
         <div className="ww-tools">
           <button disabled={!path.length && !found.length && !shown.length} aria-label={t.undo} title={t.undo} onClick={undo}><Undo2 /></button>
           <button disabled={done} aria-label={t.hint} title={t.hint} onClick={hint}><Lightbulb /></button>
-          {done ? <button className="ww-submit" onClick={() => unfinished<0 ? change(index,[]) : change(next<0?unfinished:next)}>
-            {unfinished<0 ? t.reset : t.next}<ArrowRight /></button> :
-            <button className="ww-submit" disabled={!path.length} onClick={() => submit(path)}>{t.send}<Check /></button>}
+          {done && !last && <button className="ww-continue" onClick={() => change(index+1)}>{t.next}<ArrowRight /></button>}
           <button aria-label={t.zoom} aria-pressed={zoom} onClick={() => setZoom(!zoom)}>{zoom?<ZoomOut/>:<ZoomIn/>}</button>
           <button aria-label={t.reset} onClick={() => change(index,[])}><RotateCcw /></button>
         </div>

@@ -52,9 +52,9 @@
 .ww-wheel .ww-key { font-weight:900; font-size:clamp(20px,calc(var(--wheel) * .11),34px); width:24%; height:24%; background:#fffef6; }
 .ww-wheel .ww-key[aria-pressed=true] { background:#f79b5b; color:#512a14; }
 .ww-wheel .ww-mix { left:50%; top:50%; background:#cce8cd; }
-.ww-tools .ww-submit { flex:1; background:#ffd76f; font-size:15px; }
+.ww-tools .ww-continue { flex:1; background:#ffd76f; font-size:15px; }
 .ww-play>small { color:white; text-shadow:0 1px 2px #143831; text-align:center; }
-.ww-root[dir=rtl] .ww-strip svg,.ww-root[dir=rtl] .ww-submit svg { transform:scaleX(-1); }
+.ww-root[dir=rtl] .ww-strip svg,.ww-root[dir=rtl] .ww-continue svg { transform:scaleX(-1); }
 .ww-zoom .ww-wrap { --wheel:min(85cqw,365px); }
 .ww-zoom .ww-grid { --tile:min(66px,calc(95cqw / var(--w)),calc(46cqh / var(--h))); }
 @container (min-width:700px) {
@@ -79,3 +79,5 @@
   .ww-grid { --tile:min(44px,calc(90cqw / var(--w)),calc(29cqh / var(--h))); }
   .ww-play { gap:5px; }
 }
+
+.ww-announce{position:absolute;overflow:hidden;white-space:nowrap;width:1px;height:1px;clip-path:inset(50%)}

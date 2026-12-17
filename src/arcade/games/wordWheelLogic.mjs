@@ -66,3 +66,13 @@ export function shuffle(letters, step) {
   }
   return out
 }
+
+export function classify(words, found, value) {
+  const input = fold(value)
+  if (!input.length) return 'partial'
+  const exact = words.find(w => fold(w) === input)
+  const longer = words.some(w => !found.includes(w) && w.length > input.length && fold(w).startsWith(input))
+  if (exact && !found.includes(exact)) return longer ? 'ambiguous' : 'accept'
+  if (longer) return 'partial'
+  return exact ? 'duplicate' : 'invalid'
+}
