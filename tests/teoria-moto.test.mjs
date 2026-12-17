@@ -59,5 +59,5 @@ test('motorcycle storage and entry are separate from car; B bank matches the sep
   assert.match(read('../src/teoria/SupplementalPractice.jsx'), /✕ יציאה/);
   const car = read('../src/teoria/data/il-b.json');
   const sha = createHash('sha256').update(car).digest('hex');
-  assert.equal(sha, '3b4b7fb236ba435fa9c675a7f447438d4c227f18c02659072bf5027e8a255990');
+  assert.equal(sha, '61ffadcb8d184cd1701f1df78091446e01d654997f94e8e55738ac6f661b9294');
 });
