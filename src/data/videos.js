@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'aNuAW33fQtA', kind: 'tutorial', title: 'לוח כיתה למקרן: טיימר, בוחר שמות ומד עוצמת קול', paths: ['/classroom/board'], category: 'classroom', date: '2026-12-17',
+    desc: 'מדריך קצר ללוח הכיתה: מוסיפים כלי מתוך 42, גוררים למקום והאחרים זזים, מגרילים שם בלי חזרות, קובעים עוצמה מותרת והלוח מקשיב לרעש, ופותחים לוח מוכן כמו שעשועון. חינם ובלי הרשמה.' },
   { id: 'vLg0rmpr1S8', kind: 'tutorial', title: 'הכתבה לכיתה ד׳: מילים לפי סוג הטעות ודף תרגול', paths: ['/learn/dictation'], category: 'learning', date: '2026-12-16',
     desc: 'מדריך קצר להכתבה בעברית: בוחרים את הטעות שחוזרת במחברת, ההורה מקריא 12 מילים או שהמכשיר מקריא והילד מקליד, בודקים יחד, ומדפיסים דף תרגול עם תשובות. אפשר גם לכתוב רשימה משלכם.' },
   { id: 'dFGiStHHqS0', kind: 'tutorial', title: 'רשימת הרשמה אונליין לשיחות הורים ותורנויות', paths: ['/tools/sign-up'], category: 'classroom', date: '2026-12-15',
@@ -203,6 +205,7 @@ export const VIDEOS = [
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
   '/tools/sign-up': 'רשימת הרשמה',
+  '/classroom/board': 'לוח הכיתה',
   '/learn/dictation': 'הכתבה',
   '/holidays/tu-bishvat/match-game': 'מצא את הזהה לט״ו בשבט',
   '/booklets/what-is-it-riddles': 'חוברת חידות "מה זה?"',
