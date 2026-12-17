@@ -268,6 +268,7 @@ const ToddlerColors = lazy(() => import('./pages/toddlers/ToddlerColors'))
 const AdaptedMathPage = lazy(() => import('./learn/subjects/AdaptedExtras').then(m => ({ default: m.AdaptedMathPage })))
 const AdaptedReadingPage = lazy(() => import('./learn/subjects/AdaptedExtras').then(m => ({ default: m.AdaptedReadingPage })))
 const FeelingsCorner = lazy(() => import('./pages/classroom/FeelingsCorner'))
+const StopCalmThink = lazy(() => import('./pages/gan/StopCalmThink'))
 const PajamaParty = lazy(() => import('./pages/birthday/PajamaParty'))
 const ReadingLog = lazy(() => import('./pages/printables/ReadingLog'))
 const FamilyDay = lazy(() => import('./pages/holidays/FamilyDay'))
@@ -771,6 +772,7 @@ export default function App() {
               <Route path="/gan/activities" element={<GanActivities />} />
               <Route path="/gan/crafts" element={<GanCrafts />} />
               <Route path="/gan/winter-circle-time" element={<WinterCircleTime />} />
+              <Route path="/gan/stop-calm-think" element={<StopCalmThink />} />
               <Route path="/gan/winter-songs-toddlers" element={<WinterSongsToddlers />} />
               <Route path="/gan/winter-crafts" element={<WinterCrafts />} />
               <Route path="/weather" element={<Weather />} />

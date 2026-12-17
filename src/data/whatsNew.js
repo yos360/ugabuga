@@ -1,6 +1,7 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-17', emoji: '✋', title: 'פעילויות לגן על כעס: עוצרים, נרגעים, חושבים', blurb: 'שבע פעילויות קצרות לגילי 4–6, משחק למפגש וארבעה דפים להדפסה: פוסטר, כרטיסי מצבים, כרטיסי השלמה ודף ציור.', to: '/gan/stop-calm-think', kind: 'learn' },
   { date: '2026-12-17', emoji: '📏', title: 'מאמר אורח: האם נשאר מקום לשחק?', blurb: 'במדור המומחים של עוגה בוגה, צוות Run2Gain מביא ניסוי משפחתי מגיל 6: מודדים חדר, מציירים מפה על דף משבצות ובודקים במספרים איפה יעמדו השחקנים.', to: '/blog/room-to-play-family-measuring-game', kind: 'family' },
   { date: '2026-12-17', emoji: '☔', title: 'חוברות חורף לכיתות ב׳ ו־ג׳', blurb: 'סיפורים, קטעי מידע על הנחליאלי, העגורים והכינרת, שיר על גשם, דפי שפה, חשבון ותפזורת — 16 ו־17 עמודים להדפסה, עם דף תשובות.', to: '/booklets/winter-grade-2', kind: 'print' },
   { date: '2026-12-17', emoji: '🧭', title: 'מיפוי שפה וקריאה לכיתה ב׳', blurb: 'ערכה להדפסה למורות: הברות ומילים, שלושה טקסטים קצרים מנוקדים, משימות שפה, הכתבה, דף רישום וטבלה לכל הכיתה.', to: '/learn/reading/mapping-grade-2', kind: 'learn' },
