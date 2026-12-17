@@ -4964,7 +4964,7 @@
         "section": "לימוד נהיגה מעשי – מבחן פנימי",
         "url": "https://www.gov.il/he/service/apply_for_new_driver_drivers_license"
       },
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
       "examEligible": false
     },
     {
@@ -4984,13 +4984,13 @@
         "section": "המבחן העיוני – מבנה",
         "url": "https://www.gov.il/he/service/apply_for_new_driver_drivers_license"
       },
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
       "examEligible": false
     },
     {
       "id": "il-d-003",
       "topic": "licensing",
-      "q": "ממתי ועד מתי מתוכנן פרק הזמן למבחן העיוני הרגיל, מרגע תחילת הבחינה?",
+      "q": "כמה זמן מוקצה למבחן התאוריה הממוחשב הרגיל?",
       "options": [
         "עד 30 דקות",
         "עד 45 דקות",
@@ -5004,7 +5004,7 @@
         "section": "המבחן העיוני – מבנה",
         "url": "https://www.gov.il/he/service/apply_for_new_driver_drivers_license"
       },
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
       "examEligible": false
     },
     {
@@ -5024,7 +5024,7 @@
         "section": "המבחן העיוני – מבנה",
         "url": "https://www.gov.il/he/service/apply_for_new_driver_drivers_license"
       },
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
       "examEligible": false
     },
     {
@@ -5044,7 +5044,7 @@
         "section": "המבחן העיוני – מבנה",
         "url": "https://www.gov.il/he/service/apply_for_new_driver_drivers_license"
       },
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
       "examEligible": false
     },
     {
@@ -5064,13 +5064,13 @@
         "section": "המבחן העיוני – תוצאות",
         "url": "https://www.gov.il/he/service/apply_for_new_driver_drivers_license"
       },
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
       "examEligible": false
     },
     {
       "id": "il-d-007",
       "topic": "licensing",
-      "q": "אחרי הבחינה העיונית לירון רוצה לערער על התוצאה. מהו פרק הזמן המפורסם להגשה מהמועד בו נבחנה?",
+      "q": "לירון רוצה לערער על תוצאת התאוריה. מהו פרק הזמן להגשת הערעור שמופיע בדף השירות בעברית?",
       "options": [
         "בתוך שלושה ימים",
         "בתוך עשרה ימים",
@@ -5078,13 +5078,13 @@
         "בתוך ארבעה עשר ימים"
       ],
       "answer": 2,
-      "explain": "אתר השירות מפרסם שבעה ימים להגשת ערעור על התוצאה העיונית; אין לבלבל עם הערעור המעשי.",
+      "explain": "בדף השירות בעברית מופיעים שבעה ימים מיום הבחינה העיונית. לפני הגשה, כדאי לבדוק את ההנחיות העדכניות בטופס הערעור.",
       "source": {
         "name": "משרד התחבורה – הוצאת רישיון נהיגה",
         "section": "המבחן העיוני – ערעור",
         "url": "https://www.gov.il/he/service/apply_for_new_driver_drivers_license"
       },
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
       "examEligible": false
     },
     {
@@ -5104,7 +5104,7 @@
         "section": "המבחן העיוני – לפני המבחן",
         "url": "https://www.gov.il/he/service/apply_for_new_driver_drivers_license"
       },
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
       "examEligible": false
     },
     {
@@ -5124,7 +5124,7 @@
         "section": "המבחן העיוני – מה להביא",
         "url": "https://www.gov.il/he/service/apply_for_new_driver_drivers_license"
       },
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
       "examEligible": false
     },
     {
@@ -5144,7 +5144,7 @@
         "section": "לפני מילוי הטופס – הצהרה רפואית",
         "url": "https://www.gov.il/he/service/apply_for_new_driver_drivers_license"
       },
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
       "examEligible": false
     },
     {
@@ -5164,7 +5164,7 @@
         "section": "לפני מילוי הטופס – הצהרה רפואית",
         "url": "https://www.gov.il/he/service/apply_for_new_driver_drivers_license"
       },
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
       "examEligible": false
     },
     {
@@ -5184,13 +5184,13 @@
         "section": "בדיקות ראייה והפקת תמונה",
         "url": "https://www.gov.il/he/service/apply_for_new_driver_drivers_license"
       },
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
       "examEligible": false
     },
     {
       "id": "il-d-013",
       "topic": "licensing",
-      "q": "בתחנת הצילום להוצאת רישיון, מה בדרך כלל שירות בתשלום במסגרת שני השירותים הרגילים?",
+      "q": "מה כרוך בתשלום בתחנת הצילום כשמוציאים רישיון חדש: הצילום לרישיון או בדיקת הראייה?",
       "options": [
         "בדיקת הראייה, לא הצילום",
         "הצילום, לא בדיקת הראייה",
@@ -5204,7 +5204,7 @@
         "section": "בדיקות ראייה והפקת תמונה",
         "url": "https://www.gov.il/he/service/apply_for_new_driver_drivers_license"
       },
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
       "examEligible": false
     },
     {
@@ -5224,7 +5224,7 @@
         "section": "לימוד נהיגה מעשי – החלפת מורה",
         "url": "https://www.gov.il/he/service/apply_for_new_driver_drivers_license"
       },
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
       "examEligible": false
     },
     {
@@ -5244,7 +5244,7 @@
         "section": "המבחן המעשי – תנאי הזמנה",
         "url": "https://www.gov.il/he/service/apply_for_new_driver_drivers_license"
       },
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
       "examEligible": false
     },
     {
@@ -5264,7 +5264,7 @@
         "section": "המבחן המעשי – הזמנה",
         "url": "https://www.gov.il/he/service/apply_for_new_driver_drivers_license"
       },
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
       "examEligible": false
     },
     {
@@ -5284,7 +5284,7 @@
         "section": "המבחן המעשי – ציוד",
         "url": "https://www.gov.il/he/service/apply_for_new_driver_drivers_license"
       },
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
       "examEligible": false
     },
     {
@@ -5304,7 +5304,7 @@
         "section": "המבחן המעשי – צילום והקלטה",
         "url": "https://www.gov.il/he/service/apply_for_new_driver_drivers_license"
       },
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
       "examEligible": false
     },
     {
@@ -5324,7 +5324,7 @@
         "section": "המבחן המעשי – תוצאות",
         "url": "https://www.gov.il/he/service/apply_for_new_driver_drivers_license"
       },
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
       "examEligible": false
     },
     {
@@ -5344,7 +5344,7 @@
         "section": "תשלום אגרה וקבלת רישיון",
         "url": "https://www.gov.il/he/service/apply_for_new_driver_drivers_license"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-021",
@@ -5361,9 +5361,9 @@
       "source": {
         "name": "משרד התחבורה – דרגות רישיון הנהיגה",
         "section": "דרגה B – תקנה 180, משקל מותר",
-        "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=6"
+        "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=2"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-022",
@@ -5380,9 +5380,9 @@
       "source": {
         "name": "משרד התחבורה – דרגות רישיון הנהיגה",
         "section": "דרגה B – תקנה 180, מספר נוסעים",
-        "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=6"
+        "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=2"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-023",
@@ -5399,9 +5399,9 @@
       "source": {
         "name": "משרד התחבורה – דרגות רישיון הנהיגה",
         "section": "דרגה B – תקנה 180, חריגים",
-        "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=6"
+        "url": "https://www.gov.il/he/pages/driving_licence_categories?chapterIndex=2"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-024",
@@ -5411,16 +5411,16 @@
         "רישיון הנהיגה המודפס בלבד",
         "העתק רישיון הרכב ותעודת תלמיד",
         "אישור תשלום אגרת נהיגה בלבד",
-        "תעודה מזהה, תעודת ביטוח ונספחי רישיון"
+        "תעודה מזהה, תעודת ביטוח ונספחי רישיון אם קיימים"
       ],
       "answer": 3,
-      "explain": "אין חובה לשאת את רישיון הנהיגה ואת רישיון הרכב עצמם, אבל כן נושאים תעודה מזהה רשמית, תעודת ביטוח ונספחים.",
+      "explain": "בישראל אין חובה לשאת בנפרד את רישיון הנהיגה ואת רישיון הרכב. כן נושאים תעודה מזהה רשמית, תעודת ביטוח ונספחים לרישיון, אם קיימים.",
       "source": {
         "name": "משרד התחבורה – חידוש רישיון נהיגה",
         "section": "נשיאת מסמכים – תקנה 9",
-        "url": "https://www.gov.il/he/service/driving_license_renewal"
+        "url": "https://www.gov.il/he/pages/regulation-9-license"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-025",
@@ -5437,9 +5437,9 @@
       "source": {
         "name": "משרד התחבורה – חידוש רישיון נהיגה",
         "section": "תוקף הרישיון ופרטים באזור האישי",
-        "url": "https://www.gov.il/he/service/driving_license_renewal"
+        "url": "https://www.gov.il/he/pages/driving_licence_european_standard?chapterIndex=2"
       },
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
       "examEligible": false
     },
     {
