@@ -68,6 +68,6 @@ export default function IqWarmup({ surface, onStart, onFollow }) {
       {choice !== null && <><strong>{choice === correct ? 'בדיוק!' : 'התשובה היא חץ שמאלה וארבע נקודות.'}</strong>{' '}בכל ציור החץ מסתובב רבע סיבוב בכיוון השעון, ונוספת נקודה אחת.</>}
     </div>
     {onStart ? <button type="button" onClick={onStart} className="mt-2 min-h-11 rounded-lg px-2 font-bold text-blue-900 underline">{action}</button>
-      : <Link to="/iq-test" state={{ fromIqWarmup: true }} onClick={onFollow} className="mt-2 inline-flex min-h-11 items-center rounded-lg px-2 font-bold text-blue-900 underline">{action}</Link>}
+      : <Link to="/iq-test" state={{ iqWarmupSource: surface }} onClick={onFollow} className="mt-2 inline-flex min-h-11 items-center rounded-lg px-2 font-bold text-blue-900 underline">{action}</Link>}
   </section>
 }

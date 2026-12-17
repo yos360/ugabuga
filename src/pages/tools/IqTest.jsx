@@ -164,6 +164,8 @@ const FAQ = [
 
 export default function IqTest() {
   const { state: routeState } = useLocation()
+  const source = routeState?.iqWarmupSource
+  const warmupFrom = ['home', 'riddles', 'riddles_topic', 'sudoku', 'sudoku_level', 'sudoku_daily'].includes(source) ? source : null
   const [phase, setPhase] = useState('intro')
   const [questions, setQuestions] = useState([])
   const [answers, setAnswers] = useState([])
@@ -275,7 +277,7 @@ export default function IqTest() {
     {phase === 'intro' && <>
       <h1 className="mb-2 text-center text-4xl font-black">🧠 מבחן חשיבה חינם בעברית</h1>
       <p className="mb-6 text-center text-lg text-[var(--muted-foreground)]">25 שאלות, עד 17 דקות. מתחילים בחינם, בלי הרשמה.</p>
-      {!challenge && !routeState?.fromIqWarmup && <IqWarmup surface="test" onStart={() => start(undefined, 'test_warmup')} />}
+      {!challenge && !warmupFrom && <IqWarmup surface="test" onStart={() => start(undefined, 'test_warmup')} />}
       <div className="mx-auto max-w-xl rounded-3xl border-2 border-slate-800 bg-[var(--postit)] p-5 text-slate-900 sketch-shadow">
         {challenge && <p className="mb-4 rounded-xl border-2 border-slate-800 bg-white px-3 py-3 text-center text-lg font-black">🥊 חבר אתגר אתכם!{challenge.score ? ` הוא קיבל ${challenge.score}.` : ''} מתחילים מאותו אתגר, והשאלות מותאמות לתשובות שלכם.</p>}
         <ul className="space-y-2 text-lg font-bold">
@@ -286,7 +288,7 @@ export default function IqTest() {
           <li>🏆 עם הציון המדויק (עוגה בוגה פרו) נכנסים ללוח השיאים עם כינוי מוגרל</li>
         </ul>
         {best && <p className="mt-4 rounded-xl bg-white px-3 py-2 text-center font-black">השיא שלכם: {best.iq} · {clock(best.seconds)}. מוכנים לשבור אותו?</p>}
-        <button type="button" onClick={() => start(challenge?.seed, challenge ? 'challenge' : routeState?.fromIqWarmup ? 'home_warmup' : 'test')} className="mt-5 w-full rounded-2xl border-2 border-slate-800 bg-slate-900 px-6 py-4 text-2xl font-black text-white">מתחילים את המבחן בחינם ←</button>
+        <button type="button" onClick={() => start(challenge?.seed, challenge ? 'challenge' : warmupFrom ? warmupFrom + '_warmup' : 'test')} className="mt-5 w-full rounded-2xl border-2 border-slate-800 bg-slate-900 px-6 py-4 text-2xl font-black text-white">מתחילים את המבחן בחינם ←</button>
         <p className="mt-3 text-center text-sm text-slate-700">טווח ציון והסברים בחינם. ציון מלא ותעודה ב־9.99 ₪, לבחירתכם. לא אבחון מקצועי.</p>
       </div>
       <div className="mx-auto mt-5 grid max-w-xl gap-3 sm:grid-cols-2">
