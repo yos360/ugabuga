@@ -196,6 +196,45 @@ function VehicleScene({kind}) {
     </g>}
   </svg>;
 }
+function RoadVehicle({x,y,kind,color}) {
+  const bike = kind==='motorcycle' || kind==='bicycle';
+  const length = kind==='bus' ? 77 : 59;
+  return <g transform={'translate('+x+' '+y+')'} strokeLinecap="round">
+    {bike ? <>
+      <path d="M0 -14V14" stroke="#263d49" strokeWidth={kind==='motorcycle'?7:4}/>
+      <rect x="-5" y="-8" width="10" height="17" rx="5" fill={color}/>
+      <path d="M-8 -8H8" stroke="#375569" strokeWidth="3"/>
+      <circle cy="2" r="4" fill="#f5e4b7"/>
+    </> : <>
+      <rect x="-17" y={-length/2} width="34" height={length} rx="7" fill={color} stroke="#425863" strokeWidth="2"/>
+      <rect x="-12" y={-length/2+5} width="24" height="10" rx="3" fill="#dbe8e9"/>
+      {kind==='bus' ? <path d="M-10 -10V22M10 -10V22" stroke="#dbe8e9" strokeWidth="3" strokeDasharray="6 4"/> :
+        <rect x="-12" y="-9" width="24" height="32" rx="3" fill="#f1eeea" opacity=".52"/>}
+    </>}
+  </g>;
+}
+function SupplementalScene({kind}) {
+  const curve=kind.startsWith('motorcycle');
+  const wet=kind==='motorcycle-wet';
+  const bus=kind==='bus-cyclist';
+  const road=curve?'M128 194V125Q128 32 272 0H420V59Q238 63 238 135V194Z':
+    bus?'M125 194V73H420V132H228V194Z':'M118 0H302V194H118Z';
+  return <svg viewBox="0 0 420 194" aria-hidden="true" data-supplemental-scene={kind}>
+    <rect width="420" height="194" fill="#e9efe4"/>
+    <path d={road} fill={wet?'#8dabb5':'#a3b3ae'}/>
+    {wet&&<path d="M148 137q12 -10 26 0m24 24q12 -10 26 0m-39 -60q8 -8 16 0m36 -38q12 -10 26 0m46 -25q10 -8 23 0" stroke="#dbe9ea" strokeWidth="3" fill="none" strokeLinecap="round"/>}
+    {curve ? <>
+      {!wet && <RoadVehicle x={184} y={107} kind="van" color="#ad8b73"/>}
+      <RoadVehicle x={185} y={wet?154:166} kind="motorcycle" color="#537fa0"/>
+    </> : bus ? <>
+      <RoadVehicle x={162} y={140} kind="bus" color="#537fa0"/>
+      <RoadVehicle x={202} y={143} kind="bicycle" color="#ad8b73"/>
+    </> : <>
+      <RoadVehicle x={209} y={65} kind="van" color="#ad8b73"/>
+      <RoadVehicle x={209} y={150} kind="truck" color="#537fa0"/>
+    </>}
+  </svg>;
+}
 function SignGraphic({sign,description}) {
   const [failed,setFailed]=useState(false);
   if (failed) return <p role="status">תרשים התמרור לא נטען.</p>;
@@ -204,6 +243,10 @@ function SignGraphic({sign,description}) {
 export default function TheoryVisual({question,answered=false}) {
   const visual=getTheoryVisual(question);
   if (!visual) return null;
+  if (visual.supplemental) return <figure className="il-theory-vector">
+    <SupplementalScene kind={visual.supplemental.kind}/>
+    <figcaption>{visual.supplemental.label}</figcaption>
+  </figure>;
   if (visual.signal) return <figure className="il-theory-vector">
     <SignalScene visual={visual.signal}/>
     <figcaption>{visual.signal.label}</figcaption>

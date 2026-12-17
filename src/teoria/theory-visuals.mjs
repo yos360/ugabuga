@@ -114,7 +114,17 @@ export const vehicleScenes = Object.freeze({
   'il-c-042': { kind:'warning', label:'לוח מחוונים עם נורית כללית ללא סימון מזהה.' },
 });
 
+// Original diagrams show only the described setup, never a route or action.
+export const supplementalScenes = Object.freeze({
+  'il-a-moto-003': {kind:'motorcycle-obstructed',label:'אופנוע מאחורי רכב גבוה. הרכב מסתיר את המשך העיקול.'},
+  'il-a-moto-025': {kind:'motorcycle-wet',label:'אופנוע לפני פנייה רחבה בכביש רטוב.'},
+  'il-heavy-c-057': {kind:'truck-obstructed',label:'מהמשאית נראה רכב מסחרי גבוה מלפנים, שמסתיר את הטור שלפניו.'},
+  'il-d-pro-011': {kind:'bus-cyclist',label:'אוטובוס מתקרב לפנייה ימינה. רוכבת אופניים נמצאת לצדו.'},
+});
+
 export function getTheoryVisual(question) {
+  const supplemental = supplementalScenes[question.id];
+  if (supplemental) return { supplemental };
   const sign = question.signId ?? signFallback[question.id];
   if (sign && /^[0-9A-Za-z_-]+$/.test(sign)) return { sign };
   const signal = signalScenes[question.id];

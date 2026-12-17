@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
-import {getTheoryVisual,signFallback,scenes,signalScenes,markingScenes,junctionScenes,getJunctionLayout,passingScenes,getPassingLayout,turnScenes,getTurnLayout,vehicleScenes} from '../src/teoria/theory-visuals.mjs';
+import {getTheoryVisual,signFallback,scenes,signalScenes,markingScenes,junctionScenes,getJunctionLayout,passingScenes,getPassingLayout,turnScenes,getTurnLayout,vehicleScenes,supplementalScenes} from '../src/teoria/theory-visuals.mjs';
 const fromRoot = path=>new URL('../'+path,import.meta.url);
 const questions=JSON.parse(readFileSync(fromRoot('src/teoria/data/il-b.json'),'utf8')).questions;
 test('visuals only use explicit question mappings and valid sign assets',()=>{
@@ -120,4 +120,26 @@ test('vehicle diagrams are limited to neutral setups, not the missing concept in
   for(const id of ['il-c-040','il-c-043','il-c-046']){
     assert.equal(getTheoryVisual(questions.find(q=>q.id===id))?.vehicle,undefined);
   }
+});
+
+test('supplemental diagrams depict four explicit question setups without a solution overlay',()=>{
+  const expected = {
+    'il-moto-a2-a1':['il-a-moto-003','il-a-moto-025'],
+    'il-heavy-c':['il-heavy-c-057'],
+    'il-d-pro':['il-d-pro-011'],
+  };
+  const all=[];
+  for(const [bank,ids] of Object.entries(expected)){
+    const items=JSON.parse(readFileSync(fromRoot('src/teoria/data/'+bank+'.json'),'utf8'));
+    for(const id of ids){
+      const q=items.find(item=>item.id===id);
+      assert.ok(q?.source?.url,id);
+      assert.deepEqual(getTheoryVisual(q),{supplemental:supplementalScenes[id]});
+      assert.ok(!supplementalScenes[id].label.includes(q.options[q.answer]));
+      all.push(id);
+    }
+  }
+  assert.deepEqual(Object.keys(supplementalScenes),all);
+  const visuals=readFileSync(fromRoot('src/teoria/TheoryVisual.jsx'),'utf8');
+  assert.match(visuals,/<SupplementalScene kind=\{visual\.supplemental\.kind\}\/>/);
 });
