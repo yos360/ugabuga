@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
-import {getTheoryVisual,signFallback,scenes,signalScenes,markingScenes,junctionScenes} from '../src/teoria/theory-visuals.mjs';
+import {getTheoryVisual,signFallback,scenes,signalScenes,markingScenes,junctionScenes,getJunctionLayout} from '../src/teoria/theory-visuals.mjs';
 const fromRoot = path=>new URL('../'+path,import.meta.url);
 const questions=JSON.parse(readFileSync(fromRoot('src/teoria/data/il-b.json'),'utf8')).questions;
 test('visuals only use explicit question mappings and valid sign assets',()=>{
@@ -54,5 +54,20 @@ test('five junction diagrams show only the traffic stated in each question',()=>
   assert.equal(Boolean(config.right),q.q.includes('מימינך') && !q.q.includes('אין תנועה מימין'));
   assert.equal(Boolean(config.opposite),q.q.includes('ממול'));
   assert.equal(Boolean(config.narrow),q.q.includes('צר משלך'));
+ }
+});
+
+test('every junction car, including the narrow-side approach, fits inside its own lane',()=>{
+ for(const visual of Object.values(junctionScenes)){
+  const {cars,scale}=getJunctionLayout(visual);
+  for(const {x,y,angle,lane:[l,t,r,b]} of cars){
+   const rad=angle*Math.PI/180;
+   // Car's SVG geometry, including shadow and wheels.
+   for(const u of [1,53]) for(const v of [1,97]){
+    const px=x+scale*(u*Math.cos(rad)-v*Math.sin(rad));
+    const py=y+scale*(u*Math.sin(rad)+v*Math.cos(rad));
+    assert.ok(l<=px && px<=r && t<=py && py<=b, `vehicle at ${angle}° leaves its lane`);
+   }
+  }
  }
 });

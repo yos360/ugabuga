@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { getTheoryVisual } from './theory-visuals.mjs';
+import { getTheoryVisual, getJunctionLayout } from './theory-visuals.mjs';
 
 const labels = {
   parking:'מבט מלמעלה: הרכב שלך בכחול, חונה בין שני רכבים.',
@@ -110,15 +110,15 @@ function MarkingScene({kind}) {
   </svg>;
 }
 function JunctionScene({visual}) {
-  const top = visual.narrow ? 79 : 61;
-  const bottom = visual.narrow ? 115 : 133;
+  const { top, bottom, scale, cars } = getJunctionLayout(visual);
   return <svg viewBox="0 0 420 194" aria-hidden="true">
     <rect width="420" height="194" fill="#e9efe4"/>
     <path d={`M0 61H162V0H258V${top}H420V${bottom}H258V194H162V133H0Z`} fill="#a3b3ae"/>
     <path d="M210 0V56M210 138V194M0 97H150M270 97H420" stroke="#faf9ee" strokeWidth="2" strokeDasharray="9 7"/>
-    <g transform="translate(220 140) scale(.51)"><Car x={0} y={0} color="#527fa0"/></g>
-    {visual.opposite && <g transform="translate(199 55) rotate(180) scale(.51)"><Car x={0} y={0} color="#b28d71"/></g>}
-    {visual.right && <g transform={`translate(278 ${visual.narrow ? 85 : 73}) rotate(-90) scale(.51)`}><Car x={0} y={0} color="#b28d71"/></g>}
+    {cars.map(({x,y,angle,color,lane}) => <g key={angle} data-lane={lane.join(' ')}
+      transform={`translate(${x} ${y}) rotate(${angle}) scale(${scale})`}>
+      <Car x={0} y={0} color={color}/>
+    </g>)}
   </svg>;
 }
 function SignGraphic({sign,description}) {

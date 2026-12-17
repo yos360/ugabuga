@@ -43,6 +43,19 @@ export const junctionScenes = Object.freeze({
   'il-b-022': { right:true, opposite:true, label:'הרכב שלך מגיע מלמטה ומתכוון לפנות שמאלה. שני רכבים מתקרבים: מימין וממול.' },
 });
 
+// Use one set of road dimensions for both pavement and vehicle placement.
+export function getJunctionLayout(visual) {
+  const top = visual.narrow ? 67 : 61;
+  const bottom = 194 - top;
+  const scale = .51;
+  const cars = [
+    { x:220, y:140, angle:0, lane:[210,138,258,194], color:'#527fa0' },
+    ...(visual.opposite ? [{ x:199, y:55, angle:180, lane:[162,0,210,56], color:'#b28d71' }] : []),
+    ...(visual.right ? [{ x:278, y:(top + 97)/2 + 27.5*scale, angle:-90, lane:[258,top,420,97], color:'#b28d71' }] : []),
+  ];
+  return {top,bottom,scale,cars};
+}
+
 export function getTheoryVisual(question) {
   const sign = question.signId ?? signFallback[question.id];
   if (sign && /^[0-9A-Za-z_-]+$/.test(sign)) return { sign };
