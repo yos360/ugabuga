@@ -2,6 +2,7 @@ import PrintExisting from '../../components/ui/PrintExisting'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
+import IqWarmup from '../../components/ui/IqWarmup'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import WobblyCard from '../../components/ui/WobblyCard'
 import SpeakButton from '../../components/ui/SpeakButton'
@@ -57,6 +58,7 @@ export function RiddlePage() {
       <details className="mt-8 wobbly border-2 border-dashed border-[var(--border)] bg-[var(--card)] p-4"><summary className="font-bold cursor-pointer">📋 כל התשובות</summary><ol className="list-decimal pr-6 mt-2">{p.riddles.map((r, i) => <li key={i}>{r.a}</li>)}</ol></details>
       {p.bonus && <section className="mt-10"><h2 className="text-2xl font-bold mb-3">{p.bonusTitle}</h2><div className="space-y-3">{p.bonus.map((r, i) => <Riddle key={i} r={r} n={p.riddles.length + i + 1} />)}</div></section>}
       <Extras p={p} />
+      {['adults', 'logic', 'teens'].includes(slug) && <IqWarmup key={slug} surface="riddles_topic" />}
       <More items={RIDDLE_PAGES} base="/riddles/" current={slug} all="/riddles/topics" allLabel="כל החידות" />
     </div>
   )

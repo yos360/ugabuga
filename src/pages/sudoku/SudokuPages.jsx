@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
+import IqWarmup from '../../components/ui/IqWarmup'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import PrintPreview from '../../components/ui/PrintPreview'
@@ -115,6 +116,7 @@ export function SudokuHub() {
       </aside>
     </div>
 
+    <IqWarmup surface="sudoku" />
     <SpokeCards heading="כל סוגי הסודוקו" />
 
     <div className="mt-10 grid gap-5 md:grid-cols-2">
@@ -162,6 +164,7 @@ export function SudokuLevelPage({ level }) {
         <BestTimes />
       </aside>
     </div>
+    <IqWarmup key={level} surface="sudoku_level" />
     <SpokeCards except={meta.path} />
     <div className="mt-10"><SeoBody faq={c.faq} related={[{ label: 'סודוקו אונליין – כל הרמות', href: HUB }, ...c.related]} /></div>
   </div>
@@ -236,6 +239,7 @@ export function SudokuDaily() {
         <Tips items={STRATEGY.slice(0, 3).map(s => `${s.t}: ${s.d}`)} title="טיפים מהירים" />
       </aside>
     </div>
+    <IqWarmup surface="sudoku_daily" />
     <SpokeCards except="/sudoku/daily" />
     <div className="mt-10"><SeoBody faq={DAILY_FAQ} related={[{ label: 'סודוקו אונליין – כל הרמות', href: HUB }, { label: 'אתגר המשחקים היומי', href: '/online-games/today' }, { label: 'סודוקו קשה', href: '/sudoku/hard' }]} /></div>
   </div>

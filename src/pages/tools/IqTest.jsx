@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+import IqWarmup, { trackIqEntry } from '../../components/ui/IqWarmup'
 import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
@@ -156,12 +157,15 @@ const FAQ = [
   { q: 'האם זה מבחן IQ רשמי?', a: 'לא. זה מבחן חשיבה בסגנון מבחני IQ, להנאה ולאתגר. הציון אינו אבחון מקצועי ואינו מחליף מבחן שמעביר פסיכולוג. מבחן IQ רשמי נעשה רק אצל איש מקצוע.' },
   { q: 'איך נכנסים ללוח השיאים?', a: 'בסוף המבחן מקבלים כינוי מוגרל (למשל "ינשוף חכם 42") ולוחצים על "הכניסו אותי ללוח". לא מקלידים שם ולא נשמר שום פרט אישי. יש לוח יומי, לוח שבועי ולוח של כל הזמנים.' },
   { q: 'האם רואים את התשובות הנכונות?', a: 'כן. בסוף המבחן, מתחת לציון, מופיע החלק "התשובות וההסברים": לכל שאלה רואים מה עניתם, מה התשובה הנכונה ומה הכלל שמאחוריה.' },
-  { q: 'איך מאתגרים חבר?', a: 'בסוף המבחן לוחצים על "אתגרו חברים בוואטסאפ". החבר מקבל קישור למבחן עם אותן 30 שאלות בדיוק ורואה את הציון שלכם, כך שההשוואה הוגנת. מבחן אתגר לא נכנס ללוח השיאים.' },
+  { q: 'איך מאתגרים חבר?', a: 'בסוף המבחן לוחצים על "אתגרו חברים בוואטסאפ". החבר מקבל קישור למבחן לאותו אתגר ורואה את הציון שלכם. השאלות מתאימות את עצמן לתשובות של כל משתתף. מבחן אתגר לא נכנס ללוח השיאים.' },
   { q: 'אפשר לעשות את המבחן שוב?', a: 'כן, כמה פעמים שרוצים. בכל פעם נוצר מבחן חדש עם שאלות אחרות, ובלוח נשמרת התוצאה הטובה ביותר שלכם.' },
   { q: 'לאיזה גיל המבחן מתאים?', a: 'המבחן קשה ומיועד בעיקר לנוער ולמבוגרים. ילדים מכיתה ה׳ ומעלה יכולים לנסות, אבל רוב השאלות האחרונות קשות גם למבוגרים.' },
 ]
 
 export default function IqTest() {
+  const { state: routeState } = useLocation()
+  const source = routeState?.iqWarmupSource
+  const warmupFrom = ['home', 'riddles', 'riddles_topic', 'sudoku', 'sudoku_level', 'sudoku_daily'].includes(source) ? source : null
   const [phase, setPhase] = useState('intro')
   const [questions, setQuestions] = useState([])
   const [answers, setAnswers] = useState([])
@@ -227,7 +231,8 @@ export default function IqTest() {
   }, [phase])
 
   // A paper opened from a friend's link is the same paper the friend got, so it stays off the leaderboard.
-  const start = fromFriend => {
+  const start = (fromFriend, surface = 'test') => {
+    trackIqEntry('iq_test_start', surface)
     const mine = typeof fromFriend === 'string' ? fromFriend : newSeed()
     setSeed(mine); setRanked(typeof fromFriend !== 'string')
     setQuestions([nextQuestion(mine, 0)]); setAnswers([]); setAt(0); setLeft(TEST_SECONDS); setResult(null)
@@ -270,10 +275,11 @@ export default function IqTest() {
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'משחקי חשיבה', href: '/online-games' }, { label: 'מבחן IQ' }]} />
 
     {phase === 'intro' && <>
-      <h1 className="mb-2 text-center text-4xl font-black">🧠 מבחן IQ קשה במיוחד</h1>
-      <p className="mb-6 text-center text-lg text-[var(--muted-foreground)]">25 שאלות. 17 דקות. רוב האנשים לא עוברים את 110. ואתם?</p>
+      <h1 className="mb-2 text-center text-4xl font-black">🧠 מבחן חשיבה חינם בעברית</h1>
+      <p className="mb-6 text-center text-lg text-[var(--muted-foreground)]">25 שאלות, עד 17 דקות. מתחילים בחינם, בלי הרשמה.</p>
+      {!challenge && !warmupFrom && <IqWarmup surface="test" onStart={() => start(undefined, 'test_warmup')} />}
       <div className="mx-auto max-w-xl rounded-3xl border-2 border-slate-800 bg-[var(--postit)] p-5 text-slate-900 sketch-shadow">
-        {challenge && <p className="mb-4 rounded-xl border-2 border-slate-800 bg-white px-3 py-3 text-center text-lg font-black">🥊 חבר אתגר אתכם!{challenge.score ? ` הוא קיבל ${challenge.score}.` : ''} תקבלו בדיוק את אותן 30 שאלות. מצליחים לעקוף?</p>}
+        {challenge && <p className="mb-4 rounded-xl border-2 border-slate-800 bg-white px-3 py-3 text-center text-lg font-black">🥊 חבר אתגר אתכם!{challenge.score ? ` הוא קיבל ${challenge.score}.` : ''} מתחילים מאותו אתגר, והשאלות מותאמות לתשובות שלכם.</p>}
         <ul className="space-y-2 text-lg font-bold">
           <li>⏱️ 17 דקות לכל המבחן, השעון לא עוצר</li>
           <li>📈 המבחן מתאים את עצמו: עונים נכון, השאלות מתקשות</li>
@@ -282,8 +288,8 @@ export default function IqTest() {
           <li>🏆 עם הציון המדויק (עוגה בוגה פרו) נכנסים ללוח השיאים עם כינוי מוגרל</li>
         </ul>
         {best && <p className="mt-4 rounded-xl bg-white px-3 py-2 text-center font-black">השיא שלכם: {best.iq} · {clock(best.seconds)}. מוכנים לשבור אותו?</p>}
-        <button type="button" onClick={() => start(challenge?.seed)} className="mt-5 w-full rounded-2xl border-2 border-slate-800 bg-slate-900 px-6 py-4 text-2xl font-black text-white">מתחילים את המבחן ←</button>
-        <p className="mt-3 text-center text-sm text-slate-700">מבחן חשיבה להנאה ולאתגר. הציון אינו אבחון מקצועי.</p>
+        <button type="button" onClick={() => start(challenge?.seed, challenge ? 'challenge' : warmupFrom ? warmupFrom + '_warmup' : 'test')} className="mt-5 w-full rounded-2xl border-2 border-slate-800 bg-slate-900 px-6 py-4 text-2xl font-black text-white">מתחילים את המבחן בחינם ←</button>
+        <p className="mt-3 text-center text-sm text-slate-700">טווח ציון והסברים בחינם. ציון מלא ותעודה ב־9.99 ₪, לבחירתכם. לא אבחון מקצועי.</p>
       </div>
       <div className="mx-auto mt-5 grid max-w-xl gap-3 sm:grid-cols-2">
         <Link to="/iq-test/quest" className="rounded-2xl border-2 border-slate-800 bg-sky-100 p-3 text-center text-slate-900"><b className="block text-lg">✨ מסע ה־IQ של בוגה</b><span className="text-sm">אותן שאלות, כהרפתקה מונפשת ובלי שעון</span></Link>
