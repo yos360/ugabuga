@@ -99,7 +99,7 @@ export function EnglishArcadeGame({ params }) {
         <h2>More online games</h2>
         <div className="arc-grid">
           {others.map(g => (
-            <Link key={g.slug} to={`/en/online-games/${g.slug}`} className="arc-card" style={{ '--game-color': g.color }}>
+            <Link key={g.slug} to={`/en/online-games/${g.slug}#play`} className="arc-card" style={{ '--game-color': g.color }}>
               <span className="arc-card-art" aria-hidden="true" style={{ height: 100, fontSize: 52 }}>{g.emoji}</span>
               <h2>{g.name}</h2><p>{g.tagline}</p>
             </Link>
@@ -170,7 +170,7 @@ export function EnglishArcadeHub() {
           </div>
         </section>
       )}
-      {twoPlayer.length > 0 && <p className="arc-related" style={{ marginTop: 16 }}><span>Two-player games:</span>{twoPlayer.map(g => <Link key={g.slug} to={`/en/online-games/${g.slug}`}>{g.emoji} {g.name}</Link>)}</p>}
+      {twoPlayer.length > 0 && <p className="arc-related" style={{ marginTop: 16 }}><span>Two-player games:</span>{twoPlayer.map(g => <Link key={g.slug} to={`/en/online-games/${g.slug}#play`}>{g.emoji} {g.name}</Link>)}</p>}
       <section className="arc-box" style={{ maxWidth: 860, margin: '30px auto 0' }}>
         <h2>Why are brain games good for kids?</h2>
         <p style={{ lineHeight: 1.75, fontSize: 17, margin: 0 }}>Short puzzles train planning, spatial thinking and patience, and they feel like play, not homework. Many games offer a hint or an undo button; the options appear inside each game.</p>

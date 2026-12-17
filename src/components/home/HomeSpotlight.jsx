@@ -24,7 +24,7 @@ export const SPOTLIGHTS = [
   { to: '/printables/calendar-2027', icon: '🗓️', title: 'כל ימי ההולדת בלוח שנה אחד', line: 'מוסיפים פעם אחת את המשפחה והחברים, וזה מופיע בכל שנה', cta: 'להכין לוח' },
   { to: '/hebrew-calendar', icon: '📅', title: 'לוח שנה עברי לועזי', line: 'התאריך העברי היום, חגים, פרשות וממיר תאריכים', cta: 'ללוח השנה' },
   { to: '/school-holidays', icon: '🏖️', title: 'לוח החופשות של משרד החינוך', line: 'כל החופשות של השנה, עם ספירה לאחור והדפסה', cta: 'מתי החופש?' },
-  { to: '/online-games/solitaire', icon: '🃏', title: 'סוליטר', line: 'הקלאסיקה, בחינם ובלי פרסומות קופצות', cta: 'לשחק' },
+  { to: '/online-games/solitaire#play', icon: '🃏', title: 'סוליטר', line: 'הקלאסיקה, בחינם ובלי פרסומות קופצות', cta: 'לשחק' },
   { to: '/online-games/merge-2048', icon: '🔢', title: 'מכפילים עד 2048', line: 'מחליקים, מחברים מספרים זהים — ומגיעים ל־2048?', cta: 'לשחק' },
   { to: '/online-games', icon: '🎮', title: 'משחקים אונליין', line: 'עשרות משחקי חשיבה, מילים ומספרים — בלי הורדה', cta: 'לכל המשחקים' },
   { to: '/learn/english', icon: '🔤', title: 'לומדים אנגלית', line: 'מילים שמדברות, דקדוק וקריאה — לפי כיתה', cta: 'ללמוד' },

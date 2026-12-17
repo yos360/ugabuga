@@ -22,7 +22,7 @@ export default function EnglishBrainGames({ topic = 'home' }) {
       <header className="arc-hero"><h1>{content.emoji} {content.title}</h1><p>{content.intro}</p></header>
       <div className="arc-grid">
         {games.map(g => (
-          <Link key={g.slug} to={`/en/online-games/${g.slug}`} className="arc-card" style={{ '--game-color': g.color }}>
+          <Link key={g.slug} to={`/en/online-games/${g.slug}#play`} className="arc-card" style={{ '--game-color': g.color }}>
             <span className="arc-card-art" aria-hidden="true">{g.emoji}</span><h2>{g.name}</h2><p>{g.tagline}</p><span className="arc-play-chip">How to play and play</span>
           </Link>
         ))}

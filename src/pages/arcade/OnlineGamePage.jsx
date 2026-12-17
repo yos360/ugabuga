@@ -115,7 +115,7 @@ export default function OnlineGamePage() {
         <h2>עוד משחקי אונליין</h2>
         <div className="arc-grid">
           {others.map(g => (
-            <Link key={g.slug} to={`/online-games/${g.slug}`} className="arc-card" style={{ '--game-color': g.color }}>
+            <Link key={g.slug} to={`/online-games/${g.slug}#play`} className="arc-card" style={{ '--game-color': g.color }}>
               <span className="arc-card-art" aria-hidden="true" style={{ height: 100, fontSize: 52 }}>{g.emoji}</span>
               <h2>{g.name}</h2>
               <p>{g.tagline}</p>
