@@ -39,7 +39,10 @@ export function useCanvasEditor(ref, api) {
       try { el.setPointerCapture?.(e.pointerId) } catch { /* pointer already gone */ }
       ptrs.set(e.pointerId, toMm(e))
       const page = a.current.getPage()
+      if (ptrs.size > 2) return
+      if (ptrs.size > 1 && g?.type === 'move') g.multi = true
       if (ptrs.size === 2) {
+        if (a.current.allowMove === false) { g = null; return }
         const sel = page.items.find(i => i.id === a.current.selId)
         if (!sel) return
         const [p1, p2] = [...ptrs.values()]
@@ -82,6 +85,7 @@ export function useCanvasEditor(ref, api) {
         let dx = p.x - g.p0.x, dy = p.y - g.p0.y
         if (!g.moved && Math.hypot(dx, dy) * a.current.kCss < 3) return
         g.moved = true
+        if (a.current.allowMove === false) return
         const cand = { ...g.start, x: g.start.x + dx, y: g.start.y + dy }
         const others = page.items.filter(i => i.id !== g.id && !i.auto && !i.hidden).map(bbox)
         const sn = snapMove(bbox(cand), others, guidesOf(), 6 / a.current.kCss)
@@ -90,10 +94,13 @@ export function useCanvasEditor(ref, api) {
       }
     }
     const up = e => {
-      ptrs.delete(e.pointerId)
+      if (!ptrs.delete(e.pointerId)) return
       if (g && ptrs.size === 0) {
         if (g.type !== 'move' || g.moved) a.current.commit()
-        else a.current.onTap?.(g.id) // a plain tap (no drag): e.g. an empty frame asks for a photo
+        else if (!g.multi && e.type === 'pointerup') {
+          const point = toMm(e)
+          if (Math.hypot(point.x - g.p0.x, point.y - g.p0.y) * a.current.kCss < 3) a.current.onTap?.(g.id, point)
+        }
         g = null
         a.current.setGuides(null)
       }

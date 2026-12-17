@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { justify, snapMove, snapSize, coverRect, mosaicCells, gridFor, effectiveDpi, dpiLevel } from '../src/studio/geometry.js'
+import { justify, snapMove, snapSize, coverRect, mosaicCells, heartFrame, heartMosaicCells, gridFor, effectiveDpi, dpiLevel } from '../src/studio/geometry.js'
 
 const box = { x: 10, y: 10, w: 280, h: 280 }
 const inside = (r, b) => r.x >= b.x - 1e-6 && r.y >= b.y - 1e-6 && r.x + r.w <= b.x + b.w + 1e-6 && r.y + r.h <= b.y + b.h + 1e-6
@@ -57,4 +57,37 @@ test('album and collage pages are routed, listed and linked', () => {
   const news = readFileSync(new URL('../src/data/whatsNew.js', import.meta.url), 'utf8')
   assert.match(news, /\/tools\/album/)
   assert.match(news, /\/tools\/collage/)
+})
+
+test('heart keeps its proportions and anchors its shape in narrow and wide frames', () => {
+  for (const [w, h] of [[100, 100], [260, 80], [80, 260]]) {
+    const shape = heartFrame(w, h)
+    assert.ok(Math.abs(shape.w / shape.h - 92 / 82) < 1e-8)
+    assert.ok(inside(shape, { x: 0, y: 0, w, h }))
+    assert.equal(shape.x + shape.w / 2, w / 2)
+    assert.equal(shape.y + shape.h / 2, h / 2)
+  }
+})
+
+test('heart grid preserves edge tiles, stays symmetric, and puts the tip away from a grout line', () => {
+  const w = 160, h = 130, tip = 116
+  const set = (mask, x, y) => { mask[y * w + x] = 255 }
+  const mask = new Uint8Array(w * h)
+  for (let y = 12; y < tip; y++) {
+    for (let x = 0; x < w; x++) {
+      const px = x + 0.5 - w / 2
+      if (y < 40 ? (Math.abs(px) > 12 && Math.abs(px) < 64) :
+        Math.abs(px) < 68 * (tip - y) / (tip - 40)) set(mask, x, y)
+    }
+  }
+  assert.deepEqual(heartMosaicCells(new Uint8Array(w * h), w, h, 30, tip), [])
+  for (const target of [8, 30, 100, 400]) {
+    const grid = heartMosaicCells(mask, w, h, target, tip)
+    assert.ok(Math.abs(grid.length - target) <= Math.max(3, target * 0.12), `target ${target}, got ${grid.length}`)
+    const tipTile = grid.find(tile => tile.y < tip && tile.y + tile.h > tip && tile.x < w / 2 && tile.x + tile.w > w / 2)
+    assert.ok(tipTile && Math.abs((tip - tipTile.y) / tipTile.h - 0.75) < 1e-6)
+    for (const tile of grid) {
+      assert.ok(grid.some(other => Math.abs(other.x + tile.x + tile.w - w) < 1e-7 && Math.abs(other.y - tile.y) < 1e-7))
+    }
+  }
 })

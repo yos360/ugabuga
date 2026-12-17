@@ -1,0 +1,20 @@
+.collage-start {display:flex;flex-direction:column;align-items:center;gap:.75rem;margin:1rem auto 2rem;max-width:44rem;padding:clamp(1rem,5vw,2.25rem);border:2px solid #efd8de;border-radius:1.5rem;background:#fff9fa;color:#2c2230;text-align:center}
+.collage-start h2,.collage-start p,.collage-example-note,.collage-simple-hint {margin:0}
+.collage-start h2 {font-size:clamp(1.35rem,4vw,1.9rem);font-weight:900}
+.collage-start-symbol {width:5.5rem;height:auto;fill:#f8cddd;stroke:#9e2550;stroke-width:4;stroke-linejoin:round}
+.collage-primary {min-height:46px;border:1px solid #8a1d43;border-radius:.75rem;padding:.65rem 1.1rem;background:#9e2550;color:#fff;font-weight:800}
+.collage-primary:disabled {opacity:.55}
+.collage-example-button {min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:#553148}
+.collage-simple-bar {max-width:58rem;margin:.5rem auto 1rem;padding:1rem;border:1px solid #edd6de;border-radius:1rem;background:#fffbfc;display:grid;gap:.65rem;color:#302332}
+.collage-quick-actions {display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.collage-name-field {display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-weight:700}
+.collage-name-field :is(input,select) {min-width:0;max-width:100%;min-height:44px;border:1px solid #ba9da8;border-radius:.6rem;padding:.4rem .65rem;background:#fff}
+.collage-simple-hint {font-size:.94rem;color:#5b4b57}
+.collage-example-note {font-weight:700;color:#7a2349}
+.collage-replace {display:grid;gap:.5rem;padding:.65rem;border:2px solid #cd7395;border-radius:.75rem;background:#fff}
+.collage-replace h3 {margin:0;font-weight:800}
+.collage-replace-grid {display:flex;gap:.4rem;max-height:9rem;overflow:auto;flex-wrap:wrap}
+.collage-thumbnail {height:3.25rem;width:3.25rem;overflow:hidden;border:1px solid #997b88;border-radius:.45rem}
+.collage-thumbnail img {width:100%;height:100%;object-fit:cover}
+[data-collage-simple="true"] {grid-template-columns:minmax(0,1fr)!important}
+.studio :is(.collage-start,.collage-simple-bar) :focus-visible {outline:3px solid #854500;outline-offset:3px}

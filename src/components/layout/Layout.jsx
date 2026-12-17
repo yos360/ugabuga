@@ -7,7 +7,7 @@ const RSVP_OFFER = /(birthday|greeting|yom-huledet|party|mitzv|wedding|henna|\/b
 const RSVP_OFFER_SKIP = /^\/(?:rsvp|r|kids|en|admin|embed|play|live|birthday-invitation|invitation|party-album)(?:\/|$)/
 // The IQ test invitation (ui/IqNudge) is offered on every page except these: the test itself, the kids zone,
 // English, admin, embeds, live games, the classroom board and RSVP pages (they have their own offer).
-const IQ_NUDGE_SKIP = /^\/(?:iq-test|kids|en|admin|embed|play|live|classroom|rsvp|r)(?:\/|$)/
+const IQ_NUDGE_SKIP = /^\/(?:iq-test|kids|en|admin|embed|play|live|classroom|rsvp|r|tools\/collage)(?:\/|$)/
 const IqNudge = lazy(() => import('../ui/IqNudge'))
 const rsvpOfferWanted =path => RSVP_OFFER.test(path) && !RSVP_OFFER_SKIP.test(path)
 // Lazy (with PresentMode below): shown only after mount, and the entry sits at its 150 KB budget.

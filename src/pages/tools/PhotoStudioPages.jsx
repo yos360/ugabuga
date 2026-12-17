@@ -98,9 +98,9 @@ export function CollagePage() {
     <SEO title={v.title} description={v.intro.slice(0, 155)} path={path} structuredData={[faqSchema(collageFaq), app(v.label, path), howTo(`איך עושים ${v.label}`, ['מעלים תמונות', 'בוחרים צורה וכותבים מספר או שם', 'מוסיפים טקסט ואימוג׳י', 'מורידים JPG או PNG שקוף'])]} />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'כלים', href: '/tools' }, ...(kind ? [{ label: 'קולאז׳', href: '/tools/collage' }] : []), { label: v.label }]} />
     <h1 className="text-center text-3xl font-black sm:text-4xl">🧩 {v.h1}</h1>
-    <p className="mx-auto max-w-3xl text-center text-lg text-[var(--muted-foreground)]">{v.intro}</p>
+    <p className="mx-auto max-w-3xl text-center text-base text-[var(--muted-foreground)]">בוחרים סוג קולאז׳, מעלים תמונות ומורידים. אין צורך להירשם.</p>
     <nav className="my-4 flex flex-wrap justify-center gap-2" aria-label="סוגי קולאז׳">
-      {Object.entries(COLLAGE).filter(([k]) => k).map(([k, x]) => <Link key={k} to={`/tools/collage/${k}`} className={`rounded-full border-2 px-4 py-1.5 font-bold ${k === kind ? 'border-[var(--border)] bg-amber-200' : 'border-slate-300 bg-white'}`}>{x.label}</Link>)}
+      {Object.entries(COLLAGE).filter(([k]) => k).map(([k, x]) => <Link key={k} to={`/tools/collage/${k}`} className={`rounded-full border-2 px-4 py-1.5 font-bold ${k === kind ? 'border-[var(--border)] bg-amber-200' : 'border-slate-300 bg-white'}`}><span aria-hidden="true">{({heart:"♥", number:"#", name:"א", "photo-in-text":"▣"})[k]}</span> {k === "heart" ? "קולאז׳ בצורת לב" : x.label}</Link>)}
       <Link to="/tools/image/collage" className="rounded-full border-2 border-slate-300 bg-white px-4 py-1.5 font-bold">קולאז׳ רשת מהיר</Link>
     </nav>
     <Studio key={kind + n} product="collage" collage={v.kind} text={n || undefined} storageKey={`collage-${v.kind}`} />

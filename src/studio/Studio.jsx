@@ -2,7 +2,9 @@
 // Photos stay in this browser (memory + IndexedDB autosave); export happens here too.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './studio-fonts.css'
-import { renderPage } from './render'
+import { renderPage, mosaicLayout, mosaicTileGap, mosaicHeartContains } from './render'
+import { mosaicTileAt, replaceMosaicPhoto } from './mosaicEditing'
+import './collage-simple.css'
 import { styleById, STYLES, ALBUM_SIZES, COLLAGE_SIZES } from './styles'
 import { newAlbum, newCollage, addSpread, relayoutPage, dressPage, uid, textItem, photoItem, COLLAGE_KINDS } from './doc'
 import { addFiles, getPhoto, preview, saveDoc, loadDoc, restorePhotos, pickForAuto, forget } from './photoStore'
@@ -38,6 +40,9 @@ export default function Studio({ product = 'album', event = 'wedding', collage =
   const [doc, setDoc] = useState(() => product === 'album' ? newAlbum({ event }) : newCollage({ kind: collage, text }))
   const [pageIdx, setPageIdx] = useState(0)
   const [selId, setSel] = useState(null)
+  const [tile, setTile] = useState(null)
+  const [advanced, setAdvanced] = useState(false)
+  const [replacement, setReplacement] = useState(null)
   const [crop, setCrop] = useState(false)
   const [guides, setGuides] = useState(null)
   const [library, setLibrary] = useState([])
@@ -50,10 +55,14 @@ export default function Studio({ product = 'album', event = 'wedding', collage =
   const [boxW, setBoxW] = useState(800)
   const hist = useRef({ past: [], future: [] })
   const docRef = useRef(doc); docRef.current = doc
-  const canvas = useRef(null), wrap = useRef(null), fileIn = useRef(null)
+  const canvas = useRef(null), wrap = useRef(null), fileIn = useRef(null), replaceIn = useRef(null)
   const page = doc.pages[Math.min(pageIdx, doc.pages.length - 1)]
   const style = styleById(doc.styleId)
   const sel = page.items.find(i => i.id === selId) || null
+  const simple = product === 'collage'
+  const editable = it => it?.type === 'photo' || it?.type === 'mosaic' || (doc.collage === 'photo-text' && it?.type === 'text')
+  const focusPhoto = editable(sel) ? sel : page.items.find(editable)
+  const textShape = page.items.find(i => i.type === 'mosaic' && i.shape !== 'heart') || (doc.collage === 'photo-text' ? page.items.find(i => i.type === 'text' && !i.role) : null)
 
   // ---------- history ----------
   const commitDoc = useCallback(next => { hist.current.past.push(clone(docRef.current)); if (hist.current.past.length > 60) hist.current.past.shift(); hist.current.future = []; setDoc(next) }, [])
@@ -86,7 +95,7 @@ export default function Studio({ product = 'album', event = 'wedding', collage =
   // ---------- autosave / resume ----------
   // only work that has photos in it counts as "saved work"; an empty design shows the example instead
   const hasPhotos = d => (d?.library?.length > 0) || !!d?.pages?.some(p => p.items.some(i => i.photo || i.photoFill || i.photos?.length))
-  useEffect(() => { loadDoc(key).then(r => { if (r?.doc?.pages?.length && hasPhotos(r.doc)) setSaved(r); else loadDemo() }) }, [key]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { loadDoc(key).then(r => { if (r?.doc?.pages?.length && hasPhotos(r.doc)) setSaved(r); else if (product === 'album') loadDemo() }) }, [key]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (saved || demo || !library.length) return
     const t = setTimeout(() => saveDoc(key, { ...doc, library: library.map(p => p.id) }), 700)
@@ -95,17 +104,17 @@ export default function Studio({ product = 'album', event = 'wedding', collage =
   const resume = async () => {
     const d = saved.doc
     const ids = new Set(d.library || [])
-    d.pages.forEach(p => p.items.forEach(i => { if (i.photo) ids.add(i.photo); if (i.photoFill) ids.add(i.photoFill); (i.photos || []).forEach(x => ids.add(x)) }))
+    d.pages.forEach(p => p.items.forEach(i => { if (i.photo) ids.add(i.photo); if (i.photoFill) ids.add(i.photoFill); (i.photos || []).forEach(x => { if (x) ids.add(x) }) }))
     setBusy('טוענים את העבודה השמורה…')
     const ph = await restorePhotos([...ids])
     setLibrary(ph); setDoc(d); setPageIdx(0); setSaved(null); setBusy('')
   }
-  const startOver = async () => { await forget(key); setSaved(null); loadDemo() }
+  const startOver = async () => { await forget(key); setSaved(null); if (!simple) loadDemo() }
 
   // ---------- previews of photos used anywhere ----------
   useEffect(() => {
     const ids = new Set(library.map(p => p.id))
-    doc.pages.forEach(p => p.items.forEach(i => { if (i.photo) ids.add(i.photo); if (i.photoFill) ids.add(i.photoFill); (i.photos || []).forEach(x => ids.add(x)) }))
+    doc.pages.forEach(p => p.items.forEach(i => { if (i.photo) ids.add(i.photo); if (i.photoFill) ids.add(i.photoFill); (i.photos || []).forEach(x => { if (x) ids.add(x) }) }))
     let alive = true
     ;[...ids].filter(id => !images.has(id)).forEach(id => preview(id).then(img => { if (alive && img) setImages(m => new Map(m).set(id, img)) }))
     return () => { alive = false }
@@ -152,20 +161,41 @@ export default function Studio({ product = 'album', event = 'wedding', collage =
         ctx.fillStyle = '#fff'; ctx.font = `800 ${4.2 * k}px Heebo`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('!', (it.x + 5) * k, (it.y + 5.2) * k)
       }
     }
+    if (simple && tile) {
+      const item = page.items.find(i => i.id === tile.id && i.type === 'mosaic')
+      const cell = item ? mosaicLayout(item)[tile.index] : null
+      if (cell) {
+        ctx.save()
+        ctx.translate((item.x + item.w / 2) * k, (item.y + item.h / 2) * k)
+        ctx.rotate((item.rot || 0) * Math.PI / 180)
+        ctx.translate(-item.w * k / 2, -item.h * k / 2)
+        const w = cell.w * item.w * k, h = cell.h * item.h * k, gap = mosaicTileGap(item, w, h, k)
+        const bounds = [cell.x * item.w * k + gap / 2, cell.y * item.h * k + gap / 2, w - gap, h - gap]
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 4 * dpr; ctx.strokeRect(...bounds)
+        ctx.strokeStyle = '#93234e'; ctx.lineWidth = 2 * dpr; ctx.strokeRect(...bounds)
+        ctx.restore()
+      }
+    }
     ctx.restore()
-  }, [doc, page, images, style, kCss, dpr, guides, demo])
+  }, [doc, page, images, style, kCss, dpr, guides, demo, simple, tile])
 
   // tapping an empty "+" frame: choose one of your photos, or upload if there are none yet
   const frameRef = useRef(null), libRef = useRef(null)
-  function tapItem(id) {
+  function tapItem(id, point) {
     const it = docRef.current.pages.flatMap(p => p.items).find(i => i.id === id)
+    if (simple && it?.type === 'mosaic') {
+      const index = point ? mosaicTileAt(it, point, mosaicLayout(it), { tileGap: mosaicTileGap, heartContains: (w, h, x, y) => mosaicHeartContains(canvas.current.getContext('2d'), w, h, x, y) }) : null
+      setTile(Number.isInteger(index) && index >= 0 ? { id, index } : null)
+      return
+    }
     if (!it || it.type !== 'photo' || it.photo) return
+    if (simple) { openReplacement(it); return }
     frameRef.current = id
     if (!library.length) { fileIn.current.click(); return }
     setPicker(() => pid => { live(id, { photo: pid, zoom: 1, ox: 0, oy: 0 }); commit(); frameRef.current = null })
     libRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
   }
-  const api = { getPage: () => docRef.current.pages[Math.min(pageIdx, docRef.current.pages.length - 1)], getDoc: () => docRef.current, kCss, selId, setSel: id => { setSel(id); if (!id) setCrop(false) }, live, commit, crop, setGuides, canvas: () => canvas.current, onTap: tapItem }
+  const api = { getPage: () => docRef.current.pages[Math.min(pageIdx, docRef.current.pages.length - 1)], getDoc: () => docRef.current, kCss, selId, allowMove: !simple || advanced, setSel: id => { setSel(id); setTile(null); if (!id) setCrop(false) }, live, commit, crop, setGuides, canvas: () => canvas.current, onTap: tapItem }
   useCanvasEditor(canvas, api)
 
   // keyboard: delete, arrows, undo
@@ -188,6 +218,8 @@ export default function Studio({ product = 'album', event = 'wedding', collage =
     setBusy('קוראים את התמונות…')
     const added = await addFiles([...files], (i, n) => setBusy(`קוראים את התמונות… ${i}/${n}`))
     setBusy('')
+    if (simple && !added.length) { setNote('לא הצלחנו לקרוא את התמונות. אפשר לבחור קובצי JPG, PNG או תמונות אחרות מהמכשיר.'); return }
+    if (simple) setNote('')
     if (demo && added.length) {
       // the visitor's own photos replace the example completely
       setDemo(false); setLibrary(added); frameRef.current = null; setPicker(null)
@@ -229,6 +261,38 @@ export default function Studio({ product = 'album', event = 'wedding', collage =
       ? `✨ האלבום מוכן! סידרנו ${use.length} תמונות ב־${d.pages.length} כפולות (${d.pages.length * 2} עמודים), ${how}.`
       : `✨ הקולאז׳ מוכן עם ${use.length} תמונות.`)
     setNote(`${dupes ? `${dupes} תמונות כמעט כפולות לא נכנסו. ` : ''}${blurry.length && product === 'album' ? `${blurry.length} תמונות מטושטשות הועברו לסוף.` : ''}`)
+  }
+  function openReplacement(it = focusPhoto, index) {
+    if (!editable(it)) return
+    const selected = index ?? (tile?.id === it.id ? tile.index : 0)
+    setReplacement({ id: it.id, index: selected })
+  }
+  function applyReplacement(photoId, target = replacement) {
+    if (!target) return
+    const current = docRef.current
+    const it = current.pages[pageIdx]?.items.find(i => i.id === target.id)
+    if (!it) { setReplacement(null); return }
+    let patch = it.type === 'text' ? { photoFill: photoId } : { photo: photoId, zoom: 1, ox: 0, oy: 0 }
+    if (it.type === 'mosaic') {
+      const updated = replaceMosaicPhoto(it, target.index, photoId, mosaicLayout(it).length)
+      if (!updated || updated === it) { setReplacement(null); setDone('זו כבר התמונה שבמקום הזה.'); return }
+      patch = { photos: Array.isArray(updated) ? updated : updated.photos }
+    }
+    if (!patch.photos && it.type === 'mosaic') return
+    live(it.id, patch); commit(); setSel(it.id)
+    if (it.type === 'mosaic') setTile(target)
+    setReplacement(null)
+    setDone('התמונה הוחלפה.')
+  }
+  async function uploadReplacement(files, target = replacement) {
+    if (!files?.length || !target) return
+    setBusy('קוראים את התמונה…')
+    try {
+      const [photo] = await addFiles([files[0]])
+      if (photo) { setLibrary(old => [...old, photo]); applyReplacement(photo.id, target) }
+      else setNote('לא הצלחנו לקרוא את הקובץ. אפשר לבחור תמונה אחרת.')
+    } catch { setNote('לא הצלחנו לקרוא את הקובץ. אפשר לבחור תמונה אחרת.') }
+    finally { setBusy('') }
   }
   const [done, setDone] = useState('')
   const [note, setNote] = useState('')
@@ -335,9 +399,9 @@ export default function Studio({ product = 'album', event = 'wedding', collage =
   }
 
   // ---------- UI ----------
-  const overlay = sel && (() => {
+  const overlay = sel && (!simple || advanced) && (() => {
     const w = sel.w * kCss, h = sel.h * kCss
-    const hd = (kind, pos, cursor) => <span key={kind + pos} role="presentation" onPointerDown={e => startHandle(e, kind, sel, api)} className="absolute h-5 w-5 rounded-full border-2 border-white bg-pink-500 shadow" style={{ ...pos, cursor, touchAction: 'none' }} />
+    const hd = (kind, pos, cursor) => <span key={kind + ':' + (pos.left ?? 'r') + ':' + (pos.top ?? 'b')} role="presentation" onPointerDown={e => startHandle(e, kind, sel, api)} className="absolute h-5 w-5 rounded-full border-2 border-white bg-pink-500 shadow" style={{ ...pos, cursor, touchAction: 'none' }} />
     return <div className="pointer-events-none absolute" style={{ left: sel.x * kCss, top: sel.y * kCss, width: w, height: h, transform: `rotate(${sel.rot || 0}deg)`, outline: `2px ${crop ? 'dashed' : 'solid'} #ec4899` }}>
       <div className="pointer-events-auto">
         {hd('size', { left: -10, top: -10 }, 'nwse-resize')}{hd('size', { right: -10, top: -10 }, 'nesw-resize')}
@@ -356,6 +420,7 @@ export default function Studio({ product = 'album', event = 'wedding', collage =
       <button type="button" className={btn} onClick={startOver}>להתחיל מחדש</button>
     </div>}
 
+    {!simple && <>
     {/* the three steps, always in view */}
     <ol className="m-0 mb-3 flex list-none flex-wrap gap-2 p-0 text-sm font-bold" aria-label="שלבים">
       {[['📷', 'מעלים תמונות', mine > 0], ['🎨', 'בוחרים סגנון', mine > 0], ['⬇️', product === 'album' ? 'מורידים PDF להדפסה' : 'מורידים', false]].map(([e, t, ok], i) =>
@@ -378,10 +443,51 @@ export default function Studio({ product = 'album', event = 'wedding', collage =
       {busy && <span className="w-full rounded-lg bg-sky-50 p-2 text-sm font-bold" role="status">{busy}</span>}
     </div>
 
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+    </>}
+    {simple && <>
+      <input ref={fileIn} aria-label="קובצי תמונות לקולאז׳" type="file" accept="image/*,.heic,.heif" multiple hidden onChange={e => { onFiles(e.target.files); e.target.value = '' }} />
+      <input ref={replaceIn} aria-label="קובץ להחלפת תמונה" type="file" accept="image/*,.heic,.heif" hidden onChange={e => { uploadReplacement(e.target.files); e.target.value = '' }} />
+      {!library.length && !saved && <section className="collage-start">
+        <svg viewBox="0 0 120 92" aria-hidden="true" className="collage-start-symbol">
+          {collage === 'heart' ? <path d="M60 82C30 62 12 49 12 28C12 8 37 1 52 17L60 26L68 17C83 1 108 8 108 28C108 49 90 62 60 82Z"/> : <><rect x="13" y="11" width="94" height="70" rx="13"/><path d="M24 64l20-18 16 14 17-22 19 24" fill="none"/><circle cx="40" cy="34" r="6"/></>}
+        </svg>
+        <h2>מתחילים בתמונות שלכם</h2>
+        <p>בוחרים תמונות, והן מסתדרות בצורה שבחרתם.</p>
+        <button type="button" className="collage-primary" onClick={() => fileIn.current?.click()}>בחירת תמונות מהמכשיר</button>
+        <button type="button" className="collage-example-button" onClick={loadDemo}>רק לראות דוגמה</button>
+        <small>התמונות נשארות במכשיר שלכם.</small>
+        {(busy || note) && <p role="status">{busy || note}</p>}
+      </section>}
+      {!!library.length && <div className="collage-simple-bar">
+        {demo && <p className="collage-example-note">אלה תמונות לדוגמה. העלאת תמונות משלכם תחליף אותן.</p>}
+        <div className="collage-quick-actions">
+          <button type="button" className={btn} onClick={() => fileIn.current?.click()}>{demo ? 'העלאת התמונות שלי' : 'הוספת תמונות'}</button>
+          <button type="button" className={btn} onClick={() => openReplacement()} disabled={!focusPhoto}>החלפת תמונה</button>
+          <button type="button" className="collage-primary" onClick={() => doExport(doc.transparent ? 'png' : 'jpg')} disabled={!!busy}>הורדה בחינם</button>
+        </div>
+        {textShape && <label className="collage-name-field">{doc.collage === 'number' ? 'המספר בקולאז׳' : 'הכיתוב בקולאז׳'}
+          <input value={textShape.text || ''} maxLength={12} onChange={e => { setTile(null); live(textShape.id, { text: e.target.value }) }} onBlur={commit} />
+        </label>}
+        {focusPhoto?.type === 'mosaic' && !replacement && <label className="collage-name-field">תמונה להחלפה
+          <select aria-label="תמונה להחלפה" value={tile?.id === focusPhoto.id ? tile.index : 0} onChange={e => { setSel(focusPhoto.id); setTile({ id: focusPhoto.id, index: +e.target.value }) }}>
+            {mosaicLayout(focusPhoto).map((_, index) => <option key={index} value={index}>תמונה {index + 1}</option>)}
+          </select>
+        </label>}
+        <p className="collage-simple-hint">לוחצים על תמונה בקולאז׳ ואז על «החלפת תמונה». אפשר גם לבחור מספר תמונה כאן למעלה.</p>
+        {replacement && <section className="collage-replace" aria-label="בחירת תמונה חלופית">
+          <h3>באיזו תמונה להחליף?</h3>
+          <div className="collage-quick-actions"><button className={btn} type="button" onClick={() => replaceIn.current?.click()}>בחירה מהמכשיר</button><button className={btn} type="button" onClick={() => setReplacement(null)}>ביטול החלפה</button></div>
+          <div className="collage-replace-grid">{library.map((p, i) => <button type="button" key={p.id} className="collage-thumbnail" onClick={() => applyReplacement(p.id)} aria-label={`תמונה מהספרייה ${i + 1}, ${p.name}`}><img src={p.thumb} alt="" loading="lazy" /></button>)}</div>
+        </section>}
+        {(busy || done || note || exportMsg) && <p className="collage-simple-hint" aria-live="polite">{busy || exportMsg || [done, note].filter(Boolean).join(' ')}</p>}
+        <button type="button" className="collage-example-button" aria-expanded={advanced} onClick={() => setAdvanced(!advanced)}>{advanced ? 'הסתרת כלים מתקדמים' : 'כלים מתקדמים'}</button>
+      </div>}
+    </>}
+
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]" data-collage-simple={simple && !advanced ? 'true' : undefined} style={simple && !library.length ? { display: 'none' } : undefined}>
       <div className="min-w-0">
         {/* toolbar */}
-        <div className="mb-2 flex flex-wrap gap-1.5">
+        <div className="mb-2 flex flex-wrap gap-1.5" style={simple && !advanced ? { display: 'none' } : undefined}>
           <button type="button" className={btn} onClick={undo} disabled={!hist.current.past.length} aria-label="ביטול">↶ ביטול</button>
           <button type="button" className={btn} onClick={() => addText()}>➕ טקסט</button>
           <button type="button" className={tab === 'emoji' ? on : btn} onClick={() => setTab(tab === 'emoji' ? 'style' : 'emoji')}>😀 אימוג׳י</button>
@@ -405,11 +511,11 @@ export default function Studio({ product = 'album', event = 'wedding', collage =
               <b className="text-lg">מעלים תמונות</b>
               <span className="text-sm text-slate-600">{product === 'album' ? 'והאלבום מסתדר לבד לפי תאריך הצילום' : 'והן נכנסות לבד לצורה'}</span>
             </button>}
-            <canvas ref={canvas} className="block rounded shadow-lg" style={{ width: doc.size.w * kCss, height: doc.size.h * kCss, touchAction: 'none', cursor: crop ? 'move' : 'default' }} aria-label="אזור העיצוב — לוחצים על תמונה או טקסט כדי לערוך" role="img" />
+            <canvas ref={canvas} className="block rounded shadow-lg" style={{ width: doc.size.w * kCss, height: doc.size.h * kCss, touchAction: simple && !advanced ? 'pan-y' : 'none', cursor: crop ? 'move' : simple ? 'pointer' : 'default' }} aria-label="אזור העיצוב — לוחצים על תמונה או טקסט כדי לערוך" role="img" />
             {overlay}
           </div>
         </div>
-        <p className="mt-2 text-center text-sm text-slate-600">👆 לוחצים על תמונה או טקסט כדי לשנות · גוררים כדי להזיז{doc.kind === 'album' ? ' · הקו האמצעי = הקפל של האלבום' : ''}</p>
+        <p className="mt-2 text-center text-sm text-slate-600" hidden={simple && !advanced}>👆 לוחצים על תמונה או טקסט כדי לשנות · גוררים כדי להזיז{doc.kind === 'album' ? ' · הקו האמצעי = הקפל של האלבום' : ''}</p>
 
         {/* the whole album at a glance */}
         {doc.kind === 'album' && <div className="mt-3 rounded-2xl bg-slate-50 p-3">
@@ -428,7 +534,7 @@ export default function Studio({ product = 'album', event = 'wedding', collage =
         </div>}
 
         {/* photo library */}
-        {library.length > 0 && <div ref={libRef} className={`mt-3 rounded-xl ${picker ? 'border-2 border-rose-400 bg-rose-50 p-2' : ''}`}>
+        {library.length > 0 && (!simple || advanced) && <div ref={libRef} className={`mt-3 rounded-xl ${picker ? 'border-2 border-rose-400 bg-rose-50 p-2' : ''}`}>
           {picker ? <div className="mb-2 flex flex-wrap items-center gap-2">
             <b className="text-base">👇 בוחרים תמונה למסגרת</b>
             <button type="button" className={btn} onClick={() => fileIn.current.click()}>📷 או להעלות תמונה חדשה</button>
@@ -443,7 +549,7 @@ export default function Studio({ product = 'album', event = 'wedding', collage =
       </div>
 
       {/* side panel */}
-      <aside className="space-y-4">
+      <aside className="space-y-4" hidden={simple && !advanced}>
         {sel ? <div className={card}>
           <div className="mb-2 flex items-center justify-between"><h3 className="m-0 text-lg font-black">{{ photo: '🖼️ תמונה', text: '🔤 טקסט', decor: '✨ קישוט', mosaic: '🧩 פסיפס' }[sel.type]}</h3>
             <button type="button" className={btn} onClick={() => { setSel(null); setCrop(false) }}>סגירה ✕</button></div>

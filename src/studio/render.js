@@ -1,6 +1,6 @@
 // One renderer for the editor and for print: draws a page of the studio document onto a 2D canvas.
 // Units on the page are millimetres; `k` = pixels per millimetre. What you see is what gets printed.
-import { coverRect, mosaicCells } from './geometry'
+import { coverRect, mosaicCells, heartFrame, heartMosaicCells } from './geometry'
 import { DECOR, decorColor } from './styles'
 import { applyTone } from './photoStore'
 import { newCanvas } from '../office/image/imageIO'
@@ -100,12 +100,35 @@ function drawDecor(ctx, it, k, env) {
 
 // ---------- photo mosaic in a shape ----------
 const maskCache = new Map()
+function traceHeart(ctx, w, h) {
+  const frame = heartFrame(w, h)
+  ctx.translate(frame.x - 4 * frame.k, frame.y - 6 * frame.k)
+  ctx.scale(frame.k, frame.k)
+  return frame
+}
+
+export function mosaicTileGap(it, tileW, tileH, k) {
+  const gap = (it.gap ?? 1) * k
+  return it.shape === 'heart' ? Math.min(gap, Math.min(tileW, tileH) * 0.28) : gap
+}
+
+// Input x and y use local, unrotated coordinates in the same units as width and height.
+export function mosaicHeartContains(ctx, w, h, x, y) {
+  const frame = heartFrame(w, h)
+  ctx.save()
+  try {
+    ctx.resetTransform()
+    return ctx.isPointInPath(pathOf('heart'), (x - frame.x) / frame.k + 4, (y - frame.y) / frame.k + 6)
+  } finally { ctx.restore() }
+}
+
 export function mosaicLayout(it) {
   const count = Math.max(4, it.count || 40)
   const ratio = it.w / it.h
+  const heart = it.shape === 'heart'
   const key = [it.shape, it.text, it.font, ratio.toFixed(3), count, it.fill || 0.5].join('|')
   if (maskCache.has(key)) return maskCache.get(key)
-  const M = 360, mw = Math.round(ratio >= 1 ? M : M * ratio), mh = Math.round(ratio >= 1 ? M / ratio : M)
+  const M = 360, mw = Math.max(1, Math.round(ratio >= 1 ? M : M * ratio)), mh = Math.max(1, Math.round(ratio >= 1 ? M / ratio : M))
   const c = newCanvas(mw, mh), ctx = c.getContext('2d', { willReadFrequently: true })
   ctx.fillStyle = '#000'
   if (it.shape === 'text') {
@@ -119,16 +142,20 @@ export function mosaicLayout(it) {
     ctx.fillText(txt, mw / 2, mh / 2 + px * 0.04)
   } else if (it.shape === 'circle') {
     ctx.beginPath(); ctx.ellipse(mw / 2, mh / 2, mw / 2, mh / 2, 0, 0, Math.PI * 2); ctx.fill()
+  } else if (heart) {
+    traceHeart(ctx, mw, mh); ctx.fill(pathOf('heart'))
   } else {
     ctx.scale(mw / 100, mh / 100); ctx.fill(pathOf(it.shape === 'star' ? 'star' : 'heart'))
   }
   const data = ctx.getImageData(0, 0, mw, mh).data, mask = new Uint8Array(mw * mh)
   for (let i = 0; i < mask.length; i++) mask[i] = data[i * 4 + 3]
-  const cells = mosaicCells(mask, mw, mh, count, it.fill || 0.5)
+  const frame = heart ? heartFrame(mw, mh) : null
+  const cells = heart ? heartMosaicCells(mask, mw, mh, count, frame.y + frame.h)
+    : mosaicCells(mask, mw, mh, count, it.fill || 0.5)
   // centre the block of cells inside the box
   let minX = Infinity, minY = Infinity, maxX = 0, maxY = 0
   for (const q of cells) { minX = Math.min(minX, q.x); minY = Math.min(minY, q.y); maxX = Math.max(maxX, q.x + q.w); maxY = Math.max(maxY, q.y + q.h) }
-  const dx = (mw - (maxX - minX)) / 2 - minX, dy = (mh - (maxY - minY)) / 2 - minY
+  const dx = heart ? 0 : (mw - (maxX - minX)) / 2 - minX, dy = heart ? 0 : (mh - (maxY - minY)) / 2 - minY
   // reading order in Hebrew: rows top to bottom, each row from right to left (first photo top-right)
   const out = cells.map(q => ({ x: (q.x + dx) / mw, y: (q.y + dy) / mh, w: q.w / mw, h: q.h / mh }))
     .sort((a, b) => (Math.abs(a.y - b.y) > 1e-6 ? a.y - b.y : b.x - a.x))
@@ -138,10 +165,19 @@ export function mosaicLayout(it) {
   return out
 }
 function drawMosaic(ctx, it, k, env) {
-  const w = it.w * k, h = it.h * k, gap = (it.gap ?? 1) * k, cells = mosaicLayout(it)
+  const w = it.w * k, h = it.h * k, cells = mosaicLayout(it)
   const ids = it.photos || []
+  const heart = it.shape === 'heart'
+  if (heart) {
+    ctx.save()
+    const before = ctx.getTransform()
+    traceHeart(ctx, w, h)
+    ctx.clip(pathOf('heart'))
+    ctx.setTransform(before)
+  }
   cells.forEach((q, i) => {
-    const x = q.x * w + gap / 2, y = q.y * h + gap / 2, cw = q.w * w - gap, ch = q.h * h - gap
+    const tw = q.w * w, th = q.h * h, gap = mosaicTileGap(it, tw, th, k)
+    const x = q.x * w + gap / 2, y = q.y * h + gap / 2, cw = tw - gap, ch = th - gap
     if (cw <= 0 || ch <= 0) return
     ctx.save()
     rrect(ctx, x, y, cw, ch, ((it.radius || 0) / 100) * cw)
@@ -151,6 +187,7 @@ function drawMosaic(ctx, it, k, env) {
     else if (!env.print) { ctx.fillStyle = i % 2 ? '#d7dbe6' : '#e6e9f1'; ctx.fillRect(x, y, cw, ch) }
     ctx.restore()
   })
+  if (heart) ctx.restore()
 }
 
 const DRAW = { photo: drawPhoto, text: drawText, decor: drawDecor, mosaic: drawMosaic }

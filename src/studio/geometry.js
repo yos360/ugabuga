@@ -141,6 +141,61 @@ export function mosaicCells(mask, w, h, target, fill = 0.5) {
   return best
 }
 
+// The decorative heart path has visible bounds (4, 6)–(96, 88) in its 100×100 viewbox.
+// Fit those bounds uniformly so a very wide or tall photo box cannot flatten the silhouette.
+export function heartFrame(w, h) {
+  const k = Math.min(w / 92, h / 82) * 0.96
+  const width = 92 * k, height = 82 * k
+  return { x: (w - width) / 2, y: (h - height) / 2, w: width, h: height, k }
+}
+
+// Keep even partially covered tiles and let the vector clip trim their outlines.
+// Anchor a tile at the centre and another across the point so neither is lost in a grout line.
+export function heartMosaicCells(mask, w, h, target, tipY) {
+  const stride = w + 1, integral = new Uint32Array((h + 1) * stride)
+  for (let y = 0; y < h; y++) {
+    let row = 0
+    for (let x = 0; x < w; x++) {
+      row += Number(mask[y * w + x] > 16)
+      integral[(y + 1) * stride + x + 1] = row + integral[y * stride + x + 1]
+    }
+  }
+  const area = integral[h * stride + w]
+  if (!area) return []
+  const grid = (step) => {
+    const originX = (w - step) / 2
+    const originY = tipY - step * 0.75
+    const cells = []
+    for (let j = Math.floor(-originY / step); originY + j * step < h; j++) {
+      const y = originY + j * step
+      const y0 = Math.max(0, Math.ceil(y - 0.5)), y1 = Math.min(h, Math.ceil(y + step - 0.5))
+      if (y1 <= y0) continue
+      for (let i = Math.floor(-originX / step); originX + i * step < w; i++) {
+        const x = originX + i * step
+        const x0 = Math.max(0, Math.ceil(x - 0.5)), x1 = Math.min(w, Math.ceil(x + step - 0.5))
+        if (x1 <= x0) continue
+        if (integral[y1 * stride + x1] + integral[y0 * stride + x0] >
+            integral[y1 * stride + x0] + integral[y0 * stride + x1]) {
+          cells.push({ x, y, w: step, h: step })
+        }
+      }
+    }
+    return cells
+  }
+  const estimate = Math.sqrt(area / target)
+  let best = [], error = Infinity
+  for (let i = 0; i <= 28; i++) {
+    const cells = grid(Math.max(2, estimate * (0.86 + i * 0.046)))
+    const delta = Math.abs(cells.length - target)
+    if (delta < error || (delta === error && cells.length >= target && best.length < target)) {
+      best = cells
+      error = delta
+    }
+    if (!error) break
+  }
+  return best
+}
+
 // Where to drop a new item so it doesn't land on top of what's already on the page: tries the
 // wanted size, then smaller ones, over a grid of positions inside the margin. Returns {x, y, w, h}.
 export function freeSpot(page, items, w, h, margin = 0) {
