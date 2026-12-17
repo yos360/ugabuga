@@ -1,6 +1,20 @@
 // UGABUGA paid products (owner 16.12.2026): Tranzila terminal "alufugabuga", shekels, one-time payments.
 export const TERMINAL = 'alufugabuga'
+export const CAREER_REPORT = 'career-report'
+export const careerCheckoutUnavailable = () => Response.json(
+  { ok: false, error: 'career_checkout_unavailable' },
+  { status: 503, headers: { 'cache-control': 'no-store' } },
+)
+function validCareerTotals(s) {
+  if (s.length > 96) return false
+  try {
+    const totals = JSON.parse(s)
+    return Array.isArray(totals) && totals.length === 6 &&
+      totals.every(n => Number.isInteger(n) && n >= 0 && n <= 24)
+  } catch { return false }
+}
 export const PACKS = {
+  [CAREER_REPORT]: { sum: '19.90', name: 'דוח כיווני קריירה מלא', page: '/career-interests-test/report', meta: validCareerTotals },
   iq: { sum: '9.99', name: 'ציון IQ מדויק ותעודה', page: '/iq-test', meta: s => s.length <= 2400 },
   ocean: { sum: '9.99', name: 'דוח האישיות המלא', page: '/personality-test', meta: s => s.length <= 400 },
   collage: { sum: '9.99', name: 'הורדת הקולאז׳ באיכות גבוהה', page: '/tools/collage', meta: s => /^[\w-]{0,40}$/.test(s) },

@@ -1,12 +1,13 @@
 // GET /api/pay/go?o=<token> → UGABUGA's checkout page: Tranzila's form in a frame on our own domain
 // (Apple Pay checks the domain of the page holding the frame). Same layout as Thinkabara's, in Hebrew and our colours.
-import { PACKS, tokenOk } from './_packs.js'
+import { PACKS, tokenOk, CAREER_REPORT, careerCheckoutUnavailable } from './_packs.js'
 import { payUrl } from './index.js'
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
 export async function onRequestGet({ request, env }) {
   const u = new URL(request.url), o = u.searchParams.get('o') || ''
   if (!tokenOk(o)) return new Response('Not found', { status: 404 })
   const r = await env.DB.prepare('SELECT pack, status, sum FROM ug_orders WHERE token = ?').bind(o).first()
+  if (r?.pack === CAREER_REPORT) return careerCheckoutUnavailable()
   const p0 = r && PACKS[r.pack]
   if (!p0) return new Response('Not found', { status: 404 })
   if (r.status === 'paid') return Response.redirect(`${u.origin}/api/pay/back?o=${o}&r=ok`, 303)

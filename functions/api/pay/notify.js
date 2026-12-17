@@ -1,6 +1,6 @@
 // Tranzila's server-to-server notice after a payment. Marks the order paid only when: the order exists and is unpaid,
 // Response is 000, the sum matches the order, and the currency is shekels (1). Card details are never stored.
-import { tokenOk } from './_packs.js'
+import { tokenOk, CAREER_REPORT, careerCheckoutUnavailable } from './_packs.js'
 import { sendAccess } from '../course/_access.js'
 import { rsvpProSync } from '../pro.js'
 const run = async ({ request, env }) => {
@@ -14,6 +14,8 @@ const run = async ({ request, env }) => {
   if (!tokenOk(o)) return new Response('no order', { status: 400 })
   const r = await env.DB.prepare('SELECT sum, status, pack, meta FROM ug_orders WHERE token = ?').bind(o).first()
   if (!r) return new Response('unknown', { status: 404 })
+  // Career intentionally does not use this legacy notification path to unlock reports.
+  if (r.pack === CAREER_REPORT) return careerCheckoutUnavailable()
   if (r.status === 'paid') return new Response('ok')
   const now = Math.floor(Date.now() / 1000), asn = Number(request.cf?.asn) || 0
   const good = String(f.Response) === '000' && Number(f.sum) === Number(r.sum) && String(f.currency || '1') === '1'

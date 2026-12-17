@@ -1,0 +1,20 @@
+.uga-career {color:#172d2b;max-width:62rem;margin-inline:auto;padding:clamp(.85rem,4vw,2rem);overflow-wrap:anywhere}
+.uga-career h1 {font-size:clamp(1.8rem,5vw,2.85rem);line-height:1.15}
+.uga-career-card {max-width:58rem;margin:1rem auto 2rem;padding:clamp(1rem,3.5vw,2rem);border:1px solid #b4ccc5;border-radius:1.2rem;background:#fff;box-shadow:0 6px 22px #1845360d}
+.uga-career-card h2,.uga-career-card legend {font-size:clamp(1.35rem,4vw,1.85rem);font-weight:800;line-height:1.28}
+.uga-career-card [tabindex="-1"]:focus {outline:none}
+.uga-career-card :is(button,a,summary,input):focus-visible {outline:3px solid #9c4200;outline-offset:3px}
+.uga-career-card fieldset {min-width:0;border:0;margin:1rem 0;padding:0}
+.uga-career-card progress {width:100%;accent-color:#176044}
+.uga-career-card button,.uga-career-options label {min-height:44px;padding:.6rem .85rem;border:1px solid #8daa9f;border-radius:.65rem;color:inherit;background:#fff;font:inherit;cursor:pointer}
+.uga-career-card .uga-career-primary {background:#176044;border-color:#176044;color:#fff;font-weight:700}
+.uga-career-card button:disabled {opacity:.58;cursor:not-allowed}
+.uga-career-options,.uga-career-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.75rem;margin:1rem 0}
+.uga-career-options label {display:flex;align-items:center;gap:.6rem}
+.uga-career-options label:has(input:checked) {outline:2px solid #176044}
+.uga-career-options input {margin:0;accent-color:#176044}
+.uga-career-grid > *,.uga-career-offer,.uga-career-sample {padding:1rem;border:1px solid #b4ccc5;border-radius:.85rem}
+.uga-career-sample {margin-block:1rem}.uga-career-card summary {cursor:pointer;font-weight:700}
+.uga-career-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-top:1rem}
+.uga-career-again {margin-top:1rem}.uga-career-tag {font-weight:700;color:#255c4c}
+.uga-career-card :is(button,legend,summary) {scroll-margin-block-start:5rem}

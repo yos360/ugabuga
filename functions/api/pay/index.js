@@ -1,7 +1,7 @@
 // POST /api/pay { pack, meta } → creates an order and returns { url } (our checkout page with Tranzila's form inside).
 // GET  /api/pay?o=<token> → { status, pack, meta } — the product page unlocks only when status is 'paid'.
 // The card is typed in Tranzila's frame only; the site never sees it. Tranzila then calls /api/pay/notify.
-import { PACKS, TERMINAL, tokenOk } from './_packs.js'
+import { PACKS, TERMINAL, tokenOk, CAREER_REPORT, careerCheckoutUnavailable } from './_packs.js'
 const token = () => [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, '0')).join('')
 async function hash(text) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
@@ -14,6 +14,8 @@ export async function onRequestPost({ request, env }) {
   if (!p || (b.pack === 'test' && b.k !== 'owner-check')) return Response.json({ ok: false, error: 'pack' }, { status: 400 })
   const meta = typeof b.meta === 'string' ? b.meta : ''
   if (!p.meta(meta)) return Response.json({ ok: false, error: 'meta' }, { status: 400 })
+  // A new Career order must not be created until provider-authenticated confirmation is configured.
+  if (b.pack === CAREER_REPORT) return careerCheckoutUnavailable()
   const now = Math.floor(Date.now() / 1000), t = token()
   const v = await hash(`ug|${request.headers.get('cf-connecting-ip') || ''}`)
   const many = await env.DB.prepare('SELECT COUNT(*) n FROM ug_orders WHERE v = ? AND ts > ?').bind(v, now - 3600).first()
@@ -39,6 +41,7 @@ export async function onRequestGet({ request, env }) {
   if (!tokenOk(o)) return Response.json({ ok: false }, { status: 400 })
   const r = await env.DB.prepare('SELECT status, pack, meta, ts FROM ug_orders WHERE token = ?').bind(o).first()
   if (!r) return Response.json({ ok: false }, { status: 404 })
+  if (r.pack === CAREER_REPORT) return careerCheckoutUnavailable()
   const paid = r.status === 'paid'
   return Response.json({ ok: true, status: r.status, pack: r.pack, page: PACKS[r.pack]?.page || '/', meta: paid ? r.meta : '' }, { headers: { 'cache-control': 'no-store' } })
 }

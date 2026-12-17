@@ -50,3 +50,13 @@
 # The full URL list feeds prerender and IndexNow; search engines get /sitemap.xml (the index).
 /sitemap-full.xml
   X-Robots-Tag: noindex
+
+/career-interests-test/report
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex, nofollow
+
+/career-interests-test/report/
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex, nofollow

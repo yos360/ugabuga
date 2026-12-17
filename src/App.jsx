@@ -457,6 +457,8 @@ const CapitalsPage = lazy(() => import('./discover/DiscoverPages').then(m => ({ 
 const SolarSystem = lazy(() => import('./discover/DiscoverPages').then(m => ({ default: m.SolarSystem })))
 const HumanBody = lazy(() => import('./discover/DiscoverPages').then(m => ({ default: m.HumanBody })))
 const TeoriaPage = lazy(() => import('./teoria/TeoriaPage'))
+const CareerPage = lazy(() => import('./career/CareerPage'))
+const CareerReportPage = lazy(() => import('./career/CareerReportPage'))
 const SignsHub = lazy(() => import('./signs/SignsPages').then(m => ({ default: m.SignsHub })))
 const SignsGame = lazy(() => import('./signs/SignsPages').then(m => ({ default: m.SignsGame })))
 const SignsTheory = lazy(() => import('./signs/SignsPages').then(m => ({ default: m.SignsTheory })))
@@ -1494,6 +1496,8 @@ export default function App() {
               <Route path="/emoji/for/:slug" element={<EmojiSituation />} />
               <Route path="/emoji/:category" element={<EmojiLibrary />} />
               <Route path="/teoria" element={<TeoriaPage />} />
+              <Route path="/career-interests-test" element={<CareerPage />} />
+              <Route path="/career-interests-test/report" element={<CareerReportPage />} />
               <Route path="/signs" element={<SignsHub />} />
               <Route path="/signs/game" element={<SignsGame />} />
               <Route path="/signs/theory" element={<SignsTheory />} />
