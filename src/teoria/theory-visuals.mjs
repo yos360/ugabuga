@@ -35,6 +35,14 @@ export const markingScenes = Object.freeze({
   'il-e-033': { kind:'stop-line', label:'קו לבן עבה לרוחב הנתיב שאליו מתקרב הרכב.' },
 });
 
+export const junctionScenes = Object.freeze({
+  'il-b-001': { right:true, label:'הרכב שלך מגיע מלמטה. רכב נוסף מתקרב מימין ומתכוון לפנות.' },
+  'il-b-002': { opposite:true, label:'הרכב שלך מגיע מלמטה ומתכוון לפנות שמאלה. רכב נוסף מגיע ממול.' },
+  'il-b-003': { opposite:true, label:'הרכב שלך מגיע מלמטה ומתכוון לבצע פרסה שמאלה. רכב נוסף מגיע ממול.' },
+  'il-b-018': { right:true, narrow:true, label:'הרכב שלך מגיע מלמטה. רכב נוסף מתקרב מימין, מרחוב צר יותר.' },
+  'il-b-022': { right:true, opposite:true, label:'הרכב שלך מגיע מלמטה ומתכוון לפנות שמאלה. שני רכבים מתקרבים: מימין וממול.' },
+});
+
 export function getTheoryVisual(question) {
   const sign = question.signId ?? signFallback[question.id];
   if (sign && /^[0-9A-Za-z_-]+$/.test(sign)) return { sign };
@@ -42,6 +50,8 @@ export function getTheoryVisual(question) {
   if (signal) return { signal };
   const marking = markingScenes[question.id];
   if (marking) return { marking };
+  const junction = junctionScenes[question.id];
+  if (junction) return { junction };
   const scene = scenes[question.id];
   return scene ? { scene } : null;
 }

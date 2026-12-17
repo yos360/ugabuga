@@ -10,3 +10,7 @@ Next: add question-by-question mappings for remaining B signs, signals, road mar
 ### Road markings (Class B)
 
 Eight additional scenarios: il-e-023–025, 027–030, and 033. Original vector diagrams use the [Ministry of Transport sign catalog](https://www.gov.il/he/pages/tamrurim_7924_01_18), markings 801–803, 805–807 and 810. The 806 diagrams distinguish which line is next to the driver; no passing route or stopping answer is drawn. No bank changes.
+
+### Uncontrolled junctions (Class B)
+
+Five question-specific layouts: il-b-001, 002, 003, 018 and 022. The SVG shows vehicle positions and relative street width from the question, without signs, route arrows, driving order or hints. Captions restate the setup. All question text, answer keys and scoring are unchanged. The underlying right-of-way rules were already checked in the Class B source audit.

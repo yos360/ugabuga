@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
-import {getTheoryVisual,signFallback,scenes,signalScenes,markingScenes} from '../src/teoria/theory-visuals.mjs';
+import {getTheoryVisual,signFallback,scenes,signalScenes,markingScenes,junctionScenes} from '../src/teoria/theory-visuals.mjs';
 const fromRoot = path=>new URL('../'+path,import.meta.url);
 const questions=JSON.parse(readFileSync(fromRoot('src/teoria/data/il-b.json'),'utf8')).questions;
 test('visuals only use explicit question mappings and valid sign assets',()=>{
@@ -44,4 +44,15 @@ test('road markings are matched explicitly and keep both 806 orientations distin
  assert.equal(markingScenes['il-e-028'].kind,'broken-near');
  assert.equal(markingScenes['il-e-029'].kind,'solid-near');
  assert.equal(markingScenes['il-e-033'].kind,'stop-line');
+});
+
+test('five junction diagrams show only the traffic stated in each question',()=>{
+ assert.deepEqual(Object.keys(junctionScenes),['il-b-001','il-b-002','il-b-003','il-b-018','il-b-022']);
+ for(const [id, config] of Object.entries(junctionScenes)){
+  const q=questions.find(q=>q.id===id);
+  assert.deepEqual(getTheoryVisual(q),{junction:config});
+  assert.equal(Boolean(config.right),q.q.includes('מימינך') && !q.q.includes('אין תנועה מימין'));
+  assert.equal(Boolean(config.opposite),q.q.includes('ממול'));
+  assert.equal(Boolean(config.narrow),q.q.includes('צר משלך'));
+ }
 });
