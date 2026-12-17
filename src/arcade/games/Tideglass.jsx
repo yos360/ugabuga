@@ -66,6 +66,8 @@ export default function Tideglass({ lang = 'en', onReport }) {
   const [flash, setFlash] = useState(null)
   const board = useRef(null), gesture = useRef(null), audio = useRef(null)
   const root = useRef(null), page = useRef(null)
+  const advance = useRef(null)
+  useEffect(() => () => clearTimeout(advance.current), [lang])
   const { index, paths } = save
   const moves = paths[index]
   const state = useMemo(() => replay(stages[index], moves), [index, moves])
@@ -100,7 +102,12 @@ export default function Tideglass({ lang = 'en', onReport }) {
     else root.current?.focus({ preventScroll: true })
   }, [panel, index, mode])
 
+  function openPanel(name) {
+    clearTimeout(advance.current)
+    setPanel(name)
+  }
   function clearSelection() {
+    clearTimeout(advance.current)
     setAt(null)
     setPiece(null)
     setHint(false)
@@ -121,6 +128,13 @@ export default function Tideglass({ lang = 'en', onReport }) {
     const next = play(state, id, square)
     if (!next) return
     update([...moves, [id, square]])
+    // Schedule only after a real campaign move. Restoring a won board must never advance it.
+    if (index + 1 < levels.length && next.used === 7 && status(next) === 'won') {
+      advance.current = setTimeout(() => {
+        setSave(current => current.index === index && current.paths[index].length === 3
+          ? { ...current, index: index + 1 } : current)
+      }, 1150)
+    }
     if (next.cleared) setFlash({ mask: next.cleared })
     chime(audio, next.used === 7 && !next.board ? [440, 554, 659, 880] : next.cleared ? [493, 740] : [330])
   }
@@ -210,7 +224,8 @@ export default function Tideglass({ lang = 'en', onReport }) {
   const samePack = (_, i) => (i >= levels.length) === expert && !solved[i]
   const nextIndex = solved.findIndex((done, i) => samePack(done, i) && i > index)
   const next = nextIndex >= 0 ? nextIndex : solved.findIndex(samePack)
-  return <section className={'tg' + (zoom ? ' tg-zoom' : '')} ref={root} tabIndex={-1} dir={lang === 'he' ? 'rtl' : 'ltr'} onKeyDown={keys} data-status={mode}>
+  return <section className={'tg' + (zoom ? ' tg-zoom' : '')} ref={root} tabIndex={-1} dir={lang === 'he' ? 'rtl' : 'ltr'} onKeyDown={keys} data-status={mode} data-stage={index+1}
+    aria-label={(expert ? t.deep : t.level) + ' ' + (expert ? index+1-levels.length : index+1)}>
     <Coast />
 
     {panel ? <div className="tg-panel" ref={page} tabIndex={-1}>
@@ -233,9 +248,9 @@ export default function Tideglass({ lang = 'en', onReport }) {
       <button onClick={() => go(index)}>{t.back}</button>
     </div> : <div className="tg-game">
       <div className="tg-hud">
-        <button aria-label={t.map} title={t.map} onClick={() => setPanel('map')}><Map /></button>
+        <button aria-label={t.map} title={t.map} onClick={() => openPanel('map')}><Map /></button>
         <div><strong>{expert ? t.deep : t.level} {expert ? index + 1 - levels.length : index + 1} <small>/ {expert ? samples.length : levels.length}</small></strong><span>{expert ? t.samples : t.chapters[chapter]}</span></div>
-        <button aria-label={t.help} title={t.help} onClick={() => setPanel('help')}><CircleHelp /></button>
+        <button aria-label={t.help} title={t.help} onClick={() => openPanel('help')}><CircleHelp /></button>
       </div>
       <div className="tg-frame">
         <div ref={board} className="tg-board" dir="ltr" role="group" tabIndex={0}
@@ -252,7 +267,7 @@ export default function Tideglass({ lang = 'en', onReport }) {
           })}
         </div>
       </div>
-      <div className="tg-message" role="status">{message}</div>
+      <div className="tg-message" role="status" aria-atomic="true">{message}</div>
       <div className="tg-hand" dir="ltr">
         {state.hand.map((shape, i) => <button key={i} disabled={!playing || !!(state.used & (1 << i))} aria-pressed={piece === i}
           aria-label={t.piece + ' ' + (i + 1) + ' · ' + shape.w + ' × ' + shape.h}
@@ -263,7 +278,7 @@ export default function Tideglass({ lang = 'en', onReport }) {
       </div>
       <div className="tg-tools">
         <button disabled={!moves.length} onClick={() => update(moves.slice(0, -1))}><Undo2 />{t.undo}</button>
-        {mode === 'won' ? <button className="tg-next" onClick={() => next < 0 ? setPanel('map') : go(next)}>{next < 0 ? t.map : t.next}<ChevronRight /></button> :
+        {mode === 'won' ? <button className="tg-next" onClick={() => next < 0 ? openPanel('map') : go(next)}>{next < 0 ? t.map : t.next}<ChevronRight /></button> :
           <button disabled={!playing} onClick={suggest}><Lightbulb />{t.hint}</button>}
         <button aria-label={t.zoom} title={t.zoom} aria-pressed={zoom} onClick={() => setZoom(!zoom)}>{zoom ? <ZoomOut /> : <ZoomIn />}</button>
         <button disabled={!moves.length} aria-label={t.reset} title={t.reset} onClick={() => update([])}><RotateCcw /></button>
