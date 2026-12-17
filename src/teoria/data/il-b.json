@@ -5445,7 +5445,7 @@
     {
       "id": "il-d-026",
       "topic": "licensing",
-      "q": "דנה הוציאה את רישיון הרכב הפרטי בגיל 32. האם גיל זה מבטל את מעמד הנהג החדש?",
+      "q": "דנה קיבלה לראשונה בחייה רישיון נהיגה לרכב פרטי, בגיל 32. האם הגיל פוטר אותה ממעמד נהגת חדשה?",
       "options": [
         "כן, מעמד נהג חדש מסתיים בגיל 24",
         "לא, היא נהגת חדשה לשנתיים",
@@ -5453,13 +5453,13 @@
         "לא, המעמד חל רק בחצי השנה הראשונה"
       ],
       "answer": 1,
-      "explain": "נהג חדש מוגדר לפי הוותק לאחר קבלת הרישיון, לא רק לפי הגיל. מעל גיל 24 אין מעמד של נהג חדש צעיר.",
+      "explain": "בקבלת רישיון ראשון לרכב פרטי, גיל 32 אינו מבטל את מעמד הנהגת החדשה בשנתיים הראשונות. בגיל זה אין חובת ליווי של נהג חדש צעיר.",
       "source": {
         "name": "משרד התחבורה – נהג חדש ומלווה",
         "section": "משך מעמד הנהג החדש",
         "url": "https://www.gov.il/he/pages/new_driver?chapterIndex=1"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-027",
@@ -5478,7 +5478,7 @@
         "section": "הגדרה של נהג חדש צעיר",
         "url": "https://www.gov.il/he/pages/new_driver?chapterIndex=1"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-028",
@@ -5497,7 +5497,7 @@
         "section": "שלט נהג חדש – שמשה אחורית",
         "url": "https://www.gov.il/he/pages/new_driver?chapterIndex=1"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-029",
@@ -5512,11 +5512,11 @@
       "answer": 0,
       "explain": "תוקף ההיתר הראשון הוא לשישה חודשים או עד גיל 24, לפי המוקדם.",
       "source": {
-        "name": "הרלב״ד – רישיון נהיגה מדורג, הוראות הדין",
-        "section": "פקודת התעבורה 12א1(ב), תוקף ראשון",
-        "url": "https://www.gov.il/he/pages/gradual_driving_license?chapterIndex=2"
+        "name": "פקודת התעבורה: נהג חדש צעיר",
+        "section": "סעיף 12א1(ב): תוקף היתר הנהיגה",
+        "url": "https://www.btl.gov.il/Laws1/00_0220_000000.pdf#page=7"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-030",
@@ -5531,11 +5531,11 @@
       "answer": 1,
       "explain": "בשלושת החודשים הראשונים חובת הליווי חלה ביום ובלילה, בלי הבחנה בין ימי חול לסוף שבוע.",
       "source": {
-        "name": "הרלב״ד – רישיון נהיגה מדורג, הוראות הדין",
-        "section": "פקודת התעבורה 12א1(ד)(1), ליווי מלא",
-        "url": "https://www.gov.il/he/pages/gradual_driving_license?chapterIndex=2"
+        "name": "פקודת התעבורה: נהג חדש צעיר",
+        "section": "סעיף 12א1(ד): חובת ליווי ושעות הלילה",
+        "url": "https://www.btl.gov.il/Laws1/00_0220_000000.pdf#page=7"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-031",
@@ -5550,11 +5550,11 @@
       "answer": 2,
       "explain": "בחודשים הרביעי עד השישי, במסגרת ההיתר הרגיל, הליווי נדרש רק בשעות הלילה.",
       "source": {
-        "name": "הרלב״ד – רישיון נהיגה מדורג, הוראות הדין",
-        "section": "פקודת התעבורה 12א1(ד)(2), שעות לילה",
-        "url": "https://www.gov.il/he/pages/gradual_driving_license?chapterIndex=2"
+        "name": "פקודת התעבורה: נהג חדש צעיר",
+        "section": "סעיף 12א1(ד): חובת ליווי ושעות הלילה",
+        "url": "https://www.btl.gov.il/Laws1/00_0220_000000.pdf#page=7"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-032",
@@ -5569,11 +5569,11 @@
       "answer": 3,
       "explain": "שעות הלילה לעניין הליווי הן 21:00 עד 06:00, בלי קשר לשעת החשיכה בפועל.",
       "source": {
-        "name": "הרלב״ד – רישיון נהיגה מדורג, הוראות הדין",
-        "section": "פקודת התעבורה 12א1(ד)(2), הגדרת לילה",
-        "url": "https://www.gov.il/he/pages/gradual_driving_license?chapterIndex=2"
+        "name": "פקודת התעבורה: נהג חדש צעיר",
+        "section": "סעיף 12א1(ד): חובת ליווי ושעות הלילה",
+        "url": "https://www.btl.gov.il/Laws1/00_0220_000000.pdf#page=7"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-033",
@@ -5588,11 +5588,11 @@
       "answer": 0,
       "explain": "כדי לקיים את חובת הליווי, מלווה מתאים צריך לשבת במושב הסמוך לנהג.",
       "source": {
-        "name": "הרלב״ד – רישיון נהיגה מדורג, הוראות הדין",
-        "section": "פקודת התעבורה 12א1(ד), מושב המלווה",
-        "url": "https://www.gov.il/he/pages/gradual_driving_license?chapterIndex=2"
+        "name": "פקודת התעבורה: נהג חדש צעיר",
+        "section": "סעיף 12א1(ד): חובת ליווי ושעות הלילה",
+        "url": "https://www.btl.gov.il/Laws1/00_0220_000000.pdf#page=7"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-034",
@@ -5607,11 +5607,11 @@
       "answer": 1,
       "explain": "המסלול הרגיל דורש לפחות 50 שעות וגם חלוקה מזערית בין סוגי הדרכים ושעות הלילה.",
       "source": {
-        "name": "הרלב״ד – רישיון נהיגה מדורג, הוראות הדין",
+        "name": "משרד התחבורה: הצהרה על סיום תכנית הליווי",
         "section": "פקודת התעבורה 12א1(ה) ותקנות תכנית הליווי",
-        "url": "https://www.gov.il/he/pages/gradual_driving_license?chapterIndex=2"
+        "url": "https://www.gov.il/he/service/new_driver_accompaniment_period_statement"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-035",
@@ -5626,11 +5626,11 @@
       "answer": 2,
       "explain": "בתכנית הרגילה נדרשות 20 שעות בדרך עירונית, בנפרד ממכסת הלילה והדרך הלא־עירונית.",
       "source": {
-        "name": "הרלב״ד – רישיון נהיגה מדורג, הוראות הדין",
+        "name": "משרד התחבורה: הצהרה על סיום תכנית הליווי",
         "section": "תכנית הליווי, מכסת נהיגה בדרך עירונית",
-        "url": "https://www.gov.il/he/pages/gradual_driving_license?chapterIndex=2"
+        "url": "https://www.gov.il/he/service/new_driver_accompaniment_period_statement"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-036",
@@ -5645,11 +5645,11 @@
       "answer": 3,
       "explain": "נדרשות לפחות 15 שעות בדרך שאינה עירונית. יתר השעות מסווגות לעיר וללילה לפי דרישות התכנית.",
       "source": {
-        "name": "הרלב״ד – רישיון נהיגה מדורג, הוראות הדין",
+        "name": "משרד התחבורה: הצהרה על סיום תכנית הליווי",
         "section": "תכנית הליווי, מכסת נהיגה בדרך שאינה עירונית",
-        "url": "https://www.gov.il/he/pages/gradual_driving_license?chapterIndex=2"
+        "url": "https://www.gov.il/he/service/new_driver_accompaniment_period_statement"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-037",
@@ -5664,11 +5664,11 @@
       "answer": 0,
       "explain": "יש לתרגל לפחות 15 שעות נהיגה בלילה, ולא רק להשלים את סך שעות הליווי.",
       "source": {
-        "name": "הרלב״ד – רישיון נהיגה מדורג, הוראות הדין",
+        "name": "משרד התחבורה: הצהרה על סיום תכנית הליווי",
         "section": "תכנית הליווי, מכסת נהיגה בלילה",
-        "url": "https://www.gov.il/he/pages/gradual_driving_license?chapterIndex=2"
+        "url": "https://www.gov.il/he/service/new_driver_accompaniment_period_statement"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-038",
@@ -5681,13 +5681,13 @@
         "רק המלווה הראשון רשאי ללוות בלילה"
       ],
       "answer": 1,
-      "explain": "פקודת התעבורה אינה מגבילה את מספר המלווים בתכנית; כל מלווה צריך לעמוד בתנאים.",
+      "explain": "לפי דף השירות של משרד התחבורה, אין הגבלה על מספר המלווים. כל מי שמלווה צריך לעמוד בתנאים.",
       "source": {
-        "name": "הרלב״ד – רישיון נהיגה מדורג, הוראות הדין",
+        "name": "משרד התחבורה: הצהרה על סיום תכנית הליווי",
         "section": "פקודת התעבורה 12א1(ה)(1), מספר המלווים",
-        "url": "https://www.gov.il/he/pages/gradual_driving_license?chapterIndex=2"
+        "url": "https://www.gov.il/he/service/new_driver_accompaniment_period_statement"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-039",
@@ -5702,11 +5702,11 @@
       "answer": 2,
       "explain": "למי שמלאו 24 ויש לו ותק של חמש שנים לפחות ברישיון תקף לאותו סוג רכב יש מסלול כשירות למלווה.",
       "source": {
-        "name": "הרלב״ד – רישיון נהיגה מדורג, הוראות הדין",
-        "section": "פקודת התעבורה 12א1(ז), גיל 24 וותק 5",
-        "url": "https://www.gov.il/he/pages/gradual_driving_license?chapterIndex=2"
+        "name": "פקודת התעבורה: נהג חדש צעיר",
+        "section": "סעיף 12א1(ז): הגדרת מלווה",
+        "url": "https://www.btl.gov.il/Laws1/00_0220_000000.pdf#page=7"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-040",
@@ -5721,11 +5721,11 @@
       "answer": 3,
       "explain": "מי שמלאו לו 30 יכול לשמש מלווה כבר לאחר שלוש שנות רישיון מתאים ובתוקף.",
       "source": {
-        "name": "הרלב״ד – רישיון נהיגה מדורג, הוראות הדין",
-        "section": "פקודת התעבורה 12א1(ז), גיל 30 וותק 3",
-        "url": "https://www.gov.il/he/pages/gradual_driving_license?chapterIndex=2"
+        "name": "פקודת התעבורה: נהג חדש צעיר",
+        "section": "סעיף 12א1(ז): הגדרת מלווה",
+        "url": "https://www.btl.gov.il/Laws1/00_0220_000000.pdf#page=7"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-041",
@@ -5740,11 +5740,11 @@
       "answer": 0,
       "explain": "תנאי הליווי מתייחסים לרישיון תקף לאותו סוג רכב, ולא לוותק בדרגה שאינה מתאימה.",
       "source": {
-        "name": "הרלב״ד – רישיון נהיגה מדורג, הוראות הדין",
-        "section": "פקודת התעבורה 12א1(ז), אותו סוג רכב",
-        "url": "https://www.gov.il/he/pages/gradual_driving_license?chapterIndex=2"
+        "name": "פקודת התעבורה: נהג חדש צעיר",
+        "section": "סעיף 12א1(ז): הגדרת מלווה",
+        "url": "https://www.btl.gov.il/Laws1/00_0220_000000.pdf#page=7"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-042",
@@ -5759,16 +5759,16 @@
       "answer": 1,
       "explain": "תנאי הליווי אינם רק גיל ורישיון; גם כשירות המלווה לפי הוראות פקודת התעבורה בנוגע לשכרות קובעת.",
       "source": {
-        "name": "הרלב״ד – רישיון נהיגה מדורג, הוראות הדין",
-        "section": "פקודת התעבורה 12א1(ז), השפעת אלכוהול",
-        "url": "https://www.gov.il/he/pages/gradual_driving_license?chapterIndex=2"
+        "name": "פקודת התעבורה: נהג חדש צעיר",
+        "section": "סעיף 12א1(ז): הגדרת מלווה",
+        "url": "https://www.btl.gov.il/Laws1/00_0220_000000.pdf#page=7"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-043",
       "topic": "licensing",
-      "q": "נהג חדש בן 20 סיים את תקופת הליווי. מהו מספר הנוסעים המרבי שלו בנסיעה ללא מלווה, אם לרכב יש מספיק מקומות?",
+      "q": "נהג חדש בן 20 סיים את חובת הליווי והגיש הצהרת סיום. כמה נוסעים לכל היותר הוא יכול להסיע בלי מלווה, אם יש מספיק מקומות ברכב?",
       "options": [
         "שלושה נוסעים",
         "ארבעה נוסעים",
@@ -5778,16 +5778,16 @@
       "answer": 2,
       "explain": "לנהג חדש שטרם מלאו לו 21, לאחר תקופת הליווי, יש מגבלה של שני נוסעים ללא מלווה לצדו.",
       "source": {
-        "name": "הרלב״ד – רישיון נהיגה מדורג, הוראות הדין",
-        "section": "פקודת התעבורה 12א2, הגבלת נוסעים",
-        "url": "https://www.gov.il/he/pages/gradual_driving_license?chapterIndex=2"
+        "name": "פקודת התעבורה: נהג חדש צעיר",
+        "section": "סעיף 12א2: הגבלת מספר נוסעים",
+        "url": "https://www.btl.gov.il/Laws1/00_0220_000000.pdf#page=7"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-044",
       "topic": "licensing",
-      "q": "נהגת חדשה בת 19 שסיימה את תקופת הליווי רוצה להסיע יותר משני נוסעים. מהו החריג הרלוונטי, אם הרכב עצמו מתאים?",
+      "q": "נהגת חדשה בת 19 סיימה את חובת הליווי והגישה הצהרת סיום. מתי היא יכולה להסיע יותר משני נוסעים, אם הרכב מתאים לכך?",
       "options": [
         "מלווה כשיר יושב במושב האחורי",
         "הנוסעים בני משפחתה הקרובה",
@@ -5797,11 +5797,11 @@
       "answer": 3,
       "explain": "המגבלה אינה חלה כאשר מלווה כשיר יושב במושב לצד הנהגת, בכפוף לשאר המגבלות.",
       "source": {
-        "name": "הרלב״ד – רישיון נהיגה מדורג, הוראות הדין",
-        "section": "פקודת התעבורה 12א2, חריג מלווה לצד הנהג",
-        "url": "https://www.gov.il/he/pages/gradual_driving_license?chapterIndex=2"
+        "name": "פקודת התעבורה: נהג חדש צעיר",
+        "section": "סעיף 12א2: הגבלת מספר נוסעים",
+        "url": "https://www.btl.gov.il/Laws1/00_0220_000000.pdf#page=7"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-045",
@@ -5820,7 +5820,7 @@
         "section": "הגשת הצהרה על סיום הליווי",
         "url": "https://www.gov.il/he/service/new_driver_accompaniment_period_statement"
       },
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
       "examEligible": false
     },
     {
@@ -5840,7 +5840,7 @@
         "section": "הפרטים הנדרשים בהצהרת סיום ליווי",
         "url": "https://www.gov.il/he/service/new_driver_accompaniment_period_statement"
       },
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
       "examEligible": false
     },
     {
@@ -5860,7 +5860,7 @@
         "section": "אמצעי תיקון – עבירות התוספת השלישית",
         "url": "https://www.gov.il/he/service/traffic-violations-new-driver"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-048",
