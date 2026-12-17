@@ -98,8 +98,10 @@ export function getTurnLayout(setup) {
   const cross = setup==='two-exit-lanes' ? [26,146] : [38,134];
   return {
     entry,cross,
-    entryDividers: setup==='one-way-entry' ? [210] : setup==='two-entry-lanes' ? [186,233] : [],
-    crossDividers: setup==='two-exit-lanes' ? [66,106] : setup==='one-exit-lane' ? [86] : [],
+    entryDividers: setup==='one-way-entry' ? [210] : setup==='two-entry-lanes' ? [233] : [],
+    crossDividers: setup==='two-exit-lanes' ? [66] : [],
+    entryCenter:setup==='two-entry-lanes' ? 186 : null,
+    crossCenter:setup==='one-exit-lane' ? 86 : setup==='two-exit-lanes' ? 106 : null,
     rightLaneArrows:setup==='parallel-right',
   };
 }

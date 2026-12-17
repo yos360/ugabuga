@@ -136,7 +136,7 @@ function PassingScene({setup}) {
   </svg>;
 }
 function TurnScene({setup}) {
-  const {entry:[left,right],cross:[top,bottom],entryDividers,crossDividers,rightLaneArrows}=getTurnLayout(setup);
+  const {entry:[left,right],cross:[top,bottom],entryDividers,crossDividers,entryCenter,crossCenter,rightLaneArrows}=getTurnLayout(setup);
   return <svg viewBox="0 0 420 194" aria-hidden="true">
     <rect width="420" height="194" fill="#e9efe4"/>
     <g fill="#a3b3ae">
@@ -148,6 +148,10 @@ function TurnScene({setup}) {
       {entryDividers.map(x=><path key={x} d={`M${x} ${bottom+2}V194`}/>)}
       {crossDividers.map(y=><path key={y} d={`M0 ${y}H${left-4}M${right+4} ${y}H420`}/>)}
       {rightLaneArrows && <path d="M210 194V142Q210 90 263 90H420"/>}
+    </g>
+    <g data-turn-centerline="" stroke="#faf9ee" strokeWidth="4" strokeDasharray="15 8" fill="none">
+      {entryCenter!==null && <path d={`M${entryCenter} ${bottom+2}V194`}/>}
+      {crossCenter!==null && <path d={`M0 ${crossCenter}H${left-4}M${right+4} ${crossCenter}H420`}/>}
     </g>
     {rightLaneArrows && [187,233].map(x=><path key={x} transform={`translate(${x} 171)`}
       d="M-5 12V0Q-5-10 6-10H11M6-15l5 5-5 5" fill="none" stroke="#fcfaf0" strokeWidth="3"

@@ -98,7 +98,14 @@ test('turn diagrams match the stated lane geometry without choosing a lane',()=>
   assert.deepEqual(getTheoryVisual(q),{turn:config});
   assert.ok(!config.label.includes(q.options[q.answer]));
  }
- assert.equal(getTurnLayout('two-entry-lanes').entryDividers.length,2);
- assert.equal(getTurnLayout('two-exit-lanes').crossDividers.length,2);
+ const entry=getTurnLayout('two-entry-lanes');
+ assert.deepEqual([entry.entryCenter,...entry.entryDividers],[186,233]);
+ const narrow=getTurnLayout('one-exit-lane');
+ assert.equal(narrow.crossCenter,86);
+ assert.deepEqual(narrow.crossDividers,[]);
+ const wide=getTurnLayout('two-exit-lanes');
+ assert.deepEqual([...wide.crossDividers,wide.crossCenter],[66,106]);
+ assert.equal(getTurnLayout('one-way-entry').entryCenter,null);
+ assert.equal(getTurnLayout('parallel-right').crossCenter,null);
  assert.equal(getTurnLayout('parallel-right').rightLaneArrows,true);
 });
