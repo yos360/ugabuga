@@ -62,3 +62,16 @@
 }
 
 .pzkak-samples{display:flex;gap:10px}.pzkak-samples button{width:45%}.pzkak-info{max-height:65cqh}.pzkak-actions{gap:4px}.pzkak-actions button:nth-child(2){padding-inline:3px;font-size:14px}
+@container (width > 580px) and (height < 560px){
+  .crossSums .pzkak-wrap{--size:min(47cqw,92cqh);row-gap:6px;grid-template-rows:auto auto auto auto}
+  .crossSums .pzkak-board,.crossSums .kk-surface{display:contents}
+  .crossSums .kk-grid,.crossSums .pzkak-info{grid-column:1;grid-row:1/5;width:var(--size)}
+  .crossSums .kk-pad{grid-column:2;grid-row:3;display:grid;grid-template-columns:repeat(5,1fr);width:100%;gap:6px;margin:0}
+  .crossSums .kk-pad button{min-height:44px;font-size:19px}
+  .crossSums .pzkak-level{grid-row:1}
+  .crossSums .pzkak-note{grid-row:2}
+  .crossSums .pzkak-actions{grid-row:4;gap:3px}
+  .crossSums.pzkak-large .pzkak-wrap{--size:min(52cqw,105cqh)}
+}
+.crossSums .kk-pad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.crossSums .kk-pad button{max-width:none;min-height:44px}
