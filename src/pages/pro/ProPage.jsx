@@ -19,6 +19,7 @@ export default function ProPage() {
       <p className="text-4xl">{x.icon}</p>
       <h3 className="text-xl font-black">{x.name}</h3>
       <p className="mt-1 text-2xl font-black text-orange-600">₪{x.price}</p>
+      {x.checkoutPending && <p className="mt-1 text-sm font-bold text-slate-700">רכישת הדוח עדיין לא פתוחה</p>}
       <p className="mt-2 text-sm"><b>בחינם:</b> {x.free}</p>
       <p className="mt-1 text-sm"><b>⭐ בפרו:</b> {x.paid}</p>
       <Link to={x.to} className="mt-auto pt-3"><span className="block rounded-xl border-2 border-slate-800 bg-orange-500 px-4 py-2 text-center font-black text-white">לעמוד ←</span></Link>
@@ -27,7 +28,7 @@ export default function ProPage() {
     <ul className="mt-2 list-disc space-y-1 ps-6 text-lg">
       <li>תשלום חד־פעמי ומאובטח בכרטיס אשראי, Google Pay או Apple Pay, דרך טרנזילה.</li>
       <li>אין מנוי ואין חיוב חוזר.</li>
-      <li>אחרי התשלום חוזרים לאותו עמוד, והתוספת נפתחת מיד.</li>
+      <li>בתוספות הזמינות לרכישה, אחרי אישור התשלום נפתח קישור לתוספת.</li>
       <li>שאלה או בעיה? כתבו לנו: <a href="mailto:hellohugabuga@gmail.com" className="underline" dir="ltr">hellohugabuga@gmail.com</a></li>
     </ul>
   </div>
