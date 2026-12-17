@@ -44,6 +44,8 @@ import tanakhHighSchool from './meta/tanakh-high-school.js'
 import ruthHighSchool from './meta/ruth-high-school.js'
 import moledetGrade2 from './meta/moledet-grade-2.js'
 import storesGrade2 from './meta/stores-grade-2.js'
+import winterGrade2 from './meta/winter-grade-2.js'
+import winterGrade3 from './meta/winter-grade-3.js'
 import moledetGrade3 from './meta/moledet-grade-3.js'
 import moledetGrade4 from './meta/moledet-grade-4.js'
 import geographyGrade5 from './meta/geography-grade-5.js'
@@ -172,6 +174,8 @@ export const SUBJECT_BOOKLETS = [
   { ...ruthHighSchool, load: subject(() => import('./content/ruth-high-school.js')) },
   { ...moledetGrade2, load: subject(() => import('./content/moledet-grade-2.js')) },
   { ...storesGrade2, load: subject(() => import('./content/stores-grade-2.js')) },
+  { ...winterGrade2, load: subject(() => import('./content/winter-grade-2.js')) },
+  { ...winterGrade3, load: subject(() => import('./content/winter-grade-3.js')) },
   { ...moledetGrade3, load: subject(() => import('./content/moledet-grade-3.js')) },
   { ...moledetGrade4, load: subject(() => import('./content/moledet-grade-4.js')) },
   { ...geographyGrade5, load: subject(() => import('./content/geography-grade-5.js')) },

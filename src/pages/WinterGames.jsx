@@ -73,6 +73,8 @@ export const WINTER_SECTIONS = [
     ['/holidays/tu-bishvat/seder', '🍇 סדר ט״ו בשבט', 'סדר משפחתי מוכן.'],
   ] },
   { id: 'read', icon: '📖', title: 'לקרוא מתחת לשמיכה', lead: 'קטעי קריאה ודפים על החורף.', items: [
+    ['/booklets/winter-grade-2', '📒 חוברת חורף לכיתה ב׳', 'קריאה, שפה וחשבון עד 100, עם תשובות.'],
+    ['/booklets/winter-grade-3', '📒 חוברת חורף לכיתה ג׳', 'סיפור, שיר, קטעי מידע, שפה וכפל.'],
     ['/learn/reading/rainy-day-puddles', '☔ שלוליות של יום גשום', 'קטע הבנת הנקרא עם שאלות.'],
     ['/learn/reading/how-rainbows-form', '🌈 איך נוצרת קשת', 'קטע מידע עם שאלות.'],
     ['/printables/winter-fruits-vegetables', '🍊 פירות וירקות של החורף', 'דפים להדפסה.'],
