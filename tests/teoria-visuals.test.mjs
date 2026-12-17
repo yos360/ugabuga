@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
-import {getTheoryVisual,signFallback,scenes,signalScenes,markingScenes,junctionScenes,getJunctionLayout,passingScenes,getPassingLayout} from '../src/teoria/theory-visuals.mjs';
+import {getTheoryVisual,signFallback,scenes,signalScenes,markingScenes,junctionScenes,getJunctionLayout,passingScenes,getPassingLayout,turnScenes,getTurnLayout} from '../src/teoria/theory-visuals.mjs';
 const fromRoot = path=>new URL('../'+path,import.meta.url);
 const questions=JSON.parse(readFileSync(fromRoot('src/teoria/data/il-b.json'),'utf8')).questions;
 test('visuals only use explicit question mappings and valid sign assets',()=>{
@@ -89,4 +89,16 @@ test('passing diagrams stay inside the marked lanes and do not encode the answer
  }
  assert.equal(getPassingLayout('oncoming').cars.filter(c=>c.angle===180).length,1);
  assert.equal(getPassingLayout('queues').cars.every(c=>c.angle===0),true);
+});
+
+test('turn diagrams match the stated lane geometry without choosing a lane',()=>{
+ assert.equal(Object.keys(turnScenes).length,5);
+ for(const [id,config] of Object.entries(turnScenes)){
+  const q=questions.find(q=>q.id===id);
+  assert.deepEqual(getTheoryVisual(q),{turn:config});
+  assert.ok(!config.label.includes(q.options[q.answer]));
+ }
+ assert.equal(getTurnLayout('two-entry-lanes').entryDividers.length,2);
+ assert.equal(getTurnLayout('two-exit-lanes').crossDividers.length,2);
+ assert.equal(getTurnLayout('parallel-right').rightLaneArrows,true);
 });

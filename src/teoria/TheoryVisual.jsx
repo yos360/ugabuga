@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { getTheoryVisual, getJunctionLayout, getPassingLayout } from './theory-visuals.mjs';
+import { getTheoryVisual, getJunctionLayout, getPassingLayout, getTurnLayout } from './theory-visuals.mjs';
 
 const labels = {
   parking:'מבט מלמעלה: הרכב שלך בכחול, חונה בין שני רכבים.',
@@ -135,6 +135,25 @@ function PassingScene({setup}) {
     </g>)}
   </svg>;
 }
+function TurnScene({setup}) {
+  const {entry:[left,right],cross:[top,bottom],entryDividers,crossDividers,rightLaneArrows}=getTurnLayout(setup);
+  return <svg viewBox="0 0 420 194" aria-hidden="true">
+    <rect width="420" height="194" fill="#e9efe4"/>
+    <g fill="#a3b3ae">
+      {rightLaneArrows
+        ? <path d="M164 194V112Q164 44 232 44H420V136H250Q256 136 256 145V194Z"/>
+        : <path d={`M0 ${top}H420V${bottom}H${right}V194H${left}V${bottom}H0Z`}/>}
+    </g>
+    <g stroke="#faf9ee" strokeWidth="3" strokeDasharray="9 6" fill="none">
+      {entryDividers.map(x=><path key={x} d={`M${x} ${bottom+2}V194`}/>)}
+      {crossDividers.map(y=><path key={y} d={`M0 ${y}H${left-4}M${right+4} ${y}H420`}/>)}
+      {rightLaneArrows && <path d="M210 194V142Q210 90 263 90H420"/>}
+    </g>
+    {rightLaneArrows && [187,233].map(x=><path key={x} transform={`translate(${x} 171)`}
+      d="M-5 12V0Q-5-10 6-10H11M6-15l5 5-5 5" fill="none" stroke="#fcfaf0" strokeWidth="3"
+      strokeLinecap="round" strokeLinejoin="round"/>)}
+  </svg>;
+}
 function SignGraphic({sign,description}) {
   const [failed,setFailed]=useState(false);
   if (failed) return <p role="status">תרשים התמרור לא נטען.</p>;
@@ -158,6 +177,10 @@ export default function TheoryVisual({question,answered=false}) {
   if (visual.passing) return <figure className="il-theory-vector">
     <PassingScene setup={visual.passing.setup}/>
     <figcaption>{visual.passing.label}</figcaption>
+  </figure>;
+  if (visual.turn) return <figure className="il-theory-vector">
+    <TurnScene setup={visual.turn.setup}/>
+    <figcaption>{visual.turn.label}</figcaption>
   </figure>;
   if (visual.sign) return <SignGraphic key={visual.sign} sign={visual.sign} description={question.signDescription} />;
   return <figure className="il-theory-vector">

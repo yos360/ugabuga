@@ -18,3 +18,7 @@ Five question-specific layouts: il-b-001, 002, 003, 018 and 022. The SVG shows v
 ### Passing and lane position (Class B)
 
 Five neutral diagrams for il-b-047, 052–055. They show queues, the solid/broken line orientation from the driver's lane, oncoming traffic and the relative vehicle positions before a decision. No route arrows, recommended action or score changes. Road extents and vehicle placement share the same layout model. The rules behind these questions were already verified in the passing source-audit batch.
+
+### Turning and lane choice (Class B)
+
+Five schematic layouts: il-b-025, 027, 029, 030 and 031. They distinguish arrival and destination lane counts, and show arrows only where the question specifies them. No car or solution trajectory is placed in a candidate lane. No changes to questions, answers or scoring.

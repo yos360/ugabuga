@@ -85,6 +85,25 @@ export function getPassingLayout(setup) {
   return {left,center,right,scale,cars};
 }
 
+export const turnScenes = Object.freeze({
+  'il-b-025': {setup:'one-way-entry',label:'הצומת במבט מלמעלה. הרחוב החד־סטרי שממנו מגיעים נמצא בתחתית התרשים.'},
+  'il-b-027': {setup:'two-entry-lanes',label:'בדרך שמתחת לצומת יש שני נתיבים לכיוון הצומת, ונתיב נוסף לכיוון הנגדי.'},
+  'il-b-029': {setup:'one-exit-lane',label:'מגיעים מלמטה ומתכוונים לפנות שמאלה. בכביש החוצה יש נתיב אחד לכל כיוון.'},
+  'il-b-030': {setup:'two-exit-lanes',label:'מגיעים מלמטה ומתכוונים לפנות שמאלה. בכביש החוצה יש שני נתיבים לכיוון שמאלה.'},
+  'il-b-031': {setup:'parallel-right',label:'בדרך אל הצומת שני נתיבים, ועל כל אחד מסומן חץ לפנייה ימינה.'},
+});
+
+export function getTurnLayout(setup) {
+  const entry = setup==='one-way-entry' ? [164,256] : setup==='two-entry-lanes' ? [140,280] : [164,256];
+  const cross = setup==='two-exit-lanes' ? [26,146] : [38,134];
+  return {
+    entry,cross,
+    entryDividers: setup==='one-way-entry' ? [210] : setup==='two-entry-lanes' ? [186,233] : [],
+    crossDividers: setup==='two-exit-lanes' ? [66,106] : setup==='one-exit-lane' ? [86] : [],
+    rightLaneArrows:setup==='parallel-right',
+  };
+}
+
 export function getTheoryVisual(question) {
   const sign = question.signId ?? signFallback[question.id];
   if (sign && /^[0-9A-Za-z_-]+$/.test(sign)) return { sign };
@@ -96,6 +115,8 @@ export function getTheoryVisual(question) {
   if (junction) return { junction };
   const passing = passingScenes[question.id];
   if (passing) return { passing };
+  const turn = turnScenes[question.id];
+  if (turn) return { turn };
   const scene = scenes[question.id];
   return scene ? { scene } : null;
 }
