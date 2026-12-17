@@ -118,6 +118,8 @@ export const vehicleScenes = Object.freeze({
 export const supplementalScenes = Object.freeze({
   'il-a-moto-003': {kind:'motorcycle-obstructed',label:'אופנוע מאחורי רכב גבוה. הרכב מסתיר את המשך העיקול.'},
   'il-a-moto-025': {kind:'motorcycle-wet',label:'אופנוע לפני פנייה רחבה בכביש רטוב.'},
+  'il-a-moto-016': {kind:'bus-leaving-stop',label:'אוטובוס מתחיל לצאת מתחנה; האופנוע מתקרב מאחור בנתיב הסמוך.'},
+  'il-heavy-c-054': {kind:'loaded-truck-curve',label:'משאית עם משטחים כבדים מתקרבת לפנייה.'},
   'il-heavy-c-057': {kind:'truck-obstructed',label:'מהמשאית נראה רכב מסחרי גבוה מלפנים, שמסתיר את הטור שלפניו.'},
   'il-d-pro-011': {kind:'bus-cyclist',label:'אוטובוס מתקרב לפנייה ימינה. רוכבת אופניים נמצאת לצדו.'},
 });

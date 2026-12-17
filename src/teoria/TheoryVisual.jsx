@@ -214,6 +214,20 @@ function RoadVehicle({x,y,kind,color}) {
   </g>;
 }
 function SupplementalScene({kind}) {
+  if (kind==='bus-leaving-stop') return <svg viewBox="0 0 420 194" aria-hidden="true" data-supplemental-scene={kind}>
+    <rect width="420" height="194" fill="#e9efe4"/>
+    <path d="M102 0H282V194H102Z" fill="#a3b3ae"/>
+    <path d="M282 21H351V102L282 145Z" fill="#a3b3ae"/>
+    <path d="M192 0V194" stroke="#f5f6ec" strokeWidth="3" strokeDasharray="12 13"/>
+    <g transform="rotate(-13 294 78)"><RoadVehicle x={294} y={78} kind="bus" color="#a7826b"/></g>
+    <RoadVehicle x={233} y={151} kind="motorcycle" color="#537fa0"/>
+  </svg>;
+  if (kind==='loaded-truck-curve') return <svg viewBox="0 0 420 194" aria-hidden="true" data-supplemental-scene={kind}>
+    <rect width="420" height="194" fill="#e9efe4"/>
+    <path d="M112 194V137Q112 18 269 18H420V94H273Q191 94 191 145V194Z" fill="#a3b3ae"/>
+    <RoadVehicle x={151} y={150} kind="truck" color="#537fa0"/>
+    {[143,153,163].map(y=><rect key={y} x="141" y={y} width="20" height="7" rx="1" fill="#b59574" stroke="#765e48"/>)}
+  </svg>;
   const curve=kind.startsWith('motorcycle');
   const wet=kind==='motorcycle-wet';
   const bus=kind==='bus-cyclist';

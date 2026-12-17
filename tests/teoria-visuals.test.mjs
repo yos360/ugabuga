@@ -122,10 +122,10 @@ test('vehicle diagrams are limited to neutral setups, not the missing concept in
   }
 });
 
-test('supplemental diagrams depict four explicit question setups without a solution overlay',()=>{
+test('supplemental diagrams depict six explicit question setups without a solution overlay',()=>{
   const expected = {
-    'il-moto-a2-a1':['il-a-moto-003','il-a-moto-025'],
-    'il-heavy-c':['il-heavy-c-057'],
+    'il-moto-a2-a1':['il-a-moto-003','il-a-moto-025','il-a-moto-016'],
+    'il-heavy-c':['il-heavy-c-054','il-heavy-c-057'],
     'il-d-pro':['il-d-pro-011'],
   };
   const all=[];
