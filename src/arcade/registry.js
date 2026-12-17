@@ -5,6 +5,21 @@ import { BRAIN_GAMES } from './brainRegistry.js'
 // classic, generic puzzle mechanic (tap-away blocks, sorting, doubling numbers, block
 // placing, sliding cars) — no names, graphics or levels taken from any existing app.
 export const ARCADE = [
+  {
+    slug: "kakuro",
+    mood: "cozy",
+    emoji: "◩",
+    color: "#9cd1e0",
+    name: "קאקורו",
+    tagline: "השלימו את תשבץ הסכומים בלי ספרות חוזרות",
+    seoTitle: "קאקורו בעברית – 30 תשבצי סכומים בחינם ורמזים עם הסבר",
+    description: "איך משחקים קאקורו? כל מספר במשבצת כהה נותן סכום של רצף לבן מימינו או מתחתיו. משלבים ספרות שונות מ־1 עד 9 כדי להתאים גם לרוחב וגם לאורך. 30 לוחות ושתי דוגמאות מומחה בחינם.",
+    ages: "8+",
+    how: ["בחרו משבצת בהירה וספרה מ־1 עד 9. הספרות בכל רצף חייבות להיות שונות.","הסכום בפינה הימנית העליונה של משבצת כהה שייך לרצף שמימינה. הסכום בפינה השמאלית התחתונה שייך לרצף שמתחתיה.","לדוגמה, בשתי משבצות שסכומן 4 אפשר להציב רק 1 ו־3. אם בטור החוצה כבר יש 3, במשבצת המשותפת נכתוב 1."],
+    tips: ["חפשו זוגות שסכומם 3 או 17.","בחרו תא כדי להאיר את שני הרצפים שלו. נסו להחסיר מהסכום ספרות שכבר כתבתם."],
+    skills: ["הסקה","חיבור","צירופי ספרות"],
+    component: lazy(() => import('./games/CrossSums')),
+  },
   ...BRAIN_GAMES,
   {
     slug: 'flying-cubes',

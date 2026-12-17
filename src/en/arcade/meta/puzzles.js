@@ -2,6 +2,17 @@
 // Key = the Hebrew slug (/online-games/<slug>). Add a game here ONLY once its component is fully translated.
 // { emoji, name, tagline, title, description (<=160 chars), how:[], tips:[], skills:[], faq?:[{q,a}] }
 export const PUZZLES = {
+  'kakuro': {
+    emoji: "◩",
+    name: "Kakuro",
+    tagline: "Cross the sums without repeating a digit",
+    title: "Kakuro – 30 free cross sum puzzles with explained hints",
+    description: "How do you play Kakuro? Fill each run of light cells with distinct digits from 1 to 9. Match the clues on the left and above at the same time. Play 30 free grids and two expert samples.",
+    ages: "8+",
+    how: ["Select a light cell, then a digit from 1 to 9. Use a digit at most once per run.","The upper right clue on a dark square totals the run to the right. The lower left clue totals the run below.","For example, two cells totaling 4 must use 1 and 3. If the crossing run already has a 3, put 1 in the shared square."],
+    tips: ["Look for short runs totaling 3 or 17.","Select a square to highlight both runs. Subtract filled digits from each clue."],
+    skills: ["Deduction","Addition","Combinations"],
+  },
   'ball-sort': {
     emoji: '🧪',
     name: 'Ball Sort',

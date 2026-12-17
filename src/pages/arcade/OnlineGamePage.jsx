@@ -21,7 +21,7 @@ export default function OnlineGamePage() {
   const { hash } = useLocation()
   const navigate = useNavigate()
   const pushed = useRef(false)
-  const playing = !!game && hash === '#play'
+  const playing = !!game && (hash === '#play' || (slug === 'kakuro' && !hash))
 
   useEffect(() => { if (!playing) pushed.current = false }, [playing])
   // Phones: once the hero's play button scrolls away, a play bar stays at the bottom.
@@ -41,8 +41,8 @@ export default function OnlineGamePage() {
   }
   const close = useCallback(() => {
     if (pushed.current) navigate(-1)
-    else navigate({ hash: '' }, { replace: true })
-  }, [navigate])
+    else navigate({ hash: slug === 'kakuro' ? '#rules' : '' }, { replace: true })
+  }, [navigate, slug])
 
   if (!game) return <NotFound />
   const schema = {
