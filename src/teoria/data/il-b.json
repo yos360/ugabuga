@@ -4337,7 +4337,7 @@
         "section": "תקנה 83א",
         "url": "https://www.gov.il/he/pages/regulations_safety_seats"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-c-074",
@@ -4352,11 +4352,11 @@
       "answer": 1,
       "explain": "החובה לחגור ברכב המצויד בחגורות אינה מוגבלת למושבים הקדמיים.",
       "source": {
-        "name": "תקנות התעבורה (הרלב״ד: התקני ריסון)",
-        "section": "חובת חגירה במושבים הקדמיים והאחוריים",
+        "name": "הרלב״ד: תקנות התעבורה",
+        "section": "תקנה 83ב(א), חובת חגירת הנהג והנוסעים",
         "url": "https://www.gov.il/he/pages/regulations_safety_seats"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-c-075",
@@ -4375,7 +4375,7 @@
         "section": "התאמת מושב, עיגון וחגירה של ילדים",
         "url": "https://me.health.gov.il/parenting/raising-children/safe-environment/outdoor-safety/booster-seat-safety/"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-c-076",
@@ -4394,36 +4394,36 @@
         "section": "התאמת מושב, עיגון וחגירה של ילדים",
         "url": "https://me.health.gov.il/parenting/raising-children/safe-environment/outdoor-safety/booster-seat-safety/"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-c-077",
       "topic": "safe-driving",
-      "q": "כיצד מוודאים שהגיע הזמן לעבור לחגורה בלי בוסטר?",
+      "q": "ילד כבר עבר את גיל החובה החוקית לבוסטר. מה בודקים לפני שמוותרים עליו?",
       "options": [
         "כבר חגג יום הולדת",
         "הילד מעדיף לשבת קדימה",
         "הוא מגיע לידית הדלת",
-        "שהילד יושב יציב והחגורה עוברת על האגן והחזה"
+        "שהחגורה מונחת נכון והילד יושב יציב עם ברכיים כפופות בנוחות"
       ],
       "answer": 3,
-      "explain": "חגורה ללא בוסטר מתאימה רק אם הישיבה יציבה והרצועות עוברות במיקום נכון על האגן והחזה.",
+      "explain": "מוודאים שהילד לא מחליק מהמושב, שהברכיים מתכופפות בנוחות, ושהרצועות עוברות על אגן הירכיים ובמרכז החזה. גיל לבדו לא מעיד על התאמה.",
       "source": {
         "name": "משרד הבריאות: כסאות בטיחות — קנייה ושימוש בטוח",
         "section": "התאמת מושב, עיגון וחגירה של ילדים",
         "url": "https://me.health.gov.il/parenting/raising-children/safe-environment/outdoor-safety/booster-seat-safety/"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-c-078",
       "topic": "safe-driving",
       "q": "ילדה נחגרת כך שהרצועה האלכסונית עוברת מתחת לזרוע כי היא מציקה. מה יש לתקן?",
       "options": [
-        "להחזיק את הרצועה ביד כדי לשלוט במיקום בזמן הנסיעה",
+        "להעביר את הרצועה לקצה הכתף כדי להרחיקה מהצוואר",
         "להעביר אל מאחורי הגב",
         "להחזיר את הרצועה למרכז החזה ולוודא שוב התאמה",
-        "להחזיק את הרצועה ביד"
+        "לשחרר מעט את הרצועה ולהשאיר אותה מתחת לזרוע"
       ],
       "answer": 2,
       "explain": "רצועת הכתף מיועדת להישען על החזה. אם אינה נוחה במיקום הנכון, בודקים את התאמת המושב או הבוסטר.",
@@ -4432,7 +4432,7 @@
         "section": "התאמת מושב, עיגון וחגירה של ילדים",
         "url": "https://me.health.gov.il/parenting/raising-children/safe-environment/outdoor-safety/booster-seat-safety/"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-c-079",
@@ -4451,7 +4451,7 @@
         "section": "התאמת מושב, עיגון וחגירה של ילדים",
         "url": "https://me.health.gov.il/parenting/raising-children/safe-environment/outdoor-safety/booster-seat-safety/"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-c-080",
@@ -4470,7 +4470,7 @@
         "section": "התאמת מושב, עיגון וחגירה של ילדים",
         "url": "https://me.health.gov.il/parenting/raising-children/safe-environment/outdoor-safety/booster-seat-safety/"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-c-081",
@@ -4479,7 +4479,7 @@
       "options": [
         "התאמה לעיגונים ולחגורות של הרכב",
         "צבע ידיות הדלת",
-        "המיקום המדויק של ידיות הדלת, גובה תא המטען וצבע ריפוד המושבים",
+        "שהכיסא קל לנשיאה גם כשהוא לא מתאים לעיגוני הרכב",
         "מקום מחזיקי הכוסות"
       ],
       "answer": 0,
@@ -4489,7 +4489,7 @@
         "section": "התאמת מושב, עיגון וחגירה של ילדים",
         "url": "https://me.health.gov.il/parenting/raising-children/safe-environment/outdoor-safety/booster-seat-safety/"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-c-082",
@@ -4504,11 +4504,11 @@
       "answer": 3,
       "explain": "החגורה אינה חלק ממערכת הבלמים; היא מרסנת את גוף האדם בתוך הרכב.",
       "source": {
-        "name": "משטרת ישראל: חגורות בטיחות",
-        "section": "חגירה, הגנת נוסעים ושימוש נכון בחגורה",
-        "url": "https://www.gov.il/he/pages/police_traffic_department_road_safety?chapterIndex=1"
+        "name": "משרד התחבורה: חומר לימוד לנהיגה",
+        "section": "חגורות בטיחות, עמוד 17",
+        "url": "https://www.gov.il/BlobFolder/reports/driving_textbook/he/publications_2017_nohagim_aheret_nohagim_nachon.pdf#page=17"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-c-083",
@@ -4523,11 +4523,11 @@
       "answer": 2,
       "explain": "בעת פגיעה או האטה חזקה גוף של נוסע לא חגור עלול לנוע במהירות ולפגוע באחרים.",
       "source": {
-        "name": "משטרת ישראל: חגורות בטיחות",
-        "section": "חגירה, הגנת נוסעים ושימוש נכון בחגורה",
-        "url": "https://www.gov.il/he/pages/police_traffic_department_road_safety?chapterIndex=1"
+        "name": "NHTSA: Seat Belt Safety",
+        "section": "Unrestrained occupants can strike other occupants; safety physics, not Israeli law",
+        "url": "https://www.nhtsa.gov/vehicle-safety/seat-belts"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-c-084",
@@ -4542,11 +4542,11 @@
       "answer": 1,
       "explain": "החלק התחתון עובר על אזור האגן, מתחת לבטן, ולא על הבטן עצמה.",
       "source": {
-        "name": "משטרת ישראל: חגורות בטיחות",
-        "section": "חגירה, הגנת נוסעים ושימוש נכון בחגורה",
-        "url": "https://www.gov.il/he/pages/police_traffic_department_road_safety?chapterIndex=1"
+        "name": "הרלב״ד: חגירה בהריון",
+        "section": "מיקום רצועת האגן מתחת לבטן",
+        "url": "https://ask.ralbad.org.il/how-to-wear-a-seat-belt-during-pregnancy/"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-c-085",
@@ -4561,11 +4561,11 @@
       "answer": 1,
       "explain": "כריות האוויר מיועדות להשלים את ההגנה של חגורות הבטיחות, לא להחליף אותן.",
       "source": {
-        "name": "משטרת ישראל: חגורות בטיחות",
-        "section": "חגירה, הגנת נוסעים ושימוש נכון בחגורה",
-        "url": "https://www.gov.il/he/pages/police_traffic_department_road_safety?chapterIndex=1"
+        "name": "NHTSA: Vehicle Air Bags",
+        "section": "Supplemental protection with seat belts; safety mechanism, not Israeli law",
+        "url": "https://www.nhtsa.gov/vehicle-safety/air-bags"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-c-086",
@@ -4580,11 +4580,11 @@
       "answer": 0,
       "explain": "גם נסיעה קצרה עלולה לכלול בלימת חירום או תאונה, ולכן חוגרים בכל נסיעה.",
       "source": {
-        "name": "משטרת ישראל: חגורות בטיחות",
-        "section": "חגירה, הגנת נוסעים ושימוש נכון בחגורה",
-        "url": "https://www.gov.il/he/pages/police_traffic_department_road_safety?chapterIndex=1"
+        "name": "הרלב״ד: תקנות התעבורה",
+        "section": "תקנה 83ב(א), חובת חגירת הנהג והנוסעים",
+        "url": "https://www.gov.il/he/pages/regulations_safety_seats"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-c-087",
@@ -4599,11 +4599,11 @@
       "answer": 3,
       "explain": "אביזר לא תקני יכול לשנות את מיקום האבזם ואת זווית רצועת הכתף ולפגוע בהגנה.",
       "source": {
-        "name": "הרלב״ד: חגורות בטיחות",
-        "section": "מאריך חגורת בטיחות",
-        "url": "https://ask.ralbad.org.il/seat-belts/"
+        "name": "הרלב״ד: מאריך לחגורת בטיחות",
+        "section": "שינוי מיקום האבזם וזווית רצועת הכתף",
+        "url": "https://ask.ralbad.org.il/is-it-allowed-to-use-a-seat-belt-extender/"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-c-088",
@@ -4774,7 +4774,7 @@
         "section": "הסחה חזותית ומחשבתית",
         "url": "https://www.gov.il/BlobFolder/reports/2019_smartphones_driving/he/reports_2019_smartphones_driving.pdf#page=2"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-c-097",
@@ -4793,26 +4793,26 @@
         "section": "הסחה חזותית ומחשבתית",
         "url": "https://www.gov.il/BlobFolder/reports/2019_smartphones_driving/he/reports_2019_smartphones_driving.pdf#page=2"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-c-098",
       "topic": "safe-driving",
       "q": "למה גם הצצה קצרה בהודעה מסוכנת כשהרכב בתנועה?",
       "options": [
-        "המסך מעכב את הבלמים",
-        "אפילו מבט קצר במסך יכול לבטל את מערכת מניעת נעילת הגלגלים ברכב",
-        "הטלפון מנתק את מערכת ABS",
+        "הסכנה קיימת רק כשמקלידים תשובה ולא כשקוראים",
+        "מהירות נמוכה מפצה על הסרת המבט מהדרך",
+        "הצצה קצרה אינה משפיעה כל עוד הידיים על ההגה",
         "הרכב עובר מרחק בלי שהנהגת קולטת מה משתנה בדרך"
       ],
       "answer": 3,
-      "explain": "בזמן שמסתכלים במסך הרכב ממשיך לעבור מרחק, ושינוי בדרך עלול להתרחש בלי שהנהג יבחין.",
+      "explain": "כשהמבט עובר למסך, הרכב עדיין מתקדם. באותו זמן אפשר לפספס שינוי בדרך, למשל בלימה של הרכב מלפנים.",
       "source": {
         "name": "הרלב״ד: סמארטפונים ונהיגה",
         "section": "הסחה חזותית ומחשבתית",
         "url": "https://www.gov.il/BlobFolder/reports/2019_smartphones_driving/he/reports_2019_smartphones_driving.pdf#page=2"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-c-099",
@@ -4827,11 +4827,11 @@
       "answer": 2,
       "explain": "מצב נהיגה והשתקת התראות מצמצמים את הפיתוי להסתכל בטלפון בזמן הנהיגה.",
       "source": {
-        "name": "הרלב״ד: סמארטפונים ונהיגה",
-        "section": "הסחה חזותית ומחשבתית",
-        "url": "https://www.gov.il/BlobFolder/reports/2019_smartphones_driving/he/reports_2019_smartphones_driving.pdf#page=2"
+        "name": "NHTSA: Distracted Driving",
+        "section": "Silencing notifications; practical advice, not Israeli law",
+        "url": "https://www.nhtsa.gov/campaign/distracted-driving"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-c-100",
@@ -4903,11 +4903,11 @@
       "answer": 3,
       "explain": "הרלב״ד ממליצה לעצור במקום מסודר ובטוח, ולא בשול הדרך, כדי להתרענן.",
       "source": {
-        "name": "הרלב״ד: עייפות והתרעננות",
-        "section": "זיהוי עייפות ותכנון מנוחה",
-        "url": "https://www.gov.il/he/pages/fatigue_while_driving"
+        "name": "הרלב״ד: שול הדרך",
+        "section": "עצירה להתרעננות בתחנת דלק או במקום מוסדר, לא בשול",
+        "url": "https://www.gov.il/he/pages/road_shoulders"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-c-104",
@@ -4941,11 +4941,11 @@
       "answer": 2,
       "explain": "טיפות ובוץ שמגיעים מצמיגי רכבים אחרים עלולים להפריע לראייה. כדאי לשמור מרווח ולהשתמש במערכת הניקוי.",
       "source": {
-        "name": "הרלב״ד ומשטרת ישראל: נהיגה בחורף",
-        "section": "ראות, גשם, תנאי הכביש ומערכות בטיחות",
-        "url": "https://www.gov.il/he/pages/safe_winter_2017"
+        "name": "UK Department for Transport: Highway Code",
+        "section": "Rule 227, reduced visibility from road spray; physical hazard, not Israeli law",
+        "url": "https://www.gov.uk/guidance/the-highway-code/driving-in-adverse-weather-conditions-226-to-237"
       },
-      "checked": "2026-12-15"
+      "checked": "2026-12-17"
     },
     {
       "id": "il-d-001",
