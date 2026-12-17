@@ -1,7 +1,7 @@
 // /tools/photo-video — סרטון מתמונות (owner 16.12.2026): pick one of four ready designs, add photos, and they change
 // on the beat of one of four original songs. Design like Canva (backgrounds, photo shapes, cut-paper letters,
-// stickers, looping decorations), drag things on the screen, add narration (your own recording, or one of ten
-// voices after paying). The full preview is free with a watermark; the clean HD video costs 9.99 shekels.
+// stickers, looping decorations), drag things on the screen, add narration (your own recording; ten ElevenLabs
+// voices are built but hidden until the owner turns them on). The full preview is free with a watermark; the clean HD video costs 9.99 shekels.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
@@ -225,19 +225,18 @@ export default function PhotoVideo() {
             {design.stickers.length > 0 && <button type="button" onClick={() => set('stickers', design.stickers.slice(0, -1))} className="mt-2 text-sm underline">להסיר את המדבקה האחרונה</button>}
           </>}
           {tab === 'voice' && <>
-            <Row label="מקליטים בעצמכם (חינם)"><button type="button" onClick={record} className={chip(Boolean(recording))}>{recording ? '⏹️ לעצור הקלטה' : '🎙️ להקליט ברכה'}</button>{voiceBuf && <button type="button" onClick={() => { setVoiceBuf(null); set('captions', []) }} className="text-sm underline">להסיר קריינות</button>}</Row>
+            <Row label="מקליטים ברכה בקול שלכם"><button type="button" onClick={record} className={chip(Boolean(recording))}>{recording ? '⏹️ לעצור הקלטה' : '🎙️ להקליט ברכה'}</button>{voiceBuf && <button type="button" onClick={() => { setVoiceBuf(null); set('captions', []) }} className="text-sm underline">להסיר קריינות</button>}</Row>
             <p className="-mt-2 mb-4 text-sm text-slate-600">מדברים לטלפון, והמילים נכתבות לבד ככתוביות על הסרטון (בכרום).</p>
             {(design.captions || []).length > 0 && <Row label="כתוביות (אפשר לתקן)"><div className="grid w-full gap-2">{design.captions.map((c, i) => <div key={i} className="flex gap-2">
               <input value={c.text} onChange={e => set('captions', design.captions.map((x, k) => k === i ? { ...x, text: e.target.value } : x))} className="min-w-0 flex-1 rounded-xl border-2 border-slate-300 p-2" aria-label={`כתובית ${i + 1}`} />
               <button type="button" onClick={() => set('captions', design.captions.filter((_, k) => k !== i))} aria-label="למחוק כתובית">🗑️</button>
             </div>)}</div></Row>}
-            <Row label="או קריין מקצועי (עשרה קולות, אחרי התשלום)">
-              {!voiceOn ? <p className="text-sm text-slate-600">הקריינים יעלו ממש בקרוב.</p> : !paid ? <p className="text-sm text-slate-600">אחרי התשלום אפשר לכתוב טקסט ולבחור קריין: ליאם, דניאל, שרה, מטילדה ועוד. עד 6 ניסיונות לסרטון.</p> : <>
-                <textarea value={vText} onChange={e => setVText(e.target.value)} maxLength={600} rows={3} placeholder="מה הקריין יגיד? למשל: נועה, מזל טוב ליום ההולדת! אוהבים אותך מאוד." className="w-full rounded-xl border-2 border-slate-300 p-2" />
-                <select value={vId} onChange={e => setVId(e.target.value)} className="mt-2 w-full rounded-xl border-2 border-slate-300 p-2">{VOICES.map(v => <option key={v.id} value={v.id}>{v.g === 'm' ? '👨' : '👩'} {v.he}</option>)}</select>
-                <button type="button" onClick={makeVoice} disabled={!vText.trim() || Boolean(busy)} className="mt-2 min-h-[44px] rounded-xl border-2 border-slate-800 bg-amber-300 px-4 font-black disabled:opacity-50">🎙️ ליצור קריינות</button>
-              </>}
-            </Row>
+            {/* Owner 17.12.2026: no Hebrew narrator voices for now. The ElevenLabs path (voiceOn + /api/voice) stays ready. */}
+            {voiceOn && paid && <Row label="קריין מקצועי">
+              <textarea value={vText} onChange={e => setVText(e.target.value)} maxLength={600} rows={3} placeholder="מה הקריין יגיד?" className="w-full rounded-xl border-2 border-slate-300 p-2" />
+              <select value={vId} onChange={e => setVId(e.target.value)} className="mt-2 w-full rounded-xl border-2 border-slate-300 p-2">{VOICES.map(v => <option key={v.id} value={v.id}>{v.g === 'm' ? '👨' : '👩'} {v.he}</option>)}</select>
+              <button type="button" onClick={makeVoice} disabled={!vText.trim() || Boolean(busy)} className="mt-2 min-h-[44px] rounded-xl border-2 border-slate-800 bg-amber-300 px-4 font-black disabled:opacity-50">🎙️ ליצור קריינות</button>
+            </Row>}
           </>}
         </div>
         <section className="mt-6 text-slate-700">
