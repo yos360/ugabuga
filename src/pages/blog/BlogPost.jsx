@@ -19,7 +19,7 @@ export default function BlogPost() {
     headline: post.title, description: post.description, datePublished: post.date, dateModified: post.updated || post.date,
     inLanguage: 'he', mainEntityOfPage: 'https://ugabuga.co.il/blog/' + slug,
     author: post.guest
-      ? { '@type': 'Person', name: post.guest.name, description: post.guest.role, url: post.guest.links[post.guest.links.length - 1][1] }
+      ? { '@type': 'Person', name: post.guest.name, description: post.guest.role, url: (post.guest.roleLink || post.guest.links[post.guest.links.length - 1])[1] }
       : { '@type': 'Organization', '@id': 'https://ugabuga.co.il/#organization', name: 'עוגה בוגה', url: 'https://ugabuga.co.il/about' },
     publisher: { '@type': 'Organization', '@id': 'https://ugabuga.co.il/#organization', name: 'עוגה בוגה', url: 'https://ugabuga.co.il' },
   }
@@ -53,7 +53,10 @@ export default function BlogPost() {
       {post.guest && <>
         <aside className="mt-8 rounded-3xl border-2 border-amber-200 bg-amber-50 p-6" aria-label={post.guest.about || 'על הכותב'}>
           <p className="text-sm font-bold text-amber-800">{post.guest.about || 'על הכותב'}</p>
-          <h2 className="mt-1 text-2xl font-hand font-bold">{post.guest.name} · {post.guest.role}</h2>
+          <h2 className="mt-1 text-2xl font-hand font-bold">{post.guest.name} · {post.guest.roleLink
+            // roleLink: [the last word of role, href]
+            ? <>{post.guest.role.slice(0, -post.guest.roleLink[0].length)}<a href={post.guest.roleLink[1]} target="_blank" rel="nofollow noopener noreferrer" className="underline">{post.guest.roleLink[0]}</a></>
+            : post.guest.role}</h2>
           <p className="mt-2 leading-relaxed">{post.guest.bio}</p>
           <div className="mt-3 flex flex-wrap gap-3">{post.guest.links.map(([label, href]) => <a key={href} href={href} target="_blank" rel="nofollow noopener noreferrer" className="btn-secondary">{label} ↗</a>)}</div>
         </aside>
