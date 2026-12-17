@@ -39,7 +39,7 @@ export function EnglishArcadeGame({ params }) {
   const { hash } = useLocation()
   const navigate = useNavigate()
   const pushed = useRef(false)
-  const playing = !!game && hash === '#play'
+  const playing = !!game && (hash === '#play' || (slug === 'block-puzzle' && !hash))
   useEffect(() => { if (!playing) pushed.current = false }, [playing])
   const playBtn = useRef(null)
   const [heroGone, setHeroGone] = useState(false)
@@ -53,8 +53,8 @@ export function EnglishArcadeGame({ params }) {
   const open = () => { pushed.current = true; navigate({ hash: '#play' }) }
   const close = useCallback(() => {
     if (pushed.current) navigate(-1)
-    else navigate({ hash: '' }, { replace: true })
-  }, [navigate])
+    else navigate({ hash: slug === 'block-puzzle' ? '#rules' : '' }, { replace: true })
+  }, [navigate, slug])
 
   if (!game) return <EnglishNotFound />
   const path = `/en/online-games/${slug}`
