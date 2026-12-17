@@ -14,3 +14,7 @@ Eight additional scenarios: il-e-023–025, 027–030, and 033. Original vector 
 ### Uncontrolled junctions (Class B)
 
 Five question-specific layouts: il-b-001, 002, 003, 018 and 022. The SVG shows vehicle positions and relative street width from the question, without signs, route arrows, driving order or hints. Captions restate the setup. All question text, answer keys and scoring are unchanged. The underlying right-of-way rules were already checked in the Class B source audit.
+
+### Passing and lane position (Class B)
+
+Five neutral diagrams for il-b-047, 052–055. They show queues, the solid/broken line orientation from the driver's lane, oncoming traffic and the relative vehicle positions before a decision. No route arrows, recommended action or score changes. Road extents and vehicle placement share the same layout model. The rules behind these questions were already verified in the passing source-audit batch.

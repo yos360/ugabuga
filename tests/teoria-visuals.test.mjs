@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
-import {getTheoryVisual,signFallback,scenes,signalScenes,markingScenes,junctionScenes,getJunctionLayout} from '../src/teoria/theory-visuals.mjs';
+import {getTheoryVisual,signFallback,scenes,signalScenes,markingScenes,junctionScenes,getJunctionLayout,passingScenes,getPassingLayout} from '../src/teoria/theory-visuals.mjs';
 const fromRoot = path=>new URL('../'+path,import.meta.url);
 const questions=JSON.parse(readFileSync(fromRoot('src/teoria/data/il-b.json'),'utf8')).questions;
 test('visuals only use explicit question mappings and valid sign assets',()=>{
@@ -70,4 +70,23 @@ test('every junction car, including the narrow-side approach, fits inside its ow
    }
   }
  }
+});
+
+test('passing diagrams stay inside the marked lanes and do not encode the answer',()=>{
+ assert.deepEqual(Object.keys(passingScenes),['il-b-047','il-b-052','il-b-053','il-b-054','il-b-055']);
+ for(const [id,{setup,label}] of Object.entries(passingScenes)){
+  const q=questions.find(q=>q.id===id);
+  assert.deepEqual(getTheoryVisual(q),{passing:{setup,label}});
+  assert.ok(!label.includes(q.options[q.answer]));
+  const {cars,scale}=getPassingLayout(setup);
+  for(const {x,y,angle,lane:[l,t,r,b]} of cars){
+   const direction=angle===180?-1:1;
+   for(const u of [1,53]) for(const v of [1,97]){
+    const px=x+direction*scale*u, py=y+direction*scale*v;
+    assert.ok(l<=px && px<=r && t<=py && py<=b,id);
+   }
+  }
+ }
+ assert.equal(getPassingLayout('oncoming').cars.filter(c=>c.angle===180).length,1);
+ assert.equal(getPassingLayout('queues').cars.every(c=>c.angle===0),true);
 });

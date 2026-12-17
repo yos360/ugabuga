@@ -56,6 +56,35 @@ export function getJunctionLayout(visual) {
   return {top,bottom,scale,cars};
 }
 
+export const passingScenes = Object.freeze({
+  'il-b-047': { setup:'queues', label:'כביש חד־סטרי עם שני טורים. הרכב שלך בכחול, והטור הימני מתקדם מעט מהר מהשמאלי.' },
+  'il-b-052': { setup:'solid', label:'הרכב הכחול מאחורי רכב אחר. הקו הרצוף קרוב אליך, והקו המקוטע נמצא מצדו השני.' },
+  'il-b-053': { setup:'oncoming', label:'הרכב הכחול טרם סטה מהנתיב. רכב נוסע לפניו, ורכב נוסף מתקרב ממול.' },
+  'il-b-054': { setup:'being-passed', label:'הרכב שלך בכחול. נהג אחר כבר חולף לצדו משמאל.' },
+  'il-b-055': { setup:'return-gap', label:'חזית הרכב הכחול כבר עברה את הרכב שלצדו, אך הרכבים עדיין קרובים.' },
+});
+
+export function getPassingLayout(setup) {
+  const left = 82, center = 210, right = 338, scale = .47;
+  const cars = [];
+  function add(side, y, own=false, opposite=false) {
+    const [l,r] = side === 'left' ? [left,center] : [center,right];
+    const x = (l+r)/2 + (opposite ? 1 : -1)*27*scale;
+    cars.push({x,y,angle:opposite?180:0,lane:[l,0,r,194],color:own?'#527fa0':'#b28d71'});
+  }
+  if (setup==='queues') {
+    add('right',110,true); add('right',37); add('left',128); add('left',61);
+  } else if (setup==='being-passed') {
+    add('right',100,true); add('left',67);
+  } else if (setup==='return-gap') {
+    add('left',64,true); add('right',95);
+  } else {
+    add('right',124,true); add('right',57);
+    if (setup==='oncoming') add('left',75,false,true);
+  }
+  return {left,center,right,scale,cars};
+}
+
 export function getTheoryVisual(question) {
   const sign = question.signId ?? signFallback[question.id];
   if (sign && /^[0-9A-Za-z_-]+$/.test(sign)) return { sign };
@@ -65,6 +94,8 @@ export function getTheoryVisual(question) {
   if (marking) return { marking };
   const junction = junctionScenes[question.id];
   if (junction) return { junction };
+  const passing = passingScenes[question.id];
+  if (passing) return { passing };
   const scene = scenes[question.id];
   return scene ? { scene } : null;
 }

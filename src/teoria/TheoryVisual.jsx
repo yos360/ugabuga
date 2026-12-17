@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { getTheoryVisual, getJunctionLayout } from './theory-visuals.mjs';
+import { getTheoryVisual, getJunctionLayout, getPassingLayout } from './theory-visuals.mjs';
 
 const labels = {
   parking:'מבט מלמעלה: הרכב שלך בכחול, חונה בין שני רכבים.',
@@ -121,6 +121,20 @@ function JunctionScene({visual}) {
     </g>)}
   </svg>;
 }
+function PassingScene({setup}) {
+  const {left,center,right,scale,cars}=getPassingLayout(setup);
+  return <svg viewBox="0 0 420 194" aria-hidden="true">
+    <rect width="420" height="194" fill="#e9efe4"/>
+    <rect x={left} width={right-left} height="194" fill="#a3b3ae"/>
+    <path d={`M${left} 0V194M${right} 0V194`} stroke="#fcfbf2" strokeWidth="3"/>
+    <path d={`M${setup==='solid'?center-8:center} 0V194`} stroke="#fcfbf2" strokeWidth="3" strokeDasharray="15 9"/>
+    {setup==='solid' && <path d={`M${center} 0V194`} stroke="#fcfbf2" strokeWidth="3"/>}
+    {cars.map(({x,y,angle,color,lane},i) => <g key={i} data-lane={lane.join(' ')}
+      transform={`translate(${x} ${y}) rotate(${angle}) scale(${scale})`}>
+      <Car x={0} y={0} color={color}/>
+    </g>)}
+  </svg>;
+}
 function SignGraphic({sign,description}) {
   const [failed,setFailed]=useState(false);
   if (failed) return <p role="status">תרשים התמרור לא נטען.</p>;
@@ -140,6 +154,10 @@ export default function TheoryVisual({question,answered=false}) {
   if (visual.junction) return <figure className="il-theory-vector">
     <JunctionScene visual={visual.junction}/>
     <figcaption>{visual.junction.label}</figcaption>
+  </figure>;
+  if (visual.passing) return <figure className="il-theory-vector">
+    <PassingScene setup={visual.passing.setup}/>
+    <figcaption>{visual.passing.label}</figcaption>
   </figure>;
   if (visual.sign) return <SignGraphic key={visual.sign} sign={visual.sign} description={question.signDescription} />;
   return <figure className="il-theory-vector">
