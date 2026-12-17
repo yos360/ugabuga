@@ -10,7 +10,7 @@ import { BUYING_HUB, BUYING_GUIDES, buyingPath } from '../src/data/buyingGuides.
 
 const SITE = 'https://ugabuga.co.il'
 const abs = to => SITE + (to.startsWith('/') ? to : '/' + to)
-const line = item => `- [${item.label.replace(/[[\]]/g, '')}](${abs(item.to)})`
+const line = item => `- [${item.label.replace(/[[\]]/g, '')}](${abs(item.to.replace(/#play$/, ''))})`
 
 const out = [
   '# עוגה בוגה (UGABUGA)',

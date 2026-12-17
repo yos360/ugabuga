@@ -1,0 +1,49 @@
+.arc-stage:has(.tensGarden) .arc-top{background:var(--pzpair-top,#fffaf2)}
+.pzpair,.pzpair *{box-sizing:border-box}
+.pzpair.tensGarden{
+  --button:#ffffff12;--edge:#ffffff42;--accent:#9af9db;--ink:#f5faff;
+  flex:1;min-height:0;position:relative;isolation:isolate;container-type:size;overflow:auto;
+  display:flex;align-items:center;flex-direction:column;outline:0;
+  font:600 16px/1.35 system-ui,sans-serif;color:var(--ink);
+  --button:#fffafd;--edge:#bcabd6;--ink:#372e60;--accent:#6448af;background:radial-gradient(ellipse at 95% 20%,#ffdcac,transparent 38%),radial-gradient(ellipse at 5% 93%,#a8dacf,transparent 42%),#ebe7fc;
+}
+.pzpair button{color:inherit;font:inherit;font-weight:750;cursor:pointer;touch-action:manipulation;display:inline-flex;justify-content:center;align-items:center;gap:5px;background:var(--button);border:1px solid var(--edge);border-radius:14px;min-width:44px;min-height:44px;padding:6px}
+.pzpair button svg{width:20px;height:20px;pointer-events:none}
+.pzpair button:disabled{opacity:.46;cursor:default}
+.pzpair button:enabled:hover,.pzpair button[aria-pressed=true]{border-color:var(--accent)}
+.pzpair button:focus-visible,.pzpair [tabindex="0"]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pzpair-wrap{--size:min(91cqw,64cqh,530px);margin:auto;display:grid;justify-items:center;align-items:center;gap:clamp(10px,2cqh,20px);padding:14px 0 22px;width:max(min(94cqw,324px),var(--size))}
+.pzpair-level,.pzpair-actions{display:flex;gap:6px;align-items:center;justify-content:space-between;width:100%;text-align:center}
+.pzpair-level b{font-size:clamp(19px,3cqh,26px)}
+.pzpair-level small{display:block;font-size:14px;color:var(--accent)}
+.pzpair-actions button:nth-child(2){flex:1}
+.pzpair-actions .pzpair-next{background:var(--accent);color:#102434}
+.pzpair[dir=rtl] .pzpair-level svg{transform:scaleX(-1)}
+.pzpair-note{font-size:clamp(14px,2.2cqh,18px);text-align:center;text-wrap:balance}
+.pzpair[data-won=true] .pzpair-note{font-size:22px;color:var(--accent);font-weight:900}
+.pzpair-board,.pzpair-info{width:var(--size);aspect-ratio:1}
+.pzpair-info{background:var(--button);border:1px solid var(--edge);border-radius:20px;padding:18px;overflow:auto}
+.pzpair-info p{font:inherit;color:inherit;margin:12px 0}
+.pzpair-large .pzpair-wrap{--size:min(97cqw,82cqh,690px)}
+@container (width > 580px) and (height < 560px){
+ .pzpair-wrap{--size:min(50cqw,90cqh);grid-template-columns:var(--size) min(43cqw,330px);column-gap:16px;padding-block:5px;width:auto}
+ .pzpair-board,.pzpair-info{grid-column:1;grid-row:1/4}
+ .pzpair-level,.pzpair-actions,.pzpair-note{grid-column:2}
+ .pzpair-large .pzpair-wrap{--size:min(53cqw,97cqh)}
+ .pzpair-actions button:nth-child(2){font-size:14px}
+}
+.tensGarden .pzpair-board{display:grid;align-items:center}
+.ptg-panel{display:grid;align-content:center;gap:16px;container-type:inline-size}
+.ptg-label{font-weight:900;letter-spacing:.1em;font-size:22px;text-align:center;color:#5e508b}
+.ptg-grid{display:grid;gap:5px}
+.ptg-row{display:grid;grid-template-columns:repeat(var(--w),1fr) .84fr;gap:4px}
+.tensGarden .ptg-row button{min-width:0;min-height:0;aspect-ratio:1;width:100%;padding:0;background:#fffcf6;border:1px solid #c8bedf;font-size:calc(47cqw / (var(--w) + 1));font-weight:850;border-radius:22%;box-shadow:0 3px 0 #998db8;color:#392e63}
+.tensGarden .ptg-row button[aria-pressed=true]{color:white;background:#6449b3;transform:translateY(-3px)}
+.tensGarden .ptg-row button[data-match=true]{background:#bcecd9;border-color:#14856d}
+.tensGarden .ptg-row button:disabled{opacity:.44;box-shadow:none;background:#c6c0dd}
+.tensGarden .ptg-row .ptg-shift{align-self:center;color:#6340a0;background:#e7dcff;box-shadow:none}
+.tensGarden .ptg-row button[data-tip=true]{background:#ffcf65;color:#493759;outline:2px solid #925625}
+.tensGarden .pzpair-info{background:#fffcf5}
+.tensGarden .pzpair-actions .pzpair-next{color:white}
+@container (width > 580px) and (height < 560px){.ptg-label{display:none}}
+.pzpair-samples{display:flex;gap:10px}.pzpair-samples button{width:45%}.pzpair-info{max-height:65cqh}.pzpair-actions{gap:4px}.pzpair-actions button:nth-child(2){padding-inline:3px;font-size:14px}

@@ -4,7 +4,7 @@ import { useBackNavigation } from './NavigationHistory'
 import { MENU_DOMAINS, CLASSROOM_MENU, KIDS_ZONE } from '../../data/siteMenu'
 
 const sourceLabels = new Map([
-  ...[...MENU_DOMAINS, CLASSROOM_MENU].flatMap(domain => [[domain.to, domain.label], ...(domain.groups || [{ items: domain.items }]).flatMap(group => group.items.map(item => [item.to, item.label]))]),
+  ...[...MENU_DOMAINS, CLASSROOM_MENU].flatMap(domain => [[domain.to, domain.label], ...(domain.groups || [{ items: domain.items }]).flatMap(group => group.items.map(item => [item.to?.split('#')[0], item.label]))]),
   [KIDS_ZONE.to, 'אזור הילדים'], ['/adults', 'פנאי למבוגרים'], ['/search', 'תוצאות החיפוש'],
   ['/printables', 'דפים להדפסה'], ['/classroom', 'מתחם הכיתה'], ['/learn', 'אזור הלמידה'],
   ['/family', 'אזור המשפחה'], ['/birthday', 'אזור ימי ההולדת'],

@@ -2,6 +2,28 @@
 // Key = the Hebrew slug (/online-games/<slug>). Add a game here ONLY once its component is fully translated.
 // { emoji, name, tagline, title, description (<=160 chars), how:[], tips:[], skills:[], faq?:[{q,a}] }
 export const PUZZLES = {
+  'pairs-to-ten': {
+    emoji: "🔟",
+    name: "Pairs to Ten",
+    tagline: "Match equals or make ten",
+    title: "Pairs to Ten – 30 free number matching puzzles",
+    description: "Which numbers make a pair? Join equal digits or two numbers adding to ten across an open line. Clear 30 original grids and try two free move-limit challenges.",
+    ages: "6+",
+    how: ["Pick two equal numbers or two numbers totaling ten, such as 4 and 6 or 4 and 4.","Use a straight row, column or diagonal with only empty squares between the digits.","The button beside a row shifts it left by one. The first square wraps to the other end. Empty the entire grid.","In expert challenges a row shift and a cleared pair each cost one move."],
+    tips: ["A pair in the middle may open a clear line between distant numbers.","In a move-limit challenge, reserve one move for every remaining pair."],
+    skills: ["Adding to ten","Planning moves","Pattern recognition"],
+  },
+  'kakuro': {
+    emoji: "◩",
+    name: "Kakuro",
+    tagline: "Cross the sums without repeating a digit",
+    title: "Kakuro – 30 free cross sum puzzles with explained hints",
+    description: "How do you play Kakuro? Fill each run of light cells with distinct digits from 1 to 9. Match the clues on the left and above at the same time. Play 30 free grids and two expert samples.",
+    ages: "8+",
+    how: ["Select a light cell, then a digit from 1 to 9. Use a digit at most once per run.","The upper right clue on a dark square totals the run to the right. The lower left clue totals the run below.","For example, two cells totaling 4 must use 1 and 3. If the crossing run already has a 3, put 1 in the shared square."],
+    tips: ["Look for short runs totaling 3 or 17.","Select a square to highlight both runs. Subtract filled digits from each clue."],
+    skills: ["Deduction","Addition","Combinations"],
+  },
   'ball-sort': {
     emoji: '🧪',
     name: 'Ball Sort',
@@ -84,24 +106,13 @@ export const PUZZLES = {
     ],
   },
   'block-puzzle': {
-    emoji: '🟨',
-    name: 'Block Party',
-    tagline: 'Drag shapes onto the board and fill rows and columns to clear them',
-    title: 'Block Party - free online block puzzle game',
-    description: 'A classic block puzzle: drag colorful shapes onto an 8x8 board, fill a whole row or column and it bursts to make room. How many points before you run out of space? Free.',
-    how: [
-      'Three shapes wait at the bottom. Drag one and drop it on the board.',
-      'You can also tap a shape, then tap a square on the board to place it there.',
-      'A completely full row or column clears and scores points. Several at once earn a bonus!',
-      'When you have placed all three shapes, three new ones arrive.',
-      'The game ends when none of the remaining shapes fits on the board.',
-    ],
-    skills: ['Visual perception and shapes', 'Planning space', 'Counting points'],
-    tips: [
-      'Leave room for the big shapes (3x3 and the long line of 5).',
-      'Try to clear several rows at once. It is worth a lot more points.',
-      'Do not leave single "holes" that you cannot fill.',
-    ],
+    emoji: '🌊',
+    name: "Tideglass", tagline: "Clear the board with all three pieces",
+    title: "Tideglass – Free block puzzle with 48 levels",
+    description: "Clear the whole board in three moves. Explore 48 free block puzzles, with hints and unlimited undo.",
+    how: ["Clear the board with all three pieces", "Drag a piece or select it and tap the board. Full rows and columns vanish together.", "Use 1–3 to pick a piece, arrows to move, Enter to place and Z to undo."],
+    tips: ["Clear a line to open a space for the next piece."],
+    skills: ['Planning ahead', 'Spatial reasoning', 'Recognizing patterns'],
   },
   'traffic-jam': {
     emoji: '🚚',

@@ -5,9 +5,15 @@ import { useBox, useProgress } from '../hooks'
 import { Hud, ToolButton, EndCard } from '../ui'
 import { sfx, buzz } from '../sfx'
 
+import Tideglass from './Tideglass.jsx'
+
 const PAD = 5, GAP = 3
 
-export default function BlockParty({ onReport, onShare, daily, lang = 'he' }) {
+export default function BlockParty(props) {
+  return props.daily ? <ClassicBlocks {...props} /> : <Tideglass {...props} />
+}
+
+function ClassicBlocks({ onReport, onShare, daily, lang = 'he' }) {
   const en = lang === 'en'
   const [progress, saveProgress] = useProgress('block-puzzle', { best: 0 })
   const [board, setBoard] = useState(emptyBoard)

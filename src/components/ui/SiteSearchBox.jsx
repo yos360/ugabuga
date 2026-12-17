@@ -49,7 +49,10 @@ export default function SiteSearchBox({ value, onChange, onSearch, className = '
 
   const pick = o => {
     setOpen(false)
-    if (o.type === 'hit') navigate(o.item.to)
+    if (o.type === 'hit') {
+      if (o.item.fullPage === true) window.location.assign(o.item.to)
+      else navigate(o.item.to)
+    }
     else if (o.type === 'ask') navigate('/bugapedia?q=' + encodeURIComponent(o.text))
     else { onChange(o.text); onSearch(o.text) }
   }

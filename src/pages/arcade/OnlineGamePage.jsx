@@ -21,7 +21,7 @@ export default function OnlineGamePage() {
   const { hash } = useLocation()
   const navigate = useNavigate()
   const pushed = useRef(false)
-  const playing = !!game && hash === '#play'
+  const playing = !!game && (hash === '#play' || (['word-wheel-crossword', 'pairs-to-ten', 'kakuro', 'block-puzzle'].includes(slug) && !hash))
 
   useEffect(() => { if (!playing) pushed.current = false }, [playing])
   // Phones: once the hero's play button scrolls away, a play bar stays at the bottom.
@@ -41,8 +41,8 @@ export default function OnlineGamePage() {
   }
   const close = useCallback(() => {
     if (pushed.current) navigate(-1)
-    else navigate({ hash: '' }, { replace: true })
-  }, [navigate])
+    else navigate({ hash: ['word-wheel-crossword', 'pairs-to-ten', 'kakuro', 'block-puzzle'].includes(slug) ? '#rules' : '' }, { replace: true })
+  }, [navigate, slug])
 
   if (!game) return <NotFound />
   const schema = {
@@ -115,7 +115,7 @@ export default function OnlineGamePage() {
         <h2>עוד משחקי אונליין</h2>
         <div className="arc-grid">
           {others.map(g => (
-            <Link key={g.slug} to={`/online-games/${g.slug}`} className="arc-card" style={{ '--game-color': g.color }}>
+            <Link key={g.slug} to={`/online-games/${g.slug}#play`} className="arc-card" style={{ '--game-color': g.color }}>
               <span className="arc-card-art" aria-hidden="true" style={{ height: 100, fontSize: 52 }}>{g.emoji}</span>
               <h2>{g.name}</h2>
               <p>{g.tagline}</p>
