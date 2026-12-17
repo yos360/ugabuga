@@ -118,7 +118,7 @@ export default function TeacherDayGift() {
       <Card to={to} msg={msg} from={from} />
     </article></PrintPreview>}
 
-    <p className="mt-8 text-center text-lg">עוד לוועד: <Link className="font-bold underline" to="/vaad/budget">תקציב ועד הורים לשנה</Link> · <Link className="font-bold underline" to="/gifts/gananet">מתנה לגננת</Link> · <Link className="font-bold underline" to="/gifts/teacher-end-of-year">מתנה למורה לסוף השנה</Link> · <Link className="font-bold underline" to="/greetings/teacher-f">ברכות למורה</Link></p>
+    <p className="mt-8 text-center text-lg">עוד לוועד: <Link className="font-bold underline" to="/gifts/teacher-day-workshop">סדנה לצוות ליום המחנך</Link> · <Link className="font-bold underline" to="/vaad/budget">תקציב ועד הורים לשנה</Link> · <Link className="font-bold underline" to="/gifts/gananet">מתנה לגננת</Link> · <Link className="font-bold underline" to="/gifts/teacher-end-of-year">מתנה למורה לסוף השנה</Link> · <Link className="font-bold underline" to="/greetings/teacher-f">ברכות למורה</Link></p>
     <div className="mt-10"><SeoBody paragraphs={['מתנה ליום המחנך או ליום המורה היא הזדמנות קטנה להגיד תודה באמצע השנה, ולא צריך להוציא עליה הרבה. ריכזנו רעיונות שמתאימים לצוות שלם: חלקם כמעט בלי עלות, וחלקם קנייה קטנה עם תוספת אישית מהילדים.', 'איך מחליטים? סופרים את כל אנשי הצוות, קובעים סכום לכל אחד ורואים במחשבון כמה זה יוצא למשפחה. אחר כך בוחרים מתנה אחת זהה לכולם, ומוסיפים כרטיס תודה עם ציור או חתימות של הילדים.']} faq={FAQ} related={[{ label: 'ועד הורים: כל הכלים', href: '/vaad' }, { label: 'ברכות למורה', href: '/greetings/teacher-f' }]} /></div>
   </div>
 }
