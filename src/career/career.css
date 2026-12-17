@@ -18,3 +18,7 @@
 .uga-career-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-top:1rem}
 .uga-career-again {margin-top:1rem}.uga-career-tag {font-weight:700;color:#255c4c}
 .uga-career-card :is(button,legend,summary) {scroll-margin-block-start:5rem}
+.uga-career-score-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.45rem 1.25rem;padding-inline-start:1.25rem;margin-block:1rem}
+.uga-career-role {margin-block:1rem;padding-block-end:.5rem;border-block-end:1px solid #d6e8e3}.uga-career-role h5 {margin-block:.3rem;font-weight:800}.uga-career-role a {color:#125947;text-underline-offset:.2em}
+.uga-career-weeks {padding-inline-start:1.4rem}.uga-career-weeks li {padding-block:.65rem;border-block-end:1px solid #d6e8e3}.uga-career-weeks h4 {margin:0 0 .5rem}.uga-career-weeks p {margin:.45rem 0}
+.uga-career-focus .uga-career-options label:has(input:disabled) {opacity:.65;cursor:not-allowed}

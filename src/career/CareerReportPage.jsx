@@ -1,29 +1,80 @@
 import {useEffect,useState} from 'react';
 import {useSearchParams} from 'react-router-dom';
 import SEO from '../components/ui/SEO';
-import {rankThemes} from './model.mjs';
+import {analyzeFocus,getPair,makePlan,resolveFocus,roleNotes,sampleTotals} from './report-content.mjs';
 import {guide,CAREER_PACK,TEST_PATH,REPORT_PATH} from './guide.mjs';
 import './career.css';
 
-const activity={
- 'hands-on+investigation':'בחרו חפץ שלא עובד כמו שציפיתם. תעדו מתי הבעיה מופיעה, בדקו הסבר אחד ונסו תיקון קטן ובטוח.',
- 'creativity+hands-on':'שרטטו שתי גרסאות של חפץ פשוט והכינו דגם אחד. בדקו אם נהניתם יותר מהרעיון או מההכנה.',
- 'hands-on+helping':'הדגימו פעולה מעשית פשוטה למתחיל, ואז תנו לו להתנסות. שימו לב אם תרצו להמשיך לבנות או להדריך.',
- 'hands-on+leadership':'חלקו משימות בפרויקט בנייה קטן ובצעו גם משימה אחת בעצמכם. בסיום השוו את התיאום לעשייה.',
- 'hands-on+organization':'הכינו כמה יחידות של אותו פריט. ארגנו את החומרים ונסו לפשט את רצף העבודה.',
- 'creativity+investigation':'בדקו איפה שני אנשים נתקעים בשימוש בכלי מוכר, ושרטטו שני פתרונות שונים. השוו בין ההנאה מהבדיקה להנאה מהעיצוב.',
- 'helping+investigation':'שאלו מישהו מה מקשה עליו במשימה, צפו בה בלי להתערב, ואז בדקו איתו אם שינוי אחד עוזר.',
- 'investigation+leadership':'אספו עובדות על החלטה קבוצתית קטנה והציגו שתי אפשרויות. שימו לב אם נהניתם יותר מהבדיקה או מהדיון.',
- 'investigation+organization':'מצאו פער קטן בין שתי רשימות. נסו להבין מה גרם לו והציעו בדיקה חוזרת שתזהה אותו מוקדם.',
- 'creativity+helping':'עצבו דף הסבר למי שלומד מיומנות חדשה. צפו איך משתמשים בו ושפרו שלב אחד.',
- 'creativity+leadership':'הכינו שני רעיונות לאירוע קטן והציגו אותם לשני אנשים. גלו איזו תגובה שינתה את הבחירה שלכם.',
- 'creativity+organization':'הפכו יצירה חד־פעמית לתבנית שאפשר להשתמש בה שוב. בדקו אם המסגרת עזרה לכם ליצור.',
- 'helping+leadership':'הנחו מפגש תרגול קצר. הקדישו חלק להדרכה אישית וחלק לבחירת הצעד הבא של הקבוצה.',
- 'helping+organization':'הפכו תהליך הרשמה מבלבל לרשימת פעולות ברורה. תנו למישהו לנסות אותה והקשיבו לשאלות שלו.',
- 'leadership+organization':'נהלו עדכון קצר על משימה קבוצתית. סיימו בהחלטה אחת וברשימה של אחריות, מועד ותוצאה רצויה.',
-};
+function Plan({focus}){
+  return <ol className="uga-career-weeks">{makePlan(focus).map(({title,action,output},i)=><li key={title}>
+    <h4>שבוע {i+1}: {title}</h4><p>{action}</p><p><b>בסוף השבוע:</b> {output}</p>
+  </li>)}</ol>;
+}
+function RoleCard({role}){
+  return <div className="uga-career-role">
+    <h5>{role.title}</h5>
+    <p><b>מה עושים:</b> {role.day}</p>
+    <p><b>איך אפשר להתחיל בישראל:</b> {role.entry}</p>
+    <p><a href={role.url} target="_blank" rel="noopener noreferrer">{role.source} <span className="sr-only">(נפתח בחלון חדש)</span></a></p>
+  </div>;
+}
 export function CareerSample(){
-  return <details className="uga-career-sample"><summary>דוגמה לדוח המלא</summary><p><b>דוגמה בלבד:</b> חקירה וניתוח + יצירה.</p><p>{activity['creativity+investigation']}</p><p>בשבוע הראשון בדוח נציע לבדוק שני תיאורי תפקיד מכל כיוון ולסמן אילו משימות באמת מושכות אותך.</p></details>;
+  const example=analyzeFocus(sampleTotals).chosen;
+  const pair=getPair(example);
+  return <details className="uga-career-sample">
+    <summary>דוגמה לדוח המלא</summary>
+    <p><b>דוגמה בלבד:</b> חקירה וניתוח + יצירה.</p>
+    <h3>{pair.title}</h3><p>{pair.meaning}</p>
+    <RoleCard role={roleNotes.investigation[1]}/>
+    <h3>תוכנית לדוגמה לארבעה שבועות</h3><Plan focus={example}/>
+  </details>;
+}
+function PaidProfile({profile}){
+  const [selected,setSelected]=useState([]);
+  const focus=resolveFocus(profile,selected);
+  const pair=getPair(focus);
+  const selectable=profile.mode==='none'||profile.mode==='tie';
+  const change=id=>setSelected(previous=>previous.includes(id)?previous.filter(x=>x!==id)
+    : previous.length<2?[...previous,id]:previous);
+  return <>
+    <h2>מפת תחומי העניין שלך</h2>
+    <p>הניקוד בכל תחום נע בין 0 ל־24 לפי מה שסימנת. הוא אינו אחוז התאמה, מדד יכולת או השוואה לאחרים. תחומים עם אותו ניקוד משקפים אותה עוצמת עניין בתשובות שלך.</p>
+    <ul className="uga-career-score-list">{profile.ranked.map(({id,label,score})=><li key={id}>
+      {label} · <bdi>{score}/24</bdi>
+    </li>)}</ul>
+    {selectable&&<fieldset className="uga-career-focus">
+      <legend>{profile.mode==='tie'?'אין זוג יחיד שבולט מעל השאר':'השאלון לא סימן תחום מועדף'}</legend>
+      <p>{profile.mode==='tie'?'הניקוד לא מצדיק בחירה אוטומטית בין התחומים הבאים.'
+        :'לא סומן עניין בפעילויות שהופיעו כאן. זה לא אומר שמקצוע מסוים לא מתאים לך.'}
+        {' '}אפשר לבחור עד שני תחומים לבדיקה. הבחירה לא משנה את התוצאה.</p>
+      <div className="uga-career-options">{profile.eligible.map(({id,label})=><label key={id}>
+        <input type="checkbox" checked={selected.includes(id)} disabled={selected.length>=2&&!selected.includes(id)}
+          onChange={()=>change(id)}/>{label}
+      </label>)}</div>
+    </fieldset>}
+    <section className="uga-career-offer" aria-live="polite">
+      <h3>{pair ? pair.title : focus.length===1 ? focus[0].label : 'להתחיל בניסוי קטן'}</h3>
+      {pair?<><p><b>{focus.map(({label})=>label).join(' + ')}</b></p><p>{pair.meaning}</p>
+        <p><b>ניסוי קצר:</b> {pair.experiment}</p></>
+        :<p>{focus.length===1
+          ? (profile.mode==='single'?'זהו התחום היחיד שקיבל ניקוד חיובי; אין סיבה להסיק מהשאלון על שילוב נוסף. ':'זה הכיוון שבחרת לבדוק. ') + guide[focus[0].id].try
+          :'אפשר לבחור כיוון או שניים כדי לראות פירוש מעשי. גם בלי בחירה אפשר להתחיל בתוכנית הכללית למטה.'}</p>}
+    </section>
+    {focus.length>0&&<><h3>תפקידים שאפשר לבדוק בישראל</h3>
+      <p>אלה דוגמאות להתנסות ובירור, לא המלצה להירשם או הבטחת התאמה. תנאי קבלה, הכרה ורישוי עשויים להשתנות.</p>
+      <div className="uga-career-grid">{focus.map(({id,label,score})=><section key={id}>
+        <h4>{label}</h4>{score>0&&<p>{guide[id].why}</p>}
+        {roleNotes[id].map(role=><RoleCard key={role.title} role={role}/>)}
+        <p><b>כדאי לשאול:</b> {guide[id].ask}</p>
+      </section>)}</div></>}
+    <h3>תוכנית אישית לארבעה שבועות</h3><Plan focus={focus}/>
+    <details className="uga-career-sample"><summary>רעיונות גם לכיוונים אחרים</summary>
+      {profile.ranked.filter(({id})=>!focus.some(theme=>theme.id===id)).map(({id,label})=><section key={id}>
+        <h4>{label}</h4><p>{guide[id].try}</p>
+        {roleNotes[id].map(role=><RoleCard key={role.title} role={role}/>)}
+      </section>)}
+    </details>
+  </>;
 }
 const states={loading:'פותחים את הדוח…',pending:'ממתינים לאישור התשלום',missing:'לא נמצא דוח קריירה עבור הקישור הזה',error:'לא הצלחנו לבדוק את מצב ההזמנה'};
 export default function CareerReportPage(){
@@ -46,29 +97,18 @@ export default function CareerReportPage(){
         if(!active)return;
         if(data.pack!==CAREER_PACK){setStatus({mode:'missing'});return;}
         if(data.status==='paid'){
-          const ranked=rankThemes(JSON.parse(data.meta||'null'));
-          setStatus(ranked?{mode:'ready',ranked}:{mode:'missing'});return;
+          const profile=analyzeFocus(JSON.parse(data.meta||'null'));
+          setStatus(profile?{mode:'ready',profile}:{mode:'missing'});return;
         }
         setStatus({mode:'pending'});if(n<5)timer=setTimeout(()=>get(n+1),3000);
       }catch{if(active)setStatus({mode:'error'});}
     }
     get();return ()=>{active=false;controller.abort();clearTimeout(timer);};
   },[attempt,order,valid]);
-  const ranked=status.ranked,standout=ranked&&ranked[1].score>0&&ranked[1].score>ranked[2].score,combo=standout?activity[[ranked[0].id,ranked[1].id].sort().join('+')]:null;
   return <main dir="rtl" lang="he" className="uga-career"><SEO title="דוח הקריירה האישי" path={REPORT_PATH} noindex/><h1>דוח הקריירה האישי</h1>
     {status.mode!=='ready'?<section className="uga-career-card"><h2>{states[status.mode]}</h2>{status.mode==='pending'&&<p>הדוח ייפתח רק לאחר אישור התשלום. אין צורך לשלם שוב.</p>}
       {['pending','error'].includes(status.mode)&&<button type="button" onClick={()=>{setStored({mode:'loading',order});setAttempt(n=>n+1);}}>בדיקה חוזרת</button>}
-      <p><a href={TEST_PATH}>חזרה למבחן החינמי</a></p></section>:<article className="uga-career-card"><h2>מפת תחומי העניין שלך</h2>
-      <p>הניקוד בכל תחום נע בין 0 ל־24 לפי מה שסימנת. הוא אינו אחוז התאמה, מדד יכולת או השוואה לאחרים. תחומים בשוויון שווים בעוצמת העניין שסימנת.</p>
-      <section className="uga-career-offer"><h3>{combo?ranked.slice(0,2).map(r=>r.label).join(' + '):'שילוב תחומים לבדיקה'}</h3><p>{combo||'אין בתוצאה זוג אחד שמובחן בבירור. אפשר לבחור שני תחומים מסקרנים ולנסות פעילות קצרה מכל אחד, בלי להסיק שאחד מתאים יותר.'}</p></section>
-      <h3>שלושה כיוונים בפירוט</h3><div className="uga-career-grid">{ranked.slice(0,3).map(({id,label,score})=><section key={id}><h4>{label} · <bdi>{score}/24</bdi></h4>{score>0&&<p>{guide[id].why}</p>}<p><b>רעיונות לתפקידים:</b> {guide[id].roles.join(', ')}.</p><p><b>מה כדאי לנסות:</b> {guide[id].try}</p><p><b>שאלה לאדם מהתחום:</b> {guide[id].ask}</p></section>)}</div>
-      <h3>שלושת התחומים הנוספים</h3><ul>{ranked.slice(3).map(({id,label,score})=><li key={id}><b>{label} · <bdi>{score}/24</bdi>.</b> {guide[id].try}</li>)}</ul>
-      <h3>תוכנית לארבעה שבועות</h3><ol>
-        <li><b>שבוע 1:</b> קראו שני תיאורי תפקיד לכל כיוון שבחרתם. סמנו אילו משימות נראות מעניינות ואילו פחות.</li>
-        <li><b>שבוע 2:</b> {combo||'נסו פעילות קצרה אחת בכל כיוון ועקבו אחר מה שנתן לכם אנרגיה.'}</li>
-        <li><b>שבוע 3:</b> שאלו שני אנשים שעובדים בתחומים האלה מה הם עושים ביום רגיל ואילו דרכי כניסה הם מכירים.</li>
-        <li><b>שבוע 4:</b> השוו את מה שלמדתם לזמן, לתקציב ולאילוצים שלכם. בחרו צעד אחד שאפשר לנסות בלי להתחייב להכשרה יקרה.</li>
-      </ol><p>שמרו את קישור ההזמנה לעצמכם. אפשר לחזור אליו כדי לפתוח את הדוח מחדש.</p>
+      <p><a href={TEST_PATH}>חזרה למבחן החינמי</a></p></section>:<article className="uga-career-card"><PaidProfile key={order} profile={status.profile}/><p>שמרו את קישור ההזמנה לעצמכם. אפשר לחזור אליו כדי לפתוח את הדוח מחדש.</p>
       <div className="uga-career-actions no-print"><button className="uga-career-primary" type="button" onClick={()=>window.print()}>הדפסה או שמירה כ־PDF</button><a href={TEST_PATH}>חזרה למבחן</a></div>
     </article>}
   </main>;
