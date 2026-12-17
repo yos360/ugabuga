@@ -253,6 +253,11 @@ async function handle(context) {
     }
     const path = url.pathname.replace(/\/+$/, '') || '/'
     if (GONE.has(path)) return gone(work.body, res.headers)
+    if (path === '/online-games/arrow-maze-3d') {
+      const html = await work.text()
+      if (html.includes('<meta name="ugabuga-standalone" content="arrow-maze-3d">')) return res
+      return notFound(html, res.headers)
+    }
     const routes = await loadRoutes(env, url)
     if (!routes) return res
     if (!routes.some(re => re.test(path))) return notFound(work.body, res.headers)

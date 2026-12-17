@@ -72,6 +72,12 @@ export default function OnlineGamesHub() {
         <span className="arc-play-chip">לעמוד</span>
       </Link>
       <div className="arc-grid">
+        <a href="/online-games/arrow-maze-3d/" className="arc-card" style={{ '--game-color': '#77c4aa' }}>
+          <span className="arc-card-art" aria-hidden="true">✦</span>
+          <h2>מבוך האור בתלת־ממד</h2>
+          <p>פנו שלוש שכבות של חצים, שחררו את עמודי האבן וחשפו את התמונה.</p>
+          <span className="arc-play-chip">▶ שחקו</span>
+        </a>
         {ARCADE.map(g => (
           <Link key={g.slug} to={`/online-games/${g.slug}#play`} className="arc-card" style={{ '--game-color': g.color }}>
             <span className="arc-card-art" aria-hidden="true">{g.emoji}</span>
