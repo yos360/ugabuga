@@ -130,7 +130,7 @@ export default function TuBishvatGrade() {
       <section aria-labelledby="tbg-more" className="mb-10">
         <h2 id="tbg-more" className="mb-3 text-2xl font-bold">🌱 עוד לט״ו בשבט בכיתה ובגן</h2>
         <ul className="flex flex-wrap gap-2">
-          {[['🍇', 'שבעת המינים ומשחק זיכרון', '/holidays/tu-bishvat/seven-species'], ['❓', 'חידון ט״ו בשבט', '/holidays/tu-bishvat/quiz'], ['🖍️', 'דפי צביעה', '/holidays/tu-bishvat/coloring'], ['✏️', 'דפי עבודה לגן ולכיתה א׳', '/holidays/tu-bishvat/worksheets'], ['🍷', 'סדר ט״ו בשבט', '/holidays/tu-bishvat/seder']].map(([e, l, to]) =>
+          {[['🍇', 'שבעת המינים ומשחק זיכרון', '/holidays/tu-bishvat/seven-species'], ['❓', 'חידון ט״ו בשבט', '/holidays/tu-bishvat/quiz'], ['🖍️', 'דפי צביעה', '/holidays/tu-bishvat/coloring'], ['✏️', 'דפי עבודה לגן ולכיתה א׳', '/holidays/tu-bishvat/worksheets'], ['🧮', 'חשבון של ט״ו בשבט', '/holidays/tu-bishvat/math'], ['🔎', 'תפזורת', '/holidays/tu-bishvat/word-search'], ['🔐', 'חדר בריחה', '/holidays/tu-bishvat/escape-room'], ['🍷', 'סדר ט״ו בשבט', '/holidays/tu-bishvat/seder']].map(([e, l, to]) =>
             <li key={to}><Link to={to} className="inline-flex min-h-[44px] items-center gap-1 rounded-full border-2 border-[var(--border)] bg-white px-3 font-bold hover:bg-green-100"><span aria-hidden="true">{e}</span> {l}</Link></li>)}
         </ul>
       </section>

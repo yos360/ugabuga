@@ -1,6 +1,7 @@
 // Tu BiShvat area config — everything the shared holiday pages need.
 import { TUBISHVAT, TUBISHVAT_QUIZ, TUBISHVAT_IDEAS, TUBISHVAT_CRAFTS } from '../data/tubishvat'
 import { TUBISHVAT_ART, TUBISHVAT_SHEETS } from '../components/tubishvat/TuBishvatPrint'
+import { TUBISHVAT_WORD_SEARCH } from '../components/tubishvat/TuBishvatWordSearch'
 
 const base = '/holidays/tu-bishvat'
 
@@ -14,6 +15,9 @@ export const TUBISHVAT_H = {
     { to: base + '/quiz', label: 'חידון', emoji: '❓' },
     { to: base + '/coloring', label: 'דפי צביעה', emoji: '🖍️' },
     { to: base + '/worksheets', label: 'דפי עבודה', emoji: '✏️' },
+    { to: base + '/math', label: 'חשבון של ט״ו בשבט', emoji: '🧮' },
+    { to: base + '/word-search', label: 'תפזורת ט״ו בשבט', emoji: '🔎' },
+    { to: base + '/escape-room', label: 'חדר בריחה', emoji: '🔐' },
     { to: base + '/what-to-do', label: 'פעילויות', emoji: '💡' },
     { to: base + '/crafts', label: 'יצירה', emoji: '✂️' },
     { to: base + '/match-game', label: 'מצא את הזהה', emoji: '🃏' },
@@ -34,6 +38,24 @@ export const TUBISHVAT_H = {
     related: [{ label: 'שבעת המינים לילדים', href: base + '/seven-species' }, { label: 'דפי צביעה לט״ו בשבט', href: base + '/coloring' }, { label: 'חידון חנוכה', href: '/holidays/hanukkah/quiz' }],
   },
   printables: {
+    'word-search': {
+      list: TUBISHVAT_WORD_SEARCH, crumb: 'תפזורת',
+      title: 'תפזורת ט״ו בשבט להדפסה — 3 רמות עם פתרון', h1: '🔎 תפזורת ט״ו בשבט',
+      desc: 'תפזורת ט״ו בשבט להדפסה בחינם ב־3 רמות: קלה לכיתות א׳–ב׳, בינונית עם שבעת המינים וקשה לכיתות ד׳–ו׳. רימון, זית, שקדייה, נטיעות ועוד, עם דף פתרון לכל תפזורת.',
+      sub: '3 רמות · מילים מימין לשמאל ומלמעלה למטה · עם דף פתרון',
+      body: [
+        'תפזורת ט״ו בשבט היא פעילות שקטה שמתאימה לפתיחת שיעור, לתחנה במרכז למידה או לזמן שלפני סדר ט״ו בשבט. ברמה הקלה יש 6 מילים קצרות בטבלה של 8×8: עץ, זית, תמר, רימון, תאנה ושתיל. ברמה הבינונית מחפשים את שבעת המינים ועוד את השקדייה, שפורחת בערך בזמן החג.',
+        'ברמה הקשה יש 10 מילים בטבלה של 12×12, ובהן "ראש השנה" ו"שבעת המינים", שכתובים בטבלה בלי רווח. יש גם חרובים, שנהגו לאכול בט״ו בשבט כי הם נשמרים היטב כשהם יבשים, וסילאן, שהוא דבש תמרים.',
+        'רעיון להמשך: אחרי שמצאו את כל המילים, בוחרים שלוש מהן וכותבים משפט אחד על ט״ו בשבט. בכיתות הגבוהות אפשר לבקש מהילדים להכין תפזורת משלהם במחולל התפזורות ולהחליף עם חבר.',
+      ],
+      faq: [
+        { q: 'לאיזה גיל מתאימה תפזורת ט״ו בשבט?', a: 'הקלה לכיתות א׳–ב׳, הבינונית לכיתות ב׳–ד׳ והקשה לכיתות ד׳–ו׳. ילדי גן חובה שמזהים אותיות יכולים לנסות את הקלה עם מבוגר.' },
+        { q: 'יש פתרון לתפזורת?', a: 'כן. אחרי כל תפזורת יש דף פתרון שבו המילים מסומנות בצהוב. אפשר להדפיס רק את התפזורת או את שני הדפים.' },
+        { q: 'באיזה כיוון כתובות המילים?', a: 'מימין לשמאל או מלמעלה למטה. אין מילים הפוכות ואין מילים באלכסון, וכל מילה מופיעה בטבלה פעם אחת.' },
+        { q: 'אפשר להכין תפזורת עם מילים משלי?', a: 'כן. במחולל התפזורות של עוגה בוגה כותבים רשימת מילים ומקבלים תפזורת חדשה להדפסה, עם פתרון.' },
+      ],
+      related: [{ label: 'מחולל תפזורות', href: '/tools/word-search-maker' }, { label: 'חשבון של ט״ו בשבט', href: base + '/math' }, { label: 'חדר בריחה לט״ו בשבט', href: base + '/escape-room' }, { label: 'שבעת המינים', href: base + '/seven-species' }, { label: 'דפי עבודה לפי כיתה', href: base + '/grade' }],
+    },
     coloring: {
       list: TUBISHVAT_ART, crumb: 'דפי צביעה',
       title: 'דפי צביעה לט״ו בשבט — להדפסה בחינם', h1: '🖍️ דפי צביעה לט״ו בשבט',
@@ -50,7 +72,7 @@ export const TUBISHVAT_H = {
       sub: 'ספירה · התאמה · כתיבה · חשיבה — לגן ולכיתה א׳',
       body: ['דפי העבודה לט״ו בשבט משלבים את החג עם מיומנויות של גן וכיתה א׳: ספירה, זיהוי, כתיבה בכתב דפוס וחשיבה על מה שצמח צריך.'],
       faq: [{ q: 'לאיזה גיל מתאימים הדפים?', a: 'לגן חובה ולכיתה א׳. "מה צריך עץ?" ו"כמה פירות" מתאימים גם לגן טרום־חובה.' }],
-      related: [{ label: 'דפי צביעה לט״ו בשבט', href: base + '/coloring' }, { label: 'דפי עבודה בחשבון לכיתה א׳', href: '/printables/math-worksheets' }],
+      related: [{ label: 'חשבון של ט״ו בשבט, מגן עד ו׳', href: base + '/math' }, { label: 'תפזורת ט״ו בשבט', href: base + '/word-search' }, { label: 'דפי צביעה לט״ו בשבט', href: base + '/coloring' }, { label: 'דפי עבודה בחשבון לכיתה א׳', href: '/printables/math-worksheets' }],
     },
   },
   lists: { 'what-to-do': {

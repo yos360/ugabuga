@@ -5,70 +5,15 @@ import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import PrintPreview from '../../components/ui/PrintPreview'
 import HanukkahShell from '../../components/hanukkah/HanukkahShell'
 import MiniHanukkiah from '../../components/hanukkah/MiniHanukkiah'
-import { Sheet, T, Choice } from '../../components/printables/PrintableShell'
-import { wrapLines } from '../../data/hanukkahLighting'
+import { Choice } from '../../components/printables/PrintableShell'
+import { ProblemSheet, ProblemCard } from '../../components/holidays/HolidayMathKit'
 import { MATH_GRADES, MATH_PROBLEMS, GAME_MODES, gameQuestion, parseAnswer } from '../../data/hanukkahMath'
 
 // /holidays/hanukkah/math: Hanukkah word problems for grades 1–6 (solve on screen with feedback, or
 // print with a separate answer sheet) and a dreidel maths game in three levels.
 const PATH = '/holidays/hanukkah/math'
 const INK = '#1e3a8a', GOLD = '#b7791f'
-
-function Lines({ lines, y, size = 4.7, gap = 6.4, weight = 500, fill = '#111' }) {
-  return lines.map((l, i) => <T key={i} x={190} y={y + i * gap} size={size} anchor="start" weight={weight} fill={fill}>{l}</T>)
-}
-
-// Problems stacked down the page; `key` adds the worked solution under each one.
-function ProblemSheet({ grade, answers }) {
-  const g = MATH_GRADES.find(x => x.id === grade)
-  const blocks = MATH_PROBLEMS[grade].reduce((out, p, i) => {
-    const lines = wrapLines(`${i + 1}. ${p.q}`, 66)
-    const sol = answers ? wrapLines(`${p.sol} תשובה: ${p.a.toLocaleString('en-US')}${p.unit === '%' ? '%' : p.unit ? ` ${p.unit}` : ''}`, 74) : []
-    const prev = out[out.length - 1]
-    const top = prev ? prev.top + prev.lines.length * 6.4 + (answers ? prev.sol.length * 5.6 + 6 : 16) : 50
-    return [...out, { p, lines, sol, top }]
-  }, [])
-  return <Sheet label={`חשבון של חנוכה — ${g.label}${answers ? ' — פתרונות' : ''}`}>
-    <rect x="5" y="5" width="190" height="260" rx="7" fill="none" stroke={INK} strokeWidth="0.8" />
-    <g transform="translate(14 36) scale(0.22)"><MiniHanukkiah x={0} y={0} w={160} lit={8} color /></g>
-    <T x="100" y="20" size="10" weight="800" fill={INK}>{answers ? 'פתרונות — חשבון של חנוכה' : 'חשבון של חנוכה'}</T>
-    <T x="100" y="29" size="5" weight="700" fill={GOLD}>{`${g.label} · ${g.topic}`}</T>
-    {!answers && <T x="190" y="40" size="4.2" anchor="start">שם: ____________________</T>}
-    {blocks.map(({ p, lines, sol, top }) => <g key={p.id}>
-      <Lines lines={lines} y={top} />
-      {answers
-        ? <Lines lines={sol} y={top + lines.length * 6.4} size="4.1" gap="5.6" weight={400} fill={INK} />
-        : <T x="190" y={top + lines.length * 6.4 + 3} size="4.2" anchor="start" fill="#555">{`תרגיל: ______________   תשובה: ________ ${p.unit === '%' ? '%' : p.unit}`}</T>}
-    </g>)}
-  </Sheet>
-}
-
-// The on-screen version: one input per problem, check, and the worked solution on request.
-function ProblemCard({ p, n }) {
-  const [value, setValue] = useState(''), [state, setState] = useState(null), [shown, setShown] = useState(false)
-  const check = e => {
-    e.preventDefault()
-    const v = parseAnswer(value)
-    setState(v === null ? 'empty' : v === p.a ? 'right' : 'wrong')
-  }
-  return <li className="rounded-2xl border-2 border-[var(--border)] bg-white p-4 sketch-shadow-sm">
-    <p className="mb-3 text-lg leading-relaxed"><b>{n}.</b> {p.q}</p>
-    <form onSubmit={check} className="flex flex-wrap items-center gap-2">
-      <label className="flex items-center gap-2 font-bold">תשובה:
-        <input inputMode="decimal" value={value} onChange={e => { setValue(e.target.value); setState(null) }} className="w-28 rounded-xl border-2 border-[var(--border)] px-3 py-2 text-center text-lg" aria-label={`תשובה לשאלה ${n}`} />
-        {p.unit && <span>{p.unit}</span>}
-      </label>
-      <button type="submit" className="min-h-[44px] rounded-xl bg-blue-700 px-4 font-bold text-white">בדיקה</button>
-      <button type="button" onClick={() => setShown(s => !s)} className="min-h-[44px] rounded-xl border-2 border-[var(--border)] px-4 font-bold">{shown ? 'הסתרת הפתרון' : 'איך פותרים?'}</button>
-    </form>
-    <p aria-live="polite" className="mt-2 min-h-[1.5rem] font-bold">
-      {state === 'right' && <span className="text-green-700">✅ נכון מאוד!</span>}
-      {state === 'wrong' && <span className="text-red-700">❌ עוד לא. נסו שוב, או לחצו על "איך פותרים?"</span>}
-      {state === 'empty' && <span className="text-amber-700">כתבו מספר בתיבה.</span>}
-    </p>
-    {shown && <p className="rounded-xl bg-blue-50 p-3">{p.sol} <b>התשובה: {p.a.toLocaleString('en-US')}{p.unit === '%' ? '%' : p.unit ? ` ${p.unit}` : ''}</b></p>}
-  </li>
-}
+const CORNER = <g transform="translate(14 36) scale(0.22)"><MiniHanukkiah x={0} y={0} w={160} lit={8} color /></g>
 
 function DreidelFace({ letter, spinning }) {
   return <svg viewBox="0 0 100 120" className={`mx-auto h-28 w-24 ${spinning ? 'motion-safe:animate-spin' : ''}`} role="img" aria-label={letter ? `הסביבון נפל על ${letter}` : 'סביבון'}>
@@ -161,7 +106,7 @@ export default function HanukkahMath() {
     </section>
 
     {print && <PrintPreview title={`חשבון של חנוכה — ${g.label}`} onClose={() => setPrint(false)}>
-      {[false, true].map(answers => <article className="buga-a4" key={String(answers)}><div className="print-art"><ProblemSheet grade={grade} answers={answers} /></div><footer>עוגה בוגה · ugabuga.co.il</footer></article>)}
+      {[false, true].map(answers => <article className="buga-a4" key={String(answers)}><div className="print-art"><ProblemSheet title="חשבון של חנוכה" ink={INK} accent={GOLD} corner={CORNER} grade={g} problems={MATH_PROBLEMS[grade]} answers={answers} /></div><footer>עוגה בוגה · ugabuga.co.il</footer></article>)}
     </PrintPreview>}
 
     <p className="mt-8 text-center text-lg">עוד לחנוכה: <Link className="font-bold underline" to="/holidays/hanukkah/worksheets">דפי עבודה לגן ולכיתה א׳</Link> · <Link className="font-bold underline" to="/holidays/hanukkah/sevivon">סביבון וירטואלי</Link> · <Link className="font-bold underline" to="/holidays/hanukkah/quiz">חידון חנוכה</Link></p>

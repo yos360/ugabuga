@@ -80,7 +80,7 @@ export default function SevenSpecies() {
           'בעמוד אפשר ללחוץ על כל מין ולגלות מה מכינים ממנו, ולשחק במשחק זיכרון שמתאים בין הציור לשם — מצוין לגן ולכיתות א׳–ב׳, גם על המקרן.',
         ]}
         faq={FAQ}
-        related={[{ label: 'חידון ט״ו בשבט', href: '/holidays/tu-bishvat/quiz' }, { label: 'דף צביעה של שבעת המינים', href: '/holidays/tu-bishvat/coloring' }, { label: 'פעילויות לט״ו בשבט', href: '/holidays/tu-bishvat/what-to-do' }]}
+        related={[{ label: 'תפזורת שבעת המינים', href: '/holidays/tu-bishvat/word-search' }, { label: 'חדר בריחה לט״ו בשבט', href: '/holidays/tu-bishvat/escape-room' }, { label: 'חידון ט״ו בשבט', href: '/holidays/tu-bishvat/quiz' }, { label: 'דף צביעה של שבעת המינים', href: '/holidays/tu-bishvat/coloring' }, { label: 'פעילויות לט״ו בשבט', href: '/holidays/tu-bishvat/what-to-do' }]}
       />
     </HolidayShell>
   )

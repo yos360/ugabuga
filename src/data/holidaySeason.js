@@ -15,7 +15,7 @@ export const SEASONS = [
       ['crafts', 'יצירות לט״ו בשבט', 'לפי גיל, מחומרים שיש בבית', '/holidays/tu-bishvat/crafts'],
     ],
     grades: [['גן', '/booklets/tu-bishvat-gan'], ['א׳', '/booklets/tu-bishvat-grade-1'], ['ב׳', '/booklets/tu-bishvat-grade-2'], ['ג׳', '/booklets/tu-bishvat-grade-3'], ['ד׳', '/booklets/tu-bishvat-grade-4'], ['ה׳–ו׳', '/booklets/tu-bishvat-grade-5-6'], ['חט״ב', '/booklets/tu-bishvat-middle-school']],
-    more: [['🌰', 'שבעת המינים', '/holidays/tu-bishvat/seven-species'], ['🃏', 'משחק התאמה', '/holidays/tu-bishvat/match-game'], ['❓', 'חידון ט״ו בשבט', '/holidays/tu-bishvat/quiz'], ['🗓️', 'מה עושים בט״ו בשבט', '/holidays/tu-bishvat/what-to-do']],
+    more: [['🧮', 'חשבון של ט״ו בשבט', '/holidays/tu-bishvat/math'], ['🔎', 'תפזורת ט״ו בשבט', '/holidays/tu-bishvat/word-search'], ['🔐', 'חדר בריחה', '/holidays/tu-bishvat/escape-room'], ['🌰', 'שבעת המינים', '/holidays/tu-bishvat/seven-species'], ['🃏', 'משחק התאמה', '/holidays/tu-bishvat/match-game'], ['❓', 'חידון ט״ו בשבט', '/holidays/tu-bishvat/quiz'], ['🗓️', 'מה עושים בט״ו בשבט', '/holidays/tu-bishvat/what-to-do']],
     coloring: { path: '/holidays/tu-bishvat/coloring', title: 'דפי צביעה לט״ו בשבט', desc: 'עצים, פירות ושבעת המינים להדפסה' },
     school: { path: '/holidays/tu-bishvat/grade', title: 'דף עבודה לט״ו בשבט לכיתה שלכם', desc: 'מהגן ועד כיתה ו׳, עם דף תשובות' },
   },

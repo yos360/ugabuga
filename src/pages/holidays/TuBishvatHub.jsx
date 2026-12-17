@@ -17,8 +17,13 @@ const BLURB = {
   '/worksheets': 'ספירה, התאמה וכתיבה לגן ולכיתה א׳',
   '/what-to-do': 'שתילה, סדר ט״ו בשבט, טיולים ורעיונות לגן',
   '/match-game': 'משחק קלפים בסגנון דאבל, על המסך ולהדפסה',
+  '/math': 'בעיות עם פירות ומטעים מגן עד כיתה ו׳, דף תשובות ומשחק',
+  '/word-search': '3 רמות להדפסה, עם דף פתרון לכל אחת',
+  '/escape-room': 'לגן ולכיתות ג׳–ו׳: על המקרן, או להדפסה עם מנעול מנייר',
+  '/crafts': 'יצירות לפי גיל, מהפעוטון ועד כיתה ו׳',
   '/seder': 'הגדה להדפסה למשפחה ולכיתה, ו־6 יצירות',
 }
+const HEAD = { חידון: 'חידון ט״ו בשבט', 'חדר בריחה': 'חדר בריחה לט״ו בשבט' }
 const COLORS = ['bg-green-100', 'bg-yellow-100', 'bg-pink-100', 'bg-lime-100', 'bg-orange-100', 'bg-rose-100']
 
 const FAQ = [
@@ -58,9 +63,9 @@ export default function TuBishvatHub() {
       </div>
 
       <div className="mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {h.pages.slice(1).map((p, i) => <Link key={p.to} to={p.to} className={`wobbly flex flex-col border-2 border-[var(--border)] ${COLORS[i]} p-5 sketch-shadow transition-transform hover:-translate-y-1`}>
+        {h.pages.slice(1).map((p, i) => <Link key={p.to} to={p.to} className={`wobbly flex flex-col border-2 border-[var(--border)] ${COLORS[i % COLORS.length]} p-5 sketch-shadow transition-transform hover:-translate-y-1`}>
           <span className="mb-1 text-4xl" aria-hidden="true">{i === 0 ? <SpeciesIcon id="pomegranate" size={44} /> : p.emoji}</span>
-          <h2 className="text-2xl font-bold">{p.label === 'חידון' ? 'חידון ט״ו בשבט' : p.label}</h2>
+          <h2 className="text-2xl font-bold">{HEAD[p.label] || p.label}</h2>
           <p className="flex-1 text-[var(--muted-foreground)]">{BLURB[p.to.replace(h.base, '')]}</p>
           <span className="mt-2 font-bold underline decoration-dashed">כניסה ←</span>
         </Link>)}
@@ -97,7 +102,7 @@ export default function TuBishvatHub() {
       <SeoBody
         paragraphs={[
           'ט״ו בשבט הוא "ראש השנה לאילנות" — החג של העצים. בחורף, כשהגשמים משקים את האדמה והשקדייה מתחילה לפרוח, יוצאים לשתול עצים, אוכלים פירות ולומדים על שבעת המינים של ארץ ישראל.',
-          'באזור ט״ו בשבט של עוגה בוגה ריכזנו את כל מה שצריך לחג עם ילדים: משחק ומידע על שבעת המינים, חידון, דפי צביעה ודפי עבודה להדפסה ורעיונות לפעילויות. הכול בחינם ובלי הרשמה.',
+          'באזור ט״ו בשבט של עוגה בוגה ריכזנו את כל מה שצריך לחג עם ילדים: משחק ומידע על שבעת המינים, חידון, חדר בריחה, תפזורת, חשבון מגן עד כיתה ו׳, דפי צביעה ודפי עבודה להדפסה ורעיונות לפעילויות. הכול בחינם ובלי הרשמה.',
         ]}
         faq={FAQ}
         related={[{ label: 'כל החגים', href: '/holidays' }, { label: 'חנוכה', href: '/holidays/hanukkah' }, { label: 'משחקים לגן', href: '/games/kindergarten' }]}

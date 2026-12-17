@@ -97,9 +97,4 @@ export function gameQuestion(mode, rng = Math.random) {
   return { letters: [letter], q: `יש לכם ${mine} מטבעות. יצא ש׳ — שמים 2 מטבעות בקופה. כמה מטבעות נשארו לכם?`, a: mine - 2, sol: `${mine} − 2 = ${mine - 2}` }
 }
 
-// Accepts "1,080", " 26 ", "26.0" and "25%" as the same number.
-export function parseAnswer(text) {
-  const clean = String(text).replace(/[,\s%₪]/g, '')
-  if (!/^-?\d+(\.\d+)?$/.test(clean)) return null
-  return Number(clean)
-}
+export { parseAnswer } from '../utils/parseAnswer.js'
