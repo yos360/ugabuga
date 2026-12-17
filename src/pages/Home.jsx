@@ -11,6 +11,7 @@ import { CHANNEL_GO } from '../data/brand'
 import { SOCIAL_LIVE } from '../data/social'
 import { ElectionChip, BringChip, ShoppingChip } from '../components/home/HomeTopExtras'
 import { logSponsorClick } from '../utils/liveActivity'
+import IqWarmup from '../components/ui/IqWarmup'
 import './Home.css'
 import './home-v3.css'
 import SponsorBanner from '../components/ui/SponsorBanner'
@@ -271,11 +272,7 @@ export default function Home() {
   const featured = [<LiveTop key="live" variant={variant} />, request]
   const opening = variant === 'ai' ? [...featured, search, tunnel] : [...featured, tunnel, search]
   return <><SEO counterpartPath="/en" path="/" title="עוגה בוגה — משחקים, דפי פעילות ולמידה לילדים בחינם" description="משחקים לילדים, משחקי אונליין, דפי צביעה ודפי פעילות להדפסה, תרגול חשבון לפי כיתה, אותיות וקריאה — בעברית, בחינם וללא הרשמה." structuredData={faqSchema(homeFaq)} /><div className={`hp hp-v-${variant}`} dir="rtl">
-    <Link to="/iq-test" className="travel-spotlight iq-spotlight" onClick={() => { try { logSponsorClick('home-iq') } catch { /* ignore */ } }} aria-label="מבחן ה־IQ של עוגה בוגה">
-      <span className="travel-plane" aria-hidden="true">🧠</span>
-      <span className="travel-copy"><b>חושבים שאתם חכמים? בואו נראה אתכם מנצחים את מבחן ה־IQ שלנו</b><small>25 שאלות שמתאימות את עצמן אליכם. מבחן חדש בכל פעם, בחינם ובלי הרשמה. או כהרפתקה מונפשת: מסע ה־IQ של בוגה</small></span>
-      <span className="travel-cta">למבחן ←</span>
-    </Link>
+    <IqWarmup surface="home" onFollow={() => logSponsorClick('home-iq')} />
     {BIRTHDAY_HOME_TRIAL ? <BirthdayHomeTrial /> : <RainBanner />}
     {new Date() < SEASON_ENDS ? <HolidayHome /> : <Suspense fallback={null}><SeasonColoring top /></Suspense>}
     <CollageSpotlight />
