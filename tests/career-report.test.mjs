@@ -49,6 +49,8 @@ test('local role examples are sourced and a four-week plan changes with the focu
   assert.equal(fallback.length,4);
   assert.ok(plan.every(({title,action,output})=>[title,action,output].every(value=>/[א-ת]/.test(value))));
   assert.ok(plan[0].action.includes(roleNotes.investigation[0].title));
-  assert.equal(plan[1].action,getPair(sample).experiment);
+  assert.notEqual(plan[1].action,getPair(sample).experiment);
+  for (const theme of sample) assert.ok(plan[1].action.includes(theme.label));
+  assert.notEqual(plan[1].action,makePlan(analyzeFocus([20,17,10,8,6,4]).chosen)[1].action);
   assert.notDeepEqual(plan,fallback);
 });
