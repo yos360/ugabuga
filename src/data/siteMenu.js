@@ -212,6 +212,7 @@ export const MENU_DOMAINS = [
         items: [
           { to: '/learn/lashon', label: 'לשון עברית', icon: '✍️' },
           { to: '/learn/literature', label: 'ספרות: שירה, סיפור, מחזה ויוצרים', icon: '📚' },
+          { to: '/learn/arabic', label: 'ערבית: אותיות, תנועות, מספרים ומילים ראשונות', icon: '🌙' },
           { to: '/printables/singular-plural-verbs-workbook', label: 'חוברת יחיד ורבים ופעלים', icon: '📒' },
           { to: '/letters', label: 'לימוד אותיות בעברית', icon: '🔤' },
           { to: '/letters/game', label: 'משחק אותיות לגן', icon: '🎮' },
@@ -649,6 +650,7 @@ export const FOOTER_COLUMNS = [
       ['/learn/tanakh', 'תנ״ך לילדים'],
       ['/learn/lashon', 'לשון עברית'],
       ['/learn/literature', 'ספרות לילדים'],
+      ['/learn/arabic', 'ערבית לתלמידים'],
       ['/learn/science', 'מדע וטכנולוגיה'],
       ['/learn/history', 'היסטוריה'],
       ['/learn/geography', 'גאוגרפיה ומולדת'],
