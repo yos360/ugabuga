@@ -6,3 +6,7 @@ Next: add question-by-question mappings for remaining B signs, signals, road mar
 ### Traffic signals (Class B)
 
 11 explicit scenes, il-e-001 through il-e-011. Based on [the Ministry of Transport sign catalog](https://www.gov.il/he/pages/tamrurim_7924_01_18) (701–707, 813). The schematic shows the stated road geometry and signal only, never a recommended manoeuvre. Flashing states use static marks rather than animation. No change to answers or scoring.
+
+### Road markings (Class B)
+
+Eight additional scenarios: il-e-023–025, 027–030, and 033. Original vector diagrams use the [Ministry of Transport sign catalog](https://www.gov.il/he/pages/tamrurim_7924_01_18), markings 801–803, 805–807 and 810. The 806 diagrams distinguish which line is next to the driver; no passing route or stopping answer is drawn. No bank changes.

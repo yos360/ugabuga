@@ -83,6 +83,32 @@ function SignalScene({visual}) {
     <SignalHead lamps={visual.lamps} besideRoad={Boolean(road)}/>
   </svg>;
 }
+function MarkingScene({kind}) {
+  const center = kind === 'reversible' ? 125 : 207;
+  const double = kind === 'double';
+  const pair = ['broken-near','solid-near'].includes(kind);
+  const special = ['transition','shoulder','stop-line'].includes(kind);
+  const white = '#fcfcf3';
+  return <svg viewBox="0 0 420 194" aria-hidden="true">
+    <rect width="420" height="194" fill="#e9efe4"/>
+    <path d="M66 0H354V194H66Z" fill="#9eafab"/>
+    {kind === 'shoulder' && <path d="M309 0H354V194H309Z" fill="#c3cdc1"/>}
+    <g stroke={white} strokeWidth="4" fill="none">
+      {!pair && !special && <path d={`M${center} 0V194`} strokeDasharray={double ? undefined : '18 11'}/>}
+      {double && <path d="M216 0V194"/>}
+      {kind === 'reversible' && <path d="M134 0V194M276 0V194M285 0V194" strokeDasharray="18 11"/>}
+      {pair && <>
+        <path d="M207 0V194" strokeDasharray={kind==='solid-near'?'18 11':undefined}/>
+        <path d="M216 0V194" strokeDasharray={kind==='broken-near'?'18 11':undefined}/>
+      </>}
+      {kind==='transition' && <><path d="M207 0V58M216 0V58"/><path d="M207 62V122" strokeDasharray="10 5"/><path d="M207 128V194" strokeDasharray="20 13"/></>}
+      {kind==='shoulder' && <path d="M310 0V194" stroke="#ffd263"/>}
+      {kind==='stop-line' && <path d="M207 83H354" strokeWidth="7"/>}
+    </g>
+    {kind!=='reversible' && <g transform="translate(250 112) scale(.74)"><Car x={0} y={0} color="#7092ac"/></g>}
+    {kind==='oncoming' && <g transform="translate(160 88) rotate(180) scale(.74)"><Car x={0} y={0} color="#c6a28b"/></g>}
+  </svg>;
+}
 function SignGraphic({sign,description}) {
   const [failed,setFailed]=useState(false);
   if (failed) return <p role="status">תרשים התמרור לא נטען.</p>;
@@ -94,6 +120,10 @@ export default function TheoryVisual({question,answered=false}) {
   if (visual.signal) return <figure className="il-theory-vector">
     <SignalScene visual={visual.signal}/>
     <figcaption>{visual.signal.label}</figcaption>
+  </figure>;
+  if (visual.marking) return <figure className="il-theory-vector">
+    <MarkingScene kind={visual.marking.kind}/>
+    <figcaption>{visual.marking.label}</figcaption>
   </figure>;
   if (visual.sign) return <SignGraphic key={visual.sign} sign={visual.sign} description={question.signDescription} />;
   return <figure className="il-theory-vector">

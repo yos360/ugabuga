@@ -24,11 +24,24 @@ export const signalScenes = Object.freeze({
   'il-e-010': { lamps: 'amber-flash', road: 'pedestrian', label: 'אור צהוב מהבהב ליד מעבר חציה. הולך רגל נמצא בנתיב הרכב.' },
   'il-e-011': { lamps: 'amber-flash', road: 'bare', label: 'אור צהוב מהבהב בצומת.' },
 });
+export const markingScenes = Object.freeze({
+  'il-e-023': { kind:'oncoming', label:'כביש דו־סטרי עם קו מקוטע ורכב מתקרב ממול.' },
+  'il-e-024': { kind:'reversible', label:'נתיב אמצעי המסומן בקו קטעים כפול, ללא אות המתיר כניסה.' },
+  'il-e-025': { kind:'double', label:'קו הפרדה לבן כפול ורצוף בין כיווני הנסיעה.' },
+  'il-e-027': { kind:'transition', label:'מנקודת המבט של הנהג: קו מקוטע, קטעים צפופים ואז קו כפול רצוף.' },
+  'il-e-028': { kind:'broken-near', label:'מבין שני הקווים, הקו המקוטע קרוב יותר לרכב הכחול.' },
+  'il-e-029': { kind:'solid-near', label:'מבין שני הקווים, הקו הרצוף קרוב יותר לרכב הכחול.' },
+  'il-e-030': { kind:'shoulder', label:'קו צהוב רצוף בין הכביש לשול, ללא אבני שפה.' },
+  'il-e-033': { kind:'stop-line', label:'קו לבן עבה לרוחב הנתיב שאליו מתקרב הרכב.' },
+});
+
 export function getTheoryVisual(question) {
   const sign = question.signId ?? signFallback[question.id];
   if (sign && /^[0-9A-Za-z_-]+$/.test(sign)) return { sign };
   const signal = signalScenes[question.id];
   if (signal) return { signal };
+  const marking = markingScenes[question.id];
+  if (marking) return { marking };
   const scene = scenes[question.id];
   return scene ? { scene } : null;
 }
