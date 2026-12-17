@@ -22,3 +22,7 @@ Five neutral diagrams for il-b-047, 052–055. They show queues, the solid/broke
 ### Turning and lane choice (Class B)
 
 Five schematic layouts: il-b-025, 027, 029, 030 and 031. They distinguish arrival and destination lane counts, and show arrows only where the question specifies them. No car or solution trajectory is placed in a candidate lane. No changes to questions, answers or scoring.
+
+### Vehicle maintenance (Class B)
+
+Five neutral SVGs (il-c-034, 035, 039, 041, 042) show a blank pressure gauge, tread condition, steering wheel, sidewall cracks and a generic indicator. No gauge value, road weather, manufacturer instruction, alert code or recommendation is drawn. Skipped visuals for items where labeling a component would give the answer. [RALBAD tire safety](https://www.gov.il/BlobFolder/generalpage/2_tires_safety/he/publications_safety_rules_tires.pdf#page=3) and [Police vehicle checks](https://www.police.gov.il/menifa/08.04.04.20_2.pdf#page=3) checked for context. No changes to question, choices or scoring.

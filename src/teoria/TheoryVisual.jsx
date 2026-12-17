@@ -158,6 +158,44 @@ function TurnScene({setup}) {
       strokeLinecap="round" strokeLinejoin="round"/>)}
   </svg>;
 }
+function VehicleScene({kind}) {
+  const wheel = kind==='pressure' || kind==='sidewall';
+  return <svg viewBox="0 0 420 194" aria-hidden="true" data-vehicle-scene={kind}>
+    <rect width="420" height="194" fill="#e9efe4"/>
+    <ellipse cx="210" cy="168" rx="118" ry="10" fill="#d4dfd1"/>
+    {wheel && <g transform={kind==='pressure'?'translate(164 95)':'translate(210 95)'}>
+      <circle r="69" fill="#334650" stroke="#233747" strokeWidth="5"/>
+      <circle r="54" fill="none" stroke="#80929a" strokeWidth="2"/>
+      <circle r="42" fill="#b9cbd5" stroke="#5b7788" strokeWidth="4"/>
+      <path d="M0-36V36M-34-14L34 14M-29 23L29-23" stroke="#eef5f5" strokeWidth="8" strokeLinecap="round"/>
+      <circle r="11" fill="#557f9a"/>
+      {kind==='sidewall' && <path d="M44-38l7 4-2 7 8 4M50-11l7 3-3 7 9 3M43 25l7-4 5 7 6-2" stroke="#f1dab7" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round"/>}
+    </g>}
+    {kind==='pressure' && <g>
+      <path d="M219 119C245 159 262 147 276 126" stroke="#476571" strokeWidth="6" fill="none" strokeLinecap="round"/>
+      <rect x="261" y="39" width="79" height="82" rx="17" fill="#517995" stroke="#2f4f66" strokeWidth="4"/>
+      <rect x="274" y="56" width="53" height="37" rx="6" fill="#edf6f5"/>
+      <path d="M288 75h25" stroke="#87969a" strokeWidth="3" strokeLinecap="round"/>
+      <circle cx="300" cy="105" r="4" fill="#c7dbdf"/>
+    </g>}
+    {kind==='tread' && <g>
+      <rect x="148" y="22" width="124" height="148" rx="32" fill="#455764" stroke="#294251" strokeWidth="5"/>
+      <path d="M168 46l25 13-18 23 18 18-20 26 17 15M252 46l-25 13 18 23-18 18 20 26-17 15M210 39v119" stroke="#8d9aa0" strokeWidth="3" fill="none" strokeLinecap="round"/>
+      <path d="M163 43c-9 30-10 65-3 102M255 43c9 30 10 65 3 102" stroke="#c0cbd0" strokeWidth="2" fill="none" opacity=".5"/>
+    </g>}
+    {(kind==='steering'||kind==='warning') && <g>
+      <path d="M73 148Q91 44 210 35Q329 44 347 148Z" fill="#6d8798" stroke="#3e5d72" strokeWidth="4"/>
+      <rect x="128" y="56" width="164" height="75" rx="25" fill="#304450"/>
+      <path d="M146 101a24 24 0 1 1 47 0m34 0a24 24 0 1 1 47 0" fill="none" stroke="#a8c3cf" strokeWidth="4" strokeLinecap="round"/>
+      {kind==='warning' && <rect x="201" y="91" width="18" height="11" rx="5" fill="#f3bb63"/>}
+      {kind==='steering' && <g transform="translate(210 118)" stroke="#274e69" strokeWidth="12">
+        <circle r="47" fill="#e4eef0"/>
+        <path d="M-43 0H43M0 2v44"/>
+        <circle r="15" fill="#7399b1" strokeWidth="4"/>
+      </g>}
+    </g>}
+  </svg>;
+}
 function SignGraphic({sign,description}) {
   const [failed,setFailed]=useState(false);
   if (failed) return <p role="status">תרשים התמרור לא נטען.</p>;
@@ -185,6 +223,10 @@ export default function TheoryVisual({question,answered=false}) {
   if (visual.turn) return <figure className="il-theory-vector">
     <TurnScene setup={visual.turn.setup}/>
     <figcaption>{visual.turn.label}</figcaption>
+  </figure>;
+  if (visual.vehicle) return <figure className="il-theory-vector">
+    <VehicleScene kind={visual.vehicle.kind}/>
+    <figcaption>{visual.vehicle.label}</figcaption>
   </figure>;
   if (visual.sign) return <SignGraphic key={visual.sign} sign={visual.sign} description={question.signDescription} />;
   return <figure className="il-theory-vector">

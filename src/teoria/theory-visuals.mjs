@@ -106,6 +106,14 @@ export function getTurnLayout(setup) {
   };
 }
 
+export const vehicleScenes = Object.freeze({
+  'il-c-034': { kind:'pressure', label:'צמיג של רכב פרטי ומד לחץ ללא ערך מוצג.' },
+  'il-c-035': { kind:'tread', label:'מבט מקרוב על צמיג עם חריצים רדודים.' },
+  'il-c-039': { kind:'steering', label:'הגה במבט ממושב הנהג.' },
+  'il-c-041': { kind:'sidewall', label:'סדקים נראים על דופן הצמיג.' },
+  'il-c-042': { kind:'warning', label:'לוח מחוונים עם נורית כללית ללא סימון מזהה.' },
+});
+
 export function getTheoryVisual(question) {
   const sign = question.signId ?? signFallback[question.id];
   if (sign && /^[0-9A-Za-z_-]+$/.test(sign)) return { sign };
@@ -119,6 +127,8 @@ export function getTheoryVisual(question) {
   if (passing) return { passing };
   const turn = turnScenes[question.id];
   if (turn) return { turn };
+  const vehicle = vehicleScenes[question.id];
+  if (vehicle) return { vehicle };
   const scene = scenes[question.id];
   return scene ? { scene } : null;
 }

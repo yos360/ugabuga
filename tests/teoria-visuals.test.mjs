@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
-import {getTheoryVisual,signFallback,scenes,signalScenes,markingScenes,junctionScenes,getJunctionLayout,passingScenes,getPassingLayout,turnScenes,getTurnLayout} from '../src/teoria/theory-visuals.mjs';
+import {getTheoryVisual,signFallback,scenes,signalScenes,markingScenes,junctionScenes,getJunctionLayout,passingScenes,getPassingLayout,turnScenes,getTurnLayout,vehicleScenes} from '../src/teoria/theory-visuals.mjs';
 const fromRoot = path=>new URL('../'+path,import.meta.url);
 const questions=JSON.parse(readFileSync(fromRoot('src/teoria/data/il-b.json'),'utf8')).questions;
 test('visuals only use explicit question mappings and valid sign assets',()=>{
@@ -108,4 +108,16 @@ test('turn diagrams match the stated lane geometry without choosing a lane',()=>
  assert.equal(getTurnLayout('one-way-entry').entryCenter,null);
  assert.equal(getTurnLayout('parallel-right').crossCenter,null);
  assert.equal(getTurnLayout('parallel-right').rightLaneArrows,true);
+});
+
+test('vehicle diagrams are limited to neutral setups, not the missing concept in a question',()=>{
+  assert.deepEqual(Object.keys(vehicleScenes),['il-c-034','il-c-035','il-c-039','il-c-041','il-c-042']);
+  for(const [id,vehicle] of Object.entries(vehicleScenes)){
+    const q=questions.find(q=>q.id===id);
+    assert.deepEqual(getTheoryVisual(q),{vehicle});
+    assert.ok(!vehicle.label.includes(q.options[q.answer]));
+  }
+  for(const id of ['il-c-040','il-c-043','il-c-046']){
+    assert.equal(getTheoryVisual(questions.find(q=>q.id===id))?.vehicle,undefined);
+  }
 });
