@@ -1,6 +1,17 @@
 // English page copy for games whose English component lives in src/en/arcade/games (see EN_COMPONENTS in EnglishArcade.jsx).
 // Pure data. Key = the Hebrew slug (/online-games/<slug>).
 export const EXTRA = {
+  'word-wheel-crossword': {
+    emoji: "🌼",
+    name: "Word Wheel Crossword",
+    tagline: "Join letters and fill the crossing words",
+    title: "Word Wheel Crossword – 30 free English word puzzles",
+    description: "How do you solve a word wheel crossword? Connect letters to make words, then use shared letters to fill the grid. Try 30 original puzzles with free hints and saved progress.",
+    ages: "7+",
+    how: ["Swipe from letter to letter, or tap letters and choose Check. You can also type and press Enter.","Use each button once per word. Every answer fits the crossword.","For example, S, T, A and R can make STAR and ART. A shared letter gives you a clue to the crossing word."],
+    tips: ["Try the longest word first. Look for short words that use a letter you just uncovered.","Shuffle the wheel for a fresh view, or use a hint to reveal a letter."],
+    skills: ["Spelling","Vocabulary","Recognizing patterns"],
+  },
   'find-differences': {
     emoji: '🔍', name: 'Find the Differences',
     tagline: 'Two almost identical pictures. Tap everything that changed. 20 levels',

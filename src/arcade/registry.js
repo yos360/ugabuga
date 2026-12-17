@@ -5,6 +5,21 @@ import { BRAIN_GAMES } from './brainRegistry.js'
 // classic, generic puzzle mechanic (tap-away blocks, sorting, doubling numbers, block
 // placing, sliding cars) — no names, graphics or levels taken from any existing app.
 export const ARCADE = [
+  {
+    slug: "word-wheel-crossword",
+    mood: "cozy",
+    emoji: "🌼",
+    color: "#a1e2cd",
+    name: "גלגל מילים ותשבץ",
+    tagline: "חברו אותיות ומלאו את התשבץ",
+    seoTitle: "גלגל מילים ותשבץ בעברית – 30 משחקי מילים בחינם",
+    description: "איך פותרים תשבץ עם גלגל אותיות? מחברים אותיות למילים ומגלים בעזרת החיתוכים את המילים הנותרות. 30 תשבצים מקוריים בעברית, עם רמזים ושמירת התקדמות.",
+    ages: "7+",
+    how: ["גררו בין האותיות ברצף או הקישו על כל אות ואז על בדיקה.","בכל מילה אפשר להשתמש בכל כפתור פעם אחת. האותיות הסופיות מופיעות אוטומטית בתשבץ.","לדוגמה, בגלגל ש, ל, ו, מ אפשר ליצור שלום וגם לו. האות המשותפת תעזור להשלים את המילה החוצה."],
+    tips: ["התחילו במילה ארוכה ונסו לקרוא את המילים הקצרות שעוברות דרכה.","אם קשה לראות צירוף חדש, ערבבו את האותיות. רמז חושף אות במשבצת פנויה."],
+    skills: ["אוצר מילים","איות","זיהוי תבניות"],
+    component: lazy(() => import('./games/WordWheel')),
+  },
   ...BRAIN_GAMES,
   {
     slug: 'flying-cubes',
