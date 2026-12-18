@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'Fyns_pHfFo4', kind: 'tutorial', title: 'מבחן תאוריה לרכב פרטי: תרגול חינם עם שאלות ותמרורים', paths: ['/teoria'], category: 'travel', date: '2026-12-18',
+    desc: 'מדריך קצר לתרגול התאוריה: בוחרים דרגת רישיון, עוברים תחנות לפי נושא עם הסבר אחרי כל תשובה, עושים מבחן כמו אמיתי של 30 שאלות ב־40 דקות, מתרגלים תמרורים וחוזרים על הטעויות. חינם ובלי הרשמה.' },
   { id: 'aNuAW33fQtA', kind: 'tutorial', title: 'לוח כיתה למקרן: טיימר, בוחר שמות ומד עוצמת קול', paths: ['/classroom/board'], category: 'classroom', date: '2026-12-17',
     desc: 'מדריך קצר ללוח הכיתה: מוסיפים כלי מתוך 42, גוררים למקום והאחרים זזים, מגרילים שם בלי חזרות, קובעים עוצמה מותרת והלוח מקשיב לרעש, ופותחים לוח מוכן כמו שעשועון. חינם ובלי הרשמה.' },
   { id: 'vLg0rmpr1S8', kind: 'tutorial', title: 'הכתבה לכיתה ד׳: מילים לפי סוג הטעות ודף תרגול', paths: ['/learn/dictation'], category: 'learning', date: '2026-12-16',
@@ -204,6 +206,7 @@ export const VIDEOS = [
 
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
+  '/teoria': 'תרגול התאוריה',
   '/tools/sign-up': 'רשימת הרשמה',
   '/classroom/board': 'לוח הכיתה',
   '/learn/dictation': 'הכתבה',
