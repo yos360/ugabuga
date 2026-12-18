@@ -6,6 +6,12 @@ export const PACKS = {
   collage: { sum: '9.99', name: 'הורדת הקולאז׳ באיכות גבוהה', page: '/tools/collage', meta: s => /^[\w-]{0,40}$/.test(s) },
   // Owner 16.12.2026: the Hebrew Claude website course, 299 shekels, one time, access for good.
   course_cw: { sum: '299', name: 'קורס: בונים אתר עם Claude מא׳ עד ת׳', page: '/courses/claude-website', meta: s => s === '' },
+  // Owner 18.12.2026: the grown-up courses, lesson 1 free and the rest 19.90 shekels each, one time.
+  course_word: { sum: '19.90', name: 'קורס וורד למתחילים', page: '/courses/word', meta: s => s === '' },
+  course_slides: { sum: '19.90', name: 'קורס מצגות למתחילים', page: '/courses/slides', meta: s => s === '' },
+  course_canva: { sum: '19.90', name: 'קורס קנבה', page: '/courses/canva', meta: s => s === '' },
+  course_python: { sum: '19.90', name: 'קורס פייתון', page: '/courses/python', meta: s => s === '' },
+  course_excel: { sum: '19.90', name: 'קורס אקסל', page: '/excel', meta: s => s === '' },
   // Owner 16.12.2026: RSVP and sign-up sheets are free up to 30 answers; Pro (19.99 shekels, per event or sheet) opens more.
   rsvp_pro: { sum: '19.99', name: 'אישורי הגעה פרו', page: '/rsvp', pageFor: m => `/r/${m}`, meta: s => /^[A-Za-z0-9_-]{3,40}$/.test(s) },
   signup_pro: { sum: '19.99', name: 'רשימת הרשמה פרו', page: '/tools/sign-up', pageFor: m => `/hr/${m}`, meta: s => /^[A-Za-z0-9_-]{3,40}$/.test(s) },

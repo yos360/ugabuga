@@ -37,7 +37,7 @@ function useCourse(slug) {
 const okTok = t => /^[a-f0-9]{24}$/.test(String(t || ''))
 const accessKey = slug => `ugabuga-course-${slug}`
 const readTok = slug => { try { return localStorage.getItem(accessKey(slug)) || '' } catch { return '' } }
-function useAccess(course) {
+export function useAccess(course) {
   const slug = course?.slug, paidCourse = Boolean(course?.price)
   const [st, setSt] = useState({ token: '', lessons: null, state: 'idle' })
   useEffect(() => {
@@ -85,19 +85,19 @@ function Recover({ course }) {
       : <form onSubmit={send}><label>המייל שאיתו קניתם <input type="email" required dir="ltr" value={email} onChange={e => setEmail(e.target.value)} /></label> <button type="submit" className="cr-btn cr-btn2">שלחו לי</button></form>}
   </details>
 }
-function BuyBox({ course, access }) {
+export function BuyBox({ course, access }) {
   const [msg, setMsg] = useState('')
   if (access.state === 'open') return <div className="cr-buy cr-owned" role="status">
-    <b>✅ יש לכם גישה מלאה לכל השיעורים והבונוסים</b>
+    <b>✅ יש לכם גישה מלאה לכל השיעורים{course.slug === 'claude-website' ? ' והבונוסים' : ''}</b>
     <p>שמרו את קישור הגישה האישי שלכם, כדי לפתוח את הקורס בכל מחשב וטלפון (שלחנו אותו גם למייל, אם מסרתם מייל בתשלום):</p>
-    <input readOnly dir="ltr" className="cr-link" value={`${location.origin}${COURSES_BASE}/${course.slug}?paid=${access.token}`} onFocus={e => e.target.select()} />
+    <input readOnly dir="ltr" className="cr-link" value={`${location.origin}${course.slug === 'excel' ? '/excel' : `${COURSES_BASE}/${course.slug}`}?paid=${access.token}`} onFocus={e => e.target.select()} />
   </div>
   if (access.state === 'waiting') return <div className="cr-buy" role="status"><b>⏳ מאשרים את התשלום… זה לוקח כמה שניות.</b></div>
   return <div className="cr-buy">
     {access.state === 'late' && <p role="status">התשלום עוד לא אושר אצלנו. אם חויבתם, כתבו לנו בוואטסאפ ונפתח לכם מיד.</p>}
     {access.state === 'failed' && <p role="status">התשלום לא עבר. אפשר לנסות שוב.</p>}
     <b className="cr-price">{course.price} ₪ · תשלום אחד, גישה לתמיד</b>
-    <p>השיעור הראשון פתוח בחינם. התשלום פותח את כל השיעורים והבונוסים: ספריית פרומפטים, תבניות אתר מוכנות, צ׳קליסט לפני העלאה, פתרון 10 התקלות הנפוצות, ותמיכה בוואטסאפ ובמייל.</p>
+    <p>{course.slug === 'claude-website' ? 'השיעור הראשון פתוח בחינם. התשלום פותח את כל השיעורים והבונוסים: ספריית פרומפטים, תבניות אתר מוכנות, צ׳קליסט לפני העלאה, פתרון 10 התקלות הנפוצות, ותמיכה בוואטסאפ ובמייל.' : 'השיעור הראשון פתוח בחינם. התשלום פותח את כל שאר השיעורים, עם התרגול שבכל שיעור, לתמיד ובלי מנוי.'}</p>
     <button type="button" className="cr-btn" onClick={() => buyCourse(course, setMsg)}>🔓 לפתוח את כל הקורס ב־{course.price} ₪</button>
     {msg && <p role="status">{msg}</p>}
     <p className="cr-small">תשלום מאובטח בכרטיס אשראי, Google Pay או Apple Pay. פרטי הכרטיס לא עוברים דרכנו.</p>
@@ -169,13 +169,13 @@ function LessonList({ course, done, current, open = true }) {
 
 // ── /courses ───────────────────────────────
 const HUB_FAQ = [
-  { q: 'הקורסים באמת בחינם?', a: 'כמעט כולם. כל הקורסים לילדים ולמשפחה חינמיים, בלי הרשמה ובלי כרטיס אשראי. קורס מקצועי למבוגרים, כמו בניית אתר עם Claude, הוא בתשלום חד־פעמי, והשיעור הראשון שלו פתוח לכולם.' },
+  { q: 'הקורסים באמת בחינם?', a: 'כמעט כולם. כל הקורסים לילדים ולמשפחה חינמיים, בלי הרשמה ובלי כרטיס אשראי. הקורסים המקצועיים למבוגרים (אקסל, וורד, מצגות, קנבה ופייתון, 19.90 ₪ כל אחד, ובניית אתר עם Claude) הם בתשלום חד־פעמי, והשיעור הראשון בכל אחד פתוח לכולם.' },
   { q: 'צריך להירשם כדי לשמור התקדמות?', a: 'לא. ההתקדמות נשמרת בדפדפן שבו למדתם, ושיעור שעברתם מסומן ב־✅.' },
   { q: 'למי מתאימים הקורסים?', a: 'לילדים מכיתה ד׳ ומעלה, להורים ולמבוגרים שמתחילים מאפס. כל קורס כתוב בעברית פשוטה, עם שיעורים קצרים של 5 עד 10 דקות.' },
 ]
 export function CoursesHub() {
   return <Page>
-    <SEO title="קורסים חינם בעברית — וורד, אקסל, הקלדה ועוד" description="קורסים חינמיים בעברית לילדים, הורים ומבוגרים: וורד למתחילים, אקסל עם גיליון חי, הקלדה עיוורת ועוד. שיעורים קצרים, תרגול וחידון, בלי הרשמה." path={COURSES_BASE} structuredData={faqSchema(HUB_FAQ)} />
+    <SEO title="קורסים בעברית — וורד, אקסל, הקלדה ועוד" description="קורסים בעברית לילדים, הורים ומבוגרים: וורד למתחילים, אקסל עם גיליון חי, הקלדה עיוורת ועוד, ורובם בחינם. שיעורים קצרים, תרגול וחידון, בלי הרשמה." path={COURSES_BASE} structuredData={faqSchema(HUB_FAQ)} />
     <Breadcrumbs items={crumbs({ label: 'קורסים' })} />
     <h1 className="text-4xl sm:text-5xl text-center mb-2"><span aria-hidden="true">🎓 </span>קורסים</h1>
     <p className="text-center text-lg mb-6">שיעורים קצרים בעברית, עם תרגול וחידון. רוב הקורסים חינם, בלי הרשמה.</p>

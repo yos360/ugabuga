@@ -41,3 +41,22 @@ test('payment pack and price agree', async () => {
   assert.equal(PACKS[c.pack].sum, String(c.price))
   assert.equal(c.price, 299)
 })
+
+// Owner 18.12.2026: the grown-up courses, lesson 1 free and the rest 19.90 shekels.
+const ADULT = ['word', 'slides', 'canva', 'python']
+test('grown-up courses: client copies generated, no paid lesson body in them, 19.90 shekels', async () => {
+  for (const slug of ADULT) {
+    const client = readFileSync(new URL(`../src/courses/data/${slug}.js`, import.meta.url), 'utf8')
+    assert.equal(client, clientSource(slug, await clientCourse(slug)), slug)
+    const { default: c } = await import(`../functions/api/course/_${slug}.js`)
+    assert.equal(c.price, '19.90'); assert.equal(PACKS[c.pack].sum, '19.90'); assert.equal(c.free, 1)
+    for (const l of c.lessons.slice(1)) for (const p of l.practice || []) assert.ok(!client.includes(p), `${slug}/${l.slug} practice leaks`)
+  }
+})
+test('excel: client copy generated, paid lessons hold no tasks, 19.90 shekels', async () => {
+  const { excelClientSource } = await import('../scripts/excel-client.mjs')
+  assert.equal(readFileSync(new URL('../src/excel/excelLessons.js', import.meta.url), 'utf8'), await excelClientSource())
+  const { LESSONS } = await import('../src/excel/excelLessons.js')
+  assert.ok(LESSONS[0].tasks.length && LESSONS.slice(1).every(l => l.paid && !l.tasks))
+  assert.equal(PACKS.course_excel.sum, '19.90')
+})

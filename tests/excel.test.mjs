@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 const E = await import('../src/excel/excelEngine.js')
-const { LESSONS } = await import('../src/excel/excelLessons.js')
+const { LESSONS } = await import('../functions/api/course/_excel.js')
 
 const val = (cells, ref) => E.evaluate(cells)[ref]
 

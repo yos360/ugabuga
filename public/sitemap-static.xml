@@ -2303,22 +2303,8 @@
   <url><loc>https://ugabuga.co.il/courses</loc><lastmod>2026-11-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/courses/word</loc><lastmod>2026-11-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/courses/word/first-document</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/word/text-formatting</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/word/paragraphs</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/word/headings</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/word/tables</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/word/images</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/word/page-layout</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/word/school-project</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/word/shortcuts</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/courses/slides</loc><lastmod>2026-11-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/courses/slides/first-slide</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/slides/design</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/slides/images</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/slides/animations</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/slides/charts-tables</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/slides/presenting</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/slides/project</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/courses/google</loc><lastmod>2026-11-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/courses/google/drive</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/courses/google/docs</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
@@ -2352,12 +2338,6 @@
   <url><loc>https://ugabuga.co.il/courses/scratch/final-game</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/courses/python</loc><lastmod>2026-11-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/courses/python/hello</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/python/variables</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/python/math</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/python/if</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/python/loops</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/python/lists</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/python/guessing-game</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/courses/english</loc><lastmod>2026-11-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/courses/english/letters-and-sounds</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/courses/english/first-words</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
@@ -2390,15 +2370,6 @@
   <url><loc>https://ugabuga.co.il/courses/teachers/classroom-tools</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/courses/teachers/privacy</loc><lastmod>2026-11-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/excel/basics</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/excel/formatting</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/excel/formulas</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/excel/sum-average</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/excel/autofill</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/excel/min-max-count</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/excel/if</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/excel/sort</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/excel/charts</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/excel/family-budget</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/typing/test</loc><lastmod>2026-10-11</lastmod><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/typing/english</loc><lastmod>2026-10-11</lastmod><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/typing/game</loc><lastmod>2026-10-11</lastmod><priority>0.7</priority></url>
@@ -11175,12 +11146,6 @@
   <url><loc>https://ugabuga.co.il/courses/money/online-money-safety</loc><lastmod>2026-11-08</lastmod><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/courses/canva</loc><lastmod>2026-11-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/courses/canva/getting-started</loc><lastmod>2026-11-08</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/canva/the-editor</loc><lastmod>2026-11-08</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/canva/hebrew-in-canva</loc><lastmod>2026-11-08</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/canva/worksheet</loc><lastmod>2026-11-08</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/canva/invitation-certificate</loc><lastmod>2026-11-08</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/canva/presentation-video</loc><lastmod>2026-11-08</lastmod><priority>0.6</priority></url>
-  <url><loc>https://ugabuga.co.il/courses/canva/share-print-download</loc><lastmod>2026-11-08</lastmod><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/courses/chess</loc><lastmod>2026-11-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/courses/chess/board-and-setup</loc><lastmod>2026-11-08</lastmod><priority>0.6</priority></url>
   <url><loc>https://ugabuga.co.il/courses/chess/rook-and-bishop</loc><lastmod>2026-11-08</lastmod><priority>0.6</priority></url>

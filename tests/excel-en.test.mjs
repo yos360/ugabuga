@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 const E = await import('../src/excel/excelEngine.js')
-const { LESSONS } = await import('../src/excel/excelLessons.js')
+const { LESSONS } = await import('../functions/api/course/_excel.js')
 const { LESSONS_EN } = await import('../src/en/excel/lessonsEn.js')
 const { EXCEL_PAGES } = await import('../src/en/excel/catalog.js')
 

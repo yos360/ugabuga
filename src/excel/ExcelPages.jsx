@@ -6,14 +6,17 @@ import SeoBody, { faqSchema } from '../components/ui/SeoBody'
 import Breadcrumbs from '../components/ui/Breadcrumbs'
 import NotFound from '../pages/NotFound'
 import Sheet from './Sheet'
-import { LESSONS, lessonBySlug } from './excelLessons'
+import { LESSONS, EXCEL_COURSE, lessonBySlug } from './excelLessons'
+import { useAccess, BuyBox } from '../courses/CoursePages'
 import { startState, applySolution, checkTask } from './excelEngine'
 import './excel.css'
 
 const STORE = 'ugabuga-excel'
 const loadDone = () => { try { return JSON.parse(localStorage.getItem(STORE) || '{}').done || {} } catch { return {} } }
 const saveDone = done => { try { localStorage.setItem(STORE, JSON.stringify({ done })) } catch { /* private mode */ } }
-const lessonDone = (done, l) => l.tasks.every((_, i) => done[`${l.slug}:${i}`])
+const lessonDone = (done, l) => Boolean(l.tasks?.length) && l.tasks.every((_, i) => done[`${l.slug}:${i}`])
+// Paid lessons (owner 18.12.2026, 19.90 shekels): titles only here, sheets and tasks arrive from /api/course after payment.
+const fullLesson = (l, access) => !l.paid ? l : access.lessons?.[l.slug] ? { ...l, ...access.lessons[l.slug] } : null
 
 const HUB = { label: 'קורס אקסל', href: '/excel' }
 const crumbs = last => [{ label: 'ראשי', href: '/' }, { label: 'לומדים', href: '/learn' }, ...(last ? [HUB, { label: last }] : [{ label: HUB.label }])]
@@ -44,7 +47,7 @@ function LessonPlayer({ lesson, done, setDone }) {
   const [key, setKey] = useState(0)
   const [showTip, setShowTip] = useState(false)
   const task = lesson.tasks[ti]
-  const idx = LESSONS.indexOf(lesson)
+  const idx = LESSONS.findIndex(l => l.slug === lesson.slug)
   const next = LESSONS[idx + 1]
 
   const open = useCallback((i, from) => {
@@ -98,12 +101,12 @@ function LessonPlayer({ lesson, done, setDone }) {
   )
 }
 
-function LessonList({ done, current }) {
+function LessonList({ done, current, access }) {
   return (
     <div className="xl-lessons">
       {LESSONS.map((l, i) => (
         <Link key={l.slug} to={`/excel/${l.slug}`} className={lessonDone(done, l) ? 'done' : ''} aria-current={l.slug === current ? 'page' : undefined}>
-          <b>{lessonDone(done, l) ? '✅' : l.emoji} {i + 1}. {l.title}</b><br />
+          <b>{lessonDone(done, l) ? '✅' : l.paid && access?.state !== 'open' ? '🔒' : l.emoji} {i + 1}. {l.title}</b><br />
           <span className="text-sm text-[var(--muted-foreground)]">{l.short}</span>
         </Link>
       ))}
@@ -128,19 +131,21 @@ const FAQ = [
 // ── /excel ───────────────────────────────
 export function ExcelCourse() {
   const [done, setDone] = useDone()
+  const access = useAccess(EXCEL_COURSE)
   // picked once on load, so finishing a lesson here doesn't swap it away under the user
   const [firstOpen, setFirstOpen] = useState(LESSONS[0])
-  useEffect(() => { const d = loadDone(); setFirstOpen(LESSONS.find(l => !lessonDone(d, l)) || LESSONS[0]) }, [])
-  const n = LESSONS.indexOf(firstOpen)
+  useEffect(() => { const d = loadDone(); setFirstOpen(LESSONS.map(l => fullLesson(l, access)).filter(Boolean).find(l => !lessonDone(d, l)) || LESSONS[0]) }, [access.state])
+  const n = LESSONS.findIndex(l => l.slug === firstOpen.slug)
   return <Page>
-    <SEO title="קורס אקסל חינם למתחילים — תרגול בגיליון חי בתוך הדף" description="קורס אקסל חינם בעברית, ישר לתרגול: 10 שיעורים עם גיליון חי שבודק כל משימה. נוסחאות, SUM, AVERAGE, IF, גרירה, $, מיון, עיצוב ש״ח וגרפים. בלי להתקין אקסל." path="/excel" structuredData={faqSchema(FAQ)} />
+    <SEO title="קורס אקסל למתחילים — תרגול בגיליון חי בתוך הדף, שיעור ראשון חינם" description="קורס אקסל בעברית, ישר לתרגול: 10 שיעורים עם גיליון חי שבודק כל משימה. נוסחאות, SUM, AVERAGE, IF, גרירה, $, מיון, עיצוב ש״ח וגרפים. בלי להתקין אקסל." path="/excel" structuredData={faqSchema(FAQ)} />
     <Breadcrumbs items={crumbs()} />
-    <h1 className="text-4xl sm:text-5xl text-center mb-2"><span aria-hidden="true">📗 </span>קורס אקסל חינם</h1>
-    <p className="text-center text-lg mb-5">10 שיעורים, אפס הרצאות: עושים את המשימה בגיליון, והאתר בודק מיד.</p>
+    <h1 className="text-4xl sm:text-5xl text-center mb-2"><span aria-hidden="true">📗 </span>קורס אקסל למתחילים</h1>
+    <p className="text-center text-lg mb-5">10 שיעורים, אפס הרצאות: עושים את המשימה בגיליון, והאתר בודק מיד. השיעור הראשון חינם.</p>
     <h2 className="text-2xl font-bold mb-2">שיעור {n + 1}: {firstOpen.title}</h2>
     <LessonPlayer key={firstOpen.slug} lesson={firstOpen} done={done} setDone={setDone} />
+    <div className="mt-6"><BuyBox course={EXCEL_COURSE} access={access} /></div>
     <h2 className="text-2xl font-bold mt-10 mb-3">כל השיעורים</h2>
-    <LessonList done={done} />
+    <LessonList done={done} access={access} />
     <div className="mt-12"><SeoBody
       paragraphs={[
         'הקורס בנוי מהקל לקשה: מקלידים בתאים, מעצבים טבלה, כותבים נוסחה ראשונה, ואז SUM ו-AVERAGE, גרירה ומילוי עם $, MAX, MIN ו-COUNT, IF ו-COUNTIF, מיון, גרפים, ובסוף פרויקט של תקציב משפחתי. כל שיעור לוקח בין 5 ל-10 דקות.',
@@ -155,24 +160,27 @@ export function ExcelCourse() {
 // ── /excel/:slug ───────────────────────────────
 export function ExcelLesson() {
   const { slug } = useParams()
-  const lesson = lessonBySlug(slug)
+  const meta = lessonBySlug(slug)
   const [done, setDone] = useDone()
-  if (!lesson) return <NotFound />
-  const i = LESSONS.indexOf(lesson)
+  const access = useAccess(EXCEL_COURSE)
+  if (!meta) return <NotFound />
+  const lesson = fullLesson(meta, access) || meta, locked = !lesson.tasks
+  const i = LESSONS.indexOf(meta)
   const prev = LESSONS[i - 1], next = LESSONS[i + 1]
   return <Page>
-    <SEO title={`${lesson.title} — שיעור ${i + 1} בקורס אקסל חינם`} description={`${lesson.seo}. תרגול מעשי בגיליון חי בתוך הדף, עם בדיקה מיידית. בחינם ובלי להתקין אקסל.`} path={`/excel/${lesson.slug}`} />
+    <SEO title={`${lesson.title} — שיעור ${i + 1} בקורס אקסל`} description={`${lesson.seo}. תרגול מעשי בגיליון חי בתוך הדף, עם בדיקה מיידית, בלי להתקין אקסל.`} path={`/excel/${lesson.slug}`} noindex={Boolean(meta.paid)} />
     <Breadcrumbs items={crumbs(lesson.title)} />
     <h1 className="text-3xl sm:text-4xl mb-3"><span aria-hidden="true">{lesson.emoji} </span>שיעור {i + 1}: {lesson.title}</h1>
-    <LessonPlayer key={lesson.slug} lesson={lesson} done={done} setDone={setDone} />
+    {locked ? (access.state === 'open' ? <p>טוענים את השיעור…</p> : <><p className="cr-locked">🔒 השיעור הזה חלק מקורס האקסל המלא.</p><BuyBox course={EXCEL_COURSE} access={access} /></>)
+      : <LessonPlayer key={lesson.slug} lesson={lesson} done={done} setDone={setDone} />}
     <div className="flex flex-wrap justify-between gap-2 mt-4">
       {prev ? <Link to={`/excel/${prev.slug}`}>→ שיעור {i}: {prev.title}</Link> : <span />}
       {next && <Link to={`/excel/${next.slug}`}>שיעור {i + 2}: {next.title} ←</Link>}
     </div>
     <h2 className="text-2xl font-bold mt-10 mb-3">כל השיעורים</h2>
-    <LessonList done={done} current={lesson.slug} />
+    <LessonList done={done} current={lesson.slug} access={access} />
     <div className="mt-12"><SeoBody
-      paragraphs={[`${lesson.seo}. ${lesson.tasks.map(t => t.tip).join(' ')}`]}
+      paragraphs={[`${lesson.seo}.${lesson.tasks ? ' ' + lesson.tasks.map(t => t.tip).join(' ') : ''}`]}
       related={[{ label: 'קורס אקסל: כל השיעורים', href: '/excel' }, ...(next ? [{ label: next.title, href: `/excel/${next.slug}` }] : [])]}
     /></div>
   </Page>

@@ -510,7 +510,7 @@ export default function PdfStudio({ t = same, embedded = false }) {
         'שלא כמו רוב האתרים, כאן הקבצים לא עולים לשום שרת: כל העבודה נעשית בתוך הדפדפן במכשיר שלכם. זה חשוב במיוחד לתלושי שכר, חוזים, תעודות ומסמכים רפואיים.',
       ]}
       faq={FAQ}
-      related={[{ label: 'סורק QR ויצירת קוד QR', href: '/tools/qr-code' }, { label: 'ספירת מילים', href: '/tools/word-count' }, { label: 'קורס אקסל חינם', href: '/excel' }, { label: 'כל הכלים', href: '/tools' }]}
+      related={[{ label: 'סורק QR ויצירת קוד QR', href: '/tools/qr-code' }, { label: 'ספירת מילים', href: '/tools/word-count' }, { label: 'קורס אקסל', href: '/excel' }, { label: 'כל הכלים', href: '/tools' }]}
     /></div>}
   </Wrap>
 }

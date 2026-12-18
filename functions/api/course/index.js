@@ -10,6 +10,6 @@ export async function onRequestGet({ request, env }) {
   if (!(await paidOrder(env, c, o))) return no('unpaid', 403)
   const { default: course } = await LOADERS[c]()
   const lessons = {}
-  course.lessons.slice(course.free || 1).forEach(l => { lessons[l.slug] = { body: l.body, practice: l.practice, quiz: l.quiz } })
+  course.lessons.slice(course.free || 1).forEach(l => { lessons[l.slug] = c === 'excel' ? l : { body: l.body, practice: l.practice, quiz: l.quiz } })
   return Response.json({ ok: true, lessons }, { headers: { 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex' } })
 }

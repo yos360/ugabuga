@@ -406,7 +406,7 @@ export default function ResumeBuilder() {
           `יש ${TEMPLATES.length} תבניות: קלאסיות, מודרניות עם פס צבע או עמודה, תבניות עם תמונה, ותבניות לעבודה ראשונה, לסטודנטים ואחרי צבא. מחליפים תבנית וצבע בלחיצה, והתוכן נשאר. אפשר גם להוסיף תיבת טקסט או קו בכל מקום בדף, ולבטל כל שינוי.`,
         ]}
         faq={FAQ}
-        related={[{ label: 'קורס אקסל חינם', href: '/excel' }, { label: 'הקלדה עיוורת', href: '/typing' }, { label: 'מבחן מהירות הקלדה', href: '/typing/test' }]}
+        related={[{ label: 'קורס אקסל', href: '/excel' }, { label: 'הקלדה עיוורת', href: '/typing' }, { label: 'מבחן מהירות הקלדה', href: '/typing/test' }]}
       /></div>
 
       {mounted && createPortal(
