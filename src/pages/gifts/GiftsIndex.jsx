@@ -86,6 +86,7 @@ export default function GiftsIndex() {
             <Link to="/gifts/gananet" className="wobbly-sm border-2 border-[var(--border)] bg-[var(--card)] px-5 py-3 font-bold">🌼 מתנה לגננת</Link>
             <Link to="/gifts/teacher-day" className="wobbly-sm border-2 border-[var(--border)] bg-[var(--card)] px-5 py-3 font-bold">💐 מתנה ליום המחנך</Link>
             <Link to="/gifts/teacher-day-workshop" className="wobbly-sm border-2 border-[var(--border)] bg-[var(--card)] px-5 py-3 font-bold">🌷 סדנה ליום המחנך</Link>
+            <Link to="/gifts/family-day" className="wobbly-sm border-2 border-[var(--border)] bg-[var(--card)] px-5 py-3 font-bold">👨‍👩‍👧 מתנה ליום המשפחה</Link>
             <Link to="/gifts/teacher-end-of-year" className="wobbly-sm border-2 border-[var(--border)] bg-[var(--card)] px-5 py-3 font-bold">🍎 מתנה למורה לסוף השנה</Link>
           </div>
           <SeoBody

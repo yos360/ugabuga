@@ -444,6 +444,7 @@ const SiddurPartyGift = lazy(() => import('./pages/gifts/SiddurPartyGift'))
 const HanukkahKidsGift = lazy(() => import('./pages/gifts/HanukkahKidsGift'))
 const TuBishvatKidsGift = lazy(() => import('./pages/gifts/TuBishvatKidsGift'))
 const TeacherDayGift = lazy(() => import('./pages/gifts/TeacherDayGift'))
+const FamilyDayGift = lazy(() => import('./pages/gifts/FamilyDayGift'))
 const TeacherDayWorkshop = lazy(() => import('./pages/gifts/TeacherDayWorkshop'))
 const KindergartenGraduation = lazy(() => import('./pages/school/SchoolSeason').then(m => ({ default: m.KindergartenGraduation })))
 const SixthGradeGraduation = lazy(() => import('./pages/school/SchoolSeason').then(m => ({ default: m.SixthGradeGraduation })))
@@ -1798,6 +1799,7 @@ export default function App() {
               <Route path="/gifts/hanukkah-kids" element={<HanukkahKidsGift />} />
               <Route path="/gifts/tu-bishvat-kids" element={<TuBishvatKidsGift />} />
               <Route path="/gifts/teacher-day" element={<TeacherDayGift />} />
+              <Route path="/gifts/family-day" element={<FamilyDayGift />} />
               <Route path="/gifts/teacher-day-workshop" element={<TeacherDayWorkshop />} />
               <Route path="/gifts/:age" element={<AgeGiftPage />} />
               <Route path="/recommended" element={<RecommendedHub />} />
