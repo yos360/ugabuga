@@ -1,6 +1,9 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-18', emoji: '📖', title: 'לומדים על ט״ו בשבט', blurb: 'עשרה סיכומים לתלמידים: ראש השנה לאילנות, שבעת המינים, סדר ט״ו בשבט, נטיעות וקק״ל, השקדייה ולמה אוכלים פירות יבשים, עם דפי עבודה ומבחן עם מחוון.', to: '/holidays/tu-bishvat/learn', kind: 'learn' },
+  { date: '2026-12-18', emoji: '⭕', title: 'מפגש ט״ו בשבט בגן', blurb: 'שישה מערכי מעגל של 20 דקות לשבוע של ט״ו בשבט, מזרע לעץ ועד העיגולים בגזע, כל אחד בדף אחד להדפסה.', to: '/holidays/tu-bishvat/circle-time', kind: 'print' },
+  { date: '2026-12-18', emoji: '📚', title: 'סיפורים לט״ו בשבט לגן', blurb: 'ארבעה סיפורים מקוריים להקראה: השקדייה שהתעוררה ראשונה, הגרעין שלמד לחכות, סבא ועץ החרוב והקן בעץ הזית.', to: '/holidays/tu-bishvat/kindergarten-stories', kind: 'learn' },
   { date: '2026-12-17', emoji: '✋', title: 'פעילויות לגן על כעס: עוצרים, נרגעים, חושבים', blurb: 'שבע פעילויות קצרות לגילי 4–6, משחק למפגש וארבעה דפים להדפסה: פוסטר, כרטיסי מצבים, כרטיסי השלמה ודף ציור.', to: '/gan/stop-calm-think', kind: 'learn' },
   { date: '2026-12-17', emoji: '📏', title: 'מאמר אורח: האם נשאר מקום לשחק?', blurb: 'במדור המומחים של עוגה בוגה, צוות Run2Gain מביא ניסוי משפחתי מגיל 6: מודדים חדר, מציירים מפה על דף משבצות ובודקים במספרים איפה יעמדו השחקנים.', to: '/blog/room-to-play-family-measuring-game', kind: 'family' },
   { date: '2026-12-17', emoji: '☔', title: 'חוברות חורף לכיתות ב׳ ו־ג׳', blurb: 'סיפורים, קטעי מידע על הנחליאלי, העגורים והכינרת, שיר על גשם, דפי שפה, חשבון ותפזורת — 16 ו־17 עמודים להדפסה, עם דף תשובות.', to: '/booklets/winter-grade-2', kind: 'print' },

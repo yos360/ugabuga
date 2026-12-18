@@ -16,14 +16,14 @@ const page = { fontFamily: 'Heebo, Arial, sans-serif', justifyContent: 'flex-sta
 const text = { width: '100%', fontSize: 22, lineHeight: 1.75, margin: '0 0 3mm', textAlign: 'right' }
 const box = { width: '100%', flex: 1, minHeight: '55mm', border: '2px dashed #888', borderRadius: 12, marginTop: '3mm' }
 
-function BookletPages({ s }) {
+export function BookletPages({ s, of = 'לחנוכה', path = PATH }) {
   const [a, b] = splitForPrint(s.paragraphs)
-  const foot = <footer>ugabuga.co.il{PATH} · {s.title}</footer>
+  const foot = <footer>ugabuga.co.il{path} · {s.title}</footer>
   return <>
     <article className="buga-a4" style={page}>
       <div style={{ fontSize: 90, lineHeight: 1.1, marginTop: '8mm' }} aria-hidden="true">{s.emoji}</div>
       <h2 style={{ fontSize: 34, margin: '4mm 0' }}>{s.title}</h2>
-      <p style={{ fontSize: 18, margin: '0 0 4mm' }}>סיפור לחנוכה לגן · שם: ______________</p>
+      <p style={{ fontSize: 18, margin: '0 0 4mm' }}>סיפור {of} לגן · שם: ______________</p>
       <div style={{ ...box, display: 'flex', alignItems: 'flex-start', justifyContent: 'center', padding: '4mm' }}><b style={{ fontSize: 22 }}>{s.drawPrompt}</b></div>
       {foot}
     </article>
@@ -36,7 +36,7 @@ function BookletPages({ s }) {
   </>
 }
 
-function StoryCard({ s, onPrint }) {
+export function StoryCard({ s, onPrint }) {
   const full = s.paragraphs.join(' ')
   const btn = 'min-h-[44px] rounded-xl border-2 border-[var(--border)] bg-white px-3 font-bold'
   return <article className="mb-8 rounded-3xl border-2 border-[var(--border)] bg-white p-5 sketch-shadow-sm" aria-labelledby={`s-${s.id}`}>

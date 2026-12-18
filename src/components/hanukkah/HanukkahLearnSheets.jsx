@@ -56,13 +56,14 @@ export function AnswerSheet({ t }) {
   </article>
 }
 
-const ORDER_SHOWN = ORDER_PICK.map(i => HANUKKAH_TEST.order[i])
-export function TestSheets() {
-  const { mc, open } = HANUKKAH_TEST
+// `test` defaults to the Hanukkah test; other holidays pass their own ({ title, grades, mc, order, open }).
+export function TestSheets({ test = HANUKKAH_TEST }) {
+  const { mc, open, title = 'סיפור חנוכה', grades = 'לכיתות ג׳–ו׳' } = test
+  const ORDER_SHOWN = ORDER_PICK.map(i => test.order[i])
   return <>
     <article className="buga-flow" dir="rtl">
-      <H1>📝 מבחן: סיפור חנוכה</H1>
-      <p style={{ textAlign: 'center', margin: '0 0 8px' }}>לכיתות ג׳–ו׳ · 45 דקות · 100 נקודות</p>
+      <H1>📝 מבחן: {title}</H1>
+      <p style={{ textAlign: 'center', margin: '0 0 8px' }}>{grades} · 45 דקות · 100 נקודות</p>
       <NameRow />
       <H2>חלק א׳ — הקיפו את התשובה הנכונה (4 נקודות לכל שאלה, 60 נקודות)</H2>
       {mc.map(([q, opts], i) => <div key={q} style={{ marginBottom: '6px', breakInside: 'avoid' }}>
@@ -77,11 +78,11 @@ export function TestSheets() {
       {open.map(([q], i) => <div key={q}><p style={{ fontWeight: 700 }}>{i + 1}. {q}</p><Lines n={4} /></div>)}
     </article>
     <article className="buga-flow" dir="rtl">
-      <H1>✅ מחוון למבחן: סיפור חנוכה</H1>
+      <H1>✅ מחוון למבחן: {title}</H1>
       <H2>חלק א׳</H2>
       <p>{mc.map(([, opts, right], i) => `${i + 1}. ${LETTERS[right]} (${opts[right]})`).join(' · ')}</p>
       <H2>חלק ב׳ — הסדר הנכון</H2>
-      <ol style={{ paddingRight: '18px' }}>{HANUKKAH_TEST.order.map(e => <li key={e}>{e}</li>)}</ol>
+      <ol style={{ paddingRight: '18px' }}>{test.order.map(e => <li key={e}>{e}</li>)}</ol>
       <H2>חלק ג׳ — תשובות אפשריות</H2>
       <ol style={{ paddingRight: '18px' }}>{open.map(([q, a]) => <li key={q}><b>{q}</b> {a}</li>)}</ol>
     </article>

@@ -12,6 +12,7 @@ export const TUBISHVAT_H = {
   pages: [
     { to: base, label: 'הכול על ט״ו בשבט', emoji: '🌳' },
     { to: base + '/seven-species', label: 'שבעת המינים', emoji: '🍇' },
+    { to: base + '/learn', label: 'לומדים על ט״ו בשבט', emoji: '📖' },
     { to: base + '/quiz', label: 'חידון', emoji: '❓' },
     { to: base + '/coloring', label: 'דפי צביעה', emoji: '🖍️' },
     { to: base + '/worksheets', label: 'דפי עבודה', emoji: '✏️' },
@@ -19,6 +20,8 @@ export const TUBISHVAT_H = {
     { to: base + '/word-search', label: 'תפזורת ט״ו בשבט', emoji: '🔎' },
     { to: base + '/escape-room', label: 'חדר בריחה', emoji: '🔐' },
     { to: base + '/what-to-do', label: 'פעילויות', emoji: '💡' },
+    { to: base + '/circle-time', label: 'מפגש בגן', emoji: '⭕' },
+    { to: base + '/kindergarten-stories', label: 'סיפורים לגן', emoji: '📚' },
     { to: base + '/crafts', label: 'יצירה', emoji: '✂️' },
     { to: base + '/match-game', label: 'מצא את הזהה', emoji: '🃏' },
     { to: base + '/seder', label: 'סדר ט״ו בשבט', emoji: '🍷' },

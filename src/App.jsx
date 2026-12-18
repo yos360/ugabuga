@@ -257,6 +257,9 @@ const HanukkahMatchGame = lazy(() => import('./pages/holidays/HanukkahMatchGame'
 const TuBishvatMath = lazy(() => import('./pages/holidays/TuBishvatMath'))
 const TuBishvatEscapeRoom = lazy(() => import('./pages/holidays/TuBishvatEscapeRoom'))
 const TuBishvatMatchGame = lazy(() => import('./pages/holidays/TuBishvatMatchGame'))
+const TuBishvatLearn = lazy(() => import('./pages/holidays/TuBishvatLearn'))
+const TuBishvatCircleTime = lazy(() => import('./pages/holidays/TuBishvatCircleTime'))
+const TuBishvatKindergartenStories = lazy(() => import('./pages/holidays/TuBishvatKindergartenStories'))
 const HanukkahCircleTime = lazy(() => import('./pages/holidays/HanukkahCircleTime'))
 const WinterCircleTime = lazy(() => import('./pages/gan/WinterCircleTime'))
 const WinterSongsToddlers = lazy(() => import('./pages/gan/WinterSongsToddlers'))
@@ -1633,6 +1636,10 @@ export default function App() {
               <Route path="/holidays/tu-bishvat/match-game" element={<TuBishvatMatchGame />} />
               <Route path="/holidays/tu-bishvat/math" element={<TuBishvatMath />} />
               <Route path="/holidays/tu-bishvat/escape-room" element={<TuBishvatEscapeRoom />} />
+              <Route path="/holidays/tu-bishvat/learn" element={<TuBishvatLearn />} />
+              <Route path="/holidays/tu-bishvat/learn/:topic" element={<TuBishvatLearn />} />
+              <Route path="/holidays/tu-bishvat/circle-time" element={<TuBishvatCircleTime />} />
+              <Route path="/holidays/tu-bishvat/kindergarten-stories" element={<TuBishvatKindergartenStories />} />
               <Route path="/holidays/tu-bishvat/word-search" element={<HolidayRoute key="tu-bishvat-word-search" slug="tu-bishvat" kind="word-search" />} />
               <Route path="/holidays/tu-bishvat/crafts" element={<HolidayRoute key="tu-bishvat-crafts" slug="tu-bishvat" kind="crafts" />} />
               <Route path="/tu-bishvat" element={<Navigate to="/holidays/tu-bishvat" replace />} />

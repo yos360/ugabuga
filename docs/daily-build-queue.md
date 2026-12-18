@@ -288,9 +288,9 @@
    — סטטוס: פורסם (17.12.2026, https://ugabuga.co.il/holidays/tu-bishvat/escape-room)
 70. **ט״ו בשבט: לומדים על החג (אנציקלופדיה קטנה).** בתבנית של /holidays/hanukkah/learn: 8–10 נושאים קצרים (ראש השנה לאילנות, סדר ט״ו בשבט וצפת, שבעת המינים, נטיעות וקק״ל, השקדייה, עצים בארץ, מתכונים מפירות יבשים) ומבחן קצר בסוף.
    למה: דפי ה"לומדים" של חנוכה מביאים כניסות מגוגל לשאלות כמו "מה עושים בט״ו בשבט" ו"למה אוכלים פירות יבשים".
-   — סטטוס: בבנייה — משימת החגים
+   — סטטוס: פורסם (18.12.2026, https://ugabuga.co.il/holidays/tu-bishvat/learn — 10 סיכומים, דפי עבודה ומבחן: /holidays/tu-bishvat/learn/test)
 71. **ט״ו בשבט: מפגש בגן וסיפורים לגן.** בתבנית של /holidays/hanukkah/circle-time ו־/holidays/hanukkah/kindergarten-stories: מערכי מפגש לשבוע ט״ו בשבט וסיפורים קצרים מקוריים.
-   — סטטוס: בבנייה — משימת החגים
+   — סטטוס: פורסם (18.12.2026, https://ugabuga.co.il/holidays/tu-bishvat/circle-time · https://ugabuga.co.il/holidays/tu-bishvat/kindergarten-stories)
 72. **פורים: תפזורת, חשבון ומשחק התאמה.** כמו בפריט 68 ובתבנית של /holidays/tu-bishvat/match-game, לפורים. לקשר מ־/holidays/purim.
    למה: פורים ב־23.3.2027, ו"תחפושות"/"פורים" מתחילים לעלות בתחילת ינואר — צריך להיות מדורגים עד פברואר.
    — סטטוס: ממתין
