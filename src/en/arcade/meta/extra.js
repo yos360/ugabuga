@@ -6,7 +6,7 @@ export const EXTRA = {
     name: "Word Wheel Crossword",
     tagline: "Join letters and fill the crossing words",
     title: "Word Wheel Crossword – 30 free English word puzzles",
-    description: "How do you solve a word wheel crossword? Connect letters to make words, then use shared letters to fill the grid. Try 30 original puzzles with free hints and saved progress.",
+    description: "Connect letters to make words and fill the crossword grid. Play 30 original English puzzles with free hints and saved progress.",
     ages: "7+",
     how: ["Swipe, tap or type. Each correct word fills itself in. If a word can grow into another answer, pause briefly to keep it or continue spelling.","Use each button once per word. Every answer fits the crossword.","For example, S, T, A and R can make STAR and ART. A shared letter gives you a clue to the crossing word."],
     tips: ["Try the longest word first. Look for short words that use a letter you just uncovered.","Shuffle the wheel for a fresh view, or use a hint to reveal a letter."],

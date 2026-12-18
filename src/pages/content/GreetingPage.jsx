@@ -24,6 +24,16 @@ function Card({ text }) {
   )
 }
 
+function GreetingNextSteps({ slug }) {
+  const personalize = slug ? '/greeting?fromGreeting=' + encodeURIComponent(slug) : '/greeting'
+  return (
+    <section aria-label="התאמה אישית וסרטון ברכה" className="mx-auto mb-6 flex max-w-xl flex-col gap-2 sm:flex-row">
+      <Link to={personalize} className="wobbly-sm inline-flex min-h-[48px] flex-1 items-center justify-center border-2 border-[var(--border)] bg-[var(--postit)] px-3 text-center font-bold">✍️ התאימו את הברכה</Link>
+      <Link to="/tools/photo-video" className="wobbly-sm inline-flex min-h-[48px] flex-1 items-center justify-center border-2 border-[var(--border)] bg-[var(--card)] px-3 text-center font-bold">🎬 הכינו סרטון ברכה מתמונות</Link>
+    </section>
+  )
+}
+
 const HUB_FAQ = [
   { q: 'איך כותבים ברכה ליום הולדת שמרגישה אישית?', a: 'בוחרים ברכה שמתאימה לקשר (אמא, חברה, עמית לעבודה) ומוסיפים לה פרט אחד שרק אתם יודעים: זיכרון משותף, תכונה שאתם אוהבים או משהו שהחוגג עבר השנה. משפט אחד כזה הופך ברכה מוכנה לברכה שלכם.' },
   { q: 'אפשר להעתיק את הברכות ולשלוח בוואטסאפ?', a: 'כן. בכל ברכה יש כפתור העתקה וכפתור שליחה בוואטסאפ. כל הברכות באתר נכתבו במיוחד בשבילו, וחופשי להשתמש בהן ולשנות אותן.' },
@@ -49,7 +59,8 @@ export function GreetingsHub() {
       <SEO title="ברכה ליום הולדת — ברכות מקוריות לכל גיל ולכל אחד" description={`ברכה ליום הולדת לכל אחד: ${GREETING_PAGES.length} עמודים של ברכות מקוריות לאמא, לאבא, לחברה, לבר ובת מצווה ולכל גיל — מעתיקים ושולחים בוואטסאפ, בחינם.`} path="/birthday-greetings" structuredData={faqSchema(HUB_FAQ)} />
       <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'ברכות ליום הולדת' }]} />
       <h1 className="text-4xl md:text-5xl text-center font-hand font-bold mb-2">💌 ברכה ליום הולדת — ברכות מקוריות</h1>
-      <p className="mx-auto max-w-2xl text-center text-lg text-[var(--muted-foreground)] mb-8">מחפשים ברכה ליום הולדת? כאן יש ברכות מקוריות לכל גיל ולכל אחד — לאמא ולסבתא, לחבר ולחברה, לגננת ולבר או בת מצווה. בוחרים, מעתיקים ושולחים. רוצים ברכה עם השם של החוגג? נסו את <Link to="/greeting" className="underline font-bold">מחולל הברכות האישי</Link>.</p>
+      <p className="mx-auto max-w-2xl text-center text-lg text-[var(--muted-foreground)] mb-8">מחפשים ברכה ליום הולדת? כאן יש ברכות מקוריות לכל גיל ולכל אחד — לאמא ולסבתא, לחבר ולחברה, לגננת ולבר או בת מצווה. בוחרים, מעתיקים ושולחים.</p>
+      <GreetingNextSteps />
       {HUB_SECTIONS.map(([key, heading]) => (
         <section key={key} className="mb-8">
           <h2 className="text-2xl font-bold mb-3 text-center">{heading}</h2>
@@ -97,6 +108,7 @@ export default function GreetingPage() {
         <h1 className="text-4xl md:text-5xl font-hand font-bold mb-2">{p.title}</h1>
         <p className="text-lg">{p.intro}</p>
       </header>
+      {p.title.includes('יום הולדת') && slug !== 'belated' && <GreetingNextSteps slug={slug} />}
       {p.split && <h2 className="text-2xl font-bold mb-3">ברכות לו</h2>}
       <div className="space-y-4">{his.map(t => <Card key={t} text={t} />)}</div>
       {p.split && <><h2 className="text-2xl font-bold mt-8 mb-3">ברכות לה</h2><div className="space-y-4">{hers.map(t => <Card key={t} text={t} />)}</div></>}

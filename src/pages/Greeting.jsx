@@ -1,8 +1,9 @@
 import { useState, useCallback } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import SEO from '../components/ui/SEO'
 import Breadcrumbs from '../components/ui/Breadcrumbs'
 import SeoBody, { faqSchema } from '../components/ui/SeoBody'
+import { greetingPreset } from '../utils/greetingPreset'
 
 const FAQ = [
   { q: 'האם הברכה נשמרת או נשלחת למישהו?', a: 'לא. הברכה נוצרת בדפדפן שלכם בלבד. אתם מעתיקים אותה או שולחים בוואטסאפ בעצמכם, ושום דבר לא נשמר אצלנו.' },
@@ -73,14 +74,16 @@ function genderize(text, gender) {
 }
 
 export default function Greeting() {
+  const [searchParams] = useSearchParams()
+  const preset = greetingPreset(searchParams.get('fromGreeting'))
   const [name, setName] = useState('')
-  const [age, setAge] = useState('')
+  const [age, setAge] = useState(preset.age)
   const [from, setFrom] = useState('')
-  const [style, setStyle] = useState('happy')
+  const [style, setStyle] = useState(preset.style)
   const [length, setLength] = useState('short')
   const [personal, setPersonal] = useState('')
   const [result, setResult] = useState(null)
-  const [gender, setGender] = useState('both')
+  const [gender, setGender] = useState(preset.gender)
 
   const generate = useCallback(() => {
     const pool = templates[style]?.[length] || templates.happy.short
@@ -133,7 +136,7 @@ export default function Greeting() {
             <label className="font-bold block mb-2">סגנון</label>
             <div className="flex flex-wrap gap-2">
               {[['happy','🎉 שמח'],['funny','😂 מצחיק'],['warm','❤️ חם'],['rhyme','🎤 חרוזים']].map(([k,l]) => (
-                <button key={k} onClick={() => setStyle(k)} className={`wobbly-sm border-2 border-[var(--border)] px-4 py-2 font-bold cursor-pointer ${style === k ? 'bg-[var(--accent)] text-white' : 'bg-[var(--card)]'}`}>{l}</button>
+                <button key={k} type="button" aria-pressed={style === k} onClick={() => setStyle(k)} className={`wobbly-sm border-2 border-[var(--border)] px-4 py-2 font-bold cursor-pointer ${style === k ? 'bg-[var(--accent)] text-white' : 'bg-[var(--card)]'}`}>{l}</button>
               ))}
             </div>
           </div>
