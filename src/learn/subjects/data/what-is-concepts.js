@@ -7,8 +7,8 @@
 // medical, legal or financial advice. Facts and numbers checked against two sources; changing figures are not given.
 const q = (question, right, wrong, exp) => ({ q: question, options: [right, ...wrong], exp })
 const M = (to, label) => ({ to, label })
-const C = ({ slug, term, seoTitle, seoDesc, short, body, ex, remember, quiz, lesson, related, more = [] }) => ({
-  slug, term, title: `מה זה ${term}?`, short, body, examples: ex, remember, quiz, lesson, related, more,
+const C = ({ slug, term, seoTitle, seoDesc, short, body, ex, remember, quiz, lesson, related, more = [], faq }) => ({
+  slug, term, title: `מה זה ${term}?`, short, body, examples: ex, remember, quiz, lesson, related, more, faq,
   seoTitle: seoTitle || `מה זה ${term}? פירוש פשוט, דוגמאות ומקור המילה`,
   seoDesc
 })
@@ -456,6 +456,14 @@ export const CONCEPTS = [
   // ===== kids-slang =====
   C({ slug: 'crush', term: 'קראש', lesson: 'kids-slang', related: ['cringe', 'vibe', 'slang'],
     seoDesc: 'מה זה קראש? מילת סלנג לילד או ילדה שמוצאים חן בעינינו, לפעמים בסוד — מאיפה המילה באה, איך משתמשים בה ואיך הורים יכולים לדבר על זה. הסבר עם חידון.',
+    // Weekly boost 2026-12-19: "מה זה קראש" 85 + "קראש" 33 + variants ~70 impressions / 28 days, 0 clicks.
+    seoTitle: 'מה זה קראש? פירוש המילה ו״יש לי קראש על…״ — הסבר לילדים ולהורים',
+    faq: [
+      { q: 'מה זה ״יש לי קראש על מישהו״?', a: 'זה אומר שמישהו מאוד מוצא חן בעיניך ואת או אתה קצת מאוהבים בו, גם אם לא סיפרתם לו. אומרים ״יש לי קראש על הילד החדש״ או ״הקראש שלי״.' },
+      { q: 'איך אומרים קראש בעברית?', a: 'אין מילה עברית אחת בדיוק. קרוב לזה ״התאהבות״ או ״להיות מאוהב״, ובסלנג הישראלי גם ״להיות דלוק על מישהו״. קראש בדרך כלל קליל יותר מאהבה, ולפעמים הוא בסוד.' },
+      { q: 'מה ההבדל בין קראש לאהבה?', a: 'קראש הוא רגש של התרגשות ומשיכה, לפעמים כלפי מישהו שבקושי מכירים, כמו זמר או ילד מכיתה אחרת. אהבה נבנית לאט, מתוך היכרות, אכפתיות ואמון. הרבה פעמים קראש עובר מעצמו אחרי זמן מה.' },
+      { q: 'מה עושים כשיש קראש?', a: 'לא חייבים לעשות כלום, ולא חייבים לספר. אפשר לספר לחבר קרוב או להורה, להתנהג בנחמדות כרגיל, ולזכור שלכל אחד מותר להרגיש מה שהוא מרגיש, וגם לשני מותר לא להרגיש אותו דבר.' }
+    ],
     short: 'קראש הוא מישהו שמאוד מוצא חן בעינינו, ושאנחנו קצת מאוהבים בו — לפעמים בסוד. ״יש לי קראש על…״ פירושו ״הוא (או היא) מוצא חן בעיניי״.',
     body: [
       'המילה באה מהאנגלית crush, שפירושה המקורי ״למעוך״ או ״לרסק״ — אולי כי התאהבות פתאומית מרגישה כאילו היא ״מועכת״ את הלב. בסלנג של ילדים ובני נוער בישראל אומרים ״הקראש שלי״ או ״יש לי קראש״. קראש יכול להיות גם על זמר, שחקן או דמות מסדרה.',
