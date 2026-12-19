@@ -337,3 +337,4 @@ Note 2026-12-17 (local 08:00 run): the supplier-recruitment reel was skipped aga
 
 | 2026-12-19 | "30 ילדים בגן, עד 15 ₪ לכל ילד — כמה כסף צריך ועד ההורים לאסוף?" — מתנה ליום המשפחה לגן ולכיתה (hook = real calculator defaults 30 children / 15 NIS / 30 families, total never shown, masked ❓; 10 gift ideas in 2 groups, calculator, "every kind of family" note, 8 printable family coupons per A4, /gifts/family-day) | ✗ | ✗ | ✗ | ✗ | /gifts/family-day |
 Note 2026-12-19: cloud run, no browser — upload at 08:00 from the owner's Chrome. Files in uploads/2026-12-19/ (reel-upload.mp4, cover.jpg = second 3.9, captions.md); source in examples/family-day-gifts/ (no extra images). Facts from src/pages/gifts/FamilyDayGift.jsx (main 773047e). Audio -14.0 LUFS; verify in sync.
+Note 2026-12-19 (local 08:00 run): the supplier-recruitment reel was skipped again (no founding prices on the live site, see SUPPLIER-TOPICS.md). The family-day-gifts reel above was NOT uploaded.
