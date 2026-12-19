@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'Vl1FpyljUlo', kind: 'tutorial', title: 'חדר בריחה לט״ו בשבט לכיתה ולגן — מדריך קצר', paths: ['/holidays/tu-bishvat/escape-room'], category: 'holidays', date: '2026-12-19',
+    desc: 'מדריך קצר לחדר הבריחה של ט״ו בשבט: בוחרים רמה (גן חובה או כיתות ג׳–ו׳), מפעילים מצב מקרן לכל הכיתה, פותרים תחנות עם רמזים ופותחים את המנעול. בלי מקרן מדפיסים תחנות, דף תשובות ומנעול מנייר. חינם ובלי הרשמה.' },
   { id: 'Fyns_pHfFo4', kind: 'tutorial', title: 'מבחן תאוריה לרכב פרטי: תרגול חינם עם שאלות ותמרורים', paths: ['/teoria'], category: 'travel', date: '2026-12-18',
     desc: 'מדריך קצר לתרגול התאוריה: בוחרים דרגת רישיון, עוברים תחנות לפי נושא עם הסבר אחרי כל תשובה, עושים מבחן כמו אמיתי של 30 שאלות ב־40 דקות, מתרגלים תמרורים וחוזרים על הטעויות. חינם ובלי הרשמה.' },
   { id: 'aNuAW33fQtA', kind: 'tutorial', title: 'לוח כיתה למקרן: טיימר, בוחר שמות ומד עוצמת קול', paths: ['/classroom/board'], category: 'classroom', date: '2026-12-17',
@@ -206,6 +208,7 @@ export const VIDEOS = [
 
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
+  '/holidays/tu-bishvat/escape-room': 'חדר בריחה לט״ו בשבט',
   '/teoria': 'תרגול התאוריה',
   '/tools/sign-up': 'רשימת הרשמה',
   '/classroom/board': 'לוח הכיתה',
