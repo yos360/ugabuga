@@ -65,3 +65,6 @@ Titles are written by the builder; never put request texts, emails, names or ids
 - מירוצי תנועה — חידות מונפשות: מי יגיע ראשון? מהירות, זמן ומרחק | https://ugabuga.co.il/iq-test/motion
 - מבחן אישיות בעברית — חמשת הגורמים הגדולים, 50 משפטים, התוצאה בחינם | https://ugabuga.co.il/personality-test
 - חוברת עבודה לספר שמות פרקים א׳–ד׳ — 18 עמודים לכיתות ג׳–ה׳: שפרה ופועה, התיבה ביאור, הסנה הבוער ושלושת האותות | https://ugabuga.co.il/booklets/shemot-chapters-1-4
+
+## 2026-12-19
+- 4 דפי צביעה חדשים של מכוניות: מכונית משפחתית, מונית, מכונית פתוחה בדרך לים ושטיפת מכונית | https://ugabuga.co.il/printables/coloring/vehicles

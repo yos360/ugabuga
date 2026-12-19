@@ -110,6 +110,10 @@ export const EN_DRAWING_NAMES = {
     'Boy meeting a police officer and police car',
     'The garbage truck arrives on the street in the morning',
     'Kid in a hard hat with a smiling digger loading sand',
+    'Family car with suitcases on the roof',
+    'Taxi at a crosswalk and traffic light',
+    'Convertible on the way to the beach',
+    'Car wash with soap bubbles',
   ],
   'ice-cream': [
     'Three-scoop ice cream cone', 'Three ice cream cones', 'Ice cream sundae with a cherry', 'Ice pop and a cup of ice cream', 'Ice cream truck',
