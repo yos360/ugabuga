@@ -22,7 +22,7 @@ export const GAN_YEAR = [
     links: [['ט״ו בשבט לילדים', '/holidays/tu-bishvat'], ['שבעת המינים', '/holidays/tu-bishvat/seven-species'], ['דפי צביעה לט״ו בשבט', '/holidays/tu-bishvat/coloring']] },
   { month: 'Adar', name: 'אדר', emoji: '🎭', themes: ['פורים — מגילת אסתר', 'תחפושות ומשלוחי מנות', 'שמחה וחברות'],
     idea: 'משלוח מנות לגן השכן — מכינים יחד ומחלקים.',
-    links: [['פורים לילדים', '/holidays/purim'], ['רעיונות לתחפושות', '/holidays/purim/costumes'], ['משלוח מנות', '/holidays/purim/mishloach-manot'], ['מסכות לפורים', '/printables/purim-masks']] },
+    links: [['פורים לילדים', '/holidays/purim'], ['מפגש פורים בגן', '/holidays/purim/circle-time'], ['סיפורים לפורים לגן', '/holidays/purim/kindergarten-stories'], ['רעיונות לתחפושות', '/holidays/purim/costumes'], ['משלוח מנות', '/holidays/purim/mishloach-manot'], ['מסכות לפורים', '/printables/purim-masks']] },
   { month: 'Nisan', name: 'ניסן', emoji: '🦋', themes: ['פסח — יציאת מצרים והסדר', 'אביב: פרחים, פרפרים וחרקים', 'ניקיון והתחדשות'],
     idea: 'מחפשים סימני אביב בחצר: פרח, דבורה, פרפר — ומסמנים ברשימה.',
     links: [['פסח לילדים', '/holidays/pesach'], ['ליל הסדר עם ילדים', '/holidays/pesach/seder'], ['דבורים והאבקה', '/learn/science/bees-pollination'], ['דף צביעה: פרפר', '/printables/coloring/butterfly']] },

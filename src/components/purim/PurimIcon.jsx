@@ -5,7 +5,7 @@ const S = { stroke: K, strokeWidth: 2.5, strokeLinejoin: 'round', strokeLinecap:
 
 export const PURIM_ICON_IDS = ['hamantash', 'mask', 'raashan', 'crown', 'gift', 'scroll']
 
-function Body({ id }) {
+export function Body({ id }) {
   if (id === 'hamantash') return <g>
     <path d="M50 10 C 56 10 92 76 88 82 C 84 88 16 88 12 82 C 8 76 44 10 50 10 Z" fill="#e3a857" {...S} />
     <path d="M50 34 L70 70 L30 70 Z" fill="#5b2a6e" {...S} strokeWidth={2} />

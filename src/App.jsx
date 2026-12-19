@@ -263,6 +263,9 @@ const TuBishvatEscapeRoom = lazy(() => import('./pages/holidays/TuBishvatEscapeR
 const TuBishvatMatchGame = lazy(() => import('./pages/holidays/TuBishvatMatchGame'))
 const TuBishvatLearn = lazy(() => import('./pages/holidays/TuBishvatLearn'))
 const TuBishvatCircleTime = lazy(() => import('./pages/holidays/TuBishvatCircleTime'))
+const PurimCircleTime = lazy(() => import('./pages/holidays/PurimCircleTime'))
+const PurimKindergartenStories = lazy(() => import('./pages/holidays/PurimKindergartenStories'))
+const PurimGreetings = lazy(() => import('./pages/holidays/PurimGreetings'))
 const TuBishvatKindergartenStories = lazy(() => import('./pages/holidays/TuBishvatKindergartenStories'))
 const HanukkahCircleTime = lazy(() => import('./pages/holidays/HanukkahCircleTime'))
 const WinterCircleTime = lazy(() => import('./pages/gan/WinterCircleTime'))
@@ -1655,6 +1658,9 @@ export default function App() {
               <Route path="/holidays/purim/escape-room" element={<PurimEscapeRoom />} />
               <Route path="/holidays/purim/learn" element={<PurimLearn />} />
               <Route path="/holidays/purim/learn/:topic" element={<PurimLearn />} />
+              <Route path="/holidays/purim/circle-time" element={<PurimCircleTime />} />
+              <Route path="/holidays/purim/kindergarten-stories" element={<PurimKindergartenStories />} />
+              <Route path="/holidays/purim/greetings" element={<PurimGreetings />} />
               <Route path="/holidays/purim/word-search" element={<HolidayRoute key="purim-word-search" slug="purim" kind="word-search" />} />
               <Route path="/holidays/purim/costumes/babies" element={<PurimCostumesAudience audience="babies" />} />
               <Route path="/holidays/purim/costumes/adults" element={<PurimCostumesAudience audience="adults" />} />

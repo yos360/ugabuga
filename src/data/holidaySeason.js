@@ -31,7 +31,7 @@ export const SEASONS = [
       ['mishloach', 'משלוח מנות', 'רעיונות ופתקים להדפסה', '/holidays/purim/mishloach-manot'],
     ],
     grades: [['גן', '/booklets/purim-gan'], ['א׳', '/booklets/purim-grade-1'], ['ב׳', '/booklets/purim-grade-2'], ['ג׳', '/booklets/purim-grade-3'], ['ד׳', '/booklets/purim-grade-4'], ['ה׳–ו׳', '/booklets/purim-grade-5-6']],
-    more: [['📖', 'לומדים על פורים', '/holidays/purim/learn'], ['🧮', 'חשבון של פורים', '/holidays/purim/math'], ['🔎', 'תפזורת פורים', '/holidays/purim/word-search'], ['🔐', 'חדר בריחה', '/holidays/purim/escape-room'], ['🃏', 'משחק התאמה', '/holidays/purim/match-game'], ['🎲', 'הגרלת משלוח מנות', '/holidays/purim/mishloach-manot-draw'], ['❓', 'חידון פורים', '/holidays/purim/quiz'], ['🗓️', 'מה עושים בפורים', '/holidays/purim/what-to-do'], ['👶', 'תחפושות לתינוקות', '/holidays/purim/costumes/babies']],
+    more: [['📖', 'לומדים על פורים', '/holidays/purim/learn'], ['⭕', 'מפגש פורים בגן', '/holidays/purim/circle-time'], ['📚', 'סיפורים לגן', '/holidays/purim/kindergarten-stories'], ['💌', 'ברכות ופתקים', '/holidays/purim/greetings'], ['🧮', 'חשבון של פורים', '/holidays/purim/math'], ['🔎', 'תפזורת פורים', '/holidays/purim/word-search'], ['🔐', 'חדר בריחה', '/holidays/purim/escape-room'], ['🃏', 'משחק התאמה', '/holidays/purim/match-game'], ['🎲', 'הגרלת משלוח מנות', '/holidays/purim/mishloach-manot-draw'], ['❓', 'חידון פורים', '/holidays/purim/quiz'], ['🗓️', 'מה עושים בפורים', '/holidays/purim/what-to-do'], ['👶', 'תחפושות לתינוקות', '/holidays/purim/costumes/babies']],
     coloring: { path: '/holidays/purim/coloring', title: 'דפי צביעה לפורים', desc: 'מסכות, רעשנים ותחפושות להדפסה' },
     school: { path: '/holidays/purim/worksheets', title: 'דפי עבודה לפורים', desc: 'חשבון, מילים ותפזורת לגן ולבית הספר' },
   },
