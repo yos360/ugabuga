@@ -255,6 +255,10 @@ const Flashcards = lazy(() => import('./learn/LearnDrills').then(m => ({ default
 const HanukkahKindergartenStories = lazy(() => import('./pages/holidays/HanukkahKindergartenStories'))
 const HanukkahMatchGame = lazy(() => import('./pages/holidays/HanukkahMatchGame'))
 const TuBishvatMath = lazy(() => import('./pages/holidays/TuBishvatMath'))
+const PurimMath = lazy(() => import('./pages/holidays/PurimMath'))
+const PurimMatchGame = lazy(() => import('./pages/holidays/PurimMatchGame'))
+const PurimEscapeRoom = lazy(() => import('./pages/holidays/PurimEscapeRoom'))
+const PurimLearn = lazy(() => import('./pages/holidays/PurimLearn'))
 const TuBishvatEscapeRoom = lazy(() => import('./pages/holidays/TuBishvatEscapeRoom'))
 const TuBishvatMatchGame = lazy(() => import('./pages/holidays/TuBishvatMatchGame'))
 const TuBishvatLearn = lazy(() => import('./pages/holidays/TuBishvatLearn'))
@@ -1646,6 +1650,12 @@ export default function App() {
               <Route path="/tu-bishvat" element={<Navigate to="/holidays/tu-bishvat" replace />} />
               <Route path="/holidays/sigd/special-ed-grade-3" element={<SigdSpecialEd />} />
               <Route path="/holidays/purim/costumes" element={<PurimCostumes />} />
+              <Route path="/holidays/purim/math" element={<PurimMath />} />
+              <Route path="/holidays/purim/match-game" element={<PurimMatchGame />} />
+              <Route path="/holidays/purim/escape-room" element={<PurimEscapeRoom />} />
+              <Route path="/holidays/purim/learn" element={<PurimLearn />} />
+              <Route path="/holidays/purim/learn/:topic" element={<PurimLearn />} />
+              <Route path="/holidays/purim/word-search" element={<HolidayRoute key="purim-word-search" slug="purim" kind="word-search" />} />
               <Route path="/holidays/purim/costumes/babies" element={<PurimCostumesAudience audience="babies" />} />
               <Route path="/holidays/purim/costumes/adults" element={<PurimCostumesAudience audience="adults" />} />
               <Route path="/holidays/purim/costumes/women" element={<PurimCostumesAudience audience="women" />} />

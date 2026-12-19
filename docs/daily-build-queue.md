@@ -293,9 +293,9 @@
    — סטטוס: פורסם (18.12.2026, https://ugabuga.co.il/holidays/tu-bishvat/circle-time · https://ugabuga.co.il/holidays/tu-bishvat/kindergarten-stories)
 72. **פורים: תפזורת, חשבון ומשחק התאמה.** כמו בפריט 68 ובתבנית של /holidays/tu-bishvat/match-game, לפורים. לקשר מ־/holidays/purim.
    למה: פורים ב־23.3.2027, ו"תחפושות"/"פורים" מתחילים לעלות בתחילת ינואר — צריך להיות מדורגים עד פברואר.
-   — סטטוס: בבנייה — משימת החגים (19.12.2026)
+   — סטטוס: פורסם (19.12.2026, https://ugabuga.co.il/holidays/purim/word-search · https://ugabuga.co.il/holidays/purim/math · https://ugabuga.co.il/holidays/purim/match-game)
 73. **פורים: חדר בריחה ומגילת אסתר לילדים.** חדר בריחה בתבנית של חנוכה, ודף לומדים על הסיפור (מגילת אסתר בגובה העיניים, מנהגים, רעשן, משלוח מנות, מתנות לאביונים) עם מבחן קצר.
-   — סטטוס: בבנייה — משימת החגים (19.12.2026)
+   — סטטוס: פורסם (19.12.2026, https://ugabuga.co.il/holidays/purim/escape-room · https://ugabuga.co.il/holidays/purim/learn — 10 סיכומים, דפי עבודה ומבחן: /holidays/purim/learn/test)
 74. **פורים: מפגש בגן, סיפורים וברכות לפורים.** בתבנית של חנוכה, כולל פתקי משלוח מנות וברכות להדפסה.
    — סטטוס: ממתין
 75. **פסח: חוברת לכל כיתה (גן עד חטיבת ביניים).** אין עדיין חוברות פסח באתר: לבנות כמו /booklets/purim-grade-*: גן, א׳, ב׳, ג׳, ד׳, ה׳–ו׳, חט״ב, עם דף תשובות. להוסיף אותן ל־grades של פסח ב־data/holidaySeason.js.

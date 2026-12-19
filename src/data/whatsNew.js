@@ -1,6 +1,11 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-19', emoji: '🔐', title: 'חדר בריחה לפורים', blurb: 'חמש תחנות לפי סיפור המגילה, לגן חובה ולכיתות ג׳–ו׳. על המקרן או להדפסה עם מנעול קוד מנייר ודף תשובות.', to: '/holidays/purim/escape-room', kind: 'play' },
+  { date: '2026-12-19', emoji: '📖', title: 'לומדים על פורים', blurb: 'מגילת אסתר בגובה העיניים ועוד 9 סיכומים: הדמויות, ונהפוך הוא, הרעשן, משלוח מנות, מתנות לאביונים, תחפושות, אוזני המן ושושן פורים, עם דפי עבודה ומבחן עם מחוון.', to: '/holidays/purim/learn', kind: 'learn' },
+  { date: '2026-12-19', emoji: '🧮', title: 'חשבון של פורים מגן עד כיתה ו׳', blurb: 'שש בעיות לכל שכבה עם אוזני המן, משלוחי מנות ותחפושות, דף תשובות להדפסה ומשחק המגש.', to: '/holidays/purim/math', kind: 'print' },
+  { date: '2026-12-19', emoji: '🔎', title: 'תפזורת פורים', blurb: '3 רמות עם דף פתרון, מכיתה א׳ ועד ו׳.', to: '/holidays/purim/word-search', kind: 'print' },
+  { date: '2026-12-19', emoji: '🃏', title: 'מצא את הזהה לפורים', blurb: 'משחק קלפים שבו בכל שני קלפים יש תמונה אחת משותפת: מסכה, רעשן, אוזן המן וכתר. על המסך ולהדפסה.', to: '/holidays/purim/match-game', kind: 'play' },
   { date: '2026-12-18', emoji: '📖', title: 'לומדים על ט״ו בשבט', blurb: 'עשרה סיכומים לתלמידים: ראש השנה לאילנות, שבעת המינים, סדר ט״ו בשבט, נטיעות וקק״ל, השקדייה ולמה אוכלים פירות יבשים, עם דפי עבודה ומבחן עם מחוון.', to: '/holidays/tu-bishvat/learn', kind: 'learn' },
   { date: '2026-12-18', emoji: '⭕', title: 'מפגש ט״ו בשבט בגן', blurb: 'שישה מערכי מעגל של 20 דקות לשבוע של ט״ו בשבט, מזרע לעץ ועד העיגולים בגזע, כל אחד בדף אחד להדפסה.', to: '/holidays/tu-bishvat/circle-time', kind: 'print' },
   { date: '2026-12-18', emoji: '📚', title: 'סיפורים לט״ו בשבט לגן', blurb: 'ארבעה סיפורים מקוריים להקראה: השקדייה שהתעוררה ראשונה, הגרעין שלמד לחכות, סבא ועץ החרוב והקן בעץ הזית.', to: '/holidays/tu-bishvat/kindergarten-stories', kind: 'learn' },

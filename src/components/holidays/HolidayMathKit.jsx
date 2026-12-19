@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { Sheet, T } from '../printables/PrintableShell'
 import SpeciesIcon from '../tubishvat/SpeciesIcon'
+import PurimIcon, { PURIM_ICON_IDS } from '../purim/PurimIcon'
 import { wrapLines } from '../../data/hanukkahLighting'
 import { parseAnswer } from '../../utils/parseAnswer'
 
-// Shared parts of the holiday maths pages (Hanukkah, Tu BiShvat): the printed problem sheet with its answer
+// Shared parts of the holiday maths pages (Hanukkah, Tu BiShvat, Purim): the printed problem sheet with its answer
 // sheet, and the on-screen problem card. A problem: { id, q, a, unit, sol, art? }; art = { fruit, groups: [n, …], gone? }
 // draws fruit to count (kindergarten), with `gone` of them faded.
 
@@ -12,15 +13,17 @@ function Lines({ lines, y, size = 4.7, gap = 6.4, weight = 500, fill = '#111' })
   return lines.map((l, i) => <T key={i} x={190} y={y + i * gap} size={size} anchor="start" weight={weight} fill={fill}>{l}</T>)
 }
 
+// art.fruit is a SpeciesIcon id (Tu BiShvat) or a PurimIcon id (Purim).
+const Icon = ({ id, size }) => PURIM_ICON_IDS.includes(id) ? <PurimIcon id={id} size={size} /> : <SpeciesIcon id={id} size={size} />
 const artItems = ({ groups, gone = 0 }) => groups.flatMap((n, g) => Array.from({ length: n }, (_, i) => ({ g, gone: g === groups.length - 1 && i >= n - gone })))
 export function Pics({ art, size }) {
   return <span className="inline-flex flex-wrap items-center gap-1" aria-hidden="true">
-    {artItems(art).map((x, i, all) => <span key={i} style={{ opacity: x.gone ? 0.25 : 1, marginInlineStart: i && all[i - 1].g !== x.g ? size * 0.7 : 0 }}><SpeciesIcon id={art.fruit} size={size} /></span>)}
+    {artItems(art).map((x, i, all) => <span key={i} style={{ opacity: x.gone ? 0.25 : 1, marginInlineStart: i && all[i - 1].g !== x.g ? size * 0.7 : 0 }}><Icon id={art.fruit} size={size} /></span>)}
   </span>
 }
 // The same row inside the printed sheet, from the right edge.
 function PrintPics({ art, y, size = 13 }) {
-  return artItems(art).map((x, i) => <g key={i} opacity={x.gone ? 0.25 : 1} transform={`translate(${188 - size - i * (size + 1) - x.g * 7} ${y})`}><SpeciesIcon id={art.fruit} size={size} /></g>)
+  return artItems(art).map((x, i) => <g key={i} opacity={x.gone ? 0.25 : 1} transform={`translate(${188 - size - i * (size + 1) - x.g * 7} ${y})`}><Icon id={art.fruit} size={size} /></g>)
 }
 const ART_H = 19
 
