@@ -260,6 +260,8 @@ const PurimMatchGame = lazy(() => import('./pages/holidays/PurimMatchGame'))
 const PesachMath = lazy(() => import('./pages/holidays/PesachMath'))
 const PesachMatchGame = lazy(() => import('./pages/holidays/PesachMatchGame'))
 const PesachAfikoman = lazy(() => import('./pages/holidays/PesachAfikoman'))
+const PesachEscapeRoom = lazy(() => import('./pages/holidays/PesachEscapeRoom'))
+const PesachLearn = lazy(() => import('./pages/holidays/PesachLearn'))
 const PurimEscapeRoom = lazy(() => import('./pages/holidays/PurimEscapeRoom'))
 const PurimLearn = lazy(() => import('./pages/holidays/PurimLearn'))
 const TuBishvatEscapeRoom = lazy(() => import('./pages/holidays/TuBishvatEscapeRoom'))
@@ -1660,6 +1662,9 @@ export default function App() {
               <Route path="/holidays/pesach/math" element={<PesachMath />} />
               <Route path="/holidays/pesach/match-game" element={<PesachMatchGame />} />
               <Route path="/holidays/pesach/afikoman" element={<PesachAfikoman />} />
+              <Route path="/holidays/pesach/escape-room" element={<PesachEscapeRoom />} />
+              <Route path="/holidays/pesach/learn" element={<PesachLearn />} />
+              <Route path="/holidays/pesach/learn/:topic" element={<PesachLearn />} />
               <Route path="/holidays/pesach/word-search" element={<HolidayRoute key="pesach-word-search" slug="pesach" kind="word-search" />} />
               <Route path="/holidays/purim/match-game" element={<PurimMatchGame />} />
               <Route path="/holidays/purim/escape-room" element={<PurimEscapeRoom />} />

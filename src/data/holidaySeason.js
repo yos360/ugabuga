@@ -47,7 +47,7 @@ export const SEASONS = [
       ['quiz', 'חידון פסח', 'למשפחה ולכיתה', '/holidays/pesach/quiz'],
     ],
     grades: [['גן', '/booklets/pesach-gan'], ['א׳', '/booklets/pesach-grade-1'], ['ב׳', '/booklets/pesach-grade-2'], ['ג׳', '/booklets/pesach-grade-3'], ['ד׳', '/booklets/pesach-grade-4'], ['ה׳–ו׳', '/booklets/pesach-grade-5-6'], ['חט״ב', '/booklets/pesach-middle-school']],
-    more: [['🔍', 'חיפוש אפיקומן', '/holidays/pesach/afikoman'], ['🧮', 'חשבון של פסח', '/holidays/pesach/math'], ['🔎', 'תפזורת פסח', '/holidays/pesach/word-search'], ['🃏', 'משחק התאמה', '/holidays/pesach/match-game'], ['🗓️', 'מה עושים בפסח', '/holidays/pesach/what-to-do'], ['⏳', 'כמה ימים לפסח', '/days-until/pesach'], ['🎨', 'דפי צביעה לפסח', '/holidays/pesach/coloring']],
+    more: [['📖', 'לומדים על פסח', '/holidays/pesach/learn'], ['🔐', 'חדר בריחה', '/holidays/pesach/escape-room'], ['🔍', 'חיפוש אפיקומן', '/holidays/pesach/afikoman'], ['🧮', 'חשבון של פסח', '/holidays/pesach/math'], ['🔎', 'תפזורת פסח', '/holidays/pesach/word-search'], ['🃏', 'משחק התאמה', '/holidays/pesach/match-game'], ['🗓️', 'מה עושים בפסח', '/holidays/pesach/what-to-do'], ['⏳', 'כמה ימים לפסח', '/days-until/pesach'], ['🎨', 'דפי צביעה לפסח', '/holidays/pesach/coloring']],
     coloring: { path: '/holidays/pesach/coloring', title: 'דפי צביעה לפסח', desc: 'מצות, קערת הסדר ויציאת מצרים להדפסה' },
     school: { path: '/holidays/pesach/worksheets', title: 'דפי עבודה לפסח', desc: 'חשבון, מילים ותפזורת לגן ולבית הספר' },
   },
