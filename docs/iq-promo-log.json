@@ -1,10 +1,100 @@
 [
-  {"date": "2026-12-17", "kind": "fb", "group": "חידות בשביל הכיף", "url": "https://www.facebook.com/groups/739809247631442/posts/1687318789547145/", "status": "published", "link": "/iq-test", "text": "🧠 חידה קטנה לחימום: א, ב, ד, ז, כ, ע — מה האות הבאה? (בלי אותיות סופיות) / החידה לקוחה ממבחן ה־IQ שבנינו בעברית: 25 שאלות שמתאימות את עצמן אליכם… המבחן וטווח הציון בחינם, ובלי הרשמה"},
-  {"date": "2026-12-17", "kind": "fb", "group": "מי אוהב טריוויה?", "url": "https://www.facebook.com/groups/146441652764675", "status": "pending (admin approval)", "link": "/iq-test/quest", "text": "חובבי חידות, בנינו משהו בשבילכם 💎 מסע ה־IQ של בוגה: 25 אתגרי חשיבה בתוך הרפתקה מונפשת בחמישה עולמות… משחקים בחינם, בלי שעון ובלי הרשמה"},
-  {"date": "2026-12-17", "kind": "fb", "group": "חובבי חידות הגיון", "url": "https://www.facebook.com/groups/512841512104869", "status": "no-links", "text": "כללים: רק עיסוק בחידות היגיון, בלי תמונות וסרטונים"},
-  {"date": "2026-12-17", "kind": "fb", "group": "טריוויה - מלחמת מוחות", "url": "https://www.facebook.com/groups/2283185265221382", "status": "no-links", "text": "כללים: בלי פוסטים פרסומיים בלי רשות מנהל"},
-  {"date": "2026-12-17", "kind": "fb", "group": "חידות טריוויה/הגיון/לשון", "url": "https://www.facebook.com/groups/500932276597138", "status": "no-links", "text": "קבוצה לא מסחרית, רק חידות מקוריות"},
-  {"date": "2026-12-17", "kind": "video", "platform": "youtube", "url": "https://www.youtube.com/shorts/0s10wybd1w0", "status": "published", "text": "numgrid, seed ig-2026-12-17 (k=0, level 2): 6,8→28 | 5,6→22 | 4,6→? = 20"},
-  {"date": "2026-12-17", "kind": "video", "platform": "tiktok", "url": "https://publish.buffer.com/channels/6af4399162b70b94b0f2bea1/sent", "status": "published 16:53 via Buffer", "text": "numgrid, seed ig-2026-12-17 (k=0, level 2): 6,8→28 | 5,6→22 | 4,6→? = 20"},
-  {"date": "2026-12-17", "kind": "video", "platform": "instagram", "url": "", "status": "skipped: account switch asks for a password (only thinkabara is signed in)", "text": "numgrid, seed ig-2026-12-17 (k=0, level 2): 6,8→28 | 5,6→22 | 4,6→? = 20"}
+ {
+  "date": "2026-12-17",
+  "kind": "fb",
+  "group": "חידות בשביל הכיף",
+  "url": "https://www.facebook.com/groups/739809247631442/posts/1687318789547145/",
+  "status": "published",
+  "link": "/iq-test",
+  "text": "🧠 חידה קטנה לחימום: א, ב, ד, ז, כ, ע — מה האות הבאה? (בלי אותיות סופיות) / החידה לקוחה ממבחן ה־IQ שבנינו בעברית: 25 שאלות שמתאימות את עצמן אליכם… המבחן וטווח הציון בחינם, ובלי הרשמה"
+ },
+ {
+  "date": "2026-12-17",
+  "kind": "fb",
+  "group": "מי אוהב טריוויה?",
+  "url": "https://www.facebook.com/groups/146441652764675",
+  "status": "pending (admin approval)",
+  "link": "/iq-test/quest",
+  "text": "חובבי חידות, בנינו משהו בשבילכם 💎 מסע ה־IQ של בוגה: 25 אתגרי חשיבה בתוך הרפתקה מונפשת בחמישה עולמות… משחקים בחינם, בלי שעון ובלי הרשמה"
+ },
+ {
+  "date": "2026-12-17",
+  "kind": "fb",
+  "group": "חובבי חידות הגיון",
+  "url": "https://www.facebook.com/groups/512841512104869",
+  "status": "no-links",
+  "text": "כללים: רק עיסוק בחידות היגיון, בלי תמונות וסרטונים"
+ },
+ {
+  "date": "2026-12-17",
+  "kind": "fb",
+  "group": "טריוויה - מלחמת מוחות",
+  "url": "https://www.facebook.com/groups/2283185265221382",
+  "status": "no-links",
+  "text": "כללים: בלי פוסטים פרסומיים בלי רשות מנהל"
+ },
+ {
+  "date": "2026-12-17",
+  "kind": "fb",
+  "group": "חידות טריוויה/הגיון/לשון",
+  "url": "https://www.facebook.com/groups/500932276597138",
+  "status": "no-links",
+  "text": "קבוצה לא מסחרית, רק חידות מקוריות"
+ },
+ {
+  "date": "2026-12-17",
+  "kind": "video",
+  "platform": "youtube",
+  "url": "https://www.youtube.com/shorts/0s10wybd1w0",
+  "status": "published",
+  "text": "numgrid, seed ig-2026-12-17 (k=0, level 2): 6,8→28 | 5,6→22 | 4,6→? = 20"
+ },
+ {
+  "date": "2026-12-17",
+  "kind": "video",
+  "platform": "tiktok",
+  "url": "https://publish.buffer.com/channels/6af4399162b70b94b0f2bea1/sent",
+  "status": "published 16:53 via Buffer",
+  "text": "numgrid, seed ig-2026-12-17 (k=0, level 2): 6,8→28 | 5,6→22 | 4,6→? = 20"
+ },
+ {
+  "date": "2026-12-17",
+  "kind": "video",
+  "platform": "instagram",
+  "url": "",
+  "status": "skipped: account switch asks for a password (only thinkabara is signed in)",
+  "text": "numgrid, seed ig-2026-12-17 (k=0, level 2): 6,8→28 | 5,6→22 | 4,6→? = 20"
+ },
+ {
+  "date": "2026-12-20",
+  "kind": "fb",
+  "group": "חכמולוג",
+  "url": "https://www.facebook.com/groups/2264856270690118",
+  "status": "blocked: joined, but Facebook showed a posting-limit warning (we limit how often you can post) on publish; stopped all FB posting for today",
+  "text": "🧩 מי שאוהב לפענח רמזים פה — יש לנו אתגר בשבילכם: מבחן IQ בעברית שמשתנה לפי התשובות שלכם... https://ugabuga.co.il/iq-test"
+ },
+ {
+  "date": "2026-12-20",
+  "kind": "video",
+  "platform": "youtube",
+  "url": "https://www.youtube.com/shorts/FGQZDrOnIXU",
+  "status": "published",
+  "text": "series, seed ig-2026-12-20 (k=6, level 3): 2,7,9,16,25,41,66 → 107 (sum of the two before); pixelcore bg, captions + synthesized music, no narration (no free local Hebrew TTS)"
+ },
+ {
+  "date": "2026-12-20",
+  "kind": "video",
+  "platform": "tiktok",
+  "url": "https://publish.buffer.com/channels/6af4399162b70b94b0f2bea1/sent",
+  "status": "sending via Buffer (processing at 16:51)",
+  "text": "series 2,7,9,16,25,41,66 → 107"
+ },
+ {
+  "date": "2026-12-20",
+  "kind": "video",
+  "platform": "instagram",
+  "url": "",
+  "status": "skipped: account switch asks for a password (17.12); not retried",
+  "text": ""
+ }
 ]
