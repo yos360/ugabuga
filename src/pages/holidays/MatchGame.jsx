@@ -7,10 +7,11 @@ import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import PrintPreview from '../../components/ui/PrintPreview'
 import SpeciesIcon from '../../components/tubishvat/SpeciesIcon'
 import PurimIcon from '../../components/purim/PurimIcon'
+import PesachIcon from '../../components/pesach/PesachIcon'
 import { DECKS, MODES, GAMES, deckCards, common, layout } from '../../data/hanukkahMatchGame'
 
 // Shared spot-it style "find the match" holiday card page; each holiday passes a theme
-// (THEME in data/hanukkahMatchGame.js, data/tuBishvatMatchGame.js, data/purimMatchGame.js) —
+// (THEME in data/hanukkahMatchGame.js, data/tuBishvatMatchGame.js, data/purimMatchGame.js, data/pesachMatchGame.js) —
 // small deck (13 cards) and big deck (31 cards), pictures / picture+word / words only,
 // played on screen or printed as round cards to cut out.
 
@@ -24,7 +25,7 @@ function Sevivon({ size }) {
 }
 
 function Symbol({ s, mode, size, onPick, state }) {
-  const pic = s.art === 'sevivon' ? <Sevivon size={`${size}em`} /> : s.pi ? <PurimIcon id={s.pi} size={`${size}em`} title={s.w} /> : s.sp ? <SpeciesIcon id={s.sp} size={`${size}em`} title={s.w} /> : <span style={{ fontSize: `${size}em`, lineHeight: 1 }} aria-hidden="true">{s.e}</span>
+  const pic = s.art === 'sevivon' ? <Sevivon size={`${size}em`} /> : s.pi ? <PurimIcon id={s.pi} size={`${size}em`} title={s.w} /> : s.ps ? <PesachIcon id={s.ps} size={`${size}em`} title={s.w} /> : s.sp ? <SpeciesIcon id={s.sp} size={`${size}em`} title={s.w} /> : <span style={{ fontSize: `${size}em`, lineHeight: 1 }} aria-hidden="true">{s.e}</span>
   const body = mode === 'words'
     ? <span style={{ fontSize: `${Math.max(0.55, size * 0.36)}em`, fontWeight: 900, whiteSpace: 'nowrap', lineHeight: 1.1 }}>{s.w}</span>
     : <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>{pic}{mode === 'both' && <span style={{ fontSize: '0.5em', fontWeight: 800, whiteSpace: 'nowrap', marginTop: '0.1em' }}>{s.w}</span>}</span>

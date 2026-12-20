@@ -99,6 +99,13 @@ import tuBishvatGrade3 from './meta/tu-bishvat-grade-3.js'
 import tuBishvatGrade4 from './meta/tu-bishvat-grade-4.js'
 import tuBishvatGrade56 from './meta/tu-bishvat-grade-5-6.js'
 import tuBishvatMiddleSchool from './meta/tu-bishvat-middle-school.js'
+import pesachGan from './meta/pesach-gan.js'
+import pesachGrade1 from './meta/pesach-grade-1.js'
+import pesachGrade2 from './meta/pesach-grade-2.js'
+import pesachGrade3 from './meta/pesach-grade-3.js'
+import pesachGrade4 from './meta/pesach-grade-4.js'
+import pesachGrade56 from './meta/pesach-grade-5-6.js'
+import pesachMiddleSchool from './meta/pesach-middle-school.js'
 
 const subject = content => () => Promise.all([import('./subjectKit.jsx'), content()]).then(([kit, c]) => ({ default: kit.bookletFor(c.default) }))
 
@@ -130,6 +137,13 @@ export const SUBJECT_BOOKLETS = [
   { ...tuBishvatGrade4, load: subject(() => import('./content/tu-bishvat-grade-4.js')) },
   { ...tuBishvatGrade56, load: subject(() => import('./content/tu-bishvat-grade-5-6.js')) },
   { ...tuBishvatMiddleSchool, load: subject(() => import('./content/tu-bishvat-middle-school.js')) },
+  { ...pesachGan, load: subject(() => import('./content/pesach-gan.js')) },
+  { ...pesachGrade1, load: subject(() => import('./content/pesach-grade-1.js')) },
+  { ...pesachGrade2, load: subject(() => import('./content/pesach-grade-2.js')) },
+  { ...pesachGrade3, load: subject(() => import('./content/pesach-grade-3.js')) },
+  { ...pesachGrade4, load: subject(() => import('./content/pesach-grade-4.js')) },
+  { ...pesachGrade56, load: subject(() => import('./content/pesach-grade-5-6.js')) },
+  { ...pesachMiddleSchool, load: subject(() => import('./content/pesach-middle-school.js')) },
   { ...mathGrade1, load: subject(() => import('./content/math-grade-1.js')) },
   { ...mathGrade4, load: subject(() => import('./content/math-grade-4.js')) },
   { ...mathGrade5, load: subject(() => import('./content/math-grade-5.js')) },

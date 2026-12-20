@@ -301,9 +301,11 @@
    — סטטוס: נדחף (19.12.2026), עולה בבנייה הלילית, ממתין לבדיקה באתר: https://ugabuga.co.il/holidays/purim/circle-time · https://ugabuga.co.il/holidays/purim/kindergarten-stories · https://ugabuga.co.il/holidays/purim/greetings
 75. **פסח: חוברת לכל כיתה (גן עד חטיבת ביניים).** אין עדיין חוברות פסח באתר: לבנות כמו /booklets/purim-grade-*: גן, א׳, ב׳, ג׳, ד׳, ה׳–ו׳, חט״ב, עם דף תשובות. להוסיף אותן ל־grades של פסח ב־data/holidaySeason.js.
    למה: פסח ב־21.4.2027, ומורות מחפשות חוברות לחופשת פסח מתחילת מרץ. גוגל צריך כמה חודשים כדי לדרג דף חדש — בונים עכשיו כדי שיתחילו לעלות אורגנית.
-   — סטטוס: בבנייה — משימת החגים (20.12.2026)
+   נבנה: 7 חוברות (גן 15 עמ׳, א׳–חט״ב 16 עמ׳) עם דף תשובות ותעודה; מקושרות מאזור "חוברת פסח לכל כיתה" ב־/holidays/pesach ומ־grades ב־holidaySeason.js.
+   — סטטוס: פורסם (20.12.2026, https://ugabuga.co.il/booklets/pesach-gan · /booklets/pesach-grade-1 · /booklets/pesach-grade-2 · /booklets/pesach-grade-3 · /booklets/pesach-grade-4 · /booklets/pesach-grade-5-6 · /booklets/pesach-middle-school)
 76. **פסח: תפזורת, חשבון, משחק התאמה וחיפוש אפיקומן.** כמו בפריט 68, לפסח, ודף "חיפוש אפיקומן" עם רמזים להדפסה לפי גיל.
-   — סטטוס: בבנייה — משימת החגים (20.12.2026)
+   נבנה: תפזורת ב־3 רמות, חשבון מגן עד ו׳ עם משחק המגש, מצא את הזהה (ציורי פסח מקוריים ב־PesachIcon) וחיפוש אפיקומן ב־3 רמות (כרטיסי תמונה לגן, חרוזים, חידות) עם דף למבוגר.
+   — סטטוס: פורסם (20.12.2026, https://ugabuga.co.il/holidays/pesach/word-search · https://ugabuga.co.il/holidays/pesach/math · https://ugabuga.co.il/holidays/pesach/match-game · https://ugabuga.co.il/holidays/pesach/afikoman)
 77. **פסח: חדר בריחה ולומדים על פסח.** חדר בריחה (יציאת מצרים ב־5 תחנות) ודף לומדים (יציאת מצרים, עשר המכות, ההגדה, ארבע הקושיות, קערת הסדר, מנהגי עדות) עם מבחן קצר.
    — סטטוס: ממתין
 78. **פסח: מפגש בגן, סיפורים וברכות לפסח.** בתבנית של חנוכה.

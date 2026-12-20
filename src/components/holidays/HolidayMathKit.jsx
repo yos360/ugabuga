@@ -2,10 +2,11 @@ import { useState } from 'react'
 import { Sheet, T } from '../printables/PrintableShell'
 import SpeciesIcon from '../tubishvat/SpeciesIcon'
 import PurimIcon, { PURIM_ICON_IDS } from '../purim/PurimIcon'
+import PesachIcon, { PESACH_ICON_IDS } from '../pesach/PesachIcon'
 import { wrapLines } from '../../data/hanukkahLighting'
 import { parseAnswer } from '../../utils/parseAnswer'
 
-// Shared parts of the holiday maths pages (Hanukkah, Tu BiShvat, Purim): the printed problem sheet with its answer
+// Shared parts of the holiday maths pages (Hanukkah, Tu BiShvat, Purim, Pesach): the printed problem sheet with its answer
 // sheet, and the on-screen problem card. A problem: { id, q, a, unit, sol, art? }; art = { fruit, groups: [n, …], gone? }
 // draws fruit to count (kindergarten), with `gone` of them faded.
 
@@ -13,8 +14,8 @@ function Lines({ lines, y, size = 4.7, gap = 6.4, weight = 500, fill = '#111' })
   return lines.map((l, i) => <T key={i} x={190} y={y + i * gap} size={size} anchor="start" weight={weight} fill={fill}>{l}</T>)
 }
 
-// art.fruit is a SpeciesIcon id (Tu BiShvat) or a PurimIcon id (Purim).
-const Icon = ({ id, size }) => PURIM_ICON_IDS.includes(id) ? <PurimIcon id={id} size={size} /> : <SpeciesIcon id={id} size={size} />
+// art.fruit is a SpeciesIcon id (Tu BiShvat), a PurimIcon id (Purim) or a PesachIcon id (Pesach).
+const Icon = ({ id, size }) => PURIM_ICON_IDS.includes(id) ? <PurimIcon id={id} size={size} /> : PESACH_ICON_IDS.includes(id) ? <PesachIcon id={id} size={size} /> : <SpeciesIcon id={id} size={size} />
 const artItems = ({ groups, gone = 0 }) => groups.flatMap((n, g) => Array.from({ length: n }, (_, i) => ({ g, gone: g === groups.length - 1 && i >= n - gone })))
 export function Pics({ art, size }) {
   return <span className="inline-flex flex-wrap items-center gap-1" aria-hidden="true">

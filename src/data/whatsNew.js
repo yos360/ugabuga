@@ -1,6 +1,11 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-20', emoji: '📒', title: 'חוברות פסח לכל כיתה', blurb: 'שבע חוברות להדפסה, מהגן ועד חטיבת הביניים: יציאת מצרים, ליל הסדר וקערת הסדר, קריאה, חשבון ותפזורת, עם דף תשובות בכל חוברת.', to: '/booklets/pesach-grade-2', kind: 'print' },
+  { date: '2026-12-20', emoji: '🔍', title: 'חיפוש אפיקומן', blurb: 'מסלול רמזים לליל הסדר בשלוש רמות: כרטיסי תמונה לגן, חרוזים לכיתות א׳–ג׳ וחידות לד׳–ו׳, עם דף למבוגר.', to: '/holidays/pesach/afikoman', kind: 'play' },
+  { date: '2026-12-20', emoji: '🧮', title: 'חשבון של פסח מגן עד כיתה ו׳', blurb: 'שש בעיות לכל שכבה עם מצות, ארבע כוסות וחרוסת, דף תשובות להדפסה ומשחק המגש.', to: '/holidays/pesach/math', kind: 'print' },
+  { date: '2026-12-20', emoji: '🔎', title: 'תפזורת פסח', blurb: '3 רמות עם דף פתרון, מכיתה א׳ ועד ו׳.', to: '/holidays/pesach/word-search', kind: 'print' },
+  { date: '2026-12-20', emoji: '🃏', title: 'מצא את הזהה לפסח', blurb: 'משחק קלפים שבו בכל שני קלפים יש תמונה אחת משותפת: מצה, קערת הסדר, כוס וצפרדע. על המסך ולהדפסה.', to: '/holidays/pesach/match-game', kind: 'play' },
   { date: '2026-12-19', emoji: '⭕', title: 'מפגש פורים בגן', blurb: 'שישה מערכי מעגל של 20 דקות לשבוע פורים: סיפור המגילה בבובות, מכינים רעשן, מסכות, ונהפוך הוא, משלוח מנות ואוזני המן, כל אחד בדף אחד להדפסה.', to: '/holidays/purim/circle-time', kind: 'learn' },
   { date: '2026-12-19', emoji: '📚', title: 'סיפורים לפורים לגן', blurb: 'ארבעה סיפורים מקוריים להקראה: הרעשן השקט של נועה, התחפושת של עידו, משלוח המנות שהגיע לדלת הלא נכונה ואסתר הקטנה של הגן.', to: '/holidays/purim/kindergarten-stories', kind: 'learn' },
   { date: '2026-12-19', emoji: '💌', title: 'ברכות לפורים ופתקים למשלוח מנות', blurb: '30 ברכות קצרות לגננת, למורה, לחברים ולשכנים, עם כרטיסים להדפסה לקשור לסל.', to: '/holidays/purim/greetings', kind: 'print' },
