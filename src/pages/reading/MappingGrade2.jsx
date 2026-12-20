@@ -134,8 +134,13 @@ const PRINTS = {
   all: { title: 'ערכת מיפוי מלאה — כיתה ב׳', render: names => <><WordsSheet />{TEXTS.map(t => <TextSheet key={t.id} t={t} />)}<LanguageSheet /><DictationSheet /><RecordSheet /><KeySheet /><ClassSheets names={names} /></> },
   texts: { title: 'שלושה טקסטים קצרים מנוקדים', render: () => <>{TEXTS.map(t => <TextSheet key={t.id} t={t} />)}</> },
   table: { title: 'טבלת מיפוי כיתתית', render: names => <><ClassSheets names={names} /></> },
+  words: { title: 'דף הברות ומילים', render: () => <WordsSheet /> },
+  language: { title: 'דף משימות שפה', render: () => <LanguageSheet /> },
+  dictation: { title: 'דף הכתבה', render: () => <DictationSheet /> },
+  teacher: { title: 'דפים למורה: רישום ותשובות', render: () => <><RecordSheet /><KeySheet /></> },
 }
 const btn = 'min-h-[48px] rounded-2xl px-5 font-bold'
+const miniBtn = 'mr-2 mt-1 inline-flex min-h-[44px] items-center rounded-xl border-2 border-emerald-700 bg-white px-3 text-base font-bold text-emerald-900'
 
 export default function MappingGrade2() {
   const [printing, setPrinting] = useState(null)
@@ -153,12 +158,13 @@ export default function MappingGrade2() {
     </div>
 
     <h2 className="mt-10 text-2xl font-black">מה יש בערכה</h2>
-    <ol className="mt-3 list-decimal space-y-2 pr-6 text-lg">
-      <li><b>הברות ומילים.</b> 20 הברות ו־20 מילים, מהמוכרות אל הארוכות. קריאה אישית בקול.</li>
-      <li><b>שלושה טקסטים קצרים מנוקדים.</b> בכל טקסט שלוש שאלות, והאחרונה דורשת לחשוב.</li>
-      <li><b>משימות שפה.</b> הפכים, רבים, חרוזים, סדר מילים, סימני פיסוק וכתיבה קצרה.</li>
-      <li><b>הכתבה.</b> שמונה מילים ומשפט אחד.</li>
-      <li><b>דפים למורה.</b> דף רישום לכל תלמיד, תשובות וטבלה לכל הכיתה.</li>
+    <p className="mt-2 text-base text-slate-700">צריכים רק חלק? לכל חלק יש כפתור הדפסה משלו, דף אחד או שניים.</p>
+    <ol className="mt-3 list-decimal space-y-3 pr-6 text-lg">
+      <li><b>הברות ומילים.</b> 20 הברות ו־20 מילים, מהמוכרות אל הארוכות. קריאה אישית בקול. <button type="button" onClick={() => setPrinting('words')} className={miniBtn}>🖨️ הדף הזה</button></li>
+      <li><b>שלושה טקסטים קצרים מנוקדים.</b> בכל טקסט שלוש שאלות, והאחרונה דורשת לחשוב. <button type="button" onClick={() => setPrinting('texts')} className={miniBtn}>🖨️ שלושת הדפים</button></li>
+      <li><b>משימות שפה.</b> הפכים, רבים, חרוזים, סדר מילים, סימני פיסוק וכתיבה קצרה. <button type="button" onClick={() => setPrinting('language')} className={miniBtn}>🖨️ הדף הזה</button></li>
+      <li><b>הכתבה.</b> שמונה מילים ומשפט אחד. <button type="button" onClick={() => setPrinting('dictation')} className={miniBtn}>🖨️ הדף הזה</button></li>
+      <li><b>דפים למורה.</b> דף רישום לכל תלמיד, תשובות וטבלה לכל הכיתה. <button type="button" onClick={() => setPrinting('teacher')} className={miniBtn}>🖨️ רישום ותשובות</button></li>
     </ol>
 
     <h2 className="mt-10 text-2xl font-black">הטקסטים</h2>
