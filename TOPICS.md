@@ -29,6 +29,7 @@ Update 2026-10-30 (08:00 scheduled upload, owner's Chrome): YouTube https://yout
 
 | 2026-12-20 | "איך יודעים בן כמה עץ?" — סיכומים ומבחן על ט״ו בשבט (hook = real test question 11 with its 4 options א–ד in site order, answer never marked; 1 ten summaries, 2 timeline (planting 1890/1901/1908), 3 review questions with tap-to-reveal answer, 4 worksheet + answer page, 5 test: 15 multiple-choice + 6 events to order + 3 open, 100 points, 45 minutes, rubric; hook/end backdrop = pixelcore pixel-art almond tree and stump) | /holidays/tu-bishvat/learn | ✗ YouTube | ✗ Instagram | ✗ Facebook | ✗ TikTok | upload at 08:00 from the owner's Chrome |
 Note 2026-12-20: cloud run, no browser — upload at 08:00 from the owner's Chrome. Files in uploads/2026-12-20/ (reel-upload.mp4, cover.jpg = second 3.9, captions.md); source in examples/tu-bishvat-learn-test/ (pixel-tubishvat.png is the backdrop; copy to img/ to rebuild). Facts from src/data/tuBishvatLearn.js and src/pages/holidays/TuBishvatLearn.jsx. Audio -14.0 LUFS; sync check all ✓.
+Note 2026-12-20 (local 08:00 run): the supplier-recruitment reel was skipped again (no founding prices on the live site, see SUPPLIER-TOPICS.md). The tu-bishvat-learn-test reel above was NOT uploaded.
 
 ## Ideas not done yet (pick one, or find a newer section in `git log` of main)
 
