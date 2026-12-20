@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 't-a81SieAns', kind: 'tutorial', title: 'אותיות דגושות ורפות ב כ פ לכיתה א׳ — מדריך קצר', paths: ['/letters/dagesh'], category: 'learning', date: '2026-12-20',
+    desc: 'מדריך קצר לדף אותיות דגושות ורפות: שני צלילים לכל אות (עם נקודה הצליל נעצר, בלי נקודה הוא נמשך), תומכי זיכרון לכיתה א׳, תרגול על המסך ב־12 מילים, ופוסטר, דף עבודה ודף תשובות להדפסה. חינם ובלי הרשמה.' },
   { id: 'Vl1FpyljUlo', kind: 'tutorial', title: 'חדר בריחה לט״ו בשבט לכיתה ולגן — מדריך קצר', paths: ['/holidays/tu-bishvat/escape-room'], category: 'holidays', date: '2026-12-19',
     desc: 'מדריך קצר לחדר הבריחה של ט״ו בשבט: בוחרים רמה (גן חובה או כיתות ג׳–ו׳), מפעילים מצב מקרן לכל הכיתה, פותרים תחנות עם רמזים ופותחים את המנעול. בלי מקרן מדפיסים תחנות, דף תשובות ומנעול מנייר. חינם ובלי הרשמה.' },
   { id: 'Fyns_pHfFo4', kind: 'tutorial', title: 'מבחן תאוריה לרכב פרטי: תרגול חינם עם שאלות ותמרורים', paths: ['/teoria'], category: 'travel', date: '2026-12-18',
@@ -272,6 +274,7 @@ export const VIDEO_PAGE_LABELS = {
   '/classroom/report-card-comments': 'הערכה מילולית בתעודה',
   '/booklets/music-notes': 'חוברת לימוד תווים למתחילים',
   '/letters/cursive': 'אותיות בכתב יד',
+  '/letters/dagesh': 'אותיות דגושות ורפות',
   '/holidays/hanukkah': 'חנוכה לילדים',
   '/holidays/hanukkah/match-game': 'מצא את הזהה לחנוכה',
   '/holidays/hanukkah/grade/kindergarten': 'פעילות לחנוכה לגן',
