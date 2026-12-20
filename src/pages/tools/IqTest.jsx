@@ -308,7 +308,7 @@ export default function IqTest() {
         </ul>
         {best && <p className="mt-4 rounded-xl bg-white px-3 py-2 text-center font-black">השיא שלכם: {best.iq} · {clock(best.seconds)}. מוכנים לשבור אותו?</p>}
         <button type="button" onClick={() => start(challenge?.seed, challenge ? 'challenge' : warmupFrom ? warmupFrom + '_warmup' : 'test')} className="mt-5 w-full rounded-2xl border-2 border-slate-800 bg-slate-900 px-6 py-4 text-2xl font-black text-white">מתחילים את המבחן בחינם ←</button>
-        <p className="mt-3 text-center text-sm text-slate-700">הערכה כללית בחינם. הציון המדויק, כל ההסברים והתעודה ב־3.90 ₪, לבחירתכם. לא אבחון מקצועי.</p>
+        <p className="mt-3 text-center text-slate-800">המבחן בחינם. <b>💵 הציון המדויק עולה 3.90 ₪ בסוף המבחן</b> (תשלום חד־פעמי, בלי מנוי). לא אבחון מקצועי.</p>
       </div>
       <div className="mx-auto mt-5 grid max-w-xl gap-3 sm:grid-cols-2">
         <Link to="/iq-test/quest" className="rounded-2xl border-2 border-slate-800 bg-sky-100 p-3 text-center text-slate-900"><b className="block text-lg">✨ מסע ה־IQ של בוגה</b><span className="text-sm">אותן שאלות, כהרפתקה מונפשת ובלי שעון</span></Link>
