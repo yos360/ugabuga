@@ -157,7 +157,7 @@ function saveCertificate(result, name) {
 const FAQ = [
   { q: 'כמה שאלות יש במבחן וכמה זמן הוא נמשך?', a: '25 שאלות ב־17 דקות. המבחן מתאים את עצמו אליכם: כשעונים נכון השאלה הבאה קשה יותר, וכשטועים היא קלה יותר. יש בו סדרות מספרים, מטריצות צורות, לוגיקה של לוחות, סיבוב צורות בדמיון, הסקה, פעולות סודיות וסדרות אותיות.' },
   { q: 'איך מחושב הציון?', a: 'הציון מחושב כמו במבחנים מותאמים: לא רק כמה תשובות נכונות, אלא גם כמה קשות היו השאלות שפתרתם. הציון נע בין 60 ל־160. בשוויון ציונים מנצח מי שסיים מהר יותר.' },
-  { q: 'כמה זה עולה?', a: 'המבחן עצמו בחינם, וגם טווח הציון והיכולת החזקה ביותר שלכם. הציון המדויק, כל ארבע היכולות, כל שאלה שטעיתם בה עם התשובה וההסבר, טיפ לשיפור, תעודה אישית וכניסה ללוח השיאים עולים 3.90 ₪ בתשלום חד־פעמי ומאובטח, בלי מנוי.' },
+  { q: 'כמה זה עולה?', a: 'המבחן עצמו בחינם, וגם הערכה כללית והיכולת החזקה ביותר שלכם. הציון המדויק, כל ארבע היכולות, כל שאלה שטעיתם בה עם התשובה וההסבר, טיפ לשיפור, תעודה אישית וכניסה ללוח השיאים עולים 3.90 ₪ בתשלום חד־פעמי ומאובטח, בלי מנוי.' },
   { q: 'האם זה מבחן IQ רשמי?', a: 'לא. זה מבחן חשיבה בסגנון מבחני IQ, להנאה ולאתגר. הציון אינו אבחון מקצועי ואינו מחליף מבחן שמעביר פסיכולוג. מבחן IQ רשמי נעשה רק אצל איש מקצוע.' },
   { q: 'איך נכנסים ללוח השיאים?', a: 'בסוף המבחן מקבלים כינוי מוגרל (למשל "ינשוף חכם 42") ולוחצים על "הכניסו אותי ללוח". לא מקלידים שם ולא נשמר שום פרט אישי. יש לוח יומי, לוח שבועי ולוח של כל הזמנים.' },
   { q: 'האם רואים את התשובות הנכונות?', a: 'כן. בסוף המבחן, מתחת לציון, מופיע החלק "התשובות וההסברים": לכל שאלה רואים מה עניתם, מה התשובה הנכונה ומה הכלל שמאחוריה.' },
@@ -308,7 +308,7 @@ export default function IqTest() {
         </ul>
         {best && <p className="mt-4 rounded-xl bg-white px-3 py-2 text-center font-black">השיא שלכם: {best.iq} · {clock(best.seconds)}. מוכנים לשבור אותו?</p>}
         <button type="button" onClick={() => start(challenge?.seed, challenge ? 'challenge' : warmupFrom ? warmupFrom + '_warmup' : 'test')} className="mt-5 w-full rounded-2xl border-2 border-slate-800 bg-slate-900 px-6 py-4 text-2xl font-black text-white">מתחילים את המבחן בחינם ←</button>
-        <p className="mt-3 text-center text-sm text-slate-700">טווח הציון בחינם. הציון המדויק, כל ההסברים והתעודה ב־3.90 ₪, לבחירתכם. לא אבחון מקצועי.</p>
+        <p className="mt-3 text-center text-sm text-slate-700">הערכה כללית בחינם. הציון המדויק, כל ההסברים והתעודה ב־3.90 ₪, לבחירתכם. לא אבחון מקצועי.</p>
       </div>
       <div className="mx-auto mt-5 grid max-w-xl gap-3 sm:grid-cols-2">
         <Link to="/iq-test/quest" className="rounded-2xl border-2 border-slate-800 bg-sky-100 p-3 text-center text-slate-900"><b className="block text-lg">✨ מסע ה־IQ של בוגה</b><span className="text-sm">אותן שאלות, כהרפתקה מונפשת ובלי שעון</span></Link>
@@ -352,7 +352,11 @@ export default function IqTest() {
           return <>
           <p className="text-lg font-black">✅ סיימתם! הציון שלכם מוכן.</p>
           <p className="mt-2 select-none text-7xl font-black blur-md" aria-hidden="true">{String(result.iq)[0]}??</p>
-          <p className="mt-2 text-xl font-black">🎯 טווח הציון שלכם, בחינם: {lo(result.iq)}–{lo(result.iq) + 20}</p>
+          {/* Owner 20.12.2026 (Matrix): the free 20-point range answered the question, so nobody paid. Now a word label
+              (average or better only), a locked percentile and how many questions were missed. */}
+          {result.iq >= 90 && <p className="mt-2 text-xl font-black">🎯 התוצאה שלכם: {result.iq >= 130 ? 'גבוהה מאוד' : result.iq >= 120 ? 'גבוהה' : result.iq >= 110 ? 'מעל הממוצע' : 'בטווח התקין'}</p>}
+          <p className="mt-1">📈 עברתם <b aria-label="מוסתר">██</b>% מהנבחנים</p>
+          {(() => { const ks = Object.keys(DOMAIN_NAMES).filter(k => result.domains[k]), miss = ks.reduce((n, k) => n + result.domains[k].all - result.domains[k].got, 0); if (!miss) return null; const w = ks.sort((a, b) => (result.domains[b].all - result.domains[b].got) - (result.domains[a].all - result.domains[a].got))[0]; const wm = result.domains[w].all - result.domains[w].got; return <p className="mt-1">❌ פספסתם <b>{miss}</b> מתוך {result.total} שאלות{wm > 1 ? <>, <b>{wm}</b> מהן ב{DOMAIN_NAMES[w]}</> : null}. התשובות הנכונות וההסברים מחכים לכם.</p> })()}
           {strong && <p className="mt-1 text-lg">💪 היכולת החזקה ביותר שלכם: <b>{DOMAIN_NAMES[strong]}</b></p>}
           <div className="mt-3 rounded-2xl border-2 border-slate-800 bg-white p-4">
             <p className="font-bold">עניתם על {result.total} שאלות ב־{clock(result.seconds)}. פתחו את הכול ב־<b>{PRICE}</b> בלבד:</p>
@@ -418,7 +422,7 @@ export default function IqTest() {
     {phase !== 'run' && <>
       <p className="mt-8 text-center"><Link to="/online-games/buga-iq" className="underline">בוגה IQ: 500 אתגרי מוח</Link> · <Link to="/tools/riddles" className="underline">חידות</Link></p>
       <div className="mt-10"><SeoBody paragraphs={[
-        'מבחן ה־IQ של עוגה בוגה הוא מבחן חשיבה קשה בעברית, בחינם ובלי הרשמה. יש בו 25 שאלות מ־13 סוגים בארבעה תחומים: חשיבה כמותית (סדרות, טבלאות מספרים, פעולות סודיות), תפיסה חזותית (מטריצות צורות כמו במבחני רייבן, סיבוב צורות, סדרות לוחות), היגיון וסדר, וחשיבה מילולית (יחסי מילים ויוצא דופן). בסוף מקבלים בחינם טווח ציון והיכולת החזקה ביותר. הציון המדויק, ההסברים לכל שאלה, התעודה והכניסה ללוח השיאים הם חלק מעוגה בוגה פרו, ב־3.90 ₪ בתשלום חד־פעמי.',
+        'מבחן ה־IQ של עוגה בוגה הוא מבחן חשיבה קשה בעברית, בחינם ובלי הרשמה. יש בו 25 שאלות מ־13 סוגים בארבעה תחומים: חשיבה כמותית (סדרות, טבלאות מספרים, פעולות סודיות), תפיסה חזותית (מטריצות צורות כמו במבחני רייבן, סיבוב צורות, סדרות לוחות), היגיון וסדר, וחשיבה מילולית (יחסי מילים ויוצא דופן). בסוף מקבלים בחינם הערכה כללית והיכולת החזקה ביותר. הציון המדויק, ההסברים לכל שאלה, התעודה והכניסה ללוח השיאים הם חלק מעוגה בוגה פרו, ב־3.90 ₪ בתשלום חד־פעמי.',
         'בכל ניסיון המבחן נבנה מחדש, כך שאי אפשר ללמוד את התשובות בעל פה. השאלות הראשונות קלות יחסית, והאחרונות קשות גם למבוגרים. הציון נע בין 60 ל־160, ובלוח השיאים רואים מי הגיע הכי גבוה היום, השבוע ובכל הזמנים.',
         'חשוב לדעת: זה מבחן להנאה ולאתגר. הוא לא מחליף מבחן IQ רשמי שמעביר פסיכולוג, והציון אינו אבחון.',
       ]} faq={FAQ} /></div>
