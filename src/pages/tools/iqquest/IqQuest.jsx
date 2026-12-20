@@ -11,7 +11,7 @@ import './quest.css'
 
 // מסע ה־IQ של בוגה (/iq-test/quest, owner 16.12.2026): the same 25 adaptive questions and scoring as /iq-test, played as a
 // journey through five 3D worlds (ported from Thinkabara's Capy IQ Quest, with UGABUGA's own texts and guide).
-// The exact score is UGABUGA Pro (₪9.99, pack "iq"): the result is kept like /iq-test keeps it, so after paying the
+// The exact score is UGABUGA Pro (₪3.90, pack "iq"): the result is kept like /iq-test keeps it, so after paying the
 // visitor lands on /iq-test with the exact score open. No timer, no right/wrong during the quest.
 const N = 25, PER = 5, LAST_KEY = 'ug-iq-last'
 const WORLDS = [
@@ -25,7 +25,7 @@ const hex = n => '#' + n.toString(16).padStart(6, '0')
 const lo = iq => Math.max(60, Math.min(140, Math.floor((iq - 10) / 5) * 5))
 const FAQ = [
   { q: 'מה ההבדל בין המסע למבחן ה־IQ הרגיל?', a: 'השאלות והציון זהים: 25 שאלות חשיבה מ־13 סוגים, שמתאימות את עצמן אליכם. במסע עוברים חמישה עולמות מונפשים עם בוגה, אוספים יהלומים, ואין שעון שלוחץ.' },
-  { q: 'כמה זה עולה?', a: 'המסע בחינם, וגם טווח הציון בסוף. הציון המדויק, התעודה והכניסה ללוח השיאים הם חלק מעוגה בוגה פרו ועולים 9.99 ₪ בתשלום חד־פעמי.' },
+  { q: 'כמה זה עולה?', a: 'המסע בחינם, וגם טווח הציון בסוף. הציון המדויק, התעודה והכניסה ללוח השיאים הם חלק מעוגה בוגה פרו ועולים 3.90 ₪ בתשלום חד־פעמי.' },
   { q: 'האם זה מבחן IQ רשמי?', a: 'לא. זה מבחן חשיבה להנאה ולאתגר, ולא אבחון של פסיכולוג.' },
 ]
 
@@ -82,7 +82,7 @@ export default function IqQuest() {
       <div className="cq-chips"><span>🧠 אותן שאלות כמו מבחן ה־IQ</span><span>🎯 מתאים את עצמו אליכם</span><span>⏳ בלי שעון</span><span>💎 יהלום על כל שאלה</span></div>
       <div className="cq-worlds">{WORLDS.map((w, i) => <span key={w.name} style={{ '--c': hex(WORLD_COLORS[i].gem) }}>{w.name}</span>)}</div>
       <button type="button" className="cq-go" onClick={start}>יוצאים למסע ✨</button>
-      <p className="cq-fine">בערך 15–20 דקות. בחינם. טווח הציון בחינם; הציון המדויק בעוגה בוגה פרו (9.99 ₪). לא מבחן IQ רשמי.</p>
+      <p className="cq-fine">בערך 15–20 דקות. בחינם. טווח הציון בחינם; הציון המדויק בעוגה בוגה פרו (3.90 ₪). לא מבחן IQ רשמי.</p>
     </div>
   } else if (phase === 'q') {
     const k = answers.length, q = qs[k], w = Math.floor(k / PER)
@@ -114,7 +114,7 @@ export default function IqQuest() {
       <div className="mx-auto mt-3 max-w-md rounded-2xl border-2 border-slate-800 bg-white p-4">
         <p className="text-sm font-black text-amber-700">⭐ עוגה בוגה פרו</p>
         <ul className="cq-get list-disc ps-5"><li>הציון המדויק</li><li>כמה תשובות נכונות</li><li>תעודה אישית להורדה</li><li>כניסה ללוח השיאים</li></ul>
-        <button type="button" onClick={buy} disabled={paying} className="cq-go">{paying ? 'פותח תשלום…' : 'לציון המדויק · ₪9.99'}</button>
+        <button type="button" onClick={buy} disabled={paying} className="cq-go">{paying ? 'פותח תשלום…' : 'לציון המדויק · ₪3.90'}</button>
         <p className="mt-2 text-xs text-slate-600">תשלום חד־פעמי ומאובטח, בלי מנוי.</p>
       </div>
       <p className="mt-4 flex flex-wrap justify-center gap-2"><button type="button" onClick={start} className="rounded-xl border-2 border-slate-800 bg-white px-4 py-2 font-black">🔄 מסע חדש, שאלות חדשות</button><Link to="/iq-test/motion" className="rounded-xl border-2 border-slate-800 bg-white px-4 py-2 font-black">🏁 מירוצי תנועה</Link></p>

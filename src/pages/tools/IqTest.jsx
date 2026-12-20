@@ -22,6 +22,10 @@ const local = () => typeof location !== 'undefined' && isLocalHost(location.host
 const INK = '#0f172a'
 const FILLS = ['#ffffff', '#94a3b8', INK]
 const LAST_KEY = 'ug-iq-last'
+// Owner 20.12.2026: the end screen like Thinkabara's 15-17.12 screen (5 sales): ₪3.90, free range + strongest skill,
+// everything else (all skills, every missed question, tips, certificate, leaderboard) unlocks with the payment.
+const PRICE = '₪3.90'
+const TIPS = { numbers: 'כתבו את ההפרש בין כל שני מספרים מתחת לסדרה. אם ההפרשים לא קבועים, חפשו כפל או סדרה של הפרשים.', visual: 'בדקו כל פעם תכונה אחת בלבד: צורה, מילוי, מספר, ואז כיוון. רוב המטריצות משנות שתיים מהן.', logic: 'ציירו את הנתונים כשורה או כטבלה קטנה על דף לפני שבוחרים תשובה.', words: 'אמרו את הקשר בין שתי המילים במשפט אחד ("X הוא סוג של Y"), ואז בדקו איזו תשובה מתאימה לאותו משפט.' }
 const lo = iq => Math.max(60, Math.min(140, Math.floor((iq - 10) / 5) * 5))
 // After buying the exact score: the personality test (owner 16.12.2026).
 function PersonalityOffer() {
@@ -153,7 +157,7 @@ function saveCertificate(result, name) {
 const FAQ = [
   { q: 'כמה שאלות יש במבחן וכמה זמן הוא נמשך?', a: '25 שאלות ב־17 דקות. המבחן מתאים את עצמו אליכם: כשעונים נכון השאלה הבאה קשה יותר, וכשטועים היא קלה יותר. יש בו סדרות מספרים, מטריצות צורות, לוגיקה של לוחות, סיבוב צורות בדמיון, הסקה, פעולות סודיות וסדרות אותיות.' },
   { q: 'איך מחושב הציון?', a: 'הציון מחושב כמו במבחנים מותאמים: לא רק כמה תשובות נכונות, אלא גם כמה קשות היו השאלות שפתרתם. הציון נע בין 60 ל־160. בשוויון ציונים מנצח מי שסיים מהר יותר.' },
-  { q: 'כמה זה עולה?', a: 'המבחן עצמו בחינם, וגם טווח הציון, פרופיל היכולות וההסברים לכל שאלה. הציון המדויק, התעודה האישית והכניסה ללוח השיאים עולים 9.99 ₪ בתשלום חד־פעמי ומאובטח, בלי מנוי.' },
+  { q: 'כמה זה עולה?', a: 'המבחן עצמו בחינם, וגם טווח הציון והיכולת החזקה ביותר שלכם. הציון המדויק, כל ארבע היכולות, כל שאלה שטעיתם בה עם התשובה וההסבר, טיפ לשיפור, תעודה אישית וכניסה ללוח השיאים עולים 3.90 ₪ בתשלום חד־פעמי ומאובטח, בלי מנוי.' },
   { q: 'האם זה מבחן IQ רשמי?', a: 'לא. זה מבחן חשיבה בסגנון מבחני IQ, להנאה ולאתגר. הציון אינו אבחון מקצועי ואינו מחליף מבחן שמעביר פסיכולוג. מבחן IQ רשמי נעשה רק אצל איש מקצוע.' },
   { q: 'איך נכנסים ללוח השיאים?', a: 'בסוף המבחן מקבלים כינוי מוגרל (למשל "ינשוף חכם 42") ולוחצים על "הכניסו אותי ללוח". לא מקלידים שם ולא נשמר שום פרט אישי. יש לוח יומי, לוח שבועי ולוח של כל הזמנים.' },
   { q: 'האם רואים את התשובות הנכונות?', a: 'כן. בסוף המבחן, מתחת לציון, מופיע החלק "התשובות וההסברים": לכל שאלה רואים מה עניתם, מה התשובה הנכונה ומה הכלל שמאחוריה.' },
@@ -180,8 +184,8 @@ export default function IqTest() {
   const [challenge, setChallenge] = useState(null) // a friend's link: the same paper and the friend's score
   const [seed, setSeed] = useState('')
   const [ranked, setRanked] = useState(true)
-  // Exact score, certificate and leaderboard are UGABUGA Pro (owner 16.12.2026, ₪9.99). The range stays free.
-  const [paid, setPaid] = useState(false), [paying, setPaying] = useState(false)
+  // Exact score, certificate and leaderboard are UGABUGA Pro (owner 16.12.2026; ₪3.90 since 20.12.2026). The range stays free.
+  const [paid, setPaid] = useState(false), [paying, setPaying] = useState(false), [ask, setAsk] = useState(null), [askMsg, setAskMsg] = useState('')
   const started = useRef(0)
   const top = useRef(null)
 
@@ -256,15 +260,30 @@ export default function IqTest() {
       .then(d => { setSaved(d || 'error'); setRefresh(x => x + 1) })
   }
 
+  const order = async () => {
+    try { const j = await (await fetch('/api/pay', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ vid: payVisitor(), pack: 'iq', meta: JSON.stringify({ iq: result.iq, seed }) }) })).json(); return j?.url ? j : null } catch { return null }
+  }
   const buy = async () => {
     setPaying(true)
     try { window.gtag?.('event', 'iq_buy_click') } catch { /* ignore */ }
-    try {
-      const j = await (await fetch('/api/pay', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ vid: payVisitor(), pack: 'iq', meta: JSON.stringify({ iq: result.iq, seed }) }) })).json()
-      if (j?.url) { location.href = j.url; return }
-    } catch { /* below */ }
+    const j = await order()
+    if (j) { location.href = j.url; return }
     setPaying(false); alert('לא הצלחנו לפתוח את דף התשלום. נסו שוב בעוד רגע.')
   }
+  // "No card? Ask a parent or a friend" (like Thinkabara): the order is made here, the link goes to someone with a
+  // card, and this screen opens the score by itself once the order is paid.
+  const askParent = async () => {
+    setPaying(true)
+    try { window.gtag?.('event', 'iq_ask_click') } catch { /* ignore */ }
+    const j = await order(); setPaying(false)
+    const o = j && (j.token || new URL(j.url, location.origin).searchParams.get('o'))
+    if (j) setAsk({ url: new URL(j.url, location.origin).href, o }); else setAskMsg('לא הצלחנו ליצור קישור. נסו שוב בעוד רגע.')
+  }
+  useEffect(() => {
+    if (!ask?.o || paid) return
+    const t = setInterval(() => fetch(`/api/pay?o=${ask.o}`).then(r => r.json()).then(j => { if (j?.ok && j.status === 'paid') setPaid(true) }).catch(() => {}), 5000)
+    return () => clearInterval(t)
+  }, [ask, paid])
   const q = questions[at]
   // Sharing is free for everyone (owner 16.12.2026: bring people to the test): before paying it shows the free range.
   const shareScore = result ? (paid ? String(result.iq) : `בין ${lo(result.iq)} ל־${lo(result.iq) + 20}`) : ''
@@ -289,7 +308,7 @@ export default function IqTest() {
         </ul>
         {best && <p className="mt-4 rounded-xl bg-white px-3 py-2 text-center font-black">השיא שלכם: {best.iq} · {clock(best.seconds)}. מוכנים לשבור אותו?</p>}
         <button type="button" onClick={() => start(challenge?.seed, challenge ? 'challenge' : warmupFrom ? warmupFrom + '_warmup' : 'test')} className="mt-5 w-full rounded-2xl border-2 border-slate-800 bg-slate-900 px-6 py-4 text-2xl font-black text-white">מתחילים את המבחן בחינם ←</button>
-        <p className="mt-3 text-center text-sm text-slate-700">טווח ציון והסברים בחינם. ציון מלא ותעודה ב־9.99 ₪, לבחירתכם. לא אבחון מקצועי.</p>
+        <p className="mt-3 text-center text-sm text-slate-700">טווח הציון בחינם. הציון המדויק, כל ההסברים והתעודה ב־3.90 ₪, לבחירתכם. לא אבחון מקצועי.</p>
       </div>
       <div className="mx-auto mt-5 grid max-w-xl gap-3 sm:grid-cols-2">
         <Link to="/iq-test/quest" className="rounded-2xl border-2 border-slate-800 bg-sky-100 p-3 text-center text-slate-900"><b className="block text-lg">✨ מסע ה־IQ של בוגה</b><span className="text-sm">אותן שאלות, כהרפתקה מונפשת ובלי שעון</span></Link>
@@ -327,22 +346,42 @@ export default function IqTest() {
           <p className="text-7xl font-black">{result.iq}</p>
           <p className="mt-1 text-2xl font-black">{iqTitle(result.iq)}</p>
           <p className="mt-2 text-lg font-bold">{result.correct} תשובות נכונות מתוך {result.total} · זמן {clock(result.seconds)}</p>
-        </> : <>
-          <p className="text-lg font-bold">הציון שלכם נמצא בטווח</p>
-          <p className="text-5xl font-black">{lo(result.iq)}–{lo(result.iq) + 20}</p>
-          <p className="mt-3 select-none text-7xl font-black blur-md" aria-hidden="true">{result.iq}</p>
+        </> : (() => {
+          const ks = Object.keys(DOMAIN_NAMES).filter(k => result.domains[k]), sc = k => result.domains[k].got / result.domains[k].all
+          const strong = ks.sort((a, b) => sc(b) - sc(a))[0]
+          return <>
+          <p className="text-lg font-black">✅ סיימתם! הציון שלכם מוכן.</p>
+          <p className="mt-2 select-none text-7xl font-black blur-md" aria-hidden="true">{String(result.iq)[0]}??</p>
+          <p className="mt-2 text-xl font-black">🎯 טווח הציון שלכם, בחינם: {lo(result.iq)}–{lo(result.iq) + 20}</p>
+          {strong && <p className="mt-1 text-lg">💪 היכולת החזקה ביותר שלכם: <b>{DOMAIN_NAMES[strong]}</b></p>}
           <div className="mt-3 rounded-2xl border-2 border-slate-800 bg-white p-4">
-            <p className="text-sm font-black text-amber-700">⭐ עוגה בוגה פרו</p>
-            <p className="text-xl font-black">רוצים לדעת את הציון המדויק?</p>
-            <p className="mt-1">ציון מדויק, מספר התשובות הנכונות, תעודה אישית להורדה וכניסה ללוח השיאים.</p>
-            <button type="button" onClick={buy} disabled={paying} className="mt-3 rounded-xl border-2 border-slate-800 bg-orange-500 px-6 py-3 text-xl font-black text-white">{paying ? 'פותח תשלום…' : 'לציון המדויק · ₪9.99'}</button>
-            <p className="mt-2 text-xs text-slate-600">תשלום חד־פעמי ומאובטח, בלי מנוי. פרופיל היכולות וההסברים לכל שאלה נשארים בחינם.</p>
+            <p className="font-bold">עניתם על {result.total} שאלות ב־{clock(result.seconds)}. פתחו את הכול ב־<b>{PRICE}</b> בלבד:</p>
+            <ul className="mx-auto mt-2 inline-block space-y-1 text-right">
+              <li>🎯 <b>הציון המדויק</b> ומספר התשובות הנכונות</li>
+              <li>📊 כל ארבע יכולות החשיבה, עם ציון לכל אחת</li>
+              <li>❌ כל שאלה שטעיתם בה, עם התשובה הנכונה והסבר</li>
+              <li>💡 איך לשפר את היכולת החלשה ביותר</li>
+              <li>🏅 תעודה עם הציון להדפסה ולשיתוף, וכניסה ללוח השיאים</li>
+            </ul>
+            <p><button type="button" onClick={buy} disabled={paying} className="mt-3 rounded-xl border-2 border-slate-800 bg-orange-500 px-6 py-3 text-xl font-black text-white">{paying ? 'רגע אחד…' : `לראות את הציון שלי · ${PRICE}`}</button></p>
           </div>
-        </>}
-        <div className="mx-auto mt-4 max-w-md space-y-2 text-right">{Object.keys(DOMAIN_NAMES).filter(k => result.domains[k]).map(k => {
+          <div className="mt-3 rounded-2xl border-2 border-dashed border-slate-500 p-3">
+            {!ask ? <><p className="font-bold">אין כרטיס? בקשו מהורה או מחבר לפתוח לכם.</p>
+              <button type="button" onClick={askParent} disabled={paying} className="mt-2 rounded-xl border-2 border-slate-800 bg-white px-5 py-2 font-black">📲 שליחת קישור לתשלום</button>
+              {askMsg && <p role="alert" className="mt-1 text-sm">{askMsg}</p>}</>
+              : <><p>✅ הקישור מוכן. כשישלמו, הציון ייפתח <b>כאן</b>, במסך הזה.</p>
+              <p className="mt-2 flex flex-wrap justify-center gap-2">
+                <a href={`https://wa.me/?text=${encodeURIComponent(`אפשר לפתוח לי את הציון במבחן ה־IQ? זה עולה ${PRICE}: ${ask.url}`)}`} target="_blank" rel="noopener noreferrer" className="rounded-xl border-2 border-slate-800 bg-green-600 px-5 py-2 font-black text-white">וואטסאפ</a>
+                <button type="button" onClick={() => { try { navigator.clipboard.writeText(ask.url); setAskMsg('הקישור הועתק.') } catch { /* ignore */ } }} className="rounded-xl border-2 border-slate-800 bg-white px-5 py-2 font-black">העתקת הקישור</button>
+              </p>{askMsg && <p className="mt-1 text-sm">{askMsg}</p>}</>}
+          </div>
+          <p className="mt-2 text-xs text-slate-600">תשלום חד־פעמי בכרטיס אשראי, Google Pay או Apple Pay. בלי מנוי. לא אבחון מקצועי.</p>
+        </>
+        })()}
+        {paid && <div className="mx-auto mt-4 max-w-md space-y-2 text-right">{Object.keys(DOMAIN_NAMES).filter(k => result.domains[k]).map(k => {
           const pct = Math.round(result.domains[k].got * 100 / result.domains[k].all)
           return <div key={k}><p className="flex justify-between text-sm font-bold"><span>{DOMAIN_NAMES[k]}</span><span>{pct}%</span></p><div className="h-3 overflow-hidden rounded-full border border-slate-800 bg-white"><div className="h-full bg-slate-900" style={{ width: `${pct}%` }} /></div></div>
-        })}</div>
+        })}{(() => { const ks = Object.keys(DOMAIN_NAMES).filter(k => result.domains[k]), w = ks.sort((a, b) => result.domains[a].got / result.domains[a].all - result.domains[b].got / result.domains[b].all)[0]; return w ? <p className="mt-3 rounded-xl bg-white p-3 text-sm"><b>💡 לשיפור {DOMAIN_NAMES[w]}:</b> {TIPS[w]}</p> : null })()}</div>}
 
         {!paid ? null : !ranked ? <div className="mt-5 rounded-2xl border-2 border-slate-800 bg-white p-4 font-bold">
           {challenge?.score ? <p className="text-xl font-black">{result.iq > challenge.score ? `ניצחתם! ${result.iq} מול ${challenge.score} 🏆` : result.iq === challenge.score ? `תיקו: ${result.iq} מול ${challenge.score}` : `הפעם החבר ניצח: ${challenge.score} מול ${result.iq}`}</p> : <p className="text-xl font-black">סיימתם את מבחן האתגר</p>}
@@ -364,7 +403,7 @@ export default function IqTest() {
           </div>}
 
         <p className="mt-5 flex flex-wrap justify-center gap-2">
-          <a href="#iq-review-h" className="rounded-xl border-2 border-slate-800 bg-amber-300 px-5 py-3 text-lg font-black text-slate-900">📖 איפה טעיתי?</a>
+          {paid && <a href="#iq-review-h" className="rounded-xl border-2 border-slate-800 bg-amber-300 px-5 py-3 text-lg font-black text-slate-900">📖 איפה טעיתי?</a>}
           <button type="button" onClick={() => start()} className="rounded-xl border-2 border-slate-800 bg-white px-5 py-3 text-lg font-black">🔁 מבחן חדש</button>
           {paid && <button type="button" onClick={() => saveCertificate(result, saved?.me ? nickText(nick) : '')} className="rounded-xl border-2 border-slate-800 bg-white px-5 py-3 text-lg font-black">🏅 תעודה להורדה</button>}
           {<a href={share} target="_blank" rel="noopener noreferrer" className="rounded-xl border-2 border-slate-800 bg-green-600 px-5 py-3 text-lg font-black text-white">אתגרו חברים בוואטסאפ</a>}
@@ -372,14 +411,14 @@ export default function IqTest() {
         {paid && <PersonalityOffer />}
         <p className="mt-3 text-sm text-slate-700">מבחן חשיבה להנאה ולאתגר. הציון אינו אבחון מקצועי.</p>
       </div>
-      <Review key={result.seconds + '-' + result.points} questions={questions} answers={answers} />
+      {paid && <Review key={result.seconds + '-' + result.points} questions={questions} answers={answers} />}
       <Leaderboard me={me} refresh={refresh} />
     </>}
 
     {phase !== 'run' && <>
       <p className="mt-8 text-center"><Link to="/online-games/buga-iq" className="underline">בוגה IQ: 500 אתגרי מוח</Link> · <Link to="/tools/riddles" className="underline">חידות</Link></p>
       <div className="mt-10"><SeoBody paragraphs={[
-        'מבחן ה־IQ של עוגה בוגה הוא מבחן חשיבה קשה בעברית, בחינם ובלי הרשמה. יש בו 25 שאלות מ־13 סוגים בארבעה תחומים: חשיבה כמותית (סדרות, טבלאות מספרים, פעולות סודיות), תפיסה חזותית (מטריצות צורות כמו במבחני רייבן, סיבוב צורות, סדרות לוחות), היגיון וסדר, וחשיבה מילולית (יחסי מילים ויוצא דופן). בסוף מקבלים בחינם טווח ציון, פרופיל יכולות בארבעת התחומים והסבר לכל שאלה. הציון המדויק, התעודה והכניסה ללוח השיאים הם חלק מעוגה בוגה פרו, ב־9.99 ₪ בתשלום חד־פעמי.',
+        'מבחן ה־IQ של עוגה בוגה הוא מבחן חשיבה קשה בעברית, בחינם ובלי הרשמה. יש בו 25 שאלות מ־13 סוגים בארבעה תחומים: חשיבה כמותית (סדרות, טבלאות מספרים, פעולות סודיות), תפיסה חזותית (מטריצות צורות כמו במבחני רייבן, סיבוב צורות, סדרות לוחות), היגיון וסדר, וחשיבה מילולית (יחסי מילים ויוצא דופן). בסוף מקבלים בחינם טווח ציון והיכולת החזקה ביותר. הציון המדויק, ההסברים לכל שאלה, התעודה והכניסה ללוח השיאים הם חלק מעוגה בוגה פרו, ב־3.90 ₪ בתשלום חד־פעמי.',
         'בכל ניסיון המבחן נבנה מחדש, כך שאי אפשר ללמוד את התשובות בעל פה. השאלות הראשונות קלות יחסית, והאחרונות קשות גם למבוגרים. הציון נע בין 60 ל־160, ובלוח השיאים רואים מי הגיע הכי גבוה היום, השבוע ובכל הזמנים.',
         'חשוב לדעת: זה מבחן להנאה ולאתגר. הוא לא מחליף מבחן IQ רשמי שמעביר פסיכולוג, והציון אינו אבחון.',
       ]} faq={FAQ} /></div>
