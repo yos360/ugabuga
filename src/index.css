@@ -339,3 +339,10 @@ html[data-theme="dark"] body { background-color: #d7defa; }
 html[data-theme="dark"] :is(img, video, canvas, picture, iframe, .home-art, [data-keep-colors], .bcr-car, [style*="background-image"]) { filter: contrast(.95) saturate(.62) hue-rotate(180deg) invert(1); }
 .site-mobile-theme { display: flex; align-items: center; gap: 6px; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; padding: 0; }
 @media print { html[data-theme="dark"] { filter: none; } html[data-theme="dark"] body { background-color: var(--background); } html[data-theme="dark"] :is(img, video, canvas, picture, iframe, .home-art, [data-keep-colors], .bcr-car, [style*="background-image"]) { filter: none; } }
+
+/* IQ test (owner 20.12.2026): progress bone + questions slide in */
+.ug-iq-hop{display:inline-block;animation:ug-iq-hop 1.3s ease-in-out infinite}
+@keyframes ug-iq-hop{50%{transform:translateY(-4px) rotate(-12deg)}}
+.ug-iq-in{animation:ug-iq-in .35s ease both}
+@keyframes ug-iq-in{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.ug-iq-hop,.ug-iq-in{animation:none}}

@@ -324,14 +324,15 @@ export default function IqTest() {
         <span aria-label={`רמת קושי ${q.level} מתוך 5`}>{'★'.repeat(q.level)}<span className="text-slate-300">{'★'.repeat(5 - q.level)}</span></span>
         <span dir="ltr" className={`rounded-xl border-2 border-slate-800 px-3 py-1 ${left <= 60 ? 'bg-red-600 text-white' : 'bg-white text-slate-900'}`}>{clock(left)}</span>
       </div>
-      <div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-slate-900" style={{ width: `${(at / N_QUESTIONS) * 100}%` }} /></div>
-      <div className="mt-4 rounded-3xl border-2 border-slate-800 bg-[var(--postit)] p-4 text-slate-900 sketch-shadow">
+      {/* Owner 20.12.2026: a little life in the test (a bouncing bone walks along the bar, questions slide in); the puzzles themselves never move. */}
+      <div className="relative h-2 rounded-full bg-slate-200"><div className="relative h-full rounded-full bg-slate-900 transition-[width] duration-300" style={{ width: `${(at / N_QUESTIONS) * 100}%` }}><span aria-hidden="true" className="ug-iq-hop absolute -top-3 -left-3 text-xl">🦴</span></div></div>
+      <div key={at} className="ug-iq-in mt-4 rounded-3xl border-2 border-slate-800 bg-[var(--postit)] p-4 text-slate-900 sketch-shadow">
         <p className="mb-1 text-center text-sm font-bold text-slate-600">{KIND_NAMES[q.kind]}</p>
         <h2 className="mb-4 text-center text-xl font-black">{q.prompt}</h2>
         <Stem q={q} />
       </div>
-      <div className="mt-4 flex flex-wrap justify-center gap-3">
-        {q.options.map((o, i) => <button key={i} type="button" onClick={() => answer(i)} aria-label={`תשובה ${i + 1}`} className="flex min-h-16 min-w-16 items-center justify-center rounded-2xl border-2 border-slate-800 bg-white p-1 text-slate-900 hover:bg-amber-100 focus-visible:bg-amber-100">
+      <div key={'o' + at} className="mt-4 flex flex-wrap justify-center gap-3">
+        {q.options.map((o, i) => <button key={i} type="button" onClick={() => answer(i)} aria-label={`תשובה ${i + 1}`} className="ug-iq-in flex min-h-16 min-w-16 items-center justify-center rounded-2xl border-2 border-slate-800 bg-white p-1 text-slate-900 transition-transform hover:-translate-y-0.5 hover:bg-amber-100 focus-visible:bg-amber-100 active:scale-95 active:bg-amber-300">
           <Option q={q} value={o} />
         </button>)}
       </div>
