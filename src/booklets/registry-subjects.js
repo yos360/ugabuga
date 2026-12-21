@@ -106,6 +106,7 @@ import pesachGrade3 from './meta/pesach-grade-3.js'
 import pesachGrade4 from './meta/pesach-grade-4.js'
 import pesachGrade56 from './meta/pesach-grade-5-6.js'
 import pesachMiddleSchool from './meta/pesach-middle-school.js'
+import vacationTensesGender from './meta/vacation-tenses-gender-grade-2-3.js'
 
 const subject = content => () => Promise.all([import('./subjectKit.jsx'), content()]).then(([kit, c]) => ({ default: kit.bookletFor(c.default) }))
 
@@ -114,6 +115,7 @@ export const SUBJECT_BOOKLETS = [
   { ...hanukkahGrade2, load: subject(() => import('./content/hanukkah-grade-2.js')) },
   { ...hanukkahGrade3, load: subject(() => import('./content/hanukkah-grade-3.js')) },
   { ...hanukkahLashonGrade3, load: subject(() => import('./content/hanukkah-lashon-grade-3.js')) },
+  { ...vacationTensesGender, load: subject(() => import('./content/vacation-tenses-gender-grade-2-3.js')) },
   { ...hanukkahGrade4, load: subject(() => import('./content/hanukkah-grade-4.js')) },
   { ...hanukkahGrade6, load: subject(() => import('./content/hanukkah-grade-6.js')) },
   { ...hanukkahMiddleSchool, load: subject(() => import('./content/hanukkah-middle-school.js')) },

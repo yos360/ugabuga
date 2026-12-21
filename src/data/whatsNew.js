@@ -1,6 +1,7 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-21', emoji: '🏖️', title: 'שיעורי בית לחופש: עבר והווה, זכר ונקבה', blurb: 'חוברת לשון לכיתות ב׳–ג׳: ארבע הצורות של ההווה, העבר לפי הגוף, מילות זמן, זכר ונקבה בשמות ובתארים, שני קטעי קריאה ותפזורת — 16 עמודים עם דף תשובות.', to: '/booklets/vacation-tenses-gender-grade-2-3', kind: 'print' },
   { date: '2026-12-21', emoji: '⭕', title: 'מפגש פסח בגן', blurb: 'שישה מערכי מעגל של 20 דקות: יוצאים ממצרים, משה בתיבה עם ניסוי צף או שוקע, קערת הסדר, מה נשתנה, למה המצה שטוחה ומחפשים את האפיקומן. כל מערך בדף אחד להדפסה.', to: '/holidays/pesach/circle-time', kind: 'learn' },
   { date: '2026-12-21', emoji: '📚', title: 'סיפורים לפסח לגן', blurb: 'ארבעה סיפורים מקוריים להקראה: הבצק שרצה להיות גבוה, הצפרדע שחיפשה מקום לישון, השאלה החמישית של אורי והאפיקומן שנעלם פעמיים.', to: '/holidays/pesach/kindergarten-stories', kind: 'learn' },
   { date: '2026-12-21', emoji: '💌', title: 'ברכות לפסח', blurb: '30 ברכות קצרות למארחים בליל הסדר, לגננת, למורה, לחברים ולמשפחה, עם כרטיסים להדפסה.', to: '/holidays/pesach/greetings', kind: 'print' },
