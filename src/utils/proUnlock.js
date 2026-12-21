@@ -16,9 +16,9 @@ export function useProUnlock(kind, code) {
     let live = true, n = 0
     const paid = new URLSearchParams(location.search).get('paid')
     const back = okTok(paid) && new URLSearchParams(location.search).get('r') !== 'fail'
-    const check = () => fetch(`/api/pro?k=${kind}&c=${encodeURIComponent(code)}${back ? '&sync=1' : ''}`).then(r => r.json()).then(j => {
+    const check = () => fetch(`/api/pro?k=${kind}&c=${encodeURIComponent(code)}${back && kind === 'rsvp' ? '&sync=1' : ''}`).then(r => r.json()).then(j => {
       if (!live) return
-      if (j?.pro) { setSt({ pro: true, waiting: false }); return }
+      if (j?.pro && (kind !== 'rsvp' || !back || j.synced === true)) { setSt({ pro: true, waiting: false }); return }
       if (back && ++n < 20) { setSt({ pro: false, waiting: true }); setTimeout(check, 3000) } else setSt({ pro: false, waiting: false })
     }).catch(() => { if (live) setSt(s => ({ ...s, waiting: false })) })
     check()

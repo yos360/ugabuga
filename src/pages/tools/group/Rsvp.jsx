@@ -437,7 +437,7 @@ function HostView({ ev, setEv, token, show, reload, onDeleted }) {
         <Link to={invitation.to} className={`${btn} mt-3 w-full`}>{invitation.label}</Link>
         {S.bringList && <Link to={S.bringList.to} className={`${btn} mt-2 w-full`}>{S.bringList.label}</Link>}
       </section>
-      {site === 'he' && <ProUnlockBox kind="rsvp" code={ev.code} used={responses.length} pro={pro.pro} waiting={pro.waiting} />}
+      {site === 'he' && ev.free_response_cap === 75 && <ProUnlockBox kind="rsvp" code={ev.code} used={responses.length} pro={pro.pro} waiting={pro.waiting} freeLimit={ev.free_response_cap} />}
       <section className={card}>
         <h2 className="text-xl font-bold">{S.reminderTitle}</h2>
         {ev.invitees?.length > 0

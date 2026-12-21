@@ -6,7 +6,7 @@ export async function rsvpProSync(env, code) {
   if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY || !code) return false
   const key = env.SUPABASE_SERVICE_ROLE_KEY
   const r = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/rsvp_set_pro`, { method: 'POST', headers: { apikey: key, ...(key.startsWith('eyJ') ? { Authorization: `Bearer ${key}` } : {}), 'Content-Type': 'application/json' }, body: JSON.stringify({ p_code: code }), signal: AbortSignal.timeout(10000) }).catch(() => null)
-  return Boolean(r?.ok)
+  return Boolean(r?.ok && await r.json().catch(() => false) === true)
 }
 export async function onRequestGet({ request, env }) {
   const u = new URL(request.url), k = u.searchParams.get('k'), c = u.searchParams.get('c') || ''
