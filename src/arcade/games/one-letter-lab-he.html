@@ -45,7 +45,7 @@ function keysFor(step,lang,n){const correct=[...step.target][step.pos];const sou
 const lang='he';
 let steps=[], index=0, selected=-1, solved=false, hintLevel=0, finished=false;
 const t=k=>ui[lang][k],current=()=>steps[index];
-function localize(){document.documentElement.lang=lang;document.documentElement.dir=lang==='he'?'rtl':'ltr';document.title=t('name');['eyebrow','name','goal','listen','instructions','hint','footer'].forEach(id=>{$[id].textContent=t(id)});$.word.setAttribute('aria-label',t('word'));$.tokens.setAttribute('aria-label',t('keys'));$.meter.setAttribute('aria-label',t('progress'));$.keylabel.textContent=t('keys')}
+function localize(){document.documentElement.lang=lang;document.documentElement.dir=lang==='he'?'rtl':'ltr';document.title=t('name');['eyebrow','name','goal','listen','instructions','hint','footer'].forEach(id=>{$[id].textContent=t(id==='instructions'?'instruction':id)});$.word.setAttribute('aria-label',t('word'));$.tokens.setAttribute('aria-label',t('keys'));$.meter.setAttribute('aria-label',t('progress'));$.keylabel.textContent=t('keys')}
 function button(c,fn){const el=document.createElement('button');el.type='button';el.textContent=c;el.addEventListener('click',fn);return el}
 function moveLabels(){ $.counter.textContent=t('count')+' '+(index+1)+' / '+steps.length;$.meter.max=steps.length;$.meter.value=index+(solved?1:0) }
 function render(){
