@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'yzqqN577zOg', kind: 'tutorial', title: 'חוברת חורף לכיתה ב׳ להדפסה: קריאה, שפה וחשבון', paths: ['/booklets/winter-grade-2'], category: 'learning', date: '2026-12-21',
+    desc: 'מדריך קצר לחוברת החורף לכיתה ב׳: מה יש ב־16 העמודים, איך מציצים בקטעי הקריאה, ואיך מדפיסים את כל החוברת, רק לתלמיד, רק את דף התשובות או עמודים בודדים. חינם ובלי הרשמה.' },
   { id: 't-a81SieAns', kind: 'tutorial', title: 'אותיות דגושות ורפות ב כ פ לכיתה א׳ — מדריך קצר', paths: ['/letters/dagesh'], category: 'learning', date: '2026-12-20',
     desc: 'מדריך קצר לדף אותיות דגושות ורפות: שני צלילים לכל אות (עם נקודה הצליל נעצר, בלי נקודה הוא נמשך), תומכי זיכרון לכיתה א׳, תרגול על המסך ב־12 מילים, ופוסטר, דף עבודה ודף תשובות להדפסה. חינם ובלי הרשמה.' },
   { id: 'Vl1FpyljUlo', kind: 'tutorial', title: 'חדר בריחה לט״ו בשבט לכיתה ולגן — מדריך קצר', paths: ['/holidays/tu-bishvat/escape-room'], category: 'holidays', date: '2026-12-19',
@@ -210,6 +212,7 @@ export const VIDEOS = [
 
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
+  '/booklets/winter-grade-2': 'חוברת חורף לכיתה ב׳',
   '/holidays/tu-bishvat/escape-room': 'חדר בריחה לט״ו בשבט',
   '/teoria': 'תרגול התאוריה',
   '/tools/sign-up': 'רשימת הרשמה',
