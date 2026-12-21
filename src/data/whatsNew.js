@@ -1,6 +1,7 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-21', emoji: '🎒', title: 'מאמר אורח: הימים הראשונים במעון', blurb: 'במדור המומחים של עוגה בוגה, צוות גן דרקונצ׳יק מסביר איך עוברת ההסתגלות למעון: מה מכינים מראש, איך נפרדים בבוקר ומה עוזר בבית.', to: '/blog/first-days-at-daycare-adjustment', kind: 'family' },
   { date: '2026-12-20', emoji: '🔐', title: 'חדר בריחה לפסח', blurb: 'חמש תחנות לפי סיפור יציאת מצרים, לגן חובה ולכיתות ג׳–ו׳: הלבנים של פרעה, משה בתיבה, עשר המכות, קריעת ים סוף ויחץ. על המקרן או להדפסה, גם במקום חיפוש אפיקומן.', to: '/holidays/pesach/escape-room', kind: 'play' },
   { date: '2026-12-20', emoji: '📖', title: 'לומדים על פסח', blurb: 'סיפור יציאת מצרים ועוד 9 סיכומים: משה, אהרן ומרים, עשר המכות, ההגדה, מה נשתנה, קערת הסדר, מצה וחמץ, ארבע כוסות, ארבעת הבנים ומנהגי העדות, עם דפי עבודה ומבחן עם מחוון.', to: '/holidays/pesach/learn', kind: 'learn' },
   { date: '2026-12-20', emoji: '📒', title: 'חוברות פסח לכל כיתה', blurb: 'שבע חוברות להדפסה, מהגן ועד חטיבת הביניים: יציאת מצרים, ליל הסדר וקערת הסדר, קריאה, חשבון ותפזורת, עם דף תשובות בכל חוברת.', to: '/booklets/pesach-grade-2', kind: 'print' },
