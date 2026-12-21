@@ -21,32 +21,31 @@ const THEMES = {
   ink: { ink: '#222', gold: '#555', bg: '#fff', text: '#111', art: false },
 }
 
-// One small card, 94 × 129, drawn at (x, y) on the sheet: three Purim objects, the title, the text.
-function Card({ x, y, text, from, c }) {
+// One small card, 94 × 129, drawn at (x, y) on the sheet: three holiday objects, the title, the text.
+function Card({ x, y, text, from, c, title, Art, icons }) {
   const lines = wrapLines(text, 27)
   const size = lines.length > 5 ? 4.6 : 5.2, gap = lines.length > 5 ? 6.6 : 7.4
   return <g transform={`translate(${x} ${y})`}>
     <rect x="0" y="0" width="94" height="129" rx="6" fill={c.bg} stroke={c.ink} strokeWidth="0.8" />
     <rect x="3" y="3" width="88" height="123" rx="4.5" fill="none" stroke={c.gold} strokeWidth="0.35" strokeDasharray="2 1.4" />
     <g style={c.art ? undefined : { filter: 'grayscale(1)' }}>
-      {[['mask', 14], ['hamantash', 36], ['raashan', 58]].map(([id, ax]) => <g key={id} transform={`translate(${ax} 12) scale(0.22)`}><PurimArt id={id} /></g>)}
+      {icons.map((id, i) => <g key={id} transform={`translate(${14 + i * 22} 12) scale(0.22)`}><Art id={id} /></g>)}
     </g>
-    <T x="47" y="50" size="9" weight="800" fill={c.ink}>פורים שמח</T>
+    <T x="47" y="50" size="9" weight="800" fill={c.ink}>{title}</T>
     {lines.map((l, i) => <T key={i} x="47" y={63 + i * gap} size={size} weight="500" fill={c.text}>{l}</T>)}
     <T x="86" y="113" size="4.4" anchor="start" fill={c.text}>לכבוד: ____________________</T>
     <T x="86" y="121" size="4.4" anchor="start" fill={c.text}>{`מאת: ${from || '____________________'}`}</T>
   </g>
 }
 
-function CardsSheet({ text, from, theme }) {
-  const c = THEMES[theme]
-  return <Sheet label="ארבעה כרטיסי ברכה לפורים לגזירה">
-    {[[102, 4], [4, 4], [102, 137], [4, 137]].map(([x, y]) => <Card key={x + '-' + y} {...{ x, y, text, from, c }} />)}
+export function CardsSheet({ text, from, c, title = 'פורים שמח', of = 'לפורים', Art = PurimArt, icons = ['mask', 'hamantash', 'raashan'] }) {
+  return <Sheet label={`ארבעה כרטיסי ברכה ${of} לגזירה`}>
+    {[[102, 4], [4, 4], [102, 137], [4, 137]].map(([x, y]) => <Card key={x + '-' + y} {...{ x, y, text, from, c, title, Art, icons }} />)}
     <path d="M100 2 V268 M2 135 H198" stroke="#888" strokeWidth="0.3" strokeDasharray="2.5 2" />
   </Sheet>
 }
 
-function GreetingItem({ g, onCard }) {
+export function GreetingItem({ g, onCard }) {
   const [copied, setCopied] = useState(false)
   const copy = async () => {
     try { await navigator.clipboard.writeText(g.text); setCopied(true); setTimeout(() => setCopied(false), 1800) } catch { /* clipboard blocked */ }
@@ -78,7 +77,7 @@ export default function PurimGreetings() {
   const text = own.trim() || findGreeting(chosen).text
   const toCard = id => { setChosen(id); setOwn(''); builder.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
   const chip = on => `min-h-[44px] rounded-full border-2 px-4 font-bold ${on ? 'border-slate-800 bg-purple-200' : 'border-[var(--border)] bg-white'}`
-  const sheet = <CardsSheet text={text} from={from.trim()} theme={theme} />
+  const sheet = <CardsSheet text={text} from={from.trim()} c={THEMES[theme]} />
   return <HolidayShell h={PURIM_H} crumb="ברכות לפורים">
     <SEO title="ברכות לפורים ופתקים למשלוח מנות — 30 ברכות קצרות וכרטיסים להדפסה" description="ברכות לפורים קצרות ומקוריות ופתקים למשלוח מנות: לגננת ולצוות, למורה, לחברים בגן ובכיתה, למשפחה ולשכנים. העתקה בלחיצה, שליחה בוואטסאפ, וכרטיסי ברכה להדפסה, ארבעה בדף, לקשור לסל. בחינם." path={PATH} structuredData={faqSchema(FAQ)} />
     <LearnArt kind="basket" />

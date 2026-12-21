@@ -308,9 +308,10 @@
    — סטטוס: פורסם (20.12.2026, https://ugabuga.co.il/holidays/pesach/word-search · https://ugabuga.co.il/holidays/pesach/math · https://ugabuga.co.il/holidays/pesach/match-game · https://ugabuga.co.il/holidays/pesach/afikoman)
 77. **פסח: חדר בריחה ולומדים על פסח.** חדר בריחה (יציאת מצרים ב־5 תחנות) ודף לומדים (יציאת מצרים, עשר המכות, ההגדה, ארבע הקושיות, קערת הסדר, מנהגי עדות) עם מבחן קצר.
    נבנה: חדר בריחה ב־2 רמות (גן: לבנים, משה בתיבה, צפרדעים, ים סוף, ארבע כוסות; ג׳–ו׳: הקיר של פרעה, דצ״ך עד״ש באח״ב, לוח ניסן, אתב״ש, יחץ) ו־10 סיכומים עם דפי עבודה ומבחן (15 שאלות, סידור אירועים, 3 פתוחות). מקושר מ־/holidays/pesach ומאזור החגים.
-   — סטטוס: נדחף (20.12.2026), עולה בבנייה הלילית, ממתין לבדיקה באתר: https://ugabuga.co.il/holidays/pesach/escape-room · https://ugabuga.co.il/holidays/pesach/learn
+   — סטטוס: פורסם (20.12.2026, נבדק באתר החי 21.12.2026): https://ugabuga.co.il/holidays/pesach/escape-room · https://ugabuga.co.il/holidays/pesach/learn
 78. **פסח: מפגש בגן, סיפורים וברכות לפסח.** בתבנית של חנוכה.
-   — סטטוס: ממתין
+   נבנה: 6 מערכי מפגש של 20 דקות (יוצאים ממצרים, משה בתיבה עם ניסוי צף או שוקע, קערת הסדר, מה נשתנה, למה המצה שטוחה, מחפשים את האפיקומן), 4 סיפורים מקוריים עם חוברות, ו־30 ברכות עם כרטיסים להדפסה. מקושר מ־/holidays/pesach, מאזור החגים ומלוח השנה בגן.
+   — סטטוס: נדחף (21.12.2026), עולה בבנייה הלילית, ממתין לבדיקה באתר: https://ugabuga.co.il/holidays/pesach/circle-time · https://ugabuga.co.il/holidays/pesach/kindergarten-stories · https://ugabuga.co.il/holidays/pesach/greetings
 
 - **צביעה — "דברים חמודים", גירפה, ברווז, אוגר, אבטיח, בית:** לא בתור. נעשה בסבב ציורים ב־ChatGPT (כמו daily-coloring-batch).
 

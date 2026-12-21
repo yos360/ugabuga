@@ -21,6 +21,9 @@ export const PESACH_H = {
     { to: base + '/word-search', label: 'תפזורת פסח', emoji: '🔎', title: 'תפזורת פסח', blurb: '3 רמות עם דף פתרון' },
     { to: base + '/escape-room', label: 'חדר בריחה', emoji: '🔐', title: 'חדר בריחה לפסח', blurb: '5 תחנות לפי יציאת מצרים, לגן ולכיתות ג׳–ו׳' },
     { to: base + '/match-game', label: 'מצא את הזהה', emoji: '🃏', title: 'מצא את הזהה לפסח', blurb: 'משחק קלפים על המסך ולהדפסה' },
+    { to: base + '/circle-time', label: 'מפגש בגן', emoji: '⭕', title: 'מפגש פסח בגן', blurb: '6 מערכי מעגל של 20 דקות לימים שלפני פסח' },
+    { to: base + '/kindergarten-stories', label: 'סיפורים לגן', emoji: '📚', title: 'סיפורים לפסח לגן', blurb: '4 סיפורים מקוריים להקראה, עם חוברת להדפסה' },
+    { to: base + '/greetings', label: 'ברכות', emoji: '💌', title: 'ברכות לפסח', blurb: '30 ברכות קצרות וכרטיסים להדפסה' },
     { to: base + '/what-to-do', label: 'חופשת פסח', emoji: '💡', title: 'מה עושים בחופשת פסח', blurb: 'רעיונות לבית, לחוץ ולדרך' },
   ],
   hub: {
@@ -52,6 +55,11 @@ export const PESACH_H = {
         ['4️⃣', 'חוברת פסח לכיתה ד׳', 'ציר זמן, עשר המכות ופסקת טיעון', '/booklets/pesach-grade-4'],
         ['5️⃣', 'חוברת פסח לכיתות ה׳–ו׳', 'מקורות, ארבעת הבנים, שברים ואחוזים', '/booklets/pesach-grade-5-6'],
         ['🎓', 'חוברת פסח לחטיבת הביניים', 'בכל דור ודור, חירות ונתונים', '/booklets/pesach-middle-school'],
+      ] },
+      { emoji: '🧸', title: 'לגן, וברכות לחג', color: 'bg-sky-100', links: [
+        ['⭕', 'מפגש פסח בגן', '6 מערכי מעגל מוכנים של 20 דקות, כל אחד בדף אחד', base + '/circle-time'],
+        ['📚', 'סיפורים לפסח לגן', '4 סיפורים מקוריים להקראה עם שאלות וחוברת', base + '/kindergarten-stories'],
+        ['💌', 'ברכות לפסח', '30 ברכות קצרות, וואטסאפ וכרטיסים להדפסה', base + '/greetings'],
       ] },
     ],
     extraCards: [{ to: '/holidays/blessings/pesach', emoji: '🍷', label: 'ברכות ליל הסדר', blurb: 'קידוש, כרפס, מצה, מרור וברכת האילנות — עם ניקוד, השמעה ודף להדפסה' }, { to: '/holidays/blessings/omer', emoji: '🌾', label: 'ברכת ספירת העומר', blurb: 'הברכה והספירה בכל ערב, לפי הנוסחים' }],

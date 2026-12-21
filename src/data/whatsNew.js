@@ -1,6 +1,9 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-21', emoji: '⭕', title: 'מפגש פסח בגן', blurb: 'שישה מערכי מעגל של 20 דקות: יוצאים ממצרים, משה בתיבה עם ניסוי צף או שוקע, קערת הסדר, מה נשתנה, למה המצה שטוחה ומחפשים את האפיקומן. כל מערך בדף אחד להדפסה.', to: '/holidays/pesach/circle-time', kind: 'learn' },
+  { date: '2026-12-21', emoji: '📚', title: 'סיפורים לפסח לגן', blurb: 'ארבעה סיפורים מקוריים להקראה: הבצק שרצה להיות גבוה, הצפרדע שחיפשה מקום לישון, השאלה החמישית של אורי והאפיקומן שנעלם פעמיים.', to: '/holidays/pesach/kindergarten-stories', kind: 'learn' },
+  { date: '2026-12-21', emoji: '💌', title: 'ברכות לפסח', blurb: '30 ברכות קצרות למארחים בליל הסדר, לגננת, למורה, לחברים ולמשפחה, עם כרטיסים להדפסה.', to: '/holidays/pesach/greetings', kind: 'print' },
   { date: '2026-12-21', emoji: '🎒', title: 'מאמר אורח: הימים הראשונים במעון', blurb: 'במדור המומחים של עוגה בוגה, צוות גן דרקונצ׳יק מסביר איך עוברת ההסתגלות למעון: מה מכינים מראש, איך נפרדים בבוקר ומה עוזר בבית.', to: '/blog/first-days-at-daycare-adjustment', kind: 'family' },
   { date: '2026-12-20', emoji: '🔐', title: 'חדר בריחה לפסח', blurb: 'חמש תחנות לפי סיפור יציאת מצרים, לגן חובה ולכיתות ג׳–ו׳: הלבנים של פרעה, משה בתיבה, עשר המכות, קריעת ים סוף ויחץ. על המקרן או להדפסה, גם במקום חיפוש אפיקומן.', to: '/holidays/pesach/escape-room', kind: 'play' },
   { date: '2026-12-20', emoji: '📖', title: 'לומדים על פסח', blurb: 'סיפור יציאת מצרים ועוד 9 סיכומים: משה, אהרן ומרים, עשר המכות, ההגדה, מה נשתנה, קערת הסדר, מצה וחמץ, ארבע כוסות, ארבעת הבנים ומנהגי העדות, עם דפי עבודה ומבחן עם מחוון.', to: '/holidays/pesach/learn', kind: 'learn' },

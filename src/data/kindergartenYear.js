@@ -25,7 +25,7 @@ export const GAN_YEAR = [
     links: [['פורים לילדים', '/holidays/purim'], ['מפגש פורים בגן', '/holidays/purim/circle-time'], ['סיפורים לפורים לגן', '/holidays/purim/kindergarten-stories'], ['רעיונות לתחפושות', '/holidays/purim/costumes'], ['משלוח מנות', '/holidays/purim/mishloach-manot'], ['מסכות לפורים', '/printables/purim-masks']] },
   { month: 'Nisan', name: 'ניסן', emoji: '🦋', themes: ['פסח — יציאת מצרים והסדר', 'אביב: פרחים, פרפרים וחרקים', 'ניקיון והתחדשות'],
     idea: 'מחפשים סימני אביב בחצר: פרח, דבורה, פרפר — ומסמנים ברשימה.',
-    links: [['פסח לילדים', '/holidays/pesach'], ['ליל הסדר עם ילדים', '/holidays/pesach/seder'], ['דבורים והאבקה', '/learn/science/bees-pollination'], ['דף צביעה: פרפר', '/printables/coloring/butterfly']] },
+    links: [['פסח לילדים', '/holidays/pesach'], ['מפגש פסח בגן', '/holidays/pesach/circle-time'], ['סיפורים לפסח לגן', '/holidays/pesach/kindergarten-stories'], ['ליל הסדר עם ילדים', '/holidays/pesach/seder'], ['דבורים והאבקה', '/learn/science/bees-pollination'], ['דף צביעה: פרפר', '/printables/coloring/butterfly']] },
   { month: 'Iyyar', name: 'אייר', emoji: '🇮🇱', themes: ['יום הזיכרון ויום העצמאות', 'סמלי המדינה', 'ל״ג בעומר — מדורה ואש'],
     idea: 'מכינים יחד דגל גדול לגן, וכל ילד מוסיף לו טביעת יד כחולה.',
     links: [['יום העצמאות לילדים', '/holidays/yom-haatzmaut'], ['סמלי המדינה', '/holidays/yom-haatzmaut/symbols'], ['ל״ג בעומר', '/holidays/lag-baomer'], ['דגלי מדינות', '/flags']] },
