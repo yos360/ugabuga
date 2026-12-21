@@ -1,5 +1,6 @@
 import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises'
 import { GROUPS, HELD_BACK } from './sitemap-groups.mjs'
+import { EXTRA_ARCADE_PATHS } from '../src/arcade/staticPaths.js'
 
 // Builds public/sitemap.xml (submitted to Google via robots.txt) from two sources:
 //   1. public/sitemap-static.xml — the hand-curated hub/category/idea/tool pages.
@@ -84,7 +85,8 @@ async function main() {
   const staticXml = await readFile(new URL('../public/sitemap-static.xml', import.meta.url), 'utf8')
 
   const seen = new Set()
-  const lines = []
+  const lines = EXTRA_ARCADE_PATHS.filter(path => !staticXml.includes(`https://ugabuga.co.il${path}</loc>`))
+    .map(path => `  <url><loc>https://ugabuga.co.il${path}</loc> <priority>0.8</priority></url>`)
   try {
     const [redirectedSlugs, games] = await Promise.all([getRedirectedGameSlugs(), getActiveGameSlugs()])
     for (const { slug, updated_at } of games) {

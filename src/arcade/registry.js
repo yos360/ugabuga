@@ -6,6 +6,21 @@ import { BRAIN_GAMES } from './brainRegistry.js'
 // placing, sliding cars) — no names, graphics or levels taken from any existing app.
 export const ARCADE = [
   {
+    slug: 'word-beacon',
+    mood: 'cozy',
+    name: 'מגדלור המילים',
+    emoji: '🔤',
+    color: '#ffd792',
+    tagline: 'מסובבים קוביות אותיות ומדליקים מגדלור',
+    seoTitle: 'מגדלור המילים – משחק קוביות אותיות והרכבת מילים בעברית',
+    description: 'מסובבים קוביות אותיות על מוט, מרכיבים מילים לפי ציור ורמז ומדליקים את המגדלור. 30 מילים בעברית בשלוש רמות, בחינם, בלי טיימר ובלי הרשמה.',
+    ages: '5+',
+    how: ['הסתכלו בתמונה וקראו את הרמז.', 'לחצו על הקוביות כדי לסובב אותן, עד שמתקבלת המילה מימין לשמאל.', 'לחצו על בדיקה. אם צדקתם המגדלור יידלק, ותוכלו להמשיך למילה הבאה.'],
+    tips: ['ברמז תראו איזו אות חסרה באחת הקוביות. השמעה זמינה כשיש קול עברי במכשיר.'],
+    skills: ['זיהוי אותיות', 'הרכבת מילים', 'איות בעברית'],
+    component: lazy(() => import('./games/WordBeacon')),
+  },
+  {
     slug: "word-wheel-crossword",
     mood: "cozy",
     emoji: "🌼",
