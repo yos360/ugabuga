@@ -6,6 +6,21 @@ import { BRAIN_GAMES } from './brainRegistry.js'
 // placing, sliding cars) — no names, graphics or levels taken from any existing app.
 export const ARCADE = [
   {
+    slug: 'one-letter-lab',
+    mood: 'cozy',
+    name: 'מעבדת אות אחת',
+    emoji: '🧪',
+    color: '#c8e8e4',
+    tagline: 'מחליפים אות אחת ומגלים מילה חדשה',
+    seoTitle: 'מעבדת אות אחת – משחק מילים ואיות בעברית',
+    description: 'החליפו אות אחת בכל פעם כדי ליצור מילה חדשה. משחק קריאה ואיות בחינם עם 24 אתגרים בעברית, איורים ורמזים, בלי טיימר ובלי הרשמה.',
+    ages: '6+',
+    how: ['קראו את הרמז והסתכלו באיור.', 'בחרו אות אחת במילה, ואז בחרו את האות שתבוא במקומה.', 'צדקתם? לחצו על השלב הבא והמשיכו למילה חדשה.'],
+    tips: ['אפשר לקבל רמז לגבי מיקום האות. לחיצה נוספת תגלה את האות עצמה.', 'אפשר להאזין לרמז אם יש קול עברי במכשיר.'],
+    skills: ['איות בעברית', 'קריאה', 'אוצר מילים'],
+    component: lazy(() => import('./games/OneLetterLab')),
+  },
+  {
     slug: 'word-beacon',
     mood: 'cozy',
     name: 'מגדלור המילים',

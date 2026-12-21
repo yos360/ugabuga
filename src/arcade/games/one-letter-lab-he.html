@@ -1,0 +1,95 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>מעבדת אות אחת</title>
+<style>
+:root{color-scheme:light;--ink:#183441;--muted:#49656c;--paper:#fffefd;--teal:#0c6359;--lab:#e9f5ed;--line:#bed8c7;--yellow:#f8ce73}*{box-sizing:border-box}body{margin:0;background:#eaf4ee;color:var(--ink);background-image:radial-gradient(#84b0a1 1px, transparent 1px);background-size:20px 20px;font:16px system-ui,Arial,sans-serif}button,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #123e8b;outline-offset:3px}[hidden]{display:none!important}
+main{max-width:1000px;margin:auto;padding:18px clamp(11px,3vw,28px)}header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 13px}.title{display:flex;gap:9px;align-items:center;min-width:0}.flask{display:grid;place-items:center;width:43px;height:43px;flex:0 0 43px;background:#1b554c;border:1px solid #086e65;border-radius:14px;box-shadow:0 3px 0 #133f39;color:#d9ffac;font-size:25px}.eyebrow{font-size:10px;font-weight:900;letter-spacing:.09em;color:#175e51;text-transform:uppercase;margin:0 0 2px}h1{font-size:clamp(24px,5.2vw,43px);line-height:1;margin:0;font-weight:950;letter-spacing:-.035em;overflow-wrap:anywhere}label.locale{flex:none;display:flex;gap:4px;align-items:center;border:1px solid #91b6a5;background:#fff;border-radius:99px;padding:4px 8px;min-height:42px}select{border:0;background:white;color:var(--ink);font-size:13px;font-weight:800;min-height:30px}
+.shell{overflow:hidden;border:1px solid #96b6aa;border-radius:24px;background:var(--paper);box-shadow:0 8px 0 #9214,0 20px 43px #2d5d4a28}.status-strip{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#174e47;color:#e9fff6;padding:10px 15px;font-size:12px;font-weight:800}.meter{width:100%;max-width:175px;height:8px;appearance:none;border:0;border-radius:99px;background:#406d65}.meter::-webkit-progress-bar{background:#406d65;border-radius:99px}.meter::-webkit-progress-value{background:#d4f5a6;border-radius:99px}.meter::-moz-progress-bar{background:#d4f5a6;border-radius:99px}
+.board{display:grid;grid-template-columns:minmax(210px,.82fr) minmax(290px,1.18fr)}.sample{padding:15px 13px;background:linear-gradient(160deg,#dceee3,#f5f9ed);border-inline-end:1px solid #c9dccc;text-align:center;display:grid;align-content:center;justify-items:center;gap:6px}.sample b{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#29665b}.specimen{width:118px;height:106px;display:grid;place-items:center;background:#fff8e5;border:1px solid #e5cf95;border-radius:32px;box-shadow:inset 0 1px #fff,0 5px #d7c99f;transform:rotate(-3deg);font-size:56px;margin:3px auto 4px}.specimen small{font-size:26px}.sample p{font-size:15px;font-weight:750;line-height:1.25;margin:3px 0 4px;max-width:31ch}.listen{background:#fdfef9;color:#214a42;border:1px solid #95b9a9;border-radius:10px;padding:6px 10px;min-height:41px;font-size:13px;font-weight:800}
+.work{padding:16px 13px;text-align:center;min-width:0}.work h2{margin:0;font-size:20px;color:var(--ink);font-weight:900}.work p.instructions{color:var(--muted);font-size:13px;line-height:1.35;margin:5px 0 13px}.bench{padding:9px 7px 12px;border:1px solid #bfd8cc;border-radius:17px;background:linear-gradient(#eff8f3,#deeee6);box-shadow:inset 0 3px 8px #56897413}.word,.tokens{display:flex;justify-content:center;gap:6px;flex-wrap:nowrap}.word{padding:2px 0 5px}.word button,.tokens button{border:1px solid #9aafaf;font-weight:900;line-height:1;background:#fffef9;color:#253c43;border-radius:10px;min-width:44px;width:clamp(45px,11vw,60px);height:52px;font-size:clamp(23px,6vw,33px);padding:0;box-shadow:0 3px #aac1b8;transition:transform .16s,background .16s}.word button[aria-pressed=true]{border-color:#20695b;background:#c4efda;box-shadow:0 3px #4a9683;transform:translateY(-2px)}.word button.hinted{outline:3px dotted #a76804;outline-offset:2px}.word button.changed{background:#dff5aa;border-color:#739141;box-shadow:0 3px #8cab57}.key-label{color:#41665f;margin:8px 0 4px;font-size:11px;font-weight:850}.tokens button{min-width:43px;width:46px;height:45px;background:#fff6db;border-color:#bea367;box-shadow:0 3px #c7b381;font-size:22px}.tokens button:disabled{opacity:.45;box-shadow:none}.tokens button.hinted{outline:3px solid #876228;outline-offset:2px}.feedback{min-height:2.9em;margin:8px 0 4px;color:#134a44;font-size:13px;font-weight:750;line-height:1.35}.buttons{display:flex;gap:7px;justify-content:center}.hint,.next{min-height:44px;border-radius:11px;border:1px solid #a4beaf;padding:6px 13px;background:#f5faf6;color:#214a42;font-weight:850}.next{background:#166b5e;color:#fff;border-color:#095449;min-width:126px}.solution .sample{background:linear-gradient(155deg,#dfeeb8,#eff9d9)}.finish .work{display:grid;align-content:center;justify-items:center}.finish .board{min-height:220px}footer{text-align:center;margin:14px 0 0;font-size:12px;color:#335348}html[dir=ltr] .word,html[dir=ltr] .tokens{direction:ltr}
+@media(max-width:680px){header{margin-bottom:10px}.board{grid-template-columns:1fr}.sample{grid-template-columns:65px 1fr auto;text-align:start;align-items:center;justify-items:start;gap:2px 9px;padding:9px 11px;border-inline-end:0;border-bottom:1px solid #c9dccc}.specimen{grid-column:1;grid-row:1/3;width:61px;height:60px;font-size:34px;margin:0;border-radius:15px}.specimen small{font-size:17px}.sample b{grid-column:2;grid-row:1}.sample p{grid-column:2;grid-row:2;font-size:13px;margin:0}.listen{grid-column:3;grid-row:1/3;padding:4px 7px;max-width:70px;font-size:11px}.work{padding:12px 9px}.status-strip{padding:8px 10px}.work h2{font-size:17px}.work p.instructions{font-size:12px;margin:4px 0 9px}.word button{width:clamp(43px,12.3vw,55px);min-width:43px;height:49px}.word.wide{gap:4px}.word.wide button{width:clamp(39px,11vw,48px);min-width:39px}.bench{padding-block:7px 10px}.flask{width:37px;height:37px;flex-basis:37px}}
+@media(max-width:345px){.word{gap:4px}.specimen{width:52px;height:55px}.sample{grid-template-columns:54px 1fr auto}.title{gap:6px}.locale span{display:none}.word.wide button{width:37px;min-width:37px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style></head><body><main>
+<header><div class="title"><div class="flask" aria-hidden="true">⚗</div><div><p id="eyebrow" class="eyebrow">אתגר קריאה</p><h1 id="name">מעבדת אות אחת</h1></div></div></header>
+<section class="shell" id="shell"><div class="status-strip"><span id="counter"></span><progress class="meter" id="meter" value="0" max="24"></progress></div>
+<div class="board"><div class="sample"><div class="specimen" id="specimen" aria-hidden="true"></div><b id="goal"></b><p id="clue"></p><button id="listen" class="listen"></button></div>
+<div class="work"><h2 id="headline"></h2><p class="instructions" id="instructions"></p>
+<div class="bench" id="bench"><div id="word" class="word" role="group"></div><p class="key-label" id="keylabel"></p><div class="tokens" id="tokens" role="group"></div></div>
+<p id="feedback" class="feedback" role="status" aria-live="polite"></p><div class="buttons"><button class="hint" id="hint" type="button"></button><button class="next" id="next" type="button" hidden></button></div></div></div></section>
+<footer id="footer"></footer>
+</main><script>
+const decks = {
+ he: [
+  [['ים'],['יד','✋','חלק הגוף שאיתו מנופפים לשלום'],['כד','🏺','כלי עם פתח צר ששמים בו מים או פרחים']],
+  [['שור'],['שיר','🎵','מילים עם מנגינה שאפשר לשיר'],['סיר','🍲','כלי עמוק שמבשלים בו על הכיריים']],
+  [['פרח'],['קרח','🧊','מים שקפאו'],['קרן','🦄','מה בולט מהמצח של חד־הקרן?']],
+  [['שלום'],['חלום','💭','סיפור שהמוח יוצר בזמן השינה'],['חלון','🪟','פתח בקיר שדרכו נכנס אור']],
+  [['נמר'],['נמל','⚓','מקום שבו אוניות עוגנות'],['גמל','🐪','חיה מדברית עם דבשת']],
+  [['סוס'],['סוף','🏁','מה מגיע אחרי הדבר האחרון?'],['נוף','🏞️','המראה שרואים כשמסתכלים על ההרים והעמק']],
+  [['גזר'],['נזר','👑','עטרה שלובשים על הראש'],['נגר','🪚','אדם שבונה רהיטים מעץ']],
+  [['כוס'],['כיס','👖','מקום קטן במכנסיים שאפשר לשים בו מפתח'],['כיף','🎉','מה מרגישים כשמשהו ממש מהנה?']],
+  [['קוף'],['קור','🥶','ההפך מחום'],['תור','🚶🚶','רצף של אנשים שמחכים אחד אחרי השני']],
+  [['דלת'],['דלי','🪣','כלי עם ידית שממלאים במים או בחול'],['כלי','🛠️','חפץ שעוזר לעשות עבודה, למשל פטיש']],
+  [['ספר'],['ספל','☕','כלי עם ידית ששותים ממנו משקה חם'],['סבל','🧳','אדם שעוזר לשאת מזוודות או חבילות']],
+  [['רשת'],['קשת','🌈','פסים צבעוניים שרואים לפעמים בשמיים אחרי הגשם'],['קשר','🪢','מה נוצר כשקושרים חבל?']],
+ ],
+};
+const ui = {
+ he:{name:'מעבדת אות אחת',eyebrow:'אתגר קריאה',lang:'שפת המשחק',count:'מהלך',progress:'התקדמות במשחק',goal:'מילת היעד',listen:'🔊 לשמוע את הרמז',head:'משנים אות אחת',instruction:'בחרו אות במילה, ואז לחצו על האות שתבוא במקומה.',word:'המילה הנוכחית',keys:'אותיות להחלפה',letter:'אות',pos:'מקום',hint:'💡 רמז',next:'לשלב הבא',again:'לשחק מחדש',wrong:'האות הזאת לא יוצרת את מילת היעד. אפשר לנסות שוב.',wrongPos:'צריך לשנות אות במקום אחר. לחצו שוב על אות במילה.',nice:'מצוין! החלפתם אות אחת וקיבלתם:',finish:'כל הניסויים הושלמו!',finishText:'פתרתם את כל 24 מהלכי האותיות.',footer:'בלי טיימר, בלי הרשמה ובלי פרסומות.',audioOff:'אין קול עברי זמין במכשיר. אפשר לקרוא את הרמז על המסך.',firstHint:'שנו את האות במקום',moreHint:'האות החדשה היא'},
+};
+const by = id => document.getElementById(id);
+const $ = Object.fromEntries(['eyebrow','name','shell','meter','counter','goal','specimen','clue','listen','headline','instructions','bench','word','keylabel','tokens','feedback','hint','next','footer'].map(id=>[id,by(id)]));
+function diff(a,b){const x=[...a],y=[...b];return x.length===y.length?x.flatMap((c,i)=>c===y[i]?[]:[i]):[]}
+function stepsFor(lang){return decks[lang].flatMap(chain=>chain.slice(1).map(([target,pic,clue],i)=>({source:chain[i][0],target,pic,clue,pos:diff(chain[i][0],target)[0]})))}
+const alphabet={he:[...'אבגדהוזחטיכלמנסעפצקרשתךםןףץ']};
+function keysFor(step,lang,n){const correct=[...step.target][step.pos];const source=[...step.source];const banned=new Set([correct,source[step.pos]]);let pool=alphabet[lang].filter(c=>!banned.has(c)&&(lang!=='he'||step.pos===source.length-1||!/[ךםןףץ]/.test(c)));let alts=[pool[(n*7+11)%pool.length]];pool=pool.filter(c=>c!==alts[0]);alts.push(pool[(n*11+3)%pool.length],pool[(n*11+9)%pool.length]);alts.splice(n%4,0,correct);return alts}
+const lang='he';
+let steps=[], index=0, selected=-1, solved=false, hintLevel=0, finished=false;
+const t=k=>ui[lang][k],current=()=>steps[index];
+function localize(){document.documentElement.lang=lang;document.documentElement.dir=lang==='he'?'rtl':'ltr';document.title=t('name');['eyebrow','name','goal','listen','instructions','hint','footer'].forEach(id=>{$[id].textContent=t(id)});$.word.setAttribute('aria-label',t('word'));$.tokens.setAttribute('aria-label',t('keys'));$.meter.setAttribute('aria-label',t('progress'));$.keylabel.textContent=t('keys')}
+function button(c,fn){const el=document.createElement('button');el.type='button';el.textContent=c;el.addEventListener('click',fn);return el}
+function moveLabels(){ $.counter.textContent=t('count')+' '+(index+1)+' / '+steps.length;$.meter.max=steps.length;$.meter.value=index+(solved?1:0) }
+function render(){
+ const s=current();$.shell.className=solved?'shell solution':'shell';
+ $.headline.textContent=t('head');$.specimen.textContent=s.pic;$.clue.textContent=s.clue;$.feedback.textContent=solved?t('nice')+' '+s.target+'.':'';
+ $.hint.hidden=solved;$.listen.hidden=false;$.bench.hidden=false;$.instructions.hidden=false;$.next.hidden=!solved;$.next.textContent=t('next');
+ $.word.classList.toggle('wide',[...s.source].length>=5);
+ $.word.replaceChildren(...[...(solved?s.target:s.source)].map((c,i)=>{
+   const b=button(c,()=>select(i));b.disabled=solved;b.setAttribute('aria-label',t('letter')+' '+c+', '+t('pos')+' '+(i+1));b.setAttribute('aria-pressed',String(i===selected));if(solved&&i===s.pos)b.classList.add('changed');return b;
+ }));
+ $.tokens.replaceChildren(...keysFor(s,lang,index).map(k=>{const b=button(k,()=>choose(k));b.disabled=true;return b}));
+ moveLabels()
+}
+function select(i){
+ if(solved||finished)return;selected=i;
+ [...$.word.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+ [...$.tokens.children].forEach(b=>{b.disabled=false});
+ $.feedback.textContent='';
+}
+function choose(k){
+ if(solved||finished||selected<0)return;
+ const s=current();
+ if(selected!==s.pos){$.feedback.textContent=t('wrongPos');return}
+ if(k!==[...s.target][s.pos]){$.feedback.textContent=t('wrong');return}
+ solved=true;render();$.next.focus({preventScroll:true});
+}
+function newGame(){if('speechSynthesis' in window)speechSynthesis.cancel();steps=stepsFor(lang);index=0;selected=-1;solved=false;hintLevel=0;finished=false;localize();render()}
+$.next.addEventListener('click',()=>{
+ if(finished){newGame();$.word.firstElementChild?.focus({preventScroll:true});return}
+ if(!solved)return;
+ if(index+1===steps.length){finished=true;$.shell.className='shell solution finish';$.headline.textContent=t('finish');$.specimen.textContent='🏅';$.clue.textContent=t('finishText');$.feedback.textContent='';$.bench.hidden=true;$.listen.hidden=true;$.instructions.hidden=true;$.next.textContent=t('again');return;}
+ index++;selected=-1;solved=false;hintLevel=0;render();$.word.firstElementChild?.focus({preventScroll:true});
+});
+$.hint.addEventListener('click',()=>{
+ if(solved||finished)return;
+ const s=current();hintLevel++;const tile=$.word.children[s.pos];tile.classList.add('hinted');
+ if(hintLevel===1){$.feedback.textContent=t('firstHint')+' '+(s.pos+1)+'.';tile.focus({preventScroll:true});return}
+ const k=[...s.target][s.pos];select(s.pos);[...$.tokens.children].find(b=>b.textContent===k)?.classList.add('hinted');$.feedback.textContent=t('moreHint')+' '+k+'.';
+});
+$.listen.addEventListener('click',()=>{
+ if(!('speechSynthesis' in window)){ $.feedback.textContent=t('audioOff');return }
+ const voice=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().split(/[-_]/)[0]===lang || lang==='he'&&/^iw([-_]|$)/i.test(v.lang));
+ if(!voice){$.feedback.textContent=t('audioOff');return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(current().clue);u.voice=voice;u.lang=voice.lang;u.rate=.88;u.onerror=e=>{if(lang===u.lang.split(/[-_]/)[0]&&e.error!=='canceled'&&e.error!=='interrupted')$.feedback.textContent=t('audioOff')};speechSynthesis.speak(u);
+});
+newGame();
+</script></body></html>
