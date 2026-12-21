@@ -53,9 +53,9 @@ How to add a booklet (see `src/booklets/registry.js` and the two existing bookle
 - [x] `math-grade-6` (done in the subject batch) — חוברת עבודה בחשבון לכיתה ו׳ (10/mo).
 - [x] `hebrew-grade-2` (done in the subject batch) — חוברת עבודה בעברית לכיתה ב׳ (10/mo).
 - [x] `oral-motor` — חוברת תרגול לחיזוק שרירי הפה (by request), 14 עמודים: נשיפה, שפתיים, לשון, לחיים, מסלול נשיפה, לוח שבועי — 2026-11-08
-- [ ] `tu-bishvat` — חוברת עבודה לט״ו בשבט (seasonal: Tu BiShvat 23.1.2027 — build in early January).
-- [ ] `purim` — חוברת עבודה לפורים (seasonal: Purim 23.3.2027 — build in late February).
-- [ ] `pesach` — חוברת עבודה לפסח (seasonal: Pesach 22.4.2027 — build in late March).
+- [x] `tu-bishvat` — built by the holiday task as a series: `tu-bishvat-gan`, `-grade-1` … `-grade-4`, `-grade-5-6`, `-middle-school` (src/booklets/meta + content) — 2026-12-17
+- [x] `purim` — built by the holiday task as a series: `purim-gan`, `-grade-1` … `-grade-4`, `-grade-5-6` — 2026-12-17
+- [x] `pesach` — built by the holiday task as a series: `pesach-gan`, `-grade-1` … `-grade-4`, `-grade-5-6`, `-middle-school` — 2026-12-20
 - [ ] `summer-grade-1` … `summer-grade-6` — חוברת קיץ למסיימי כיתה א׳–ו׳ (seasonal, ~10/mo each, peaks June–July — build in May).
 
 When this list runs out, pull fresh ideas from Keyword Planner (Windsor.ai, google_ads, seeds "חוברת עבודה …",
