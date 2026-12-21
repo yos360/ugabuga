@@ -262,6 +262,7 @@ export const MENU_DOMAINS = [
         title: 'מקצועות', icon: '📚', to: '/learn',
         items: [
           { to: '/learn/tanakh', label: 'תנ״ך לילדים', icon: '📜' },
+          { to: '/learn/judaism', label: 'יהדות: שבת, בית כנסת, משנה ומעגל החיים', icon: '✡️' },
           { to: '/learn/science', label: 'מדע וטכנולוגיה', icon: '🔬' },
           { to: '/learn/history', label: 'היסטוריה', icon: '🏺' },
           { to: '/learn/geography', label: 'גאוגרפיה ומולדת', icon: '🗺️' },
@@ -648,6 +649,7 @@ export const FOOTER_COLUMNS = [
       ['/learn/dictation', 'הכתבה אונליין'],
       ['/learn/reading', 'הבנת הנקרא'],
       ['/learn/tanakh', 'תנ״ך לילדים'],
+      ['/learn/judaism', 'יהדות ומסורת ישראל'],
       ['/learn/lashon', 'לשון עברית'],
       ['/learn/literature', 'ספרות לילדים'],
       ['/learn/arabic', 'ערבית לתלמידים'],
