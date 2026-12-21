@@ -63,7 +63,7 @@ jobs:
         if: env.CLOUDFLARE_API_TOKEN != ''
         run: npx wrangler@4 pages deploy dist --project-name=ugabuga --branch=main --commit-hash=${{ github.sha }}
 
-      - name: IndexNow: submit new/changed pages
+      - name: "IndexNow: submit new/changed pages"
         if: env.CLOUDFLARE_API_TOKEN != ''
         continue-on-error: true
         env:
