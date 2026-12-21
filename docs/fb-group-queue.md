@@ -68,3 +68,6 @@ Titles are written by the builder; never put request texts, emails, names or ids
 
 ## 2026-12-19
 - 4 דפי צביעה חדשים של מכוניות: מכונית משפחתית, מונית, מכונית פתוחה בדרך לים ושטיפת מכונית | https://ugabuga.co.il/printables/coloring/vehicles
+
+## 2026-12-21
+- שיעורי בית לחופש בלשון — עבר והווה, זכר ונקבה, 16 עמודים לכיתות ב׳–ג׳ עם דף תשובות | https://ugabuga.co.il/booklets/vacation-tenses-gender-grade-2-3
