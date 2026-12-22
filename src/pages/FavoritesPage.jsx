@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../components/ui/SEO'
-import { describeSaved, onSavedChange, removeSaved, savedPages } from '../utils/savedPages'
+import { cleanFolder, describeSaved, foldersOf, moveSaved, onSavedChange, removeSaved, renameFolder, savedPages } from '../utils/savedPages'
 
 // /favorites — "המועדפים שלי": every page saved with the ❤️ next to the breadcrumbs, newest first.
 // Lives only in this browser; nothing is sent anywhere.
@@ -25,8 +25,20 @@ function PopularTiles({ title }) {
     </li>)}</ul>
   </section>
 }
+const chip = on => `min-h-[46px] rounded-full border-2 px-4 font-bold ${on ? 'border-slate-800 bg-yellow-200 text-slate-900' : 'border-[var(--border)] bg-[var(--card)]'}`
+function Row({ x, folders }) {
+  const [naming, setNaming] = useState(false), [name, setName] = useState('')
+  const pick = v => (v === '+' ? setNaming(true) : moveSaved(x.path, v))
+  return <li className="rounded-2xl border-2 border-[var(--border)] bg-[var(--card)] p-3">
+    <div className="flex items-start gap-2"><Link to={x.path} className="flex-1 hover:underline"><b>{x.title}</b>
+      {x.desc && x.desc !== x.title && <small className="mt-0.5 block text-[var(--muted-foreground)]">{x.desc}</small>}</Link>
+      <button type="button" onClick={() => removeSaved(x.path)} className="min-h-[44px] min-w-[44px] rounded-xl" aria-label={`הסרת ${x.title} מהמועדפים`}>✕</button></div>
+    {naming ? <form className="mt-2 flex gap-2" onSubmit={e => { e.preventDefault(); if (cleanFolder(name)) moveSaved(x.path, name); setNaming(false); setName('') }}><input autoFocus value={name} maxLength={30} onChange={e => setName(e.target.value)} placeholder="שם התיקייה" aria-label="שם התיקייה החדשה" className="min-w-0 flex-1 rounded-xl border-2 border-slate-300 bg-white px-3 text-slate-900" /><button className="min-h-[44px] rounded-xl bg-slate-900 px-4 font-bold text-white">שמירה</button></form>
+      : <label className="mt-2 flex items-center gap-2 text-base">📁<select value={x.folder || ''} onChange={e => pick(e.target.value)} aria-label={`התיקייה של ${x.title}`} className="min-h-[44px] flex-1 rounded-xl border-2 border-slate-300 bg-white px-2 text-slate-900"><option value="">בלי תיקייה</option>{folders.map(f => <option key={f}>{f}</option>)}<option value="+">＋ תיקייה חדשה</option></select></label>}
+  </li>
+}
 export default function FavoritesPage() {
-  const [list, setList] = useState([])
+  const [list, setList] = useState([]), [at, setAt] = useState(''), [edit, setEdit] = useState(''), folders = foldersOf(list), open = folders.includes(at) || at === '-' ? at : '', shown = list.filter(x => !open || (open === '-' ? !x.folder : x.folder === open))
   useEffect(() => { setList(savedPages()); return onSavedChange(setList) }, [])
   // Older saves have no full title: read it from each page's prerendered <title>, once.
   useEffect(() => {
@@ -36,13 +48,13 @@ export default function FavoritesPage() {
   }, [])
   return <div className="mx-auto max-w-3xl px-4 py-8" dir="rtl">
     <SEO title="המועדפים שלי" description="הדפים, המשחקים והשיעורים ששמרתם בעוגה בוגה בלחיצה על הלב." path="/favorites" noindex />
-    <h1 className="text-center text-4xl sm:text-5xl"><span aria-hidden="true">❤️ </span>המועדפים שלי</h1>
-    <p className="mt-2 text-center text-lg text-[var(--muted-foreground)]">כל דף באתר אפשר לשמור כאן בלחיצה על 🤍 שליד הכותרת למעלה.</p>
-    {list.length ? <ul className="mt-6 grid gap-3 sm:grid-cols-2">{list.map(x => <li key={x.path} className="flex items-center gap-2 rounded-2xl border-2 border-[var(--border)] bg-[var(--card)] p-3">
-      <Link to={x.path} className="flex-1 hover:underline"><b>{x.title}</b>
-        {x.desc && x.desc !== x.title && <small className="mt-0.5 block text-[var(--muted-foreground)]">{x.desc}</small>}</Link>
-      <button type="button" onClick={() => removeSaved(x.path)} className="min-h-[40px] rounded-xl px-2 text-sm" aria-label={`הסרת ${x.title} מהמועדפים`}>✕</button>
-    </li>)}</ul>
+    <h1 className="text-center text-4xl sm:text-5xl"><span aria-hidden="true">❤️ </span>הקלסר שלי</h1>
+    <p className="mt-2 text-center text-lg text-[var(--muted-foreground)]">כל דף באתר אפשר לשמור כאן בלחיצה על 🤍 שליד הכותרת למעלה, ולסדר בתיקיות: "כיתה ג׳", "פורים", "לשבת".</p>
+    {list.length ? <>
+      {folders.length > 0 && <div className="mt-6 flex flex-wrap justify-center gap-2" role="group" aria-label="תיקיות"><button type="button" aria-pressed={!open} className={chip(!open)} onClick={() => setAt('')}>הכול ({list.length})</button>{folders.map(f => <button key={f} type="button" aria-pressed={open === f} className={chip(open === f)} onClick={() => { setAt(f); setEdit('') }}>📁 {f} ({list.filter(x => x.folder === f).length})</button>)}{list.some(x => !x.folder) && <button type="button" aria-pressed={open === '-'} className={chip(open === '-')} onClick={() => setAt('-')}>בלי תיקייה</button>}</div>}
+      {open && open !== '-' && (edit ? <form className="mx-auto mt-3 flex max-w-sm gap-2" onSubmit={e => { e.preventDefault(); const n = cleanFolder(edit); renameFolder(open, n); setAt(n); setEdit('') }}><input value={edit} maxLength={30} onChange={e => setEdit(e.target.value)} aria-label="שם חדש לתיקייה" className="min-w-0 flex-1 rounded-xl border-2 border-slate-300 bg-white px-3 text-slate-900" /><button className="min-h-[44px] rounded-xl bg-slate-900 px-4 font-bold text-white">שמירה</button></form>
+        : <p className="mt-3 text-center"><button type="button" className="min-h-[44px] px-3 font-bold underline" onClick={() => setEdit(open)}>שינוי שם</button><button type="button" className="min-h-[44px] px-3 font-bold underline" onClick={() => { renameFolder(open, ''); setAt('') }}>פירוק התיקייה (הדפים נשארים)</button></p>)}
+      <ul className="mt-6 grid gap-3 sm:grid-cols-2">{shown.map(x => <Row key={x.path} x={x} folders={folders} />)}</ul></>
       : <div className="mt-8 rounded-3xl border-2 border-dashed border-[var(--border)] p-8 text-center">
         <p className="text-5xl" aria-hidden="true">🤍</p>
         <p className="mt-2 text-lg">עוד לא שמרתם כלום. מצאתם דף, משחק או שיעור שאהבתם? לחצו על הלב שליד הכותרת שלו.</p>

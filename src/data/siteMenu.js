@@ -157,11 +157,13 @@ export const MENU_DOMAINS = [
         title: 'למורים ולכיתה', icon: '🧑‍🏫', to: '/classroom',
         items: [
           { to: '/planner', label: 'מערכת השעות — שיעור מוכן לכל שעה', icon: '🗓️' },
+          { to: '/classroom/this-week', label: 'השבוע בכיתה שלי', icon: '🗓️' },
           { to: '/classroom/by-grade', label: 'חומרים לפי כיתה', icon: '🧑‍🏫' },
           { to: '/gan', label: 'לגננת — כל מה שצריך לגן', icon: '🧸' },
           { to: '/teachers', label: 'שיעורי בית אינטראקטיביים', icon: '📚' },
           { to: '/classroom/quiz', label: 'מבחן אמריקאי אונליין', icon: '📝' },
           { to: '/printables/teacher-templates', label: 'קבצים לרכזות, לכיתה ולגן', icon: '🗂️' },
+          { to: '/printables/reading-passport', label: 'דרכון קריאה', icon: '🛂' },
           { to: '/printables/star-of-the-week', label: 'כוכב/ת השבוע — תעודה', icon: '⭐' },
           { to: '/secret-friend', label: 'גמד וענק — הגרלת שמות', icon: '🧙' },
           { to: '/thank-you-wall', label: 'קיר ברכות לגננת ולמורה', icon: '💌' },

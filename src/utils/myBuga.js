@@ -7,8 +7,8 @@ export const myGrade = () => { const g = String(read(GRADE, '')); return GRADES[
 export const saveGrade = g => write(GRADE, g)
 const KITA = ['', 'a', 'b', 'g', 'd', 'h', 'v']
 export const gradeLinks = g => g === 'gan'
-  ? [['🧸', 'הכול לגן', '/gan'], ['🖍️', 'דפי עבודה לגן', '/printables/kindergarten-worksheets'], ['🎲', 'משחקים לגן', '/games/kindergarten']]
-  : [['🎒', `הכול ל${GRADES[g]}`, `/classroom/by-grade#grade-${g}`], ['📖', 'הבנת הנקרא', `/learn/reading/grade-${g}`], ['🎲', 'משחקים', `/games/kita-${KITA[g]}`]]
+  ? [['🗓️', 'השבוע בגן', '/classroom/this-week?k=gan'], ['🧸', 'הכול לגן', '/gan'], ['🖍️', 'דפי עבודה לגן', '/printables/kindergarten-worksheets'], ['🎲', 'משחקים לגן', '/games/kindergarten']]
+  : [['🗓️', 'השבוע בכיתה', `/classroom/this-week?k=${g}`], ['🎒', `הכול ל${GRADES[g]}`, `/classroom/by-grade#grade-${g}`], ['📖', 'הבנת הנקרא', `/learn/reading/grade-${g}`], ['🎲', 'משחקים', `/games/kita-${KITA[g]}`]]
 // Content pages only: no home, shared links, forms, payments or personal pages.
 const OK = /^\/(printables|games|online-games|learn|math|tools|classroom|gan|holidays|stories|booklets|crafts|animals|ideas|letters|dictionary|unseen|english|chess|sudoku|excel|courses|adults|crosswords|escape|riddles|kids|travel|parasha|typing|recipes)\/[^?]+$/
 export const worthKeeping = (path, search = '') => OK.test(path) && !search && !/\/(week|result|admin|play\/)/.test(path)

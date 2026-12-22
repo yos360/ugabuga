@@ -37,6 +37,11 @@ export function retitleSaved(path, title) {
   const list = savedPages(), clean = String(title || '').slice(0, 120)
   if (clean && list.some(x => x.path === path && x.title !== clean)) write(list.map(x => x.path === path ? { ...x, title: clean } : x))
 }
+// "הקלסר שלי": every saved page can sit in one folder (its name, or none).
+export const cleanFolder = t => String(t || '').replace(/\s+/g, ' ').trim().slice(0, 30)
+export const foldersOf = list => [...new Set(list.map(x => x.folder).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'he'))
+export const moveSaved = (path, folder) => write(savedPages().map(x => (x.path === path ? { ...x, folder: cleanFolder(folder) || undefined } : x)))
+export const renameFolder = (from, to) => write(savedPages().map(x => (x.folder === from ? { ...x, folder: cleanFolder(to) || undefined } : x)))
 export const removeSaved = path => write(savedPages().filter(x => x.path !== path))
 export function onSavedChange(fn) {
   const handler = () => fn(savedPages())

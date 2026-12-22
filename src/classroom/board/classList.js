@@ -1,8 +1,10 @@
 // Shared class lists for every board tool (name picker, group maker, morning meeting). Stored only in this browser.
+import { loadClassRoster } from '../../utils/classRoster.js'
 const KEY = 'ugabuga-class-lists-v1'
 export const SAMPLE = ['נועה', 'איתי', 'מאיה', 'יונתן', 'תמר', 'אורי', 'שירה', 'עומר', 'ליה', 'דניאל', 'אגם', 'נועם', 'הילה', 'רון', 'יעל', 'אריאל', 'רוני', 'עידו', 'מיכל', 'גיא', 'אלה', 'יואב', 'שקד', 'עמית']
 export function loadLists() {
   try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && Array.isArray(v.lists) && v.lists.length) return v } catch {}
+  try { const r = loadClassRoster(); if (r.names.length) return { cur: 0, lists: [{ name: r.className || 'הכיתה שלי', names: r.names.join('\n') }] } } catch {}
   return { cur: 0, lists: [{ name: 'הכיתה שלי', names: SAMPLE.join('\n'), sample: true }] }
 }
 export function saveLists(v) { try { localStorage.setItem(KEY, JSON.stringify(v)) } catch {} }

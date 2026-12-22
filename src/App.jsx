@@ -337,6 +337,8 @@ const LandingGuide = lazy(() => import('./pages/content/LandingGuide'))
 const SpeechLanguageMilestones = lazy(() => import('./pages/speech/parents/LanguageMilestones'))
 const SpeechSoundAcquisition = lazy(() => import('./pages/speech/parents/SoundAcquisition'))
 const SpeechStuttering = lazy(() => import('./pages/speech/parents/Stuttering'))
+const ReadingPassport = lazy(() => import('./pages/printables/ReadingPassport'))
+const ThisWeek = lazy(() => import('./pages/classroom/ThisWeek'))
 const StarOfTheWeek = lazy(() => import('./pages/printables/StarOfTheWeek'))
 const TeacherTemplatesHub = lazy(() => import('./pages/printables/TeacherTemplates'))
 const TeacherTemplatePage = lazy(() => import('./pages/printables/TeacherTemplates').then(m => ({ default: m.TeacherTemplatePage })))
@@ -801,6 +803,7 @@ export default function App() {
               <Route path="/gan/winter-songs-toddlers" element={<WinterSongsToddlers />} />
               <Route path="/gan/winter-crafts" element={<WinterCrafts />} />
               <Route path="/weather" element={<Weather />} />
+              <Route path="/classroom/this-week" element={<ThisWeek />} />
               <Route path="/classroom/by-grade" element={<TeacherByGrade />} />
               <Route path="/classroom/subjects" element={<BugaPedia />} />
               <Route path="/bugapedia" element={<BugaPedia />} />
@@ -1076,6 +1079,7 @@ export default function App() {
               <Route path="/printables/calendar-5787" element={<CalendarPrint key="5787" preset="school-year-5787" />} />
               <Route path="/printables/home-charts" element={<HomeChartsHub />} />
               <Route path="/printables/chore-chart" element={<HomeChart key="chore-chart" preset="chore-chart" />} />
+              <Route path="/printables/reading-passport" element={<ReadingPassport />} />
               <Route path="/printables/star-of-the-week" element={<StarOfTheWeek />} />
               <Route path="/printables/teacher-templates" element={<TeacherTemplatesHub />} />
               <Route path="/printables/teacher-templates/:slug" element={<TeacherTemplatePage />} />
