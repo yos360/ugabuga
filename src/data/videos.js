@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'uDcDYwNba78', kind: 'tutorial', title: 'ללמוד ערבית לילדים: אותיות, ברכות וחידונים', paths: ['/learn/arabic'], category: 'learning', date: '2026-12-22',
+    desc: 'מדריך קצר ללימוד ערבית: בוחרים שיעור מתוך 15 לכיתות ה׳–ט׳, לומדים לומר בוקר טוב ומה עונים, מכירים את 28 האותיות ואת הצורות שלהן, עונים על חידון ומדפיסים דף עבודה או מבחן לדוגמה. חינם ובלי הרשמה.' },
   { id: 'yzqqN577zOg', kind: 'tutorial', title: 'חוברת חורף לכיתה ב׳ להדפסה: קריאה, שפה וחשבון', paths: ['/booklets/winter-grade-2'], category: 'learning', date: '2026-12-21',
     desc: 'מדריך קצר לחוברת החורף לכיתה ב׳: מה יש ב־16 העמודים, איך מציצים בקטעי הקריאה, ואיך מדפיסים את כל החוברת, רק לתלמיד, רק את דף התשובות או עמודים בודדים. חינם ובלי הרשמה.' },
   { id: 't-a81SieAns', kind: 'tutorial', title: 'אותיות דגושות ורפות ב כ פ לכיתה א׳ — מדריך קצר', paths: ['/letters/dagesh'], category: 'learning', date: '2026-12-20',
@@ -212,6 +214,7 @@ export const VIDEOS = [
 
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
+  '/learn/arabic': 'ערבית',
   '/booklets/winter-grade-2': 'חוברת חורף לכיתה ב׳',
   '/holidays/tu-bishvat/escape-room': 'חדר בריחה לט״ו בשבט',
   '/teoria': 'תרגול התאוריה',
