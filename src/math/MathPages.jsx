@@ -455,6 +455,7 @@ function TopicPage({ topic }) {
       <h1 className="mt-2 text-3xl sm:text-5xl">{h1}</h1>
       <p className="mt-2 font-bold text-[var(--muted-foreground)]">{STRANDS[topic.strand]?.label} · {g.stageLabel}</p>
       {/^word-problems-[23]$/.test(topic.slug) && <p className="mt-3"><Link to={`/math/word-problems/grade-${topic.slug.slice(-1)}`} className="ln-chip">📖 12 שאלות מילוליות עם פתרון מלא ודף להדפסה</Link></p>}
+      {topic.slug === 'money' && <p className="mt-3"><Link to="/printables/money-worksheets" className="ln-chip">🛒 דפי עבודה בקניות ועודף, וכסף משחק לגזירה</Link></p>}
       {topic.slug === 'even-odd' && <p className="mt-3"><Link to="/math/even-odd" className="ln-chip">🖨️ דפי עבודה להדפסה: לוח המאה, מיון לבתים וזוגות בציור</Link></p>}
     </header>
 

@@ -531,6 +531,7 @@ const NumberStripPage = lazy(() => import('./pages/printables/MathDeskStrips.jsx
 const WordPairsPage = lazy(() => import('./pages/words/WordPairsPage'))
 const BoardGamesHub = lazy(() => import('./pages/boardgames/BoardGamesHub'))
 const BoardGamePage = lazy(() => import('./pages/boardgames/BoardGamePage'))
+const ShoppingMath = lazy(() => import('./pages/printables/ShoppingMath'))
 const SnakesLaddersMath = lazy(() => import('./pages/printables/SnakesLaddersMath.jsx'))
 const ChessPage = lazy(() => import('./pages/chess/ChessPage'))
 const OrigamiHub = lazy(() => import('./pages/origami/OrigamiPages').then(m => ({ default: m.OrigamiHub })))
@@ -969,6 +970,7 @@ export default function App() {
               <Route path="/printables/math-worksheets/up-to-20" element={<MathWorksheets key="20" preset="20" />} />
               <Route path="/printables/math-worksheets/:slug" element={<MathWorksheets key="slug" />} />
               <Route path="/printables/math-paths" element={<MathWorksheets key="paths" preset="paths" />} />
+              <Route path="/printables/money-worksheets" element={<ShoppingMath />} />
               <Route path="/printables/math-order-puzzles" element={<MathOrderPuzzles />} />
               <Route path="/printables/math-order-puzzles/:slug" element={<MathOrderPuzzles />} />
               <Route path="/letters" element={<LettersHub />} />

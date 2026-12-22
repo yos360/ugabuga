@@ -151,7 +151,7 @@ export const MENU_DOMAINS = [
   {
     id: 'learn', label: SECTION.learn, icon: '🏫', to: '/learn',
     landingLabel: 'בית ספר — כל המקצועות',
-    prefixes: ['/learn', '/math', '/letters', '/words', '/english', '/abc', '/languages', '/typing', '/excel', '/courses', '/logic-puzzles', '/classroom/first-grade', '/printables/math-worksheets', '/printables/math-order-puzzles', '/printables/hebrew-letters', '/printables/abc-letters', '/printables/singular-plural-verbs-workbook', '/speech', '/classroom', '/teachers', '/hw', '/secret-friend', '/thank-you-wall', '/q', '/g', '/w', '/gan', '/planner', '/path', '/tutoring'],
+    prefixes: ['/learn', '/math', '/letters', '/words', '/english', '/abc', '/languages', '/typing', '/excel', '/courses', '/logic-puzzles', '/classroom/first-grade', '/printables/math-worksheets', '/printables/math-order-puzzles', '/printables/money-worksheets', '/printables/hebrew-letters', '/printables/abc-letters', '/printables/singular-plural-verbs-workbook', '/speech', '/classroom', '/teachers', '/hw', '/secret-friend', '/thank-you-wall', '/q', '/g', '/w', '/gan', '/planner', '/path', '/tutoring'],
     groups: [
       {
         title: 'למורים ולכיתה', icon: '🧑‍🏫', to: '/classroom',
@@ -185,6 +185,7 @@ export const MENU_DOMAINS = [
           { to: '/learn/multiplication-game', label: 'משחק לוח הכפל', icon: '🗺️' },
           { to: '/learn/times-tables', label: 'אתגר לוח הכפל בדקה', icon: '⏱️' },
           { to: '/printables/math-worksheets', label: 'דפי עבודה בחשבון', icon: '➕' },
+          { to: '/printables/money-worksheets', label: 'חשבון בכסף', icon: '🛒' },
           { to: '/printables/math-order-puzzles', label: 'פותרים ומסדרים', icon: '🧩' },
           { to: '/logic-puzzles', label: 'תשבצי היגיון', icon: '🧠' },
         ],

@@ -310,6 +310,7 @@ export default function MathCenters() {
       { label: 'בעיות מילוליות', href: '/math/word-problems' },
       { label: 'חוברת חשבון לכיתה ב׳', href: '/booklets/math-grade-2' },
       { label: 'איקס עיגול בחשבון', href: '/classroom/math-tic-tac-toe' },
+      { label: 'כסף משחק לגזירה ודפי עבודה בכסף', href: '/printables/money-worksheets' },
       { label: 'דפי עבודה בשעון', href: '/printables/clock-worksheets' },
     ]} /></div>
   </div>
