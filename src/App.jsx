@@ -338,6 +338,7 @@ const SpeechLanguageMilestones = lazy(() => import('./pages/speech/parents/Langu
 const SpeechSoundAcquisition = lazy(() => import('./pages/speech/parents/SoundAcquisition'))
 const SpeechStuttering = lazy(() => import('./pages/speech/parents/Stuttering'))
 const KidsBooklet = lazy(() => import('./pages/wedding/KidsBooklet'))
+const NinePages = lazy(() => import('./nine/NinePages'))
 const ReadingPassport = lazy(() => import('./pages/printables/ReadingPassport'))
 const ThisWeek = lazy(() => import('./pages/classroom/ThisWeek'))
 const StarOfTheWeek = lazy(() => import('./pages/printables/StarOfTheWeek'))
@@ -1166,6 +1167,8 @@ export default function App() {
               <Route path="/unseen/:lang" element={<UnseenRoute />} />
               <Route path="/unseen/:lang/:x" element={<UnseenRoute />} />
               <Route path="/learn/reading" element={<ReadingIndex />} />
+              <Route path="/learn/reading/nine-levels" element={<NinePages />} />
+              <Route path="/learn/reading/nine-levels/:slug" element={<NinePages />} />
               <Route path="/learn/reading/grade-2" element={<ReadingGrade key="g2" grade={2} />} />
               <Route path="/learn/reading/grade-3" element={<ReadingGrade key="g3" grade={3} />} />
               <Route path="/learn/reading/mapping-grade-2" element={<MappingGrade2 />} />
