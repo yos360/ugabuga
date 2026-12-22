@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { HDate, HebrewCalendar } from '@hebcal/core'
 import { PARASHOT, PARASHA_BOOKS, parashaSource } from '../src/data/parashot.js'
+import { PARASHA_VIDEOS } from '../src/data/parasha/videos.js'
 import { civilDate, israelToday, readingForDate } from '../src/utils/parashaCalendar.js'
 
 // Independent published Israeli calendar, fetched 2026-10-14. Exact source URLs,
@@ -72,4 +73,9 @@ test('all 55 URLs are discoverable and unknown portion slugs are a closed route 
   for (const path of ['/parasha', ...PARASHOT.map(p => `/parasha/${p.slug}`)]) assert.equal(sitemap.split(`<loc>https://ugabuga.co.il${path}</loc>`).length - 1, 1, path)
   const middleware = readFileSync(new URL('../functions/_middleware.js', import.meta.url), 'utf8')
   assert.ok(middleware.includes('/^\\/parasha\\/[^/]+$/'))
+})
+
+test('every parasha video belongs to a real portion', () => {
+  const names = new Set(PARASHOT.map(p => p.name))
+  for (const [name, id] of Object.entries(PARASHA_VIDEOS)) { assert.ok(names.has(name), name); assert.match(id, /^[\w-]{11}$/) }
 })

@@ -35,7 +35,10 @@ export default function BlogPost() {
         <h1 className="text-4xl md:text-5xl font-hand font-bold mb-4">{post.title}</h1>
         <p className="text-lg text-[var(--muted-foreground)] leading-relaxed max-w-2xl mx-auto">{post.description}</p>
         {post.guest
-          ? <p className="mt-4 text-sm text-[var(--muted-foreground)]">{fmt(post.date)} · {post.minutes} דקות קריאה · מאמר אורח מאת {post.guest.name} · <Link to="/experts" className="underline">המומחים של עוגה בוגה</Link></p>
+          ? <p className="mt-4 text-sm text-[var(--muted-foreground)]">{fmt(post.date)} · {post.minutes} דקות קריאה · מאמר אורח מאת {post.guest.byline
+            // byline: [href of the name, text after it]
+            ? <><a href={post.guest.byline[0]} target="_blank" rel="nofollow noopener noreferrer" className="underline">{post.guest.name}</a>{post.guest.byline[1]}</>
+            : post.guest.name} · <Link to="/experts" className="underline">המומחים של עוגה בוגה</Link></p>
           : <p className="mt-4 text-sm text-[var(--muted-foreground)]">{fmt(post.date)} · {post.minutes} דקות קריאה · צוות עוגה בוגה · <Link to="/editorial-policy" className="underline">איך אנחנו בודקים</Link></p>}
       </header>
       <WobblyCard hover={false} padding="p-6 md:p-8">

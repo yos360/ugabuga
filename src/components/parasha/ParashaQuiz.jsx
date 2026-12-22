@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import PrintPreview from '../ui/PrintPreview'
 import { buildParashaQuiz, quizPrintPlan, QUIZ_MODES, sourceHref, sourceLabel } from '../../utils/parashaQuiz'
+import { PARASHA_VIDEOS } from '../../data/parasha/videos'
 import './parasha-quiz.css'
 
 const dateLabel = iso => iso?.split('-').reverse().join('.')
@@ -52,6 +53,7 @@ export default function ParashaQuiz({ reading, portions, compact = false }) {
     <div className="pq-actions"><button type="button" className="pq-primary" onClick={() => open()}>הדפסה או הורדה כ־PDF</button><button type="button" onClick={() => open('teacher')}>דף תשובות למורה / להורה</button>{mode !== 'teacher' && <button type="button" onClick={() => { setCopies('30'); setMode('pack') }}>הכינו 30 תלמידים + דף מורה</button>}</div>
     <p className="pq-print-count" aria-live="polite">{mode === 'teacher' ? 'דף תשובות אחד, עם מקורות לכל שאלה.' : mode === 'pack' ? `${plan.length - 1} דפי תלמידים ללא תשובות + דף תשובות אחד, בסוף.` : `${plan.length} דפי ${mode === 'students' ? 'שאלות בלבד, בלי תשובות.' : mode === 'upside' ? 'שאלות עם מפתח תשובות הפוך.' : 'שאלות ותשובות רגילות.'}`}</p>
     <p className="pq-note">לכיתה ולבית · בשבת משחקים בעל פה · מדפיסים ומכינים לפני שבת</p>
+    {!compact && quiz.portions.filter(p => PARASHA_VIDEOS[p.name]).map(p => <p key={p.name} className="pq-more"><a href={`https://www.youtube.com/watch?v=${PARASHA_VIDEOS[p.name]}`} target="_blank" rel="noopener noreferrer">🎬 רוצים גם סרטון? משל לילדים לפרשת {p.name}, של אלעד טאוב ביוטיוב ↗</a></p>)}
     {!compact && <details className="pq-screen-questions"><summary>מציצים בשאלות ובמקורות לפני ההדפסה</summary><ol>{quiz.questions.map((q, i) => <li key={`${q.portion}-${q.q}`}><details><summary>{i + 1}. {q.q}{q.challenge && <span className="pq-challenge">מעמיקים</span>}</summary><p>{q.a}</p><QuizSources sources={q.sources} /></details></li>)}</ol></details>}
     {compact && <p className="pq-more"><Link to="/parasha">לקריאת התקציר ולכל הפרשות ←</Link></p>}
     {printing && <PrintPreview title={`בלשי הפרשה — ${printing.quiz.title}`} copies={false} onClose={() => setPrinting(null)}>{printing.plan.map(sheet => <QuizSheet key={sheet.key} quiz={printing.quiz} kind={sheet.kind} group={printing.group} date={printing.date} />)}</PrintPreview>}

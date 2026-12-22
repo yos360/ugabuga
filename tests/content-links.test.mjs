@@ -20,6 +20,7 @@ test('every inline content link points at a real page', () => {
   let count = 0
   for (const f of files) for (const m of read(f).matchAll(/\[\[([^|\]]+)\|([^\]]*)\]\]/g)) {
     count++
+    if (/^https:\/\/[^\s]+$/.test(m[2])) continue // another site (guest articles)
     const path = m[2].split('#')[0].split('?')[0]
     if (!path.startsWith('/') || !exists(path)) bad.push(`${f}: ${m[0]}`)
   }
@@ -31,7 +32,7 @@ test('no half-written link markup', () => {
   const bad = []
   for (const f of files) {
     // JS arrays also start with [[ — only "[[" followed by a Hebrew label counts as markup.
-    const s = read(f).replace(/\[\[[^|\]]+\|\/[^\]\s]*\]\]/g, '')
+    const s = read(f).replace(/\[\[[^|\]]+\|(?:\/|https:\/\/)[^\]\s]*\]\]/g, '')
     if (/\[\[[א-ת]/.test(s)) bad.push(f)
   }
   assert.deepEqual(bad, [])
