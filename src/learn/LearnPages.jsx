@@ -389,7 +389,8 @@ export function ReadingIndex() {
     <p className="text-lg leading-relaxed mb-6">תרגול הבנת הנקרא לפי כיתה: בכל עמוד {PER_GRADE} קטעים באורך ובאוצר המילים שמתאימים לשכבה, עם שאלות סגורות, שאלות פתוחות ושאלות הסקה — ודף תשובות להדפסה.</p>
     <h2 className="mb-3 text-3xl font-black">בוחרים כיתה</h2>
     <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">{GRADE_LEVELS.map(g => <Link key={g} to={gradeHref(g)} className="ln-box card-lift text-center"><div className="text-3xl font-black">כיתה {GRADE_LETTER[g]}</div><small>{GRADED_READING.filter(r => r.level === g).length} קטעים עם שאלות</small></Link>)}</div>
-    <p className="ln-box mt-6 text-lg">🎓 לכיתות ה׳–י״ב ולבגרות: <Link to="/unseen" className="font-bold underline">אנסין — תרגול באנגלית ובעברית</Link>, עם שאלות אמריקאיות, הסבר לכל תשובה וטיימר.</p>
+    <p className="ln-box mt-6 text-lg">🪜 ילדים ברמות שונות באותה כיתה? <Link to="/learn/reading/nine-levels" className="font-bold underline">סיפור אחד בתשע רמות קריאה</Link>: רמה לכל ילד, ושיחה אחת לכולם.</p>
+    <p className="ln-box mt-4 text-lg">🎓 לכיתות ה׳–י״ב ולבגרות: <Link to="/unseen" className="font-bold underline">אנסין — תרגול באנגלית ובעברית</Link>, עם שאלות אמריקאיות, הסבר לכל תשובה וטיימר.</p>
     <p className="ln-box mt-4 text-lg">🇬🇧 רוצים לתרגל קריאה באנגלית? <Link to="/en/reading-comprehension" className="font-bold underline">הבנת הנקרא באנגלית</Link> — קטעים מקוריים עם שאלות, הסבר לכל תשובה ומילון קטן, מכיתה ג׳ ועד כיתה ט׳.</p>
     <h2 className="mt-10 mb-3 text-3xl font-black">כל הקטעים לפי כיתה</h2>
     {GRADE_LEVELS.map(g => <section key={g} className="mb-6"><h3 className="mb-2 text-xl font-bold"><Link to={gradeHref(g)} className="underline">כיתה {GRADE_LETTER[g]}</Link></h3>

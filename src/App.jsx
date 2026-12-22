@@ -277,6 +277,7 @@ const PurimGreetings = lazy(() => import('./pages/holidays/PurimGreetings'))
 const TuBishvatKindergartenStories = lazy(() => import('./pages/holidays/TuBishvatKindergartenStories'))
 const HanukkahCircleTime = lazy(() => import('./pages/holidays/HanukkahCircleTime'))
 const WinterCircleTime = lazy(() => import('./pages/gan/WinterCircleTime'))
+const GanDay = lazy(() => import('./pages/gan/StopCalmThink').then(m => ({ default: m.GanDay })))
 const WinterSongsToddlers = lazy(() => import('./pages/gan/WinterSongsToddlers'))
 const WinterCrafts = lazy(() => import('./pages/gan/WinterCrafts'))
 const DageshLetters = lazy(() => import('./pages/letters/DageshLetters'))
@@ -337,6 +338,8 @@ const LandingGuide = lazy(() => import('./pages/content/LandingGuide'))
 const SpeechLanguageMilestones = lazy(() => import('./pages/speech/parents/LanguageMilestones'))
 const SpeechSoundAcquisition = lazy(() => import('./pages/speech/parents/SoundAcquisition'))
 const SpeechStuttering = lazy(() => import('./pages/speech/parents/Stuttering'))
+const KidsBooklet = lazy(() => import('./pages/wedding/KidsBooklet'))
+const NinePages = lazy(() => import('./nine/NinePages'))
 const ReadingPassport = lazy(() => import('./pages/printables/ReadingPassport'))
 const ThisWeek = lazy(() => import('./pages/classroom/ThisWeek'))
 const StarOfTheWeek = lazy(() => import('./pages/printables/StarOfTheWeek'))
@@ -702,6 +705,9 @@ const EnglishExtra = lazy(() => import('./en/EnglishExtra'))
 
 function Loading() {
   const { pathname } = useLocation()
+  // First page of a visit: the pre-rendered page stays on the screen until its code arrives (it used to flash a loading card).
+  const first = window.__PAGE_HTML__
+  if (first?.html && first.path === pathname) return <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: first.html }} />
   if (pathname === '/en' || pathname.startsWith('/en/')) return <p className="en-loading" role="status">Loading your activity…</p>
   return (
     <div className="flex min-h-[65vh] items-center justify-center px-4 py-16" role="status" aria-live="polite">
@@ -710,8 +716,7 @@ function Loading() {
         <div className="mx-auto mt-5 h-3 w-full overflow-hidden rounded-full bg-[var(--muted)]">
           <div className="h-full w-2/3 animate-pulse rounded-full bg-[var(--accent)]" />
         </div>
-        <p className="mt-5 font-hand text-2xl font-bold text-[var(--ink)]">BUGA מכין את המשחק…</p>
-        <p className="mt-2 text-sm text-[var(--muted-foreground)]">טוענים את השאלות והאפשרויות. זה אמור לקחת רגע.</p>
+        <p className="mt-5 font-hand text-2xl font-bold text-[var(--ink)]">כבר מגיע…</p>
       </div>
     </div>
   )
@@ -723,7 +728,7 @@ export default function App() {
       <BrowserRouter>
         <NavigationHistoryProvider><Layout>
           <PageErrorBoundary>
-          <Suspense fallback={<Loading />}>
+          <div data-page-root style={{ display: 'contents' }}><Suspense fallback={<Loading />}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/travel/kit" element={<TravelKit />} />
@@ -800,6 +805,7 @@ export default function App() {
               <Route path="/gan/crafts" element={<GanCrafts />} />
               <Route path="/gan/winter-circle-time" element={<WinterCircleTime />} />
               <Route path="/gan/stop-calm-think" element={<StopCalmThink />} />
+              <Route path="/gan/teacher-day-activities" element={<GanDay />} />
               <Route path="/gan/winter-songs-toddlers" element={<WinterSongsToddlers />} />
               <Route path="/gan/winter-crafts" element={<WinterCrafts />} />
               <Route path="/weather" element={<Weather />} />
@@ -927,6 +933,7 @@ export default function App() {
               <Route path="/invitation/bar-mitzvah" element={<MitzvahInvitation key="bar" occasion="bar-mitzvah" />} />
               <Route path="/invitation/wedding" element={<WeddingInvitation />} />
               <Route path="/wedding" element={<WeddingHub />} />
+              <Route path="/wedding/kids-booklet" element={<KidsBooklet />} />
               <Route path="/wedding/sheva-brachot" element={<ShevaBrachot />} />
               <Route path="/wedding/anniversary-ideas" element={<AnniversaryIdeas />} />
               <Route path="/invitations" element={<Invitation />} />
@@ -1164,6 +1171,8 @@ export default function App() {
               <Route path="/unseen/:lang" element={<UnseenRoute />} />
               <Route path="/unseen/:lang/:x" element={<UnseenRoute />} />
               <Route path="/learn/reading" element={<ReadingIndex />} />
+              <Route path="/learn/reading/nine-levels" element={<NinePages />} />
+              <Route path="/learn/reading/nine-levels/:slug" element={<NinePages />} />
               <Route path="/learn/reading/grade-2" element={<ReadingGrade key="g2" grade={2} />} />
               <Route path="/learn/reading/grade-3" element={<ReadingGrade key="g3" grade={3} />} />
               <Route path="/learn/reading/mapping-grade-2" element={<MappingGrade2 />} />
@@ -1906,7 +1915,7 @@ export default function App() {
               <Route path="/parasha/:slug" element={<ParashaPage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
-          </Suspense>
+          </Suspense></div>
           </PageErrorBoundary>
         </Layout></NavigationHistoryProvider>
       </BrowserRouter>

@@ -490,7 +490,7 @@ function SeatNumber({ label, value, max, onSave }) {
     onBlur={e => { const n = Math.min(max, Math.floor(Number(e.target.value)) || 0); if (n > 0 && n !== value) onSave(n) }} /></Field>
 }
 function SeatingSection({ ev, coming, marks, onPrint, onSeatMany, onExtras }) {
-  const [, S] = useSite()
+  const [site, S] = useSite()
   const [note, setNote] = useState('')
   const [undo, setUndo] = useState(null)
   const count = ev.extras.tables || 0, perTable = ev.extras.seats || DEFAULT_SEATS
@@ -510,6 +510,7 @@ function SeatingSection({ ev, coming, marks, onPrint, onSeatMany, onExtras }) {
   return <section className={card}>
     <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-2xl font-bold">{S.seatingTitle}</h2><button onClick={onPrint} className="min-h-[44px] rounded-xl border-2 border-slate-800 px-3 font-bold">{S.entranceList}</button></div>
     <p className="mt-1 text-sm text-slate-600">{S.seatingHelp(ev.extras.show_table)}</p>
+    {site === 'he' && ev.extras.type === 'wedding' && <p className="mt-1 text-sm"><Link to="/wedding/kids-booklet" className="font-bold underline">🖍️ חוברת מודפסת לשולחן הילדים, עם השמות שלכם</Link></p>}
     <div className="mt-3 grid grid-cols-2 gap-3 sm:max-w-sm">
       <SeatNumber label={S.tablesCount} value={count} max={200} onSave={tables => onExtras({ tables })} />
       <SeatNumber label={S.seatsPerTable} value={perTable} max={MAX_SEATS} onSave={seats => onExtras({ seats })} />
@@ -566,7 +567,7 @@ function EnglishTypeMissing() {
 // Everything for the wedding, next to the RSVP form: most couples never knew the rest of the planner exists.
 const WEDDING_ALL = [['✅', 'מי מגיע', 'כמה אישרו, מי באולי ומי עוד לא ענה'], ['🪑', 'סידור שולחנות', 'בלחיצה אחת, משפחות יחד'], ['📲', 'קוד QR לכניסה', 'האורח רואה את השולחן, אתם רואים מי הגיע'],
   ['💰', 'תקציב', 'כמה עולה, כמה שולם ומה נשאר', '/wedding#budget'], ['🗓️', 'משימות', 'מה עושים ומתי, לפי התאריך שלכם', '/wedding#plan'], ['⏰', 'לוח הזמנים של הערב', 'ולכל ספק נשלח מה שנוגע אליו', '/wedding#schedule'],
-  ['💌', 'הזמנה מעוצבת', 'עם תמונה ושמות', '/invitation/wedding'], ['📖', 'אלבום', 'התמונות מסתדרות לבד', '/tools/album/wedding']]
+  ['🖍️', 'חוברת לשולחן הילדים', 'צביעה, תשבץ ומבוך עם השמות שלכם', '/wedding/kids-booklet'], ['💌', 'הזמנה מעוצבת', 'עם תמונה ושמות', '/invitation/wedding'], ['📖', 'אלבום', 'התמונות מסתדרות לבד', '/tools/album/wedding']]
 function WeddingAll() {
   return <div className="mb-10">
     <h2 className="mb-3 text-3xl font-bold">💍 כל החתונה במקום אחד</h2>

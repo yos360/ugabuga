@@ -75,7 +75,7 @@ export default function StarOfTheWeek() {
         <label className="block font-bold">שם הילד/ה — או כל השמות, שם בכל שורה
           <textarea rows={3} value={names} onChange={e => setNames(e.target.value)} placeholder={'נועה כהן\nאורי לוי'} className="mt-1 w-full rounded-xl border-2 border-slate-300 p-2 text-lg font-normal" />
         </label>
-        <UseClassRoster onUse={l => setNames(l.join('\n'))} />
+        <UseClassRoster auto={!names} onUse={l => setNames(l.join('\n'))} />
         <div className="flex flex-wrap gap-2" role="group" aria-label="כוכב או כוכבת">{chip(g === 'm', () => setG('m'), '👦 כוכב')}{chip(g === 'f', () => setG('f'), '👧 כוכבת')}{chip(g === 'both', () => setG('both'), 'כוכב/ת (רשימה מעורבת)')}</div>
         <div><p className="mb-1 font-bold">על מה?</p><div className="flex flex-wrap gap-2">{REASONS.map(r => chip(reasonId === r.id, () => setReasonId(r.id), r.label))}</div>
           {reasonId === 'custom' && <textarea rows={2} maxLength={140} value={custom} onChange={e => setCustom(e.target.value)} placeholder="למשל: על העזרה בהכנת פינת החג" aria-label="נוסח משלי" className="mt-2 w-full rounded-xl border-2 border-slate-300 p-2 text-lg" />}

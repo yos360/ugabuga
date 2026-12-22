@@ -127,13 +127,13 @@ async function readyMails(env, now) {
  }
  return { sent, failed }
 }
-// Three links for the chosen class in the coming week (/classroom/this-week); null without a class.
+// The chosen class's week: five pages, a game and the coming holiday (from /classroom/this-week); null without a class.
 export function gradeItems(grade, date) {
  const g = mailGrade(grade), name = MAIL_GRADES.find(([k]) => k === g)?.[1]
  if (!g) return null
- const p = weekPlan(g, weekStart(plusDays(date, 3))), first = p.days[0][2].at(-1)
- return { name, items: [{ title: `כל השבוע הקרוב ל${name}, יום אחרי יום`, path: `/classroom/this-week?k=${g}` }, { title: first[1], path: first[2] },
-  p.holiday ? { title: p.holiday.links[0][0], path: p.holiday.links[0][1] } : { title: p.days[1][2].at(-1)[1], path: p.days[1][2].at(-1)[2] }] }
+ const p = weekPlan(g, weekStart(plusDays(date, 3))), game = /^\/(games|live|classroom\/kids-yoga|gan\/)/, skip = new Set(['/classroom/warm-up', '/riddles/daily'])
+ const all = [...new Map(p.days.flatMap(d => d[2]).filter(x => !skip.has(x[2])).map(x => [x[2], { title: x[1], path: x[2] }])).values()], games = all.filter(x => /^\/games\//.test(x.path)), pages = all.filter(x => !game.test(x.path))
+ return { name, items: [{ title: `כל השבוע הקרוב ל${name}, יום אחרי יום`, path: `/classroom/this-week?k=${g}` }, ...pages.slice(0, 5), ...games.slice(0, 1), ...(p.holiday ? [{ title: `${p.holiday.icon} ${p.holiday.links[0][0]}`, path: p.holiday.links[0][1] }] : [])] }
 }
 async function dispatch(env, after) {
  const now = new Date(), date = israelToday(now), weekly = weeklyWindow(now)
@@ -156,7 +156,7 @@ async function dispatch(env, after) {
    const offers = r.marketing ? MAIL_OFFERS.slice(0, 1) : []
    // A missing class (or an error reading it) falls back to the general issue.
    const mine = r.weekly ? gradeItems(await rpc(env, 'get', { id: r.id }, 'mail_grade').catch(() => ''), date) : null
-   const items = [...(r.weekly ? (mine?.items || WEEKLY_MAIL[index]).slice(0, 3 - offers.length) : []), ...offers]
+   const items = [...(r.weekly ? (mine?.items || WEEKLY_MAIL[index].slice(0, 3 - offers.length)) : []), ...offers]
    if (!items.length) continue
    kind = 'weekly'; campaign = `weekly:${date}`
    subject = `${offers.length ? 'פרסומת | ' : ''}${mine ? `השבוע ל${mine.name}, מעוגה בוגה` : 'רעיונות לשבוע מעוגה בוגה'}`

@@ -42,6 +42,21 @@ export const cleanFolder = t => String(t || '').replace(/\s+/g, ' ').trim().slic
 export const foldersOf = list => [...new Set(list.map(x => x.folder).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'he'))
 export const moveSaved = (path, folder) => write(savedPages().map(x => (x.path === path ? { ...x, folder: cleanFolder(folder) || undefined } : x)))
 export const renameFolder = (from, to) => write(savedPages().map(x => (x.folder === from ? { ...x, folder: cleanFolder(to) || undefined } : x)))
+// A whole folder in one link: /favorites#f=<folder>. The list sits after the #, so it never reaches the server.
+const SAFE = /^\/[a-z0-9][a-z0-9/_?=&%.#-]{0,200}$/i
+const b64 = t => btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+export const folderLink = (name, list, origin = 'https://ugabuga.co.il') => `${origin}/favorites#f=${b64(JSON.stringify([cleanFolder(name), ...list.slice(0, 40).map(x => [x.path, String(x.title).slice(0, 60)])]))}`
+export function readFolder(hash) {
+  try {
+    const m = /[#&]f=([\w-]{8,12000})/.exec(hash || '')
+    if (!m) return null
+    const [name, ...rows] = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))))
+    const pages = rows.filter(r => Array.isArray(r) && SAFE.test(r[0]) && !r[0].startsWith('//')).slice(0, 40).map(r => ({ path: r[0], title: String(r[1] || r[0]).slice(0, 60) }))
+    return pages.length ? { name: cleanFolder(name) || 'תיקייה', pages } : null
+  } catch { return null }
+}
+// Keeps the shared pages in my binder, in a folder of the same name. Pages I already saved stay where they are.
+export const keepFolder = ({ name, pages }) => { const list = savedPages(), have = new Set(list.map(x => x.path)); write([...pages.filter(p => !have.has(p.path)).map(p => ({ ...p, desc: '', at: Date.now(), folder: name })), ...list]) }
 export const removeSaved = path => write(savedPages().filter(x => x.path !== path))
 export function onSavedChange(fn) {
   const handler = () => fn(savedPages())
