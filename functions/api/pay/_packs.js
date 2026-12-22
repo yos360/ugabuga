@@ -17,6 +17,8 @@ export const PACKS = {
   signup_pro: { sum: '19.99', name: 'רשימת הרשמה פרו', page: '/tools/sign-up', pageFor: m => `/hr/${m}`, meta: s => /^[A-Za-z0-9_-]{3,40}$/.test(s) },
   // Owner 16.12.2026: the photo video maker, clean HD download (and ten narrator voices) for 9.99 shekels.
   video: { sum: '9.99', name: 'סרטון מתמונות באיכות גבוהה', page: '/tools/photo-video', meta: s => /^[a-z0-9]{6,20}$/.test(s) },
+  // Owner 22.12.2026: the video studio, clean Full HD downloads for 30 days on the buyer's device.
+  videostudio: { sum: '9.99', name: 'סטודיו וידאו בלי סימן מים ל-30 יום', page: '/tools/video-maker', meta: s => s === 'studio' },
   test: { sum: '1', name: 'תשלום בדיקה', page: '/', meta: () => true },
 }
 export const tokenOk = t => /^[a-f0-9]{24}$/.test(String(t || ''))

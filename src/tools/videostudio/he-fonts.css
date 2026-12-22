@@ -1,0 +1,5 @@
+/* The studio's font list says "Fredoka Variable" (its name on thinkabara); here the same font is self-hosted as "Fredoka". */
+@font-face { font-family: 'Fredoka Variable'; font-weight: 300 700; font-display: swap; src: url(/fonts/fredoka-hebrew.woff2) format('woff2'); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: 'Fredoka Variable'; font-weight: 300 700; font-display: swap; src: url(/fonts/fredoka-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC, U+2122; }
+/* The floating share and present buttons would cover the timeline. */
+body:has(.vs) .pm-open, body:has(.vs) .wa-fab { display: none; }

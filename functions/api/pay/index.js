@@ -40,5 +40,5 @@ export async function onRequestGet({ request, env }) {
   const r = await env.DB.prepare('SELECT status, pack, meta, ts FROM ug_orders WHERE token = ?').bind(o).first()
   if (!r) return Response.json({ ok: false }, { status: 404 })
   const paid = r.status === 'paid'
-  return Response.json({ ok: true, status: r.status, pack: r.pack, page: PACKS[r.pack]?.page || '/', meta: paid ? r.meta : '' }, { headers: { 'cache-control': 'no-store' } })
+  return Response.json({ ok: true, status: r.status, pack: r.pack, ts: r.ts, page: PACKS[r.pack]?.page || '/', meta: paid ? r.meta : '' }, { headers: { 'cache-control': 'no-store' } })
 }

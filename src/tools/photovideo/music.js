@@ -33,7 +33,7 @@ function kick(ctx, out, t, peak = 0.9) {
 }
 
 export async function renderTrack(id, seconds, sampleRate = 44100) {
-  const tr = trackById(id), beat = 60 / tr.bpm, bar = beat * 4
+  const tr = typeof id === 'object' ? id : trackById(id), beat = 60 / tr.bpm, bar = beat * 4
   const ctx = new OfflineAudioContext(2, Math.ceil((seconds + 0.5) * sampleRate), sampleRate)
   const master = ctx.createGain(); master.gain.value = 0.5
   const comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination)

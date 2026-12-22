@@ -14,6 +14,6 @@ test('the free share on /pro is computed from the real sitemap', () => {
 })
 
 test('the free / paid boxes show the price the checkout charges', () => {
-  const pack = { iq: 'iq', ocean: 'ocean', course: 'course_cw', rsvp: 'rsvp_pro', signup: 'signup_pro', video: 'video', collage: 'collage' }
+  const pack = { videostudio: 'videostudio', iq: 'iq', ocean: 'ocean', course: 'course_cw', rsvp: 'rsvp_pro', signup: 'signup_pro', video: 'video', collage: 'collage' }
   for (const x of PRO_ITEMS) for (const k of x.id === 'courses' ? ['course_word', 'course_slides', 'course_canva', 'course_python', 'course_excel'] : [pack[x.id]]) assert.equal(x.price, PACKS[k]?.sum, x.id)
 })
