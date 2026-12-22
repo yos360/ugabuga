@@ -147,4 +147,8 @@ export const UNSEEN_VIDEOS = {
   'en-mod-g-boredom-creativity': ['Fo0uKYRB3pY'],
   'en-mod-e-disappearing-crafts': ['n0D0snJ0WSg'],
   'en-mod-g-citizen-science': ['TaXcm9U-_8g'],
+  'en-mod-e-esports-debate': ['JL061xUbxKA'],
+  'en-mod-g-city-noise': ['snmdwJGu1oc'],
+  'en-mod-g-de-extinction': ['8_fGECcsryY'],
+  'en-mod-e-night-shift-swimmer': ['WIiKR_iCquU'],
 }
