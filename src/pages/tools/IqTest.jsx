@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import IqWarmup, { trackIqEntry } from '../../components/ui/IqWarmup'
+import FreePaid from '../../components/ui/FreePaid'
 import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
@@ -297,6 +298,7 @@ export default function IqTest() {
       <h1 className="mb-2 text-center text-4xl font-black">🧠 מבחן חשיבה חינם בעברית</h1>
       <p className="mb-6 text-center text-lg text-[var(--muted-foreground)]">25 שאלות, עד 17 דקות. מתחילים בחינם, בלי הרשמה.</p>
       {!challenge && !warmupFrom && <IqWarmup surface="test" onStart={() => start(undefined, 'test_warmup')} />}
+      <FreePaid id="iq" />
       <div className="mx-auto max-w-xl rounded-3xl border-2 border-slate-800 bg-[var(--postit)] p-5 text-slate-900 sketch-shadow">
         {challenge && <p className="mb-4 rounded-xl border-2 border-slate-800 bg-white px-3 py-3 text-center text-lg font-black">🥊 חבר אתגר אתכם!{challenge.score ? ` הוא קיבל ${challenge.score}.` : ''} מתחילים מאותו אתגר, והשאלות מותאמות לתשובות שלכם.</p>}
         <ul className="space-y-2 text-lg font-bold">

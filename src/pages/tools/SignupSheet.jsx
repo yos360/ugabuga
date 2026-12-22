@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
+import FreePaid from '../../components/ui/FreePaid'
 import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import SiteInvite from '../../components/ui/SiteInvite'
@@ -349,6 +350,7 @@ export default function SignupSheet() {
       <header className="mb-7 text-center">
         <h1 className="text-4xl sm:text-5xl">📋 רשימת הרשמה</h1>
         <p className="mt-2 text-lg text-[var(--muted-foreground)]">שיחות הורים, תורנויות, מתנדבים וארוחות — כל אחד נרשם בקישור אחד, בלי אפליקציה.</p>
+        {!code && <FreePaid id="signup" />}
       </header>
       {body}
       {!owner && code && !deleted && !error && !loading && <SiteInvite context="bring" className="no-print mt-8" />}

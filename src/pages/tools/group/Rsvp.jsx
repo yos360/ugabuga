@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
+import FreePaid from '../../../components/ui/FreePaid'
 import SEO from '../../../components/ui/SEO'
 import SeoBody, { faqSchema } from '../../../components/ui/SeoBody'
 import QuickAnswer from '../../../components/ui/QuickAnswer'
@@ -666,6 +667,7 @@ function RsvpPage({ preset }) {
     {!code && <header className="mb-7 text-center">
       <h1 className="text-4xl sm:text-5xl">{preset ? `${preset.emoji} ${preset.h1}` : P.h1}</h1>
       <p className="mx-auto mt-3 max-w-2xl text-lg text-[var(--muted-foreground)]">{preset ? preset.intro : P.lead}</p>
+      {!en && <FreePaid id="rsvp" />}
     </header>}
     {!code && !preset && <QuickAnswer lang={site} q={P.quick.q} a={P.quick.a} rows={P.quick.rows} updated={P.quick.updated} />}
     {!code && !preset && en && <RsvpTypeLinks site={site} title="Start from a ready template — pick your event" />}

@@ -3,6 +3,7 @@
 // stickers, looping decorations), drag things on the screen, add narration (your own recording; ten ElevenLabs
 // voices are built but hidden until the owner turns them on). The full preview is free with a watermark; the clean HD video costs 9.99 shekels.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import FreePaid from '../../components/ui/FreePaid'
 import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import { W, H, BACKGROUNDS, SHAPES, DECOR, PALETTES, EMOJI, drawFrame, loadPhoto, hitTest, startCaptions, captionsFromText } from '../../tools/photovideo/engine'
@@ -186,6 +187,7 @@ export default function PhotoVideo() {
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'כלים', href: '/tools' }, { label: 'סרטון מתמונות' }]} />
     <h1 className="text-4xl font-black">🎬 סרטון מתמונות עם מוזיקה</h1>
     <p className="mt-2 text-lg">בוחרים עיצוב, מוסיפים תמונות, והן מתחלפות בדיוק לפי הקצב. התמונות נשארות אצלכם בטלפון.</p>
+    <FreePaid id="video" />
     <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">{DESIGNS.map(d => <button key={d.id} type="button" onClick={() => choose(d)} className={chip(pick.id === d.id)}><span className="text-2xl">{d.emoji}</span> {d.name}</button>)}</div>
     <div className="mt-5 grid gap-5 md:grid-cols-[minmax(0,340px)_1fr]">
       <div className="md:sticky md:top-20 md:self-start">

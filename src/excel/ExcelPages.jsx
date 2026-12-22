@@ -1,6 +1,7 @@
 // /excel (course hub, opens straight into the next lesson) and /excel/:slug (one lesson)
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import FreePaid from '../components/ui/FreePaid'
 import SEO from '../components/ui/SEO'
 import SeoBody, { faqSchema } from '../components/ui/SeoBody'
 import Breadcrumbs from '../components/ui/Breadcrumbs'
@@ -141,6 +142,7 @@ export function ExcelCourse() {
     <Breadcrumbs items={crumbs()} />
     <h1 className="text-4xl sm:text-5xl text-center mb-2"><span aria-hidden="true">📗 </span>קורס אקסל למתחילים</h1>
     <p className="text-center text-lg mb-5">10 שיעורים, אפס הרצאות: עושים את המשימה בגיליון, והאתר בודק מיד. השיעור הראשון חינם.</p>
+    {access.state !== 'open' && <FreePaid id="courses" />}
     <h2 className="text-2xl font-bold mb-2">שיעור {n + 1}: {firstOpen.title}</h2>
     <LessonPlayer key={firstOpen.slug} lesson={firstOpen} done={done} setDone={setDone} />
     <div className="mt-6"><BuyBox course={EXCEL_COURSE} access={access} /></div>

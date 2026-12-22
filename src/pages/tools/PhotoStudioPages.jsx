@@ -1,6 +1,7 @@
 // Pages of the photo studio: the album designer (/tools/album, per event) and the collage maker
 // (/tools/collage, per kind). SEO text and FAQ per page; the editor itself is src/studio/Studio.jsx.
 import { Link, useParams, useSearchParams, Navigate } from 'react-router-dom'
+import FreePaid from '../../components/ui/FreePaid'
 import SEO from '../../components/ui/SEO'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
@@ -103,6 +104,7 @@ export function CollagePage() {
       {Object.entries(COLLAGE).filter(([k]) => k).map(([k, x]) => <Link key={k} to={`/tools/collage/${k}`} className={`rounded-full border-2 px-4 py-1.5 font-bold ${k === kind ? 'border-[var(--border)] bg-amber-200' : 'border-slate-300 bg-white'}`}>{x.label}</Link>)}
       <Link to="/tools/image/collage" className="rounded-full border-2 border-slate-300 bg-white px-4 py-1.5 font-bold">קולאז׳ רשת מהיר</Link>
     </nav>
+    <FreePaid id="collage" />
     <Studio key={kind + n} product="collage" collage={v.kind} text={n || undefined} storageKey={`collage-${v.kind}`} />
     <div className="mt-12">
       <SeoBody paragraphs={[

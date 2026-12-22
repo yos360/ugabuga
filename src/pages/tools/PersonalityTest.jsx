@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import FreePaid from '../../components/ui/FreePaid'
 import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
@@ -86,7 +87,8 @@ export default function PersonalityTest() {
       <p className="mt-3 text-lg">50 משפטים קצרים, בערך 7 דקות. מגלים איפה אתם עומדים בחמש התכונות הגדולות של האישיות.</p>
       <div className="mt-4 flex flex-wrap justify-center gap-2">{TRAITS.map(t => <span key={t} className="rounded-full border-2 border-slate-800 bg-white px-3 py-1 font-bold">{TRAIT[t].e} {TRAIT[t].name}</span>)}</div>
       <button type="button" onClick={start} className="mt-5 rounded-xl border-2 border-slate-800 bg-violet-600 px-8 py-3 text-xl font-black text-white">מתחילים 🧩</button>
-      <p className="mt-3 text-sm text-slate-600">בחינם ובלי הרשמה. חמשת הציונים חינם; הדוח המלא הוא חלק מעוגה בוגה פרו (9.99 ₪). לא מבחן קליני.</p>
+      <FreePaid id="ocean" />
+      <p className="text-sm text-slate-600">בלי הרשמה. לא מבחן קליני.</p>
       {sc && <p className="mt-2 text-sm"><button type="button" className="font-bold underline" onClick={() => setPhase('done')}>לתוצאה הקודמת שלכם</button></p>}
     </div>}
 

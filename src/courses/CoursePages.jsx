@@ -2,6 +2,7 @@
 // A lesson is short reading, a "try it yourself" list and a 4-question quiz; passing the quiz marks it done.
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import FreePaid from '../components/ui/FreePaid'
 import SEO from '../components/ui/SEO'
 import SeoBody, { faqSchema } from '../components/ui/SeoBody'
 import Breadcrumbs from '../components/ui/Breadcrumbs'
@@ -205,6 +206,7 @@ export function CourseHome() {
       <Link className="cr-btn" to={`${COURSES_BASE}/${slug}/${first.slug}`}>{count ? 'להמשיך' : 'להתחיל'}: {first.title} ←</Link>
       {count > 0 && <span>סיימתם {count} מתוך {course.lessons.length} שיעורים</span>}
     </div>
+    {course.price && access.state !== 'open' && <FreePaid id={slug === 'claude-website' ? 'course' : 'courses'} />}
     {course.price && <BuyBox course={course} access={access} />}
     <h2 className="text-2xl font-bold mt-8 mb-3">כל השיעורים</h2>
     <LessonList course={course} done={done} open={access.state === 'open' || access.state === 'free'} />

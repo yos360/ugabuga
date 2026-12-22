@@ -1,3 +1,4 @@
+import FreePaid from '../../../components/ui/FreePaid'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../../../components/ui/SEO'
@@ -82,6 +83,7 @@ export default function IqQuest() {
       <div className="cq-chips"><span>🧠 אותן שאלות כמו מבחן ה־IQ</span><span>🎯 מתאים את עצמו אליכם</span><span>⏳ בלי שעון</span><span>💎 יהלום על כל שאלה</span></div>
       <div className="cq-worlds">{WORLDS.map((w, i) => <span key={w.name} style={{ '--c': hex(WORLD_COLORS[i].gem) }}>{w.name}</span>)}</div>
       <button type="button" className="cq-go" onClick={start}>יוצאים למסע ✨</button>
+      <FreePaid id="iq" />
       <p className="cq-fine">בערך 15–20 דקות. בחינם. טווח הציון בחינם; הציון המדויק בעוגה בוגה פרו (3.90 ₪). לא מבחן IQ רשמי.</p>
     </div>
   } else if (phase === 'q') {
