@@ -5,7 +5,7 @@ import { ownerSupabase } from '../../utils/ownerAuth'
 // each visitor once per day, split by lead, calendar app and where the button was.
 const LEAD = { week: 'שבוע לפני', month: 'חודש לפני' }
 const APP = { google: 'גוגל', apple: 'אייפון / אאוטלוק', copy: 'העתיקו קישור' }
-const SPOT = { print: 'אחרי הדפסה', home: 'עמוד הבית' }
+const SPOT = { print: 'אחרי הדפסה', home: 'עמוד הבית', pop: 'החלונית בדפי החגים' }
 // Other calendar buttons (23.11.2026): shabbat-<app>, weekly-<grade>-<app>, school-<level>-<app>, bday-<app>.
 const KIND = { shabbat: '🕯️ כניסת שבת לפי עיר', weekly: '📒 דף השבוע לכיתה', school: '🏫 חופשות בית הספר', bday: '🎂 יום ההולדת הבא' }
 const SUB = { gan: 'גן', g1: 'א׳', g2: 'ב׳', g3: 'ג׳', g4: 'ד׳', g5: 'ה׳', g6: 'ו׳', yesodi: 'יסודי', al: 'חטיבה ותיכון' }
