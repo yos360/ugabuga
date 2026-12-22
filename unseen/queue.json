@@ -81,7 +81,8 @@
   "xi": 0,
   "level": "mod-g",
   "title": "Can a Machine Be a Teacher?",
-  "skip": "video 3:37, over the 3-minute limit (14MB after compression)"
+  "youtube": "https://youtu.be/KH0LrNMj5So",
+  "uploaded": "2026-12-22"
  },
  {
   "slug": "en-g3-my-cat-mitzi",
@@ -167,7 +168,8 @@
   "xi": 0,
   "level": "mod-g",
   "title": "The Surprising Gifts of Boredom",
-  "skip": "video 3:31, over the 3-minute limit"
+  "youtube": "https://youtu.be/Fo0uKYRB3pY",
+  "uploaded": "2026-12-22"
  },
  {
   "slug": "en-g3-my-monster-bubu",
@@ -246,14 +248,16 @@
   "xi": 0,
   "level": "mod-e",
   "title": "The Last Hands",
-  "skip": "video 3:09, over the 3-minute limit"
+  "youtube": "https://youtu.be/n0D0snJ0WSg",
+  "uploaded": "2026-12-22"
  },
  {
   "slug": "en-mod-g-citizen-science",
   "xi": 0,
   "level": "mod-g",
   "title": "Science Without a Laboratory",
-  "skip": "video 3:53, over the 3-minute limit"
+  "youtube": "https://youtu.be/TaXcm9U-_8g",
+  "uploaded": "2026-12-22"
  },
  {
   "slug": "en-g3-ori-school-bag",
@@ -331,14 +335,14 @@
   "xi": 0,
   "level": "mod-e",
   "title": "Is Gaming a Real Sport?",
-  "skip": "video 3:14, over the 3-minute limit"
+  "note": "over 3 minutes: approved by Yossi 2026-12-22 (up to about 4 minutes)"
  },
  {
   "slug": "en-mod-g-city-noise",
   "xi": 0,
   "level": "mod-g",
   "title": "The Noise We No Longer Hear",
-  "skip": "video 3:30, over the 3-minute limit"
+  "note": "over 3 minutes: approved by Yossi 2026-12-22 (up to about 4 minutes)"
  },
  {
   "slug": "en-g3-rainy-day",
@@ -425,7 +429,7 @@
   "xi": 0,
   "level": "mod-g",
   "title": "Should We Bring Back the Mammoth?",
-  "skip": "video 4:02, over the 3-minute limit (11MB after compression)"
+  "note": "over 3 minutes: approved by Yossi 2026-12-22 (up to about 4 minutes)"
  },
  {
   "slug": "en-g3-tamar-breakfast",
@@ -503,14 +507,14 @@
   "xi": 0,
   "level": "mod-e",
   "title": "The Night-Shift Swimmer",
-  "skip": "video 3:07, over the 3-minute limit"
+  "note": "over 3 minutes: approved by Yossi 2026-12-22 (up to about 4 minutes)"
  },
  {
   "slug": "en-mod-g-fast-fashion",
   "xi": 0,
   "level": "mod-g",
   "title": "The Real Price of a Cheap T-Shirt",
-  "skip": "video 3:22, over the 3-minute limit"
+  "note": "over 3 minutes: approved by Yossi 2026-12-22 (up to about 4 minutes)"
  },
  {
   "slug": "en-g3-what-am-i-riddle",
@@ -597,7 +601,7 @@
   "xi": 0,
   "level": "mod-g",
   "title": "The Baskets on My Grandmother's Shelf",
-  "skip": "video 3:30, over the 3-minute limit"
+  "note": "over 3 minutes: approved by Yossi 2026-12-22 (up to about 4 minutes)"
  },
  {
   "slug": "en-g3-yoni-room",
@@ -675,14 +679,14 @@
   "xi": 0,
   "level": "mod-e",
   "title": "Why We Do What We Do Without Thinking",
-  "skip": "video 3:07, over the 3-minute limit"
+  "note": "over 3 minutes: approved by Yossi 2026-12-22 (up to about 4 minutes)"
  },
  {
   "slug": "en-mod-g-microplastics",
   "xi": 0,
   "level": "mod-g",
   "title": "The Plastic We Cannot See",
-  "skip": "video 3:38, over the 3-minute limit"
+  "note": "over 3 minutes: approved by Yossi 2026-12-22 (up to about 4 minutes)"
  },
  {
   "slug": "en-g5-library-day",
@@ -745,14 +749,14 @@
   "xi": 0,
   "level": "mod-e",
   "title": "The Shrinking Sea",
-  "skip": "video 3:11, over the 3-minute limit"
+  "note": "over 3 minutes: approved by Yossi 2026-12-22 (up to about 4 minutes)"
  },
  {
   "slug": "en-mod-g-science-of-laughter",
   "xi": 0,
   "level": "mod-g",
   "title": "Why Do We Laugh?",
-  "skip": "video 3:32, over the 3-minute limit"
+  "note": "over 3 minutes: approved by Yossi 2026-12-22 (up to about 4 minutes)"
  },
  {
   "slug": "en-g5-my-turtle-shelly",
@@ -813,14 +817,14 @@
   "xi": 0,
   "level": "mod-e",
   "title": "Greening the Concrete",
-  "skip": "video 3:08, over the 3-minute limit"
+  "note": "over 3 minutes: approved by Yossi 2026-12-22 (up to about 4 minutes)"
  },
  {
   "slug": "en-mod-g-voting-at-sixteen",
   "xi": 0,
   "level": "mod-g",
   "title": "Old Enough to Vote?",
-  "skip": "video 3:29, over the 3-minute limit"
+  "note": "over 3 minutes: approved by Yossi 2026-12-22 (up to about 4 minutes)"
  },
  {
   "slug": "en-g5-new-school-diary",
