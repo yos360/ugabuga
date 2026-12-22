@@ -8,6 +8,7 @@
 import { chromium } from 'playwright'
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 
 const ORIGIN = process.env.PREVIEW_ORIGIN || 'http://localhost:4399'
 const args = Object.fromEntries(process.argv.slice(2).map(a => a.replace(/^--/, '').split('=')))
@@ -64,9 +65,9 @@ async function worker() {
     if (!box) { console.log('skip (no sheet)', path); continue }
     await page.waitForTimeout(150)
     const file = `public/previews/${previewSlug(path)}.jpg`
-    await page.locator('[data-preview-pick]').first().screenshot({ path: new URL(file, root).pathname, type: 'jpeg', quality: 72, animations: 'disabled' })
+    await page.locator('[data-preview-pick]').first().screenshot({ path: fileURLToPath(new URL(file, root)), type: 'jpeg', quality: 72, animations: 'disabled' })
     // Keep files small: at most 600px wide (needs ffmpeg; without it the full-size shot stays).
-    const full = new URL(file, root).pathname, tmp = full.replace(/\.jpg$/, '.tmp.jpg')
+    const full = fileURLToPath(new URL(file, root)), tmp = full.replace(/\.jpg$/, '.tmp.jpg')
     if (spawnSync('ffmpeg', ['-nostdin', '-y', '-loglevel', 'error', '-i', full, '-vf', 'scale=min(600\\,iw):-2', '-q:v', '6', tmp]).status === 0) await rename(tmp, full)
     const name = box.h1.replace(/^[^\p{L}\p{N}]+/u, '').trim()
     manifest[path] = /להדפסה/.test(name) ? name : `${name} — דף להדפסה`
