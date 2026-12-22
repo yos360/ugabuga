@@ -7,6 +7,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '30 1 * * *' # Nightly (UTC): everything pushed without [deploy].
 
 permissions:
   contents: read
@@ -18,6 +20,8 @@ concurrency:
 
 jobs:
   deploy:
+    # Owner's rule (16.12.2026): a push goes live at once only with [deploy] in the head commit; the rest waits for the night.
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[deploy]')
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -63,7 +67,7 @@ jobs:
         if: env.CLOUDFLARE_API_TOKEN != ''
         run: npx wrangler@4 pages deploy dist --project-name=ugabuga --branch=main --commit-hash=${{ github.sha }}
 
-      - name: IndexNow: submit new/changed pages
+      - name: "IndexNow: submit new/changed pages"
         if: env.CLOUDFLARE_API_TOKEN != ''
         continue-on-error: true
         env:
