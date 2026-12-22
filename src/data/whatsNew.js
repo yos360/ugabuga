@@ -1,6 +1,10 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-23', emoji: '⏱️', title: 'שיעור בעוד 10 דקות', blurb: 'בוחרים כיתה, נושא וזמן, ומקבלים מיד פתיחה, עמוד לימוד, משחק וסיום.', to: '/classroom/ten-minutes', kind: 'learn' },
+  { date: '2026-12-23', emoji: '🎒', title: 'שמונה שבועות לכיתה א׳', blurb: 'רעיון קטן לכל שבוע בקיץ, משחק או דף מתאים, ודף מעקב להורים.', to: '/classroom/first-grade/plan', kind: 'family' },
+  { date: '2026-12-23', emoji: '🐾', title: 'בוגה של השבוע', blurb: 'בכל יום ראשון נושא חדש, אותו נושא לגן, לכיתה ולבית: פתיחה, עמוד לכל גיל, אתגר לשבת, דף משימות וחידון אחד לכולם.', to: '/week', kind: 'family' },
+  { date: '2026-12-23', emoji: '🎁', title: 'קופסה מוכנה לשבת, לחג או לכיתה', blurb: 'בוחרים גילאים, כותבים שמות ומדפיסים יחד חידון, כרטיסי שם, שרשרת קישוט ורשימת הכנה.', to: '/box', kind: 'print' },
   { date: '2026-12-22', emoji: '🧮', title: 'מאמר אורח: הילד מתקשה במתמטיקה?', blurb: 'במדור המומחים של עוגה בוגה, רועי נעים מלימוד נעים מסביר איך מזהים את מקור הקושי, איך מתרגלים בבית בלי מתח, ומתי כדאי לשקול מורה פרטי.', to: '/blog/child-struggles-with-math-close-gaps', kind: 'family' },
   { date: '2026-12-22', emoji: '🪜', title: 'סיפור אחד בתשע רמות קריאה', blurb: 'אותו סיפור כתוב מכיתה א׳ עד ט׳. בוחרים רמה לכל ילד, מדפיסים עם שמות, וכל הכיתה מדברת על אותו סיפור.', to: '/learn/reading/nine-levels' },
   { date: '2026-12-22', emoji: '🖍️', title: 'חוברת לשולחן הילדים בחתונה', blurb: 'כותבים את שמות הזוג ומדפיסים צביעה, תשבץ, תפזורת, מבוך, חידות ודף ברכה.', to: '/wedding/kids-booklet' },

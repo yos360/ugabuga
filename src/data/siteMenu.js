@@ -158,6 +158,9 @@ export const MENU_DOMAINS = [
         items: [
           { to: '/planner', label: 'מערכת השעות — שיעור מוכן לכל שעה', icon: '🗓️' },
           { to: '/classroom/this-week', label: 'השבוע בכיתה שלי', icon: '🗓️' },
+          { to: '/classroom/ten-minutes', label: 'שיעור בעוד 10 דקות', icon: '⏱️' },
+          { to: '/week', label: 'בוגה של השבוע', icon: '🐾' },
+          { to: '/box', label: 'קופסה מוכנה לשבת, לחג או לכיתה', icon: '🎁' },
           { to: '/classroom/by-grade', label: 'חומרים לפי כיתה', icon: '🧑‍🏫' },
           { to: '/gan', label: 'לגננת — כל מה שצריך לגן', icon: '🧸' },
           { to: '/teachers', label: 'שיעורי בית אינטראקטיביים', icon: '📚' },

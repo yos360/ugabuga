@@ -343,6 +343,10 @@ const NinePages = lazy(() => import('./nine/NinePages'))
 const ReadingPassport = lazy(() => import('./pages/printables/ReadingPassport'))
 const RequestStatus = lazy(() => import('./pages/RequestStatus'))
 const ThisWeek = lazy(() => import('./pages/classroom/ThisWeek'))
+const BugaWeek = lazy(() => import('./pages/week/BugaWeek'))
+const WeekBox = lazy(() => import('./pages/week/WeekBox'))
+const TenMinutes = lazy(() => import('./pages/week/TenMinutes'))
+const FirstGradePlan = lazy(() => import('./pages/week/FirstGradePlan'))
 const StarOfTheWeek = lazy(() => import('./pages/printables/StarOfTheWeek'))
 const TeacherTemplatesHub = lazy(() => import('./pages/printables/TeacherTemplates'))
 const TeacherTemplatePage = lazy(() => import('./pages/printables/TeacherTemplates').then(m => ({ default: m.TeacherTemplatePage })))
@@ -811,6 +815,10 @@ export default function App() {
               <Route path="/gan/winter-crafts" element={<WinterCrafts />} />
               <Route path="/weather" element={<Weather />} />
               <Route path="/classroom/this-week" element={<ThisWeek />} />
+              <Route path="/week" element={<BugaWeek />} />
+              <Route path="/box" element={<WeekBox />} />
+              <Route path="/classroom/ten-minutes" element={<TenMinutes />} />
+              <Route path="/classroom/first-grade/plan" element={<FirstGradePlan />} />
               <Route path="/classroom/by-grade" element={<TeacherByGrade />} />
               <Route path="/classroom/subjects" element={<BugaPedia />} />
               <Route path="/bugapedia" element={<BugaPedia />} />

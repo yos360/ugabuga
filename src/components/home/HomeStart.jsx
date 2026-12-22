@@ -30,5 +30,7 @@ export default function HomeStart({ kind = KIND_DEFAULT }) {
       <Link to="/gan" onClick={() => { saveGrade('gan'); hit('grade', '/gan')() }}>גן</Link>
       {GRADES.map((g, i) => <Link key={g} to={`/classroom/by-grade#grade-${i + 1}`} onClick={() => { saveGrade(String(i + 1)); hit('grade', '/classroom/by-grade')() }}>{g}</Link>)}
     </nav>
+    {/* Owner, 23.12.2026: the week's theme, a lesson in ten minutes and the ready box. */}
+    <p className="hp-start-week"><Link to="/week" onClick={hit('week', '/week')}>🐾 בוגה של השבוע</Link><Link to="/classroom/ten-minutes" onClick={hit('ten', '/classroom/ten-minutes')}>⏱️ שיעור בעוד 10 דקות</Link><Link to="/box" onClick={hit('box', '/box')}>🎁 קופסה לשבת או לחג</Link></p>
   </section>
 }
