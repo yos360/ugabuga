@@ -32,6 +32,7 @@ const BIRTHDAY_HOME_TRIAL = import.meta.env.VITE_BIRTHDAY_HOME_TRIAL !== 'off'
 
 // Home page: one search (site or BugaPedia), four doors, eight worlds, favourites, news.
 // Each destination appears once. The blog list loads after the first paint.
+const MyBuga = lazy(() => import('../components/home/MyBuga'))
 const SeasonColoring = lazy(() => import('../components/home/SeasonColoring'))
 // Road safety week (1–6.11): an animated banner at the top, rendered only until the week ends.
 const RoadWeekBanner = lazy(() => import('../components/roadsafety/RoadWeekBanner'))
@@ -270,28 +271,38 @@ export default function Home() {
   const request = <RequestTop key="request" variant={variant} />
   // Buga Live and "ask us for a page" lead every version (owner's request), right under the quick links.
   const featured = [<LiveTop key="live" variant={variant} />, request]
-  const opening = variant === 'ai' ? [...featured, search, tunnel] : [...featured, tunnel, search]
   return <><SEO counterpartPath="/en" path="/" title="עוגה בוגה — משחקים, דפי פעילות ולמידה לילדים בחינם" description="משחקים לילדים, משחקי אונליין, דפי צביעה ודפי פעילות להדפסה, תרגול חשבון לפי כיתה, אותיות וקריאה — בעברית, בחינם וללא הרשמה." structuredData={faqSchema(homeFaq)} /><div className={`hp hp-v-${variant}`} dir="rtl">
+    <section className="hp-hero">
+      <h1>{kindInfo.h1}</h1>
+      <BugaCarRun />
+      <p className="hp-lead">{kindInfo.lead}</p>
+      <HomeStart kind={kind} />
+      <Suspense fallback={null}><MyBuga /></Suspense>
+      <nav className="hp-quick" aria-label="הכי נצפים באתר">{quick.map(([e, t, to]) => <Link key={to} to={to}><span aria-hidden="true">{e}</span> {t}</Link>)}</nav>
+      {search}
+    </section>
     <IqWarmup surface="home" onFollow={() => logSponsorClick('home-iq')} />
-    {BIRTHDAY_HOME_TRIAL ? <BirthdayHomeTrial /> : <RainBanner />}
     {new Date() < SEASON_ENDS ? <HolidayHome /> : <Suspense fallback={null}><SeasonColoring top /></Suspense>}
+    <section className="hp-sec hp-hero hp-featured">
+      {featured}
+      <div className="hp-chips"><PrintStrip /><ShoppingChip /><BringChip /><ElectionChip /></div>
+      <a href={CHANNEL_GO} target="_blank" rel="noopener" className="mx-auto mt-4 flex min-h-[48px] w-fit items-center gap-2 rounded-full bg-[#25d366] px-5 font-bold text-white shadow-sm hover:bg-[#1ebe5b]">📲 דף חדש כל יום בוואטסאפ</a>
+    </section>
+    {BIRTHDAY_HOME_TRIAL ? <BirthdayHomeTrial /> : <RainBanner />}
     <CollageSpotlight />
+    <section className="hp-sec hp-news">
+      <div><h2 className="hp-h3">✨ חדש באתר</h2><ul>{news.map(x => <li key={x.to + x.title}><Link to={x.to}><span aria-hidden="true">{x.emoji}</span> {x.title}</Link></li>)}</ul><Link className="hp-more" to="/new">לכל החדש באתר ←</Link></div>
+      <div><h2 className="hp-h3">📰 מהבלוג</h2><ul>{posts.map(p => <li key={p.slug}><Link to={`/blog/${p.slug}`}><span aria-hidden="true">{p.emoji}</span> {p.title}</Link></li>)}</ul><Link className="hp-more" to="/blog">לכל הפוסטים ←</Link></div>
+    </section>
+    {/* Owner, 22.12.2026: a shorter home page. Nothing was removed: the rest opens here, and stays in the page for search engines. */}
+    <details className="hp-more"><summary>עוד מעוגה בוגה: חידת היום, כל העולמות והכי אהובים</summary>
+    <Suspense fallback={null}><RoadWeekBanner /></Suspense>
+    {tunnel}
     <Link to="/printables/calendar-2027" className="travel-spotlight" aria-label="לוח שנה עם כל ימי ההולדת של המשפחה והחברים, להדפסה ולטלפון">
       <span className="travel-plane" aria-hidden="true">📅</span>
       <span className="travel-copy"><b>כל ימי ההולדת של המשפחה והחברים, בלוח שנה אחד</b><small>מוסיפים פעם אחת, וזה מופיע לבד בכל שנה: בלוח המודפס וגם ביומן בטלפון. עברי ולועזי, עם כל החגים, בחינם</small></span>
       <span className="travel-cta">להכין לוח ←</span>
     </Link>
-    <section className="hp-hero">
-      <Suspense fallback={null}><RoadWeekBanner /></Suspense>
-      <div className="hp-chips"><PrintStrip /><ShoppingChip /><BringChip /><ElectionChip /></div>
-      <h1>{kindInfo.h1}</h1>
-      <BugaCarRun />
-      <p className="hp-lead">{kindInfo.lead}</p>
-      <HomeStart kind={kind} />
-      <nav className="hp-quick" aria-label="הכי נצפים באתר">{quick.map(([e, t, to]) => <Link key={to} to={to}><span aria-hidden="true">{e}</span> {t}</Link>)}</nav>
-      {opening}
-      <a href={CHANNEL_GO} target="_blank" rel="noopener" className="mx-auto mt-4 flex min-h-[48px] w-fit items-center gap-2 rounded-full bg-[#25d366] px-5 font-bold text-white shadow-sm hover:bg-[#1ebe5b]">📲 דף חדש כל יום בוואטסאפ</a>
-    </section>
     <NearViewport minHeight={0}><DailyRiddleBox /></NearViewport>
     <NearViewport minHeight={0}><DailyPoll /></NearViewport>
     <NearViewport minHeight={0}><HomeExperts /></NearViewport>
@@ -322,10 +333,7 @@ export default function Home() {
       <div className="hp-loved">{loved.map(([e, t, to, d]) => <Link key={to} to={to} className="hp-card"><span aria-hidden="true">{e}</span><b>{t}</b><small>{d}</small></Link>)}</div>
     </section>
     <NearViewport minHeight={0}><DoneRequests className="hp-sec" /></NearViewport>
-    <section className="hp-sec hp-news">
-      <div><h2 className="hp-h3">✨ חדש באתר</h2><ul>{news.map(x => <li key={x.to + x.title}><Link to={x.to}><span aria-hidden="true">{x.emoji}</span> {x.title}</Link></li>)}</ul><Link className="hp-more" to="/new">לכל החדש באתר ←</Link></div>
-      <div><h2 className="hp-h3">📰 מהבלוג</h2><ul>{posts.map(p => <li key={p.slug}><Link to={`/blog/${p.slug}`}><span aria-hidden="true">{p.emoji}</span> {p.title}</Link></li>)}</ul><Link className="hp-more" to="/blog">לכל הפוסטים ←</Link></div>
-    </section>
+    </details>
     <SponsorBanner />
     <footer className="hp-footer">
       <div className="hp-foot-news"><b>קצת השראה, פעם בשבוע</b><span>עד שלושה רעיונות למשחק, יצירה וזמן ביחד</span><Link to="/mail-preferences">להרשמה ←</Link></div>

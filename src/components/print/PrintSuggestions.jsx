@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { recommendPrintables } from '../../data/printablesCatalog'
 import { trackPrintEvent } from '../../utils/printEvents'
 import { seasonPrintOffer } from '../../data/seasonPrintOffer'
+import { gradeLinks, GRADES, myGrade } from '../../utils/myBuga'
 import './print-suggest.css'
 
 // "Already printing? Maybe also…" — two small links shown after the print dialog opened or a PDF was
@@ -12,7 +13,7 @@ import './print-suggest.css'
 export default function PrintSuggestions({ detail, onFinish }) {
   const dialog = useRef(null)
   // Until Hanukkah ends, the holiday leads the card on every page that isn't already about it.
-  const items = useMemo(() => { const season = seasonPrintOffer(detail.path); const rest = recommendPrintables(detail.path, { search: detail.search || '', limit: 2 }).filter(item => item.path !== season?.path); const iq = detail.path.startsWith('/iq-test') ? [] : [{ id: 'iq', path: '/iq-test', emoji: '🧠', title: 'מבחן IQ: חושבים שאתם חכמים?', desc: 'מבחן ה־IQ של עוגה בוגה, בחינם', go: 'למבחן ←' }]; return [...iq, ...(season ? [season, ...rest] : rest)].slice(0, 3) }, [detail])
+  const items = useMemo(() => { const season = seasonPrintOffer(detail.path); const rest = recommendPrintables(detail.path, { search: detail.search || '', limit: 2 }).filter(item => item.path !== season?.path); const iq = detail.path.startsWith('/iq-test') ? [] : [{ id: 'iq', path: '/iq-test', emoji: '🧠', title: 'מבחן IQ: חושבים שאתם חכמים?', desc: 'מבחן ה־IQ של עוגה בוגה, בחינם', go: 'למבחן ←' }]; const g = myGrade(), mine = g && !detail.path.includes(`grade-${g}`) ? [{ id: 'grade', emoji: '🎒', path: gradeLinks(g)[0][2], title: `עוד ל${GRADES[g]}`, desc: 'חומר לפי הכיתה ששמרתם', go: 'לכל החומר ←' }] : []; return [...iq, ...mine, ...(season ? [season, ...rest] : rest)].slice(0, 3) }, [detail])
   const done = useRef(false)
   const [host] = useState(() => document.querySelector('dialog.buga-print-dialog[open]'))
   const close = (reason, target) => {

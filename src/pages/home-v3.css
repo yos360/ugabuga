@@ -119,6 +119,8 @@ body:has(.hp) .site-footer{display:none}
 .hp-v-ai .hp-hero{color:#fff;background:radial-gradient(40% 60% at 85% 10%,#3b7bff55 0,transparent 70%),radial-gradient(40% 60% at 10% 80%,#c04dff44 0,transparent 70%),linear-gradient(165deg,#170f45,#2c1b7a 55%,#0b5a74)}
 .hp-v-ai .hp-hero::before,.hp-v-ai .hp-hero::after{color:#7ee8ff}
 .hp-v-ai .hp-lead{color:#d8d2ff}
+.hp-v-ai .hp-start-door b,.hp-v-ai .hp-featured a b,.hp-v-ai .hp-featured form b,.hp-v-ai .hp-featured h2{color:var(--ink)}
+.hp-v-ai .hp-hero.hp-featured{color:var(--ink);background:none}
 .hp-v-ai .hp-quick a,.hp-v-ai .hp-chips{color:var(--ink)}
 .hp-v-ai .hp-search{margin-top:26px;padding:12px;background:#fff;color:var(--ink);box-shadow:0 0 0 3px #7ee8ff,0 0 40px #7ee8ff88}
 .hp-v-ai .hp-ai-title{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 8px;font-size:clamp(17px,2.2vw,21px);font-weight:900;color:#4b2bc4}
