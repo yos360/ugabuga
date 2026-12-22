@@ -19,7 +19,7 @@ export default function MailSignup({ city, expanded = false, allowShabbat = fals
     try { await mailApi('subscribe', { preferences: normalizeMail(form) }); setSent(true); setMessage('אם ניתן לשלוח לכתובת הזו, יגיע אליכם מייל עם קישור לאישור. בדקו גם בתיקיית הספאם. ההרשמה תופעל רק לאחר האישור.') } catch (e) { setMessage(e.message) } finally { setBusy(false) }
   }
   return <section id="mail-signup" className="mail-signup no-print" aria-labelledby={`${id}-title`}>
-    <div className="mail-signup-intro"><div><h2 id={`${id}-title`}>{allowShabbat ? 'תזכורת לשבת, בזמן שמתאים לכם' : 'קצת השראה, פעם בשבוע'}</h2><p>{allowShabbat ? 'בוחרים עיר ומתי לקבל תזכורת במייל לפני כניסת שבת.' : 'עד שלושה רעיונות למשחק, יצירה וזמן ביחד.'}</p></div><button type="button" className="mail-button" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'סגירה' : 'מה אפשר לקבל במייל?'}</button></div>
+    <div className="mail-signup-intro"><div><h2 id={`${id}-title`}>{allowShabbat ? 'תזכורת לשבת, בזמן שמתאים לכם' : 'קצת השראה, פעם בשבוע'}</h2><p>{allowShabbat ? 'בוחרים עיר ומתי לקבל תזכורת במייל לפני כניסת שבת.' : 'בוחרים כיתה ומקבלים חמישה דפים, משחק אחד ואת החג הקרוב. בלי כיתה: רעיונות כלליים.'}</p></div><button type="button" className="mail-button" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'סגירה' : 'מה אפשר לקבל במייל?'}</button></div>
     {open && <form onSubmit={submit} className="mail-form">
       <p>אתם בוחרים מה לקבל. בלי חשבון, בלי סיסמה, ואפשר לבטל בכל רגע.</p>
       <label>כתובת המייל שלכם<input type="email" autoComplete="email" required maxLength={254} dir="ltr" value={form.email} onChange={e => set('email', e.target.value)} /></label>

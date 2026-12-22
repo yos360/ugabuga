@@ -34,7 +34,7 @@ export default function TeamGenerator() {
       <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'כלים' }, { label: 'מחלק קבוצות' }]} />
       <h1 className="text-4xl text-center mb-6">🎲 מחלק קבוצות</h1>
 
-      <UseClassRoster className="mb-5" onUse={list => { setNames(list); setTeams(null) }} />
+      <UseClassRoster auto={!names.join('')} className="mb-5" onUse={list => { setNames(list); setTeams(null) }} />
 
       <div className="mb-4">
         <label className="font-bold block mb-2">כמה קבוצות?</label>

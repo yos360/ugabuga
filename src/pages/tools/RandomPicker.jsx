@@ -86,7 +86,7 @@ export default function RandomPicker() {
       <h1 className="text-4xl text-center mb-3">🎡 גלגל מזל — גלגל שמות להגרלה</h1>
       <p className="mx-auto mb-6 max-w-xl text-center text-lg leading-relaxed text-[var(--muted-foreground)]">גלגל מזל אונליין: כותבים את האפשרויות, מסובבים, והגלגל בוחר באקראי — מי עונה, מי מתחיל, איזה פרס או איזו משימה. בחינם ובלי הרשמה.</p>
 
-      <UseClassRoster className="mb-5" onUse={list => edit(list.join('\n'))} />
+      <UseClassRoster auto={text === SAMPLE.join('\n')} className="mb-5" onUse={list => edit(list.join('\n'))} />
 
       <div className="grid items-start gap-6 md:grid-cols-[1fr_260px]">
         <div>

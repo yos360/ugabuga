@@ -424,6 +424,7 @@ export const MENU_DOMAINS = [
           { to: '/invitation', label: 'מחולל הזמנות', icon: '📨' },
           { to: '/rsvp', label: 'אישורי הגעה וסידור שולחנות', icon: '✅' },
           { to: '/wedding', label: 'בוגה מתחתנים — מתכנן חתונה', icon: '💍' },
+          { to: '/wedding/kids-booklet', label: 'חוברת לשולחן הילדים', icon: '🖍️' },
           { to: '/tools/bring-list', label: 'רשימת "מי מביא מה"', icon: '📋' },
           { to: '/tools/sign-up', label: 'רשימת הרשמה (משבצות)', icon: '🗓️' },
           { to: '/greeting', label: 'מחולל ברכות', icon: '💌' },

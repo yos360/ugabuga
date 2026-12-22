@@ -337,6 +337,7 @@ const LandingGuide = lazy(() => import('./pages/content/LandingGuide'))
 const SpeechLanguageMilestones = lazy(() => import('./pages/speech/parents/LanguageMilestones'))
 const SpeechSoundAcquisition = lazy(() => import('./pages/speech/parents/SoundAcquisition'))
 const SpeechStuttering = lazy(() => import('./pages/speech/parents/Stuttering'))
+const KidsBooklet = lazy(() => import('./pages/wedding/KidsBooklet'))
 const ReadingPassport = lazy(() => import('./pages/printables/ReadingPassport'))
 const ThisWeek = lazy(() => import('./pages/classroom/ThisWeek'))
 const StarOfTheWeek = lazy(() => import('./pages/printables/StarOfTheWeek'))
@@ -927,6 +928,7 @@ export default function App() {
               <Route path="/invitation/bar-mitzvah" element={<MitzvahInvitation key="bar" occasion="bar-mitzvah" />} />
               <Route path="/invitation/wedding" element={<WeddingInvitation />} />
               <Route path="/wedding" element={<WeddingHub />} />
+              <Route path="/wedding/kids-booklet" element={<KidsBooklet />} />
               <Route path="/wedding/sheva-brachot" element={<ShevaBrachot />} />
               <Route path="/wedding/anniversary-ideas" element={<AnniversaryIdeas />} />
               <Route path="/invitations" element={<Invitation />} />

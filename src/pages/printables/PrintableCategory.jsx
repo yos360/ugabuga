@@ -181,6 +181,7 @@ export default function PrintableCategory() {
       <h1 className="text-4xl sm:text-5xl text-center mb-3">{cat.title}</h1>
       <p className="text-center font-hand text-lg text-[var(--muted-foreground)] mb-4">{cat.desc}</p>
       <Intro copy={copy} />
+      {slug === 'certificates' && <p className="mx-auto mb-6 max-w-2xl rounded-2xl bg-amber-100 p-4 text-center text-lg text-slate-900"><b>תעודה לכל ילד בכיתה, עם השם שלו?</b> <Link to="/printables/star-of-the-week" className="font-bold underline">מחולל התעודות</Link> לוקח את <Link to="/classroom/roster" className="font-bold underline">רשימת הכיתה</Link> ומדפיס את כולן בבת אחת.</p>}
 
       {selected && <PrintPreview title={Array.isArray(selected)?cat.title:selected.name} onClose={()=>setSelected(null)}>{(Array.isArray(selected)?selected:[selected]).map(item=><article className={`buga-a4${LANDSCAPE_CATEGORIES.includes(slug) ? ' buga-landscape' : ''}`} key={item.file}><div className="print-art"><img src={'/svg/'+item.file} alt={item.name}/></div></article>)}</PrintPreview>}
 
