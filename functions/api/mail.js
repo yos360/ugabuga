@@ -1,8 +1,9 @@
-import { normalizeMail, MAIL_CONSENT_VERSION } from '../../src/utils/mailPreferences.js'
+import { normalizeMail, mailGrade, MAIL_GRADES, MAIL_CONSENT_VERSION } from '../../src/utils/mailPreferences.js'
 import { shabbatCity } from '../../src/data/shabbatCities.js'
 import { shabbatForDate, formatTime, SHABBAT_NOTICE } from '../../src/utils/shabbatTimes.js'
 import { israelToday } from '../../src/utils/parashaCalendar.js'
 import { WEEKLY_MAIL, MAIL_OFFERS } from '../../src/data/weeklyMail.js'
+import { plusDays, weekPlan, weekStart } from '../../src/utils/classWeek.js'
 import { announceText } from '../../src/utils/requestAnnounce.js'
 
 const SITE = 'https://ugabuga.co.il'
@@ -126,6 +127,14 @@ async function readyMails(env, now) {
  }
  return { sent, failed }
 }
+// Three links for the chosen class in the coming week (/classroom/this-week); null without a class.
+export function gradeItems(grade, date) {
+ const g = mailGrade(grade), name = MAIL_GRADES.find(([k]) => k === g)?.[1]
+ if (!g) return null
+ const p = weekPlan(g, weekStart(plusDays(date, 3))), first = p.days[0][2].at(-1)
+ return { name, items: [{ title: `כל השבוע הקרוב ל${name}, יום אחרי יום`, path: `/classroom/this-week?k=${g}` }, { title: first[1], path: first[2] },
+  p.holiday ? { title: p.holiday.links[0][0], path: p.holiday.links[0][1] } : { title: p.days[1][2].at(-1)[1], path: p.days[1][2].at(-1)[2] }] }
+}
 async function dispatch(env, after) {
  const now = new Date(), date = israelToday(now), weekly = weeklyWindow(now)
  const friday = new Date(`${date}T12:00:00Z`).getUTCDay() === 5
@@ -145,10 +154,12 @@ async function dispatch(env, after) {
   } else if (weekly && (r.weekly || r.marketing)) {
    const index = Math.floor(Date.parse(`${date}T12:00:00Z`) / (7 * 86400000)) % WEEKLY_MAIL.length
    const offers = r.marketing ? MAIL_OFFERS.slice(0, 1) : []
-   const items = [...(r.weekly ? WEEKLY_MAIL[index].slice(0, 3 - offers.length) : []), ...offers]
+   // A missing class (or an error reading it) falls back to the general issue.
+   const mine = r.weekly ? gradeItems(await rpc(env, 'get', { id: r.id }, 'mail_grade').catch(() => ''), date) : null
+   const items = [...(r.weekly ? (mine?.items || WEEKLY_MAIL[index]).slice(0, 3 - offers.length) : []), ...offers]
    if (!items.length) continue
    kind = 'weekly'; campaign = `weekly:${date}`
-   subject = `${offers.length ? 'פרסומת | ' : ''}רעיונות לשבוע מעוגה בוגה`
+   subject = `${offers.length ? 'פרסומת | ' : ''}${mine ? `השבוע ל${mine.name}, מעוגה בוגה` : 'רעיונות לשבוע מעוגה בוגה'}`
    text = `קצת השראה לשבוע שלכם:\n\n${items.map(x => `${x.title}\n${SITE}${x.path}`).join('\n\n')}\n\nעוגה בוגה · hellohugabuga@gmail.com\nשינוי העדפות או הסרה:\n${manage}`
   } else continue
   try {
@@ -204,7 +215,7 @@ export async function onRequest({ request, env }) {
   if (action === 'confirm') { const r = await rpc(env, 'confirm', { hash: await hash(data.token) }); return answer({ token: await manageToken(env, r.email) }) }
   if (action === 'get' || action === 'update') {
    const digest = await hash(data.token), current = await rpc(env, 'get', { hash: digest })
-   if (action === 'get') return answer(current)
+   if (action === 'get') return answer({ ...current, grade: mailGrade(await rpc(env, 'get', { hash: digest }, 'mail_grade').catch(() => '')) })
    const input = { ...data.preferences, email: current.email }
    // All unchecked is an explicit unsubscribe; validate remaining fields using a temporary choice.
    const allOff = !input.shabbat && !input.weekly && !input.marketing
