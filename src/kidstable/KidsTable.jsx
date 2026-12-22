@@ -31,7 +31,7 @@ export default function KidsTable({ t, PrintPreview, crossword, clean }) {
   }, [seed, n1, n2, t, crossword, clean])
   const list = d => g.cw.placed.filter(p => p.dir === d || p.d === d).sort((x, y) => x.number - y.number)
   const P = {
-    cover: k => <Page key="cover" t={t} className="kt-cover"><p>{t.coverTop}</p><h1>{couple}</h1>{date && <p className="kt-date">{date}</p>}<Rings /><h2>{t.coverTitle}</h2><p className="kt-me">{t.name}: <b>{k || <u />}</b></p><p className="kt-me">{t.table}: <u /></p><p className="kt-tip">{t.coverTip}</p></Page>,
+    cover: k => <Page key="cover" t={t} className="kt-cover"><p>{t.coverTop}</p><strong className="kt-h1">{couple}</strong>{date && <p className="kt-date">{date}</p>}<Rings /><h2>{t.coverTitle}</h2><p className="kt-me">{t.name}: <b>{k || <u />}</b></p><p className="kt-me">{t.table}: <u /></p><p className="kt-tip">{t.coverTip}</p></Page>,
     cake: () => <Page key="cake" t={t} title={t.cakeH} sub={t.cakeP(couple)}><Cake /></Page>,
     cross: () => <Page key="cross" t={t} title={t.crossH} sub={t.crossP}><Cross cw={g.cw} /><div className="kt-clues">{[['across', t.across], ['down', t.down]].map(([d, h]) => <div key={d}><b>{h}</b>{list(d).map(p => <p key={p.number + d}>{p.number}. {p.clue}</p>)}</div>)}</div></Page>,
     search: () => <Page key="search" t={t} title={t.searchH} sub={t.searchP}>{g.ws && <><div className="kt-search" style={{ '--n': g.ws.n }}>{g.ws.grid.map((c, i) => <i key={i}>{c}</i>)}</div><p className="kt-words">{g.words.map(w => <span key={w}>☐ {w}</span>)}</p></>}</Page>,
