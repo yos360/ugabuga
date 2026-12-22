@@ -74,6 +74,8 @@ const PAGES = [
   ...EMOJI_SITUATIONS.map(s=>({to:`/emoji/for/${s.slug}`,title:s.title,emoji:s.emoji,kind:'idea',keys:s.label,desc:s.description})),
   { to: '/tools/stopwatch', title: 'סטופר אונליין — שעון עצר עם הקפות', emoji: '⏱️', kind: 'tool', keys: 'סטופר שעון עצר מדידת זמן הקפות ספורט ריצה' },
   { to: '/tools/album', title: 'מעצב אלבום תמונות להדפסה', emoji: '📖', kind: 'tool', keys: 'אלבום דיגיטלי עיצוב אלבום חתונה אלבום בר מצווה בת מצווה יום הולדת אלבום תמונות 30x30 PDF הדפסה' },
+  { to: '/tools/hasaot', title: 'בוגה טרמפ — לוח הסעות', emoji: '🚗', kind: 'tool', keys: 'הסעות לוח הסעות תורנות הסעות קארפול טרמפ הסעה לבית ספר הסעה לחוג הסעות לאימון הורים מסיעים carpool' },
+  { to: '/tools/google-review-qr', title: 'קוד QR להמלצות בגוגל', emoji: '⭐', kind: 'tool', keys: 'המלצות בגוגל ביקורות גוגל קוד QR ברקוד המלצה שלט לעסק ביקורת לעסק google review' },
   { to: '/tools/video-maker', title: 'סטודיו וידאו — עורך סרטונים בעברית', emoji: '🎞️', kind: 'tool', keys: 'עורך סרטונים עריכת סרטונים עריכת וידאו לערוך סרטון לחתוך סרטון חיתוך סרטון חיבור סרטונים רילס טיקטוק כתוביות תבניות לסרטון ליצור סרטון הכנת סרטון סרטון ליום הולדת סרטון לעסק video editor' },
   { to: '/tools/collage', title: 'קולאז\' תמונות — מספר, לב, שם', emoji: '💗', kind: 'tool', keys: 'קולאז קולאז\' תמונות מספר 40 50 לב מתמונות שם מתמונות תמונה בתוך טקסט PNG שקוף יום הולדת' },
   { to: '/tools/flip-clock', title: 'שעון מתהפך על כל המסך', emoji: '🕰️', kind: 'tool', keys: 'שעון מסך מלא שעון דיגיטלי גדול שומר מסך שעון מתהפך פליפ flip clock שעון לכיתה שעון לטלוויזיה שעה עכשיו' },

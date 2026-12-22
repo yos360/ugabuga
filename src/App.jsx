@@ -606,6 +606,9 @@ const CrosswordMaker = lazy(() => import('./pages/tools/PuzzleStudio'))
 const CrosswordSolver = lazy(() => import('./pages/tools/CrosswordSolver'))
 const BringList = lazy(() => import('./pages/tools/BringList'))
 const SignupSheet = lazy(() => import('./pages/tools/SignupSheet'))
+const HasaotPage = lazy(() => import('./pages/tools/HasaotPage'))
+const HasaotWeek = lazy(() => import('./pages/tools/HasaotPage').then(m => ({ default: m.HasaotWeek })))
+const GoogleReviewQr = lazy(() => import('./pages/tools/GoogleReviewQr'))
 const VideoStudioPage = lazy(() => import('./pages/tools/VideoStudioPage'))
 const PhotoVideo = lazy(() => import('./pages/tools/PhotoVideo'))
 const Rsvp = lazy(() => import('./pages/tools/group/Rsvp'))
@@ -1798,6 +1801,11 @@ export default function App() {
               <Route path="/bring-list" element={<BringList />} />
               <Route path="/l/:code" element={<BringList />} />
               <Route path="/tools/sign-up" element={<SignupSheet />} />
+              <Route path="/tools/hasaot" element={<HasaotPage />} />
+              <Route path="/tools/hasaot/school" element={<HasaotPage id="school" />} />
+              <Route path="/tools/hasaot/hugim" element={<HasaotPage id="club" />} />
+              <Route path="/tools/hasaot/week" element={<HasaotWeek />} />
+              <Route path="/tools/google-review-qr" element={<GoogleReviewQr />} />
               <Route path="/tools/video-maker" element={<VideoStudioPage />} />
               <Route path="/tools/photo-video" element={<PhotoVideo />} />
               <Route path="/hr/:code" element={<SignupSheet />} />
