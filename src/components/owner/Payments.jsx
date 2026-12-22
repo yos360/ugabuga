@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ownerSupabase } from '../../utils/ownerAuth'
 import { visitorName } from '../../utils/visitorNames'
 import { PRO_ITEMS } from '../../data/pro'
+import { playKaching, unlockAudio } from '../../utils/arrivalSound'
 
 // UGABUGA Pro payments (owner 16.12.2026, like Thinkabara's payments table): every visit to the Tranzila page, how it
 // ended, and the visitor's made-up name so the owner sees when one person tries twice. Test payments are marked.
@@ -22,6 +23,46 @@ export function usePayments(from, to, tick = 0) {
     return () => { live = false }
   }, [from, to, tick])
   return d
+}
+
+const authHeaders = async () => { const { data } = await ownerSupabase.auth.getSession(); return { Authorization: `Bearer ${data?.session?.access_token || ''}` } }
+// Sales, asked every 20 seconds: when the number grows the till rings, once per sale per browser, in the report,
+// in the floating window and in the small page alike (owner, 22.12.2026, like Thinkabara).
+export function useSales(volume = 0.6) {
+  const [s, setS] = useState(null), seen = useRef(null), vol = useRef(volume)
+  useEffect(() => { vol.current = volume }, [volume])
+  useEffect(() => {
+    let live = true
+    const check = async () => {
+      try {
+        const t0 = new Date(); t0.setHours(0, 0, 0, 0)
+        const r = await fetch(`/api/pay/admin?n=1&from=${Math.floor(t0 / 1000)}`, { headers: await authHeaders() })
+        const j = r.ok ? await r.json() : null
+        if (!live || !j) return
+        const fresh = seen.current !== null && j.paid > seen.current
+        seen.current = j.paid
+        let rung = 0
+        try { rung = Number(localStorage.getItem('buga-kaching-paid') || 0) } catch { /* private mode */ }
+        if (fresh && j.paid > rung) {
+          try { localStorage.setItem('buga-kaching-paid', String(j.paid)) } catch { /* private mode */ }
+          playKaching(vol.current, authHeaders)
+        }
+        setS(cur => ({ ...j, at: fresh ? Date.now() : cur?.at || 0 }))
+      } catch { /* try again in 20 seconds */ }
+    }
+    check(); const t = setInterval(check, 20000)
+    return () => { live = false; clearInterval(t) }
+  }, [])
+  return s
+}
+export function SaleLine({ sale, volume = 0.6 }) {
+  if (!sale) return null
+  const l = sale.last, hot = l && Date.now() / 1000 - l.paid_ts < 120
+  return <p className={`my-1.5 rounded-xl px-2 py-1.5 text-sm font-bold ${hot ? 'bg-emerald-200' : 'bg-amber-50'}`}>
+    💰 מכירות היום: {sale.today.c} · ₪{sale.today.total.toFixed(2)} · סה״כ {sale.paid}
+    <button type="button" className="ms-1 px-1" title="להשמיע את הקופה" aria-label="להשמיע את הקופה" onClick={() => { unlockAudio(); playKaching(volume, authHeaders) }}>🔊</button>
+    <span className="block text-xs font-normal">{l ? <>אחרונה: {NAME[l.pack] || l.pack} · ₪{l.sum} · {clock(l.paid_ts)}</> : 'עוד אין מכירות'}</span>
+  </p>
 }
 
 export default function Payments({ d }) {

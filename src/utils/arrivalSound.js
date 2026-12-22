@@ -67,3 +67,21 @@ export function playSound(id, volume = 0.6) {
     for (const p of PATTERNS[id] || PATTERNS.ding) tone(c, out, p)
   } catch { /* no audio */ }
 }
+
+// The cash register for a sale (owner, 22.12.2026, the same recording as on Thinkabara): served only to the owner by
+// /api/pay/admin?sound=1 and loaded once. A coin sound plays if it cannot be loaded.
+let kaching = null
+export async function playKaching(volume = 0.6, getHeaders = async () => ({})) {
+  const c = audio()
+  if (!c) return
+  try {
+    if (!kaching) {
+      const r = await fetch('/api/pay/admin?sound=1', { headers: await getHeaders() })
+      if (!r.ok) throw new Error('no sound')
+      kaching = await c.decodeAudioData(await r.arrayBuffer())
+    }
+    const src = c.createBufferSource(), g = c.createGain()
+    src.buffer = kaching; g.gain.value = Math.min(1, Math.max(0.35, volume))
+    src.connect(g).connect(c.destination); src.start()
+  } catch { playSound('coin', Math.max(0.35, volume)) }
+}

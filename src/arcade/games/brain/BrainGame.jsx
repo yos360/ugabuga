@@ -20,6 +20,8 @@ export default function BrainGame({ kind, onReport, lang = 'he' }) {
   const titles = en ? TITLES_EN : TITLES, modes = en ? MODES_EN : MODES
   const worldName = w => en ? WORLDS_EN[w[0]] : w[1]
   const [progress, save] = useProgress(`brain-${kind}`, { session: null, stars: {}, dailyWins: {} })
+  // The last hint: which match to move and where. It counts only for the position it was given in.
+  const [hinted, setHinted] = useState(null)
   const [session, setSession] = useState(() => restoreSession(kind, progress.session))
   const [message, setMessage] = useState(''), [map, setMap] = useState(false), [now, setNow] = useState(Date.now)
   const p = puzzle(kind, session.index), state = replay(session), solved = won(p, state)
@@ -64,7 +66,7 @@ export default function BrainGame({ kind, onReport, lang = 'he' }) {
     const current = Date.now()
     update(newSession(kind, { mode, index, age, seed: Math.floor(current / 1000), now: current })); setMessage(''); setMap(false); setNow(current)
   }
-  const hint = () => { const path = solve(p, state); setMessage(hintText(p, path?.[0], lang)); update({ ...session, hints: session.hints + 1 }) }
+  const hint = () => { const path = solve(p, state); setHinted({ id: p.id, n: session.actions.length, step: path?.[0] || null }); setMessage(hintText(p, path?.[0], lang)); update({ ...session, hints: session.hints + 1 }) }
   const reset = () => { update({ ...session, actions: [], moves: session.moves + 1, mistakes: session.mistakes + 1, ended: session.mode === 'streak' }); setMessage('') }
   const undo = () => { update({ ...session, actions: session.actions.slice(0, -1), moves: session.moves + 1 }); setMessage('') }
   const totalStars = Object.values(stars).reduce((sum, v) => sum + (Number.isInteger(v) && v >= 1 && v <= 3 ? v : 0), 0)
@@ -82,7 +84,7 @@ export default function BrainGame({ kind, onReport, lang = 'he' }) {
       {map && <section className="brain-map" aria-label={en ? 'Level map' : 'מפת שלבים'}>{kind === 'iq' && <div className="brain-worlds">{WORLDS.map((w, i) => <button type="button" key={w[0]} onClick={() => start('practice', i * 50)}>{w[2]} {worldName(w)}</button>)}</div>}<div className="brain-levels">{catalog(kind).filter((_, i) => kind !== 'iq' || Math.floor(i / 50) === Math.floor(session.index / 50)).map(item => <button type="button" key={item.id} aria-label={en ? `Level ${item.level}${item.boss ? ', boss' : ''}` : `שלב ${item.level}${item.boss ? ', בוס' : ''}`} aria-current={item.id === p.id ? 'step' : undefined} onClick={() => start('practice', item.level - 1)}>{kind === 'iq' ? (item.level - 1) % 50 + 1 : item.level}<small>{item.boss ? '👑' : ''}{'★'.repeat(Math.min(3, Math.max(0, Number(stars[item.id]) || 0)))}</small></button>)}</div></section>}
       <main className="brain-board" aria-label={en ? 'Puzzle board' : 'לוח החידה'}>
         {p.oneMove && <div className="brain-one">{en ? '☝️ A one-move challenge' : '☝️ אתגר במהלך אחד בלבד'}</div>}
-        <PuzzleBoard key={`${p.id}-${session.actions.length === 0 ? 'start' : 'playing'}`} {...{ p, state, act, lang }} disabled={blocked} />
+        <PuzzleBoard key={`${p.id}-${session.actions.length === 0 ? 'start' : 'playing'}`} {...{ p, state, act, lang }} hint={hinted?.id === p.id && hinted.n === session.actions.length ? hinted.step : null} disabled={blocked} />
       </main>
       <div className="brain-tools"><button type="button" onClick={hint} disabled={solved || ended}>{en ? '💡 Hint' : '💡 רמז'}</button><button type="button" onClick={undo} disabled={!session.actions.length || solved || ended}>{en ? '↶ Undo' : '↶ ביטול'}</button><button type="button" onClick={reset} disabled={solved || ended}>{en ? '↻ Start over' : '↻ התחלה מחדש'}</button></div>
       <p role="status" className="brain-message">{message}</p>

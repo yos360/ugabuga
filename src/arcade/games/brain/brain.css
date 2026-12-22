@@ -171,3 +171,8 @@
   .brain-banks { grid-template-columns:1fr 44px 1fr!important; background-size:44px 100%; }
   .brain-banks::after { font-size:26px; }
 }
+
+/* Hint: the match to move glows blue, its target place is outlined in green. */
+.brain-game .brain-mdigit .stick.hint-from, .brain-game .brain-mdigit .stick.hint-to { z-index:2; }
+.brain-game .brain-mdigit .stick.hint-from::before { box-shadow:0 0 0 4px #1d6fe0, 0 0 14px 6px rgba(29,111,224,.45); }
+.brain-game .brain-mdigit .stick.hint-to::before { opacity:1; border:3px dashed #11806b; background:#bff0dc; box-shadow:0 0 12px 5px rgba(17,128,107,.35); }

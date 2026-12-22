@@ -1,5 +1,6 @@
 // Owner only. GET /api/pay/admin?from=<unix>&to=<unix> — every UGABUGA payment attempt (ug_orders), like Thinkabara's
 // payments table (owner 16.12.2026). Auth: the owner's Supabase session token, checked like /api/mail.
+import { KACHING } from './_kaching.js'
 const OWNER_HASH = 'd42cc7d2d976d54fa6d766d61033e18a27177a09e690039e1439dee73b0a47d6'
 const hash = async text => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))].map(b => b.toString(16).padStart(2, '0')).join('')
 async function owner(env, request) {
@@ -13,6 +14,17 @@ async function owner(env, request) {
 export async function onRequestGet({ request, env }) {
   if (!await owner(env, request)) return Response.json({ ok: false }, { status: 403 })
   const u = new URL(request.url), now = Math.floor(Date.now() / 1000)
+  // ?sound=1: the owner's cash-register recording. ?n=1&from=: the sales line of the report and the mini window.
+  if (u.searchParams.get('sound')) return new Response(Uint8Array.from(atob(KACHING), c => c.charCodeAt(0)), { headers: { 'content-type': 'audio/mpeg', 'cache-control': 'private, max-age=86400' } })
+  if (u.searchParams.get('n')) {
+    const t0 = Math.max(0, parseInt(u.searchParams.get('from'), 10) || now - 86400)
+    const [all, last, today] = await Promise.all([
+      env.DB.prepare("SELECT COUNT(*) n FROM ug_orders WHERE status = 'paid' AND pack != 'test'").first(),
+      env.DB.prepare("SELECT pack, sum, paid_ts FROM ug_orders WHERE status = 'paid' AND pack != 'test' ORDER BY paid_ts DESC LIMIT 1").first(),
+      env.DB.prepare("SELECT COUNT(*) c, SUM(CAST(sum AS REAL)) total FROM ug_orders WHERE status = 'paid' AND pack != 'test' AND paid_ts >= ?").bind(t0).first(),
+    ])
+    return Response.json({ ok: true, paid: all?.n || 0, last: last || null, today: { c: today?.c || 0, total: today?.total || 0 } }, { headers: { 'cache-control': 'no-store' } })
+  }
   const from = Math.max(0, parseInt(u.searchParams.get('from'), 10) || now - 86400), to = parseInt(u.searchParams.get('to'), 10) || now
   // The owner's own test payments (pack test) are shown and marked, never counted as income.
   const [rows, sums] = await Promise.all([

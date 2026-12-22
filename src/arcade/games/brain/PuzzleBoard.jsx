@@ -7,7 +7,7 @@ const COLORS = ['#ba294c', '#2759bb', '#227548', '#a75106', '#7949ab', '#007b85'
 // The seven matchstick places of a digit: [left, top, horizontal] in % of the digit box.
 // Bit order: top, top-right, bottom-right, bottom, bottom-left, top-left, middle.
 const STICKS = [[50, 4, true], [88, 27, false], [88, 73, false], [50, 96, true], [12, 73, false], [12, 27, false], [50, 50, true]]
-function Matches({ p, state, act, disabled, en }) {
+function Matches({ p, state, act, disabled, en, hint }) {
   const [from, setFrom] = useState(null)
   const choose = cell => {
     const occupied = !!(state.mask & (1 << cell))
@@ -22,7 +22,7 @@ function Matches({ p, state, act, disabled, en }) {
       <span className="brain-mdigit">{STICKS.map(([x, y, h], seg) => {
         const cell = i * 7 + seg, lit = !!(state.mask & (1 << cell))
         return <button type="button" key={cell} disabled={disabled || (!lit && (p.mode === 'remove' || from === null))}
-          className={`stick ${h ? 'h' : 'v'} ${lit ? 'lit' : 'empty'} ${from === cell ? 'selected' : ''}`} style={{ left: `calc(${x}% - ${h ? '31%' : '22px'})`, top: `calc(${y}% - ${h ? '22px' : '20%'})` }}
+          className={`stick ${h ? 'h' : 'v'} ${lit ? 'lit' : 'empty'} ${from === cell ? 'selected' : ''} ${hint?.from === cell ? 'hint-from' : hint?.to === cell ? 'hint-to' : ''}`} style={{ left: `calc(${x}% - ${h ? '31%' : '22px'})`, top: `calc(${y}% - ${h ? '22px' : '20%'})` }}
           onClick={() => choose(cell)} aria-label={en ? `${lit ? 'Match' : 'Place'} number ${cell + 1}` : `${lit ? 'גפרור' : 'מקום'} מספר ${cell + 1}`} aria-pressed={from === cell} />
       })}</span>
       {i < 2 && <b className="brain-op">{i === 0 ? p.operator : '='}</b>}
@@ -60,9 +60,9 @@ function Answer({ p, act, disabled, en }) {
     <form onSubmit={submit} className="brain-answer"><label htmlFor="brain-answer">{p.kind === 'code' ? (en ? 'Your code' : 'הקוד שלכם') : (en ? 'The missing number' : 'המספר החסר')}</label><input id="brain-answer" value={value} onChange={e => setValue(e.target.value)} inputMode="numeric" autoComplete="off" maxLength={p.kind === 'code' ? 3 : 5} disabled={disabled} dir="ltr" /><button type="submit" disabled={disabled || !value.trim()}>{en ? 'Check answer' : 'בדיקת תשובה'}</button></form>
   </>
 }
-export default function PuzzleBoard({ p, state, act, disabled, lang = 'he' }) {
+export default function PuzzleBoard({ p, state, act, disabled, lang = 'he', hint = null }) {
   const en = lang === 'en'
-  if (p.kind === 'matches') return <Matches {...{ p, state, act, disabled, en }} />
+  if (p.kind === 'matches') return <Matches {...{ p, state, act, disabled, en, hint }} />
   if (p.kind === 'water') return <Water {...{ p, state, act, disabled, en }} />
   if (p.kind === 'river') return <River {...{ p, state, act, disabled, en }} />
   if (p.kind === 'lights') return <><p className="brain-goal">{en ? 'Turn off all the lights 💡' : 'כבו את כל הנורות 💡'}</p><p className="brain-howto">{en ? 'Each press toggles the light and its four neighbors.' : 'כל לחיצה מחליפה את הנורה ואת ארבע השכנות שלה.'}</p><div className="brain-grid brain-lights" dir="ltr" style={{ '--cols': p.size }}>{state.map((v, cell) => <button type="button" key={cell} className={v ? 'brain-light on' : 'brain-light'} disabled={disabled} aria-pressed={!!v} aria-label={en ? `Light ${cell + 1}, ${v ? 'on' : 'off'}` : `נורה ${cell + 1}, ${v ? 'דלוקה' : 'כבויה'}`} onClick={() => act({ cell })}><span aria-hidden="true">{v ? '💡' : ''}</span></button>)}</div></>

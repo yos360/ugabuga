@@ -18,7 +18,7 @@ import SocialShares from '../components/owner/SocialShares'
 import SponsorClicks from '../components/owner/SponsorClicks'
 import { SupplierExperiment, PollSummary } from '../components/owner/SupplierExperiment'
 import ExpertViews from '../components/owner/ExpertViews'
-import Payments, { usePayments } from '../components/owner/Payments'
+import Payments, { SaleLine, usePayments, useSales } from '../components/owner/Payments'
 import RsvpSteps from '../components/owner/RsvpSteps'
 import CalendarReminders from '../components/owner/CalendarReminders'
 import ClassroomShares from '../components/owner/ClassroomShares'
@@ -488,7 +488,7 @@ function returningShare(byVisitor, returns) {
 }
 
 // Small always-on-top style widget: today's numbers + the last few actions.
-function MiniWidget({ data, updated, onRefresh, onClose, records, returns }) {
+function MiniWidget({ data, updated, onRefresh, onClose, records, returns, sale, volume }) {
   const now = data ? recordValues(data) : []
   const ret = data?.by_visitor ? returningShare(data.by_visitor, returns) : null
   return <div dir="rtl" className="min-h-full bg-white p-3 font-sans text-slate-900">
@@ -496,6 +496,7 @@ function MiniWidget({ data, updated, onRefresh, onClose, records, returns }) {
       <b className="text-base">🎂 עוגה בוגה · היום</b>
       <span className="text-[11px] text-slate-500">⏱️ כל 5 דק׳ · {updated.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' })}</span>
     </div>
+    <SaleLine sale={sale} volume={volume} />
     {!data ? <p className="text-sm">טוענים…</p> : <>
       <div className="grid grid-cols-3 gap-1.5">{statItems(data).slice(0, 9).map(([v, , short, tone], i) => <MiniStat key={short} value={v} short={short} tone={tone} now={now[i]} record={records?.[RECORD_KEYS[i]]} isTime={RECORD_KEYS[i] === 'avg_time'} />)}</div>
       {ret && <p className="mt-1.5 rounded-xl bg-emerald-50 px-2 py-1.5 text-sm">🔁 חזרו לאתר (ביקרו כבר ביום אחר): <b>{ret.back}</b> מתוך {ret.total} · <b>{ret.pct}%</b></p>}
@@ -521,8 +522,9 @@ export function OwnerMini() {
   const { data } = useSummary(from, to, tick)
   const records = useDailyRecords(day)
   const returns = useVisitorReturns(from, to, tick)
+  const sale = useSales(sound.volume)
   useArrivalSound(data, sound)
-  return <><SEO title="עוגה בוגה — מיני דוח" description="דוח פרטי מקוצר." noindex path="/admin/mini" /><MiniWidget data={data} updated={updated} onRefresh={refresh} records={records} returns={returns} /><div className="px-3 pb-3" dir="rtl"><SoundSettings settings={sound} update={setSound} compact /></div></>
+  return <><SEO title="עוגה בוגה — מיני דוח" description="דוח פרטי מקוצר." noindex path="/admin/mini" /><MiniWidget data={data} updated={updated} onRefresh={refresh} records={records} returns={returns} sale={sale} volume={sound.volume} /><div className="px-3 pb-3" dir="rtl"><SoundSettings settings={sound} update={setSound} compact /></div></>
 }
 
 // Chrome/Edge (desktop) can open a real always-on-top mini window (Document Picture-in-Picture).
@@ -566,6 +568,7 @@ export default function OwnerActivityReport() {
   const creations = useCreations(from, to, tick)
   const things = useCreatedThings(from, to, tick)
   const payments = usePayments(from, to, tick)
+  const sale = useSales(sound.volume)
   const rsvpTitles = useRsvpEventTitles(data)
   const pageStats = useMemo(() => buildPageStats(data), [data])
   const english = useMemo(() => englishSummary(data || {}, pageStats), [data, pageStats])
@@ -577,7 +580,7 @@ export default function OwnerActivityReport() {
   const returns = useVisitorReturns(from, to, tick)
   const visitorInfo = useMemo(() => ({ entries: visitorEntries(data), returns }), [data, returns])
   return <VisitorInfo.Provider value={visitorInfo}><div className="mx-auto max-w-5xl px-4 py-8" dir="rtl">
-    {pip && createPortal(<MiniWidget data={today.data} updated={updated} onRefresh={refresh} onClose={() => pip.close()} records={records} returns={todayReturns} />, pip.document.body)}
+    {pip && createPortal(<MiniWidget data={today.data} updated={updated} onRefresh={refresh} onClose={() => pip.close()} records={records} returns={todayReturns} sale={sale} volume={sound.volume} />, pip.document.body)}
     <SEO title="דוח פעילות בעלים" description="דוח פרטי ומפורט של פעילות באתר עוגה בוגה." noindex path="/admin/activity" />
     <div className="rounded-3xl border-2 border-slate-200 bg-white p-6 shadow-[0_7px_0_#e5e7eb] sm:p-9">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
@@ -596,6 +599,7 @@ export default function OwnerActivityReport() {
         <span className="text-sm text-slate-500">כל אתמול: {yesterdayFull.data?.visitors ?? '…'} מבקרים · {yesterdayFull.data?.pageviews ?? '…'} צפיות</span>
       </div>
 
+      <SaleLine sale={sale} volume={sound.volume} />
       <div className="mb-3"><SoundSettings settings={sound} update={setSound} /></div>
       <div className="mb-6"><TrackSelf /></div>
 

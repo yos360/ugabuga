@@ -11,7 +11,7 @@ function hintEn(p, action) {
     if (p.kind === 'liars') return `Check this possibility: ${PEOPLE_EN[action.answer]}.`
     return `The answer that fits every condition: ${p.kind === 'scales' ? action.answer + 1 : action.answer}.`
   }
-  if (p.kind === 'matches') return `Match ${action.from + 1}${'to' in action ? ` to place ${action.to + 1}` : ' to remove'}. Match numbers: 1-7 in the first digit, 8-14 in the second, 15-21 in the third.`
+  if (p.kind === 'matches') return 'to' in action ? 'Move the match marked in blue to the place marked in green.' : 'Remove the match marked in blue.'
   if (p.kind === 'water') return 'fill' in action ? `Fill jug ${action.fill + 1}.` : 'empty' in action ? `Empty jug ${action.empty + 1}.` : `Pour from jug ${action.from + 1} into jug ${action.to + 1}.`
   if (p.kind === 'river') return action.riders.length ? `Take across with the adult: ${action.riders.map(i => FRIENDS_EN[i]).join(', ')}.` : 'The adult crosses alone.'
   if (p.kind === 'frogs') return `Move the frog on square ${action.from + 1}.`
@@ -26,7 +26,7 @@ export function hintText(p, action, lang = 'he') {
     if (p.kind === 'liars') return `בדקו את האפשרות: ${PEOPLE[action.answer]}.`
     return `התשובה המתאימה לכל התנאים: ${p.kind === 'scales' ? action.answer + 1 : action.answer}.`
   }
-  if (p.kind === 'matches') return `גפרור ${action.from + 1}${'to' in action ? ` אל מקום ${action.to + 1}` : ' להסרה'}. מספרי הגפרורים: 1–7 בספרה הראשונה, 8–14 בשנייה, 15–21 בשלישית.`
+  if (p.kind === 'matches') return 'to' in action ? 'הזיזו את הגפרור המסומן בכחול אל המקום המקווקו בירוק.' : 'הסירו את הגפרור המסומן בכחול.'
   if (p.kind === 'water') return 'fill' in action ? `מלאו כלי ${action.fill + 1}.` : 'empty' in action ? `רוקנו כלי ${action.empty + 1}.` : `מזגו מכלי ${action.from + 1} לכלי ${action.to + 1}.`
   if (p.kind === 'river') return action.riders.length ? `העבירו עם המבוגר: ${action.riders.map(i => FRIENDS[i]).join(', ')}.` : 'המבוגר חוצה לבדו.'
   if (p.kind === 'frogs') return `הזיזו את הצפרדע במשבצת ${action.from + 1}.`
