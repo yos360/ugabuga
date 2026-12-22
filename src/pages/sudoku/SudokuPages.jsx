@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import FullScreenGame from '../../components/games/FullScreenGame'
 import SEO from '../../components/ui/SEO'
 import IqWarmup from '../../components/ui/IqWarmup'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
@@ -41,7 +42,7 @@ function Player({ level, seed, onNew, newLabel, bestKey, puzzle: given, shareTex
   const puzzle = useMemo(() => given || puzzleFor(level, seed), [given, level, seed])
   const [printing, setPrinting] = useState(null)
   return <>
-    <SudokuGame key={`${puzzle.level}-${puzzle.seed}`} puzzle={puzzle} onNew={onNew} newLabel={newLabel} bestKey={bestKey} onPrint={p => setPrinting(p)} />
+    <FullScreenGame><SudokuGame key={`${puzzle.level}-${puzzle.seed}`} puzzle={puzzle} onNew={onNew} newLabel={newLabel} bestKey={bestKey} onPrint={p => setPrinting(p)} /></FullScreenGame>
     <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-slate-600">
       <span>{LEVEL_META[puzzle.level].long} · לוח מס׳ {puzzle.seed}</span>
       {shareText && <button type="button" className="sdk-link" onClick={() => shareOnWhatsApp(shareText(puzzle))}>💬 שליחת הלוח לחבר</button>}

@@ -1,5 +1,6 @@
 import { Suspense, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
+import FullScreenGame from '../../components/games/FullScreenGame'
 import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import SeoBody from '../../components/ui/SeoBody'
@@ -56,7 +57,7 @@ export default function BoardGamePage() {
             <div className="bg-actions bg-actions-top"><button data-print-main type="button" className="bg-primary" onClick={() => setPrinting(true)}>🖨️ הדפסת החוקים</button></div>
             <Rules game={game} />
           </>
-          : <Suspense fallback={<p className="bg-status">טוען את הלוח…</p>}><Module tab={tab} onPlay={() => setTab('play')} /></Suspense>}
+          : <FullScreenGame><Suspense fallback={<p className="bg-status">טוען את הלוח…</p>}><Module tab={tab} onPlay={() => setTab('play')} /></Suspense></FullScreenGame>}
       </section>
 
       {tab !== 'rules' && <section className="bg-box bg-rules-short"><h2>📜 חוקי ה{game.name} בקצרה</h2><Rules game={{ rules: game.rules.slice(0, 7) }} /></section>}

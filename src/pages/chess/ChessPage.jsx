@@ -4,6 +4,7 @@ import { Chess } from 'chess.js'
 import SEO from '../../components/ui/SEO'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
+import FullScreenGame from '../../components/games/FullScreenGame'
 import ChessBoard from '../../chess/ChessBoard'
 import Piece from '../../chess/Pieces'
 import { ChessCards } from '../../chess/ChessLinks'
@@ -153,7 +154,7 @@ export default function ChessPage() {
         <p>שחמט אונליין בחינם, ישר מהדפדפן: משחקים נגד המחשב – מרמת מתחיל שילדים מנצחים ועד רמה מתקדמת שתאתגר גם מבוגרים – או שני שחקנים על אותו טלפון. לוחצים על כלי (או גוררים אותו) והלוח מראה לאן מותר לזוז.</p>
       </header>
 
-      <section className="cz-play" aria-label="לוח המשחק">
+      <FullScreenGame><section className="cz-play" aria-label="לוח המשחק">
         <div>
           <p className={`cz-status ${tone}`} role="status" aria-live="polite">{status}</p>
           <Captured pieces={takenBy[top]} lead={lead(top)} />
@@ -186,7 +187,7 @@ export default function ChessPage() {
             </div>
           </div>
         </aside>
-      </section>
+      </section></FullScreenGame>
 
       <section className="cz-box">
         <h2>עוד בעולם השחמט</h2>

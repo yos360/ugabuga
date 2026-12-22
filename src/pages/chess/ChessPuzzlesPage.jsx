@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Chess } from 'chess.js'
+import FullScreenGame from '../../components/games/FullScreenGame'
 import SEO from '../../components/ui/SEO'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
@@ -116,7 +117,7 @@ export default function ChessPuzzlesPage() {
         {PUZZLE_LEVELS.map(l => <button key={l.id} type="button" aria-pressed={levelId === l.id} onClick={() => pickLevel(l.id)}>{l.emoji} {l.label}<small style={{ display: 'block', fontWeight: 600, fontSize: 12 }}>{l.sub}</small></button>)}
       </div>
 
-      <section className="cz-play">
+      <FullScreenGame><section className="cz-play">
         <div>
           <p className="cz-status" role="status">{stage === 3 ? '✔️ נפתרה!' : `${sideName(solver)} משחקים ונותנים מט ${twoMoves ? 'בשני צעדים' : 'בצעד אחד'}`}</p>
           <ChessBoard fen={fen} orientation={solver} movable={stage === 0 || stage === 2 ? solver : null} onMove={onMove} lastMove={last} highlight={hintFrom ? [hintFrom] : []} label={`חידה ${index + 1}: ${puzzle.title}`} />
@@ -137,7 +138,7 @@ export default function ChessPuzzlesPage() {
             {list.map((p, i) => <button key={p.id} type="button" className={[p.id === id ? 'is-on' : '', solved.has(p.id) ? 'is-done' : ''].join(' ')} onClick={() => open(p.id)} aria-label={`חידה ${i + 1}${solved.has(p.id) ? ' – נפתרה' : ''}`}>{solved.has(p.id) ? '✓' : i + 1}</button>)}
           </div>
         </aside>
-      </section>
+      </section></FullScreenGame>
 
       <section className="cz-box">
         <h2>עוד שחמט</h2>
