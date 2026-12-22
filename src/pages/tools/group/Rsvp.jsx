@@ -79,21 +79,26 @@ function PinInput({ value, onChange, label }) {
 function EventForm({ value, onChange, onSubmit, busy, submitLabel, withPin = false }) {
   const [site, S] = useSite()
   const set = (k, v) => onChange({ ...value, [k]: v })
+  // A wedding or a hall event gets its own examples instead of the birthday ones.
+  const hall = ['wedding', 'seating'].includes(value.extras?.type)
+  const ph = hall && site === 'he'
+    ? { name: value.extras.type === 'wedding' ? 'למשל: החתונה של נועה ואורי' : 'למשל: בר המצווה של אורי', place: 'שם האולם או גן האירועים, כתובת', note: 'למשל: קבלת פנים ב-19:30, חניה חינם במקום' }
+    : { name: S.eventNamePh, place: S.placePh, note: S.guestNotePh }
   const inviteeCount = parseNames(value.invitees, LIMITS.maxInvitees).length
   return <form onSubmit={e => { e.preventDefault(); onSubmit() }} className="space-y-4">
-    {!['wedding', 'seating'].includes(value.extras?.type) && <div className="grid grid-cols-2 gap-2" role="group" aria-label={S.kindGroup}>
+    {!hall && <div className="grid grid-cols-2 gap-2" role="group" aria-label={S.kindGroup}>
       {['kids', 'general'].map(k => <button type="button" key={k} onClick={() => set('kind', k)} aria-pressed={value.kind === k}
         className={`min-h-[48px] rounded-xl border-2 font-bold ${value.kind === k ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white'}`}>{S.kinds[k]}</button>)}
     </div>}
     <Field label={S.eventName}><input className={input} value={value.title} maxLength={LIMITS.title} required onChange={e => set('title', e.target.value)}
-      onFocus={e => { const at = e.target.value.indexOf('___'); if (at >= 0) e.target.setSelectionRange(at, at + 3) }} placeholder={S.eventNamePh} /></Field>
+      onFocus={e => { const at = e.target.value.indexOf('___'); if (at >= 0) e.target.setSelectionRange(at, at + 3) }} placeholder={ph.name} /></Field>
     <div className="grid grid-cols-2 gap-3">
       <Field label={S.dateLabel}><input type="date" className={input} value={value.date} onChange={e => set('date', e.target.value)} /></Field>
       <Field label={S.timeLabel}><input className={input} dir="ltr" value={value.time} maxLength={20} onChange={e => set('time', e.target.value)} placeholder={S.timePh} /></Field>
     </div>
-    <Field label={S.place}><input className={input} value={value.place} maxLength={LIMITS.place} onChange={e => set('place', e.target.value)} placeholder={S.placePh} /></Field>
+    <Field label={S.place}><input className={input} value={value.place} maxLength={LIMITS.place} onChange={e => set('place', e.target.value)} placeholder={ph.place} /></Field>
     <Field label={S.deadline} hint={S.optional}><input type="date" className={input} value={value.deadline} onChange={e => set('deadline', e.target.value)} /></Field>
-    <Field label={S.guestNote} hint={S.optional}><textarea className={`${input} min-h-[72px]`} value={value.note} maxLength={LIMITS.note} onChange={e => set('note', e.target.value)} placeholder={S.guestNotePh} /></Field>
+    <Field label={S.guestNote} hint={S.optional}><textarea className={`${input} min-h-[72px]`} value={value.note} maxLength={LIMITS.note} onChange={e => set('note', e.target.value)} placeholder={ph.note} /></Field>
     <Field label={S.invitees} hint={S.inviteesHint}>
       <textarea className={`${input} min-h-[96px]`} value={value.invitees} onChange={e => set('invitees', e.target.value)} placeholder={S.inviteesPh} />
       {inviteeCount > 0 && <span className="mt-1 block text-sm font-normal text-slate-500">{S.inviteeCount(inviteeCount, LIMITS.maxInvitees)}</span>}
