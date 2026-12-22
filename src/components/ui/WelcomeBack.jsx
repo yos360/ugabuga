@@ -1,9 +1,17 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+import { rememberPage, worthKeeping } from '../../utils/myBuga'
 import { WELCOME_KEY, welcomeBackDue } from '../../utils/welcomeBack'
 
 // A small toast at the bottom for visitors who came back on another day — once a day, gone after 7 s.
 export default function WelcomeBack() {
+  // The last pages this device used, for "continue" on the home page. After 8 seconds: a real visit.
+  const { pathname } = useLocation()
+  useEffect(() => {
+    if (!worthKeeping(pathname, location.search)) return undefined
+    const t = setTimeout(() => { if (!document.querySelector('meta[name=robots][content*=noindex]')) rememberPage(pathname, document.title) }, 8000)
+    return () => clearTimeout(t)
+  }, [pathname])
   const [show, setShow] = useState(() => {
     try {
       if (!welcomeBackDue(JSON.parse(localStorage.getItem('buga-visit-days') || 'null'), localStorage.getItem(WELCOME_KEY))) return false

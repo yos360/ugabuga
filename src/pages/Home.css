@@ -169,3 +169,11 @@
 @media(prefers-reduced-motion:reduce){.hk-home-tile{transition:none}}
 .hk-home-calendar{margin:12px 0 0;text-align:center;color:#fff;font-weight:700;font-size:14px}.hk-home-calendar a{color:#fff!important;text-decoration:underline;display:inline-block;min-height:40px;line-height:40px;padding:0 4px}
 .iq-spotlight{border-color:#3b0764;background:linear-gradient(115deg,#f5f3ff 0%,#ddd6fe 55%,#c4b5fd 100%);box-shadow:4px 4px 0 #3b0764;color:#2e1065!important}.iq-spotlight:hover,.iq-spotlight:focus-visible{box-shadow:5px 6px 0 #3b0764}.iq-spotlight .travel-copy b{color:#2e1065}.iq-spotlight .travel-copy small{color:#4c1d95}.iq-spotlight .travel-cta{border-color:#3b076480;color:#2e1065}
+
+/* Owner, 22.12.2026: last pages, saved class, days to the next holiday and the folded rest of the page. */
+.hp-mine{max-width:900px;margin:18px auto 0;text-align:start}.hp-mine h2{font-size:1.3rem;font-weight:800}
+.hp-mine-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:8px}
+.hp-mine-row a{display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 14px;border:2px solid #1f2937;border-radius:16px;background:#fff;color:#1f2937;text-decoration:none}
+.hp-mine p{margin-top:6px;font-size:1rem}.hp-mine p button{min-height:44px;font-weight:700;text-decoration:underline}
+.hp-more{margin-top:26px}.hp-more>summary{display:flex;align-items:center;justify-content:center;min-height:58px;width:min(900px,100%);margin:0 auto;padding:8px 18px;border:2px dashed #1f2937;border-radius:18px;background:#fff;color:#1f2937;font-weight:800;font-size:1.1rem;cursor:pointer;text-align:center}
+.hp-more[open]>summary{margin-bottom:18px}

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { logInviteCta } from '../../utils/liveActivity'
 import { recordHomeKind } from '../../utils/experiments'
+import { saveGrade } from '../../utils/myBuga'
 import { KINDS, KIND_DEFAULT } from '../../data/homeKinds'
 
 // "מה מחפשים היום?" — the first thing under the home headline: four big doors by what the visitor came
@@ -26,7 +27,8 @@ export default function HomeStart({ kind = KIND_DEFAULT }) {
       return <Link key={key} to={to} onClick={hit(key, to)} className={`hp-start-door${i === 0 ? ' is-first' : ''}`}><span aria-hidden="true" className="hp-start-ic">{e}</span><b>{t}</b><small>{d}</small></Link> })}
     </div>
     <nav className="hp-start-grades" aria-label="לפי כיתה"><span>לפי כיתה:</span>
-      {GRADES.map((g, i) => <Link key={g} to={`/classroom/by-grade#grade-${i + 1}`} onClick={hit('grade', '/classroom/by-grade')}>{g}</Link>)}
+      <Link to="/gan" onClick={() => { saveGrade('gan'); hit('grade', '/gan')() }}>גן</Link>
+      {GRADES.map((g, i) => <Link key={g} to={`/classroom/by-grade#grade-${i + 1}`} onClick={() => { saveGrade(String(i + 1)); hit('grade', '/classroom/by-grade')() }}>{g}</Link>)}
     </nav>
   </section>
 }
