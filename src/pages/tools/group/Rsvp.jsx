@@ -669,9 +669,10 @@ function RsvpPage({ preset }) {
       <p className="mx-auto mt-3 max-w-2xl text-lg text-[var(--muted-foreground)]">{preset ? preset.intro : P.lead}</p>
       {!en && <FreePaid id="rsvp" />}
     </header>}
-    {!code && !preset && <QuickAnswer lang={site} q={P.quick.q} a={P.quick.a} rows={P.quick.rows} updated={P.quick.updated} />}
     {!code && !preset && en && <RsvpTypeLinks site={site} title="Start from a ready template — pick your event" />}
     {body}
+    {/* The form comes first (owner report 22.12.2026: visits without a single event made); the quick answer follows. */}
+    {!code && !preset && <QuickAnswer lang={site} q={P.quick.q} a={P.quick.a} rows={P.quick.rows} updated={P.quick.updated} />}
     {!en && code && ev && !error && !deleted && (host || ev.mine) && <RsvpSuppliers where={host ? 'host' : 'guest'} />}
     {code && ev && !host && !error && !deleted && <OrganizerLogin code={code} onIn={organizerIn} />}
     {!code && (preset ? <TypeGuide preset={preset} /> : <RsvpGuide />)}
