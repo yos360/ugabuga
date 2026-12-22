@@ -143,4 +143,8 @@ export const UNSEEN_VIDEOS = {
   'en-g7-why-cats-purr': ['heskLGUqIKs'],
   'en-g8-weekend-homework': ['1WRPDTWbwC0'],
   'en-g8-why-we-yawn': ['T7Z2-BVElXM'],
+  'en-mod-g-ai-tutors': ['KH0LrNMj5So'],
+  'en-mod-g-boredom-creativity': ['Fo0uKYRB3pY'],
+  'en-mod-e-disappearing-crafts': ['n0D0snJ0WSg'],
+  'en-mod-g-citizen-science': ['TaXcm9U-_8g'],
 }
