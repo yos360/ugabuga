@@ -4,7 +4,8 @@ import { Link } from 'react-router-dom'
 import { recommendPrintables } from '../../data/printablesCatalog'
 import { trackPrintEvent } from '../../utils/printEvents'
 import { seasonPrintOffer } from '../../data/seasonPrintOffer'
-import { gradeLinks, GRADES, myGrade } from '../../utils/myBuga'
+import { gradeLinks, GRADES, myGrade, saveGrade } from '../../utils/myBuga'
+import { logInviteCta } from '../../utils/liveActivity'
 import './print-suggest.css'
 
 // "Already printing? Maybe also…" — two small links shown after the print dialog opened or a PDF was
@@ -13,7 +14,11 @@ import './print-suggest.css'
 export default function PrintSuggestions({ detail, onFinish }) {
   const dialog = useRef(null)
   // Until Hanukkah ends, the holiday leads the card on every page that isn't already about it.
-  const items = useMemo(() => { const season = seasonPrintOffer(detail.path); const rest = recommendPrintables(detail.path, { search: detail.search || '', limit: 2 }).filter(item => item.path !== season?.path); const iq = detail.path.startsWith('/iq-test') ? [] : [{ id: 'iq', path: '/iq-test', emoji: '🧠', title: 'מבחן IQ: חושבים שאתם חכמים?', desc: 'מבחן ה־IQ של עוגה בוגה, בחינם', go: 'למבחן ←' }]; const g = myGrade(), mine = g && !detail.path.includes(`grade-${g}`) ? [{ id: 'grade', emoji: '🎒', path: gradeLinks(g)[0][2], title: `עוד ל${GRADES[g]}`, desc: 'חומר לפי הכיתה ששמרתם', go: 'לכל החומר ←' }] : []; return [...iq, ...mine, ...(season ? [season, ...rest] : rest)].slice(0, 3) }, [detail])
+  // Owner, 23.12.2026: one tap, once per device — who the page was for. It only changes what is offered here and on the home page.
+  const [who, setWho] = useState(() => { try { return localStorage.getItem('buga-who') || (myGrade() ? 'class' : '') } catch { return 'x' } }), [grade, setGrade] = useState(myGrade)
+  const pickWho = w => { setWho(w); try { localStorage.setItem('buga-who', w) } catch { /* private mode */ } logInviteCta(`print-who-${w}`, detail.path); if (w === 'gan') pickGrade('gan') }
+  const pickGrade = g => { saveGrade(g); setGrade(g); try { window.dispatchEvent(new Event('buga-grade')) } catch { /* old browser */ } }
+  const items = useMemo(() => { const season = seasonPrintOffer(detail.path); const rest = recommendPrintables(detail.path, { search: detail.search || '', limit: 2 }).filter(item => item.path !== season?.path); const iq = detail.path.startsWith('/iq-test') ? [] : [{ id: 'iq', path: '/iq-test', emoji: '🧠', title: 'מבחן IQ: חושבים שאתם חכמים?', desc: 'מבחן ה־IQ של עוגה בוגה, בחינם', go: 'למבחן ←' }]; const g = myGrade(), mine = g && !detail.path.includes(`grade-${g}`) ? [{ id: 'grade', emoji: '🎒', path: gradeLinks(g)[0][2], title: `עוד ל${GRADES[g]}`, desc: 'חומר לפי הכיתה ששמרתם', go: 'לכל החומר ←' }] : []; return [...iq, ...mine, ...(season ? [season, ...rest] : rest)].slice(0, 3) }, [detail, grade])
   const done = useRef(false)
   const [host] = useState(() => document.querySelector('dialog.buga-print-dialog[open]'))
   const close = (reason, target) => {
@@ -52,6 +57,9 @@ export default function PrintSuggestions({ detail, onFinish }) {
           <span aria-hidden="true">{item.emoji}</span><b>{item.title}</b><span className="buga-suggest-go">{item.go || 'להדפסה ←'}</span>
         </Link>
       </li>)}</ul>
+      {(!who || (who === 'class' && !grade)) && <div className="buga-suggest-who" role="group" aria-label={who ? 'באיזו כיתה?' : 'למי הדפסתם?'}><b>{who ? 'באיזו כיתה?' : 'למי הדפסתם?'}</b>
+        {who ? ['1', '2', '3', '4', '5', '6'].map(g => <button key={g} type="button" aria-label={GRADES[g]} onClick={() => pickGrade(g)}>{GRADES[g].replace('כיתה ', '')}</button>)
+          : [['gan', 'גן'], ['class', 'כיתה'], ['home', 'בית']].map(([k, t]) => <button key={k} type="button" onClick={() => pickWho(k)}>{t}</button>)}</div>}
       <button type="button" className="buga-suggest-no" onClick={() => close('dismissed')}>לא תודה</button>
     </div>
   </div>

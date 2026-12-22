@@ -4,7 +4,7 @@ import { CHANNEL_GO } from '../data/brand'
 import SEO from '../components/ui/SEO'
 import Breadcrumbs from '../components/ui/Breadcrumbs'
 import SeoBody, { faqSchema } from '../components/ui/SeoBody'
-import { submitPageRequest } from '../utils/pageRequests'
+import { myRequests, submitPageRequest } from '../utils/pageRequests'
 import DoneRequests, { DONE_PATH, REQUEST_ETA, WhatsAppAsk } from '../components/ui/DoneRequests'
 import { landingTags } from '../utils/qrVariants'
 import { recordExperiment } from '../utils/experiments'
@@ -68,6 +68,7 @@ export default function RequestPage() {
         <h2 className="mt-2 text-2xl font-black">תודה! הבקשה התקבלה</h2>
         <p className="mt-2 font-bold">⏱️ המערכת כבר בונה את זה — {REQUEST_ETA}.</p>
         <p className="mt-2">{email ? 'כשהדף יהיה מוכן נשלח לכם מייל עם הקישור, והוא יופיע גם בדף "הכנו לפי בקשה".' : 'כשהדף יהיה מוכן הוא יופיע בדף "הכנו לפי בקשה" — שם מופיע כל מה שמכינים לפי בקשה, גם אם הוא נכנס למקום שלו באתר. שמרו את הקישור:'}</p>
+        {myRequests()[0] && <p className="mt-3"><Link to={`/request/status?c=${myRequests()[0].c}`} className="inline-flex min-h-[48px] items-center rounded-2xl bg-violet-700 px-5 font-black text-white">מעקב אחרי הבקשה שלי ←</Link></p>}
         <Link to={DONE_PATH} className="mt-3 inline-flex min-h-[48px] items-center rounded-2xl bg-emerald-600 px-5 font-black text-white">🎁 לדף &quot;הכנו לפי בקשה&quot; ←</Link>
         <p className="mt-4">בינתיים אפשר להציץ בדפים שכבר יש:</p>
         {weeklySent && <p className="mt-2 font-bold">📬 שלחנו לכם גם מייל לאישור ההרשמה לדפים של השבוע — לוחצים על הקישור שבו, וזהו.</p>}

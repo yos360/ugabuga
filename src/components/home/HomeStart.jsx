@@ -22,7 +22,7 @@ export default function HomeStart({ kind = KIND_DEFAULT }) {
   const order = (KINDS[kind] || KINDS[KIND_DEFAULT]).doors
   const hit = (key, to) => () => { recordHomeKind('click'); logInviteCta('home-start-' + key, to) }
   return <section className="hp-start" aria-labelledby="hp-start-h">
-    <h2 id="hp-start-h" className="hp-start-h">מה מחפשים היום?</h2>
+    <h2 id="hp-start-h" className="sr-only">לאן נכנסים?</h2>
     <div className="hp-start-doors">{order.map((key, i) => { const [e, t, d, to] = DOORS[key]
       return <Link key={key} to={to} onClick={hit(key, to)} className={`hp-start-door${i === 0 ? ' is-first' : ''}`}><span aria-hidden="true" className="hp-start-ic">{e}</span><b>{t}</b><small>{d}</small></Link> })}
     </div>

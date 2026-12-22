@@ -2,7 +2,7 @@
 // of it is free. SITE_PAGES = unique URLs in public/sitemap-full.xml + sitemap-static.xml (tests/pro.test.mjs keeps
 // it honest); PRO_PAGES = the pages that carry a paid extra. Everything on those pages except the extra stays free.
 export const PRO_ITEMS = [
-  { id: 'iq', icon: '🧠', name: 'ציון IQ מדויק + תעודה', price: '3.90', to: '/iq-test', free: 'המבחן, הערכה כללית והיכולת החזקה ביותר', paid: 'הציון המדויק, כל ארבע היכולות, כל שאלה שטעיתם בה עם הסבר, טיפ לשיפור, תעודה אישית להורדה וכניסה ללוח השיאים' },
+  { id: 'iq', icon: '🧠', name: 'ציון IQ + תעודה', price: '3.90', to: '/iq-test', free: 'המבחן, הערכה כללית והיכולת החזקה ביותר', paid: 'הציון שלכם, כל ארבע היכולות, כל שאלה שטעיתם בה עם הסבר, טיפ לשיפור, תעודה אישית להורדה וכניסה ללוח השיאים' },
   { id: 'ocean', icon: '🧩', name: 'דוח האישיות המלא', price: '9.99', to: '/personality-test', free: 'המבחן, חמשת הציונים, סגנון האישיות ומשפט לכל תכונה', paid: 'דוח מפורט לכל תכונה: חוזקות, למה לשים לב, טיפים ללימודים, לעבודה וליחסים, להדפסה' },
   { id: 'course', icon: '🚀', name: 'קורס: בונים אתר עם Claude', price: '299', to: '/courses/claude-website', free: 'השיעור הראשון: מה זה אתר ואיך מתחילים, מאפס', paid: '28 שיעורים בארבעה שלבים, ספריית פרומפטים, תבניות אתר, צ׳קליסט ופתרון תקלות, ותמיכה בוואטסאפ' },
   { id: 'courses', icon: '🎓', name: 'קורסי מחשב: אקסל, וורד, מצגות, קנבה ופייתון', price: '19.90', to: '/courses', free: 'השיעור הראשון בכל קורס, עם התרגול', paid: 'כל שאר השיעורים בקורס אחד, גישה לתמיד' },

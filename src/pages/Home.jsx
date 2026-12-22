@@ -21,7 +21,7 @@ import HomeSpotlight from '../components/home/HomeSpotlight'
 import BugaCarRun from '../components/home/BugaCarRun'
 import CollageSpotlight from '../components/home/CollageSpotlight'
 import HomeKindCards from '../components/home/HomeKindCards'
-import { KINDS, KIND_DEFAULT } from '../data/homeKinds'
+import { KIND_DEFAULT } from '../data/homeKinds'
 import HomeStart from '../components/home/HomeStart'
 import HolidayHome from '../components/home/HolidayHome'
 import { currentSeason } from '../data/holidaySeason'
@@ -64,11 +64,11 @@ function NearViewport({ children, minHeight = 320 }) {
 }
 
 const homeFaq = [
-  { q: 'האתר באמת חינמי לגמרי, בלי תשלום נסתר?', a: 'כן, כל המשחקים, הכלים וההדפסות באתר זמינים לשימוש חינמי ללא הרשמה.' },
+  { q: 'האתר באמת חינמי לגמרי, בלי תשלום נסתר?', a: 'הדפים, המשחקים והכלים בחינם ובלי הרשמה. יש כמה תוספות בתשלום, למשל אישורי הגעה ליותר מ־30 תשובות, והמחיר תמיד כתוב לפני שמשלמים. הרשימה המלאה בעמוד „פרו”.' },
   { q: 'מתאים גם למורות ולא רק להורים?', a: 'בהחלט — יש מתחם ייעודי לכיתה עם כלים, משחקים ותכנים שנבנו במיוחד לשימוש בבית ספר.' },
 ]
 const homeBody = [
-  'עוגה בוגה הוא אתר משחקים והדפסות חינמי לילדים, למשפחות ולמורות — בלי הרשמה, בלי תשלום, ובלי "גרסת ניסיון" חלקית. המטרה פשוטה: לתת פתרון מהיר ואמיתי לרגע שבו צריך משחק, פעילות, או הדפסה בשביל ילדים, בין אם זו מסיבת יום הולדת מחר, יום גשום היום, או שיעור שצריך למלא בעוד עשר דקות.',
+  'עוגה בוגה הוא אתר של דפים ומשחקים בחינם לילדים, למשפחות ולמורות, בלי הרשמה. המטרה פשוטה: לתת פתרון מהיר ואמיתי לרגע שבו צריך משחק, פעילות, או הדפסה בשביל ילדים, בין אם זו מסיבת יום הולדת מחר, יום גשום היום, או שיעור שצריך למלא בעוד עשר דקות.',
   <>מה יש כאן? <Link to="/games" className="underline font-bold">משחקים לילדים</Link> לשחק יחד, מסוננים לפי גיל, זמן, ציוד ומספר משתתפים; <Link to="/online-games" className="underline font-bold">משחקי אונליין</Link> וחשיבה על כל המסך; <Link to="/printables/coloring" className="underline font-bold">דפי צביעה</Link> ו<Link to="/printables" className="underline font-bold">דפים להדפסה</Link> — מבוכים, דפי עבודה ותעודות; כלים כמו <Link to="/tools/random-picker" className="underline font-bold">גלגל מזל</Link>, בינגו היכרות, ציד אוצרות וחדרי בריחה; ועולם רעיונות לתכנון מסיבות ואירועים שלמים.</>,
   'בין אם מגיעים כהורה שמחפש פתרון מהיר לחצי שעה פנויה, כמורה שרוצה כלי לכיתה, או כמארגן מסיבה שרוצה לתכנן אירוע שלם — כל דבר באתר חינמי לשימוש, זמין מיד, ולא דורש הרשמה כדי להתחיל.',
 ]
@@ -226,6 +226,9 @@ function useFreshLists() {
   return lists
 }
 
+const HOME_H1 = 'מה עושים היום עם הילדים?'
+const HOME_LEAD = 'דפי עבודה, משחקים ופעילויות לגן, לבית הספר ולבית. בלי הרשמה, ישר להדפסה.'
+
 export default function Home() {
   const [mode, setMode] = useState('site')
   const [q, setQ] = useState('')
@@ -238,7 +241,6 @@ export default function Home() {
   // the visitor's own kind (kept in localStorage, or /?kind=class) takes over after hydration.
   const [kind, setKind] = useState(KIND_DEFAULT)
   useEffect(() => { if (window.__PRERENDER__) return; const k = homeKind(); setKind(k); recordHomeKind('shown', k) }, [])
-  const kindInfo = KINDS[kind] || KINDS[KIND_DEFAULT]
   const go = e => { e.preventDefault(); recordExperiment('click', variant); const v = q.trim(); nav(`/${mode === 'site' ? 'search' : 'bugapedia'}${v ? `?q=${encodeURIComponent(v)}` : ''}`) }
   const { news, posts } = useFreshLists()
   const counts = usePopularity()
@@ -273,23 +275,24 @@ export default function Home() {
   const featured = [<LiveTop key="live" variant={variant} />, request]
   return <><SEO counterpartPath="/en" path="/" title="עוגה בוגה — משחקים, דפי פעילות ולמידה לילדים בחינם" description="משחקים לילדים, משחקי אונליין, דפי צביעה ודפי פעילות להדפסה, תרגול חשבון לפי כיתה, אותיות וקריאה — בעברית, בחינם וללא הרשמה." structuredData={faqSchema(homeFaq)} /><div className={`hp hp-v-${variant}`} dir="rtl">
     <section className="hp-hero">
-      <h1>{kindInfo.h1}</h1>
-      <BugaCarRun />
-      <p className="hp-lead">{kindInfo.lead}</p>
+      {/* Owner, 23.12.2026: one clear first screen — what to do today, the search, the four doors, the grades. */}
+      <h1>{HOME_H1}</h1>
+      <p className="hp-lead">{HOME_LEAD}</p>
+      {search}
       <HomeStart kind={kind} />
       <Suspense fallback={null}><MyBuga /></Suspense>
       <nav className="hp-quick" aria-label="הכי נצפים באתר">{quick.map(([e, t, to]) => <Link key={to} to={to}><span aria-hidden="true">{e}</span> {t}</Link>)}</nav>
-      {search}
     </section>
-    <IqWarmup surface="home" onFollow={() => logSponsorClick('home-iq')} />
     {new Date() < SEASON_ENDS ? <HolidayHome /> : <Suspense fallback={null}><SeasonColoring top /></Suspense>}
     <section className="hp-sec hp-hero hp-featured">
       {featured}
       <div className="hp-chips"><PrintStrip /><ShoppingChip /><BringChip /><ElectionChip /></div>
       <a href={CHANNEL_GO} target="_blank" rel="noopener" className="mx-auto mt-4 flex min-h-[48px] w-fit items-center gap-2 rounded-full bg-[#25d366] px-5 font-bold text-white shadow-sm hover:bg-[#1ebe5b]">📲 דף חדש כל יום בוואטסאפ</a>
     </section>
+    <IqWarmup surface="home" onFollow={() => logSponsorClick('home-iq')} />
     {BIRTHDAY_HOME_TRIAL ? <BirthdayHomeTrial /> : <RainBanner />}
     <CollageSpotlight />
+    <BugaCarRun />
     <section className="hp-sec hp-news">
       <div><h2 className="hp-h3">✨ חדש באתר</h2><ul>{news.map(x => <li key={x.to + x.title}><Link to={x.to}><span aria-hidden="true">{x.emoji}</span> {x.title}</Link></li>)}</ul><Link className="hp-more" to="/new">לכל החדש באתר ←</Link></div>
       <div><h2 className="hp-h3">📰 מהבלוג</h2><ul>{posts.map(p => <li key={p.slug}><Link to={`/blog/${p.slug}`}><span aria-hidden="true">{p.emoji}</span> {p.title}</Link></li>)}</ul><Link className="hp-more" to="/blog">לכל הפוסטים ←</Link></div>
@@ -334,6 +337,7 @@ export default function Home() {
     </section>
     <NearViewport minHeight={0}><DoneRequests className="hp-sec" /></NearViewport>
     </details>
+    <aside className="hp-sec hp-yossi"><p><b>היי, אני יוסי.</b> בניתי את האתר כדי לחסוך להורים ולמורות זמן. חסר משהו? אני קורא כל בקשה.</p><Link to="/about">מי אנחנו</Link><Link to="/request">לבקש דף</Link></aside>
     <SponsorBanner />
     <footer className="hp-footer">
       <div className="hp-foot-news"><b>קצת השראה, פעם בשבוע</b><span>חמישה דפים לכיתה שבחרתם, משחק והחג הקרוב</span><Link to="/mail-preferences">להרשמה ←</Link></div>

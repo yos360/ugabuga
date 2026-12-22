@@ -6,7 +6,7 @@ import { PRO_ITEMS, PRO_PAGES, SITE_PAGES, FREE_PCT, PRO_PCT } from '../../data/
 // /pro: everything that costs money on UGABUGA, in one place (owner 16.12.2026).
 export default function ProPage() {
   return <div dir="rtl" className="mx-auto max-w-4xl px-4 py-6">
-    <SEO title="עוגה בוגה פרו: כל מה שבתשלום באתר" description={`עוגה בוגה בחינם: ${FREE_PCT}% מהאתר פתוח לכולם. עוגה בוגה פרו הוא כמה תוספות בתשלום חד־פעמי: ציון IQ מדויק, דוח אישיות מלא, קולאז׳ להדפסה, אישורי הגעה והרשמה בלי מגבלה, וקורס בניית אתר עם Claude.`} path="/pro" />
+    <SEO title="עוגה בוגה פרו: כל מה שבתשלום באתר" description={`עוגה בוגה בחינם: ${FREE_PCT}% מהאתר פתוח לכולם. עוגה בוגה פרו הוא כמה תוספות בתשלום חד־פעמי: ציון IQ, דוח אישיות מלא, קולאז׳ להדפסה, אישורי הגעה והרשמה בלי מגבלה, וקורס בניית אתר עם Claude.`} path="/pro" />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'עוגה בוגה פרו' }]} />
     <div className="rounded-3xl border-2 border-slate-800 bg-amber-50 p-6 text-center">
       <p className="inline-block rounded-full bg-amber-300 px-4 py-1 font-black">⭐ עוגה בוגה פרו</p>

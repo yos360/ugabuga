@@ -18,3 +18,8 @@
 .buga-suggest-list .is-season a{background:linear-gradient(115deg,#0f1f4d,#25479e);border-color:#f5c542;color:#fff}
 .buga-suggest-list .is-season a:hover,.buga-suggest-list .is-season a:focus-visible{background:linear-gradient(115deg,#162a63,#2d55b8);border-color:#ffe08a}
 .buga-suggest-list .is-season .buga-suggest-go{color:#f5c542}
+
+.buga-suggest-who{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;padding-top:8px;border-top:1.5px dashed #e2dabb}
+.buga-suggest-who b{flex:1 0 100%;font-weight:900;font-size:.92rem;margin-inline-end:2px}
+.buga-suggest-who button{flex:1 1 auto;min-width:40px;min-height:44px;padding:0 10px;border:2px solid #1d2233;border-radius:12px;background:#fff;color:#1d2233;font:inherit;font-weight:800;cursor:pointer}
+.buga-suggest-who button:hover,.buga-suggest-who button:focus-visible{background:#ffe9a8}

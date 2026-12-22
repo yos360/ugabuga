@@ -341,6 +341,7 @@ const SpeechStuttering = lazy(() => import('./pages/speech/parents/Stuttering'))
 const KidsBooklet = lazy(() => import('./pages/wedding/KidsBooklet'))
 const NinePages = lazy(() => import('./nine/NinePages'))
 const ReadingPassport = lazy(() => import('./pages/printables/ReadingPassport'))
+const RequestStatus = lazy(() => import('./pages/RequestStatus'))
 const ThisWeek = lazy(() => import('./pages/classroom/ThisWeek'))
 const StarOfTheWeek = lazy(() => import('./pages/printables/StarOfTheWeek'))
 const TeacherTemplatesHub = lazy(() => import('./pages/printables/TeacherTemplates'))
@@ -1123,6 +1124,7 @@ export default function App() {
               <Route path="/bagrut" element={<BagrutHub />} />
               <Route path="/request" element={<RequestPage />} />
               <Route path="/start" element={<PlayPrintHub />} />
+              <Route path="/request/status" element={<RequestStatus />} />
               <Route path="/request/done" element={<RequestDone />} />
               <Route path="/whatsapp" element={<WhatsAppChannel />} />
               <Route path="/winter" element={<WinterGames />} />

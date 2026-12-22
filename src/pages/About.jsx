@@ -33,6 +33,13 @@ export default function About() {
       </div>
     </header>
 
+    <section className="mx-auto mt-10 max-w-4xl rounded-3xl border-2 border-[var(--ink)] bg-white p-6 sm:p-8">
+      <h2 className="text-3xl font-black">היי, אני יוסי</h2>
+      <p className="mt-3 text-lg leading-relaxed">בניתי את עוגה בוגה כדי לחסוך להורים, לגננות ולמורות זמן בחיפוש ובהכנה. 25 שנה אני עורך סרטונים ומצגות למשפחות.</p>
+      <p className="mt-3 text-lg leading-relaxed">מצאתם טעות? כתבו לי. חסר משהו? אני קורא כל בקשה.</p>
+      <p className="mt-4 flex flex-wrap gap-3"><Link to="/request" className="inline-flex min-h-[48px] items-center rounded-2xl bg-violet-700 px-5 font-bold text-white">לבקש דף</Link><Link to="/contact" className="inline-flex min-h-[48px] items-center rounded-2xl border-2 border-[var(--ink)] bg-white px-5 font-bold">לכתוב לי</Link></p>
+    </section>
+
     <section className="mx-auto mt-10 grid max-w-4xl grid-cols-1 items-center gap-6 sm:grid-cols-[minmax(0,1fr)_260px]">
       <div className="wobbly border-2 border-[var(--border)] bg-white p-6 sketch-shadow sm:p-8">
         <h2 className="font-display text-3xl font-bold">איך זה התחיל?</h2>

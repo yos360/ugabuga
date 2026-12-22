@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import SponsorBanner from '../ui/SponsorBanner'
+const SponsorBanner = lazy(() => import('../ui/SponsorBanner'))
 const RequestBanner = lazy(() => import('../ui/RequestBanner'))
 const RsvpOffer = lazy(() => import('../ui/RsvpOffer'))
 // Birthday, greeting, bar/bat mitzvah and wedding pages get the free-RSVP offer (not the RSVP / invitation pages themselves, kids zone or English).
@@ -24,7 +24,8 @@ import Navbar from './Navbar'
 import ReturnNavigation from './ReturnNavigation'
 const EnglishLayout = lazy(() => import('../../en/EnglishLayout'))
 import Footer from './Footer'
-import CollageSpotlight, { COLLAGE_PROMO_PATHS } from '../home/CollageSpotlight'
+import { COLLAGE_PROMO_PATHS } from '../../data/collagePromoPaths'
+const CollageSpotlight = lazy(() => import('../home/CollageSpotlight'))
 import ScrollToTop from './ScrollToTop'
 const RecentActivity = lazy(() => import('./RecentActivityWidget'))
 const PrintQrFallback = lazy(() => import('./PrintQrFallback'))
@@ -105,15 +106,14 @@ export default function Layout({ children }) {
       {!presenting && <Navbar />}
       {mounted && !presenting && <Suspense fallback={null}><ChannelBar /></Suspense>}
       {mounted && !presenting && <Suspense fallback={null}><WelcomeBack /></Suspense>}
-      {mounted && !presenting && <Suspense fallback={null}><RecentActivity /></Suspense>}
       {mounted && <Suspense fallback={null}><PrintQrFallback /></Suspense>}
       {mounted && <PrintFollowUp />}
       {/* /kids is for a child browsing alone: no share button there. */}
-      {mounted && !presenting && !/^\/kids\/?$/.test(pathname) && <Suspense fallback={null}><WhatsAppShare /></Suspense>}
+      {mounted && !presenting && pathname !== '/' && !/^\/kids\/?$/.test(pathname) && <Suspense fallback={null}><WhatsAppShare /></Suspense>}
       {mounted && <Suspense fallback={null}><NoVoiceNotice /></Suspense>}
       {mounted && !presenting && <MobilePrintBar />}
       {mounted && !presenting && (pathname === '/' || chatWanted) && <Suspense fallback={null}><SiteChatWidget /></Suspense>}
-      <main id="site-content" tabIndex={-1} className="min-h-screen">{!presenting && <ReturnNavigation />}{mounted ? <KidsLockGate>{children}</KidsLockGate> : children}{mounted && !presenting && COLLAGE_PROMO_PATHS.test(pathname) && <CollageSpotlight compact place={pathname.split('/')[1]} />}</main>
+      <main id="site-content" tabIndex={-1} className="min-h-screen">{!presenting && <ReturnNavigation />}{mounted ? <KidsLockGate>{children}</KidsLockGate> : children}{mounted && !presenting && COLLAGE_PROMO_PATHS.test(pathname) && <Suspense fallback={null}><CollageSpotlight compact place={pathname.split('/')[1]} /></Suspense>}</main>
       {!presenting && pathname !== '/' && <Suspense fallback={null}><ToolVideos key={pathname} pathname={pathname} /></Suspense>}
       {mounted && !presenting && feedbackEligible(pathname) && <Suspense fallback={null}><PageFeedback key={pathname} pathname={pathname} /></Suspense>}
       {mounted && !presenting && isUgcPath(pathname) && <ReportContent />}
@@ -124,7 +124,9 @@ export default function Layout({ children }) {
       {!presenting && <Suspense fallback={null}><EmojiRelated pathname={pathname} /></Suspense>}
       <PrintPreviewFigure pathname={pathname} />
       {/* Sponsored card on matching topic pages (the home page places its own between sections). */}
-      {mounted && !presenting && pathname !== '/' && <div className="px-4"><Suspense fallback={null}><AffiliatePicks /></Suspense><SponsorBanner /><Suspense fallback={null}><RequestBanner key={pathname} /></Suspense></div>}
+      {mounted && !presenting && pathname !== '/' && <div className="px-4"><Suspense fallback={null}><AffiliatePicks /></Suspense><Suspense fallback={null}><SponsorBanner /></Suspense><Suspense fallback={null}><RequestBanner key={pathname} /></Suspense></div>}
+      {/* Owner, 23.12.2026: today's visitors sit quietly above the footer, not over the page. */}
+      {mounted && !presenting && <Suspense fallback={null}><RecentActivity /></Suspense>}
       {!presenting && <Footer />}
     </>
   )

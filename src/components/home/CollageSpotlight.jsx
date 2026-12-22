@@ -5,7 +5,6 @@ import { Link } from 'react-router-dom'
 import { logSponsorClick } from '../../utils/liveActivity'
 import './collage-spotlight.css'
 
-export const COLLAGE_PROMO_PATHS = /^\/(?:birthday[a-z-]*|bar-mitzvah|bat-mitzvah|wedding[a-z-]*|party[a-z-]*|greeting[a-z-]*|invitation[a-z-]*|holidays|tools\/album|album|anniversary|mothers-day|fathers-day|graduation|end-of-year|valentine|tu-beav)(?:\/|$)/
 
 export default function CollageSpotlight({ compact = false, place = 'home' }) {
   const go = () => { try { logSponsorClick('collage-promo-' + place) } catch { /* ignore */ } }
