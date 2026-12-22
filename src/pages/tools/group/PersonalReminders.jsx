@@ -16,7 +16,7 @@ export default function PersonalReminders({ ev, missing, link }) {
   const send = g => { window.open(waLink(g.phone, personalReminder(g.name, ev, link)), '_blank', 'noopener,noreferrer'); setSent(s => ({ ...s, [g.name]: true })) }
   return <section className={card} aria-labelledby="personal-reminders">
     <h2 id="personal-reminders" className="text-xl font-bold">📲 תזכורת אישית לכל אורח</h2>
-    <p className="mt-1 text-sm text-slate-600">הודעה נפרדת בוואטסאפ עם השם של כל מי שעוד לא ענה. בלי תשלום — המספרים נשמרים רק במכשיר הזה ולא נשלחים אלינו.</p>
+    <p className="mt-1 text-sm text-slate-600">לכל מי שעוד לא ענה נפתחת בוואטסאפ שלכם הודעה מוכנה עם השם שלו, ואתם לוחצים שליחה. האתר לא שולח הודעות לבד, והמספרים נשמרים רק במכשיר הזה ולא נשלחים אלינו.</p>
     <details className="mt-3" open={!text}>
       <summary className="cursor-pointer font-bold">טלפונים של המוזמנים</summary>
       <textarea className={`${input} mt-2 min-h-[110px]`} value={text} dir="auto" placeholder={'נועה כהן 050-1234567\nיואב לוי 052-7654321'}

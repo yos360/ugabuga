@@ -13,7 +13,7 @@ export const PACKS = {
   course_python: { sum: '19.90', name: 'קורס פייתון', page: '/courses/python', meta: s => s === '' },
   course_excel: { sum: '19.90', name: 'קורס אקסל', page: '/excel', meta: s => s === '' },
   // Owner 16.12.2026: RSVP and sign-up sheets are free up to 30 answers; Pro (19.99 shekels, per event or sheet) opens more.
-  rsvp_pro: { sum: '19.99', name: 'אישורי הגעה פרו', page: '/rsvp', pageFor: m => `/r/${m}`, meta: s => /^[A-Za-z0-9_-]{3,40}$/.test(s) },
+  rsvp_pro: { sum: '19.99', name: 'אישורי הגעה וסידור שולחנות פרו', page: '/rsvp', pageFor: m => `/r/${m}`, meta: s => /^[A-Za-z0-9_-]{3,40}$/.test(s) },
   signup_pro: { sum: '19.99', name: 'רשימת הרשמה פרו', page: '/tools/sign-up', pageFor: m => `/hr/${m}`, meta: s => /^[A-Za-z0-9_-]{3,40}$/.test(s) },
   // Owner 16.12.2026: the photo video maker, clean HD download (and ten narrator voices) for 9.99 shekels.
   video: { sum: '9.99', name: 'סרטון מתמונות באיכות גבוהה', page: '/tools/photo-video', meta: s => /^[a-z0-9]{6,20}$/.test(s) },

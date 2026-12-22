@@ -15,7 +15,7 @@ export default function RsvpOffer({ pathname }) {
     <div className="wobbly flex flex-col gap-4 border-2 border-[var(--border)] bg-[var(--postit)] p-5 shadow-[4px_4px_0_var(--border)] sm:flex-row sm:items-center sm:p-6">
       <span className="text-5xl" aria-hidden="true">💌</span>
       <div className="min-w-0 flex-1">
-        <h2 id="rsvp-offer-h" className="font-display text-2xl font-bold">עושים אירוע? אישורי הגעה בחינם</h2>
+        <h2 id="rsvp-offer-h" className="font-display text-2xl font-bold">עושים אירוע? אישורי הגעה וסידור שולחנות בחינם</h2>
         <p className="mt-1 text-lg">שולחים קישור אחד בוואטסאפ, האורחים עונים בלחיצה, ואתם רואים מי מגיע וכמה, בלי לרדוף אחרי אף אחד.</p>
         <p className="mt-1 text-sm text-slate-700">בלי הרשמה ובלי תשלום. מוכן תוך דקה.</p>
       </div>

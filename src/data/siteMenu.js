@@ -419,7 +419,7 @@ export const MENU_DOMAINS = [
         items: [
           { to: '/calculator', label: 'מחשבון מסיבה', icon: '🧮' },
           { to: '/invitation', label: 'מחולל הזמנות', icon: '📨' },
-          { to: '/rsvp', label: 'אישור הגעה אונליין', icon: '✅' },
+          { to: '/rsvp', label: 'אישורי הגעה וסידור שולחנות', icon: '✅' },
           { to: '/wedding', label: 'בוגה מתחתנים — מתכנן חתונה', icon: '💍' },
           { to: '/tools/bring-list', label: 'רשימת "מי מביא מה"', icon: '📋' },
           { to: '/tools/sign-up', label: 'רשימת הרשמה (משבצות)', icon: '🗓️' },
@@ -704,7 +704,7 @@ export const FOOTER_COLUMNS = [
       ['/birthday', 'כל מה שצריך ליום הולדת'],
       ['/calculator', 'מחשבון מסיבה'],
       ['/invitation', 'מחולל הזמנות'],
-      ['/rsvp', 'אישור הגעה אונליין'],
+      ['/rsvp', 'אישורי הגעה וסידור שולחנות'],
       ['/greeting', 'מחולל ברכות'],
       ['/birthday-greetings', 'ברכות ליום הולדת'],
       ['/games/birthday', 'משחקים ליום הולדת'],

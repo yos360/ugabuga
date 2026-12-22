@@ -132,7 +132,7 @@ const he = {
   createBtn: '✅ יצירת קישור לאישור הגעה', detailsTitle: 'פרטי האירוע', myEvents: 'האירועים שלי:',
   created: '✓ האירוע נוצר! עכשיו שולחים את הקישור', hostIn: '✓ נכנסת לניהול האירוע',
   eventTitle: title => `אישור הגעה — ${title}`,
-  crumbs: { home: 'ראשי', tools: 'כלים', vaad: 'ועד הורים', rsvp: 'אישור הגעה' },
+  crumbs: { home: 'ראשי', tools: 'כלים', vaad: 'ועד הורים', rsvp: 'אישורי הגעה וסידור שולחנות' },
   // invitation preview and create screen (RsvpExperience)
   themeLegend: 'העיצוב של ההזמנה',
   themes: { party: 'חגיגה צבעונית', garden: 'חגיגה בטבע', sky: 'כחול וחלומות', elegant: 'חגיגי וקלאסי' },

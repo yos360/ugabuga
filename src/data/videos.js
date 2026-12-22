@@ -308,7 +308,7 @@ export const VIDEO_PAGE_LABELS = {
   '/3d-print/name-keychain': 'מחזיק מפתחות עם שם',
   '/math/fractions': 'שברים לכיתות ד׳–ה׳',
   '/math/symmetry': 'סימטריה לכיתות ג׳–ה׳',
-  '/bagrut': 'מבחני תרגול לבגרות', '/rsvp': 'אישורי הגעה', '/tools/bring-list': 'מי מביא מה', '/secret-friend': 'גמד וענק', '/holidays/purim/mishloach-manot-draw': 'הגרלת משלוח מנות',
+  '/bagrut': 'מבחני תרגול לבגרות', '/rsvp': 'אישורי הגעה וסידור שולחנות', '/tools/bring-list': 'מי מביא מה', '/secret-friend': 'גמד וענק', '/holidays/purim/mishloach-manot-draw': 'הגרלת משלוח מנות',
   '/tools/escape-rooms': 'חדרי בריחה', '/travel': 'נוסעים עם בוגה', '/tools/class-elections': 'בחירות בכיתה',
   '/request': 'מבקשים דף', '/live': 'בוגה לייב', '/classroom/warm-up': 'חימום לפני השיעור', '/invitation': 'מחולל הזמנות', '/classroom/first-grade': 'הכנה לכיתה א׳',
   '/tools/dice': 'קובייה וירטואלית', '/learn/multiplication-game': 'משחק לוח הכפל',

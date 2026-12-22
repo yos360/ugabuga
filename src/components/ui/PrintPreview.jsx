@@ -27,11 +27,14 @@ function sheetQr(page,en,variant,arm){
 }
 function stampQrCodes(root, en = false, variant = null, arm = 'control'){
   if(!root)return
-  const urls=[...new Set(printedSheets(root).map(page=>sheetQr(page,en,variant,arm).url))]
+  // A sheet that carries its own QR (a sign at an entrance) gets no second one.
+  const sheets=printedSheets(root).filter(page=>!page.dataset.ownQr)
+  if(!sheets.length)return
+  const urls=[...new Set(sheets.map(page=>sheetQr(page,en,variant,arm).url))]
   import('qrcode').then(({default:QRCode})=>Promise.all(urls.map(url=>QRCode.toString(url,QR_OPTIONS).then(svg=>[url,svg]))))
     .then(made=>{
       const svgs=new Map(made)
-      printedSheets(root).forEach(page=>{
+      sheets.forEach(page=>{
         // "New exercises" reuses the same sheet element with new content: its code must follow.
         const {url,variant:v}=sheetQr(page,en,variant,arm),old=page.querySelector('.buga-qr'),svg=svgs.get(url)
         if(!svg||old?.dataset.url===url)return

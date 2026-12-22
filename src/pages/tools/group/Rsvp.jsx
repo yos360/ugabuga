@@ -13,6 +13,7 @@ import { LIMITS, cleanText, parseNames, validateRsvpAnswer, rsvpTotals, missingI
 import { card, input, btn, btnMain, btnWa, useToast, copyText, openWhatsApp, ConfirmDialog, ErrorPanel, Stepper, Field, OrganizerTools } from './GroupUi'
 import { isRsvpV2, RESPONSE_FILTERS, filterResponses, responseCsv } from '../../../utils/rsvpExperience'
 import { InvitationCard, ThemePicker, RsvpCreateExperience, RsvpGuestExperience, EventActions } from './RsvpExperience'
+import { ArrivedButton, DoorPage, EntranceSection } from './RsvpEntrance'
 import SiteInvite from '../../../components/ui/SiteInvite'
 import RsvpSuppliers from '../../../components/suppliers/RsvpSuppliers'
 import NotFound from '../../NotFound'
@@ -80,7 +81,7 @@ function EventForm({ value, onChange, onSubmit, busy, submitLabel, withPin = fal
   const set = (k, v) => onChange({ ...value, [k]: v })
   const inviteeCount = parseNames(value.invitees, LIMITS.maxInvitees).length
   return <form onSubmit={e => { e.preventDefault(); onSubmit() }} className="space-y-4">
-    {value.extras?.type !== 'wedding' && <div className="grid grid-cols-2 gap-2" role="group" aria-label={S.kindGroup}>
+    {!['wedding', 'seating'].includes(value.extras?.type) && <div className="grid grid-cols-2 gap-2" role="group" aria-label={S.kindGroup}>
       {['kids', 'general'].map(k => <button type="button" key={k} onClick={() => set('kind', k)} aria-pressed={value.kind === k}
         className={`min-h-[48px] rounded-xl border-2 font-bold ${value.kind === k ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white'}`}>{S.kinds[k]}</button>)}
     </div>}
@@ -113,7 +114,7 @@ function ExtrasFields({ value, onChange, open }) {
   const set = (k, v) => onChange({ ...value, [k]: v })
   const defaultLang = site === 'en' ? 'en' : 'he'
   // No participation fee on the English site or at a wedding.
-  const fees = site !== 'en' && value.type !== 'wedding'
+  const fees = site !== 'en' && value.type !== 'wedding' && value.type !== 'seating'
   const used =Boolean(value.lang && value.lang !== defaultLang) || value.parking || Number(value.price) > 0 || Number(value.tables) > 0
   const badLink = Boolean((value.pay_link || '').trim()) && !PAY_LINK.test(value.pay_link.trim())
   return <details className="rounded-xl border-2 border-slate-200 bg-slate-50 p-3" open={open || used || undefined}>
@@ -413,9 +414,10 @@ function HostView({ ev, setEv, token, show, reload, onDeleted }) {
             <button onClick={() => setConfirm(r)} className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600" aria-label={S.deleteReplyAria(r.name)}>✕</button>
           </div>
           {(r.allergies || r.pickup || r.note) && <p className="mt-1 text-sm text-slate-700">{[r.allergies && `⚠️ ${r.allergies}`, r.pickup && `🚗 ${r.pickup}`, r.note && `💬 ${r.note}`].filter(Boolean).join(' · ')}</p>}
-          {r.status !== 'no' && (x.price > 0 || x.tables > 0) && <div className="mt-2 flex flex-wrap items-center gap-2">
+          {r.status !== 'no' && (x.price > 0 || x.tables > 0 || (ev.door && ev.kind !== 'kids')) && <div className="mt-2 flex flex-wrap items-center gap-2">
             {x.price > 0 && <button type="button" onClick={() => mark(r, { paid: !marks[r.id]?.paid })} aria-pressed={Boolean(marks[r.id]?.paid)}
               className={`min-h-[40px] rounded-xl border-2 px-3 text-sm font-bold ${marks[r.id]?.paid ? 'border-emerald-500 bg-emerald-100 text-emerald-800' : 'border-slate-200 bg-white text-slate-600'}`}>{marks[r.id]?.paid ? S.paid : S.notPaid}</button>}
+            {ev.door && ev.kind !== 'kids' && <ArrivedButton site={site} on={Boolean(marks[r.id]?.arrived)} onClick={() => mark(r, { arrived: !marks[r.id]?.arrived })} />}
             {x.tables > 0 && <select aria-label={S.tableOf(r.name)} value={marks[r.id]?.table || ''} onChange={e => mark(r, { table: e.target.value ? Number(e.target.value) : null })} className="min-h-[40px] rounded-xl border-2 border-slate-200 bg-white px-2 text-sm font-bold">
               <option value="">{S.noTable}</option>{Array.from({ length: x.tables }, (_, i) => <option key={i + 1} value={i + 1}>{S.tableN(i + 1)}</option>)}
             </select>}
@@ -425,7 +427,8 @@ function HostView({ ev, setEv, token, show, reload, onDeleted }) {
         </li>)}</ul>
         {x.tables > 0 && <datalist id="seat-groups">{[...new Set([...S.groupPresets, ...Object.values(marks).map(m => m.group).filter(Boolean)])].map(g => <option key={g} value={g} />)}</datalist>}
       </section>
-      {(x.tables > 0 || x.type === 'wedding') && <SeatingSection ev={ev} coming={coming} marks={marks} onPrint={() => setSeating(true)} onSeatMany={seatMany} onExtras={setSeatingExtras} />}
+      {(x.tables > 0 || x.type === 'wedding' || x.type === 'seating') && <SeatingSection ev={ev} coming={coming} marks={marks} onPrint={() => setSeating(true)} onSeatMany={seatMany} onExtras={setSeatingExtras} />}
+      {ev.kind !== 'kids' && <EntranceSection ev={ev} coming={coming} marks={marks} link={link} site={site} />}
     </div>
 
     <aside className="space-y-4 lg:sticky lg:top-4">
@@ -555,9 +558,22 @@ function EnglishTypeMissing() {
   return <div className="mx-auto max-w-xl px-4 py-16 text-center"><SEO lang="en" title="RSVP page not found" description="This RSVP page is not available. Create a free online RSVP for any event." noindex /><h1 className="text-3xl font-black">We couldn’t find that page</h1><p className="mt-3">The address may be incomplete.</p><Link to="/en/rsvp" className={`${btn} mt-6`}>Create a free RSVP</Link></div>
 }
 
+// Everything for the wedding, next to the RSVP form: most couples never knew the rest of the planner exists.
+const WEDDING_ALL = [['✅', 'מי מגיע', 'כמה אישרו, מי באולי ומי עוד לא ענה'], ['🪑', 'סידור שולחנות', 'בלחיצה אחת, משפחות יחד'], ['📲', 'קוד QR לכניסה', 'האורח רואה את השולחן, אתם רואים מי הגיע'],
+  ['💰', 'תקציב', 'כמה עולה, כמה שולם ומה נשאר', '/wedding#budget'], ['🗓️', 'משימות', 'מה עושים ומתי, לפי התאריך שלכם', '/wedding#plan'], ['⏰', 'לוח הזמנים של הערב', 'ולכל ספק נשלח מה שנוגע אליו', '/wedding#schedule'],
+  ['💌', 'הזמנה מעוצבת', 'עם תמונה ושמות', '/invitation/wedding'], ['📖', 'אלבום', 'התמונות מסתדרות לבד', '/tools/album/wedding']]
+function WeddingAll() {
+  return <div className="mb-10">
+    <h2 className="mb-3 text-3xl font-bold">💍 כל החתונה במקום אחד</h2>
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{WEDDING_ALL.map(([e, t2, d, to]) => { const inner = <><span className="block text-3xl" aria-hidden="true">{e}</span><b className="block text-lg">{t2}</b><span className="text-sm text-slate-600">{d}</span></>, cls = 'rounded-2xl border-2 border-[var(--border)] bg-white p-3 text-center'
+      return to ? <Link key={t2} to={to} className={`${cls} transition-transform hover:-translate-y-1`}>{inner}</Link> : <div key={t2} className={cls}>{inner}</div> })}</div>
+    <p className="mt-3 text-center"><Link to="/wedding" className={btnMain}>למנהל החתונה</Link></p>
+  </div>
+}
 function TypeGuide({ preset }) {
   const [site, S] = useSite(), P = PAGE[site]
   return <section className="mx-auto mt-14 max-w-3xl">
+    {site === 'he' && ['wedding', 'seating'].includes(preset.slug) && <WeddingAll />}
     <h2 className="mb-3 text-3xl font-bold">{S.tipsTitle(preset.h1)}</h2>
     <ul className="mb-8 grid gap-3">{preset.tips.map((tip, i) => <li key={i} className="wobbly-sm border-2 border-[var(--border)] bg-white p-4 text-lg">💡 {tip}</li>)}</ul>
     <SeoBody lang={site} paragraphs={[preset.intro, P.typeParagraph]} faq={preset.faq} related={P.typeRelated(preset)} />
@@ -612,7 +628,7 @@ function RsvpPage({ preset }) {
       }
       if (!row) row = await rsvpDb.get(code, groupMemory.deviceToken(KIND))
       const more = await rsvpDb.extrasGet(code, groupMemory.deviceToken(KIND), row.responses ? token : null)
-      row = { ...row, extras: more?.extras || {}, marks: more?.marks || {}, my_table: more?.my_table || null }
+      row = { ...row, extras: more?.extras || {}, marks: more?.marks || {}, door: more?.door || null, my_table: more?.my_table || null }
       if (seq === loadSeq.current) { setEv(row); setError('') }
     } catch (e) { if (seq === loadSeq.current) setError(e.code || 'network') } finally { setLoading(false) }
   }, [code, token])
@@ -636,18 +652,21 @@ function RsvpPage({ preset }) {
       const extras = hasExtras(wanted) ? await rsvpDb.extrasSet(row.code, t, wanted).catch(() => ({})) : {}
       window.history.replaceState(window.history.state, '', `${S.base}/r/${row.code}`)
       setToken(t); setEv({ ...row, responses: [], extras: extras || {}, marks: {} }); setCode(row.code)
+      rsvpDb.extrasGet(row.code, null, t).then(m => m?.door && setEv(e => ({ ...e, door: m.door })));
       trackRsvp('created'); trackRsvp('guests', (row.invitees || fromForm(form).invitees || []).length)
       show(S.created)
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch (e) { show(errText(site, e.code), 'err') } finally { setBusy(false) }
   }
 
+  const doorKey = /^[a-f0-9]{10}$/.test(params.get('door') || '') ? params.get('door') : null
   const organizerIn = t => { groupMemory.rememberOwned(KIND, code, t, ev.title); setToken(t); show(S.hostIn) }
   const mine = groupMemory.owned(KIND).filter(x => x.code !== code).slice(0, 5)
   let body
   if (deleted) body = <div className="py-10 text-center"><p className="text-xl font-bold">{S.deleted}</p><a href={`${S.base}/rsvp`} className={`${btn} mt-6`}>{S.newEvent}</a></div>
   else if (code && error) body = <ErrorPanel code={error} text={en ? errText(site, error) : undefined} home={`${S.base}/rsvp`} homeLabel={S.newRsvp} />
   else if (code && (loading || !ev)) body = <p className="py-16 text-center text-lg">{S.loading}</p>
+  else if (code && doorKey) body = <DoorPage ev={ev} code={code} doorKey={doorKey} site={site} preview={params.get('preview') === '1'} />
   else if (code && host) body = <HostView ev={ev} setEv={setEv} token={token} show={show} reload={load} onDeleted={() => setDeleted(true)} />
   else if (code && isRsvpV2(ev)) body = <RsvpGuestExperience ev={ev} show={show} onAnswer={r => setEv(e => ({ ...e, mine: r }))} AnswerForm={AnswerForm} download={download} statuses={statusesFor(site)} site={site} />
   else if (code) body = <GuestView ev={ev} show={show} onAnswer={r => setEv(e => ({ ...e, mine: r }))} />
@@ -673,8 +692,8 @@ function RsvpPage({ preset }) {
     {body}
     {/* The form comes first (owner report 22.12.2026: visits without a single event made); the quick answer follows. */}
     {!code && !preset && <QuickAnswer lang={site} q={P.quick.q} a={P.quick.a} rows={P.quick.rows} updated={P.quick.updated} />}
-    {!en && code && ev && !error && !deleted && (host || ev.mine) && <RsvpSuppliers where={host ? 'host' : 'guest'} />}
-    {code && ev && !host && !error && !deleted && <OrganizerLogin code={code} onIn={organizerIn} />}
+    {!en && code && ev && !error && !deleted && !doorKey && (host || ev.mine) && <RsvpSuppliers where={host ? 'host' : 'guest'} />}
+    {code && ev && !host && !error && !deleted && !doorKey && <OrganizerLogin code={code} onIn={organizerIn} />}
     {!code && (preset ? <TypeGuide preset={preset} /> : <RsvpGuide />)}
     {!code && !(en && !preset) && <RsvpTypeLinks current={preset?.slug} site={site} />}
     {toast}
