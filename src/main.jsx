@@ -7,6 +7,8 @@ import './index.css'
 window.__UGA_BOOTED__ = true
 
 const rootElement = document.getElementById('root')
+// The page as it was pre-rendered, kept for the first load only (see Loading in App.jsx).
+if (!window.__PRERENDER__) window.__PAGE_HTML__ = { path: location.pathname, html: rootElement.querySelector('[data-page-root]')?.innerHTML || '' }
 // The initial HTML is complete for crawlers. On startup Helmet takes ownership
 // so static tags cannot remain alongside metadata for a different route.
 // A prerendered noindex (scripts/noindex-paths.mjs) is kept, so it holds whatever Helmet adds.

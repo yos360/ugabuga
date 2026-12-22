@@ -704,6 +704,9 @@ const EnglishExtra = lazy(() => import('./en/EnglishExtra'))
 
 function Loading() {
   const { pathname } = useLocation()
+  // First page of a visit: the pre-rendered page stays on the screen until its code arrives (it used to flash a loading card).
+  const first = window.__PAGE_HTML__
+  if (first?.html && first.path === pathname) return <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: first.html }} />
   if (pathname === '/en' || pathname.startsWith('/en/')) return <p className="en-loading" role="status">Loading your activity…</p>
   return (
     <div className="flex min-h-[65vh] items-center justify-center px-4 py-16" role="status" aria-live="polite">
@@ -712,8 +715,7 @@ function Loading() {
         <div className="mx-auto mt-5 h-3 w-full overflow-hidden rounded-full bg-[var(--muted)]">
           <div className="h-full w-2/3 animate-pulse rounded-full bg-[var(--accent)]" />
         </div>
-        <p className="mt-5 font-hand text-2xl font-bold text-[var(--ink)]">BUGA מכין את המשחק…</p>
-        <p className="mt-2 text-sm text-[var(--muted-foreground)]">טוענים את השאלות והאפשרויות. זה אמור לקחת רגע.</p>
+        <p className="mt-5 font-hand text-2xl font-bold text-[var(--ink)]">כבר מגיע…</p>
       </div>
     </div>
   )
@@ -725,7 +727,7 @@ export default function App() {
       <BrowserRouter>
         <NavigationHistoryProvider><Layout>
           <PageErrorBoundary>
-          <Suspense fallback={<Loading />}>
+          <div data-page-root style={{ display: 'contents' }}><Suspense fallback={<Loading />}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/travel/kit" element={<TravelKit />} />
@@ -1911,7 +1913,7 @@ export default function App() {
               <Route path="/parasha/:slug" element={<ParashaPage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
-          </Suspense>
+          </Suspense></div>
           </PageErrorBoundary>
         </Layout></NavigationHistoryProvider>
       </BrowserRouter>
