@@ -6,6 +6,7 @@ import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import PrintPreview from '../../components/ui/PrintPreview'
 import NotFound from '../../pages/NotFound'
 import { GRAMMAR_BANDS, GRAMMAR_PATH, GRAMMAR_TOPICS, bandOf, grammarBySlug, grammarHref, topicsInBand } from '../../data/englishGrammar'
+import TenseSheets from './TenseSheets'
 import '../learn.css'
 import '../subjects/subjects.css'
 import './grammar.css'
@@ -15,6 +16,8 @@ import './grammar.css'
 // printable worksheet (fill-ins + multiple choice) with an answer key.
 const LETTERS = ['א', 'ב', 'ג', 'ד']
 const Page = ({ children }) => <div className="mx-auto max-w-4xl px-4 py-8 buga-fade-in" dir="rtl">{children}</div>
+// Lessons that also get endless worksheets (./tenses.js)
+const ENDLESS = { 'present-simple': 'ps', 'present-progressive': 'pc', 'past-simple': 'pas', 'past-progressive': 'pasc', 'future-will-going-to': 'fut', 'present-perfect': 'pp' }
 const LEARN_CRUMB = { label: 'לומדים', href: '/learn' }
 const HUB_CRUMB = { label: 'דקדוק באנגלית', href: GRAMMAR_PATH }
 const En = ({ children }) => <bdi dir="ltr" className="eg-en">{children}</bdi>
@@ -44,6 +47,7 @@ export function GrammarHub() {
     </section>)}
     <h2 className="mt-10 mb-3 text-2xl font-black">עוד אנגלית באתר</h2>
     <div className="grid gap-3 sm:grid-cols-2">
+      <Link to="/learn/english-grammar/worksheets" className="ln-box card-lift text-right"><b className="text-lg">🔁 דפי עבודה בזמנים</b><br /><small>Present Simple, Past Simple ועוד: דף חדש בכל לחיצה</small></Link>
       <Link to="/unseen/english" className="ln-box card-lift text-right"><b className="text-lg">📝 אנסין באנגלית</b><br /><small>קטעי קריאה עם שאלות לכיתות ה׳–י״ב</small></Link>
       <Link to="/learn/english/by-grade" className="ln-box card-lift text-right"><b className="text-lg">🔤 אנגלית לפי כיתה</b><br /><small>מה לומדים בכל כיתה ומילים לתרגול</small></Link>
       <Link to="/english" className="ln-box card-lift text-right"><b className="text-lg">🇬🇧 מילים באנגלית לפי נושא</b><br /><small>אוצר מילים עם תמונה, הגייה ומשחק</small></Link>
@@ -92,6 +96,7 @@ function TopicPage({ t }) {
       <a href="#mistakes" className="ln-chip">⚠️ טעויות נפוצות</a>
       <a href="#quiz" className="ln-chip">✅ חידון</a>
       <a href="#worksheet" className="ln-chip">🖨️ דף עבודה</a>
+      {ENDLESS[t.slug] && <a href="#more" className="ln-chip">🔁 עוד דפים</a>}
     </nav>
     <article className="sj-article">{t.blocks.map((b, i) => <Block key={i} b={b} id={`s${i + 1}`} />)}</article>
     <section id="mistakes" className="mt-8" aria-labelledby="mistakes-h">
@@ -111,6 +116,11 @@ function TopicPage({ t }) {
       <button type="button" className="ln-btn alt" onClick={() => setPrinting(true)}>להדפסה או PDF</button>
     </div>
     {printing && <PrintPreview title={`דקדוק אנגלית: ${t.title} — דף עבודה`} onClose={() => setPrinting(false)}><Worksheet t={t} band={band} /></PrintPreview>}
+    {ENDLESS[t.slug] && <section id="more" className="mt-10">
+      <h2 className="mb-1 text-3xl font-black">🔁 רוצים עוד? דף חדש בכל לחיצה</h2>
+      <p className="mb-3">משפטים אחרים בכל פעם, בשלוש רמות, עם תשובות. אפשר גם <Link to="/learn/english-grammar/worksheets" className="font-bold underline">לערבב את כל הזמנים</Link>.</p>
+      <TenseSheets tense={ENDLESS[t.slug]} />
+    </section>}
     <h2 className="mt-10 mb-3 text-2xl font-black">עוד נושאים ל{band.label}</h2>
     <div className="grid gap-3 sm:grid-cols-2">{inBand.filter(x => x !== t).map(x => <Link key={x.slug} to={grammarHref(x)} className="ln-box card-lift text-right"><b className="text-lg">{x.emoji} {x.title}</b> <span className="eg-card-en" dir="ltr">{x.en}</span></Link>)}</div>
     <nav className="mt-6 flex flex-wrap justify-between gap-3" aria-label="השיעור הקודם והבא">

@@ -1,6 +1,7 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-23', emoji: '🔁', title: 'דפי עבודה בזמנים באנגלית, בלי סוף', blurb: 'Present Simple, Past Simple ועוד ארבעה זמנים. בוחרים רמה, פותרים על המסך או מדפיסים, ובכל לחיצה מחכה דף חדש עם תשובות.', to: '/learn/english-grammar/worksheets', kind: 'learn' },
   { date: '2026-12-23', emoji: '⛈️', title: 'חיפוש אוצר לחורף לכיתה ז׳', blurb: 'שמונה תחנות ליום גשום: משוואות, צופן, חידת היגיון ושיר עם מסר נסתר, עם רמזי עזרה ודף פתרונות למבוגר.', to: '/treasure-hunt/winter-grade-7', kind: 'print' },
   { date: '2026-12-23', emoji: '⭐', title: 'חידת הצורות, כמה שרוצים', blurb: 'כל צורה היא מספר, ובשורה האחרונה מסתתר טריק. חידה חדשה בכל לחיצה, 4 רמות, חידה יומית ודף להדפסה עם תשובות.', to: '/riddles/shapes', kind: 'play' },
   { date: '2026-12-23', emoji: '📝', title: 'מבחן אמצע שנה בשפה לכיתות ג׳ ו־ד׳', blurb: 'הבנת הנקרא, לשון, הכתבה והבעה בכתב במבחן אחד של 100 נקודות, עם מחוון, תשובות וטבלת מיפוי לכל הכיתה.', to: '/learn/reading/language-test-grade-3', kind: 'print' },

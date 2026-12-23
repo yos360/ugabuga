@@ -205,6 +205,7 @@ export const MENU_DOMAINS = [
           { to: '/learn/english/grade-7', label: 'כיתות ז׳–ט׳ — רמת ביניים', icon: '🌳' },
           { to: '/learn/english/grade-10', label: 'כיתות י׳–י״ב — בגרות', icon: '🎓' },
           { to: '/learn/english-grammar', label: 'דקדוק באנגלית — הסבר, חידון ודף עבודה', icon: '📘' },
+          { to: '/learn/english-grammar/worksheets', label: 'דפי עבודה בזמנים באנגלית', icon: '🔁' },
           { to: '/unseen/english', label: 'אנסין באנגלית — תרגול ומבחנים', icon: '📝' },
           { to: '/learn/english-reading', label: 'קטעי קריאה עם מילון לכל מילה', icon: '📖' },
           { to: '/booklets', label: 'חוברות אנגלית להדפסה', icon: '📚' },
