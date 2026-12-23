@@ -6229,7 +6229,7 @@ function buildStatic() {
   for (const q of QUESTION_PAGES) out.push({ to: `/questions/${q.slug}`, title: q.title, emoji: q.emoji, kind: 'page', desc: q.description, keys: 'שאלות שאלה שיחה היכרות' })
   for (const r of RIDDLE_PAGES) out.push({ to: `/riddles/${r.slug}`, title: r.title, emoji: r.emoji, kind: 'page', desc: r.description, keys: 'חידות חידה תשובות' })
   for (const j of JOKE_PAGES) out.push({ to: `/jokes/${j.slug}`, title: j.title, emoji: j.emoji, kind: 'page', desc: j.description, keys: 'בדיחות בדיחה מצחיק' })
-  for (const h of HUNT_PAGES) out.push({ to: `/treasure-hunt/${h.slug}`, title: h.title, emoji: h.emoji, kind: 'page', desc: h.description, keys: 'חפש את המטמון ציד אוצרות רמזים' })
+  for (const h of HUNT_PAGES) out.push({ to: `/treasure-hunt/${h.slug}`, title: h.title, emoji: h.emoji, kind: 'page', desc: h.description, keys: 'חפש את המטמון ציד אוצרות רמזים' + (h.slug === 'winter-grade-7' ? ' כיתה ז חטיבת ביניים יום גשום חורף צופן' : '') })
   out.push({ to: '/english', title: 'אנגלית לילדים — מילים ראשונות ומשחקים', emoji: '🇬🇧', kind: 'page', desc: 'מילים באנגלית לפי נושאים, עם תמונה, קול, משחק וכרטיסיות להדפסה.', keys: 'אנגלית english מילים באנגלית כרטיסיות' })
   for (const e of ENGLISH_TOPICS) out.push({ to: `/english/${e.slug}`, title: `${e.title} באנגלית`, emoji: e.emoji, kind: 'page', desc: e.intro, keys: `אנגלית english ${e.title} ${e.words.map(w => w.en + ' ' + w.he).join(' ')}` })
   out.push({ to: '/languages', title: 'שפות לילדים — צרפתית, ספרדית, רוסית, ערבית ואמהרית', emoji: '🌍', kind: 'page', desc: 'מילים ראשונות בשש שפות עם תמונה, קול והגייה בעברית.', keys: 'שפות שפה זרה צרפתית ספרדית רוסית ערבית אמהרית לימוד שפות' })
