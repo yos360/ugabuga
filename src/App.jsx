@@ -185,6 +185,7 @@ const ReadingTestGrade4 = lazy(() => import('./pages/reading/ReadingTestGrade4')
 const ReadingTestGrade6 = lazy(() => import('./pages/reading/ReadingTestGrade6'))
 const MathStations = lazy(() => import('./math/MathStations'))
 const EvenOdd = lazy(() => import('./math/EvenOdd'))
+const LanguageTest = lazy(() => import('./pages/reading/LanguageTest'))
 const ReadingTestGrade5 = lazy(() => import('./pages/reading/ReadingTestGrade5'))
 const RequestPage = lazy(() => import('./pages/RequestPage'))
 const PlayPrintHub = lazy(() => import('./pages/experimental/PlayPrintHub'))
@@ -1191,6 +1192,8 @@ export default function App() {
               <Route path="/learn/reading/fluency-grade-3" element={<FluencyGrade3 />} />
               <Route path="/learn/reading/grade-4" element={<ReadingGrade key="g4" grade={4} />} />
               <Route path="/learn/reading/grade-5" element={<ReadingGrade key="g5" grade={5} />} />
+              <Route path="/learn/reading/language-test-grade-3" element={<LanguageTest key="lt3" g={3} />} />
+              <Route path="/learn/reading/language-test-grade-4" element={<LanguageTest key="lt4" g={4} />} />
               <Route path="/learn/reading/test-grade-2" element={<ReadingTestGrade2 />} />
               <Route path="/learn/reading/test-grade-3" element={<ReadingTestGrade3 />} />
               <Route path="/learn/reading/test-grade-4" element={<ReadingTestGrade4 />} />

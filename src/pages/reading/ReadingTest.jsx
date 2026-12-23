@@ -135,6 +135,7 @@ export default function ReadingTest({ g, tests, count }) {
       <p className="mt-3">הטווחים הם הצעה לשימוש בכיתה ובבית, ולא סולם רשמי.</p>
     </section>
 
+    {(g === 3 || g === 4) && <p className="mt-8 text-center text-lg">צריכים גם לשון, הכתבה והבעה? <Link to={`/learn/reading/language-test-grade-${g}`} className="font-bold underline">מבחן אמצע שנה בשפה לכיתה {L}</Link></p>}
     <p className="mt-8 text-center text-lg">לתרגול לפני המבחן: <Link to={`/learn/reading/grade-${g}`} className="font-bold underline">{count} קטעי הבנת הנקרא לכיתה {L}</Link> · <Link to={`/learn/adapted-tests/reading/grade-${g}`} className="font-bold underline">מבחן מותאם בהבנת הנקרא</Link></p>
     <div className="mt-10"><SeoBody paragraphs={[
       `מבחן בהבנת הנקרא בכיתה ${L} בודק שלושה דברים: האם התלמיד מוצא מידע שכתוב בקטע, האם הוא מבין את מה שלא נאמר במפורש, והאם הוא יודע להביע דעה מנומקת על מה שקרא. המבחנים כאן בנויים לפי שלושת הממדים האלה, ובכל שאלה כתוב לאיזה ממד היא שייכת.`,

@@ -348,6 +348,7 @@ function ExamPage({ subjectKey, grade }) {
       <button type="button" className="ln-btn alt" onClick={fresh}>🎲 מבחן חדש</button>
       <button type="button" className="ln-btn" onClick={() => setAdapted(true)}>🎧 מבחן מותאם: הקראה והקלות</button>
     </div>
+    {subjectKey === 'lashon' && (grade === 3 || grade === 4) && <p className="mb-6 text-center text-lg">מחפשים מבחן לאמצע השנה? <Link to={`/learn/reading/language-test-grade-${grade}`} className="font-bold underline">מבחן אמצע שנה בשפה לכיתה {L}</Link>, עם מחוון.</p>}
     {printing && <PrintPreview title={`מבחן ${name}`} onClose={() => setPrinting(false)}><ExamSheet name={name} qs={qs} /></PrintPreview>}
     <ol className="space-y-4">{qs.map((q, i) => {
       const p = picks[q.id]
