@@ -7,9 +7,9 @@ import { SPONSORS as SITE_SPONSORS, RSVP_SPONSORS } from '../../data/sponsors'
 // The owner's own browser is never counted.
 // The RSVP supplier cards and their empty "advertise here" slot are counted like any banner.
 const SPONSORS = [...SITE_SPONSORS, ...RSVP_SPONSORS.map(s => ({ ...s, name: `${s.name} (באישורי הגעה)` })), { id: 'rsvp-slot', name: 'המקום הפנוי לספק באישורי הגעה', active: RSVP_SPONSORS.some(s => s.active) }, { id: 'rsvp-iq', name: 'שורת מבחן ה־IQ באישורי הגעה', active: RSVP_SPONSORS.some(s => s.active) },
-  { id: 'home-iq', name: 'באנר מבחן ה־IQ בדף הראשי', active: true }, { id: 'iq-nudge', name: 'חלונית מבחן ה־IQ בדפי חשיבה', active: true }]
+  { id: 'home-iq', name: 'באנר מבחן ה־IQ בדף הראשי', active: true }, { id: 'iq-nudge', name: 'חלונית מבחן ה־IQ בדפי חשיבה', active: true }, { id: 'iq-nudge-print', name: 'חלונית מבחן ה־IQ אחרי הדפסה', active: true }]
 const ALI_TOPICS = { travel: 'נסיעות', party: 'מסיבה', crafts: 'יצירה', speech: 'קלינאות', teacher: 'גננת ומורה', hanukkah: 'חנוכה' }
-const sponsorName = id => SPONSORS.find(s => s.id === id)?.name || (String(id).startsWith('ali-') ? `עלי אקספרס · ${ALI_TOPICS[id.slice(4)] || id.slice(4)}` : id)
+export const sponsorName = id => SPONSORS.find(s => s.id === id)?.name || (String(id).startsWith('ali-') ? `עלי אקספרס · ${ALI_TOPICS[id.slice(4)] || id.slice(4)}` : String(id).startsWith('collage-promo-') ? 'הקופסה של יוצר הקולאז׳' : id)
 
 export default function SponsorClicks({ from, to, tick = 0, pageName }) {
   const [rows, setRows] = useState(null), [error, setError] = useState('')
