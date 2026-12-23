@@ -137,6 +137,7 @@ export const MENU_DOMAINS = [
           { to: '/trivia/topics', label: 'חידוני טריוויה לפי נושא', icon: '🎯' },
           { to: '/trivia/with-answers', label: 'שאלות טריוויה עם תשובות', icon: '🧠' },
           { to: '/riddles/topics', label: 'חידות לפי נושא וגיל', icon: '🧩' },
+          { to: '/riddles/shapes', label: 'חידת הצורות', icon: '⭐' },
           { to: '/jokes/topics', label: 'בדיחות לילדים', icon: '😂' },
           { to: '/jokes/keresh', label: 'בדיחות קרש', icon: '🪵' },
           { to: '/questions', label: 'שאלות לשיחה ולמשחק', icon: '❓' },

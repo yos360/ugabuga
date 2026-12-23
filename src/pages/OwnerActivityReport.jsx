@@ -15,7 +15,7 @@ import PageRequests from '../components/owner/PageRequests'
 import PlannerTeachers from '../components/owner/PlannerTeachers'
 import HomeExperiment, { KIND_EXPERIMENT, HOME_KINDS, KIND_LABEL } from '../components/owner/HomeExperiment'
 import SocialShares from '../components/owner/SocialShares'
-import SponsorClicks from '../components/owner/SponsorClicks'
+import SponsorClicks, { sponsorName } from '../components/owner/SponsorClicks'
 import { SupplierExperiment, PollSummary } from '../components/owner/SupplierExperiment'
 import ExpertViews from '../components/owner/ExpertViews'
 import Payments, { SaleLine, usePayments, useSales } from '../components/owner/Payments'
@@ -55,7 +55,7 @@ function rangeBounds(id) {
   return [dayBounds(1 - Number(id)), later]
 }
 function label(category) {
-  if (String(category || '').startsWith('sponsor:')) return `📣 באנר: ${category.slice(8)}`
+  if (String(category || '').startsWith('sponsor:')) return `📣 באנר: ${sponsorName(category.slice(8))}`
   return ACTIVITY_LABELS[category] || category || 'לא ידוע'
 }
 function fmtTime(sec) {
@@ -89,6 +89,8 @@ function usePageTitles() {
   }, [])
 }
 function pageName(row) {
+  // A click on one of our own cards or on a banner: say which one, never its code (owner asked what "sponsor:iq-nudge" is, 23.12.2026).
+  if (String(row.category || '').startsWith('sponsor:')) return `📣 ${sponsorName(row.category.slice(8))}`
   const path = (row.path || '/').replace(/\/+$/, '') || '/'
   if (path === EXPIRED_PDF_PATH || isUuidPath(path)) return '📄 קישור PDF שפג'
   if (pageTitles.has(path)) return pageTitles.get(path)
@@ -501,7 +503,7 @@ function MiniWidget({ data, updated, onRefresh, onClose, records, returns, sale,
       <div className="grid grid-cols-3 gap-1.5">{statItems(data).slice(0, 9).map(([v, , short, tone], i) => <MiniStat key={short} value={v} short={short} tone={tone} now={now[i]} record={records?.[RECORD_KEYS[i]]} isTime={RECORD_KEYS[i] === 'avg_time'} />)}</div>
       {ret && <p className="mt-1.5 rounded-xl bg-emerald-50 px-2 py-1.5 text-sm">🔁 חזרו לאתר (ביקרו כבר ביום אחר): <b>{ret.back}</b> מתוך {ret.total} · <b>{ret.pct}%</b></p>}
       <p className="mt-2 mb-1 text-xs font-bold text-slate-600">פעולות אחרונות</p>
-      <ul className="space-y-0.5 text-[12px] leading-snug">{(data.recent || []).filter(r => r.action !== 'time').slice(0, 6).map((r, i) => <li key={i} className="truncate"><span className="text-slate-500">{fmtClock(r.at)}</span> · {ACTION_LABELS[r.action] || r.action} · <b>{pageName(r)}</b>{r.source === 'qr' ? ' 📱QR' : r.source === 'whatsapp' ? ' 💬' : ''}</li>)}</ul>
+      <ul className="space-y-0.5 text-[12px] leading-snug">{(data.recent || []).filter(r => r.action !== 'time').slice(0, 6).map((r, i) => <li key={i} className="truncate"><span className="text-slate-500">{fmtClock(r.at)}</span> · {String(r.category || '').startsWith('sponsor:') ? 'לחצו על' : ACTION_LABELS[r.action] || r.action} · <b>{pageName(r)}</b>{r.source === 'qr' ? ' 📱QR' : r.source === 'whatsapp' ? ' 💬' : ''}</li>)}</ul>
     </>}
     <div className="mt-2 flex gap-2">
       <button onClick={onRefresh} className="rounded-lg border border-slate-200 px-2 py-1 text-xs font-bold">🔄 רענון</button>
