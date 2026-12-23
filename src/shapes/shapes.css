@@ -1,0 +1,19 @@
+.sh, .shd { background: #fffdf5; color: #1e293b; border: 2.5px solid #1e293b; border-radius: 22px; }
+.sh { padding: 16px; margin: 18px 0 24px; } .sh h2 { text-align: center; font-size: 1.35rem; font-weight: 800; margin: 14px 0 6px; }
+.sh-pic { width: 100%; max-width: 500px; margin: 0 auto 10px; aspect-ratio: 460 / 258; } .sh-pic svg { width: 100%; height: 100%; display: block; }
+.sh-lv, .sh-row, .sh form, .sh-score { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.sh button, .sh-print button, .sh-print select { min-height: 48px; padding: 4px 16px; border: 2px solid #1e293b; border-radius: 14px; background: #fff; color: #1e293b; font-weight: 700; }
+.sh-lv button[aria-pressed='true'] { background: #ffd84d; } .sh .sh-go, .sh-print .sh-go { background: #6d28d9; border-color: #6d28d9; color: #fff; }
+.sh form label, .sh-print label { font-weight: 700; } .sh input, .shd input { width: 110px; min-height: 50px; border: 2px solid #1e293b; border-radius: 14px; text-align: center; font-size: 1.4rem; font-weight: 800; background: #fff; color: #1e293b; }
+.sh button:focus-visible, .sh input:focus-visible, .shd button:focus-visible, .shd input:focus-visible { outline: 3px solid #f97316; outline-offset: 2px; }
+.sh-msg { text-align: center; font-weight: 700; min-height: 1.6em; margin: 10px 0; color: #b42318; } .sh-msg.ok { color: #166534; font-size: 1.2rem; } .sh-msg.calm { color: #1e293b; }
+.sh ol { max-width: 460px; margin: 14px auto 0; padding-inline-start: 24px; list-style: decimal; } .sh li { margin: 4px 0; }
+.sh-score { gap: 4px 22px; margin: 16px 0 0; } .sh-score div { display: flex; gap: 6px; align-items: baseline; } .sh-score dd { margin: 0; font-weight: 800; font-size: 1.15rem; }
+.sh-print .sh-row { justify-content: flex-start; margin-top: 10px; }
+.shd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 10px 28px; align-items: center; padding: 16px 22px; }
+.shd h2 { font-size: 1.6rem; font-weight: 800; line-height: 1.2; } .shd p { margin: 6px 0 10px; } .shd form { display: flex; gap: 8px; } .shd form button { min-height: 50px; padding: 4px 22px; border-radius: 14px; background: #6d28d9; color: #fff; font-weight: 800; }
+.shd .sh-msg { text-align: start; min-height: 0; } .shd a { display: inline-block; padding: 8px 0; font-weight: 800; text-decoration: underline; }
+@media (max-width: 700px) { .shd { grid-template-columns: 1fr; padding: 14px; } }
+.sh-name { text-align: center; margin: 4px 0 12px; }
+.sh-paper, .sh-keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; } .sh-paper > div { border: 1.5px solid #64748b; border-radius: 12px; padding: 6px 10px; } .sh-paper .sh-pic { height: 168px; aspect-ratio: auto; margin: 0; }
+.sh-keys { font-size: 14px; } .sh-keys ol { list-style: decimal; padding-inline-start: 22px; margin: 4px 0 8px; }
