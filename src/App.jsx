@@ -629,6 +629,7 @@ const EnglishRsvpType = lazy(() => import('./pages/tools/group/Rsvp').then(m => 
 const VaadHub = lazy(() => import('./pages/tools/group/VaadHub'))
 const VaadBudget = lazy(() => import('./pages/tools/group/VaadBudget'))
 const VaadFundraising = lazy(() => import('./pages/tools/group/VaadFundraising'))
+const VaadTeens = lazy(() => import('./pages/tools/group/VaadTeens'))
 const SharedSpaces = lazy(() => import('./pages/tools/group/SharedSpaces'))
 const SecretFriend = lazy(() => import('./pages/tools/group/SecretFriend'))
 const ThankYouWall = lazy(() => import('./pages/tools/group/ThankYouWall'))
@@ -1839,6 +1840,7 @@ export default function App() {
               <Route path="/vaad" element={<VaadHub />} />
               <Route path="/vaad/budget" element={<VaadBudget />} />
               <Route path="/vaad/fundraising" element={<VaadFundraising />} />
+              <Route path="/vaad/teens" element={<VaadTeens />} />
               <Route path="/meet" element={<SharedSpaces kind="meet" />} />
               <Route path="/parent-meetings" element={<SharedSpaces kind="parents" />} />
               <Route path="/family-help" element={<SharedSpaces kind="help" />} />
