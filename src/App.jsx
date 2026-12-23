@@ -378,6 +378,9 @@ const SubjectTopic = lazy(() => import('./learn/subjects/SubjectPages').then(m =
 const SubjectExam = lazy(() => import('./learn/subjects/SubjectPages').then(m => ({ default: m.SubjectExam })))
 const ConceptIndex = lazy(() => import('./learn/subjects/SubjectPages').then(m => ({ default: m.ConceptIndex })))
 const ConceptPage = lazy(() => import('./learn/subjects/SubjectPages').then(m => ({ default: m.ConceptPage })))
+const NewsHub = lazy(() => import('./kidsNews/NewsPages'))
+const NewsTopic = lazy(() => import('./kidsNews/NewsPages').then(m => ({ default: m.NewsTopic })))
+const NewsStory = lazy(() => import('./kidsNews/NewsStory'))
 const TenseSheetsPage = lazy(() => import('./learn/englishGrammar/TenseSheetsPage'))
 const GrammarHub = lazy(() => import('./learn/englishGrammar/EnglishGrammarPages').then(m => ({ default: m.GrammarHub })))
 const GrammarTopic = lazy(() => import('./learn/englishGrammar/EnglishGrammarPages').then(m => ({ default: m.GrammarTopic })))
@@ -1479,6 +1482,9 @@ export default function App() {
               <Route path="/learn/geography/:slug/exam" element={<SubjectExam key="geography-e" subjectKey="geography" />} />
               <Route path="/learn/geography/:slug" element={<SubjectTopic key="geography" subjectKey="geography" />} />
               <Route path="/learn/english-grammar" element={<GrammarHub />} />
+              <Route path="/news" element={<NewsHub />} />
+              <Route path="/news/topic/:topic" element={<NewsTopic />} />
+              <Route path="/news/:slug" element={<NewsStory />} />
               <Route path="/learn/english-grammar/worksheets" element={<TenseSheetsPage />} />
               <Route path="/learn/english-grammar/:slug" element={<GrammarTopic />} />
               <Route path="/learn/english-phonics" element={<EnglishPhonics />} />

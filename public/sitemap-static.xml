@@ -12982,4 +12982,8 @@
   <url><loc>https://ugabuga.co.il/tools/photo-video</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/courses/claude-website</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/courses/claude-website/web-basics</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
+  <!-- kids-news:start (tools/news/add.mjs) -->
+  <url><loc>https://ugabuga.co.il/news</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/news/what-happens-in-a-wildlife-hospital</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <!-- kids-news:end -->
 </urlset>

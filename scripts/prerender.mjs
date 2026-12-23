@@ -131,6 +131,7 @@ try {
       // Dictionary letter pages load the word list from a lazy chunk.
       if (/^\/dictionary\/english\/[a-z]$/.test(path)) await page.locator('ul.dc-list').waitFor({ state: 'attached' })
       // Unseen test pages load the test's text from a lazy chunk.
+      if (/^\/news\/(?!topic\/)/.test(path)) await page.locator('.nw-text').waitFor({ state: 'attached' })
       if (/^\/unseen\/(english|hebrew)\/(en|he)-/.test(path)) await page.locator('.us-passage').waitFor({ state: 'attached' })
       const result = await page.evaluate(() => {
         const canonical = [...document.querySelectorAll('link[rel="canonical"]')]
