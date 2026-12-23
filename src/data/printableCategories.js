@@ -31,7 +31,7 @@ export const categories = [
   { slug: 'calendar-5787', inHubOnly: true, href: '/printables/calendar-5787', emoji: '🎒', title: 'לוח שנה תשפ״ז', count: 'חדש', desc: 'שנת הלימודים ספטמבר 2026 – אוגוסט 2027, עם כל החגים', special: true },
   { slug: 'clock-worksheets', href: '/printables/clock-worksheets', emoji: '🕒', title: 'דפי עבודה בשעון', count: 'חדש', desc: 'מה השעה? וציירו מחוגים — שעות, חצאים, רבעים ודקות', special: true },
   { slug: 'fractions-worksheets', href: '/printables/fractions-worksheets', emoji: '🍕', title: 'דפי עבודה בשברים', count: 'חדש', desc: 'איזה חלק צבוע, צבעו את השבר והשוואת שברים', special: true },
-  { slug: 'lined-paper', href: '/printables/lined-paper', emoji: '📝', title: 'נייר כתיבה ריק', count: 6, desc: 'שורות, משבצות, מילימטרי, נקודות, שורות לאנגלית ותווים' },
+  { slug: 'lined-paper', href: '/printables/lined-paper', emoji: '📝', title: 'נייר כתיבה ריק', count: 7, desc: 'שורות, מקווקו, משבצות, מילימטרי, נקודות, שורות לאנגלית ותווים' },
   { slug: 'purim-masks', href: '/printables/purim-masks', emoji: '🎭', title: 'מסכות לפורים', count: 9, desc: 'חיות, פרפר, גיבור-על וחד-קרן — בצבע או לצביעה' },
   { slug: 'birthday-crown', href: '/printables/birthday-crown', emoji: '👑', title: 'כתר יום הולדת', count: 'חדש', desc: 'כתר לגזירה עם שם החוגג/ת והגיל' },
   { slug: 'booklets', href: '/booklets', emoji: '📚', title: 'חוברות עבודה', count: 'חדש', desc: 'חוברות שלמות לפי כיתה ונושא — להורדה כ־PDF' },

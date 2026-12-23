@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import PrintableShell, { Sheet, T, Choice } from '../../components/printables/PrintableShell'
 
-// Blank writing paper: lined, grid, millimetre graph, dot, English handwriting and music staff.
+// Blank writing paper: lined, dashed, grid, millimetre graph, dot, English handwriting and music staff.
 // Sheets are drawn in a 180×236 box — about the printable area of the A4 page — so one unit ≈ 1 mm
 // when printed at 100%.
 const W = 180, H = 236, TOP = 12
@@ -14,6 +14,15 @@ const KINDS = {
     options: [['8', 'רגיל (8 מ״מ)'], ['10', 'רחב (10 מ״מ)'], ['12', 'לכתב יד גדול (12 מ״מ)']], def: '8',
     paragraphs: ['דף שורות הוא הדבר הכי שימושי שאפשר להדפיס בבית: כשנגמרת המחברת, כשצריך לכתוב מכתב, או כשהמורה ביקשה חיבור על דף נפרד. כאן בוחרים את רוחב השורה ומדפיסים כמה דפים שרוצים.', 'לילדים בכיתות א׳–ב׳ מתאימות שורות רחבות של 10–12 מ״מ, שנותנות מקום לאותיות גדולות. לכיתות גבוהות ולמבוגרים מתאים רווח רגיל של 8 מ״מ, כמו במחברת. בצד ימין יש קו שוליים, כמו במחברת בעברית.', 'כמה רעיונות לשימוש: תרגול כתיבה של שם וכתובת, העתקת שיר או פסוק יפה, יומן קטן לילד, רשימת קניות או מטלות, ואפילו דף "מכתב לסבא וסבתא" לפני שמעתיקים אותו לנייר מכתבים. לילדים שרק מתחילים לכתוב עדיף להתחיל ברווח הרחב ולעבור לרגיל כשהאותיות נעשות אחידות.', 'איך בוחרים רווח לפי גיל? בגן חובה ובכיתה א׳ מתחילים ברווח הרחב (12 מ״מ), כי האותיות עוד גדולות והיד עוד לא יציבה. בכיתות ב׳–ג׳ אפשר לרדת ל־10 מ״מ, ומכיתה ד׳ בדרך כלל 8 מ״מ, כמו במחברת רגילה. כלל פשוט לבדיקה: אם האות הגבוהה ביותר נוגעת בשורה שמעליה, הרווח צר מדי; אם יש בין השורות מקום לעוד אות שלמה, אפשר לצמצם.', 'טיפים להדפסה ולשימוש: מדפיסים על נייר 80 גרם רגיל, ואם הילד כותב בעט או בטוש עדיף נייר עבה יותר כדי שהדיו לא יעבור לצד השני. לילדים שכותבים בשמאל כדאי להניח את הדף מעט באלכסון ולהחזיק את העיפרון מעט רחוק מהחוד, כך שהיד לא מטשטשת את מה שנכתב. אפשר גם להדפיס את הדף פעם אחת, לשים מתחתיו או מעליו דף שקוף, ולהשתמש בו שוב ושוב כמסטרה לכתיבה על נייר חלק.'],
     faq: [{ q: 'איזה רווח שורות מתאים לילד בכיתה א׳?', a: 'בדרך כלל 10–12 מ״מ, כי היד עוד לומדת לשלוט בגודל האות. כשהאותיות נכנסות בקלות בין הקווים אפשר לעבור ל-8 מ״מ.' }, { q: 'איך מדפיסים שהשורות יצאו במרווח המדויק?', a: 'בחלון ההדפסה בוחרים "גודל בפועל" או 100%, ולא "התאמה לדף". כך המרווחים יוצאים קרובים מאוד למה שבחרתם.' }, { q: 'אפשר להדפיס כמה דפים?', a: 'כן. בחלון ההדפסה משנים את מספר העותקים.' }, { q: 'מה ההבדל בין 8, 10 ו־12 מ״מ?', a: 'זה המרחק בין שורה לשורה. 8 מ״מ הוא הרווח של מחברת רגילה לכיתות הבינוניות והגבוהות, 10 מ״מ מתאים לכיתות ב׳–ג׳ ולמי שכותב גדול, ו־12 מ״מ מיועד לכתיבה ראשונה ולכתב יד גדול.' }, { q: 'למה השורות יצאו צפופות או רחבות מהצפוי?', a: 'כמעט תמיד זו הגדרת "התאמה לדף" או "הקטנה" במדפסת. בוחרים בחלון ההדפסה "גודל בפועל" או 100%, ואז הרווח שבחרתם יוצא כמעט במדויק.' }, { q: 'אפשר לכתוב על הדף במחשב לפני ההדפסה?', a: 'כן, אם שומרים את הדף כ־PDF אפשר לפתוח אותו בכל תוכנה שמאפשרת הוספת טקסט ולהקליד מעל השורות. לכתיבה ביד פשוט מדפיסים ומתחילים.' }, { q: 'מה ההבדל בין דף שורות לדף משבצות?', a: 'שורות מתאימות לכתיבה רציפה כמו חיבור, מכתב או יומן. משבצות עדיפות לחשבון, לשרטוט ולציור, כי הן עוזרות ליישר מספרים וצורות בשני הכיוונים.' }, { q: 'יש גם דף שורות באנגלית?', a: 'כן, בדף "שורות לאנגלית" יש שלושה קווים לכל שורה, כמו במחברת אנגלית: קו עליון, קו אמצע מקווקו וקו תחתון, כדי ללמוד גובה של אותיות גדולות וקטנות.' }],
+  },
+  'dashed-lines': {
+    emoji: '✏️', h1: 'דף מקווקו להדפסה', label: '✏️ מקווקו',
+    seoTitle: 'דף מקווקו להדפסה — 10 שורות, 12, 15 או 20', sub: 'שורות מקווקוות וגדולות לכתיבה — בוחרים כמה שורות יהיו בדף',
+    description: 'דף מקווקו להדפסה בחינם: 10 שורות גדולות בדף A4, או 12, 15 ו־20 שורות. קו מקווקו, קו מנוקד או שני קווים לגובה האות. לגן, לכיתה א׳ ולתרגול כתב יד.',
+    options: [['10', '10 שורות'], ['12', '12 שורות'], ['15', '15 שורות'], ['20', '20 שורות']], def: '10', optLabel: 'כמה שורות בדף',
+    styles: [['dashed', 'קו מקווקו'], ['dotted', 'קו מנוקד'], ['guide', 'שני קווים לגובה האות']],
+    paragraphs: ['דף מקווקו נותן לילד קו לכתוב עליו, בלי קו שחור וחזק שמושך את העין. הקו העדין מראה איפה האות עומדת, והכתב עצמו נשאר הדבר הבולט בדף. בדף של 10 שורות יש קצת יותר מ־2 ס״מ לכל שורה, מקום נוח גם לאותיות גדולות של מי שרק מתחיל.', 'כמה שורות לבחור? לגן חובה ולתחילת כיתה א׳ מתאימות 10 שורות. כשהאותיות מתחילות להתכווץ עוברים ל־12 או ל־15 שורות, ו־20 שורות (בערך ס״מ אחד לשורה) מתאימות למשפטים שלמים. אין צורך למהר: אם האותיות יוצאות מהשורה, חוזרים לדף עם פחות שורות.', 'באפשרות "שני קווים לגובה האות" יש בכל שורה קו עליון מקווקו וקו תחתון רציף. רוב אותיות הדפוס בעברית נכנסות בדיוק ביניהם. ל׳ עולה מעל הקו העליון, ק׳ והאותיות הסופיות ך׳, ן׳, ף׳ ו־ץ׳ יורדות מתחת לקו התחתון, ו־י׳ קטנה ונשארת צמודה לקו העליון.', 'רעיונות לשימוש: כותבים את השם בשורה הראשונה וחוזרים עליו בכל שורה, מעתיקים עשר מילים מהספר, כותבים רשימה של עשרה דברים שאוהבים, או מכינים הכתבה של עשר מילים, מילה בכל שורה. אפשר גם להכניס את הדף לשקית ניילון שקופה ולכתוב עליו בטוש מחיק שוב ושוב.'],
+    faq: [{ q: 'איך מדפיסים דף מקווקו עם 10 שורות?', a: 'הדף נפתח כבר עם 10 שורות. לוחצים על "הדפסה או PDF" ומדפיסים, או שומרים כקובץ PDF.' }, { q: 'לאיזה גיל מתאים דף עם 10 שורות?', a: 'לגן חובה ולתחילת כיתה א׳, וגם לילדים גדולים יותר שנוח להם לכתוב באותיות גדולות. בהמשך עוברים ל־12, 15 או 20 שורות.' }, { q: 'מה הרווח בין השורות?', a: 'בערך 21 מ״מ בדף של 10 שורות, 18 מ״מ ב־12 שורות, 14 מ״מ ב־15 שורות ו־11 מ״מ ב־20 שורות. כדי להתקרב למידות האלה בוחרים בחלון ההדפסה "גודל בפועל" (100%).' }, { q: 'מה ההבדל בין דף מקווקו לדף שורות רגיל?', a: 'בדף מקווקו הקווים עדינים, השורות גדולות ובוחרים לפי מספר השורות. בדף שורות רגיל הקווים רציפים וצפופים יותר, כמו במחברת, ויש קו שוליים.' }, { q: 'יש דף מקווקו לאנגלית?', a: 'כן. בדף "שורות לאנגלית" יש בכל שורה קו אמצע מקווקו שמראה את הגובה של האותיות הקטנות.' }],
   },
   'grid-paper': {
     emoji: '🔲', h1: 'דף משבצות להדפסה', label: '🔲 משבצות',
@@ -58,7 +67,7 @@ const KINDS = {
 }
 const SIBLINGS = Object.entries(KINDS).map(([k, v]) => ({ href: `/printables/${k}`, label: v.label }))
 
-function PaperSheet({ kind, opt }) {
+function PaperSheet({ kind, opt, style }) {
   const g = []
   const line = (x1, y1, x2, y2, stroke = '#9aa4b2', w = 0.25, dash) => g.push(<line key={g.length} x1={x1} y1={y1} x2={x2} y2={y2} stroke={stroke} strokeWidth={w} strokeDasharray={dash} />)
   if (kind === 'lined-paper') {
@@ -66,6 +75,17 @@ function PaperSheet({ kind, opt }) {
     for (let y = TOP + step; y <= H - 2; y += step) line(0, y, W, y)
     line(W - 14, 0, W - 14, H, '#e88', 0.35)
     g.push(<T key="n" x={W - 16} y={7} size={4} anchor="start" fill="#aaa">תאריך: __________</T>)
+  } else if (kind === 'dashed-lines') {
+    // The line count is what the page promises, so the spacing follows from it.
+    const n = +opt, step = 220 / n, c = '#6b7788'
+    g.push(<T key="name" x={W - 2} y={7} size={4.5} anchor="start" fill="#555">שם: ______________________</T>)
+    g.push(<T key="date" x={2} y={7} size={4.5} anchor="end" fill="#555">תאריך: ______________</T>)
+    for (let i = 1; i <= n; i++) {
+      const y = TOP + i * step
+      if (style === 'guide') { line(2, y - step * 0.75, W - 2, y - step * 0.75, c, 0.35, '3 2'); line(2, y - step * 0.25, W - 2, y - step * 0.25, c, 0.4) }
+      else if (style === 'dotted') g.push(<line key={g.length} x1={2} y1={y} x2={W - 2} y2={y} stroke={c} strokeWidth={0.7} strokeDasharray="0 2" strokeLinecap="round" />)
+      else line(2, y, W - 2, y, c, 0.4, '3 2')
+    }
   } else if (kind === 'grid-paper') {
     const step = +opt, nx = Math.floor(W / step), ny = Math.floor((H - TOP) / step), x0 = (W - nx * step) / 2
     for (let i = 0; i <= nx; i++) line(x0 + i * step, TOP, x0 + i * step, TOP + ny * step)
@@ -100,13 +120,17 @@ function PaperSheet({ kind, opt }) {
 function WritingPaperContent({ kind }) {
   const k = KINDS[kind]
   const [opt, setOpt] = useState(k.def)
+  const [style, setStyle] = useState(k.styles?.[0][0])
   return <PrintableShell path={`/printables/${kind}`} emoji={k.emoji} h1={k.h1} sub={k.sub} seoTitle={k.seoTitle} description={k.description}
     crumbs={[{ label: 'לכיתה ולגן', href: '/printables?topic=school' }]} siblings={SIBLINGS}
-    controls={<Choice label="סוג" value={opt} onChange={setOpt} options={k.options} />}
-    pages={[{ key: kind + opt, svg: <PaperSheet kind={kind} opt={opt} /> }]}
+    controls={<>
+      <Choice label={k.optLabel || 'סוג'} value={opt} onChange={setOpt} options={k.options} />
+      {k.styles && <Choice label="סוג הקו" value={style} onChange={setStyle} options={k.styles} />}
+    </>}
+    pages={[{ key: kind + opt + (style || ''), svg: <PaperSheet kind={kind} opt={opt} style={style} /> }]}
     extra={<p className="text-sm text-[var(--muted-foreground)]">טיפ: בחלון ההדפסה בחרו "גודל בפועל" (100%) כדי שהמרווחים יצאו מדויקים.</p>}
     paragraphs={k.paragraphs} faq={k.faq}
-    related={kind === 'lined-paper' ? [{ label: 'שורות לאנגלית (שלושה קווים)', href: '/printables/english-lines' }, { label: 'כתב רהוט בעברית', href: '/letters/cursive' }, { label: 'דף משבצות להדפסה', href: '/printables/grid-paper' }, { label: 'אותיות עברית למעבר בעיפרון', href: '/printables/hebrew-letters' }, { label: 'יומן קריאה להדפסה', href: '/printables/reading-log' }] : [{ label: 'אותיות עברית למעבר בעיפרון', href: '/printables/hebrew-letters' }, { label: 'דפי עבודה בחשבון', href: '/printables/math-worksheets' }, { label: 'מערכת שעות', href: '/printables/class-schedule' }]} />
+    related={kind === 'dashed-lines' ? [{ label: 'דף שורות להדפסה', href: '/printables/lined-paper' }, { label: 'אותיות עברית למעבר בעיפרון', href: '/printables/hebrew-letters' }, { label: 'מילים למעבר בעיפרון', href: '/printables/activity/word-tracing' }, { label: 'מוטוריקה עדינה', href: '/printables/fine-motor' }, { label: 'כתב רהוט בעברית', href: '/letters/cursive' }] : kind === 'lined-paper' ? [{ label: 'דף מקווקו — 10 שורות גדולות', href: '/printables/dashed-lines' }, { label: 'שורות לאנגלית (שלושה קווים)', href: '/printables/english-lines' }, { label: 'כתב רהוט בעברית', href: '/letters/cursive' }, { label: 'דף משבצות להדפסה', href: '/printables/grid-paper' }, { label: 'אותיות עברית למעבר בעיפרון', href: '/printables/hebrew-letters' }, { label: 'יומן קריאה להדפסה', href: '/printables/reading-log' }] : [{ label: 'אותיות עברית למעבר בעיפרון', href: '/printables/hebrew-letters' }, { label: 'דפי עבודה בחשבון', href: '/printables/math-worksheets' }, { label: 'מערכת שעות', href: '/printables/class-schedule' }]} />
 }
 
 // Sibling links reuse this route component; each paper starts with its own valid option.

@@ -1122,6 +1122,7 @@ export default function App() {
               <Route path="/printables/clock-worksheets" element={<ClockWorksheets />} />
               <Route path="/printables/fractions-worksheets" element={<FractionWorksheets />} />
               <Route path="/printables/lined-paper" element={<WritingPaper key="lined-paper" kind="lined-paper" />} />
+              <Route path="/printables/dashed-lines" element={<WritingPaper key="dashed-lines" kind="dashed-lines" />} />
               <Route path="/printables/grid-paper" element={<WritingPaper key="grid-paper" kind="grid-paper" />} />
               <Route path="/printables/graph-paper" element={<WritingPaper key="graph-paper" kind="graph-paper" />} />
               <Route path="/printables/dot-paper" element={<WritingPaper key="dot-paper" kind="dot-paper" />} />

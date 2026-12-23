@@ -71,3 +71,6 @@ Titles are written by the builder; never put request texts, emails, names or ids
 
 ## 2026-12-21
 - שיעורי בית לחופש בלשון — עבר והווה, זכר ונקבה, 16 עמודים לכיתות ב׳–ג׳ עם דף תשובות | https://ugabuga.co.il/booklets/vacation-tenses-gender-grade-2-3
+
+## 2026-12-23
+- דף מקווקו להדפסה — 10 שורות גדולות לכתיבה, או 12, 15 ו־20 שורות, גם עם שני קווים לגובה האות | https://ugabuga.co.il/printables/dashed-lines

@@ -5826,6 +5826,7 @@ const PAGES = [
   { to: '/printables/clock-worksheets', title: 'דפי עבודה בשעון', emoji: '🕒', kind: 'printable', desc: 'מה השעה וציירו מחוגים, עם פתרונות.', keys: 'שעון קריאת שעון מחוגים מה השעה דפי עבודה' },
   { to: '/printables/fractions-worksheets', title: 'דפי עבודה בשברים', emoji: '🍕', kind: 'printable', desc: 'איזה חלק צבוע, צבעו והשוו.', keys: 'שברים שבר חצי רבע שליש דפי עבודה' },
   { to: '/printables/lined-paper', title: 'דף שורות להדפסה', emoji: '📝', kind: 'printable', desc: 'נייר כתיבה עם שורות.', keys: 'דף שורות נייר כתיבה מחברת דף שורות להדפסה דפי שורות נייר שורות דף כתיבה לכיתה א שורות רחבות כתב יד' },
+  { to: '/printables/dashed-lines', title: 'דף מקווקו להדפסה', emoji: '✏️', kind: 'printable', desc: '10, 12, 15 או 20 שורות מקווקוות גדולות לכתיבה.', keys: 'דף מקווקו 10 שורות דף מקווקו להדפסה דף מקווקוו קווים מקווקווים שורות מקווקוות קו מקווקו קו מנוקד דף עשר שורות שורות גדולות נייר כתיבה גן כיתה א כתב יד דף שורות' },
   { to: '/printables/grid-paper', title: 'דף משבצות להדפסה', emoji: '🔲', kind: 'printable', desc: 'משבצות 5 מ״מ או 1 ס״מ.', keys: 'דף משבצות משבצות חשבון מחברת' },
   { to: '/printables/graph-paper', title: 'נייר מילימטרי להדפסה', emoji: '📐', kind: 'printable', desc: 'רשת מילימטרים לגרפים.', keys: 'נייר מילימטרי מילימטרי גרף שרטוט' },
   { to: '/printables/dot-paper', title: 'דף נקודות להדפסה', emoji: '⚬', kind: 'printable', desc: 'רשת נקודות לציור ולמשחק ריבועים.', keys: 'דף נקודות dot grid משחק ריבועים' },
