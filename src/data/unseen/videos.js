@@ -151,4 +151,8 @@ export const UNSEEN_VIDEOS = {
   'en-mod-g-city-noise': ['snmdwJGu1oc'],
   'en-mod-g-de-extinction': ['8_fGECcsryY'],
   'en-mod-e-night-shift-swimmer': ['WIiKR_iCquU'],
+  'en-mod-g-fast-fashion': ['bE31O4l0RBY'],
+  'en-mod-g-grandmothers-baskets': ['vNVF4g8RgYs'],
+  'en-mod-e-science-of-habits': ['SjtH4zLL93Y'],
+  'en-mod-g-microplastics': ['_GD0YSk5iaA'],
 }
