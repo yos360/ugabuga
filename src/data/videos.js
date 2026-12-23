@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'Wfbf0wmwV5U', kind: 'tutorial', title: 'חשבון בכסף: דפי עבודה בקניות ועודף לכיתות א׳–ג׳', paths: ['/printables/money-worksheets'], category: 'learning', date: '2026-12-23',
+    desc: 'מדריך קצר לדפי העבודה בכסף לכיתות א׳–ג׳: בוחרים כיתה, מחברים מחירים של רשימת קניות, מחשבים עודף בספירה קדימה, מקבלים תרגילים חדשים עם דף תשובות, ומדפיסים כסף משחק לגזירה לחנות. חינם ובלי הרשמה.' },
   { id: 'uDcDYwNba78', kind: 'tutorial', title: 'ללמוד ערבית לילדים: אותיות, ברכות וחידונים', paths: ['/learn/arabic'], category: 'learning', date: '2026-12-22',
     desc: 'מדריך קצר ללימוד ערבית: בוחרים שיעור מתוך 15 לכיתות ה׳–ט׳, לומדים לומר בוקר טוב ומה עונים, מכירים את 28 האותיות ואת הצורות שלהן, עונים על חידון ומדפיסים דף עבודה או מבחן לדוגמה. חינם ובלי הרשמה.' },
   { id: 'yzqqN577zOg', kind: 'tutorial', title: 'חוברת חורף לכיתה ב׳ להדפסה: קריאה, שפה וחשבון', paths: ['/booklets/winter-grade-2'], category: 'learning', date: '2026-12-21',
@@ -214,6 +216,7 @@ export const VIDEOS = [
 
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
+  '/printables/money-worksheets': 'חשבון בכסף',
   '/learn/arabic': 'ערבית',
   '/booklets/winter-grade-2': 'חוברת חורף לכיתה ב׳',
   '/holidays/tu-bishvat/escape-room': 'חדר בריחה לט״ו בשבט',
