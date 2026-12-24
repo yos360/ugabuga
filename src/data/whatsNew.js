@@ -1,6 +1,7 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-24', emoji: '🏆', title: 'היצירה של החודש: חמישה קורסים במתנה', blurb: 'שלחו תמונה של משהו שהכנתם. בכל חודש אנחנו בוחרים יצירה אחת. וכל מי שההודעה שלו מתפרסמת בלוח מקבל מתנה קטנה.', to: '/board/rules', kind: 'family' },
   { date: '2026-12-24', emoji: '🧠', title: 'מבחן זיכרון עם אתגר חדש בכל יום', blurb: 'ריבועים, סדר ומספרים, ואתגר יומי שזהה לכולם. אפשר לשלוח לחבר קישור עם התוצאה שצריך לעקוף.', to: '/tools/memory-test', kind: 'play' },
   { date: '2026-12-24', emoji: '⌨️', title: 'אתגר הקלדה יומי', blurb: 'דקה אחת וטקסט אחד לכולם. רואים כמה מילים לדקה, שומרים על רצף ומאתגרים את המשפחה.', to: '/typing/test', kind: 'learn' },
   { date: '2026-12-24', emoji: '⚡', title: 'כמה מהר אתם מגיבים?', blurb: 'מבחן זמן תגובה בצבע ובצליל, ומבחן קליקים בשנייה לעכבר ולמקש הרווח.', to: '/tools/reaction-test', kind: 'play' },

@@ -226,6 +226,7 @@ const TypingEnglish = lazy(() => import('./typing/TypingPages').then(m => ({ def
 const MemoryTest = lazy(() => import('./pages/tests/SkillTests').then(m => ({ default: m.MemoryTest })))
 const ReactionTest = lazy(() => import('./pages/tests/SkillTests').then(m => ({ default: m.ReactionTest })))
 const CpsTest = lazy(() => import('./pages/tests/SkillTests').then(m => ({ default: m.CpsTest })))
+const BoardRules = lazy(() => import('./pages/BoardRules'))
 const TypingGame = lazy(() => import('./typing/TypingPages').then(m => ({ default: m.TypingGame })))
 const ResumeBuilder = lazy(() => import('./office/resume/ResumeBuilder'))
 const ImageStudio = lazy(() => import('./office/image/ImageStudio'))
@@ -1183,6 +1184,7 @@ export default function App() {
               <Route path="/typing" element={<TypingCourse />} />
               <Route path="/typing/test" element={<TypingTest />} />
               <Route path="/typing/english" element={<TypingEnglish />} />
+              <Route path="/board/rules" element={<BoardRules />} />
               <Route path="/typing/game" element={<TypingGame />} />
               <Route path="/tools/memory-test" element={<MemoryTest />} />
               <Route path="/tools/reaction-test" element={<ReactionTest />} />

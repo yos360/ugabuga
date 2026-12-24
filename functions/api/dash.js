@@ -61,7 +61,7 @@ export async function onRequestGet(ctx) {
   }
   // ?top=1: pages of the last 14 days (path, visitors, prints, shares), computed at most every 6 hours.
   if (new URL(request.url).searchParams.has('top')) return Response.json(await cached(ctx, 'top14', 21600, () => rpc(env, 'dash_top', { p_days: 14 })).catch(() => []), { headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } })
-  const t0 = dayStart(), from = new Date(t0 * 1000).toISOString(), PAID = "FROM ug_orders WHERE status = 'paid' AND pack != 'test'"
+  const t0 = dayStart(), from = new Date(t0 * 1000).toISOString(), PAID = "FROM ug_orders WHERE status = 'paid' AND pack != 'test' AND sum != '0'" // '0' = a gift from the board (board-gift.js)
   const safe = p => p.catch(() => null)
   const [today, live, records, yesterday, all, last, sum, wait] = await Promise.all([
     safe(cached(ctx, `today-${t0}`, 30, () => rpc(env, 'dash_today', { p_from: from }))),

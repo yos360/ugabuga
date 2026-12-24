@@ -6,7 +6,8 @@ import { filterProblem, hasPhone, FILTER_MESSAGES } from '../../utils/contentFil
 
 const track = (name, p) => { try { window.gtag?.('event', name, p) } catch { /* ignore */ } }
 const day = v => new Date(v.length === 10 ? v + 'T12:00:00' : v).toLocaleDateString('he-IL', { day: 'numeric', month: 'long' })
-const FIELD = 'w-full rounded-xl border-2 border-slate-400 bg-white px-3 py-2 text-lg text-slate-900'
+export const monthName = m => new Date(m + '-15T12:00:00').toLocaleDateString('he-IL', { month: 'long', year: 'numeric' })
+export const FIELD = 'w-full rounded-xl border-2 border-slate-400 bg-white px-3 py-2 text-lg text-slate-900'
 
 export function LikeButton({ k, n = 0 }) {
   const [on, setOn] = useState(() => likedKeys().includes(k)), [added, setAdded] = useState(0)
@@ -19,9 +20,9 @@ export function LikeButton({ k, n = 0 }) {
 // One form for everything: a comment on a post (parent), or an idea / request / thank-you / something made.
 export function BoardForm({ parent = null, ask, start = 'request', onDone }) {
   const id = useId(), [kind, setKind] = useState(parent ? 'comment' : start)
-  const [body, setBody] = useState(''), [name, setName] = useState(''), [photo, setPhoto] = useState(null), [adult, setAdult] = useState(false)
+  const [body, setBody] = useState(''), [name, setName] = useState(''), [photo, setPhoto] = useState(null), [adult, setAdult] = useState(false), [mail, setMail] = useState('')
   const [msg, setMsg] = useState(''), [busy, setBusy] = useState(false), [sent, setSent] = useState(false)
-  if (sent) return <p role="status" className="rounded-xl bg-emerald-50 p-4 text-lg font-bold text-emerald-900">תודה! 💛 קראנו, ואחרי בדיקה קצרה זה יופיע בלוח.</p>
+  if (sent) return <p role="status" className="rounded-xl bg-emerald-50 p-4 text-lg font-bold text-emerald-900">תודה! 💛 נקרא, ואחרי בדיקה קצרה זה יופיע בלוח. חזרו לעמוד הלוח באותו מכשיר, והמתנה תחכה לכם שם.</p>
   const pick = async e => {
     const f = e.target.files?.[0]; if (!f) return
     const p = await boardPhoto(f); setPhoto(p); setMsg(p ? '' : 'לא הצלחנו לפתוח את התמונה. נסו תמונה אחרת.')
@@ -33,8 +34,8 @@ export function BoardForm({ parent = null, ask, start = 'request', onDone }) {
     if (bad) return setMsg(FILTER_MESSAGES[bad])
     if (pic && !adult) return setMsg('כדי לשלוח תמונה, סמנו שאתם מבוגרים ושאין בה פנים או שם מלא.')
     setBusy(true); setMsg('')
-    try { await boardDb.send({ kind, parent, body: body.trim(), name: name.trim(), photo: pic }); setSent(true); track('board_send', { kind }); onDone?.() }
-    catch (err) { setMsg(FILTER_MESSAGES[err.message] || (err.message === 'rate_limited' ? 'נשלחו הרבה הודעות בזמן קצר. נסו שוב בעוד כמה דקות.' : 'זה לא נשלח. נסו שוב.')) }
+    try { await boardDb.send({ kind, parent, body: body.trim(), name: name.trim(), photo: pic, mail }); setSent(true); track('board_send', { kind }); onDone?.() }
+    catch (err) { setMsg(FILTER_MESSAGES[err.message] || (err.message === 'bad_mail' ? 'בדקו את כתובת המייל.' : err.message === 'rate_limited' ? 'נשלחו הרבה הודעות בזמן קצר. נסו שוב בעוד כמה דקות.' : 'זה לא נשלח. נסו שוב.')) }
     setBusy(false)
   }
   return <form onSubmit={send} noValidate className="grid gap-3 text-right">
@@ -47,7 +48,10 @@ export function BoardForm({ parent = null, ask, start = 'request', onDone }) {
       <input id={id + 'p'} type="file" accept="image/*" onChange={pick} className="min-h-11 text-base file:me-3 file:min-h-11 file:rounded-xl file:border-2 file:border-solid file:border-slate-400 file:bg-white file:px-4 file:font-bold" />
       {photo && <img src={photo} alt="התמונה שבחרתם" className="max-h-48 justify-self-start rounded-xl" />}
       {photo && <label className="flex items-start gap-2"><input type="checkbox" checked={adult} onChange={e => setAdult(e.target.checked)} className="mt-1 h-5 w-5 shrink-0" /><span>אני מבוגר/ת, מותר לי לפרסם את התמונה, ורואים בה רק את היצירה: בלי פנים, שם מלא, גן או בית ספר.</span></label>}
+      <label htmlFor={id + 'm'} className="font-bold">מייל, רק כדי לכתוב לכם אם תזכו ביצירת החודש (לא חובה, לא מוצג)</label>
+      <input id={id + 'm'} type="email" dir="ltr" maxLength={120} autoComplete="email" value={mail} onChange={e => setMail(e.target.value)} className={FIELD + ' min-h-11'} />
     </div>}
+    <p className="rounded-xl bg-white px-3 py-2">🎁 תודה מאיתנו: כשההודעה תפורסם תקבלו חודש של סטודיו הווידאו בלי סימן מים. כתבו מה שאתם באמת חושבים, גם ביקורת. <Link to="/board/rules" className="font-bold underline">איך זה עובד</Link></p>
     <div className="flex flex-wrap items-end gap-2">
       <span className="min-w-0 flex-1 basis-40"><label htmlFor={id + 'n'} className="block text-sm font-bold">שם פרטי (לא חובה)</label><input id={id + 'n'} maxLength={24} autoComplete="off" value={name} onChange={e => setName(e.target.value)} className={FIELD + ' min-h-11'} /></span>
       <button disabled={busy} className="min-h-12 rounded-xl bg-violet-700 px-7 text-lg font-bold text-white disabled:opacity-60">{busy ? 'שולחים…' : 'שליחה'}</button>
@@ -85,6 +89,7 @@ export function VisitorPost({ p, likes = {}, comments = [], heading: H = 'h2' })
   return <article className="flex h-full flex-col overflow-hidden rounded-3xl border-2 border-amber-300 bg-white text-slate-900">
     {p.photo && <Photo id={p.id} alt={p.body || 'יצירה ששלחו לנו'} />}
     <div className="flex flex-1 flex-col p-5">
+      {p.win && <p className="mb-2 self-start rounded-full bg-amber-300 px-3 py-1 font-black">🏆 היצירה של {monthName(p.win)}</p>}
       <p className="text-sm font-bold text-slate-600">{k.e} {k.t} · {day(p.at)}</p>
       <H className="mt-2 text-lg font-black">{p.name || 'אורח/ת'}</H>
       {p.body && <p className="mt-1 leading-relaxed">{p.body}</p>}

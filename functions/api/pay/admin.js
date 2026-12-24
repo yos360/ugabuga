@@ -19,9 +19,9 @@ export async function onRequestGet({ request, env }) {
   if (u.searchParams.get('n')) {
     const t0 = Math.max(0, parseInt(u.searchParams.get('from'), 10) || now - 86400)
     const [all, last, today] = await Promise.all([
-      env.DB.prepare("SELECT COUNT(*) n FROM ug_orders WHERE status = 'paid' AND pack != 'test'").first(),
-      env.DB.prepare("SELECT pack, sum, paid_ts FROM ug_orders WHERE status = 'paid' AND pack != 'test' ORDER BY paid_ts DESC LIMIT 1").first(),
-      env.DB.prepare("SELECT COUNT(*) c, SUM(CAST(sum AS REAL)) total FROM ug_orders WHERE status = 'paid' AND pack != 'test' AND paid_ts >= ?").bind(t0).first(),
+      env.DB.prepare("SELECT COUNT(*) n FROM ug_orders WHERE status = 'paid' AND pack != 'test' AND sum != '0'").first(),
+      env.DB.prepare("SELECT pack, sum, paid_ts FROM ug_orders WHERE status = 'paid' AND pack != 'test' AND sum != '0' ORDER BY paid_ts DESC LIMIT 1").first(),
+      env.DB.prepare("SELECT COUNT(*) c, SUM(CAST(sum AS REAL)) total FROM ug_orders WHERE status = 'paid' AND pack != 'test' AND sum != '0' AND paid_ts >= ?").bind(t0).first(),
     ])
     return Response.json({ ok: true, paid: all?.n || 0, last: last || null, today: { c: today?.c || 0, total: today?.total || 0 } }, { headers: { 'cache-control': 'no-store' } })
   }
@@ -29,7 +29,7 @@ export async function onRequestGet({ request, env }) {
   // The owner's own test payments (pack test) are shown and marked, never counted as income.
   const [rows, sums] = await Promise.all([
     env.DB.prepare("SELECT substr(token, 1, 6) id, ts, pack, sum, status, email, country, paid_ts, tz_code, tv, substr(v, 1, 6) ipv, pack = 'test' test FROM ug_orders WHERE ts BETWEEN ? AND ? ORDER BY ts DESC LIMIT 200").bind(from, to).all(),
-    env.DB.prepare("SELECT status, COUNT(*) c, SUM(CAST(sum AS REAL)) total FROM ug_orders WHERE pack != 'test' AND ts BETWEEN ? AND ? GROUP BY status").bind(from, to).all(),
+    env.DB.prepare("SELECT status, COUNT(*) c, SUM(CAST(sum AS REAL)) total FROM ug_orders WHERE pack != 'test' AND sum != '0' AND ts BETWEEN ? AND ? GROUP BY status").bind(from, to).all(),
   ])
   return Response.json({ ok: true, rows: rows.results || [], sums: sums.results || [] }, { headers: { 'cache-control': 'no-store' } })
 }
