@@ -77,6 +77,7 @@ export const classroomShareUrl = (pathname = '/', title = '') => `https://classr
 export function shareOnClassroom(pathname = location.pathname, title = pageTitle()) {
   countShare('classroom')
   window.open(classroomShareUrl(pathname, title), '_blank', 'noopener,noreferrer')
+  window.dispatchEvent(new Event('buga:classroom-share')) // offers our class board (components/layout/ClassroomOffer.jsx)
 }
 
 export function shareOnWhatsApp(text) {

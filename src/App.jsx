@@ -223,6 +223,10 @@ const Styles = lazy(() => import('./music/styles/StylesPage'))
 const TypingCourse = lazy(() => import('./typing/TypingPages').then(m => ({ default: m.TypingCourse })))
 const TypingTest = lazy(() => import('./typing/TypingPages').then(m => ({ default: m.TypingTest })))
 const TypingEnglish = lazy(() => import('./typing/TypingPages').then(m => ({ default: m.TypingEnglish })))
+const MemoryTest = lazy(() => import('./pages/tests/SkillTests').then(m => ({ default: m.MemoryTest })))
+const ReactionTest = lazy(() => import('./pages/tests/SkillTests').then(m => ({ default: m.ReactionTest })))
+const CpsTest = lazy(() => import('./pages/tests/SkillTests').then(m => ({ default: m.CpsTest })))
+const BoardRules = lazy(() => import('./pages/BoardRules'))
 const TypingGame = lazy(() => import('./typing/TypingPages').then(m => ({ default: m.TypingGame })))
 const ResumeBuilder = lazy(() => import('./office/resume/ResumeBuilder'))
 const ImageStudio = lazy(() => import('./office/image/ImageStudio'))
@@ -704,6 +708,8 @@ const OwnerMini = lazy(() => import('./pages/OwnerActivityReport').then(m => ({ 
 const SuppliersIndex = lazy(() => import('./pages/suppliers/SuppliersIndex'))
 const SupplierPage = lazy(() => import('./pages/suppliers/SupplierPage'))
 const SupplierAccount = lazy(() => import('./pages/suppliers/SupplierAccount'))
+const Board = lazy(() => import('./pages/Board'))
+const OwnerBoard = lazy(() => import('./pages/OwnerBoard'))
 const AdminSuppliers = lazy(() => import('./pages/suppliers/AdminSuppliers'))
 const OwnerLogin = lazy(() => import('./pages/OwnerLogin'))
 
@@ -1180,7 +1186,12 @@ export default function App() {
               <Route path="/typing" element={<TypingCourse />} />
               <Route path="/typing/test" element={<TypingTest />} />
               <Route path="/typing/english" element={<TypingEnglish />} />
+              <Route path="/board/rules" element={<BoardRules />} />
               <Route path="/typing/game" element={<TypingGame />} />
+              <Route path="/tools/number-memory-test" element={<MemoryTest />} />{/* before the quick tools below: replaces their older numbers-only game */}
+              <Route path="/tools/memory-test" element={<Navigate to="/tools/number-memory-test" replace />} />
+              <Route path="/tools/reaction-test" element={<ReactionTest />} />
+              <Route path="/tools/cps-test" element={<CpsTest />} />
               <Route path="/excel" element={<ExcelCourse />} />
               <Route path="/excel/:slug" element={<ExcelLesson />} />
               <Route path="/courses" element={<CoursesHub />} />
@@ -1509,6 +1520,7 @@ export default function App() {
               <Route path="/family" element={<FamilyHub />} />
               <Route path="/kids" element={<KidsZone />} />
               <Route path="/new" element={<WhatsNew />} />
+              <Route path="/board" element={<Board />} />
               <Route path="/videos" element={<Videos />} />
               <Route path="/days-until" element={<DaysUntilHub />} />
               <Route path="/days-until/:slug" element={<DaysUntilPage />} />
@@ -1930,6 +1942,7 @@ export default function App() {
               <Route path="/admin/activity" element={<OwnerLogin><OwnerActivityReport /></OwnerLogin>} />
               <Route path="/admin/recordings" element={<OwnerLogin><OwnerRecordings /></OwnerLogin>} />
               <Route path="/admin/mini" element={<OwnerLogin><OwnerMini /></OwnerLogin>} />
+              <Route path="/admin/board" element={<OwnerLogin><OwnerBoard /></OwnerLogin>} />
               <Route path="/admin/suppliers" element={<OwnerLogin><AdminSuppliers /></OwnerLogin>} />
               {import.meta.env.VITE_TEST_OWNER_CLAIMS && <Route path="/__test/admin-suppliers" element={<AdminSuppliers />} />}
               <Route path="/suppliers" element={<SuppliersIndex />} />

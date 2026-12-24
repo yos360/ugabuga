@@ -8,7 +8,7 @@ import TrafficProof from '../../components/suppliers/TrafficProof'
 import FoundingOffer from '../../components/suppliers/FoundingOffer'
 
 const STATUS = {
-  pending: ['🎈 ברוכים הבאים למשפחת עוגה בוגה!', 'הכרטיס נשמר ויעלה לאתר אחרי בדיקה קצרה, בדרך כלל תוך יום. בינתיים אפשר להמשיך לשפר אותו.', 'bg-amber-50 border-amber-300'],
+  pending: ['🎈 ברוכים הבאים למשפחת עוגה בוגה!', 'הכרטיס נשמר ויעלה לאתר אחרי שנבדוק שהפרטים והתמונות מתאימים, בדרך כלל תוך יום. בינתיים אפשר להמשיך לשפר אותו.', 'bg-amber-50 border-amber-300'],
   approved: ['✅ הכרטיס שלך באוויר', 'מופיע באינדקס הספקים של עוגה בוגה.', 'bg-emerald-50 border-emerald-300'],
   hidden: ['🙈 הכרטיס מוסתר', 'הכרטיס לא מוצג כרגע. לשאלות — דברו איתנו בוואטסאפ.', 'bg-slate-50 border-slate-300'],
 }

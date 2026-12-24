@@ -1,3 +1,4 @@
+import ClassroomOffer from './ClassroomOffer'
 import { lazy, Suspense, useEffect, useState } from 'react'
 const SponsorBanner = lazy(() => import('../ui/SponsorBanner'))
 const RequestBanner = lazy(() => import('../ui/RequestBanner'))
@@ -108,6 +109,7 @@ export default function Layout({ children }) {
       {mounted && !presenting && <Suspense fallback={null}><WelcomeBack /></Suspense>}
       {mounted && <Suspense fallback={null}><PrintQrFallback /></Suspense>}
       {mounted && <PrintFollowUp />}
+      {mounted && !presenting && <ClassroomOffer />}
       {/* /kids is for a child browsing alone: no share button there. */}
       {mounted && !presenting && pathname !== '/' && !/^\/kids\/?$/.test(pathname) && <Suspense fallback={null}><WhatsAppShare /></Suspense>}
       {mounted && <Suspense fallback={null}><NoVoiceNotice /></Suspense>}

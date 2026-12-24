@@ -61,9 +61,9 @@ export async function onRequestGet(ctx) {
   }
   // ?top=1: pages of the last 14 days (path, visitors, prints, shares), computed at most every 6 hours.
   if (new URL(request.url).searchParams.has('top')) return Response.json(await cached(ctx, 'top14', 21600, () => rpc(env, 'dash_top', { p_days: 14 })).catch(() => []), { headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } })
-  const t0 = dayStart(), from = new Date(t0 * 1000).toISOString(), PAID = "FROM ug_orders WHERE status = 'paid' AND pack != 'test'"
+  const t0 = dayStart(), from = new Date(t0 * 1000).toISOString(), PAID = "FROM ug_orders WHERE status = 'paid' AND pack != 'test' AND sum != '0'" // '0' = a gift from the board (board-gift.js)
   const safe = p => p.catch(() => null)
-  const [today, live, records, yesterday, all, last, sum] = await Promise.all([
+  const [today, live, records, yesterday, all, last, sum, wait] = await Promise.all([
     safe(cached(ctx, `today-${t0}`, 30, () => rpc(env, 'dash_today', { p_from: from }))),
     safe(cached(ctx, 'live', 9, () => rpc(env, 'dash_live'))),
     safe(cached(ctx, `records2-${t0}`, 86400, () => rpc(env, 'dash_records', { p_before: from }))),
@@ -71,8 +71,9 @@ export async function onRequestGet(ctx) {
     safe(env.DB.prepare(`SELECT COUNT(*) n ${PAID}`).first()),
     safe(env.DB.prepare(`SELECT pack, sum, paid_ts ${PAID} ORDER BY paid_ts DESC LIMIT 1`).first()),
     safe(env.DB.prepare(`SELECT COUNT(*) c, SUM(CAST(sum AS REAL)) total ${PAID} AND paid_ts >= ?`).bind(t0).first()),
+    safe(cached(ctx, 'board', 60, () => rpc(env, 'dash_board_wait'))), // posts on the board that wait for the owner
   ])
-  return Response.json({ today, records, yesterday, now: live?.now ?? null,
+  return Response.json({ today, records, yesterday, now: live?.now ?? null, board: wait ?? null,
     people: people(live?.rows || []),
     sale: all ? { ring: all.n, paid: all.n, last: last ? { t: last.paid_ts, sum: '₪' + last.sum, name: PRO_ITEMS.find(x => x.id === last.pack)?.name || last.pack } : null, c: sum?.c || 0, total: sum?.total || 0 } : null }, { headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } })
 }

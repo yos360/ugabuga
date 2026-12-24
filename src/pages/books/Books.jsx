@@ -12,7 +12,7 @@ const HUB = { label: 'ספרייה: ספרים לקריאה חינם', href: '/b
 
 export function BooksHub() {
   return <div dir="rtl" className="mx-auto max-w-3xl px-4 py-8">
-    <SEO title="ספרים לקריאה חינם — ביאליק, משלים ואגדות" path="/books"
+    <SEO title="ספרים לקריאה אונליין בחינם: ביאליק, משלים ואגדות" path="/books"
       description="ספרים קלאסיים בעברית לקריאה חינם באתר: ביאליק, משלים, אגדות וקלאסיקות. קוראים פרק אחרי פרק, מדפיסים או שומרים כ־PDF." />
     <Breadcrumbs items={[{ label: HUB.label }]} />
     <h1 className="text-3xl font-bold">📚 ספרייה: ספרים לקריאה חינם</h1>
@@ -27,7 +27,9 @@ export function BooksHub() {
         </Link>
       </li>)}
     </ul>
-    <p className="mt-8 text-sm text-[var(--muted-foreground)]">ספרים נוספים יעלו בקרוב.</p>
+    <section className="mt-8"><h2 className="text-2xl font-bold">איך קוראים כאן?</h2>
+      <p className="mt-2">בוחרים ספר ופרק וקוראים ישר בדף, בטלפון או במחשב, בלי הרשמה. אפשר להדפיס פרק או את כל הספר, או לשמור אותו כ־PDF ולקרוא בלי מסך.</p>
+      <p className="mt-2">מחפשים משהו קצר לערב? יש לנו <Link to="/stories" className="font-bold underline">סיפורים לילדים לפני השינה</Link>, לפי גיל ונושא, וגם עם שם הילד.</p></section>
   </div>
 }
 

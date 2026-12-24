@@ -25,14 +25,14 @@ unless this file says otherwise. Tutorials and unseen videos on YouTube are not 
 | 2026-12-24 | riddle | חידה על שולחן הילדים בחתונה (מוכן: uploads/2026-12-24) | /wedding/kids-booklet |
 | 2026-12-25 | family-duel | שלוש שאלות מהירות להורים נגד ילדים, לשולחן שישי. התשובה לשאלה השלישית באתר | /time-tunnel |
 | 2026-12-27 | teacher-pain | כאב אמיתי ומצחיק של מורה בשנייה הראשונה, והדף פותר אותו במהלך אחד | /classroom/by-grade |
-| 2026-12-28 | who-is-hiding | ציור שנחשף פס אחרי פס. עוצרים לפני הפנים ושואלים מי מסתתר | /printables/coloring |
+| 2026-12-28 | letter-sequence | סדרת אותיות חדשה עם ארבע תשובות א, ב, ג, ד ושעון של 5 שניות (מה שהביא הכי הרבה תגובות) | /riddles (הדף של החידה עצמה) |
 | 2026-12-29 | bagrut-trick | טיפ אחד שעובד לבגרות, לתלמידי תיכון, קצבי ובלי דמויות לילדים | /bagrut |
 | 2026-12-30 | find-the-mistake | משפט אחד עם טעות שגם מבוגרים עושים. חמש שניות. הפתרון באתר | /learn/dictation |
-| 2026-12-31 | fifteen-second-trick | טריק אחד ללוח הכפל, מלמדים אותו עד הסוף ב־15 שניות | /learn/multiplication-game |
-| 2027-01-01 | draw-with-me | מציירים יחד חיה מקורית בחמישה קווים | /printables/coloring |
+| 2026-12-31 | who-is-hiding | ציור שנחשף פס אחרי פס, עוצרים לפני הפנים: א, ב, ג או ד? | /printables/coloring |
+| 2027-01-01 | letter-sequence | סדרת אותיות או מילים אחרת, במראה אחר לגמרי, ארבע תשובות א, ב, ג, ד | /riddles (הדף של החידה עצמה) |
 | 2027-01-03 | true-story | הסיפור האמיתי מחדשות לילדים של היום, בתור שאלה | /news |
 | 2027-01-04 | story-cliffhanger | סיפור מונפש קצר ומקורי שנעצר ברגע הכי מותח | /learn/reading |
-| 2027-01-05 | ten-second-tool | הקלטת מסך אמיתית ושקטה: פותחים, לוחצים, מוכן. בלי פתיח | /rsvp |
+| 2027-01-05 | letter-sequence | סדרה שלישית, קשה יותר, ארבע תשובות א, ב, ג, ד | /riddles (הדף של החידה עצמה) |
 | 2027-01-06 | silent-comedy | בדיחה של 15 שניות בלי מילים עם דמות שלנו בכיתה, עם טוויסט | /live |
 
 Pick the most exact page for the video, and check that it answers 200 on the live site.
@@ -44,7 +44,11 @@ Pick the most exact page for the video, and check that it answers 200 on the liv
 3. **One reason to visit**: the answer, the ending or the sheet itself is on the site. Show one short address. Never give the answer of a
    riddle in the video, a caption or a comment. The page must really have it; if it does not, choose another riddle.
 4. No invented numbers, quotes, reviews or people.
-5. On Facebook the link gets `?utm_source=facebook&utm_medium=video&utm_campaign=<format>`. Write a different caption for each network.
+5. **Everyone can answer with one letter** (owner, 24.12.2026, after a letter sequence got 6 comments from 221 views). Wherever the format allows,
+   show one question with four big answers marked א, ב, ג, ד, a five-second clock, and the line "כתבו את האות בתגובות". TikTok numbers of
+   58 videos, 24.12.2026: 14 riddles brought 15 comments, 44 other videos brought 6. Comments ask for a letter only, never for a name, age
+   or school. Check the puzzle twice: exactly one of the four answers may be right.
+6. On Facebook the link gets `?utm_source=facebook&utm_medium=video&utm_campaign=<format>`. Write a different caption for each network.
 
 ## The check on 7.1.2027
 Views, likes, comments and shares of each video after at least 24 hours, and visitors of its page on its day and the next compared

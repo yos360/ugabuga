@@ -39,7 +39,7 @@ export const MINI_TOOLS = [
   ['online-ruler', 'sensors', '📏', 'סרגל'],
   ['qr-code-scanner', 'sensors', '🔍', 'סורק QR'],
   ['aim-trainer', 'play', '🎯', 'אימון כיוון'],
-  ['number-memory-test', 'play', '🧠', 'זיכרון מספרים'],
+  ['number-memory-test', 'play', '🧠', 'מבחן זיכרון'],
   ['silly-story-fill-in', 'play', '📜', 'סיפור מצחיק להשלמה'],
   ['random-letter-generator', 'play', '🅰️', 'אות אקראית'],
   ['nickname-generator', 'play', '😎', 'מחולל כינויים'],

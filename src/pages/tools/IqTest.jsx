@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import IqWarmup, { trackIqEntry } from '../../components/ui/IqWarmup'
+import IqGuide from './IqGuide'
 import FreePaid from '../../components/ui/FreePaid'
 import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
@@ -161,8 +162,9 @@ const FAQ = [
   { q: 'כמה זה עולה?', a: 'המבחן עצמו בחינם, וגם הערכה כללית והיכולת החזקה ביותר שלכם. הציון שלכם, כל ארבע היכולות, כל שאלה שטעיתם בה עם התשובה וההסבר, טיפ לשיפור, תעודה אישית וכניסה ללוח השיאים עולים 3.90 ₪ בתשלום חד־פעמי ומאובטח, בלי מנוי.' },
   { q: 'האם זה מבחן IQ רשמי?', a: 'לא. זה מבחן חשיבה בסגנון מבחני IQ, להנאה ולאתגר. הציון אינו אבחון מקצועי ואינו מחליף מבחן שמעביר פסיכולוג. מבחן IQ רשמי נעשה רק אצל איש מקצוע.' },
   { q: 'איך נכנסים ללוח השיאים?', a: 'בסוף המבחן מקבלים כינוי מוגרל (למשל "ינשוף חכם 42") ולוחצים על "הכניסו אותי ללוח". לא מקלידים שם ולא נשמר שום פרט אישי. יש לוח יומי, לוח שבועי ולוח של כל הזמנים.' },
-  { q: 'האם רואים את התשובות הנכונות?', a: 'כן. בסוף המבחן, מתחת לציון, מופיע החלק "התשובות וההסברים": לכל שאלה רואים מה עניתם, מה התשובה הנכונה ומה הכלל שמאחוריה.' },
+  { q: 'האם רואים את התשובות הנכונות?', a: 'בחמש הדוגמאות שבעמוד הזה, כן, בחינם. התשובות וההסברים לשאלות של המבחן עצמו נפתחים יחד עם הציון, ב־3.90 ₪: לכל שאלה רואים מה עניתם, מה התשובה הנכונה ומה הכלל שמאחוריה.' },
   { q: 'איך מאתגרים חבר?', a: 'בסוף המבחן לוחצים על "אתגרו חברים בוואטסאפ". החבר מקבל קישור למבחן לאותו אתגר ורואה את הציון שלכם. השאלות מתאימות את עצמן לתשובות של כל משתתף. מבחן אתגר לא נכנס ללוח השיאים.' },
+  { q: 'מה נחשב ציון IQ טוב?', a: 'הממוצע הוא 100, ובערך חצי מהאנשים מקבלים בין 90 ל־109. ציון 115 גבוה מהציון של 84% מהאנשים, ול־130 ומעלה מגיעים בערך 2 מכל 100.' },
   { q: 'אפשר לעשות את המבחן שוב?', a: 'כן, כמה פעמים שרוצים. בכל פעם נוצר מבחן חדש עם שאלות אחרות, ובלוח נשמרת התוצאה הטובה ביותר שלכם.' },
   { q: 'לאיזה גיל המבחן מתאים?', a: 'המבחן קשה ומיועד בעיקר לנוער ולמבוגרים. ילדים מכיתה ה׳ ומעלה יכולים לנסות, אבל רוב השאלות האחרונות קשות גם למבוגרים.' },
 ]
@@ -291,12 +293,12 @@ export default function IqTest() {
   const share = result ? `https://wa.me/?text=${encodeURIComponent(`קיבלתי ${shareScore} במבחן ה־IQ הקשה של עוגה בוגה 🧠\nנראה אתכם עוקפים אותי באותו מבחן בדיוק:\nhttps://ugabuga.co.il/iq-test?c=${seed}${paid ? `&s=${result.iq}` : ''}`)}` : ''
 
   return <div className="mx-auto max-w-3xl px-4 py-8" dir="rtl" ref={top}>
-    <SEO title="מבחן IQ חינם בעברית — מבחן איי קיו קשה עם ציון ולוח שיאים" description="מבחן IQ קשה במיוחד, בחינם ובעברית: 25 שאלות חשיבה ב־17 דקות, ציון מ־60 עד 160 ולוח שיאים יומי, שבועי וכללי. בכל ניסיון מבחן חדש. בלי הרשמה." path="/iq-test" structuredData={faqSchema(FAQ)} />
+    <SEO title="מבחן IQ חינם בעברית — 25 שאלות, דוגמאות פתורות וטבלת ציונים" description="מבחן IQ בעברית: 25 שאלות חשיבה ב־17 דקות, בחינם ובלי הרשמה. בעמוד יש גם דוגמאות עם פתרון וטבלה שמסבירה מה נחשב ציון טוב. הציון בסוף המבחן בתשלום." path="/iq-test" structuredData={faqSchema(FAQ)} />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'משחקי חשיבה', href: '/online-games' }, { label: 'מבחן IQ' }]} />
 
     {phase === 'intro' && <>
-      <h1 className="mb-2 text-center text-4xl font-black">🧠 מבחן חשיבה חינם בעברית</h1>
-      <p className="mb-6 text-center text-lg text-[var(--muted-foreground)]">25 שאלות, עד 17 דקות. מתחילים בחינם, בלי הרשמה.</p>
+      <h1 className="mb-2 text-center text-4xl font-black">🧠 מבחן IQ בעברית: 25 שאלות חשיבה</h1>
+      <p className="mb-6 text-center text-lg text-[var(--muted-foreground)]">עד 17 דקות. מתחילים בחינם, בלי הרשמה.</p>
       {!challenge && !warmupFrom && <IqWarmup surface="test" onStart={() => start(undefined, 'test_warmup')} />}
       <FreePaid id="iq" />
       <div className="mx-auto max-w-xl rounded-3xl border-2 border-slate-800 bg-[var(--postit)] p-5 text-slate-900 sketch-shadow">
@@ -421,6 +423,8 @@ export default function IqTest() {
       {paid && <Review key={result.seconds + '-' + result.points} questions={questions} answers={answers} />}
       <Leaderboard me={me} refresh={refresh} />
     </>}
+
+    {phase === 'intro' && <IqGuide Stem={Stem} Option={Option} />}
 
     {phase !== 'run' && <>
       <p className="mt-8 text-center"><Link to="/online-games/buga-iq" className="underline">בוגה IQ: 500 אתגרי מוח</Link> · <Link to="/tools/riddles" className="underline">חידות</Link></p>
