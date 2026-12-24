@@ -1,7 +1,8 @@
 // GET /api/dash — today's totals for the owner's private numbers page (both sites side by side, owner 24.12.2026).
-// Server to server only: the caller sends a long random key, and only its hash is kept here. Totals, the last six
-// anonymous actions and the last sale (product and sum); never an email, a name or a visitor id.
+// Server to server only: the caller sends a long random key, and only its hash is kept here. Totals, the last
+// anonymous visitors' actions and the last sale (product and sum); never an email, a name or a visitor id.
 import { ACTIVITY_LABELS, ACTION_LABELS } from '../../src/utils/liveActivity.js'
+import { visitorName } from '../../src/utils/visitorNames.js'
 import { PRO_ITEMS } from '../../src/data/pro.js'
 const HASH = '04d4f42f99170781bc155e154bfc0f992733e55e152f1d1eb4a850c41ae565c6'
 const TZ = 'Asia/Jerusalem'
@@ -17,6 +18,20 @@ export function actionText(r) {
   try { last = decodeURIComponent(String(r.path || '').split('/').filter(Boolean).at(-1) || '') } catch { /* odd address */ }
   const base = ACTIVITY_LABELS[cat] || cat || 'עמוד'
   return [ACTION_LABELS[r.action] || r.action, ['game', 'worksheet', 'tool', 'page'].includes(cat) ? (last ? `${base} · ${last}` : 'עמוד הבית') : base]
+}
+const SOURCES = { google: 'גוגל', bing: 'בינג', facebook: 'פייסבוק', instagram: 'אינסטגרם', whatsapp: 'וואטסאפ', tiktok: 'טיקטוק', youtube: 'יוטיוב', email: 'מייל', qr: 'סריקת QR', classroom: 'גוגל קלאסרום', direct: 'כניסה ישירה' }
+// The last people on the site, newest first, each with what they did. The daily random code becomes a made-up animal name.
+export function people(rows, max = 8, steps = 15) {
+  const by = new Map()
+  for (const r of rows) {
+    if (!by.has(r.v)) { if (by.size >= max) continue; by.set(r.v, []) }
+    by.get(r.v).push(r)
+  }
+  return [...by].map(([v, list]) => {
+    const who = visitorName(v), first = list.at(-1), from = [...list].reverse().find(r => SOURCES[r.source])
+    return { who: who ? `${who.emoji} ${who.name}` : '🙂 מבקר', country: list.find(r => r.country)?.country || null, device: first.device || null, from: from ? SOURCES[from.source] : null,
+      last: Math.floor(Date.parse(list[0].at) / 1000), n: list.length, steps: list.slice(0, steps).map(r => ({ t: Math.floor(Date.parse(r.at) / 1000), a: actionText(r), p: /^\/(?!api|admin)/.test(r.path || '') ? r.path : null })) }
+  })
 }
 async function rpc(env, fn, body = {}) {
   const key = env.SUPABASE_SERVICE_ROLE_KEY
@@ -35,17 +50,29 @@ async function cached(ctx, name, ttl, make) {
 export async function onRequestGet(ctx) {
   const { request, env } = ctx
   if (await sha(request.headers.get('x-dash-key') || '') !== HASH) return new Response('Not found', { status: 404 })
+  // ?day=1: yesterday, for the owner's daily report. Kept for the whole day; visitor codes are replaced by numbers.
+  if (new URL(request.url).searchParams.has('day')) {
+    const a = dayStart(), y = dayStart((a - 3600) * 1000)
+    const d = await cached(ctx, `day-${a}`, 43200, async () => {
+      const r = await rpc(env, 'dash_day', { p_from: new Date(y * 1000).toISOString(), p_to: new Date(a * 1000).toISOString() })
+      return { ...r, top: (r.top || []).slice(0, 60), time_by_path: (r.time_by_path || []).slice(0, 25), by_visitor: (r.by_visitor || []).slice(0, 60).map((v, i) => ({ n: i + 1, source: v.source, device: v.device, secs: v.secs, events: v.events, steps: (v.steps || []).slice(0, 12).map(x => [x.a, x.p || x.c]) })) }
+    }).catch(() => null)
+    return d ? Response.json(d, { headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } }) : new Response('unavailable', { status: 503 })
+  }
+  // ?top=1: pages of the last 14 days (path, visitors, prints, shares), computed at most every 6 hours.
+  if (new URL(request.url).searchParams.has('top')) return Response.json(await cached(ctx, 'top14', 21600, () => rpc(env, 'dash_top', { p_days: 14 })).catch(() => []), { headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } })
   const t0 = dayStart(), from = new Date(t0 * 1000).toISOString(), PAID = "FROM ug_orders WHERE status = 'paid' AND pack != 'test'"
   const safe = p => p.catch(() => null)
-  const [today, live, records, all, last, sum] = await Promise.all([
+  const [today, live, records, yesterday, all, last, sum] = await Promise.all([
     safe(cached(ctx, `today-${t0}`, 30, () => rpc(env, 'dash_today', { p_from: from }))),
     safe(cached(ctx, 'live', 9, () => rpc(env, 'dash_live'))),
-    safe(cached(ctx, `records-${t0}`, 86400, () => rpc(env, 'dash_records', { p_before: from }))),
+    safe(cached(ctx, `records2-${t0}`, 86400, () => rpc(env, 'dash_records', { p_before: from }))),
+    safe(cached(ctx, `yesterday-${t0}`, 60, () => rpc(env, 'dash_yesterday', { p_from: from }))),
     safe(env.DB.prepare(`SELECT COUNT(*) n ${PAID}`).first()),
     safe(env.DB.prepare(`SELECT pack, sum, paid_ts ${PAID} ORDER BY paid_ts DESC LIMIT 1`).first()),
     safe(env.DB.prepare(`SELECT COUNT(*) c, SUM(CAST(sum AS REAL)) total ${PAID} AND paid_ts >= ?`).bind(t0).first()),
   ])
-  return Response.json({ today, records, now: live?.now ?? null,
-    recent: (live?.recent || []).map(r => ({ t: Math.floor(Date.parse(r.at) / 1000), a: actionText(r), qr: r.source === 'qr' })),
+  return Response.json({ today, records, yesterday, now: live?.now ?? null,
+    people: people(live?.rows || []),
     sale: all ? { ring: all.n, paid: all.n, last: last ? { t: last.paid_ts, sum: '₪' + last.sum, name: PRO_ITEMS.find(x => x.id === last.pack)?.name || last.pack } : null, c: sum?.c || 0, total: sum?.total || 0 } : null }, { headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } })
 }
