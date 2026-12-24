@@ -61,3 +61,4 @@
 | 2026-12-24 16:50 | העמוד שלנו (עוגה בוגה) | ריל (profile.php?id=61585005411647&sk=reels_tab) | https://ugabuga.co.il/wedding/kids-booklet?utm_source=facebook&utm_medium=video&utm_campaign=riddle | ריל הניסוי של היום: חידה משולחן הילדים בחתונה |
 | 2026-12-24 16:35 | סבתא, סבא בעידן החדש (קבוצה) | לא נראה אחרי הפרסום | https://ugabuga.co.il/iq-test/motion | הצטרפנו היום, אין כללים; הפוסט לא מופיע בפיד ולא בממתינים |
 | 2026-12-24 16:45 | יצירות קלות עם ילדים (קבוצה) | https://www.facebook.com/groups/881765782250225/posts/2663740460719406/ | https://ugabuga.co.il/iq-test | הצטרפנו היום, אין כללים, מתפרסם מיד |
+| 2026-12-24 19:56 | העמוד שלנו (עוגה בוגה) | בעמוד (profile.php?id=61585005411647), פוסט עם תמונה | https://ugabuga.co.il/booklets/lashon-grade-2?utm_source=facebook&utm_medium=page&utm_campaign=lashon-grade-2 | דף להדפסה עם תמונה (4 עמודים ראשונים מהחוברת) + הזמנה יומית לעקוב. הקודם (ריל חידה 16:34): צפייה אחת, תגובה/לייק 1. לעמוד 17 עוקבים |
