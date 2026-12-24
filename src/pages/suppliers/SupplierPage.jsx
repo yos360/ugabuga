@@ -4,6 +4,8 @@ import { Link, useParams } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import { Logo, SocialLinks, ContactButtons } from '../../components/suppliers/SupplierBits'
+import CoverImage from '../../components/suppliers/CoverImage'
+import { coverSrc } from '../../utils/coverImage'
 import SupplierLanding from '../../components/suppliers/SupplierLanding'
 import PremiumShowcase from '../../components/suppliers/PremiumShowcase'
 import ProfetaShowcase from '../../components/suppliers/ProfetaShowcase'
@@ -16,8 +18,8 @@ import { categoryPageById, categoryPagePath, supplierPageTitle, supplierSchema }
 function Profile({ s }) {
   const chips = [categoryLabel(s.category), s.area && `📍 ${s.area}`, ...(s.tags || [])].filter(Boolean)
   return <article className="mx-auto max-w-2xl overflow-hidden rounded-[32px] border-2 border-[var(--border)] bg-white shadow-[0_5px_22px_rgb(37_46_88/6%)]">
-    <div className="h-44 bg-[var(--postit)] sm:h-56">{s.cover_url && <img src={s.cover_url} alt="" className="h-full w-full object-cover" />}</div>
-    <div className="-mt-12 px-5 pb-6 sm:px-8">
+    {s.cover_url ? <CoverImage url={s.cover_url} className="aspect-[16/9] w-full bg-[var(--postit)]" /> : <div className="h-44 bg-[var(--postit)] sm:h-56" />}
+    <div className="relative -mt-12 px-5 pb-6 sm:px-8">
       <Logo s={s} size="h-24 w-24" />
       <h1 className="mt-3 text-4xl font-black">{s.name}</h1>
       {s.founder && <p className="mt-1 inline-block rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-800">🏅 ספק מייסד של עוגה בוגה</p>}
@@ -52,7 +54,7 @@ export default function SupplierPage() {
   const cat = categoryPageById(s.category)
   const crumbs = [{ label: 'ראשי', href: '/' }, { label: 'ספקים', href: '/suppliers' }, ...(cat ? [{ label: cat.h1, href: categoryPagePath(cat.slug) }] : []), { label: s.name }]
   return <div className={profeta ? 'mx-auto max-w-[1440px] px-2 py-3 sm:px-6' : 'mx-auto max-w-5xl px-4 py-6 pb-28 sm:pb-10'}>
-    <SEO title={supplierPageTitle(s)} description={(premiumExample?.about || s.about || s.tagline || `${s.name} — ${cat?.short || 'ספק לימי הולדת ואירועי ילדים'}`).slice(0, 155)} path={`/suppliers/${s.slug}`} image={s.cover_url || s.logo_url || undefined} structuredData={supplierSchema(s)} />
+    <SEO title={supplierPageTitle(s)} description={(premiumExample?.about || s.about || s.tagline || `${s.name} — ${cat?.short || 'ספק לימי הולדת ואירועי ילדים'}`).slice(0, 155)} path={`/suppliers/${s.slug}`} image={coverSrc(s.cover_url) || s.logo_url || undefined} structuredData={supplierSchema(s)} />
     <Breadcrumbs items={crumbs} />
     {profeta ? <ProfetaShowcase /> : premiumExample ? <PremiumShowcase s={s} example={premiumExample} /> : s.plan === 'page' ? <SupplierLanding s={s} /> : <Profile s={s} />}
     <nav className="mx-auto mt-8 flex max-w-2xl flex-wrap justify-center gap-2 text-center" aria-label="עוד ספקים">

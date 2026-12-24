@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { SupplierCard } from './SupplierBits'
+import { CoverAdjust } from './CoverImage'
+import { coverStyle } from '../../utils/coverImage'
 import SupplierLanding from './SupplierLanding'
 import { uploadImage } from '../../utils/suppliersDb'
 import { SUPPLIER_CATEGORIES, SUPPLIER_AREAS, TEMPLATES } from '../../data/supplierOptions'
@@ -38,7 +40,7 @@ function ImagePick({ label, url, onChange, asOwner, round }) {
     <span className="mb-1 block font-bold">{label}</span>
     <div className="flex items-center gap-3">
       <div className={`grid shrink-0 place-items-center overflow-hidden border-2 border-dashed border-slate-300 bg-slate-50 ${round ? 'h-20 w-20 rounded-full' : 'h-20 w-32 rounded-2xl'}`}>
-        {url ? <img src={url} alt="" className="h-full w-full object-cover" /> : <span className="text-2xl">🖼️</span>}
+        {url ? <img src={url} alt="" className="h-full w-full object-cover" style={round ? undefined : { objectPosition: coverStyle(url).objectPosition }} /> : <span className="text-2xl">🖼️</span>}
       </div>
       <div className="flex flex-col items-start gap-1">
         <button type="button" onClick={() => ref.current.click()} disabled={busy} className="rounded-xl border-2 border-slate-800 bg-white px-3 py-2 font-bold disabled:opacity-50">{busy ? 'מעלים…' : url ? 'החלפה' : 'העלאת תמונה'}</button>
@@ -135,6 +137,7 @@ export default function SupplierEditor({ initial, mode = 'supplier', onSave, sav
           <ImagePick label="לוגו" round url={f.logo_url} onChange={v => set('logo_url', v)} asOwner={owner} />
           <ImagePick label="תמונה ראשית" url={f.cover_url} onChange={v => set('cover_url', v)} asOwner={owner} />
         </div>
+        {f.cover_url && <CoverAdjust url={f.cover_url} onChange={v => set('cover_url', v)} />}
       </Box>
 
       <Box title="💬 קצת עליי">

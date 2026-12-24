@@ -3,6 +3,8 @@
 // `id` is the stored category id (src/data/supplierOptions.js) and must never change;
 // `keywords` also pull in suppliers filed elsewhere whose name/tagline/tags mention the type.
 
+import { coverSrc } from '../utils/coverImage.js'
+
 export const SUPPLIER_AREA_SLUGS = [
   ['north', 'צפון'],
   ['haifa', 'חיפה והקריות'],
@@ -555,7 +557,7 @@ export function supplierSchema(s) {
     name: s.name,
     url: `${SITE}/suppliers/${s.slug}`,
     description: (s.about || s.tagline || '').slice(0, 300) || undefined,
-    image: s.cover_url || s.logo_url || undefined,
+    image: coverSrc(s.cover_url) || s.logo_url || undefined,
     logo: s.logo_url || undefined,
     telephone: s.phone || undefined,
     areaServed,
