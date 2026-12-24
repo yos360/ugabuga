@@ -120,3 +120,15 @@ test('nicknames: 24 animals and 24 traits, the same lists as the database functi
   const order = list => list.map(w => sql.indexOf(`'${w}'`))
   for (const list of [NICK_ANIMALS, NICK_TRAITS]) assert.deepEqual(order(list), [...order(list)].sort((a, b) => a - b))
 })
+
+test('the score table under the test: shares add up to 100% and match the normal curve', async () => {
+  const { SCORE_ROWS, percentBelow, oneIn } = await import('../src/utils/iqScale.js')
+  assert.ok(Math.abs(SCORE_ROWS.reduce((n, r) => n + r.share, 0) - 100) < 0.001)
+  assert.ok(Math.abs(percentBelow(115) - 84.134) < 0.01 && Math.abs(percentBelow(130) - 97.725) < 0.01)
+  assert.equal(oneIn(130), 44)
+})
+
+test('the five solved examples exist in the examples paper', () => {
+  const paper = buildTest('ug-examples')
+  for (const [kind, level] of [['series', 3], ['matrix', 3], ['rotation', 1], ['analogy', 4], ['order', 1]]) assert.ok(paper.find(q => q.kind === kind && q.level === level), kind)
+})

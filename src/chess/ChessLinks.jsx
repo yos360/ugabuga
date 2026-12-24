@@ -7,6 +7,7 @@ export const CHESS_PAGES = [
   { to: '/chess/how-to-play', emoji: '📘', title: 'איך משחקים שחמט', desc: 'איך זז כל אחד מכלי השחמט – עם לוח קטן שאפשר לנסות עליו.' },
   { to: '/chess/printable-board', emoji: '🖨️', title: 'לוח שחמט להדפסה', desc: 'לוח, כלים לגזירה ודף עזר – מדפיסים ומשחקים בלי מסך.' },
   { to: '/board-games/chess?tab=learn', emoji: '🎓', title: 'שיעורי שחמט לילדים', desc: '10 שיעורים קצרים צעד אחר צעד, וחוקי השחמט המלאים להדפסה.' },
+  { to: '/iq-test', emoji: '🧠', title: 'מבחן IQ בעברית', desc: 'אוהבים לחשוב כמה צעדים קדימה? 25 שאלות של צורות, מספרים והיגיון.' },
 ]
 
 export function ChessCards({ except }) {
