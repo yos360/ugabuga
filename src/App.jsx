@@ -1430,6 +1430,11 @@ export default function App() {
               <Route path="/learn/judaism/concepts/:term" element={<ConceptPage key="judaism-ct" subjectKey="judaism" />} />
               <Route path="/learn/judaism/:slug/exam" element={<SubjectExam key="judaism-e" subjectKey="judaism" />} />
               <Route path="/learn/judaism/:slug" element={<SubjectTopic key="judaism" subjectKey="judaism" />} />
+              <Route path="/learn/study-skills" element={<SubjectHub key="study-skills" subjectKey="study-skills" />} />
+              <Route path="/learn/study-skills/concepts" element={<ConceptIndex key="study-skills-c" subjectKey="study-skills" />} />
+              <Route path="/learn/study-skills/concepts/:term" element={<ConceptPage key="study-skills-ct" subjectKey="study-skills" />} />
+              <Route path="/learn/study-skills/:slug/exam" element={<SubjectExam key="study-skills-e" subjectKey="study-skills" />} />
+              <Route path="/learn/study-skills/:slug" element={<SubjectTopic key="study-skills" subjectKey="study-skills" />} />
               <Route path="/learn/money" element={<SubjectHub key="money" subjectKey="money" />} />
               <Route path="/learn/money/concepts" element={<ConceptIndex key="money-c" subjectKey="money" />} />
               <Route path="/learn/money/concepts/:term" element={<ConceptPage key="money-ct" subjectKey="money" />} />
