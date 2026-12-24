@@ -57,3 +57,4 @@
 | פעילויות לילדים (1401805750267303) | אין כללים, רעיונות להפעלות וימי הולדת — עוד לא פרסמנו |
 | פשוט יצירה | no-links — פרסום אסור, פוסטים פרסומיים נמחקים |
 | תשאלי אמא - אמהות מתייעצות | no-links — תשובות מקצועיות רק של המנהלות, שיתופי פעולה בתיאום איתן |
+| 2026-12-24 14:10 | העמוד שלנו (עוגה בוגה) | https://www.facebook.com/permalink.php?story_fbid=pfbid02SrN4N7Ert8MLxW9Q1vQUJer3dzMUJRsHH4fgSzTSReDwMmFhNg1pmESCYmuWNVx9l&id=61585005411647 | https://ugabuga.co.il/learn/english-grammar/worksheets?utm_source=facebook&utm_medium=page&utm_campaign=english-tenses | חדש באתר: דפי עבודה באנגלית בזמנים, עם צילום מסך של הדף. הפוסט הקודם בעמוד (ריל חידון, 23.12): לייק אחד, 0 תגובות. לעמוד 17 עוקבים |
