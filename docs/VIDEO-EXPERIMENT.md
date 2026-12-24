@@ -52,6 +52,8 @@ Pick the most exact page for the video, and check that it answers 200 on the liv
 6. **Scene and cover** (owner's screenshot of TikTok, 24.12.2026): pixel scenes got 326, 330, 383 and 426 views; the plain "בוגה לייב רמה מאתגרת" cards #15 to #19 got 68 to 93.
    So no more cards on a plain background. The best one had the challenge in big letters on its cover; three others had an empty dark cover. The challenge
    text is on screen from the first frame, and the cover is that frame, never an empty background.
+   An extra video in this style (puzzle no. 2, the caveman) went out on 24.12 at 23:00. Its source is the starting point for the letter-sequence days:
+   `scripts/clock-puzzle/`, with another place, music and colours each time.
 7. On Facebook the link gets `?utm_source=facebook&utm_medium=video&utm_campaign=<format>`. Write a different caption for each network.
 
 ## The check on 7.1.2027
