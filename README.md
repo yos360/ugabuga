@@ -1,5 +1,8 @@
 # עוגה בוגה — daily reel runbook
 
+> **24.12.2026 to 6.1.2027: read `EXPERIMENT.md` first (owner, 24.12.2026).** Every daily video is another format from its table; it beats the older rules here about what the video shows.
+
+
 This branch (`reels-daily`) holds everything needed to make the daily עוגה בוגה promo reel and post it to
 YouTube, Instagram, Facebook and TikTok. It is an orphan branch: it never touches the site (`main`).
 
