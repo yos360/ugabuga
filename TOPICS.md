@@ -33,6 +33,7 @@ Note 2026-12-20 (local 08:00 run): the supplier-recruitment reel was skipped aga
 
 | 2026-12-24 | "יש לי ארבעה עמודים וגג, אבל אף אחד לא גר בי — מה אני?" — חוברת לשולחן הילדים בחתונה (hook = real riddle of he.js, answer never shown, 4 empty answer boxes; 1 form: two names, date, kids + cover, 2 word search with the couple's names (real search() output), 3 maze "אבדו הטבעות!" (real maze(13,15)), 4 wedding detectives hunt list, 5 10 pages + print button "2 חוברות · 21 דפים") | /wedding/kids-booklet | ✗ YouTube | ✗ Instagram | ✗ Facebook | ✗ TikTok | upload at 08:00 from the owner's Chrome |
 Note 2026-12-24: cloud run, no browser — upload at 08:00 from the owner's Chrome. Files in uploads/2026-12-24/ (reel-upload.mp4, cover.jpg = second 3.9, captions.md); source in examples/kids-booklet/. Facts from src/kidstable/he.js, engine.js, KidsBooklet.jsx (main 45b2df6). Audio -14.0 LUFS; sync all ✓.
+Note 2026-12-24 (local 08:00 run): the supplier-recruitment reel was skipped again (no founding prices on the live site, see SUPPLIER-TOPICS.md). The kids-booklet reel above was NOT uploaded.
 
 ## Ideas not done yet (pick one, or find a newer section in `git log` of main)
 
