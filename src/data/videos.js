@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: '3oXlCwoq7Yg', kind: 'tutorial', title: 'לוח הסעות לבית הספר ולחוגים: תורנות הורים', paths: ['/tools/hasaot'], category: 'tools', date: '2026-12-24',
+    desc: 'מדריך קצר ללוח ההסעות להורים: בוחרים יעד, ימים ושעות, מוסיפים משפחות, והלוח מחלק את התורות בצורה הוגנת. שולחים קישור אחד לכולם, וכשמישהו לא יכול להסיע, משפחה אחרת לוקחת את ההסעה בלחיצה. חינם ובלי הרשמה.' },
   { id: 'Wfbf0wmwV5U', kind: 'tutorial', title: 'חשבון בכסף: דפי עבודה בקניות ועודף לכיתות א׳–ג׳', paths: ['/printables/money-worksheets'], category: 'learning', date: '2026-12-23',
     desc: 'מדריך קצר לדפי העבודה בכסף לכיתות א׳–ג׳: בוחרים כיתה, מחברים מחירים של רשימת קניות, מחשבים עודף בספירה קדימה, מקבלים תרגילים חדשים עם דף תשובות, ומדפיסים כסף משחק לגזירה לחנות. חינם ובלי הרשמה.' },
   { id: 'uDcDYwNba78', kind: 'tutorial', title: 'ללמוד ערבית לילדים: אותיות, ברכות וחידונים', paths: ['/learn/arabic'], category: 'learning', date: '2026-12-22',
@@ -216,6 +218,7 @@ export const VIDEOS = [
 
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
+  '/tools/hasaot': 'לוח הסעות',
   '/printables/money-worksheets': 'חשבון בכסף',
   '/learn/arabic': 'ערבית',
   '/booklets/winter-grade-2': 'חוברת חורף לכיתה ב׳',
