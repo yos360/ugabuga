@@ -11,8 +11,8 @@ const STORE = 'buga-puzzles', DAYS = 'buga-puzzle-days'
 const read = k => { try { return JSON.parse(localStorage.getItem(k) || '{}') || {} } catch { return {} } }
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { /* private mode */ } }
 
-export default function PuzzleCard({ comments = [], likes = {}, heading: H = 'h2' }) {
-  const [p] = useState(() => todaysPuzzle()), [mine, setMine] = useState(null), [counts, setCounts] = useState(null), [open, setOpen] = useState(false)
+export default function PuzzleCard({ comments = [], likes = {}, heading: H = 'h2', puzzle = null }) {
+  const [today] = useState(() => todaysPuzzle()), p = puzzle || today, [mine, setMine] = useState(null), [counts, setCounts] = useState(null), [open, setOpen] = useState(false)
   const local = typeof location !== 'undefined' && isLocalHost(location.hostname)
   useEffect(() => { const had = read(STORE)[p.id]; if (had != null) setMine(had) }, [p])
   useEffect(() => {
@@ -29,9 +29,9 @@ export default function PuzzleCard({ comments = [], likes = {}, heading: H = 'h2
     try { window.gtag?.('event', 'board_puzzle', { right: i === p.ok ? 1 : 0 }) } catch { /* ignore */ }
   }
   const total = counts ? counts.reduce((a, b) => a + b, 0) : 0, run = mine === null ? 0 : streak(read(DAYS))
-  const text = `🧠 ${p.text}\n${p.opts.map((o, i) => `${i + 1}\uFE0F\u20E3 ${o}`).join('   ')}\nמה התשובה שלכם?\nhttps://ugabuga.co.il/board`
+  const text = `🧠 ${p.text}\n${p.opts.map((o, i) => `${i + 1}\uFE0F\u20E3 ${o}`).join('   ')}\nמה התשובה שלכם?\nhttps://ugabuga.co.il/board?z=${p.no}`
   return <article id="puzzle" className="flex h-full flex-col rounded-3xl border-2 border-violet-700 bg-white p-5 text-slate-900">
-    <p className="text-sm font-bold text-violet-800">🧠 חידת היום{/, \?$/.test(p.text) ? ': מה בא אחר כך?' : ''}</p>
+    <p className="text-sm font-bold text-violet-800">🧠 {p === today ? 'חידת היום, ' : 'חידה '}מספר {p.no}{/, \?$/.test(p.text) ? ': מה בא אחר כך?' : ''}</p>
     <H className="mt-2 text-2xl font-black leading-snug">{p.text}</H>
     <div role="group" aria-label="בחרו תשובה" className={`mt-3 grid gap-2 ${mine === null ? 'grid-cols-2' : ''}`}>{p.opts.map((o, i) => mine === null
       ? <button key={i} type="button" onClick={() => vote(i)} className="min-h-14 rounded-xl border-2 border-slate-300 bg-slate-50 px-3 text-lg font-bold hover:border-violet-500 hover:bg-violet-50">{o}</button>

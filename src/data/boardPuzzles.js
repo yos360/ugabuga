@@ -32,6 +32,8 @@ const P = [
   ['1, 4, 9, 16, 25, ?', ['30', '34', '35', '36'], 3, 'אחת כפול אחת, שתיים כפול שתיים, וכך עד שש כפול שש.'],
   ['במרוץ עקפתם את הרץ שבמקום השלישי. באיזה מקום אתם עכשיו?', ['ראשון', 'שני', 'שלישי', 'רביעי'], 2, 'תפסתם את המקום של מי שעקפתם.'],
 ]
-export const PUZZLES = P.map(([text, opts, ok, why], i) => ({ id: 'board-z' + (i + 1), text, opts, ok, why, key: 'n:/board/z' + (i + 1) }))
+export const PUZZLES = P.map(([text, opts, ok, why], i) => ({ id: 'board-z' + (i + 1), text, opts, ok, why, key: 'n:/board/z' + (i + 1), no: i + 1 }))
 const START = israelDayNumber(Date.parse('2026-12-24T12:00:00Z'))
 export const todaysPuzzle = (now = Date.now()) => PUZZLES[(((israelDayNumber(now) - START) % PUZZLES.length) + PUZZLES.length) % PUZZLES.length]
+/** חידה לפי מספר, למי שראה אותה בסרטון (docs/VIDEO-EXPERIMENT.md): רק חידה שכבר הופיעה בלוח. */
+export const puzzleNo = (n, today = todaysPuzzle().no, allOut = israelDayNumber(Date.now()) - START >= PUZZLES.length) => (Number.isInteger(+n) && +n >= 1 && (allOut || +n <= today) ? PUZZLES[+n - 1] || null : null)

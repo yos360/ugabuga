@@ -3,10 +3,9 @@ import { Link, useSearchParams } from 'react-router-dom'
 import SEO from '../components/ui/SEO'
 import Breadcrumbs from '../components/ui/Breadcrumbs'
 import GiftBox from '../components/board/GiftBox'
-import PuzzleCard from '../components/board/PuzzleCard'
+import PuzzleBox from '../components/board/PuzzleBox'
 import { BoardForm, TeamPost, VisitorPost } from '../components/board/BoardBits'
 import { KINDS, teamPosts } from '../data/boardPosts'
-import { todaysPuzzle } from '../data/boardPuzzles'
 import { boardDb } from '../utils/boardDb'
 
 // /board — the site's own board (owner, 24.12.2026): what is new every day, and ideas, requests, thank-yous and pictures from
@@ -30,7 +29,7 @@ export default function Board() {
     <h1 className="text-4xl font-black">📌 הלוח של עוגה בוגה</h1>
     <p className="mt-2 max-w-2xl text-lg leading-relaxed">כל יום חידה חדשה, וכל מה שהוספנו לאתר. הגיבו, בקשו דף או משחק, או שתפו משהו שהכנתם.</p>
     <GiftBox />
-    <div className="mt-6"><PuzzleCard likes={d.likes} comments={kids(todaysPuzzle().key)} /></div>
+    <PuzzleBox likes={d.likes} kids={kids} />
     <section aria-labelledby="bm-h" className="mt-6 rounded-3xl bg-amber-200 p-5 text-slate-900 sm:p-7">
       <h2 id="bm-h" className="text-2xl font-black">🏆 היצירה של החודש</h2>
       <p className="mt-1 max-w-3xl text-lg leading-relaxed">הכנתם חוברת, ציור, יום הולדת או שיעור? שלחו תמונה. בכל חודש אנחנו בוחרים יצירה אחת, ומי שהכין אותה מקבל את <b>חמשת הקורסים המלאים</b>: וורד, מצגות, קנבה, אקסל ופייתון, יותר מ-50 שיעורים. הסיבוב הראשון פתוח עד 31 בינואר.</p>

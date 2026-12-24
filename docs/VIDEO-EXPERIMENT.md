@@ -25,14 +25,14 @@ unless this file says otherwise. Tutorials and unseen videos on YouTube are not 
 | 2026-12-24 | riddle | חידה על שולחן הילדים בחתונה (מוכן: uploads/2026-12-24) | /wedding/kids-booklet |
 | 2026-12-25 | family-duel | שלוש שאלות מהירות להורים נגד ילדים, לשולחן שישי. התשובה לשאלה השלישית באתר | /time-tunnel |
 | 2026-12-27 | teacher-pain | כאב אמיתי ומצחיק של מורה בשנייה הראשונה, והדף פותר אותו במהלך אחד | /classroom/by-grade |
-| 2026-12-28 | letter-sequence | סדרת אותיות חדשה עם ארבע תשובות א, ב, ג, ד ושעון של 5 שניות (מה שהביא הכי הרבה תגובות) | /riddles (הדף של החידה עצמה) |
+| 2026-12-28 | letter-sequence | חידה מספר 4 מ-src/data/boardPuzzles.js, מילה במילה: סדרת אותיות חדשה עם ארבע תשובות א, ב, ג, ד ושעון של 5 שניות (מה שהביא הכי הרבה תגובות) | /board?z=4 |
 | 2026-12-29 | bagrut-trick | טיפ אחד שעובד לבגרות, לתלמידי תיכון, קצבי ובלי דמויות לילדים | /bagrut |
 | 2026-12-30 | find-the-mistake | משפט אחד עם טעות שגם מבוגרים עושים. חמש שניות. הפתרון באתר | /learn/dictation |
 | 2026-12-31 | who-is-hiding | ציור שנחשף פס אחרי פס, עוצרים לפני הפנים: א, ב, ג או ד? | /printables/coloring |
-| 2027-01-01 | letter-sequence | סדרת אותיות או מילים אחרת, במראה אחר לגמרי, ארבע תשובות א, ב, ג, ד | /riddles (הדף של החידה עצמה) |
+| 2027-01-01 | letter-sequence | חידה מספר 7 מ-src/data/boardPuzzles.js, מילה במילה: סדרת אותיות או מילים אחרת, במראה אחר לגמרי, ארבע תשובות א, ב, ג, ד | /board?z=7 |
 | 2027-01-03 | true-story | הסיפור האמיתי מחדשות לילדים של היום, בתור שאלה | /news |
 | 2027-01-04 | story-cliffhanger | סיפור מונפש קצר ומקורי שנעצר ברגע הכי מותח | /learn/reading |
-| 2027-01-05 | letter-sequence | סדרה שלישית, קשה יותר, ארבע תשובות א, ב, ג, ד | /riddles (הדף של החידה עצמה) |
+| 2027-01-05 | letter-sequence | חידה מספר 10 מ-src/data/boardPuzzles.js, מילה במילה: סדרה שלישית, קשה יותר, ארבע תשובות א, ב, ג, ד | /board?z=10 |
 | 2027-01-06 | silent-comedy | בדיחה של 15 שניות בלי מילים עם דמות שלנו בכיתה, עם טוויסט | /live |
 
 Pick the most exact page for the video, and check that it answers 200 on the live site.
@@ -48,7 +48,11 @@ Pick the most exact page for the video, and check that it answers 200 on the liv
    show one question with four big answers marked א, ב, ג, ד, a five-second clock, and the line "כתבו את האות בתגובות". TikTok numbers of
    58 videos, 24.12.2026: 14 riddles brought 15 comments, 44 other videos brought 6. Comments ask for a letter only, never for a name, age
    or school. Check the puzzle twice: exactly one of the four answers may be right.
-6. On Facebook the link gets `?utm_source=facebook&utm_medium=video&utm_campaign=<format>`. Write a different caption for each network.
+   The answer page is the board: end with "התשובה: ugabuga.co.il/board, חידה מספר N", and check that https://ugabuga.co.il/board?z=N shows the same puzzle.
+6. **Scene and cover** (owner's screenshot of TikTok, 24.12.2026): pixel scenes got 326, 330, 383 and 426 views; the plain "בוגה לייב רמה מאתגרת" cards #15 to #19 got 68 to 93.
+   So no more cards on a plain background. The best one had the challenge in big letters on its cover; three others had an empty dark cover. The challenge
+   text is on screen from the first frame, and the cover is that frame, never an empty background.
+7. On Facebook the link gets `?utm_source=facebook&utm_medium=video&utm_campaign=<format>`. Write a different caption for each network.
 
 ## The check on 7.1.2027
 Views, likes, comments and shares of each video after at least 24 hours, and visitors of its page on its day and the next compared
