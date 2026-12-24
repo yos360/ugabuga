@@ -1,5 +1,5 @@
 import { Camera, Clapperboard, Frame, Play, Sparkles } from 'lucide-react'
-import { ContactButtons, Logo, SocialLinks } from './SupplierBits'
+import { ContactButtons, Logo, OWNER_SLUG, SocialLinks } from './SupplierBits'
 
 const ICON = { frame: Frame, spark: Sparkles, play: Play }
 const style = {
@@ -16,7 +16,7 @@ export default function PremiumShowcase({ s, example }) {
     <header className={`relative isolate grid overflow-hidden rounded-[28px] px-5 py-8 text-white sm:grid-cols-[3fr_2fr] sm:items-center sm:px-10 sm:py-12 ${t.hero}`}>
       <div className={`pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br ${t.glow}`} />
       <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-3"><Logo s={s} size="h-16 w-16" className="bg-white" /><span className="rounded-full border border-white/35 px-3 py-1 text-sm font-bold">בוגה פרימיום</span></div>
+        <div className="flex flex-wrap items-center gap-3"><Logo s={s} size="h-16 w-16" className="bg-white" /><span className="rounded-full border border-white/35 px-3 py-1 text-sm font-bold">בוגה פרימיום</span>{s.slug === OWNER_SLUG && <span className="rounded-full border border-white/35 px-3 py-1 text-sm font-bold">העסק של בעל האתר</span>}</div>
         <p className="mt-4 text-sm font-bold text-white/85">{example.eyebrow}</p>
         <h1 className="mt-1 text-4xl font-black leading-tight sm:text-6xl">{s.name}</h1>
         <p className="mt-3 max-w-lg text-lg leading-relaxed text-white/95 sm:text-xl">{example.tagline}</p>

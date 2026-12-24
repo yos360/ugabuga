@@ -49,6 +49,8 @@ export function ContactButtons({ s, live = true, big = false, className = '' }) 
 
 // The directory card — same look as the game cards (wobbly, tilted, badges, dashed footer).
 const ROTATIONS = ['-rotate-1', 'rotate-1', 'rotate-0', 'rotate-2', '-rotate-2']
+// The site owner's own business says so on its card and page (24.12.2026).
+export const OWNER_SLUG = 's-7ee7cbae'
 export function SupplierCard({ s, live = true, index = 0 }) {
   const wa = waLink(s.whatsapp), tel = telLink(s.phone)
   const open = (e, url, kind) => { e.preventDefault(); e.stopPropagation(); if (live) suppliersDb.track(s.id, kind); window.open(url, kind === 'phone' ? '_self' : '_blank', 'noopener') }
@@ -64,6 +66,7 @@ export function SupplierCard({ s, live = true, index = 0 }) {
         <h3 className="truncate text-2xl leading-tight">{s.name}</h3>
         {s.plan === 'page' && <span className="text-xs font-bold text-violet-700">⭐ בוגה פרימיום</span>}
         {s.founder && <span className="block text-xs font-bold text-amber-700">🏅 ספק מייסד</span>}
+        {s.slug === OWNER_SLUG && <span className="block text-xs font-bold text-slate-600">העסק של בעל האתר</span>}
       </div>
     </div>
     {(s.tagline || s.about) && <p className="mt-2 line-clamp-2 text-base text-[var(--foreground)]/85">{s.tagline || s.about}</p>}

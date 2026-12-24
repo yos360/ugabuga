@@ -46,6 +46,7 @@ const NewsToday = lazy(() => import('../kidsNews/NewsToday'))
 const ShapesDaily = lazy(() => import('../shapes/ShapesDaily'))
 const DailyRiddleBox = lazy(() => import('../components/home/DailyRiddleBox'))
 const DailyPoll = lazy(() => import('../components/home/DailyPoll'))
+const BoardHome = lazy(() => import('../components/home/BoardHome'))
 const HomeExperts = lazy(() => import('../components/home/HomeExperts'))
 
 // Mounts children once the section scrolls near the viewport (immediately
@@ -297,6 +298,8 @@ export default function Home() {
     {BIRTHDAY_HOME_TRIAL ? <BirthdayHomeTrial /> : <RainBanner />}
     <CollageSpotlight />
     <BugaCarRun />
+    <NearViewport minHeight={0}><BoardHome /></NearViewport>
+    <NearViewport minHeight={0}><DailyPoll /></NearViewport>
     <section className="hp-sec hp-news">
       <div><h2 className="hp-h3">✨ חדש באתר</h2><ul>{news.map(x => <li key={x.to + x.title}><Link to={x.to}><span aria-hidden="true">{x.emoji}</span> {x.title}</Link></li>)}</ul><Link className="hp-more" to="/new">לכל החדש באתר ←</Link></div>
       <div><h2 className="hp-h3">📰 מהבלוג</h2><ul>{posts.map(p => <li key={p.slug}><Link to={`/blog/${p.slug}`}><span aria-hidden="true">{p.emoji}</span> {p.title}</Link></li>)}</ul><Link className="hp-more" to="/blog">לכל הפוסטים ←</Link></div>
@@ -311,7 +314,6 @@ export default function Home() {
       <span className="travel-cta">להכין לוח ←</span>
     </Link>
     <NearViewport minHeight={0}><DailyRiddleBox /></NearViewport>
-    <NearViewport minHeight={0}><DailyPoll /></NearViewport>
     <NearViewport minHeight={0}><HomeExperts /></NearViewport>
     <HomeKindCards kind={kind} />
     {new Date() >= SEASON_ENDS && <Suspense fallback={null}><SeasonColoring /></Suspense>}

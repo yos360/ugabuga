@@ -72,6 +72,7 @@ export default function Footer() {
           <p className="mt-2">🎪 נותנים שירות לימי הולדת? <Link to="/suppliers/me" className="underline decoration-dashed">הצטרפו למאגר הספקים בחינם</Link></p>
           <p className="mt-2">🎁 {FREE_PCT}% מהאתר בחינם, בלי הרשמה ובלי מנוי. <Link to="/pro" className="underline decoration-dashed">⭐ מה יש בעוגה בוגה פרו</Link></p>
           <p className="mt-2">📣 רוצים להגיע להורים ולגננות? <Link to="/advertise" className="underline decoration-dashed">פרסום בעוגה בוגה</Link></p>
+          <p className="mt-2">📌 <Link to="/board" className="underline decoration-dashed">הלוח: מה חדש, בקשות ותודות</Link></p>
           <p className="mt-2"><Link to="/about" className="underline decoration-dashed">אודות</Link> · <Link to="/contact" className="underline decoration-dashed">צור קשר</Link> · <Link to="/editorial-policy" className="underline decoration-dashed">מדיניות עריכה</Link></p>
           <p className="mt-4 text-[var(--muted-foreground)]">עוגה בוגה 🎂 {SITE_SLOGAN} · כל הזכויות שמורות.</p>
         </div>

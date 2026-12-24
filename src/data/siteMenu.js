@@ -767,6 +767,7 @@ export const FOOTER_COLUMNS = [
   {
     domain: null, title: 'אודות',
     links: [
+      ['/board', '📌 הלוח: מה חדש, הצעות ויצירות'],
       ['/new', '✨ חדש באתר'],
       ['/videos', '🎬 סרטונים — איך משתמשים'],
       ['/embed', '🧩 כלים להטמעה באתר'],
