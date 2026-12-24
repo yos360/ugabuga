@@ -26,6 +26,7 @@ const LongFlight = lazy(() => import('./travel/TravelGuides').then(m => ({ defau
 const LongCarRide = lazy(() => import('./travel/TravelGuides').then(m => ({ default: m.LongCarRide })))
 const CarryOnKids = lazy(() => import('./travel/TravelGuides').then(m => ({ default: m.CarryOnKids })))
 const FlyingBaby = lazy(() => import('./travel/TravelGuides').then(m => ({ default: m.FlyingBaby })))
+const CampingKids = lazy(() => import('./travel/TravelGuides').then(m => ({ default: m.CampingKids })))
 const CarSickness = lazy(() => import('./travel/TravelGuides').then(m => ({ default: m.CarSickness })))
 const EnglishTravelHub = lazy(() => import('./en/travel/EnglishTravelPage'))
 const EnglishTravelKit = lazy(() => import('./en/travel/EnglishTravelPrintables').then(m => ({ default: m.EnglishTravelKit })))
@@ -279,6 +280,7 @@ const PurimGreetings = lazy(() => import('./pages/holidays/PurimGreetings'))
 const TuBishvatKindergartenStories = lazy(() => import('./pages/holidays/TuBishvatKindergartenStories'))
 const HanukkahCircleTime = lazy(() => import('./pages/holidays/HanukkahCircleTime'))
 const WinterCircleTime = lazy(() => import('./pages/gan/WinterCircleTime'))
+const TransitionGames = lazy(() => import('./pages/gan/StopCalmThink').then(m => ({ default: m.TransitionGames })))
 const GanDay = lazy(() => import('./pages/gan/StopCalmThink').then(m => ({ default: m.GanDay })))
 const WinterSongsToddlers = lazy(() => import('./pages/gan/WinterSongsToddlers'))
 const WinterCrafts = lazy(() => import('./pages/gan/WinterCrafts'))
@@ -759,6 +761,7 @@ export default function App() {
               <Route path="/travel/guides/long-car-ride" element={<LongCarRide />} />
               <Route path="/travel/guides/carry-on-for-kids" element={<CarryOnKids />} />
               <Route path="/travel/guides/flying-with-baby" element={<FlyingBaby />} />
+              <Route path="/travel/camping-with-kids" element={<CampingKids />} />
               <Route path="/travel/guides/car-sickness" element={<CarSickness />} />
               <Route path="/travel" element={<TravelHub />} />
               <Route path="/travel/offline" element={<TravelOffline />} />
@@ -817,6 +820,7 @@ export default function App() {
               <Route path="/gan/crafts" element={<GanCrafts />} />
               <Route path="/gan/winter-circle-time" element={<WinterCircleTime />} />
               <Route path="/gan/stop-calm-think" element={<StopCalmThink />} />
+              <Route path="/gan/transition-games" element={<TransitionGames />} />
               <Route path="/gan/teacher-day-activities" element={<GanDay />} />
               <Route path="/gan/winter-songs-toddlers" element={<WinterSongsToddlers />} />
               <Route path="/gan/winter-crafts" element={<WinterCrafts />} />

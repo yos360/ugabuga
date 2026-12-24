@@ -1,6 +1,7 @@
 import '../../learn/learn.css'
-// Teacher's Day page shares this chunk to keep the main entry under its size budget.
+// These two pages share this chunk to keep the main entry under its size budget.
 export { default as GanDay } from './GanDay'
+export { default as TransitionGames } from './TransitionGames'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
