@@ -20,5 +20,5 @@ export default {
     { q: 'יש תשובות?', a: 'כן. בעמוד 15 יש דף תשובות לכל הדפים, ולשאלות ההבנה מופיעה תשובה אפשרית.' },
     { q: 'איך מורידים כ־PDF?', a: 'לוחצים על "לחוברת המלאה", ובחלון שנפתח בוחרים "שמירה כ־PDF" או מדפיסים ישר.' },
   ],
-  related: [{ label: 'חוברת הכנה לכיתה ב׳', href: '/booklets/grade-2-prep' }, { label: 'חוברת שטף קריאה', href: '/booklets/reading-fluency' }, { label: 'חוברת כתיב', href: '/booklets/spelling' }],
+  related: [{ label: 'חוברת לשון לכיתה ב׳ לפי נושאים', href: '/booklets/lashon-grade-2' }, { label: 'חוברת הכנה לכיתה ב׳', href: '/booklets/grade-2-prep' }, { label: 'חוברת שטף קריאה', href: '/booklets/reading-fluency' }, { label: 'חוברת כתיב', href: '/booklets/spelling' }],
 }

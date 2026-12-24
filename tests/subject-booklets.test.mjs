@@ -9,7 +9,7 @@ const read = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
 // BOOKLETS=slug,slug limits the run to some booklets while writing them.
 const only = process.env.BOOKLETS ? process.env.BOOKLETS.split(',') : null
 const slugs = readdirSync(new URL('../src/booklets/content/', import.meta.url)).filter(f => f.endsWith('.js')).map(f => f.slice(0, -3)).filter(s => !only || only.includes(s))
-const TYPES = new Set(['read', 'choice', 'truefalse', 'match', 'fill', 'order', 'problems', 'words', 'search', 'open', 'exam'])
+const TYPES = new Set(['read', 'choice', 'truefalse', 'match', 'fill', 'order', 'problems', 'words', 'search', 'open', 'exam', 'explain'])
 const words = t => t.trim().split(/\s+/).length
 const load = async (dir, slug) => (await import(`../src/booklets/${dir}/${slug}.js`)).default
 
@@ -50,12 +50,12 @@ test('subject booklet content fits the layout and its answers are right', async 
     assert.equal(c.title, b.title, `${slug}: cover title = meta title`)
     assert.equal(b.pages.length, c.sections.length + 3, `${slug}: pages = cover + sections + key + certificate`)
     // Practice bagrut exams (bagrut-*) are shorter: a few question pages.
-    assert.ok(b.pages.length >= (slug.startsWith('bagrut-') ? 6 : 12) && b.pages.length <= 18, `${slug}: ${b.pages.length} pages`)
+    assert.ok(b.pages.length >= (slug.startsWith('bagrut-') ? 6 : 12) && b.pages.length <= 21, `${slug}: ${b.pages.length} pages`)
     assert.match(b.pages.at(-2), /תשובות/, `${slug}: answer key page`)
     assert.match(b.pages.at(-1), /תעודת סיום/, `${slug}: certificate page`)
     c.sections.forEach((s, i) => {
       assert.ok(TYPES.has(s.type), `${at(i)}: type ${s.type}`)
-      const items = s.items || s.pairs || s.questions || s.prompts || s.words
+      const items = s.items || s.pairs || s.questions || s.prompts || s.words || s.rows
       assert.ok(Array.isArray(items) && items.length >= (s.type === 'exam' ? 1 : 3), `${at(i)}: at least 3 items`)
       if (s.type === 'exam') {
         assert.ok(s.questions.length <= 2, `${at(i)}: up to 2 exam questions per page`)
@@ -91,6 +91,10 @@ test('subject booklet content fits the layout and its answers are right', async 
         assert.ok(s.items.length <= 10, `${at(i)}: up to 10 sentences`)
         s.items.forEach(([t, w]) => assert.equal(t.split('___').length, 2, `${at(i)}: one ___ in — ${t} (${w})`))
         assert.equal(new Set(s.items.map(x => x[1])).size, s.items.length, `${at(i)}: the word bank repeats a word`)
+      }
+      if (s.type === 'explain') {
+        assert.ok(s.rules.length >= 2 && s.rules.length <= 3 && s.tip, `${at(i)}: 2–3 rules and a tip`)
+        assert.ok(s.rows.length <= 6 && s.rows.every(r => r.length === s.head.length), `${at(i)}: up to 6 full table rows`)
       }
       if (s.type === 'order') assert.ok(s.items.length <= 10, `${at(i)}: up to 10 events`)
       if (s.type === 'words') assert.ok(s.items.length <= 7, `${at(i)}: up to 7 word problems`)

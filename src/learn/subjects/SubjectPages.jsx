@@ -268,6 +268,7 @@ function GradePage({ subjectKey, grade }) {
       <Tile to={`/learn/${s.key}/concepts`} icon="🧠" title="מילון מושגים" sub={`המושגים החשובים ${inSubject(s)}`} color="#bbf7d0" />
     </div>
     {printing && <PrintPreview title={`חוברת ${name}`} onClose={() => setPrinting(false)}><Booklet s={s} grade={grade} list={list} /></PrintPreview>}
+    {subjectKey === 'lashon' && grade === 2 && <p className="ln-box mt-6 text-center text-lg">🌱 <Link to="/booklets/lashon-grade-2" className="font-bold underline">חוברת לשון לכיתה ב׳ לפי נושאים</Link>: הסבר ושני דפי תרגול לכל נושא, עם תשובות.</p>}
     <h2 id="lessons" className="mt-10 mb-3 scroll-mt-24 text-2xl font-black">השיעורים לכיתה {L}</h2>
     <ul className="sj-grid">{list.map(t => <li key={t.slug}><Link to={`/learn/${s.key}/${t.slug}`} className="sj-card card-lift">
       <span className="sj-ico" aria-hidden="true">{t.emoji}</span><span><b>{t.title}</b><small>{t.intro.length > 90 ? `${t.intro.slice(0, t.intro.lastIndexOf(' ', 88))}…` : t.intro}</small></span>

@@ -1,6 +1,7 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-24', emoji: '🌱', title: 'חוברת לשון לכיתה ב׳', blurb: 'מילון, שורשים, זכר ונקבה, יחיד ורבים, נרדפות והפכים וסימני פיסוק: הסבר קצר ושני דפי תרגול לכל נושא, עם דף תשובות.', to: '/booklets/lashon-grade-2', kind: 'print' },
   { date: '2026-12-24', emoji: '🚂', title: 'משחקי מעבר לגן', blurb: '16 משחקים של דקה עד שלוש דקות לדרך לחצר, לשטיפת ידיים, למפגש ולהמתנה, עם כרטיסי כיס להדפסה.', to: '/gan/transition-games', kind: 'print' },
   { date: '2026-12-24', emoji: '⛺', title: 'קמפינג ראשון עם ילדים', blurb: 'איך בוחרים מקום, רשימת ציוד להדפסה, סדר הערב שלב אחרי שלב ומשחקים לאוהל.', to: '/travel/camping-with-kids', kind: 'family' },
   { date: '2026-12-24', emoji: '🗞️', title: 'חדשות לילדים: סיפור אמיתי אחד ביום', blurb: 'חיות, חלל, מדע וספורט בשתי רמות קריאה, עם שאלות, ניסוי קטן לבית, מסך כיתה ללוח ודף להדפסה.', to: '/news', kind: 'learn' },

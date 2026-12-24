@@ -16,6 +16,7 @@ import { bookletBySlug } from './registry'
 //   problems  { items: [[exercise, answer]], cols?: 1|2 }                       exercises with a blank
 //   words     { items: [[word problem, answer]] }                               exercise + answer lines
 //   search    { words: [Hebrew words] }                                         word search
+//   explain   { rules: [paragraphs], head: [column titles], rows: [[cells]], tip }  a topic's explanation page (nothing to answer)
 //   open      { prompts: [questions] }                                          thinking / drawing boxes
 //   exam      { questions: [{ text, points, parts: [[part, answer]] }] }        bagrut-style questions with parts
 //             (one or two per page; `text` may be an array of paragraphs; the key lists each part's answer)
@@ -34,6 +35,7 @@ const DEFAULT_INSTRUCTION = {
   words: 'קוראים, כותבים תרגיל ופותרים',
   search: 'מוצאים את המילים: הן כתובות מימין לשמאל או מלמעלה למטה',
   open: 'חושבים ועונים — אין כאן תשובה אחת נכונה',
+  explain: 'קוראים יחד, ואחרי הטבלה ממציאים עוד דוגמה',
   exam: 'עונים על כל הסעיפים. כותבים את דרך הפתרון ולא רק את התשובה',
 }
 
@@ -192,6 +194,22 @@ function OpenPage({ n, title, s }) {
   </Sheet>
 }
 
+// A topic's explanation page: short rules, a table of examples, one thing to remember and a line to add an example.
+function ExplainPage({ n, title, s }) {
+  const cell = { border: '0.4mm solid #111', padding: '1mm 3mm', textAlign: 'center' }
+  return <Sheet n={n} title={title} instruction={s.instruction || DEFAULT_INSTRUCTION.explain}>
+    <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', justifyContent: 'space-evenly', gap: '4mm', fontSize: '14pt', lineHeight: 1.6 }}>
+      <ul style={{ margin: 0, paddingInlineStart: '7mm', listStyle: 'disc' }}>{s.rules.map(r => <li key={r} style={{ marginBottom: '2mm' }}>{r}</li>)}</ul>
+      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '15pt' }}>
+        <thead><tr>{s.head.map(h => <th key={h} style={{ ...cell, background: '#eee' }}>{h}</th>)}</tr></thead>
+        <tbody>{s.rows.map(r => <tr key={r[0]}>{r.map((c, i) => <td key={i} style={{ ...cell, fontWeight: i ? 400 : 700 }}>{c}</td>)}</tr>)}</tbody>
+      </table>
+      <div style={{ border: '0.6mm dashed #111', borderRadius: '4mm', padding: '3mm 5mm' }}><b>⭐ כדאי לזכור:</b> {s.tip}</div>
+      <div><b>הדוגמה שלי:</b><Line /></div>
+    </div>
+  </Sheet>
+}
+
 // Bagrut-style page: each question has its points, its stem (paragraphs) and lettered parts with writing space.
 function ExamPage({ n, title, s }) {
   const first = s.questionNumber || 1
@@ -220,6 +238,7 @@ function Section({ n, title, s, seed }) {
     case 'problems': return <ProblemsPage {...p} />
     case 'words': return <WordsPage {...p} />
     case 'open': return <OpenPage {...p} />
+    case 'explain': return <ExplainPage {...p} />
     case 'exam': return <ExamPage {...p} />
     case 'search': return <WordSearchPage n={n} seed={seed + n} he size={s.size || 10} title={title} instruction={s.instruction || DEFAULT_INSTRUCTION.search} words={s.words.map(word => ({ word }))} />
     default: throw new Error(`unknown section type ${s.type}`)

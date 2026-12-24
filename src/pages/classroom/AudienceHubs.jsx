@@ -48,6 +48,7 @@ export const GRADE_CARDS = GRADE_NAMES.map((name, i) => {
     ...(n >= 7 && n <= 9 ? [[`אנגלית לכיתה ${name}`, `/learn/english/grade-${n}`]] : []),
     ...(n >= 5 && n <= 9 ? [[`אנסין באנגלית לכיתה ${name}`, `/unseen/english/grade-${n}`]] : []),
     ...(n >= 7 && n <= 9 ? [[`אנסין בעברית לכיתה ${name}`, `/unseen/hebrew/grade-${n}`]] : []),
+    ...(n === 2 ? [['חוברת לשון לכיתה ב׳', '/booklets/lashon-grade-2']] : []),
     ...(n === 3 ? [['חוברת אנגלית לכיתה ג׳', '/booklets/english-grade-3']] : []),
     ...(n === 5 ? [['דפי עבודה לכיתה ה׳ בכל המקצועות', '/booklets/worksheets-grade-5']] : []),
     ...(JUNIOR[n] || []).map(([k, t]) => [`חוברת ${t} לכיתה ${name}`, `/booklets/${k}-grade-${n}`]),

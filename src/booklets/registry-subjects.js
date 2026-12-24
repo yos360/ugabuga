@@ -11,6 +11,7 @@ import mathGrade9 from './meta/math-grade-9.js'
 import mathHighSchool from './meta/math-high-school.js'
 import hebrewGrade1 from './meta/hebrew-grade-1.js'
 import hebrewGrade2 from './meta/hebrew-grade-2.js'
+import lashonGrade2 from './meta/lashon-grade-2.js'
 import hebrewGrade3 from './meta/hebrew-grade-3.js'
 import hebrewGrade4 from './meta/hebrew-grade-4.js'
 import hebrewGrade5 from './meta/hebrew-grade-5.js'
@@ -157,6 +158,7 @@ export const SUBJECT_BOOKLETS = [
   { ...mathHighSchool, load: subject(() => import('./content/math-high-school.js')) },
   { ...hebrewGrade1, load: subject(() => import('./content/hebrew-grade-1.js')) },
   { ...hebrewGrade2, load: subject(() => import('./content/hebrew-grade-2.js')) },
+  { ...lashonGrade2, load: subject(() => import('./content/lashon-grade-2.js')) },
   { ...hebrewGrade3, load: subject(() => import('./content/hebrew-grade-3.js')) },
   { ...hebrewGrade4, load: subject(() => import('./content/hebrew-grade-4.js')) },
   { ...hebrewGrade5, load: subject(() => import('./content/hebrew-grade-5.js')) },
