@@ -1186,7 +1186,8 @@ export default function App() {
               <Route path="/typing/english" element={<TypingEnglish />} />
               <Route path="/board/rules" element={<BoardRules />} />
               <Route path="/typing/game" element={<TypingGame />} />
-              <Route path="/tools/memory-test" element={<MemoryTest />} />
+              <Route path="/tools/number-memory-test" element={<MemoryTest />} />{/* before the quick tools below: replaces their older numbers-only game */}
+              <Route path="/tools/memory-test" element={<Navigate to="/tools/number-memory-test" replace />} />
               <Route path="/tools/reaction-test" element={<ReactionTest />} />
               <Route path="/tools/cps-test" element={<CpsTest />} />
               <Route path="/excel" element={<ExcelCourse />} />

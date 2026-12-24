@@ -24,6 +24,7 @@
 
 # Canonical legacy tool redirects
 /tools/bingo /tools/bingo-maker 301
+/tools/memory-test /tools/number-memory-test 301
 /games/bingo /tools/bingo-maker 301
 /games/buga-bingo /tools/bingo-maker 301
 /tools/buga-bingo /tools/bingo-maker 301

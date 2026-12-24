@@ -282,7 +282,7 @@ export const MENU_DOMAINS = [
           { to: '/languages', label: 'שפות: ערבית, צרפתית, ספרדית, רוסית, אמהרית', icon: '🌍' },
           { to: '/typing', label: 'הקלדה עיוורת', icon: '⌨️' },
           { to: '/typing/test', label: 'מבחן מהירות הקלדה', icon: '⏱️' },
-          { to: '/tools/memory-test', label: 'מבחן זיכרון', icon: '🧠' },
+          { to: '/tools/number-memory-test', label: 'מבחן זיכרון', icon: '🧠' },
           { to: '/tools/reaction-test', label: 'מבחן זמן תגובה', icon: '⚡' },
           { to: '/tools/cps-test', label: 'מבחן קליקים (CPS)', icon: '🖱️' },
           { to: '/excel', label: 'קורס אקסל', icon: '📗' },

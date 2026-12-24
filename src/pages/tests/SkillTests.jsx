@@ -7,8 +7,8 @@ import { TESTS, setDict } from '../../skill/skill'
 import { words } from '../../skill/words'
 import '../../skill/skill.css'
 
-// /tools/memory-test, /tools/reaction-test, /tools/cps-test (owner, 24.12.2026). The games themselves: src/skill/skill.js, the same file as on Thinkabara.
-const ALL = [['/tools/memory-test', '🧠', 'מבחן זיכרון'], ['/tools/reaction-test', '⚡', 'מבחן זמן תגובה'], ['/tools/cps-test', '🖱️', 'מבחן קליקים (CPS)'], ['/typing/test', '⌨️', 'מבחן הקלדה'], ['/board', '📌', 'חידת היום בלוח']]
+// /tools/number-memory-test, /tools/reaction-test, /tools/cps-test (owner, 24.12.2026). The games themselves: src/skill/skill.js, the same file as on Thinkabara.
+const ALL = [['/tools/number-memory-test', '🧠', 'מבחן זיכרון'], ['/tools/reaction-test', '⚡', 'מבחן זמן תגובה'], ['/tools/cps-test', '🖱️', 'מבחן קליקים (CPS)'], ['/typing/test', '⌨️', 'מבחן הקלדה'], ['/board', '📌', 'חידת היום בלוח']]
 function SkillPage({ test, path, emoji, h1, title, description, lead, children, paragraphs, faq, related }) {
   const box = useRef(null)
   useEffect(() => { const el = box.current; setDict(words('he')); TESTS[test](el); return () => el.replaceChildren() }, [test])
@@ -25,7 +25,7 @@ function SkillPage({ test, path, emoji, h1, title, description, lead, children, 
 }
 const Scale = ({ head, rows }) => <div className="mb-8 overflow-x-auto"><table className="w-full border-collapse text-right"><thead><tr>{head.map(h => <th key={h} className="border-b-2 border-slate-400 p-2">{h}</th>)}</tr></thead><tbody>{rows.map(r => <tr key={r[0]}>{r.map(c => <td key={c} className="border-b border-slate-300 p-2">{c}</td>)}</tr>)}</tbody></table></div>
 
-export const MemoryTest = () => <SkillPage test="memory" path="/tools/memory-test" emoji="🧠" h1="מבחן זיכרון" title="מבחן זיכרון אונליין בחינם: משחק עם אתגר יומי"
+export const MemoryTest = () => <SkillPage test="memory" path="/tools/number-memory-test" emoji="🧠" h1="מבחן זיכרון" title="מבחן זיכרון אונליין בחינם: משחק עם אתגר יומי"
   description="מבחן זיכרון בחינם לילדים ולמבוגרים: זוכרים אילו ריבועים נדלקו, חוזרים על רצף או על מספר ארוך. אתגר חדש בכל יום, שיא אישי וקישור לאתגר חבר."
   lead="בוחרים משחק, מסתכלים וחוזרים מהזיכרון. האתגר של היום זהה לכולם, כך שאפשר להשוות עם חברים ועם המשפחה. זה משחק לאימון ולהנאה, ולא בדיקה רפואית."
   paragraphs={['יש כאן ארבעה משחקים. באתגר של היום כולם מקבלים אותם לוחות. בריבועים זוכרים מקום, ובכל שלב נוסף עוד ריבוע. בסדר חוזרים על רצף בדיוק כמו שהופיע. במספרים מקלידים מספר שמתארך בספרה בכל סיבוב.', 'רוב המבוגרים זוכרים בערך שבע ספרות ברצף. ילדים בני חמש זוכרים בדרך כלל ארבע, ובני עשר שש.', 'איך זוכרים יותר? מחברים ספרות לקבוצות של שלוש, כמו במספר טלפון. בריבועים מחפשים צורה: מדרגות, האות ר או פרצוף. אפשר גם לומר את הרצף בלב, בקצב. וכשעייפים זוכרים פחות, אז כדאי לנסות שוב אחרי מנוחה.', 'בכיתה: מקרינים את האתגר של היום, והכיתה מחליטה יחד על איזה ריבוע ללחוץ. אחר כך מספרים מי ספר, מי ראה צורה ומי אמר בלב. שלוש דקות, ומתאים לפתיחת בוקר.']}

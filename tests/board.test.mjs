@@ -17,3 +17,7 @@ test('board: nothing a visitor sends is public before approval', () => {
   assert.match(sql, /revoke all on public\.board_posts, public\.board_likes from anon, authenticated/)
   for (const k of Object.keys(KINDS)) assert.ok(sql.includes(`'${k}'`))
 })
+test('new pages are in the sitemap list, so they are pre-rendered for Google', () => {
+  const s = readFileSync(new URL('../public/sitemap-static.xml', import.meta.url), 'utf8')
+  for (const p of ['/board', '/board/rules', '/tools/reaction-test', '/tools/cps-test', '/tools/number-memory-test', '/typing/test']) assert.ok(s.includes(`<loc>https://ugabuga.co.il${p}</loc>`), p)
+})
