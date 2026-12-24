@@ -58,3 +58,6 @@
 | פשוט יצירה | no-links — פרסום אסור, פוסטים פרסומיים נמחקים |
 | תשאלי אמא - אמהות מתייעצות | no-links — תשובות מקצועיות רק של המנהלות, שיתופי פעולה בתיאום איתן |
 | 2026-12-24 14:10 | העמוד שלנו (עוגה בוגה) | https://www.facebook.com/permalink.php?story_fbid=pfbid02SrN4N7Ert8MLxW9Q1vQUJer3dzMUJRsHH4fgSzTSReDwMmFhNg1pmESCYmuWNVx9l&id=61585005411647 | https://ugabuga.co.il/learn/english-grammar/worksheets?utm_source=facebook&utm_medium=page&utm_campaign=english-tenses | חדש באתר: דפי עבודה באנגלית בזמנים, עם צילום מסך של הדף. הפוסט הקודם בעמוד (ריל חידון, 23.12): לייק אחד, 0 תגובות. לעמוד 17 עוקבים |
+| 2026-12-24 16:50 | העמוד שלנו (עוגה בוגה) | ריל (profile.php?id=61585005411647&sk=reels_tab) | https://ugabuga.co.il/wedding/kids-booklet?utm_source=facebook&utm_medium=video&utm_campaign=riddle | ריל הניסוי של היום: חידה משולחן הילדים בחתונה |
+| 2026-12-24 16:35 | סבתא, סבא בעידן החדש (קבוצה) | לא נראה אחרי הפרסום | https://ugabuga.co.il/iq-test/motion | הצטרפנו היום, אין כללים; הפוסט לא מופיע בפיד ולא בממתינים |
+| 2026-12-24 16:45 | יצירות קלות עם ילדים (קבוצה) | https://www.facebook.com/groups/881765782250225/posts/2663740460719406/ | https://ugabuga.co.il/iq-test | הצטרפנו היום, אין כללים, מתפרסם מיד |
