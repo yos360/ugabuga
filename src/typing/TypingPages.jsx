@@ -4,10 +4,12 @@ import { Link } from 'react-router-dom'
 import SEO from '../components/ui/SEO'
 import SeoBody, { faqSchema } from '../components/ui/SeoBody'
 import Breadcrumbs from '../components/ui/Breadcrumbs'
-import { shareLink } from '../utils/share'
 import { LAYOUTS, LESSONS_HE, LESSONS_EN, STAGES_HE, STAGES_EN, HE_WORDS, EN_WORDS, PASSAGES_HE } from './typingData'
-import { lessonText, starsFor, speedLabel, shuffled, allowedChars, wpm, accuracy } from './typingEngine'
+import { lessonText, starsFor, shuffled, allowedChars, wpm, accuracy } from './typingEngine'
 import { useKeyCapture, useTyper, useCoarsePointer, CaptureInput, TypingText, Stats, Keyboard, Hands, FingerLegend, PhoneNotice, Stars, storeGet, storeSet } from './TypingUi'
+import { beatBanner, dayKey, dayNumber, result, seedBest, seeded, setDict, t as T } from '../skill/skill'
+import { words } from '../skill/words'
+import '../skill/skill.css'
 import './typing.css'
 
 const HUB = { label: 'הקלדה עיוורת', href: '/typing' }
@@ -119,7 +121,7 @@ function Trainer({ track }) {
 function Spokes({ current }) {
   const items = [
     ['/typing', '⌨️', 'קורס הקלדה עיוורת', '25 שיעורים בעברית, משורת הבית ועד מספרים'],
-    ['/typing/test', '⏱️', 'מבחן מהירות הקלדה', 'דקה, שתיים או שלוש — כמה מילים לדקה?'],
+    ['/typing/test', '⏱️', 'מבחן מהירות הקלדה', 'אתגר יומי, או מבחן של 1 עד 5 דקות'],
     ['/typing/english', '🇬🇧', 'הקלדה עיוורת באנגלית', 'אותה שיטה על המקלדת האנגלית'],
     ['/typing/game', '🎮', 'משחק הקלדה לילדים', 'מילים נופלות מהשמיים — תקלידו לפני שהן נוחתות'],
   ].filter(i => i[0] !== current)
@@ -184,16 +186,28 @@ export function TypingEnglish() {
 
 // ── /typing/test ───────────────────────────────
 const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
+const testLabel = n => T(n >= 60 ? 'Lightning' : n >= 40 ? 'Excellent' : n >= 25 ? 'Very good' : n >= 15 ? 'Good start' : 'Keep practicing')
+function TestResult({ make }) {
+  const box = useRef(null)
+  useEffect(() => { box.current?.replaceChildren(make()) }, []) // eslint-disable-line react-hooks/exhaustive-deps -- a result is counted once
+  return <div ref={box} />
+}
+// The text of the day, the streak and the "beat my score" links (owner, 24.12.2026) come from src/skill/skill.js.
 export function TypingTest() {
-  const [minutes, setMinutes] = useState(1)
+  const [mode, setMode] = useState('daily')
   const [round, setRound] = useState(0)
   const [showKb, setShowKb] = useState(true)
-  const [best, setBest] = useState(null)
   const [mobileTry, setMobileTry] = useState(false)
-  const inputRef = useRef(null)
+  const inputRef = useRef(null), beat = useRef(null)
   const coarse = useCoarsePointer()
-  useEffect(() => { setBest(storeGet('ugabuga-typing-test-best', null)) }, [])
-  const text = useMemo(() => { void round; return shuffled(PASSAGES_HE).join(' ') }, [round])
+  const daily = mode === 'daily', minutes = daily ? 1 : Number(mode)
+  useEffect(() => {
+    setDict(words('he')); seedBest('type-1', storeGet('ugabuga-typing-test-best', null)?.wpm)
+    const m = new URLSearchParams(window.location.search).get('mode'), b = beatBanner(false, T('words per minute'))
+    if (['1', '2', '3', '5'].includes(m)) setMode(m)
+    if (b) beat.current?.replaceChildren(b)
+  }, [])
+  const text = useMemo(() => { void round; return daily ? shuffled(PASSAGES_HE, seeded('type|' + dayKey())).join(' ') : shuffled(PASSAGES_HE).join(' ') }, [round, daily])
   const t = useTyper(text)
   const limit = minutes * 60000
   const finished = !!t.end
@@ -203,13 +217,15 @@ export function TypingTest() {
   const used = Math.min(t.elapsed, limit)
   const speed = finished ? wpm(t.pos, used) : t.wpm
   const acc = accuracy(t.keys - t.wrong, t.keys)
-  useEffect(() => {
-    if (!finished || !t.pos || used < 15000) return // a few seconds isn't a real record
-    const prev = storeGet('ugabuga-typing-test-best', null)
-    if (!prev || speed > prev.wpm) { const b = { wpm: speed, acc }; storeSet('ugabuga-typing-test-best', b); setBest(b) }
-  }, [finished]) // only once, when the test ends
   const restart = () => { setRound(r => r + 1); blurActive() }
-  const shareText = `⌨️ הקלדתי ${speed} מילים לדקה בעברית, בדיוק של ${acc}%, במבחן מהירות הקלדה של ${minutes === 1 ? 'דקה' : minutes + ' דקות'}. כמה אתם מקלידים? ${shareLink('/typing/test', 'typing_test')}`
+  const make = () => {
+    if (used < 15000 || !speed) { // a few seconds is not a result
+      const box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button')
+      p.textContent = T('That was too short to count. Type for at least 15 seconds.'); b.type = 'button'; b.className = 'sk-btn sk-main'; b.textContent = T('🔁 Again'); b.onclick = restart; box.append(p, b); return box
+    }
+    return result({ key: 'type-' + mode, value: speed, unit: T('words per minute'), label: testLabel(speed), lines: [T('Accuracy {a}% · mistakes: {w}', { a: acc, w: t.wrong })], mode, again: restart,
+      text: daily ? T('⌨️ Daily typing challenge no. {d}: {n} words per minute. How fast can you type?', { d: dayNumber(dayKey()), n: speed }) : T('⌨️ I typed {n} words per minute. How fast can you type?', { n: speed }) })
+  }
   const faq = [
     { q: 'מה נחשב מהירות הקלדה טובה?', a: 'ילדים בכיתות ג׳–ד׳ מקלידים בדרך כלל 10–20 מילים לדקה, ומבוגרים שלא למדו הקלדה עיוורת כ-25–35. מי שמקליד בעשר אצבעות מגיע בקלות ל-40 ומעלה, ומקלדנים מקצועיים עוברים 70.' },
     { q: 'איך מחושבת התוצאה?', a: 'כל חמישה תווים נכונים (כולל רווחים) הם מילה אחת. מחלקים את מספר המילים בזמן שעבר. טעות לא מקדמת את הסמן, כך שהיא עולה לכם בזמן וגם מורידה את אחוז הדיוק.' },
@@ -217,37 +233,29 @@ export function TypingTest() {
     { q: 'הטקסטים חוזרים על עצמם?', a: 'במבחן יש יותר מעשרים קטעים קצרים שנכתבו במיוחד לאתר, והם מופיעים בסדר אקראי בכל פעם.' },
   ]
   return <Page>
-    <SEO title="מבחן מהירות הקלדה בעברית — כמה מילים לדקה אתם מקלידים?" description="מבחן מהירות הקלדה בעברית של דקה, שתיים או שלוש דקות: מקלידים קטע קצר ומקבלים מילים לדקה ואחוז דיוק, עם תוצאה לשיתוף בוואטסאפ. חינם ובלי הרשמה." path="/typing/test" structuredData={faqSchema(faq)} />
+    <SEO title="מבחן הקלדה: כמה מילים לדקה? (עם אתגר יומי)" description="מבחן מהירות הקלדה בעברית של דקה, שתיים או שלוש דקות: מקלידים קטע קצר ומקבלים מילים לדקה ואחוז דיוק, עם תוצאה לשיתוף בוואטסאפ. חינם ובלי הרשמה." path="/typing/test" structuredData={faqSchema(faq)} />
     <Breadcrumbs items={crumbs('מבחן מהירות')} />
     <h1 className="text-4xl sm:text-5xl text-center mb-2"><span aria-hidden="true">⏱️ </span>מבחן מהירות הקלדה</h1>
     <p className="text-center text-lg mb-6 max-w-2xl mx-auto">מבחן מהירות הקלדה בעברית: בוחרים זמן, מתחילים להקליד, ובסוף מקבלים כמה מילים לדקה הקלדתם ובאיזה דיוק. הטיימר מתחיל רק עם ההקשה הראשונה.</p>
     {coarse && !mobileTry && <PhoneNotice onFocus={() => { setMobileTry(true); setTimeout(() => inputRef.current?.focus(), 0) }} />}
-    <div className="ty-box space-y-3" onClick={() => { if (mobileTry) inputRef.current?.focus() }}>
-      <CaptureInput onInput={onInput} inputRef={inputRef} />
-      <div className="flex flex-wrap items-center justify-center gap-2" role="group" aria-label="משך המבחן">
-        {[1, 2, 3].map(m => <button key={m} type="button" className="ty-chip" aria-pressed={minutes === m} disabled={t.running} onClick={() => { setMinutes(m); restart() }}>{m === 1 ? 'דקה' : m === 2 ? 'שתי דקות' : '3 דקות'}</button>)}
-        <button type="button" className="ty-chip" aria-pressed={showKb} onClick={e => { setShowKb(v => !v); e.currentTarget.blur() }}>⌨️ מקלדת</button>
-      </div>
-      {!finished ? <>
-        <TypingText t={t} dir="rtl" scroll />
-        <Stats t={{ ...t, acc }} extra={fmt(Math.max(0, (limit - used) / 1000))} />
-        {t.start == null && <p className="text-center font-bold m-0">מתחילים להקליד — הזמן ירוץ מההקשה הראשונה</p>}
-        {t.running && <div className="text-center"><button type="button" className="ty-chip" onClick={e => { t.stop(); e.currentTarget.blur() }}>⏹ לסיים עכשיו</button></div>}
-        {showKb && <><Keyboard layout={LAYOUTS.he} next={t.next} /><Hands layout={LAYOUTS.he} next={t.next} /></>}
-      </> : (
-        <div className="ty-result space-y-2" role="status">
-          <p className="m-0 text-lg">התוצאה שלכם</p>
-          <div className="big">{speed}</div>
-          <p className="m-0 text-xl font-bold">מילים לדקה · {speedLabel(speed)}</p>
-          <p className="m-0">דיוק <b>{acc}%</b> · {t.pos} תווים · {t.wrong} טעויות · {fmt(used / 1000)} דקות</p>
-          {best && <p className="m-0 text-[var(--muted-foreground)]">השיא שלכם בדפדפן הזה: {best.wpm} מילים לדקה</p>}
-          <div className="flex flex-wrap justify-center gap-2 pt-2">
-            <a className="ty-btn ty-share" href={`https://wa.me/?text=${encodeURIComponent(shareText)}`} target="_blank" rel="noopener noreferrer">שיתוף בוואטסאפ</a>
-            <button type="button" className="ty-btn alt" onClick={restart}>🔁 עוד מבחן</button>
-          </div>
-          {speed < 25 && <p className="m-0 pt-2">רוצים לשפר? <Link to="/typing" className="underline font-bold">התחילו את קורס ההקלדה העיוורת</Link></p>}
+    <div className="sk">
+      <div ref={beat} />
+      <div className="ty-box space-y-3" onClick={() => { if (mobileTry && !finished) inputRef.current?.focus() }}>
+        <CaptureInput onInput={onInput} inputRef={inputRef} />
+        <div className="sk-tabs" role="group" aria-label="משך המבחן">
+          {[['daily', '📅 האתגר של היום'], ['1', 'דקה'], ['2', 'שתי דקות'], ['3', '3 דקות'], ['5', '5 דקות']].map(([m, l]) => <button key={m} type="button" className="sk-tab" aria-pressed={mode === m} disabled={t.running} onClick={() => { setMode(m); restart() }}>{l}</button>)}
+          <button type="button" className="sk-tab" aria-pressed={showKb} onClick={e => { setShowKb(v => !v); e.currentTarget.blur() }}>⌨️ מקלדת</button>
         </div>
-      )}
+        {!finished ? <>
+          {daily && t.start == null && <p className="sk-label">היום כולם מקלידים את אותו טקסט, במשך דקה.</p>}
+          <TypingText t={t} dir="rtl" scroll />
+          <Stats t={{ ...t, acc }} extra={fmt(Math.max(0, (limit - used) / 1000))} />
+          {t.start == null && <p className="text-center font-bold m-0">מתחילים להקליד. הזמן ירוץ מההקשה הראשונה.</p>}
+          {t.running && <div className="text-center"><button type="button" className="sk-tab" onClick={e => { t.stop(); e.currentTarget.blur() }}>⏹ לסיים עכשיו</button></div>}
+          {showKb && <><Keyboard layout={LAYOUTS.he} next={t.next} /><Hands layout={LAYOUTS.he} next={t.next} /></>}
+        </> : <TestResult key={round + mode} make={make} />}
+      </div>
+      {finished && speed < 25 && <p>רוצים לשפר? <Link to="/typing" className="underline font-bold">התחילו את קורס ההקלדה העיוורת</Link></p>}
     </div>
     <div className="mt-8"><Spokes current="/typing/test" /></div>
     <div className="mt-12"><SeoBody

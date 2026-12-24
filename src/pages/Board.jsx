@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import SEO from '../components/ui/SEO'
 import Breadcrumbs from '../components/ui/Breadcrumbs'
+import PuzzleCard from '../components/board/PuzzleCard'
 import { BoardForm, TeamPost, VisitorPost } from '../components/board/BoardBits'
 import { KINDS, teamPosts } from '../data/boardPosts'
+import { todaysPuzzle } from '../data/boardPuzzles'
 import { boardDb } from '../utils/boardDb'
 
 // /board — the site's own board (owner, 24.12.2026): what is new every day, and ideas, requests, thank-yous and pictures from
@@ -22,10 +24,11 @@ export default function Board() {
   const have = ['idea', 'request', 'thanks', 'made'].filter(k => mine.some(p => p.kind === k))
   const chip = (k, t) => <button key={k} type="button" aria-pressed={show === k} onClick={() => setShow(k)} className={`min-h-11 rounded-full border-2 px-4 font-bold ${show === k ? 'border-slate-900 bg-[var(--postit)] text-slate-900' : 'border-slate-300 bg-white text-slate-800'}`}>{t}</button>
   return <div className="mx-auto max-w-5xl px-4 py-8" dir="rtl">
-    <SEO title="הלוח של עוגה בוגה: מה חדש, הצעות ויצירות" description="מה עלה היום לעוגה בוגה, ומקום להורים ולמורים להגיב, לבקש דף או משחק, להציע רעיון ולשתף תמונה של יצירה שהכינו." path="/board" />
+    <SEO title="הלוח של עוגה בוגה: מה חדש, הצעות ויצירות" description="חידה חדשה בכל יום, מה עלה היום לאתר, ומקום להורים ולמורים להגיב, לבקש דף או משחק, להציע רעיון ולשתף תמונה של יצירה שהכינו." path="/board" />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'הלוח' }]} />
     <h1 className="text-4xl font-black">📌 הלוח של עוגה בוגה</h1>
-    <p className="mt-2 max-w-2xl text-lg leading-relaxed">כל יום אנחנו מספרים כאן מה חדש באתר. הגיבו, בקשו דף או משחק, או שתפו משהו שהכנתם.</p>
+    <p className="mt-2 max-w-2xl text-lg leading-relaxed">כל יום חידה חדשה, וכל מה שהוספנו לאתר. הגיבו, בקשו דף או משחק, או שתפו משהו שהכנתם.</p>
+    <div className="mt-6"><PuzzleCard likes={d.likes} comments={kids(todaysPuzzle().key)} /></div>
     <section aria-labelledby="bw-h" className="mt-6 rounded-3xl bg-violet-100 p-5 text-slate-900 sm:p-7">
       <h2 id="bw-h" className="mb-3 text-2xl font-black">כתבו לנו</h2>
       <BoardForm key={start} start={start} />

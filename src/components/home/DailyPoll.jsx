@@ -1,17 +1,14 @@
 import { useEffect, useState } from 'react'
 import { pollForDate, percentages } from '../../data/dailyPolls'
+import { pollCall, pollCounts } from '../../utils/pollDb'
 import { isLocalHost } from '../../utils/liveActivity'
 
 // "מה אתם אומרים?" — the home page's daily poll (owner's request, 24.11.2026: something that gets
 // visitors to take part). One tap, then everyone's answers as bars. The vote is stored with a random id
 // made for this poll only (kept in this browser so the same browser votes once) — nothing personal.
 // A local build never writes to the live database: it shows the tap locally only.
-const DB = import.meta.env?.VITE_PARTY_DB_URL || 'https://efhgyispuwxcplvzipcy.supabase.co'
-const KEY = import.meta.env?.VITE_PARTY_DB_KEY || 'sb_publishable_xX1CVQ0baMf_k3EDXAUs0A_-O0Kaql7'
 const STORE = 'buga-polls'
 const readStore = () => { try { return JSON.parse(localStorage.getItem(STORE) || '{}') || {} } catch { return {} } }
-const call = (fn, body) => fetch(`${DB}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.ok ? r.json() : null).catch(() => null)
-const toCounts = (data, n) => Array.from({ length: n }, (_, i) => Number(data?.[i] || 0))
 
 export default function DailyPoll() {
   const [poll] = useState(() => pollForDate())
@@ -22,7 +19,7 @@ export default function DailyPoll() {
   useEffect(() => {
     if (mine === null || local) return
     let live = true
-    call('poll_results', { p_poll: poll.id }).then(d => { if (live && d) setCounts(toCounts(d, poll.options.length)) })
+    pollCall('poll_results', { p_poll: poll.id }).then(d => { if (live && d) setCounts(pollCounts(d, poll.options.length)) })
     return () => { live = false }
   }, [mine, poll, local])
 
@@ -32,7 +29,7 @@ export default function DailyPoll() {
     try { const all = readStore(); all[poll.id] = { choice: i }; localStorage.setItem(STORE, JSON.stringify(Object.fromEntries(Object.entries(all).slice(-60)))) } catch { /* private mode */ }
     setMine(i)
     if (local) { setCounts(poll.options.map((_, k) => (k === i ? 1 : 0))); return }
-    call('poll_vote', { p_poll: poll.id, p_choice: i, p_visitor: id }).then(d => { if (d) setCounts(toCounts(d, poll.options.length)) })
+    pollCall('poll_vote', { p_poll: poll.id, p_choice: i, p_visitor: id }).then(d => { if (d) setCounts(pollCounts(d, poll.options.length)) })
     try { window.gtag?.('event', 'poll_vote', { poll_id: poll.id, choice: i }) } catch { /* ignore */ }
   }
 

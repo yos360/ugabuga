@@ -223,6 +223,9 @@ const Styles = lazy(() => import('./music/styles/StylesPage'))
 const TypingCourse = lazy(() => import('./typing/TypingPages').then(m => ({ default: m.TypingCourse })))
 const TypingTest = lazy(() => import('./typing/TypingPages').then(m => ({ default: m.TypingTest })))
 const TypingEnglish = lazy(() => import('./typing/TypingPages').then(m => ({ default: m.TypingEnglish })))
+const MemoryTest = lazy(() => import('./pages/tests/SkillTests').then(m => ({ default: m.MemoryTest })))
+const ReactionTest = lazy(() => import('./pages/tests/SkillTests').then(m => ({ default: m.ReactionTest })))
+const CpsTest = lazy(() => import('./pages/tests/SkillTests').then(m => ({ default: m.CpsTest })))
 const TypingGame = lazy(() => import('./typing/TypingPages').then(m => ({ default: m.TypingGame })))
 const ResumeBuilder = lazy(() => import('./office/resume/ResumeBuilder'))
 const ImageStudio = lazy(() => import('./office/image/ImageStudio'))
@@ -1181,6 +1184,9 @@ export default function App() {
               <Route path="/typing/test" element={<TypingTest />} />
               <Route path="/typing/english" element={<TypingEnglish />} />
               <Route path="/typing/game" element={<TypingGame />} />
+              <Route path="/tools/memory-test" element={<MemoryTest />} />
+              <Route path="/tools/reaction-test" element={<ReactionTest />} />
+              <Route path="/tools/cps-test" element={<CpsTest />} />
               <Route path="/excel" element={<ExcelCourse />} />
               <Route path="/excel/:slug" element={<ExcelLesson />} />
               <Route path="/courses" element={<CoursesHub />} />

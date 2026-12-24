@@ -70,7 +70,7 @@ export const Reply = ({ t }) => <p className="mt-2 rounded-xl bg-violet-50 px-3 
 export function TeamPost({ p, likes = {}, comments = [], heading: H = 'h2' }) {
   const [open, setOpen] = useState(false)
   return <article className="flex h-full flex-col rounded-3xl border-2 border-slate-200 bg-white p-5 text-slate-900">
-    <p className="text-sm font-bold text-slate-600">{p.fresh ? '✨ חדש באתר' : '👀 הכרתם?'} · צוות עוגה בוגה · {day(p.date)}</p>
+    <p className="text-sm font-bold text-slate-600">{p.asked ? '💛 ביקשתם, הכנו' : p.fresh ? '✨ חדש באתר' : '👀 הכרתם?'} · צוות עוגה בוגה · {day(p.date)}</p>
     <H className="mt-2 text-xl font-black leading-snug"><span aria-hidden="true">{p.emoji}</span> {p.title}</H>
     <p className="mt-1 leading-relaxed">{p.blurb}</p>
     <Link to={p.to} className="mt-2 inline-flex min-h-11 items-center self-start font-bold text-violet-800 underline underline-offset-4">לעמוד ←</Link>
