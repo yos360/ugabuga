@@ -25,11 +25,11 @@ unless this file says otherwise. Tutorials and unseen videos on YouTube are not 
 | 2026-12-24 | riddle | חידה על שולחן הילדים בחתונה (מוכן: uploads/2026-12-24) | /wedding/kids-booklet |
 | 2026-12-25 | family-duel | שלוש שאלות מהירות להורים נגד ילדים, לשולחן שישי. התשובה לשאלה השלישית באתר | /time-tunnel |
 | 2026-12-27 | teacher-pain | כאב אמיתי ומצחיק של מורה בשנייה הראשונה, והדף פותר אותו במהלך אחד | /classroom/by-grade |
-| 2026-12-28 | who-is-hiding | ציור שנחשף פס אחרי פס. עוצרים לפני הפנים ושואלים מי מסתתר | /coloring |
+| 2026-12-28 | who-is-hiding | ציור שנחשף פס אחרי פס. עוצרים לפני הפנים ושואלים מי מסתתר | /printables/coloring |
 | 2026-12-29 | bagrut-trick | טיפ אחד שעובד לבגרות, לתלמידי תיכון, קצבי ובלי דמויות לילדים | /bagrut |
 | 2026-12-30 | find-the-mistake | משפט אחד עם טעות שגם מבוגרים עושים. חמש שניות. הפתרון באתר | /learn/dictation |
 | 2026-12-31 | fifteen-second-trick | טריק אחד ללוח הכפל, מלמדים אותו עד הסוף ב־15 שניות | /learn/multiplication-game |
-| 2027-01-01 | draw-with-me | מציירים יחד חיה מקורית בחמישה קווים | /coloring |
+| 2027-01-01 | draw-with-me | מציירים יחד חיה מקורית בחמישה קווים | /printables/coloring |
 | 2027-01-03 | true-story | הסיפור האמיתי מחדשות לילדים של היום, בתור שאלה | /news |
 | 2027-01-04 | story-cliffhanger | סיפור מונפש קצר ומקורי שנעצר ברגע הכי מותח | /learn/reading |
 | 2027-01-05 | ten-second-tool | הקלטת מסך אמיתית ושקטה: פותחים, לוחצים, מוכן. בלי פתיח | /rsvp |
