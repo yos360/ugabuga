@@ -142,6 +142,7 @@
 .hp-start-ic{font-size:1.9rem;line-height:1}
 .hp-start-grades{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:10px;font-weight:700}
 .hp-start-grades a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:2px solid var(--border,#1f2937);border-radius:14px;background:#fff;color:#1f2937;text-decoration:none;font-weight:800}
+.hp-start-grades .is-wide{padding:0 14px}
 .hp-start-week{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}.hp-start-week a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:14px;background:#ffd43b;color:#1f2937;text-decoration:none;font-weight:800}
 @media(max-width:640px){.hp-start-doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
 :root[data-theme="dark"] .hp-start-door,:root[data-theme="dark"] .hp-start-grades a{background:#fff;color:#1f2937}

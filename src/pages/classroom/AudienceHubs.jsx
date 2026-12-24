@@ -20,22 +20,38 @@ export const GAN_SECTIONS = [
   { emoji: '🎒', title: 'מוכנים לכיתה א׳', links: [['הכנה לכיתה א׳', '/classroom/first-grade'], ['חוברת עבודה לגן חובה', '/booklets/kindergarten'], ['קוראים רק מה שלמדנו', '/letters/reading-practice']] },
 ]
 
-const GRADE_NAMES = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳']
+const GRADE_NAMES = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳', 'י״א', 'י״ב']
 const GAMES = ['kita-a', 'kita-b', 'kita-g', 'kita-d', 'kita-h', 'kita-v']
+// ז׳–ט׳: a booklet per subject. י׳–י״ב: the bagrut booklets (owner, 24.12.2026: "up to 12th grade, there is material for the bagrut too").
+const JUNIOR = {
+  7: [['english', 'אנגלית'], ['hebrew', 'עברית ולשון'], ['science', 'מדעים'], ['history', 'היסטוריה'], ['geography', 'גאוגרפיה'], ['tanakh', 'תנ״ך']],
+  8: [['english', 'אנגלית'], ['hebrew', 'עברית ולשון'], ['science', 'מדעים'], ['history', 'היסטוריה'], ['geography', 'גאוגרפיה'], ['tanakh', 'תנ״ך']],
+  9: [['english', 'אנגלית'], ['hebrew', 'עברית ולשון'], ['science', 'מדעים'], ['history', 'היסטוריה'], ['tanakh', 'תנ״ך']],
+}
+const HIGH = {
+  10: [['לשון לתיכון', '/booklets/hebrew-high-school'], ['היסטוריה לתיכון', '/booklets/history-high-school'], ['תנ״ך לתיכון', '/booklets/tanakh-high-school'], ['ספרות לתיכון', '/booklets/literature-high-school'], ['ביולוגיה לתיכון', '/booklets/biology-high-school'], ['בגרות באנגלית: חוברת תרגול', '/booklets/english-bagrut']],
+  11: [['בגרות במתמטיקה, 3 יחידות', '/booklets/bagrut-math-3-units'], ['בגרות במתמטיקה, 4 יחידות', '/booklets/bagrut-math-4-units'], ['בגרות במתמטיקה, 5 יחידות', '/booklets/bagrut-math-5-units-a'], ['בגרות בהיסטוריה', '/booklets/bagrut-history-2-units'], ['בגרות בלשון', '/booklets/bagrut-lashon-2-units'], ['בגרות בתנ״ך', '/booklets/bagrut-tanakh-2-units'], ['אנסין לבגרות בעברית', '/unseen/hebrew/bagrut']],
+  12: [['בגרות במתמטיקה, 5 יחידות, חלק ב׳', '/booklets/bagrut-math-5-units-b'], ['בגרות באזרחות', '/booklets/bagrut-civics-2-units'], ['בגרות בספרות', '/booklets/bagrut-literature-2-units'], ['בגרות בפיזיקה', '/booklets/bagrut-physics-5-units'], ['בגרות בכימיה', '/booklets/bagrut-chemistry-5-units'], ['בגרות בביולוגיה', '/booklets/bagrut-biology-5-units'], ['בגרות באנגלית', '/booklets/english-bagrut']],
+}
 const GIFTED = { 2: '/learn/gifted-test/grade-2', 3: '/learn/gifted-test/grade-3', 6: '/learn/gifted-test/grade-6' }
 export const GRADE_CARDS = GRADE_NAMES.map((name, i) => {
   const n = i + 1
   return { n, name, links: [
-    [`חשבון לכיתה ${name}`, `/math/grade-${n}`],
-    [`הבנת הנקרא לכיתה ${name}`, `/learn/reading/grade-${n}`],
+    ...(n >= 10 ? [['🎓 כל החומר לבגרות', '/bagrut']] : []),
+    [`${n >= 7 ? 'מתמטיקה' : 'חשבון'} לכיתה ${name}`, `/math/grade-${n}`],
+    ...(n >= 10 ? [[`מבחן במתמטיקה לכיתה ${name}`, `/math/tests/grade-${n}`], [`אנגלית לכיתה ${name}`, `/learn/english/grade-${n}`]] : []),
+    ...(n <= 8 ? [[`הבנת הנקרא לכיתה ${name}`, `/learn/reading/grade-${n}`]] : []),
     ...(n <= 3 ? [['סיפורים לראשית קריאה', n === 1 ? '/letters/first-reading-stories' : `/letters/first-reading-stories?stage=g${n}`]] : []),
     ...(n === 1 ? [['קוראים רק מה שלמדנו', '/letters/reading-practice'], ['איפה שומעים את הצליל?', '/printables/sound-position']] : []),
     ...(n <= 4 ? [['הכתבה', '/learn/dictation']] : []),
-    ...(n >= 3 ? [['אנגלית לפי כיתה', '/learn/english/by-grade']] : []),
-    ...(n >= 5 ? [[`אנסין באנגלית לכיתה ${name}`, `/unseen/english/grade-${n}`]] : []),
-    ...(n >= 7 ? [[`אנסין בעברית לכיתה ${name}`, `/unseen/hebrew/grade-${n}`]] : []),
+    ...(n >= 3 && n <= 6 ? [['אנגלית לפי כיתה', '/learn/english/by-grade']] : []),
+    ...(n >= 7 && n <= 9 ? [[`אנגלית לכיתה ${name}`, `/learn/english/grade-${n}`]] : []),
+    ...(n >= 5 && n <= 9 ? [[`אנסין באנגלית לכיתה ${name}`, `/unseen/english/grade-${n}`]] : []),
+    ...(n >= 7 && n <= 9 ? [[`אנסין בעברית לכיתה ${name}`, `/unseen/hebrew/grade-${n}`]] : []),
     ...(n === 3 ? [['חוברת אנגלית לכיתה ג׳', '/booklets/english-grade-3']] : []),
     ...(n === 5 ? [['דפי עבודה לכיתה ה׳ בכל המקצועות', '/booklets/worksheets-grade-5']] : []),
+    ...(JUNIOR[n] || []).map(([k, t]) => [`חוברת ${t} לכיתה ${name}`, `/booklets/${k}-grade-${n}`]),
+    ...(HIGH[n] || []),
     ...(GIFTED[n] ? [['הכנה למבחן מחוננים', GIFTED[n]]] : []),
     ...(GAMES[i] ? [[`משחקים לכיתה ${name}`, `/games/${GAMES[i]}`]] : []),
   ] }
@@ -84,12 +100,12 @@ export function GanHub() {
 }
 
 const TEACHER_FAQ = [
-  { q: 'מה יש בעמוד למורה?', a: 'כרטיס לכל כיתה מא׳ עד ח׳ עם החומרים שמתאימים לה — חשבון לפי נושאים, הבנת הנקרא, הכתבה, אנגלית, הכנה למבחן מחוננים ומשחקים — ומתחת כלים לכל כיתה: חידון חי, מבחן אונליין, שיעורי בית ומחוללי דפים.' },
+  { q: 'מה יש בעמוד למורה?', a: 'כרטיס לכל כיתה מא׳ עד י״ב עם החומרים שמתאימים לה — חשבון לפי נושאים, הבנת הנקרא, הכתבה, אנגלית, הכנה למבחן מחוננים, משחקים וחוברות לבגרות — ומתחת כלים לכל כיתה: חידון חי, מבחן אונליין, שיעורי בית ומחוללי דפים.' },
   { q: 'אפשר לשלוח לתלמידים לתרגול בבית?', a: 'כן. בשיעורי הבית האינטראקטיביים בונים משימות, שולחים קישור לכיתה ורואים מי סיים. רוב הדפים עובדים גם אונליין וגם להדפסה.' },
 ]
 export function TeacherByGrade() {
   return <div className="mx-auto max-w-5xl px-4 py-8" dir="rtl">
-    <SEO title="למורה — דפי עבודה ותרגול לפי כיתה, א׳ עד ח׳ (חינם)" description="חומרים למורות ולמורים לפי כיתה: חשבון לפי נושאים, הבנת הנקרא, הכתבה, אנגלית, הכנה למבחן מחוננים ומשחקים לכיתה — ועוד כלים לכל כיתה: חידון חי, מבחן אונליין ושיעורי בית. בחינם." path="/classroom/by-grade" structuredData={faqSchema(TEACHER_FAQ)} />
+    <SEO title="למורה — דפי עבודה ותרגול לפי כיתה, א׳ עד י״ב (חינם)" description="חומרים למורות ולמורים לפי כיתה: חשבון לפי נושאים, הבנת הנקרא, הכתבה, אנגלית, משחקים וחומר לבגרות — ועוד כלים לכל כיתה: חידון חי, מבחן אונליין ושיעורי בית. בחינם." path="/classroom/by-grade" structuredData={faqSchema(TEACHER_FAQ)} />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'לכיתה', href: '/classroom' }, { label: 'למורה — לפי כיתה' }]} />
     <h1 className="text-center text-4xl font-black sm:text-5xl"><span aria-hidden="true">🧑‍🏫 </span>למורה — לפי כיתה</h1>
     <p className="mx-auto mt-2 max-w-2xl text-center text-lg text-[var(--muted-foreground)]">בוחרים כיתה ומקבלים את כל מה שמתאים לה. בחינם, בלי הרשמה.</p>

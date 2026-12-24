@@ -16,7 +16,7 @@ const DOORS = {
   gan: ['🧸', 'לגן', 'נושאי החודש, יצירה ומשחקים לגן', '/gan'],
   play: ['🎮', 'לשחק', 'משחקים וחידות לילדים', '/kids'],
 }
-const GRADES = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳']
+const GRADES = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳', 'י״א', 'י״ב']
 
 export default function HomeStart({ kind = KIND_DEFAULT }) {
   const order = (KINDS[kind] || KINDS[KIND_DEFAULT]).doors
@@ -28,7 +28,8 @@ export default function HomeStart({ kind = KIND_DEFAULT }) {
     </div>
     <nav className="hp-start-grades" aria-label="לפי כיתה"><span>לפי כיתה:</span>
       <Link to="/gan" onClick={() => { saveGrade('gan'); hit('grade', '/gan')() }}>גן</Link>
-      {GRADES.map((g, i) => <Link key={g} to={`/classroom/by-grade#grade-${i + 1}`} onClick={() => { saveGrade(String(i + 1)); hit('grade', '/classroom/by-grade')() }}>{g}</Link>)}
+      {GRADES.map((g, i) => <Link key={g} to={`/classroom/by-grade#grade-${i + 1}`} onClick={() => { if (i < 6) saveGrade(String(i + 1)); hit('grade', '/classroom/by-grade')() }}>{g}</Link>)}
+      <Link to="/bagrut" className="is-wide" onClick={hit('bagrut', '/bagrut')}>🎓 בגרויות</Link>
     </nav>
     {/* Owner, 23.12.2026: the week's theme, a lesson in ten minutes and the ready box. */}
     <p className="hp-start-week"><Link to="/week" onClick={hit('week', '/week')}>🐾 בוגה של השבוע</Link><Link to="/classroom/ten-minutes" onClick={hit('ten', '/classroom/ten-minutes')}>⏱️ שיעור בעוד 10 דקות</Link><Link to="/box" onClick={hit('box', '/box')}>🎁 קופסה לשבת או לחג</Link></p>
