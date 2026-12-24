@@ -2,6 +2,7 @@ import '../../learn/learn.css'
 // These two pages share this chunk to keep the main entry under its size budget.
 export { default as GanDay } from './GanDay'
 export { default as TransitionGames } from './TransitionGames'
+export { default as LinesShapes } from './LinesShapes'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'

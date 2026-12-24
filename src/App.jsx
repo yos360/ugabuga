@@ -281,6 +281,7 @@ const TuBishvatKindergartenStories = lazy(() => import('./pages/holidays/TuBishv
 const HanukkahCircleTime = lazy(() => import('./pages/holidays/HanukkahCircleTime'))
 const WinterCircleTime = lazy(() => import('./pages/gan/WinterCircleTime'))
 const TransitionGames = lazy(() => import('./pages/gan/StopCalmThink').then(m => ({ default: m.TransitionGames })))
+const LinesShapes = lazy(() => import('./pages/gan/StopCalmThink').then(m => ({ default: m.LinesShapes })))
 const GanDay = lazy(() => import('./pages/gan/StopCalmThink').then(m => ({ default: m.GanDay })))
 const WinterSongsToddlers = lazy(() => import('./pages/gan/WinterSongsToddlers'))
 const WinterCrafts = lazy(() => import('./pages/gan/WinterCrafts'))
@@ -821,6 +822,7 @@ export default function App() {
               <Route path="/gan/winter-circle-time" element={<WinterCircleTime />} />
               <Route path="/gan/stop-calm-think" element={<StopCalmThink />} />
               <Route path="/gan/transition-games" element={<TransitionGames />} />
+              <Route path="/gan/lines-and-shapes" element={<LinesShapes />} />
               <Route path="/gan/teacher-day-activities" element={<GanDay />} />
               <Route path="/gan/winter-songs-toddlers" element={<WinterSongsToddlers />} />
               <Route path="/gan/winter-crafts" element={<WinterCrafts />} />
