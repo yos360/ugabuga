@@ -101,7 +101,8 @@ test('the kids zone footer has no outside links', () => {
 
 test('arcade menu shortcuts open the game immediately, except modes with their own flow', () => {
   const links = MENU_DOMAINS[0].groups.find(group => group.to === '/online-games').items.map(item => item.to)
-  const modePaths = ['/online-games/today', '/online-games/marathon']
+  // find-buga opens on its page: the picture of the day is there (25.12.2026)
+  const modePaths = ['/online-games/today', '/online-games/marathon', '/online-games/find-buga']
   assert.ok(links.includes('/online-games/solitaire#play'))
   for (const path of modePaths) assert.ok(links.includes(path))
   for (const link of links.filter(path => path.startsWith('/online-games/') && !modePaths.includes(path))) {

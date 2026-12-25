@@ -68,7 +68,9 @@
 /random-picker /tools/random-picker 301
 /games/wheel /tools/random-picker 301
 
-/games/riddles /tools/riddles 301
+/games# Short address in the daily picture posts
+/find-buga /online-games/find-buga 302
+/riddles /tools/riddles 301
 /riddles /tools/riddles 301
 /games/word-search /tools/word-search-maker 301
 /tools/word-search /tools/word-search-maker 301

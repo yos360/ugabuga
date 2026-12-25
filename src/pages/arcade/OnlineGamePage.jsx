@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
@@ -14,6 +14,7 @@ import '../../arcade/arcade.css'
 import CourtArt from '../../arcade/games/solitaire/CourtArt'
 import '../../arcade/games/solitaire/landing.css'
 
+const FindBugaDaily = lazy(() => import('../../components/FindBugaDaily'))
 // /online-games/:slug — the page explains the game (for parents and for Google);
 // "play" opens the full-screen stage on top (#play in the URL, so Back closes it).
 export default function OnlineGamePage() {
@@ -69,6 +70,7 @@ export default function OnlineGamePage() {
       <header className="arc-hero">
         <h1>{slug === 'solitaire' ? '♠' : game.emoji} {game.h1 || game.name}</h1>
       </header>
+      {slug === 'find-buga' && <><Suspense fallback={<div style={{ minHeight: 700 }} />}><FindBugaDaily /></Suspense><h2 className="mb-2 text-2xl font-black">ועכשיו המשחק הגדול: 12 שלבים</h2></>}
       <section className="arc-play-hero">
         {slug === 'solitaire' ? <div className="sol-hero-art" aria-hidden="true"><div className="sol-hero-card sol-hero-ace"><b>A<br />♠</b><span>♠</span></div><div className="sol-hero-card sol-hero-queen"><b>Q<br />♥</b><CourtArt rank={12} /></div><div className="sol-hero-card sol-hero-king"><b>K<br />♠</b><CourtArt rank={13} /></div></div> : <div className="arc-play-art" aria-hidden="true">{game.emoji}</div>}
         <div>
