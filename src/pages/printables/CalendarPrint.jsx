@@ -10,10 +10,10 @@ const COLORS = ['#ff8fab', '#ffb86b', '#ffd23f', '#9be38b', '#5ed3c6', '#6cb8ff'
 const PRESETS = {
   'calendar-2027': {
     path: '/printables/calendar-2027', start: [2027, 0], h1: 'לוח שנה 2027 להדפסה', emoji: '📅', year: 2027,
-    seoTitle: 'לוח שנה 2027 עברי ולועזי — כל החגים, להדפסה בחינם',
-    description: 'לוח שנה 2027 עברי ולועזי (תשפ״ז–תשפ״ח): טבלת כל החגים והמועדים עם התאריך והיום בשבוע, ראשי החודשים, ולוח להדפסה בחינם — דף לכל חודש או כל השנה בדף אחד.',
+    seoTitle: 'לוח שנה 2027 להדפסה עם חגים ופרשת השבוע, בחינם',
+    description: 'לוח שנה 2027 להדפסה בחינם, עברי ולועזי (תשפ״ז–תשפ״ח): כל חגי ישראל, פרשת השבוע בכל שבת ומקום לכתוב. דף לכל חודש או כל השנה בדף אחד, הדפסה או שמירה כ־PDF.',
     tableTitle: 'חגים ומועדים בשנת 2027',
-    sub: 'ינואר עד דצמבר 2027 — עם תאריך עברי, חגים ומקום לכתוב',
+    sub: 'ינואר עד דצמבר 2027, בחינם: תאריך עברי, חגי ישראל, פרשת השבוע ומקום לכתוב. מדפיסים או שומרים כ־PDF',
   },
   'calendar-2028': {
     path: '/printables/calendar-2028', start: [2028, 0], h1: 'לוח שנה 2028 להדפסה', emoji: '🗓️', year: 2028,
@@ -133,10 +133,11 @@ function MonthSheet({ y, m, color, opts, holidays, deco = {}, onDay }) {
     const date = new Date(y, m, d)
     const heb = opts.hebrew ? hebrewParts(date) : null
     const hol = opts.holidays ? holidays.get(dayKey(date)) : null
+    const portion = opts.parasha?.get(dayKey(date))
     // Personal dates: as many lines as the cell has room for, then "+N".
     const mine = deco.events?.get(dayKey(date)) || []
     const mineTop = yy + (heb?.day === 1 ? 17.5 : 13)
-    const room = Math.max(0, Math.floor((yy + rh - (hol ? 6.5 : 1.5) - mineTop) / 4) + 1)
+    const room = Math.max(0, Math.floor((yy + rh - (hol && portion ? 10.5 : hol || portion ? 6.5 : 1.5) - mineTop) / 4) + 1)
     const mineLines = mine.length <= room ? mine : [...mine.slice(0, Math.max(0, room - 1)), ...(room ? [`+${mine.length - Math.max(0, room - 1)} נוספים`] : [])]
     cells.push(
       <g key={d}>
@@ -145,6 +146,7 @@ function MonthSheet({ y, m, color, opts, holidays, deco = {}, onDay }) {
         {heb && <T x={x + 2.5} y={yy + 6} size={4} anchor="end" fill="#666">{gematria(heb.day)}</T>}
         {heb?.day === 1 && <T x={x + cw / 2} y={yy + 13} size={3.8} weight={700} fill="#555">{heb.month}</T>}
         {hol && <T x={x + cw / 2} y={yy + rh - 3} size={hol.length > 9 ? 3.4 : 4} weight={700} fill="#8a3b00">{hol}</T>}
+        {portion && <T x={x + cw / 2} y={yy + rh - (hol ? 7.2 : 3)} size={portion.length > 9 ? 3 : 3.6} weight={700} fill="#444">{portion}</T>}
         {mineLines.map((t, n) => <T key={n} x={x + cw / 2} y={mineTop + n * 4} size={t.length > 12 ? 2.8 : 3.4} weight={700} fill="#1d4ed8">{t.length > 16 ? t.slice(0, 15) + '…' : t}</T>)}
         {deco.stickers?.[dayKey(date)] && <text x={x + cw / 2} y={yy + rh / 2 + Math.min(rh * 0.42, 9) / 2.6} fontSize={Math.min(rh * 0.42, 9)} textAnchor="middle">{deco.stickers[dayKey(date)]}</text>}
         {onDay && <rect x={x} y={yy} width={cw} height={rh} fill="transparent" style={{ cursor: 'pointer' }} onClick={() => onDay(dayKey(date))}><title>{`יום ${d}`}</title></rect>}
@@ -209,6 +211,8 @@ export default function CalendarPrint({ preset }) {
   const [color, setColor] = useState('color')
   const [hebrew, setHebrew] = useState('yes')
   const [title, setTitle] = useState('')
+  const [portions, setPortions] = useState('yes')
+  const [parasha, setParasha] = useState(null)
   const months = useMemo(() => Array.from({ length: 12 }, (_, i) => { const d = new Date(p.start[0], p.start[1] + i, 1); return [d.getFullYear(), d.getMonth()] }), [p])
   const holidays = useMemo(() => holidayMap(new Date(...months[0], 1), new Date(months[11][0], months[11][1] + 1, 0)), [months])
   // Decorating the months: a photo and a header icon per month, and stickers on days (key = dayKey).
@@ -218,7 +222,7 @@ export default function CalendarPrint({ preset }) {
   const [stickers, setStickers] = useState({})
   const [sticker, setSticker] = useState(STICKERS[0])
   const photoRef = useRef()
-  const opts = { color: color === 'color', hebrew: hebrew === 'yes', holidays: hebrew === 'yes', notes: true, title }
+  const opts = { color: color === 'color', hebrew: hebrew === 'yes', holidays: hebrew === 'yes', notes: true, title, parasha: hebrew === 'yes' && portions === 'yes' ? parasha : null }
   // Personal dates (birthdays, events): kept on this device, printed inside the days, and can go to / come from the phone's calendar as a file.
   const [events, setEvents] = useState([])
   const [evTitle, setEvTitle] = useState('')
@@ -227,6 +231,16 @@ export default function CalendarPrint({ preset }) {
   const [evNote, setEvNote] = useState('')
   const icsRef = useRef()
   useEffect(() => { setEvents(loadEvents()) }, [])
+  // The Torah portion of every Shabbat (read in Israel). The Hebrew calendar library is big, so it loads after the page.
+  useEffect(() => {
+    let on = true
+    const [y, m] = months[0]
+    import('../../utils/barMitzvah').then(({ shabbatotFrom }) => {
+      const list = shabbatotFrom(`${y}-${String(m + 1).padStart(2, '0')}-01`, 54).filter(s => !s.chag)
+      if (on) setParasha(new Map(list.map(s => [dayKey(new Date(`${s.iso}T12:00:00`)), s.parasha.replace('פרשת ', '')])))
+    }).catch(() => {})
+    return () => { on = false }
+  }, [months])
   const keep = list => { const next = list.slice(0, MAX_EVENTS); setEvents(next); saveEvents(next) }
   const addEvent = () => {
     const [y, m, d] = evDate.split('-').map(Number)
@@ -334,6 +348,7 @@ export default function CalendarPrint({ preset }) {
         <Choice label="תצוגה" value={view} onChange={setView} options={[['month', '🗓️ דף לכל חודש (12 דפים)'], ['year', '📄 כל השנה בדף אחד']]} />
         <Choice label="צבע" value={color} onChange={setColor} options={[['color', '🌈 צבעוני'], ['bw', '🖍️ שחור-לבן לצביעה']]} />
         <Choice label="תאריך עברי" value={hebrew} onChange={setHebrew} options={[['yes', 'עם תאריך עברי וחגים'], ['no', 'לועזי בלבד']]} />
+        {hebrew === 'yes' && view === 'month' && <Choice label="פרשת השבוע" value={portions} onChange={setPortions} options={[['yes', 'עם פרשת השבוע'], ['no', 'בלי']]} />}
         <div className="mx-auto max-w-sm"><Field label="כותרת אישית (לא חובה)" value={title} onChange={setTitle} placeholder={school ? 'למשל: הלוח של כיתה ב׳2' : 'למשל: לוח המשפחה של נועה'} /></div>
         {myDates}
         {decorate}
@@ -358,6 +373,7 @@ export default function CalendarPrint({ preset }) {
         { q: 'איך מרכזים את ימי ההולדת של כל המשפחה במקום אחד?', a: 'בחלק של ימי ההולדת מוסיפים כל יום הולדת פעם אחת ובוחרים כל שנה. מאותו רגע הוא מודפס בתוך הלוח בכל שנה, גם בלוח 2028, בלי להקליד שוב. אפשר גם לייבא קובץ יומן מיומן גוגל, ולהוריד את כל התאריכים כקובץ שמוסיף אותם ליומן בטלפון עם חזרה שנתית. הרשימה נשמרת במכשיר שלכם ולא נשלחת לאתר.' },
         { q: 'האם הלוח כולל תאריך עברי?', a: 'כן. בכל משבצת מופיע גם התאריך העברי, ובתחילת כל חודש עברי מופיע שם החודש. אפשר לבטל ולהשאיר לועזי בלבד.' },
         ...(answers.holidays ? [{ q: `מתי חלים החגים ב-${p.year}?`, a: answers.holidays }] : []),
+        { q: 'האם פרשת השבוע מופיעה בלוח?', a: 'כן. בדף של כל חודש שם הפרשה כתוב בכל שבת, לפי הקריאה בישראל. בשבת שחלה בחג מופיע שם החג. אפשר גם להדפיס בלי הפרשות.' },
         { q: 'אפשר להדפיס את כל השנה בדף אחד?', a: 'כן. בוחרים "כל השנה בדף אחד" ומקבלים 12 חודשים מוקטנים בדף A4, עם עיגול סביב ימי החג.' },
       ]}
       related={[{ label: 'טבלת מטלות לילדים', href: '/printables/chore-chart' }, { label: 'מערכת שעות להדפסה', href: '/printables/class-schedule' }, { label: 'טיימר ספירה לאחור', href: '/tools/countdown-timer' }, { label: 'כל החגים', href: '/holidays' }, { label: 'מה היום? התאריך העברי והלועזי', href: '/ma-hayom' }]}

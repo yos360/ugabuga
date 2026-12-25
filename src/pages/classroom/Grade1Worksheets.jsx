@@ -11,7 +11,19 @@ const GROUPS = [
     { to: '/letters', title: 'לימוד אותיות', desc: 'עמוד לכל אות: איך כותבים, מילים ודף תרגול.' },
     { to: '/letters/sounds', title: 'צליל פותח וצליל סוגר', desc: 'משחק ודפי עבודה: באיזו אות מתחילה המילה?' },
   ] },
+  { title: 'למורה של כיתה א׳', items: [
+    { to: '/classroom/warm-up', title: 'חימום לפני השיעור', desc: 'הפסקת תנועה של 2–5 דקות על המקרן, עם טיימר.' },
+    { to: '/printables/letter-flashcards', title: 'כרטיסיות אותיות', desc: 'כרטיסיות להדפסה ללוח, למרכזי למידה ולמשחקים.' },
+    { to: '/classroom/report-card-comments', title: 'הערכה מילולית בתעודה', desc: 'בנק משפטים מוכנים לתלמיד ולתלמידה.' },
+    { to: '/classroom/by-grade', title: 'חומרים למורים לפי כיתה', desc: 'כל הכלים לכיתה, מסודרים לפי שכבת גיל.' },
+  ] },
+  { title: 'חוברות עבודה', items: [
+    { to: '/booklets/hebrew-grade-1', title: 'חוברת עברית לכיתה א׳', desc: 'חוברת שלמה להדפסה או לשמירה כ־PDF.' },
+    { to: '/booklets/math-grade-1', title: 'חוברת חשבון לכיתה א׳', desc: 'חוברת שלמה להדפסה או לשמירה כ־PDF.' },
+    { to: '/booklets/spelling', title: 'חוברת שגיאות כתיב', desc: '14 עמודים לכיתות א׳–ג׳, עם דף תשובות.' },
+  ] },
   { title: 'חשבון', items: [
+    { to: '/printables/math-worksheets', title: 'דפי עבודה בחשבון', desc: 'תרגילים חדשים בכל הדפסה, לפי כיתה.' },
     { to: '/math/games/grade-1', title: 'משחקי חשבון לכיתה א׳', desc: 'שלושה משחקי חשבון אונליין לפי תוכנית הלימודים.' },
     { to: '/holidays/hanukkah/math', title: 'חשבון של חנוכה', desc: 'בעיות מילוליות עם נרות וסופגניות, לכיתה א׳ ומעלה.' },
   ] },
@@ -23,12 +35,13 @@ const GROUPS = [
 
 export default function Grade1Worksheets() {
   return <main className="mx-auto max-w-4xl px-4 py-8">
-    <SEO title="דפי עבודה לכיתה א׳ — להדפסה ולתרגול" description="כל דפי העבודה, המשחקים והתרגולים לכיתה א׳ במקום אחד: עברית, קריאה, אותיות, חשבון ודפי חגים. חינם ובלי הרשמה." path={PATH} />
+    <SEO title="דפי עבודה לכיתה א׳ להדפסה: חומרים למורה ולהורים, בחינם" description="חומרים ודפי עבודה לכיתה א׳ להדפסה: עברית, קריאה, אותיות, חשבון, חוברות וחגים. למורות ולהורים, בחינם ובלי הרשמה, ומותר לצלם לכל הכיתה." path={PATH} />
     <header className="text-center">
       <h1 className="text-4xl font-bold sm:text-5xl">✏️ דפי עבודה לכיתה א׳</h1>
       <p className="mx-auto mt-3 max-w-2xl text-lg text-[var(--muted-foreground)]">
         כל החומר לכיתה א׳ באתר במקום אחד: עברית וקריאה, אותיות, חשבון ודפי עבודה לחגים. בוחרים נושא, פותחים, ומדפיסים או פותרים על המסך.
       </p>
+      <p className="mx-auto mt-3 max-w-2xl rounded-2xl bg-green-50 px-4 py-3 text-lg font-bold">👩‍🏫 למורות: מותר להדפיס ולצלם את הדפים לכל התלמידים בכיתה, בחינם ובלי הרשמה.</p>
     </header>
     {GROUPS.map(g => <section key={g.title} className="mt-8">
       <h2 className="mb-3 text-2xl font-bold">{g.title}</h2>
