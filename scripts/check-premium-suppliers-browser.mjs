@@ -15,7 +15,7 @@ try {
       const name = new URL(req.url()).pathname.split('/').pop()
       const slug = req.method() === 'POST' ? req.postDataJSON()?.p_slug : null
       const t = suppliers.find(s=>s.slug===slug)
-      const result = name === 'supplier_public_get' ? t || null : name === 'suppliers_public_list' ? suppliers : null
+      const result = name === 'supplier_public_get' ? t || null : name === 'suppliers_public_list' ? suppliers : name==='supplier_trial_offer'?{version:'premium-trial-v2',days:30,monthly_price_ils:'50.00',basic_version:'supplier-launch-v2',basic_monthly_ils:'10.00',basic_trial_days:30,basic_limit:50,basic_remaining:2,billing:false}:null
       await route.fulfill({ json:result, headers:{'access-control-allow-origin':'*'} })
     })
     await context.route(url => /^https?:/.test(url.protocol) && url.origin !== new URL(base).origin, async r => {
@@ -39,9 +39,9 @@ try {
     }
     await page.goto(base+'/suppliers')
     for (const s of suppliers) await page.locator('#premium-examples a[href="/suppliers/'+s.slug+'"]').waitFor()
-    assert.match(await page.locator('#premium-examples').locator('..').innerText(),/49\.90/)
-    assert.match(await page.locator('#premium-examples').locator('..').innerText(),/500/)
-    assert.match(await page.locator('#premium-examples').locator('..').innerText(),/אין חיוב/)
+    await page.getByText('חודש ניסיון חינם (30 יום)',{exact:true}).waitFor(); assert.match(await page.locator('#premium-examples').locator('..').innerText(),/50 ₪/)
+    assert.match(await page.locator('#premium-examples').locator('..').innerText(),/10 ₪/)
+    assert.match(await page.locator('#premium-examples').locator('..').innerText(),/חיוב אוטומטי/)
     const a=suppliers[0]; a.plan='card'
     await page.goto(base+'/suppliers/'+a.slug)
     await page.getByRole('heading',{name:a.name,exact:true}).waitFor()

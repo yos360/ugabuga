@@ -7,7 +7,7 @@ import SupplierLanding from './SupplierLanding'
 import { uploadImage } from '../../utils/suppliersDb'
 import { SUPPLIER_CATEGORIES, SUPPLIER_AREAS, TEMPLATES } from '../../data/supplierOptions'
 
-const EMPTY = { name: '', tagline: '', about: '', category: '', area: '', tags: [], logo_url: '', cover_url: '', whatsapp: '', phone: '', instagram: '', facebook: '', tiktok: '', youtube: '', website: '', gallery: [], videos: [], services: [], template: 1 }
+const EMPTY = { name: '', tagline: '', about: '', category: '', area: '', tags: [], logo_url: '', cover_url: '', whatsapp: '', phone: '', instagram: '', facebook: '', tiktok: '', youtube: '', website: '', gallery: [], videos: [], services: [], template: 1, page_accent: '' }
 const fixUrl = v => { const t = (v || '').trim(); if (!t) return ''; if (/^http:\/\//i.test(t)) return t.replace(/^http:/i, 'https:'); return /^https:\/\//i.test(t) ? t : `https://${t}` }
 // Social fields accept a username (@name), a partial address or a full link.
 const SOCIAL_BASE = { instagram: ['instagram.com/', ''], facebook: ['facebook.com/', ''], tiktok: ['tiktok.com/@', ''], youtube: ['youtube.com/@', ''] }
@@ -88,19 +88,19 @@ function ListEdit({ items, onChange, fields, addLabel, max }) {
   </div>
 }
 
-export default function SupplierEditor({ initial, mode = 'supplier', onSave, saveLabel = 'שמירה' }) {
+export default function SupplierEditor({ initial, mode = 'supplier', onSave, saveLabel = 'שמירה', canSave = true }) {
   const owner = mode === 'owner'
   const [f, setF] = useState(() => ({ ...EMPTY, ...(initial || {}), tags: initial?.tags || [] }))
   const [tagDraft, setTagDraft] = useState('')
   const [busy, setBusy] = useState(false), [msg, setMsg] = useState(null), [preview, setPreview] = useState(false)
   const set = (k, v) => setF(x => ({ ...x, [k]: v }))
-  const isPage = f.plan === 'page'
+  const isPage = (owner ? f.plan : initial?.plan) === 'page'
   const digits = v => (v || '').replace(/\D/g, '')
   const [otherPhone, setOtherPhone] = useState(() => !!digits(initial?.phone) && digits(initial?.phone) !== digits(initial?.whatsapp))
   const addTag = () => { const t = tagDraft.trim(); if (t && f.tags.length < 6 && !f.tags.includes(t)) set('tags', [...f.tags, t]); setTagDraft('') }
 
   const submit = async e => {
-    e.preventDefault(); setBusy(true); setMsg(null)
+    e.preventDefault(); if (!canSave || busy) return; setBusy(true); setMsg(null)
     const p = { ...f, gallery: f.gallery.filter(g => g.url), videos: f.videos.filter(v => v.url), services: f.services.filter(s => s.title?.trim()) }
     if (!otherPhone || !digits(p.phone)) p.phone = p.whatsapp
     for (const k of ['instagram', 'facebook', 'tiktok', 'youtube', 'website']) p[k] = socialUrl(k, p[k])
@@ -113,7 +113,7 @@ export default function SupplierEditor({ initial, mode = 'supplier', onSave, sav
       {owner && <Box title="⚙️ ניהול (רק אתה רואה)" tone="bg-violet-50">
         <div className="grid gap-3 sm:grid-cols-3">
           <Field label="סטטוס"><select value={f.status || 'approved'} onChange={e => set('status', e.target.value)} className={input}><option value="approved">✅ מפורסם</option><option value="pending">⏳ ממתין</option><option value="hidden">🙈 מוסתר</option></select></Field>
-          <Field label="סוג"><select value={f.plan || 'card'} onChange={e => set('plan', e.target.value)} className={input}><option value="card">כרטיס חינמי</option><option value="page">⭐ דף נחיתה</option></select></Field>
+          <Field label="סוג"><select value={f.plan || 'card'} onChange={e => set('plan', e.target.value)} className={input}><option value="card">כרטיס בסיסי</option><option value="page">⭐ הרשאת דף נחיתה ידנית</option></select></Field>
           <Field label="כתובת הדף" hint="באנגלית"><input value={f.slug || ''} onChange={e => set('slug', e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))} placeholder="magic-dani" dir="ltr" className={input} /></Field>
         </div>
       </Box>}
@@ -152,7 +152,7 @@ export default function SupplierEditor({ initial, mode = 'supplier', onSave, sav
           מספר אחר לחיוג
         </label>
         {otherPhone && <Field label="טלפון לחיוג"><input value={f.phone || ''} onChange={e => set('phone', e.target.value)} inputMode="tel" placeholder="050-1234567" dir="ltr" className={input} /></Field>}
-        <p className="text-sm text-slate-500">כל לחיצה על וואטסאפ או חיוג נספרת — תראו כמה פניות הגיעו מעוגה בוגה.</p>
+        <p className="text-sm text-slate-500">באזור האישי תוכלו לראות לחיצות שנמדדו על כפתורי וואטסאפ וטלפון. לחיצה אינה בהכרח פנייה שהושלמה.</p>
       </Box>
 
       <Box title="🌐 רשתות חברתיות">
@@ -178,6 +178,7 @@ export default function SupplierEditor({ initial, mode = 'supplier', onSave, sav
             <b className="mt-1 block text-sm">{t.id}. {t.name}</b><span className="block text-xs text-slate-500">{t.hint}</span>
           </button>)}</div>
         </div>
+        {initial && Object.hasOwn(initial, 'page_accent') && <div className="rounded-2xl border border-slate-200 bg-white p-3"><span className="mb-2 block font-bold">צבע מותאם למותג</span><div className="flex flex-wrap items-center gap-2">{['#f28c28','#0f766e','#7c3aed','#2563eb','#be185d'].map(color=><button type="button" key={color} onClick={()=>set('page_accent',color)} aria-label={`צבע ${color}`} aria-pressed={f.page_accent===color} className={`size-10 rounded-full border-2 ${f.page_accent===color?'border-slate-950 ring-2 ring-slate-400':'border-slate-200'}`} style={{background:color}}/>)}<label className="flex items-center gap-2 text-sm font-bold">צבע אישי<input aria-label="צבע אישי" type="color" value={f.page_accent||'#f28c28'} onChange={e=>set('page_accent',e.target.value)} className="h-10 w-12"/></label><button type="button" onClick={()=>set('page_accent','')} className="text-sm font-bold underline">ברירת מחדל</button></div><p className="mt-1 text-xs">הצבע מופיע בפסי הדגשה, בלי לפגוע בקריאות הטקסט.</p></div>}
         <div><span className="mb-2 block font-bold">גלריה <span className="text-sm font-normal text-slate-500">(עד 30 תמונות)</span></span><GalleryPick items={f.gallery} onChange={v => set('gallery', v)} asOwner={owner} /></div>
         <div><span className="mb-2 block font-bold">סרטונים <span className="text-sm font-normal text-slate-500">(קישור מיוטיוב, אינסטגרם, טיקטוק או פייסבוק)</span></span>
           <ListEdit items={f.videos} onChange={v => set('videos', v)} max={12} addLabel="＋ הוספת סרטון" fields={[['url', 'https://youtube.com/…'], ['title', 'כותרת (לא חובה)']]} /></div>
@@ -187,14 +188,14 @@ export default function SupplierEditor({ initial, mode = 'supplier', onSave, sav
       </Box>}
 
       <div className="flex flex-wrap items-center gap-3">
-        <button disabled={busy} className="min-h-[52px] flex-1 rounded-2xl bg-[var(--ink)] px-6 text-lg font-bold text-white disabled:opacity-60 sm:flex-none">{busy ? 'שומרים…' : saveLabel}</button>
+        <button disabled={busy || !canSave} className="min-h-[52px] flex-1 rounded-2xl bg-[var(--ink)] px-6 text-lg font-bold text-white disabled:opacity-60 sm:flex-none">{busy ? 'שומרים…' : saveLabel}</button>
         {msg && <span role="status" className={`font-bold ${msg.ok ? 'text-emerald-700' : 'text-rose-700'}`}>{msg.text}</span>}
       </div>
     </div>
 
     <aside className="lg:sticky lg:top-4 lg:self-start">
       <p className="mb-2 font-bold text-slate-600">👀 ככה הכרטיס ייראה:</p>
-      <SupplierCard s={{ ...f, name: f.name || 'שם העסק', slug: f.slug || 'preview' }} live={false} />
+      <SupplierCard s={{ ...f, plan: isPage ? 'page' : 'card', name: f.name || 'שם העסק', slug: f.slug || 'preview' }} live={false} />
     </aside>
 
     {preview && createPortal(<div className="fixed inset-0 z-50 overflow-y-auto bg-[var(--background)]" role="dialog" aria-modal="true" aria-label="תצוגה מקדימה">

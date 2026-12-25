@@ -7,6 +7,7 @@ import { Logo, SocialLinks, ContactButtons } from '../../components/suppliers/Su
 import CoverImage from '../../components/suppliers/CoverImage'
 import { coverSrc } from '../../utils/coverImage'
 import SupplierLanding from '../../components/suppliers/SupplierLanding'
+import { PublicSupplierContent } from '../../components/suppliers/SupplierPageContent'
 import PremiumShowcase from '../../components/suppliers/PremiumShowcase'
 import ProfetaShowcase from '../../components/suppliers/ProfetaShowcase'
 import { getPremiumExample } from '../../data/premiumSupplierExamples'
@@ -57,6 +58,7 @@ export default function SupplierPage() {
     <SEO title={supplierPageTitle(s)} description={(premiumExample?.about || s.about || s.tagline || `${s.name} — ${cat?.short || 'ספק לימי הולדת ואירועי ילדים'}`).slice(0, 155)} path={`/suppliers/${s.slug}`} image={coverSrc(s.cover_url) || s.logo_url || undefined} structuredData={supplierSchema(s)} />
     <Breadcrumbs items={crumbs} />
     {profeta ? <ProfetaShowcase /> : premiumExample ? <PremiumShowcase s={s} example={premiumExample} /> : s.plan === 'page' ? <SupplierLanding s={s} /> : <Profile s={s} />}
+    {s.plan === 'page' && <PublicSupplierContent key={s.id} card={s} />}
     <nav className="mx-auto mt-8 flex max-w-2xl flex-wrap justify-center gap-2 text-center" aria-label="עוד ספקים">
       {cat && <Link to={categoryPagePath(cat.slug)} className="rounded-2xl border-2 border-[var(--ink)] bg-white px-5 py-3 font-bold">{cat.emoji} עוד {cat.more} ←</Link>}
       <Link to="/suppliers" className="rounded-2xl border-2 border-slate-200 bg-white px-5 py-3 font-bold">לכל הספקים</Link>

@@ -7,6 +7,9 @@ import { suppliersDb } from '../../utils/suppliersDb'
 import { categoryLabel } from '../../data/supplierOptions'
 import { categoryPageBySlug } from '../../data/supplierCategoryPages'
 import TrafficProof from '../../components/suppliers/TrafficProof'
+import { AdminSocialQueue } from '../../components/suppliers/SupplierSocialQueue'
+import { AdminSupplierContent } from '../../components/suppliers/SupplierPageContent'
+import { useLaunchOffer } from '../../components/suppliers/SupplierPlans'
 import useModalDialog from '../../hooks/useModalDialog'
 
 const FILTERS = [['all', 'הכול'], ['pending', '⏳ ממתינים'], ['request', '⭐ ביקשו דף'], ['approved', '✅ מפורסמים'], ['hidden', '🙈 מוסתרים']]
@@ -17,18 +20,23 @@ const JOIN_URL = 'https://ugabuga.co.il/suppliers/me'
 const INVITE_TEXT = `היי! 🎈
 אני מעוגה בוגה, האתר של משחקים ופעילויות לימי הולדת, ופתחנו אזור ספקים להורים שמתכננים מסיבה.
 
-🎁 כרטיס ספק בחינם:
+🎁 כרטיס ספק:
 ✅ לוגו, תמונה וקצת עליך
 ✅ פנייה ישירה אליך בוואטסאפ, בלי עמלות ובלי תיווך
-✅ רואים כמה צפו וכמה פנו
+✅ רואים צפיות ולחיצות ליצירת קשר
 
 ⭐ ובקרוב בוגה פרימיום: עמוד ספק מקצועי עם גלריה, חבילות והמלצות, שאפשר לשלוח ללקוחות ולשים בביו באינסטגרם.
 
 ההרשמה לוקחת 2 דקות, אפשר גם עם חשבון גוגל:
 ${JOIN_URL}`
 
-function InviteBox() {
-  const [text, setText] = useState(INVITE_TEXT), [copied, setCopied] = useState(false)
+const LAUNCH_INVITE=`היי! 🎈
+אנחנו מזמינים ספקי ימי הולדת לעוגה בוגה. כרטיס בסיסי עם פנייה ישירה ונתוני לחיצות ב־10 ₪ לחודש; 50 הספקים החדשים הראשונים מקבלים 30 יום חינם מהאישור.
+פרימיום: דף עסק אישי עם גלריה ועיצוב, 30 יום ניסיון חינם ואז 50 ₪ לחודש אם בוחרים להמשיך. אין חיוב אוטומטי.
+ההרשמה קלה: ${JOIN_URL}`
+function InviteBox({offer}) {
+  const defaultText=offer?LAUNCH_INVITE:INVITE_TEXT
+  const [text, setText] = useState(defaultText), [copied, setCopied] = useState(false)
   const copy = async () => { try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 2000) } catch { /* ignore */ } }
   return <details className="mb-6 rounded-3xl border-2 border-emerald-200 bg-emerald-50 p-4">
     <summary className="cursor-pointer text-lg font-black">📨 הזמנה לספקים: טקסט ולינק להרשמה</summary>
@@ -37,7 +45,7 @@ function InviteBox() {
       <a href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener" className="rounded-xl bg-[#25D366] px-4 py-2 font-bold text-white">💬 שליחה בוואטסאפ</a>
       <button type="button" onClick={copy} className="rounded-xl border-2 border-slate-800 bg-white px-4 py-2 font-bold">{copied ? '✓ הועתק' : '📋 העתקת הטקסט'}</button>
       <button type="button" onClick={() => navigator.clipboard?.writeText(JOIN_URL)} className="rounded-xl border-2 border-slate-200 bg-white px-4 py-2 font-bold">🔗 העתקת הלינק בלבד</button>
-      <button type="button" onClick={() => setText(INVITE_TEXT)} className="px-2 text-sm text-slate-500 underline">איפוס הטקסט</button>
+      <button type="button" onClick={() => setText(defaultText)} className="px-2 text-sm text-slate-500 underline">איפוס הטקסט</button>
     </div>
   </details>
 }
@@ -85,7 +93,14 @@ function SearchReport() {
   </section>
 }
 
+function ManualAccess({supplier,onDone}) {
+  const [plan,setPlan]=useState('basic'),[ref,setRef]=useState(''),[confirmed,setConfirmed]=useState(false),[busy,setBusy]=useState(false),[err,setErr]=useState('')
+  const run=async e=>{e.preventDefault();if(!confirmed||busy)return;setBusy(true);setErr('');try{await suppliersDb.grantAccess(supplier.id,plan,ref.trim());setRef('');setConfirmed(false);onDone()}catch(x){setErr(x.message)}finally{setBusy(false)}}
+  if(!supplier.basic_access||!(supplier.status==='approved'||(supplier.status==='pending'&&supplier.has_live_snapshot)))return null
+  return <details className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3"><summary className="cursor-pointer font-bold">תיעוד תשלום ידני שהתקבל (לא סליקה)</summary><form className="mt-2 space-y-2" onSubmit={run}><select className="w-full rounded-xl border p-2" value={plan} onChange={e=>{setPlan(e.target.value);setConfirmed(false)}}><option value="basic">בסיסי – 10 ₪</option><option value="premium">פרימיום – 50 ₪</option></select><label className="block">מזהה אסמכתה, ללא מידע אישי<input className="w-full rounded-xl border p-2" value={ref} onChange={e=>{setRef(e.target.value);setConfirmed(false)}} required minLength={4} maxLength={80} pattern="[A-Za-z0-9_-]+" dir="ltr"/></label><label className="flex items-start gap-2"><input type="checkbox" className="mt-1" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/>בדקתי שהתקבל בפועל תשלום מתאים לספק ולמסלול שבחר. התיעוד מפעיל 30 יום ואינו מחייב את הספק.</label><button className="rounded-xl bg-[var(--ink)] px-4 py-2 font-bold text-white disabled:opacity-50" disabled={busy||!confirmed||ref.trim().length<4}>תיעוד והפעלת גישה</button>{err&&<p role="alert" className="text-rose-800">{err}</p>}</form></details>
+}
 export default function AdminSuppliers() {
+  const offer=useLaunchOffer()
   const [list, setList] = useState(null), [err, setErr] = useState('')
   const [filter, setFilter] = useState('all')
   const [editing, setEditing] = useState(null) // supplier object, or {} for new
@@ -96,7 +111,7 @@ export default function AdminSuppliers() {
 
   const counts = useMemo(() => ({ pending: (list || []).filter(s => s.status === 'pending').length, request: (list || []).filter(s => s.page_request).length }), [list])
   const shown = (list || []).filter(s => filter === 'all' || (filter === 'request' ? s.page_request : s.status === filter))
-  const quick = async (s, patch) => { try { await suppliersDb.adminSave({ ...s, ...patch }); load() } catch (e) { setErr(e.message) } }
+  const quick = async (s, patch) => { try { if(s.review_revision && patch.status) await suppliersDb.adminSetStatus(s.id,patch.status,s.review_revision); else await suppliersDb.adminSave({ ...s, ...patch }); await load() } catch (e) { setErr(e.message); await load() } }
 
   return <div className="mx-auto max-w-5xl px-4 py-8" dir="rtl">
     <SEO title="ניהול ספקים" path="/admin/suppliers" noindex />
@@ -106,9 +121,11 @@ export default function AdminSuppliers() {
       <div className="flex gap-2"><a href="/admin/activity" className="rounded-xl border-2 border-slate-200 bg-white px-4 py-2 font-bold">📊 דוח פעילות</a>
         <button onClick={() => setEditing({})} className="rounded-xl bg-[var(--ink)] px-4 py-2 font-bold text-white">＋ ספק חדש</button></div>
     </div>
-    <InviteBox />
+    {offer!==undefined && <InviteBox key={offer?.basic_version||'legacy'} offer={offer} />}
     <TrafficProof forSuppliers={false} />
     <SearchReport />
+    <AdminSocialQueue />
+    <AdminSupplierContent />
     {err && <p className="mb-4 rounded-2xl bg-rose-50 p-4 font-bold text-rose-800">{err}</p>}
     <div className="mb-4 flex flex-wrap gap-2">{FILTERS.map(([id, l]) => <button key={id} onClick={() => setFilter(id)} className={`rounded-full border-2 px-3 py-1.5 text-sm font-bold ${filter === id ? 'border-violet-600 bg-violet-600 text-white' : 'border-slate-200 bg-white'}`}>{l}</button>)}</div>
 
@@ -120,6 +137,7 @@ export default function AdminSuppliers() {
             <div className="flex flex-wrap items-center gap-2"><b className="text-lg">{s.name}</b>
               <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${BADGE[s.status]}`}>{LABEL[s.status]}</span>
               {s.plan === 'page' && <span className="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-bold text-violet-900">⭐ דף נחיתה · תבנית {s.template}</span>}
+              {s.basic_access && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold">{s.basic_access.state==='legacy'?'הטבה קיימת':s.basic_access.is_public?'מוצג באתר':'ממתין לזכאות'}{s.basic_access.requested?' · ביקש בסיסי':''}</span>}
               {s.page_request && <span className="rounded-full bg-orange-100 px-2 py-0.5 text-xs font-bold text-orange-900">🔔 ביקש/ה דף נחיתה</span>}
             </div>
             <p className="truncate text-sm text-slate-600">{[categoryLabel(s.category), s.area, s.has_user ? 'נרשם/ה בעצמו/ה' : 'נוצר על ידך'].filter(Boolean).join(' · ')}</p>
@@ -127,14 +145,16 @@ export default function AdminSuppliers() {
           </div>
         </div>
         <div className="mt-3 flex flex-wrap gap-2 text-sm">
-          {s.status !== 'approved' && <button onClick={() => quick(s, { status: 'approved' })} className="rounded-xl bg-emerald-600 px-3 py-2 font-bold text-white">✅ אישור ופרסום</button>}
-          {s.status === 'approved' && <button onClick={() => quick(s, { status: 'hidden' })} className="rounded-xl border-2 border-slate-300 px-3 py-2 font-bold">🙈 הסתרה</button>}
-          {s.plan !== 'page' ? <button onClick={() => quick(s, { plan: 'page' })} className="rounded-xl border-2 border-violet-300 px-3 py-2 font-bold text-violet-800">⭐ הפעלת דף נחיתה</button>
-            : <button onClick={() => quick(s, { plan: 'card' })} className="rounded-xl border-2 border-slate-300 px-3 py-2 font-bold">חזרה לכרטיס</button>}
+          {s.status !== 'approved' && <button onClick={() => quick(s, { status: 'approved' })} className="rounded-xl bg-emerald-600 px-3 py-2 font-bold text-white">✅ אישור כרטיס</button>}
+          {(s.status === 'approved' || s.basic_access?.is_public) && <button onClick={() => quick(s, { status: 'hidden' })} className="rounded-xl border-2 border-slate-300 px-3 py-2 font-bold">🙈 הסתרה</button>}
+          {s.plan !== 'page' && (!s.basic_access || s.basic_access.state==='legacy') ? <button onClick={() => quick(s, { plan: 'page' })} className="rounded-xl border-2 border-violet-300 px-3 py-2 font-bold text-violet-800">⭐ הרשאת דף נחיתה ידנית</button>
+            : s.plan==='page' ? <button onClick={() => quick(s, { plan: 'card' })} className="rounded-xl border-2 border-slate-300 px-3 py-2 font-bold">חזרה לכרטיס</button> : null}
           <button onClick={() => setEditing(s)} className="rounded-xl border-2 border-slate-800 px-3 py-2 font-bold">✏️ עריכה</button>
-          {s.status === 'approved' && <a href={`/suppliers/${s.slug}`} target="_blank" rel="noopener" className="rounded-xl border-2 border-slate-200 px-3 py-2 font-bold">👀 צפייה</a>}
+          {(s.basic_access?.is_public ?? s.status==='approved') && <a href={`/suppliers/${s.slug}`} target="_blank" rel="noopener" className="rounded-xl border-2 border-slate-200 px-3 py-2 font-bold">👀 צפייה</a>}
           <button onClick={() => setConfirmDel(s)} className="rounded-xl px-3 py-2 text-rose-700 underline">מחיקה</button>
         </div>
+        {s.basic_access && s.basic_access.state!=='legacy' && <button className="mt-3 text-sm font-bold text-blue-800 underline" onClick={async()=>{if(!window.confirm('האם ניתנה לספק הזה הבטחה לכרטיס בסיסי חינם לפני השקת התמחור?'))return;try{await suppliersDb.preserveBasic(s.id);await load()}catch(e){setErr(e.message)}}}>כיבוד הבטחה קודמת לכרטיס חינם</button>}
+        <ManualAccess supplier={s} onDone={load}/>
       </li> })}</ul>}
 
     {editing && createPortal(<div className="fixed inset-0 z-50 overflow-y-auto bg-[var(--background)]" role="dialog" aria-modal="true" aria-label="עריכת ספק">
