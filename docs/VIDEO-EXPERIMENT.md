@@ -24,16 +24,25 @@ unless this file says otherwise. Tutorials and unseen videos on YouTube are not 
 |---|---|---|---|
 | 2026-12-24 | riddle | חידה על שולחן הילדים בחתונה (מוכן: uploads/2026-12-24) | /wedding/kids-booklet |
 | 2026-12-25 | family-duel | שלוש שאלות מהירות להורים נגד ילדים, לשולחן שישי. התשובה לשאלה השלישית באתר | /time-tunnel |
-| 2026-12-27 | teacher-pain | כאב אמיתי ומצחיק של מורה בשנייה הראשונה, והדף פותר אותו במהלך אחד | /classroom/by-grade |
+| 2026-12-27 | picture-sums | חידת חשבון עם ציורים קטנים (חיות או פירות), פרט אחד משתנה בשורה האחרונה, ארבע תשובות א, ב, ג, ד. לא החידה שכבר עלתה | /riddles |
 | 2026-12-28 | letter-sequence | חידה מספר 4 מ-src/data/boardPuzzles.js, מילה במילה: סדרת אותיות חדשה עם ארבע תשובות א, ב, ג, ד ושעון של 5 שניות (מה שהביא הכי הרבה תגובות) | /board?z=4 |
-| 2026-12-29 | bagrut-trick | טיפ אחד שעובד לבגרות, לתלמידי תיכון, קצבי ובלי דמויות לילדים | /bagrut |
-| 2026-12-30 | find-the-mistake | משפט אחד עם טעות שגם מבוגרים עושים. חמש שניות. הפתרון באתר | /learn/dictation |
-| 2026-12-31 | who-is-hiding | ציור שנחשף פס אחרי פס, עוצרים לפני הפנים: א, ב, ג או ד? | /printables/coloring |
+| 2026-12-29 | picture-puzzle | חידה שרואים במבט אחד: מספר מוסתר, גפרורים או "כמה יש בציור", ארבע תשובות ושעון. לא חידת החניה, היא כבר עלתה | /riddles |
+| 2026-12-30 | proverb | משלימים פתגם ממילה אחת, שלושה פתגמים שמתקשים, השלישי בלי תשובה בסרטון | /riddles |
+| 2026-12-31 | who-am-i | חידת "מי אני" מקורית בחרוזים, שלושה רמזים בזה אחר זה בתוך נוף מצויר, ואז שעון. לא מראים את הדבר עצמו | /riddles |
 | 2027-01-01 | letter-sequence | חידה מספר 7 מ-src/data/boardPuzzles.js, מילה במילה: סדרת אותיות או מילים אחרת, במראה אחר לגמרי, ארבע תשובות א, ב, ג, ד | /board?z=7 |
 | 2027-01-03 | true-story | הסיפור האמיתי מחדשות לילדים של היום, בתור שאלה | /news |
 | 2027-01-04 | story-cliffhanger | סיפור מונפש קצר ומקורי שנעצר ברגע הכי מותח | /learn/reading |
 | 2027-01-05 | letter-sequence | חידה מספר 10 מ-src/data/boardPuzzles.js, מילה במילה: סדרה שלישית, קשה יותר, ארבע תשובות א, ב, ג, ד | /board?z=10 |
 | 2027-01-06 | silent-comedy | בדיחה של 15 שניות בלי מילים עם דמות שלנו בכיתה, עם טוויסט | /live |
+
+**The channel week, 25.12.2026 to 1.1.2027** (owner, 25.12.2026: check which videos work best in each channel and make videos accordingly). The rows above up to 1.1 are already changed.
+What the numbers said (views, small numbers, a direction and not a proof):
+- YouTube Shorts: a "who am I" riddle 763, sums with animals 431, a hidden parking number 389, proverbs 232, cats and mice 221. The median of 94 videos is 8.
+- TikTok: a pixel scene with a challenge 326 to 426; plain cards 68 to 93; letter sequences get the comments.
+- Facebook page: counting the Hanukkah candles 157; "בוגה לייב" cards 0 to 4. The first clock puzzle 49 in eleven hours, the best since the beginning of December.
+- Instagram (no access without the owner): 16 to 151, hard questions lead, supplier cards are weakest.
+So every video this week is a riddle seen in one look, in a rich moving scene, never a card on a plain background. The four moved formats (teacher-pain, bagrut-trick, find-the-mistake,
+who-is-hiding) wait for the check on 2.1.2027. The answer must be on a live page or on the board: look for a riddle that is already on the site, and check it there.
 
 Pick the most exact page for the video, and check that it answers 200 on the live site.
 
