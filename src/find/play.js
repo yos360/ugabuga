@@ -40,13 +40,16 @@ export function mount(root, { hero, t, url, tz, rtl = false, share, track = () =
     } else if (o) { found.add(o.k); ring(o, '#11806b'); list(); msg(found.size === 8 ? t.all : t.got.replace('{x}', t.things[o.k]).replace('{n}', 8 - found.size)) }
     else msg(t.miss[Math.floor(Math.random() * t.miss.length)])
   })
-  function print(color) {
+  function fill(color) {
     const p = scene(day, hero, color)
     $('.fd-sheet').innerHTML = `<div class="fd-h"><span>${small(heroSvg(hero, color), '-42 -124 84 132')}</span><div><h2>${t.sheetTitle}</h2><p>${t.sheetSub}</p></div><p class="fd-name">${t.name}</p></div>
       <svg class="fd-big" viewBox="0 0 ${W} ${H}">${p.svg}</svg><ul>${p.things.map(o => `<li>${icon(o.k, color)}${t.things[o.k]}</li>`).join('')}</ul><p class="fd-foot">${t.day.replace('{n}', day)} · ${t.places[p.place]} · ${url.replace('https://', '')}</p>`
-    document.documentElement.classList.add('fd-printing'); track(color ? 'find-print-color' : 'find-print')
-    addEventListener('afterprint', () => document.documentElement.classList.remove('fd-printing'), { once: true }); window.print()
+    document.documentElement.classList.add('fd-printing')
+    addEventListener('afterprint', () => document.documentElement.classList.remove('fd-printing'), { once: true })
   }
+  // Every way of printing this page (its own buttons, the site's print button, Ctrl+P) gives the sheet
+  addEventListener('beforeprint', () => { if (root.isConnected && $('.fd-sheet') && !document.documentElement.classList.contains('fd-printing')) fill(false) })
+  function print(color) { track(color ? 'find-print-color' : 'find-print'); fill(color); window.print() }
   root.addEventListener('click', e => {
     const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return
     if (a === 'prev') open(day - 1); if (a === 'next') open(day + 1)
