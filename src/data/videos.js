@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'FzPG-_Xqaak', kind: 'tutorial', title: 'דפי עבודה בזמנים באנגלית: Present Simple ועוד', paths: ['/learn/english-grammar/worksheets'], category: 'learning', date: '2026-12-25',
+    desc: 'מדריך קצר לדפי העבודה בזמנים באנגלית: בוחרים זמן ורמה, משלימים פעלים, בודקים תשובות על המסך, מקבלים דף חדש בלחיצה ומדפיסים דף לתלמיד ודף תשובות. חינם ובלי הרשמה.' },
   { id: '3oXlCwoq7Yg', kind: 'tutorial', title: 'לוח הסעות לבית הספר ולחוגים: תורנות הורים', paths: ['/tools/hasaot'], category: 'tools', date: '2026-12-24',
     desc: 'מדריך קצר ללוח ההסעות להורים: בוחרים יעד, ימים ושעות, מוסיפים משפחות, והלוח מחלק את התורות בצורה הוגנת. שולחים קישור אחד לכולם, וכשמישהו לא יכול להסיע, משפחה אחרת לוקחת את ההסעה בלחיצה. חינם ובלי הרשמה.' },
   { id: 'Wfbf0wmwV5U', kind: 'tutorial', title: 'חשבון בכסף: דפי עבודה בקניות ועודף לכיתות א׳–ג׳', paths: ['/printables/money-worksheets'], category: 'learning', date: '2026-12-23',
@@ -218,6 +220,7 @@ export const VIDEOS = [
 
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
+  '/learn/english-grammar/worksheets': 'דפי עבודה בזמנים',
   '/tools/hasaot': 'לוח הסעות',
   '/printables/money-worksheets': 'חשבון בכסף',
   '/learn/arabic': 'ערבית',
