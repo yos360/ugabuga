@@ -1,6 +1,7 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-25', emoji: '📏', title: 'חמש חידות תמונה חדשות', blurb: 'מה הגובה של בוגה, כמה תותים צריך במאזניים וכמה מלבנים מסתתרים בציור. קודם מנחשים, ואז פותחים את התשובה.', to: '/riddles/daily' },
   { date: '2026-12-24', emoji: '🔺', title: 'קו, עיגול, משולש וריבוע בגן', blurb: 'ארבעה מפגשים לגננת: הולכים על הצורה, בונים אותה בקבוצה קטנה וממיינים, עם שני דפים להדפסה.', to: '/gan/lines-and-shapes', kind: 'print' },
   { date: '2026-12-24', emoji: '🏆', title: 'היצירה של החודש: חמישה קורסים במתנה', blurb: 'שלחו תמונה של משהו שהכנתם. בכל חודש אנחנו בוחרים יצירה אחת. וכל מי שההודעה שלו מתפרסמת בלוח מקבל מתנה קטנה.', to: '/board/rules', kind: 'family' },
   { date: '2026-12-24', emoji: '🧠', title: 'מבחן זיכרון עם אתגר חדש בכל יום', blurb: 'ריבועים, סדר ומספרים, ואתגר יומי שזהה לכולם. אפשר לשלוח לחבר קישור עם התוצאה שצריך לעקוף.', to: '/tools/number-memory-test', kind: 'play' },

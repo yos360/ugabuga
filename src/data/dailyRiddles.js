@@ -5,6 +5,57 @@
 // options (from 22.11.2026): four answers, one of them the answer — the riddle is then also a question in
 // בוגה לייב's "חידות" topic (liveQuizPacks.js), and its page links there. Not for 'image' riddles.
 export const DAILY_RIDDLES = [
+  // 25.12.2026: five picture riddles, drawn and checked by code (tools/riddles in the Thinkabara repository)
+  {
+    id: 'how-tall-is-buga', n: 23, date: '2026-12-25', type: 'חידת גובה', emoji: '📏', kind: 'image',
+    title: 'מה הגובה של בוגה?',
+    image: '/daily-riddles/how-tall-is-buga.svg',
+    lines: ['כשבוגה עומד על האבנים, הראש שלו בגובה 210 ס״מ מהרצפה.', 'כשהוא עומד לידן, האבנים גבוהות ממנו ב־50 ס״מ.'],
+    ask: 'מה הגובה של בוגה? בלי דף ועט',
+    answer: '80 ס״מ',
+    options: ['80 ס״מ', '130 ס״מ', '160 ס״מ', '50 ס״מ'],
+    why: 'האבנים ועוד בוגה הם 210. האבנים פחות בוגה הן 50. מורידים 50 מ־210, והאבנים נעלמות: נשארים שני בוגה, 160 ס״מ. אז בוגה אחד הוא 80 ס״מ והאבנים 130. מי שענה 160 שכח לחלק לשניים.',
+  },
+  {
+    id: 'pumpkin-scales', n: 22, date: '2026-12-25', type: 'חידת מאזניים', emoji: '⚖️', kind: 'image',
+    title: 'כמה תותים צריך במאזניים?',
+    image: '/daily-riddles/pumpkin-scales.svg',
+    lines: ['דלעת אחת שוקלת כמו ארבעה תפוחים.', 'תפוח אחד שוקל כמו שלושה תותים.', 'מה ישקול כמו דלעת ותפוח ביחד?'],
+    ask: 'כמה תותים צריך?',
+    answer: '15 תותים',
+    options: ['15 תותים', '12 תותים', '16 תותים', '7 תותים'],
+    why: 'דלעת היא 4 תפוחים, ועם התפוח הנוסף יש 5 תפוחים. כל תפוח הוא 3 תותים, ו־5 כפול 3 הם 15. מי שענה 12 שכח את התפוח הנוסף.',
+  },
+  {
+    id: 'how-many-rectangles', n: 21, date: '2026-12-25', type: 'חידת ספירה', emoji: '🔲', kind: 'image',
+    title: 'כמה מלבנים יש בציור?',
+    image: '/daily-riddles/how-many-rectangles.svg',
+    lines: ['מלבן גדול שמחולק לשישה חלקים שווים.', 'סופרים את כולם, גם את אלה שמורכבים מכמה חלקים.'],
+    ask: 'כמה מלבנים יש?',
+    answer: '18',
+    options: ['18', '6', '12', '14'],
+    why: 'סופרים לפי גודל: 6 מחלק אחד, 7 משני חלקים, 2 משלושה חלקים, 2 מארבעה, ועוד המלבן הגדול. ביחד 18. אפשר גם לבדוק ככה: לרוחב יש 6 דרכים לבחור התחלה וסוף, לגובה יש 3, ו־6 כפול 3 הם 18.',
+  },
+  {
+    id: 'hidden-digit', n: 20, date: '2026-12-25', type: 'ספרה חסרה', emoji: '🔍', kind: 'image',
+    title: 'איזו ספרה מסתתרת?',
+    image: '/daily-riddles/hidden-digit.svg',
+    lines: ['⁦6▢4 − 258 = 386⁩', 'ספרה אחת מתחבאת בתרגיל.'],
+    ask: 'איזו ספרה זו?',
+    answer: '4',
+    options: ['4', '3', '5', '6'],
+    why: 'מחברים בחזרה: 386 ועוד 258 הם 644. הספרה שהסתתרה היא 4.',
+  },
+  {
+    id: 'one-number-is-different', n: 19, date: '2026-12-25', type: 'חידת עיניים', emoji: '👀', kind: 'image',
+    title: 'מצאו את המספר השונה',
+    image: '/daily-riddles/one-number-is-different.svg',
+    lines: ['71 מהמספרים כאן זהים.', 'אחד מהם לא.'],
+    ask: 'תמצאו אותו בעשר שניות?',
+    answer: '639',
+    options: ['639', '693', '936', '396'],
+    why: 'בשורה הרביעית מלמעלה, במקום השביעי משמאל, כתוב 639. כל השאר הם 693. קשה לראות את זה כי אנחנו מזהים מספר שלם בבת אחת ולא שמים לב לסדר של הספרות.',
+  },
   {
     id: 'who-am-i-18', n: 18, date: '2026-11-24', type: '"מי אני?"', emoji: '🤔', kind: 'text', youtube: 'GcF4QeXyQ9I',
     title: 'מי אני? חידה קשה',
