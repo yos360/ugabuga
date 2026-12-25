@@ -38,7 +38,7 @@ const svgMap = {
   },
   'hebrew-letters': {
     title: 'אותיות עברית בנקודות',
-    desc: 'כל האותיות א–ת בשחור־לבן, בנקודות או בקווים מקווקווים למעבר בעיפרון, עם שורות לתרגול עצמאי.',
+    desc: 'אותיות בעברית להדפסה בחינם, דפוס וכתב יד: כל האותיות א–ת וחמש הסופיות למעבר בעיפרון, עם שורות לתרגול עצמאי. דפי A4 בשחור־לבן, לגן ולכיתה א׳, בלי הרשמה.',
     files: HEBREW_LETTERS.map(([en,he],i) => ({ name: 'אות '+he, file: `letter-he-${String(i+1).padStart(2,'0')}-${en}.svg` }))
   },
   'abc-letters': {
@@ -168,7 +168,7 @@ export default function PrintableCategory() {
     )
   }
 
-  if (slug === 'hebrew-letters') return <div className="mx-auto max-w-6xl px-4 py-8"><SEO title="אותיות עברית לתרגול כתיבה" description={cat.desc} path="/printables/hebrew-letters"/><Breadcrumbs items={[{label:'ראשי',href:'/'},{label:'דפים להדפסה',href:'/printables'},{label:cat.title}]}/><h1 className="mb-3 text-center text-4xl">אותיות עברית למעבר בעיפרון</h1><p className="mb-7 text-center">{cat.desc}</p><HebrewTracing/><HebrewLettersNext/></div>
+  if (slug === 'hebrew-letters') return <div className="mx-auto max-w-6xl px-4 py-8"><SEO title="אותיות בעברית להדפסה, דפוס וכתב — תרגול כתיבה" description={cat.desc} path="/printables/hebrew-letters"/><Breadcrumbs items={[{label:'ראשי',href:'/'},{label:'דפים להדפסה',href:'/printables'},{label:cat.title}]}/><h1 className="mb-3 text-center text-4xl">אותיות בעברית להדפסה, למעבר בעיפרון</h1><p className="mb-7 text-center">{cat.desc}</p><HebrewTracing/><HebrewLettersNext/></div>
   if (slug === 'abc-letters') return <div className="mx-auto max-w-6xl px-4 py-8"><SEO title="אותיות באנגלית לתרגול כתיבה — ABC למעבר בעיפרון" description={cat.desc} path="/printables/abc-letters"/><Breadcrumbs items={[{label:'ראשי',href:'/'},{label:'דפים להדפסה',href:'/printables'},{label:cat.title}]}/><h1 className="mb-3 text-center text-4xl">אותיות באנגלית למעבר בעיפרון</h1><p className="mb-7 text-center">{cat.desc}</p><HebrewTracing lang="en"/><AbcLettersNext/></div>
   if (slug === 'numbers') return <div className="mx-auto max-w-6xl px-4 py-8"><SEO title="מספרים ותרגילים לתרגול כתיבה — 0 עד 10 למעבר בעיפרון" description={cat.desc} path="/printables/numbers" structuredData={schema}/><Breadcrumbs items={[{label:'ראשי',href:'/'},{label:'דפים להדפסה',href:'/printables'},{label:cat.title}]}/><h1 className="mb-3 text-center text-4xl">מספרים ותרגילים למעבר בעיפרון</h1><p className="mb-4 text-center">{cat.desc}</p><Intro copy={copy}/><NumberTracing/><CategoryCopy copy={copy} title={cat.title}/></div>
 

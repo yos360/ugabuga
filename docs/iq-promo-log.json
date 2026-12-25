@@ -329,5 +329,57 @@
   "platform": "pinterest",
   "url": "",
   "status": "skipped: no UGABUGA account signed in"
+ },
+ {
+  "date": "2026-12-25",
+  "kind": "fb",
+  "group": "מורים ביסודי ובחט\"ב - חומרי העשרה לתלמידים מתקדמים בכיתה",
+  "url": "https://www.facebook.com/groups/1708350373732814",
+  "status": "pending (joined as עוגה בוגה; post sent to admins for approval; rules: say which age it suits)",
+  "text": "🗺️ רעיון להעשרה לתלמידים שמסיימים מהר ומחפשים אתגר (לדעתנו מתאים לכיתות ד'–ח'): \"מסע ה-IQ של בוגה\"... https://ugabuga.co.il/iq-test/quest"
+ },
+ {
+  "date": "2026-12-25",
+  "kind": "fb",
+  "group": "חינוך ביתי",
+  "url": "https://www.facebook.com/groups/451007261044174",
+  "status": "pending (joined as עוגה בוגה, no rules listed; post sent to admins for approval)",
+  "text": "🧩 לימי חופשה בבית: מבחן IQ בעברית שמשתנה לפי הילד... https://ugabuga.co.il/iq-test"
+ },
+ {
+  "date": "2026-12-25",
+  "kind": "video",
+  "platform": "youtube",
+  "url": "https://youtube.com/shorts/06nn97yNWC0",
+  "status": "published by the 08:00 local run",
+  "experiment": "family-duel",
+  "text": "uploads/2026-12-25 (reels-daily): parents vs kids, 3 quick questions, /time-tunnel/12-25; not re-uploaded at 16:23"
+ },
+ {
+  "date": "2026-12-25",
+  "kind": "video",
+  "platform": "tiktok",
+  "url": "https://www.tiktok.com/@hellorwsvm8/video/7723119924486491400",
+  "status": "published by the 08:00 local run",
+  "experiment": "family-duel",
+  "text": "uploads/2026-12-25 (reels-daily): parents vs kids, 3 quick questions, /time-tunnel/12-25; not re-uploaded at 16:23"
+ },
+ {
+  "date": "2026-12-25",
+  "kind": "video",
+  "platform": "facebook-page",
+  "url": "https://www.facebook.com/profile.php?id=61585005411647&sk=reels_tab",
+  "status": "published by the 08:00 local run",
+  "experiment": "family-duel",
+  "text": "uploads/2026-12-25 (reels-daily): parents vs kids, 3 quick questions, /time-tunnel/12-25; not re-uploaded at 16:23"
+ },
+ {
+  "date": "2026-12-25",
+  "kind": "video",
+  "platform": "instagram",
+  "url": "",
+  "status": "skipped: account switch asks for a password",
+  "experiment": "family-duel",
+  "text": "uploads/2026-12-25 (reels-daily): parents vs kids, 3 quick questions, /time-tunnel/12-25; not re-uploaded at 16:23"
  }
 ]

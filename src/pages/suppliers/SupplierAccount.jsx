@@ -1,11 +1,14 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
 import SupplierEditor from '../../components/suppliers/SupplierEditor'
-import { PlansCompare, SupplierFAQ, PremiumPrice, PREMIUM, PREMIUM_PITCH, premiumWa } from '../../components/suppliers/SupplierPlans'
+import { PlansCompare, SupplierFAQ, PremiumPrice, PREMIUM, PREMIUM_PITCH, premiumWa, useLaunchOffer, BasicPrice } from '../../components/suppliers/SupplierPlans'
 import { suppliersDb, supplierAuth, currentSupplierUser, signInWithGoogle, googleEnabled, signInWithEmail, signOutSupplier, waLink, OWNER_WHATSAPP } from '../../utils/suppliersDb'
 import TrafficProof from '../../components/suppliers/TrafficProof'
 import FoundingOffer from '../../components/suppliers/FoundingOffer'
+import { SupplierSocialQueue } from '../../components/suppliers/SupplierSocialQueue'
+import { SupplierContentEditor } from '../../components/suppliers/SupplierPageContent'
+import PremiumSupplierStats, { TrialSummary } from '../../components/suppliers/PremiumSupplierStats'
 
 const STATUS = {
   pending: ['🎈 ברוכים הבאים למשפחת עוגה בוגה!', 'הכרטיס נשמר ויעלה לאתר אחרי שנבדוק שהפרטים והתמונות מתאימים, בדרך כלל תוך יום. בינתיים אפשר להמשיך לשפר אותו.', 'bg-amber-50 border-amber-300'],
@@ -25,13 +28,19 @@ function googleFill(user) {
 function SignIn() {
   const [email, setEmail] = useState(''), [sent, setSent] = useState(false), [err, setErr] = useState('')
   const [google, setGoogle] = useState(false)
+  const [sending, setSending] = useState(false)
+  const pendingMail = useRef(false)
   useEffect(() => { googleEnabled().then(setGoogle) }, [])
   const googleSignIn = async () => { setErr(''); const { error } = await signInWithGoogle(); if (error) setErr('ההתחברות עם גוגל עוד לא זמינה. נסו עם קישור למייל.') }
   const mail = async e => {
-    e.preventDefault(); setErr('')
-    const { error } = await signInWithEmail(email.trim())
-    if (error) setErr(/rate|limit/i.test(error.message) ? 'נשלחו כבר קישורים לאחרונה. נסו שוב בעוד כמה דקות.' : 'לא הצלחנו לשלוח קישור. בדקו את כתובת המייל.')
-    else setSent(true)
+    e.preventDefault(); if (pendingMail.current) return
+    pendingMail.current = true; setSending(true); setErr('')
+    try {
+      const { error } = await signInWithEmail(email.trim())
+      if (error) setErr(/rate|limit/i.test(error.message) ? 'נשלחו כבר קישורים לאחרונה. נסו שוב בעוד כמה דקות.' : 'לא הצלחנו לשלוח קישור. בדקו את כתובת המייל.')
+      else setSent(true)
+    } catch { setErr('לא הצלחנו לשלוח קישור. נסו שוב בעוד רגע.') }
+    finally { pendingMail.current = false; setSending(false) }
   }
   return <div className="mx-auto max-w-md space-y-4">
     {google && <><button onClick={googleSignIn} className="flex min-h-[56px] w-full items-center justify-center gap-3 rounded-2xl border-2 border-slate-800 bg-white text-lg font-bold">
@@ -42,8 +51,8 @@ function SignIn() {
     {!google && <p className="text-center font-bold">מכניסים מייל ומקבלים קישור כניסה — בלי סיסמה:</p>}
     {sent ? <p className="rounded-2xl bg-emerald-50 p-4 text-center font-bold">📬 שלחנו קישור ל-{email}. לחצו עליו כדי להיכנס.</p>
       : <form onSubmit={mail} className="flex gap-2">
-        <input type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="המייל שלך" dir="ltr" className="min-w-0 flex-1 rounded-xl border-2 border-slate-200 px-3 py-3 text-lg focus:border-slate-800 focus:outline-none" />
-        <button className="shrink-0 rounded-xl bg-[var(--ink)] px-4 font-bold text-white">שליחת קישור</button>
+        <input type="email" required disabled={sending} value={email} onChange={e => setEmail(e.target.value)} placeholder="המייל שלך" dir="ltr" className="min-w-0 flex-1 rounded-xl border-2 border-slate-200 px-3 py-3 text-lg focus:border-slate-800 focus:outline-none" />
+        <button disabled={sending} className="shrink-0 rounded-xl bg-[var(--ink)] px-4 font-bold text-white disabled:opacity-60">{sending ? 'שולחים…' : 'שליחת קישור'}</button>
       </form>}
     {err && <p className="text-center text-sm font-bold text-rose-700">{err}</p>}
   </div>
@@ -51,7 +60,7 @@ function SignIn() {
 
 function Stats({ stats }) {
   const k = stats?.by_kind || {}
-  const cells = [['👀', 'צפיות בדף', k.view || 0], ['💬', 'פניות בוואטסאפ', k.whatsapp || 0], ['📞', 'חיוגים', k.phone || 0], ['🌐', 'כניסות לרשתות', (k.social || 0) + (k.website || 0)]]
+  const cells = [['👀', 'צפיות בדף', k.view || 0], ['💬', 'לחיצות לוואטסאפ', k.whatsapp || 0], ['📞', 'לחיצות לחיוג', k.phone || 0], ['🌐', 'לחיצות לאתר ולרשתות', (k.social || 0) + (k.website || 0)]]
   return <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{cells.map(([i, l, n]) => <div key={l} className="rounded-2xl bg-white p-4 text-center shadow-sm"><b className="block text-3xl">{n}</b><span className="text-sm text-slate-600">{i} {l}</span></div>)}</div>
 }
 
@@ -60,7 +69,11 @@ export default function SupplierAccount() {
   const [cards, setCards] = useState(null)
   const [err, setErr] = useState('')
   const [requested, setRequested] = useState(false)
-  const load = useCallback(() => suppliersDb.mine().then(setCards).catch(e => setErr(e.message)), [])
+  const offer = useLaunchOffer(), trialAvailable = !!offer
+  const [basicAccepted,setBasicAccepted] = useState(false), [basicBusy,setBasicBusy] = useState(false)
+  const [trialAccepted, setTrialAccepted] = useState(false), [trialBusy, setTrialBusy] = useState(false)
+  const trialPending = useRef(false)
+  const load = useCallback(() => suppliersDb.mine().then(rows => { setCards(rows); return rows }).catch(e => { setErr(e.message); return null }), [])
   useEffect(() => {
     currentSupplierUser().then(u => { setUser(u); if (u) load() })
     const { data } = supplierAuth.auth.onAuthStateChange((event, session) => { if (event === 'INITIAL_SESSION') return; const u = session?.user || null; setUser(prev => { if (u && !prev) load(); return u }) })
@@ -68,37 +81,47 @@ export default function SupplierAccount() {
   }, [load])
 
   const card = cards?.[0]
+  const trial = card?.premium_trial
+  const basic = card?.basic_access
+  const publicCard = !!card && (basic?.is_public ?? card.status === 'approved')
+  const requestBasic=async()=>{if(!card||basicBusy)return;setBasicBusy(true);setErr('');try{await suppliersDb.requestBasic(card.id);await load()}catch(e){setErr(e.message)}finally{setBasicBusy(false)}}
+  const startTrial = async () => {
+    if (!card || !trialAccepted || trialPending.current) return
+    trialPending.current = true; setTrialBusy(true); setErr('')
+    try { await suppliersDb.startTrial(card.id); await load() } catch (e) { setErr(e.message) }
+    finally { trialPending.current = false; setTrialBusy(false) }
+  }
   const requestPage = async () => {
     const win = window.open(waLink(OWNER_WHATSAPP, `היי! אני ${card.name} מעוגה בוגה, ואשמח לשמוע על בוגה פרימיום 🙂`), '_blank', 'noopener')
     try { await suppliersDb.requestPage(card.id); setRequested(true) } catch { if (!win) setErr('לא הצלחנו לשלוח. נסו שוב.') }
   }
 
   return <div className="mx-auto max-w-6xl px-4 py-8">
-    <SEO title="אזור ספקים" description="כרטיס ספק חינם בעוגה בוגה, ועמוד ספק מקצועי למי שרוצה להיראות טוב יותר." path="/suppliers/me" noindex />
+    <SEO title="אזור ספקים" description="כרטיס ספק ועמוד עסק מקצועי בעוגה בוגה." path="/suppliers/me" noindex />
     <header className="mb-6 text-center">
       <h1 className="text-4xl sm:text-5xl">🎪 אזור ספקים</h1>
-      <p className="mx-auto mt-2 max-w-2xl text-xl font-bold">כרטיס ספק חינם. עמוד פרימיום מקצועי למי שרוצה להיראות טוב יותר.</p>
-      <p className="mx-auto mt-1 max-w-2xl text-[var(--muted-foreground)]">הצטרפו לבוגה בחינם, ושדרגו לעמוד ספק מקצועי כשאתם רוצים יותר.</p>
+      <p className="mx-auto mt-2 max-w-2xl text-xl font-bold">{offer ? 'כרטיס בסיסי ב־10 ₪ או פרימיום ב־50 ₪ לחודש' : 'פותחים כרטיס ספק בחינם'}</p>
+      <p className="mx-auto mt-1 max-w-2xl text-[var(--muted-foreground)]">{offer ? 'תקופת ניסיון לפי הזכאות, בלי כרטיס אשראי ובלי חיוב אוטומטי.' : 'בלי כרטיס אשראי ובלי חיוב אוטומטי. עמוד פרימיום ייפתח בקרוב.'}</p>
     </header>
     <div className="mx-auto max-w-4xl"><TrafficProof forSuppliers={false} /></div>
 
     {user === undefined ? <p className="py-10 text-center">רגע…</p>
       : !user ? <>
-        <FoundingOffer cta={false} className="mx-auto mb-8 max-w-2xl" />
+
         <section className="mx-auto mb-8 max-w-md">
-          <h2 className="mb-3 text-center text-2xl font-black">פתחו כרטיס חינם</h2>
+          <h2 className="mb-3 text-center text-2xl font-black">פתחו כרטיס ספק</h2>
           <SignIn />
         </section>
         <section className="mt-12">
           <h2 className="text-center text-3xl font-black">שני מסלולים, בלי אותיות קטנות</h2>
-          <p className="mx-auto mb-6 mt-2 max-w-2xl text-center text-lg text-slate-700">כרטיס חינם נותן לך נוכחות. פרימיום נותן לך עמוד שמוכר אותך טוב יותר.</p>
-          <PlansCompare freeCta={false} />
+          <p className="mx-auto mb-6 mt-2 max-w-2xl text-center text-lg text-slate-700">כרטיס בסיסי נותן לך נוכחות. פרימיום נותן לך עמוד שמוכר אותך טוב יותר.</p>
+          <PlansCompare freeCta={false} offer={offer} />
           <p className="mx-auto mt-6 max-w-2xl text-center leading-relaxed text-slate-700">{PREMIUM_PITCH}</p>
           <p className="mx-auto mt-2 max-w-2xl text-center font-bold">במקום לשלוח ללקוח כמה תמונות בוואטסאפ, שולחים עמוד אחד מסודר.</p>
         </section>
         <section className="mx-auto mt-12 max-w-3xl">
           <h2 className="mb-4 text-center text-3xl font-black">שאלות ששואלים אותנו</h2>
-          <SupplierFAQ />
+          <SupplierFAQ offer={offer} />
         </section>
       </>
       : <div className="space-y-6">
@@ -107,18 +130,29 @@ export default function SupplierAccount() {
         {cards === null ? <p className="py-10 text-center">טוענים…</p> : <>
           {card && <>
             <div className={`rounded-3xl border-2 p-5 ${STATUS[card.status]?.[2]}`}>
-              <b className="text-xl">{STATUS[card.status]?.[0]}</b>
-              <p className="mt-1">{STATUS[card.status]?.[1]}</p>
-              {card.status === 'approved' && <Link to={`/suppliers/${card.slug}`} className="mt-3 inline-block rounded-xl bg-white px-4 py-2 font-bold shadow-sm">לצפייה בדף שלי ←</Link>}
+              <b className="text-xl">{card.status==='pending'&&publicCard?'השינויים ממתינים לבדיקה':card.status==='approved'&&!publicCard?'הכרטיס אושר, אך אינו מוצג כרגע':STATUS[card.status]?.[0]}</b>
+              <p className="mt-1">{card.status==='pending'&&publicCard?'הגרסה המאושרת הקודמת עדיין מוצגת בקישור שלכם כל עוד זכאות המסלול פעילה. השינויים יופיעו רק אחרי אישור.':card.status==='approved'&&!publicCard?'אפשר לבחור מסלול כדי להציג את הכרטיס לציבור. הנתונים נשמרים.':card.status==='pending'&&basic?'הכרטיס נשמר לבדיקה; יוצג לאחר אישור ובהתאם לזכאות למסלול.':STATUS[card.status]?.[1]}</p>
+              {publicCard && <Link to={`/suppliers/${card.slug}`} className="mt-3 inline-block rounded-xl bg-white px-4 py-2 font-bold shadow-sm">לצפייה בדף שלי ←</Link>}
             </div>
-            {card.founder && <FoundingOffer isFounder />}
-            <div><h2 className="mb-3 text-2xl font-black">📊 30 הימים האחרונים</h2><Stats stats={card.stats} /></div>
+            {card.founder && (!basic || basic.state==='legacy') && <FoundingOffer isFounder />}
+            {basic && <section className="rounded-3xl border border-emerald-200 bg-emerald-50 p-4 sm:p-5"><h2 className="text-xl font-black">מסלול בסיסי</h2>{basic.state==='legacy'?<p>ההטבה שניתנה לכם בעבר נשמרת.</p>:basic.state==='reserved'?<p>שמור לכם מקום בחודש החינם. 30 הימים יתחילו באישור הכרטיס.</p>:basic.state==='active'?<p>חודש הניסיון הבסיסי פעיל עד {new Date(basic.ends_at).toLocaleString('he-IL',{timeZone:'Asia/Jerusalem',dateStyle:'medium',timeStyle:'short'})}. אחר כך 10 ₪ לחודש בבחירה.</p>:basic.state==='paid'?<p>הגישה הבסיסית אושרה עד {new Date(basic.paid_until).toLocaleString('he-IL',{timeZone:'Asia/Jerusalem',dateStyle:'medium',timeStyle:'short'})}.</p>:<><p>מסלול בסיסי 10 ₪ לחודש. {card.plan==='page'?'הפרימיום שלכם פעיל; אין צורך במסלול בסיסי נוסף.':'אין חיוב אוטומטי וניתן לבקש הפעלה.'}</p>{card.plan!=='page'&&(basic.requested?<p className="font-bold">✓ בקשת הפעלה נשמרה.</p>:<button type="button" disabled={basicBusy} onClick={requestBasic} className="mt-3 rounded-xl bg-[var(--ink)] px-4 py-2 font-bold text-white">בקשת הפעלת בסיסי ב־10 ₪</button>)}</>}</section>}
+            <SupplierSocialQueue key={card.id} card={card} />
+            <SupplierContentEditor key={'content-'+card.id} card={card} />
+            <div><h2 className="mb-3 text-2xl font-black">📊 30 הימים האחרונים</h2><Stats stats={card.stats} /><p className="mt-2 text-sm text-slate-600">הנתונים מציגים פעולות שנמדדו באתר, לא מספר לקוחות או פניות שהושלמו בפועל.</p></div>
+            <PremiumSupplierStats key={'stats-'+card.id} card={card} />
+            <TrialSummary key={'receipt-'+card.id} card={card} />
+            <TrialSummary key={'basic-receipt-'+card.id} card={card} kind="basic" />
+            {trial?.state === 'paid' && <p className="rounded-xl bg-emerald-50 p-3 font-bold">גישה לפרימיום אושרה עד {new Date(trial.paid_until).toLocaleString('he-IL',{timeZone:'Asia/Jerusalem',dateStyle:'medium',timeStyle:'short'})}.</p>}
+            {trial?.state === 'active' && <section className="rounded-3xl border-2 border-emerald-200 bg-emerald-50 p-5"><h2 className="text-2xl font-black">⭐ ניסיון הפרימיום פעיל</h2><p className="mt-1">עד {new Date(trial.ends_at).toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem', dateStyle: 'medium', timeStyle: 'short' })}. אפשר לעצב את דף העסק עכשיו.</p><p className="mt-2 text-sm">אין חיוב אוטומטי. בסיום אפשר לבחור פרימיום ב־50 ₪ או בסיסי ב־10 ₪, או להפסיק. הטבות קיימות נשמרות.</p></section>}
             {card.plan !== 'page' && <div className="wobbly relative border-2 border-[var(--border)] bg-[var(--postit)] p-5 sm:p-6">
-              {PREMIUM.soon && <span className="absolute left-4 top-4 -rotate-3 rounded-full bg-[var(--ink)] px-3 py-1 text-sm font-bold text-white">🚀 בקרוב</span>}
+              {!trialAvailable && <span className="absolute left-4 top-4 -rotate-3 rounded-full bg-[var(--ink)] px-3 py-1 text-sm font-bold text-white">🚀 בקרוב</span>}
               <h2 className="font-display text-2xl font-bold">⭐ {PREMIUM.name}</h2>
-              <p className="mt-1 max-w-2xl">הכרטיס שלך נשאר בחינם. רוצים יותר? עמוד משלכם באתר: דף נחיתה מרשים ומותאם אישית, שבונים בקלות, עם גלריות תמונות, לינקים לסרטונים, חבילות והמלצות. משתמשים בו גם מחוץ לבוגה: בביו באינסטגרם, בוואטסאפ ובכל מקום.</p>
-              <PremiumPrice className="mt-3" />
-              {card.page_request || requested ? <p className="mt-3 font-bold text-emerald-800">✓ שמרנו לך מקום. נעדכן אותך בוואטסאפ כשהפרימיום נפתח.</p>
+              <p className="mt-1 max-w-2xl">רוצים יותר מהכרטיס הבסיסי? עמוד משלכם באתר: דף נחיתה מרשים ומותאם אישית, שבונים בקלות, עם גלריות תמונות, לינקים לסרטונים, חבילות והמלצות. משתמשים בו גם מחוץ לבוגה: בביו באינסטגרם, בוואטסאפ ובכל מקום.</p>
+              <PremiumPrice className="mt-3" trialAvailable={trialAvailable} trialUsed={trial?.state === 'used'} />
+              {trialAvailable && trial?.state === 'available' ? <div className="mt-4 space-y-3">
+                <label className="flex items-start gap-2 font-bold"><input type="checkbox" checked={trialAccepted} onChange={e => setTrialAccepted(e.target.checked)} disabled={trialBusy} className="mt-1 size-5 shrink-0" />אני בוחר/ת להפעיל 30 ימי ניסיון חינם. אין אמצעי תשלום ואין חיוב בסיום.</label>
+                <button type="button" onClick={startTrial} disabled={!trialAccepted || trialBusy} className="rounded-2xl bg-[var(--ink)] px-5 py-3 font-bold text-white disabled:opacity-50">{trialBusy ? 'מפעילים…' : 'הפעלת ניסיון חינם'}</button>
+              </div> : trialAvailable && trial?.state === 'pending_approval' ? <p className="mt-3 font-bold">אחרי אישור הכרטיס תוכלו להפעיל את 30 ימי הניסיון, כדי שלא יאבדו ימי חשיפה בזמן ההמתנה.</p> : trialAvailable && trial?.state === 'used' ? <div className="mt-3 space-y-2"><p className="font-bold">הניסיון הסתיים. אפשר לבחור מסלול המשך; לא מתבצע חיוב כאן. הנתונים נשמרים.</p>{card.page_request || requested ? <p className="text-emerald-800 font-bold">✓ בקשת השדרוג נשמרה.</p> : <button type="button" onClick={requestPage} className="rounded-2xl bg-[var(--ink)] px-5 py-3 font-bold text-white">בקשת המשך פרימיום</button>}</div> : card.page_request || requested ? <p className="mt-3 font-bold text-emerald-800">✓ שמרנו לך מקום. נעדכן אותך בוואטסאפ כשהפרימיום נפתח.</p>
                 : <div className="mt-4 flex flex-wrap gap-2">
                   <button onClick={requestPage} className="rounded-2xl bg-[var(--ink)] px-5 py-3 font-bold text-white">אני רוצה עמוד פרימיום</button>
                   <a href={premiumWa(card.name, 'example')} target="_blank" rel="noopener" className="rounded-2xl border-2 border-[var(--ink)] bg-white px-5 py-3 font-bold">שלחו לי דוגמה</a>
@@ -127,8 +161,11 @@ export default function SupplierAccount() {
           </>}
           <h2 className="text-2xl font-black">{card ? '✏️ עריכת הכרטיס' : '✨ יצירת הכרטיס שלך'}</h2>
           {!card && googleFill(user) && <p className="rounded-2xl bg-emerald-50 p-3 text-sm font-bold text-emerald-800">✓ מילאנו את השם והתמונה מחשבון הגוגל שלך — אפשר לשנות הכול.</p>}
-          <SupplierEditor key={card?.id || 'new'} initial={card || googleFill(user) || undefined} saveLabel={card ? 'שמירת שינויים' : '🎈 אני בפנים, תפרסמו אותי!'}
-            onSave={async p => { const saved = await suppliersDb.save(card ? { ...p, id: card.id } : p); await load(); return saved }} />
+          {!card && offer===undefined && <p className="font-bold text-slate-600">טוענים את תנאי המסלולים…</p>}
+          {!card && offer && <div className="rounded-2xl border bg-white p-4"><BasicPrice offer={offer}/><p className="text-sm">קיבלתם מאיתנו הבטחה קודמת לכרטיס חינם? פנו אלינו ונכבד אותה.</p><label className="mt-3 flex items-start gap-2 font-bold"><input type="checkbox" checked={basicAccepted} onChange={e=>setBasicAccepted(e.target.checked)} className="mt-1 size-5 shrink-0"/>אני מאשר/ת: בסיסי 10 ₪ לחודש, חודש חינם רק אם נשאר מקום מתוך 50 ספקים חדשים. פרימיום בנפרד: 30 יום חינם ואז 50 ₪ לחודש בבחירה. אין חיוב אוטומטי, ואם לא ממשיכים בתשלום הדף יוסתר כשנגמרת הזכאות.</label></div>}
+          {card?.has_live_snapshot && <p className="rounded-xl bg-slate-50 p-3 text-sm">השינויים נשמרים לבדיקה ולא מחליפים את הגרסה המאושרת שמוצגת לציבור עד אישור. תוקף המסלול אינו משתנה.</p>}
+          <SupplierEditor key={card?.id || 'new'} initial={card || googleFill(user) || undefined} canSave={!!card || offer===null || (!!offer&&basicAccepted)} saveLabel={card ? 'שמירת שינויים' : 'שמירת כרטיס ספק לבדיקה'}
+            onSave={async p => { if(!card && offer && !basicAccepted) throw new Error('יש לאשר את תנאי המסלול לפני השמירה.'); const saved = await suppliersDb.save(card ? { ...p, id: card.id } : {...p,...(offer&&basicAccepted?{basic_terms_version:'supplier-launch-v2'}:{})}); const rows = await load(); return rows?.find(row => row.id === saved?.id) || saved }} />
         </>}
       </div>}
   </div>

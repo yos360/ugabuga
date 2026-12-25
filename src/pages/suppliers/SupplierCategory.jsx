@@ -44,7 +44,7 @@ function SupplierList({ page, areaSlug }) {
       : <div className="wobbly border-2 border-dashed border-[var(--border)] bg-[var(--postit)] p-6 text-center">
           <p className="text-lg font-bold">{area ? `עוד אין כאן ספקים ${inArea(area)}.` : 'עוד אין ספקים בקטגוריה הזו.'}</p>
           <p className="mx-auto mt-1 max-w-xl">{area ? 'אפשר להסתכל בכל האזורים, או לחזור בקרוב — ספקים חדשים מצטרפים כל הזמן.' : 'ספקים חדשים מצטרפים כל הזמן. בינתיים, השאלות שלמעלה יעזרו לכם לבחור ספק טוב גם במקום אחר.'}</p>
-          <p className="mt-3">נותנים שירות כזה? כרטיס ספק בעוגה בוגה הוא בחינם.</p>
+          <p className="mt-3">נותנים שירות כזה? הצטרפו למדריך הספקים לפי תנאי המסלולים.</p>
           <Link to="/suppliers/me" className="mt-4 inline-block rounded-2xl bg-[var(--ink)] px-6 py-3 text-lg font-bold text-white">הצטרפות כספק ←</Link>
         </div>}
     <div className="mt-6"><TrafficProof /></div>

@@ -5,7 +5,7 @@ import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import { SupplierCard } from '../../components/suppliers/SupplierBits'
 import TrafficProof from '../../components/suppliers/TrafficProof'
-import { PremiumPrice, premiumWa } from '../../components/suppliers/SupplierPlans'
+import { PremiumPrice, premiumWa, useLaunchOffer, BasicPrice } from '../../components/suppliers/SupplierPlans'
 import { premiumExamples } from '../../data/premiumSupplierExamples'
 import { suppliersDb } from '../../utils/suppliersDb'
 import { SUPPLIER_AREAS } from '../../data/supplierOptions'
@@ -27,7 +27,7 @@ const FAQ = [
   { q: 'מי כותב את המידע בכרטיסי הספקים?', a: 'את רוב הכרטיסים כותבים הספקים עצמם, וכרטיס שספק פותח נבדק לפני שהוא עולה לאתר: שהעסק מציע שירות לאירועים, שיש דרך ליצור איתו קשר, ושהטקסט והתמונות מתאימים לאתר לילדים. אנחנו לא בודקים רישיון, ביטוח, מחירים או את איכות השירות. לפני שסוגרים, כדאי לשאול את השאלות שברשימה למעלה ולבקש דוגמאות מאירועים קודמים.' },
   { q: 'יש ספק ששייך לעוגה בוגה?', a: 'כן, אחד. אלוף המצגות (מצגות וסרטונים לאירועים) הוא עסק של בעל האתר, וזה כתוב גם על הכרטיס שלו.' },
   { q: 'כמה זמן מראש כדאי להזמין ספק ליום הולדת?', a: 'בסופי שבוע, בחופשות ובתקופות עמוסות כמו חנוכה וסוף שנת הלימודים, כדאי לפנות כמה שבועות מראש. לאירוע באמצע השבוע לפעמים מספיקים כמה ימים.' },
-  { q: 'איך מצטרפים כספק?', a: 'לוחצים על "הצטרפות כספק", ממלאים לוגו, תמונה, כמה מילים עליכם ומספר וואטסאפ. כרטיס ספק בסיסי בעוגה בוגה הוא בחינם.' },
+  { q: 'איך מצטרפים כספק?', a: 'לוחצים על "הצטרפות כספק", ממלאים לוגו, תמונה, כמה מילים עליכם ומספר וואטסאפ. פתיחת כרטיס בסיסי היום היא בחינם.' },
 ]
 function SuppliersGuide() {
   return <section className="mx-auto mt-12 max-w-3xl">
@@ -42,6 +42,7 @@ function SuppliersGuide() {
 }
 
 export default function SuppliersIndex() {
+  const offer = useLaunchOffer(), trialAvailable = !!offer
   const [list, setList] = useState(null)
   const [error, setError] = useState('')
   const [area, setArea] = useState('')
@@ -103,13 +104,14 @@ export default function SuppliersIndex() {
 
     <section className="wobbly mt-10 border-2 border-[var(--border)] bg-[var(--postit)] p-6 text-center sm:p-8">
       <h2 className="font-display text-3xl font-bold">נותנים שירות לימי הולדת?</h2>
-      <p className="mx-auto mt-2 max-w-xl text-lg">כרטיס ספק בעוגה בוגה הוא בחינם: לוגו, תמונה, קצת עליכם ופנייה ישירה בוואטסאפ. ובקרוב ⭐ בוגה פרימיום: עמוד ספק מקצועי שאפשר לשלוח ללקוחות, לשים בביו ובוואטסאפ.</p>
-      <PremiumPrice className="mx-auto mt-4 flex w-fit flex-col items-center" />
+      <p className="mx-auto mt-2 max-w-xl text-lg">כרטיס ספק בעוגה בוגה כולל לוגו, תמונה, קצת עליכם ופנייה ישירה בוואטסאפ. {trialAvailable ? 'ולבחירה ⭐ בוגה פרימיום:' : 'ובקרוב ⭐ בוגה פרימיום:'} עמוד ספק מקצועי שאפשר לשלוח ללקוחות, לשים בביו ובוואטסאפ.</p>
+      <BasicPrice offer={offer} className="mx-auto mt-4 max-w-md" />
+      <PremiumPrice className="mx-auto mt-4 flex w-fit flex-col items-center" trialAvailable={trialAvailable} />
       {showcased.length > 0 && <div id="premium-examples" className="mx-auto mt-4 flex max-w-xl flex-wrap justify-center gap-2" aria-label="דוגמאות לבוגה פרימיום">
         {showcased.map(s => <Link key={s.slug} to={`/suppliers/${s.slug}`} className="inline-flex min-h-11 flex-col justify-center rounded-xl border border-violet-200 bg-white px-4 py-2 text-center font-bold text-slate-900"><span>{s.name} ←</span><span className="text-sm font-normal text-slate-600">{s.subtitle}</span></Link>)}
       </div>}
       <div className="mt-4 flex flex-wrap justify-center gap-2">
-        <Link to="/suppliers/me" className="inline-flex min-h-11 items-center rounded-2xl bg-[var(--ink)] px-5 py-2 font-bold text-white">פתיחת כרטיס חינם ←</Link>
+        <Link to="/suppliers/me" className="inline-flex min-h-11 items-center rounded-2xl bg-[var(--ink)] px-5 py-2 font-bold text-white">פתיחת כרטיס ספק ←</Link>
         <a href={premiumWa()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-2xl border border-slate-800 bg-white px-5 py-2 font-bold text-slate-900">מתעניינים בפרימיום ←</a>
       </div>
     </section>

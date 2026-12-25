@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { HDate } from '@hebcal/core'
 import { Link } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
@@ -100,18 +101,33 @@ export function GanHub() {
   </div>
 }
 
+// Subject filter on /classroom/by-grade, by the address of each link. 'all' also keeps mixed links (gifted test, all subjects).
+export const SUBJECTS = [
+  ['all', 'כל המקצועות', /./],
+  ['math', 'חשבון ומתמטיקה', /math/],
+  ['hebrew', 'עברית, קריאה ולשון', /\/learn\/reading|dictation|\/letters\/|sound-position|unseen\/hebrew|hebrew|lashon/],
+  ['english', 'אנגלית', /english/],
+  ['more', 'מדעים, היסטוריה, תנ״ך ועוד', /science|history|geography|tanakh|civics|literature|physics|chemistry|biology/],
+  ['games', 'משחקים', /^\/games\//],
+]
+const GRADE_LINKS = GRADE_CARDS.reduce((n, g) => n + g.links.length, 0)
 const TEACHER_FAQ = [
+  { q: 'איך מוצאים רק חומר במקצוע שלי?', a: 'לוחצים על שם המקצוע מעל הכרטיסים, למשל "אנגלית", ובכל כיתה נשארים רק הקישורים במקצוע הזה. לחיצה על "כל המקצועות" מחזירה את הכול.' },
   { q: 'מה יש בעמוד למורה?', a: 'כרטיס לכל כיתה מא׳ עד י״ב עם החומרים שמתאימים לה — חשבון לפי נושאים, הבנת הנקרא, הכתבה, אנגלית, הכנה למבחן מחוננים, משחקים וחוברות לבגרות — ומתחת כלים לכל כיתה: חידון חי, מבחן אונליין, שיעורי בית ומחוללי דפים.' },
   { q: 'אפשר לשלוח לתלמידים לתרגול בבית?', a: 'כן. בשיעורי הבית האינטראקטיביים בונים משימות, שולחים קישור לכיתה ורואים מי סיים. רוב הדפים עובדים גם אונליין וגם להדפסה.' },
 ]
 export function TeacherByGrade() {
+  const [subject, setSubject] = useState('all')
+  const match = SUBJECTS.find(s => s[0] === subject)[2]
+  const cards = GRADE_CARDS.map(g => ({ ...g, links: g.links.filter(([, to]) => match.test(to)) })).filter(g => g.links.length)
   return <div className="mx-auto max-w-5xl px-4 py-8" dir="rtl">
     <SEO title="למורה — דפי עבודה ותרגול לפי כיתה, א׳ עד י״ב (חינם)" description="חומרים למורות ולמורים לפי כיתה: חשבון לפי נושאים, הבנת הנקרא, הכתבה, אנגלית, משחקים וחומר לבגרות — ועוד כלים לכל כיתה: חידון חי, מבחן אונליין ושיעורי בית. בחינם." path="/classroom/by-grade" structuredData={faqSchema(TEACHER_FAQ)} />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'לכיתה', href: '/classroom' }, { label: 'למורה — לפי כיתה' }]} />
     <h1 className="text-center text-4xl font-black sm:text-5xl"><span aria-hidden="true">🧑‍🏫 </span>למורה — לפי כיתה</h1>
-    <p className="mx-auto mt-2 max-w-2xl text-center text-lg text-[var(--muted-foreground)]">בוחרים כיתה ומקבלים את כל מה שמתאים לה. בחינם, בלי הרשמה.</p>
-    <nav aria-label="קפיצה לכיתה" className="mt-6 flex flex-wrap justify-center gap-2">{GRADE_CARDS.map(g => <a key={g.n} href={`#grade-${g.n}`} className="inline-flex min-h-[44px] min-w-[52px] items-center justify-center rounded-2xl border-2 border-[var(--border)] bg-white px-3 text-lg font-black">{g.name}</a>)}</nav>
-    <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{GRADE_CARDS.map(g => <section key={g.n} id={`grade-${g.n}`} className={card}><h2 className="text-2xl font-black">כיתה {g.name}</h2><LinkList links={g.links} /></section>)}</div>
+    <p className="mx-auto mt-2 max-w-2xl text-center text-lg text-[var(--muted-foreground)]">דפי עבודה, חוברות, תרגול ומשחקים לכיתות א׳ עד י״ב: {GRADE_LINKS} קישורים לפי כיתה ומקצוע. בחינם, בלי הרשמה.</p>
+    <nav aria-label="קפיצה לכיתה" className="mt-6 flex flex-wrap justify-center gap-2">{cards.map(g => <a key={g.n} href={`#grade-${g.n}`} className="inline-flex min-h-[44px] min-w-[52px] items-center justify-center rounded-2xl border-2 border-[var(--border)] bg-white px-3 text-lg font-black">{g.name}</a>)}</nav>
+    <div role="group" aria-label="סינון לפי מקצוע" className="mt-4 flex flex-wrap justify-center gap-2">{SUBJECTS.map(([id, label]) => <button key={id} type="button" aria-pressed={subject === id} onClick={() => setSubject(id)} className={`min-h-[44px] rounded-full border-2 px-4 font-bold ${subject === id ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-400 bg-white text-slate-900'}`}>{label}</button>)}</div>
+    <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{cards.map(g => <section key={g.n} id={`grade-${g.n}`} className={card}><h2 className="text-2xl font-black">כיתה {g.name}</h2><LinkList links={g.links} /></section>)}</div>
     <section className={`${card} mt-6`}><h2 className="text-2xl font-black"><span aria-hidden="true">🧰</span> כלים לכל כיתה</h2>
       <ul className="mt-3 grid gap-1 sm:grid-cols-2">{TEACHER_TOOLS.map(([label, to]) => <li key={to}><Link to={to} className="flex min-h-[44px] items-center rounded-xl px-2 font-bold hover:bg-[var(--muted)]/40">{label} <span aria-hidden="true" className="mr-auto text-slate-400">←</span></Link></li>)}</ul></section>
     <WeeklySheetSubscribe />

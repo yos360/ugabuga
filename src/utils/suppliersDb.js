@@ -33,6 +33,26 @@ const ERRORS = {
   slug_taken: 'הכתובת הזו כבר תפוסה. נסו אחרת.',
   not_allowed: 'אין הרשאה לפעולה הזו.',
   not_signed_in: 'צריך להתחבר קודם.',
+  trial_terms_required: 'יש לאשר את תנאי הניסיון.',
+  trial_wait_approval: 'אפשר להתחיל את הניסיון לאחר אישור הכרטיס.',
+  trial_used: 'תקופת הניסיון כבר נוצלה. אפשר לבחור מסלול המשך.',
+  basic_terms_required: 'כדי לפתוח כרטיס, יש לאשר את תנאי המסלול.',
+  review_stale: 'הכרטיס השתנה מאז שפתחתם אותו. רעננו ובדקו את הגרסה העדכנית לפני אישור.',
+  manual_reference_required: 'יש להזין מזהה אסמכתה תקין, ללא פרטים אישיים.',
+  manual_reference_used: 'אסמכתה זו כבר שויכה לתשלום אחר.',
+  social_consent_required: 'יש לבחור ערוץ פרסום ולאשר את ההסכמה.',
+  social_card_not_approved: 'אפשר לבקש פרסום לאחר אישור הכרטיס.',
+  social_open_request: 'כבר קיימת בקשה בטיפול.',
+  social_premium_required: 'פרסום חוזר מוצע לספקי פרימיום פעילים.',
+  social_caption_length: 'יש להזין טקסט קצר באורך 10–600 תווים.',
+  social_media_not_on_card: 'בחרו חומר מתוך הכרטיס המאושר.',
+  social_bad_link: 'יש להזין קישור ישיר תקין לפרסום.',
+  content_adult_required: 'יש לאשר שהכותב בן 18 ומעלה.',
+  content_invalid: 'טקסט באורך 10–1200 תווים, ללא קוד או HTML.',
+  content_private_info: 'אין להזין מייל, מספר טלפון או קישור.',
+  content_premium_required: 'הדף עדיין אינו זמין לפרסום.',
+  content_review_exists: 'כבר שלחת ביקורת לספק זה.',
+  content_rate_limit: 'הגעת למגבלת ההגשות ליממה.',
 }
 const run = res => {
   if (res.error) {
@@ -44,6 +64,10 @@ const run = res => {
 
 export const suppliersDb = {
   list: () => publicDb.rpc('suppliers_public_list').then(run),
+  trialOffer: () => publicDb.rpc('supplier_trial_offer').then(run),
+  socialOffer: () => publicDb.rpc('supplier_social_offer').then(run),
+  contentOffer: () => publicDb.rpc('supplier_content_offer').then(run),
+  contentPublic: id => publicDb.rpc('supplier_content_public', { p_supplier: id }).then(run),
   get: slug => publicDb.rpc('supplier_public_get', { p_slug: slug }).then(run),
   track: (id, kind) => {
     if (isOwnerBrowser()) return
@@ -67,8 +91,27 @@ export const suppliersDb = {
   mine: () => supplierAuth.rpc('supplier_mine').then(run),
   save: p => supplierAuth.rpc('supplier_save', { p }).then(run),
   requestPage: id => supplierAuth.rpc('supplier_request_page', { p_id: id }).then(run),
+  startTrial: id => supplierAuth.rpc('supplier_start_trial', { p_id: id, p_accept_version: 'premium-trial-v2' }).then(run),
+  requestBasic: id => supplierAuth.rpc('supplier_request_basic',{p_id:id}).then(run),
+  basicSummary: id => supplierAuth.rpc('supplier_basic_summary',{p_id:id}).then(run),
+  socialMine: id => supplierAuth.rpc('supplier_social_mine', { p_supplier: id }).then(run),
+  socialSubmit: (id, data) => supplierAuth.rpc('supplier_social_submit', { p_supplier: id, p_caption: data.caption, p_media: data.media || null, p_instagram: data.instagram, p_tiktok: data.tiktok, p_consent_version: 'social-2026-12-v1' }).then(run),
+  socialWithdraw: id => supplierAuth.rpc('supplier_social_withdraw', { p_id: id }).then(run),
+  contentMine: id => supplierAuth.rpc('supplier_content_mine', { p_supplier: id }).then(run),
+  premiumStats: (id,days) => supplierAuth.rpc('supplier_premium_stats',{p_id:id,p_days:days}).then(run),
+  trialSummary: id => supplierAuth.rpc('supplier_trial_summary',{p_id:id}).then(run),
+  contentSubmit: (id, {kind,body,rating=null,parent=null,adult}) => supplierAuth.rpc('supplier_content_submit', { p_supplier: id,p_kind: kind,p_body:body,p_rating:rating,p_parent:parent,p_adult:adult }).then(run),
+  contentWithdraw: id => supplierAuth.rpc('supplier_content_withdraw', {p_id:id}).then(run),
   // owner
   adminList: () => ownerDb.rpc('supplier_admin_list').then(run),
+  preserveBasic: id => ownerDb.rpc('supplier_admin_preserve_basic',{p_id:id}).then(run),
+  adminSetStatus: (id,status,revision) => ownerDb.rpc('supplier_admin_set_status',{p_id:id,p_status:status,p_revision:revision}).then(run),
+  grantAccess: (id,plan,reference) => ownerDb.rpc('supplier_admin_grant_access',{p_id:id,p_plan:plan,p_reference:reference}).then(run),
+  socialAdminList: () => ownerDb.rpc('supplier_social_admin_list').then(run),
+  contentAdminList: () => ownerDb.rpc('supplier_content_admin_list').then(run),
+  contentDecide: (id,status) => ownerDb.rpc('supplier_content_admin_decide',{p_id:id,p_status:status}).then(run),
+  socialDecide: (id, decision) => ownerDb.rpc('supplier_social_admin_decide', { p_id: id, p_decision: decision }).then(run),
+  socialRecordLink: (id, platform, url) => ownerDb.rpc('supplier_social_record_link', { p_id: id, p_platform: platform, p_url: url }).then(run),
   adminSave: p => ownerDb.rpc('supplier_save', { p }).then(run),
   adminSearches: (from, to) => ownerDb.rpc('owner_supplier_searches', { p_from: from, p_to: to }).then(run),
   adminDelete: id => ownerDb.rpc('supplier_admin_delete', { p_id: id }).then(run),
@@ -83,6 +126,7 @@ export async function currentSupplierUser() {
 export const googleEnabled = () => fetch(`${URL}/auth/v1/settings`, { headers: { apikey: KEY } }).then(r => r.json()).then(j => Boolean(j?.external?.google)).catch(() => false)
 export const signInWithGoogle = () => supplierAuth.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${location.origin}/suppliers/me` } })
 export const signInWithEmail = email => supplierAuth.auth.signInWithOtp({ email, options: { emailRedirectTo: `${location.origin}/suppliers/me` } })
+export const signInToSupplierContent = (email,slug) => { if (!/^[a-z0-9-]{3,40}$/.test(slug)) throw new Error('כתובת דף אינה תקינה.'); return supplierAuth.auth.signInWithOtp({email,options:{emailRedirectTo:`${location.origin}/suppliers/${slug}`}}) }
 export const signOutSupplier = () => supplierAuth.auth.signOut({ scope: 'local' })
 
 // Images: shrunk in the browser to WebP (max 1600px) before upload.

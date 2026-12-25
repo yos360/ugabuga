@@ -1220,7 +1220,7 @@ export const BOOKLETS = [
       { q: 'איך מורידים את החוברת כ־PDF?', a: 'לוחצים על "לחוברת המלאה", ובחלון שנפתח בוחרים "שמירה כ־PDF" או מדפיסים ישר. אפשר להדפיס גם עמודים בודדים וגם בלי דף התשובות.' },
       { q: 'יש תשובות?', a: 'כן. בעמוד 16 יש דף תשובות לכל העמודים, כולל דוגמה לתשובה לשאלה הפתוחה.' },
     ],
-    related: [{ label: 'חוברת חשבון לכיתה ה׳', href: '/booklets/math-grade-5' }, { label: 'חוברת עבודה בעברית לכיתה ה׳', href: '/booklets/hebrew-grade-5' }, { label: 'חוברת אנגלית לכיתה ה׳', href: '/booklets/english-grade-5' }, { label: 'הבנת הנקרא כיתה ה׳', href: '/learn/reading/grade-5' }, { label: 'למורה — לפי כיתה', href: '/classroom/by-grade' }],
+    related: [{ label: 'חוברת חשבון לכיתה ה׳', href: '/booklets/math-grade-5' }, { label: 'חוברת עבודה בעברית לכיתה ה׳', href: '/booklets/hebrew-grade-5' }, { label: 'חוברת אנגלית לכיתה ה׳', href: '/booklets/english-grade-5' }, { label: 'הבנת הנקרא כיתה ה׳', href: '/learn/reading/grade-5' }, { label: 'ספרות לכיתה ה׳ — שיעורים וחוברת', href: '/learn/literature/grade-5' }, { label: 'למורה — לפי כיתה', href: '/classroom/by-grade' }],
     load: () => import('./worksheetsGrade5.jsx'),
   },
   ...SUBJECT_BOOKLETS,

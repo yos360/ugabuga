@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
 import SeoBody from '../../components/ui/SeoBody'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
+import { currentSeason } from '../../data/holidaySeason'
 import { HOLIDAYS_BY_DATE, summaryOf, whenOf, isOver } from '../../holidays/list'
 
 // One home for every holiday area, in calendar order from the next holiday.
@@ -18,6 +19,7 @@ const Card = ({ h }) => <Link to={h.base} className={`wobbly flex flex-col borde
 export default function HolidaysHub() {
   const now = new Date()
   const upcoming = HOLIDAYS_BY_DATE.filter(h => !isOver(h, now))
+  const season = currentSeason(now)
   const past = HOLIDAYS_BY_DATE.filter(h => isOver(h, now))
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 buga-fade-in" dir="rtl">
@@ -25,6 +27,12 @@ export default function HolidaysHub() {
       <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'שבתות וחגים' }]} />
       <h1 className="text-4xl sm:text-5xl text-center mb-2">🕯️ שבתות וחגים עם ילדים</h1>
       <p className="text-center font-hand text-lg text-[var(--muted-foreground)] mb-8">משחקים, חידונים, דפים להדפסה ורעיונות — לפי סדר החגים בלוח השנה</p>
+      {season && <section aria-labelledby="hh-next" className="mb-8 rounded-3xl border-2 border-slate-800 bg-green-50 p-5 sketch-shadow">
+        <h2 id="hh-next" className="text-3xl mb-2">{season.icon} החג הקרוב: {season.name}</h2>
+        <p className="mb-4">{season.sub}</p>
+        <Link to={season.hub} className="mb-4 flex min-h-[52px] items-center justify-center rounded-2xl bg-pink-700 px-6 text-xl font-bold text-white sm:inline-flex">כל מה שיש ל{season.name} ←</Link>
+        <div className="flex flex-wrap gap-2">{season.tiles.map(([key, label, , to]) => <Link key={key} to={to} className="inline-flex min-h-[44px] items-center rounded-full border-2 border-[var(--border)] bg-white px-4 font-bold">{label}</Link>)}</div>
+      </section>}
       <section className="mb-10 rounded-3xl border-2 border-[var(--border)] bg-[var(--postit)] p-5 sm:p-7"><h2 className="text-3xl mb-2">כל שבוע, רגע של שבת</h2><p className="mb-5">מכינים לפני שבת, נהנים יחד בכיתה, בגן ובבית.</p><div className="grid gap-4 sm:grid-cols-2">{[["/holidays/shabbat-parents","🖼️","אבא של שבת ואמא של שבת","מזכרת עם שם הילד או הילדה ותמונה אישית."],["/shabbat-times#calendar","🕯️","לוח שבת עם תמונה","זמני שבת לפי עיר, לוח חודשי או שנתי להדפסה."],["/parasha","🔎","בלשי הפרשה","חידון שבועי, דפי תלמידים ודף תשובות למורה."],["/games/shabbat","🎲","משחקים לשבת","רעיונות לזמן משותף בלי מסכים."]].map(([to,icon,title,desc]) => <Link key={to} to={to} className="rounded-2xl border-2 border-[var(--border)] bg-[var(--card)] p-5"><span className="text-3xl" aria-hidden="true">{icon}</span><h3 className="text-xl mt-2">{title}</h3><p className="mt-2">{desc}</p><span className="block mt-3 underline font-bold">בואו נכין ←</span></Link>)}</div></section>
       <h2 className="text-3xl mb-5">חגי ישראל</h2>
       <div className="mb-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{[...upcoming, ...past].map(h => <Card key={h.slug} h={h} />)}</div>

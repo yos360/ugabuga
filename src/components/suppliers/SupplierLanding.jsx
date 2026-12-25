@@ -166,10 +166,12 @@ const T = {
 
 export default function SupplierLanding({ s, live = true }) {
   const t = T[s.template] || T[1]
+  const accent = /^#[0-9a-f]{6}$/i.test(s.page_accent || '') ? s.page_accent : null
   const parts = { about: <About key="a" s={s} t={t} />, services: <Services key="s" s={s} t={t} />, gallery: <Gallery key="g" s={s} t={t} masonry={t.masonry} />, videos: <Videos key="v" s={s} t={t} />, contact: <Contact key="c" s={s} t={t} live={live} /> }
   return <div className={`${t.wrap} -mx-4 px-4 pb-10 pt-2 sm:mx-0 sm:rounded-[32px] sm:px-6`}>
+    {accent && <div aria-hidden="true" className="mb-3 h-2 rounded-full" style={{backgroundColor:accent}} data-page-accent={accent}/>}
     {t.hero(s, live)}
-    <div className="mt-6 space-y-6">{t.order.map(k => parts[k])}</div>
+    <div className="mt-6 space-y-6" style={accent?{borderInlineStart:`4px solid ${accent}`,paddingInlineStart:12}:undefined}>{t.order.map(k => parts[k])}</div>
     <p className="mt-10 text-center text-sm text-slate-500">דף עסק מבית <a href="/suppliers" className="font-bold underline">עוגה בוגה</a> 🎂</p>
   </div>
 }

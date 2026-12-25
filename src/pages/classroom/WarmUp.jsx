@@ -8,6 +8,8 @@ import { THEMES, LENGTHS, BANDS, MATH_RULE, buildRoutine, daySeed, seededRand, s
 // "חימום לפני השיעור" — a 2–5 minute movement break for the projector. The teacher picks a theme
 // and a length, presses start, and the screen leads the class move by move with a big timer.
 const FAQ = [
+  { q: 'יש פתיחת בוקר רגועה, בלי תנועה?', a: 'כן. בוחרים "שאלות פתיחת בוקר": על המסך מופיעה שאלה קלה, למשל "איזה מזג אוויר אני היום?", והתלמידים עונים לשכן או לכל הכיתה. נשארים לשבת, והטיימר עובר לבד לשאלה הבאה. גם "נרגעים אחרי הפסקה" הוא חימום שקט, עם נשימות ומתיחות.' },
+  { q: 'לאילו כיתות זה מתאים?', a: 'התרגילים והשאלות מתאימים לכיתות א׳ עד ו׳, ובחשבון בתנועה בוחרים רמה מא׳ עד ח׳. בכיתות הנמוכות המורה קורא/ת את ההוראה בקול.' },
   { q: 'מה זה חימום לפני השיעור?', a: 'הפסקת תנועה קצרה של 2–5 דקות בתחילת שיעור או באמצעו. התלמידים קמים ליד השולחן ועושים יחד תרגילים פשוטים שמופיעים על המקרן עם טיימר. אחרי כמה דקות של תנועה קל יותר להתרכז, ובסוף חימומי התנועה יש נשימה מרגיעה כדי לחזור ללמידה.' },
   { q: 'צריך מקום פנוי בכיתה?', a: 'לא. כל התרגילים נעשים בעמידה ליד הכיסא: ריצה במקום, מתיחות, קפיצות קטנות ותנועות ידיים. אין ריצה בכיתה, אין עבודה בזוגות ואין ציוד.' },
   { q: 'מה זה "החימום של היום"?', a: 'כל יום האתר בוחר סדרה קבועה לכל נושא, שווה לכל המורים. כך אפשר לעשות אותה בכמה כיתות, ולשלוח להורים או לצוות את אותו חימום. בכפתור "סדרה חדשה" מקבלים סדרה אחרת.' },
@@ -84,10 +86,10 @@ export default function WarmUp() {
   const themeInfo = THEMES.find(t => t.id === theme)
 
   return <div className="mx-auto max-w-5xl px-4 py-6" dir="rtl">
-    <SEO title="חימום לפני השיעור — הפסקת תנועה לכיתה על המקרן" description="חימום ספורטיבי של 2–5 דקות לפני השיעור, על המקרן עם טיימר: תרגילים ליד השולחן, חימום חנוכה, חשבון בתנועה, Simon says באנגלית ונשימות להרגעה. למורים ולגננות, חינם ובלי הרשמה." path="/classroom/warm-up" structuredData={faqSchema(FAQ)} />
+    <SEO title="חימום לפני השיעור ופתיחת בוקר לכיתה, על המקרן" description="פעילות פתיחת בוקר לכיתה, 2–5 דקות על המקרן עם טיימר: תנועה ליד השולחן, שאלות בוקר לשיתוף בלי לקום, חשבון בתנועה, Simon says באנגלית ונשימות להרגעה. חינם ובלי הרשמה." path="/classroom/warm-up" structuredData={faqSchema(FAQ)} />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'לכיתה', href: '/classroom' }, { label: 'חימום לפני השיעור' }]} />
     <h1 className="mb-1 text-center text-4xl font-black sm:text-5xl"><span aria-hidden="true">🏃 </span>חימום לפני השיעור</h1>
-    <p className="mb-5 text-center text-lg text-[var(--muted-foreground)]">3 דקות של תנועה ליד השולחן, על המקרן עם טיימר — והכיתה מוכנה ללמוד.</p>
+    <p className="mb-5 text-center text-lg text-[var(--muted-foreground)]">פעילות פתיחת בוקר לכיתה, 2 עד 5 דקות על המקרן עם טיימר: תנועה ליד השולחן, או שאלות לשיתוף בלי לקום.</p>
 
     <section aria-label="הגדרות החימום" className="mb-5 space-y-3 rounded-3xl border-2 border-[var(--border)] bg-white p-4">
       <div role="group" aria-label="נושא" className="flex flex-wrap items-center gap-2"><b className="ml-1 text-lg">נושא:</b>
@@ -152,15 +154,15 @@ export default function WarmUp() {
       <h2 className="mb-2 text-2xl font-black">איך משתמשים בכיתה</h2>
       <ol className="list-decimal space-y-1 pr-6">
         <li>פותחים את העמוד על המקרן או על הלוח החכם ולוחצים "מסך מלא".</li>
-        <li>בוחרים נושא ואורך. התלמידים קמים ועומדים ליד הכיסא.</li>
+        <li>בוחרים נושא ואורך. לחימום בתנועה התלמידים קמים ועומדים ליד הכיסא, ובשאלות פתיחת הבוקר נשארים לשבת.</li>
         <li>לוחצים "מתחילים!". כל תרגיל מוצג עם טיימר, וצליל קצר מסמן מעבר לתרגיל הבא.</li>
         <li>בסוף חימום התנועה יש נשימה מרגיעה — וחוזרים לשבת, מוכנים לשיעור.</li>
       </ol>
     </div>
-    <p className="mt-6 text-center text-lg">עוד לכיתה: <Link className="font-bold underline" to="/classroom/math-tic-tac-toe">איקס־עיגול חשבוני</Link> · <Link className="font-bold underline" to="/tools/scoreboard">לוח ניקוד לקבוצות</Link> · <Link className="font-bold underline" to="/holidays/hanukkah">חנוכה בכיתה</Link></p>
+    <p className="mt-6 text-center text-lg">עוד לפתיחת הבוקר: <Link className="font-bold underline" to="/riddles/daily">חידות תמונה יומיות</Link> · <Link className="font-bold underline" to="/time-tunnel">מה קרה היום בהיסטוריה</Link> · <Link className="font-bold underline" to="/classroom/math-tic-tac-toe">איקס־עיגול חשבוני</Link> · <Link className="font-bold underline" to="/tools/scoreboard">לוח ניקוד לקבוצות</Link> · <Link className="font-bold underline" to="/holidays/hanukkah">חנוכה בכיתה</Link></p>
     <div className="mt-10"><SeoBody paragraphs={[
       'חימום לפני השיעור הוא הפסקת תנועה קצרה שהמורה מקרין/ה על הלוח: כמה תרגילים פשוטים ליד השולחן, כל אחד עם טיימר גדול, ובסוף נשימה מרגיעה. מחקרים על "הפסקות תנועה" בבית הספר מראים שכמה דקות של פעילות גופנית עוזרות לתלמידים להתרכז ולהתנהג טוב יותר בשיעור שאחריהן — במיוחד בשיעור ראשון בבוקר, אחרי הפסקה או בשעה השישית.',
-      'יש חמישה נושאים: חימום ספורטיבי (ריצה במקום, קפיצות כוכב, פלמינגו, ברך למרפק), חימום חנוכה (סביבון, הנר הגבוה, סופגנייה תופחת, המכבים ומשחק נ־ג־ה־פ), חשבון בתנועה שבו עונים על תרגיל בקפיצה או בנגיעה בכתפיים, Simon says באנגלית עם הוראות כמו Touch your nose, ונרגעים אחרי הפסקה עם נשימת בלון ומתיחת חתול.',
+      'אפשר לבחור נושא: שאלות פתיחת בוקר שעונים עליהן בישיבה, חימום ספורטיבי (ריצה במקום, קפיצות כוכב, פלמינגו, ברך למרפק), חימום חנוכה (סביבון, הנר הגבוה, סופגנייה תופחת, המכבים ומשחק נ־ג־ה־פ), חשבון בתנועה שבו עונים על תרגיל בקפיצה או בנגיעה בכתפיים, Simon says באנגלית עם הוראות כמו Touch your nose, ונרגעים אחרי הפסקה עם נשימת בלון ומתיחת חתול.',
       'כל יום יש "חימום של היום" — סדרה קבועה שווה לכל המורים — ואפשר לבקש סדרה חדשה בלחיצה. כל התרגילים בטוחים לעמידה ליד הכיסא, בלי ציוד ובלי לזוז בכיתה. העמוד עובד במחשב, בטאבלט ובטלפון, בחינם ובלי הרשמה.',
     ]} faq={FAQ} related={[{ label: 'משחקים לכיתה', href: '/games/classroom' }, { label: 'משחקים לכיתה בלי הכנה', href: '/guides/classroom-games-no-prep' }, { label: 'איקס־עיגול חשבוני לכיתה', href: '/classroom/math-tic-tac-toe' }, { label: 'חנוכה לילדים', href: '/holidays/hanukkah' }, { label: 'למורה — לפי כיתה', href: '/classroom/by-grade' }, { label: 'מתחם לכיתה', href: '/classroom' }]} /></div>
   </div>

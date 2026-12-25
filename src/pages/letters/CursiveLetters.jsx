@@ -7,6 +7,7 @@ import QuickAnswer from '../../components/ui/QuickAnswer'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import PrintPreview from '../../components/ui/PrintPreview'
 import { Sheet, T, Choice } from '../../components/printables/PrintableShell'
+import { CursivePracticeSheet as PracticeSheet, K, Lines } from '../../components/letters/CursivePracticeSheet'
 import { speak } from '../../utils/speak'
 import { HEBREW } from '../../data/letterLearning'
 import { FINAL_NAMES } from '../../data/letterSkills'
@@ -16,16 +17,8 @@ import { FINAL_NAMES } from '../../data/letterSkills'
 // The STAM section uses Stam Sefarad CLM ('Stam').
 
 const LETTERS = HEBREW.flatMap(x => [{ l: x.l, name: x.name, slug: x.slug }, ...(x.final ? [{ l: x.final, name: FINAL_NAMES[x.final], final: true }] : [])])
-const KTAV = 'KtavYad, Heebo, sans-serif'
 const WORDS = [...new Set(HEBREW.flatMap(x => x.words.map(w => w[0])))].filter(w => w.length <= 6)
 const shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[b[i], b[j]] = [b[j], b[i]] } return b }
-
-// Handwriting lines: top (dashed) and baseline, like a first-grade notebook.
-const Lines = ({ y, h = 16, x1 = 12, x2 = 188 }) => <g>
-  <line x1={x1} x2={x2} y1={y} y2={y} stroke="#bfdbfe" strokeWidth=".5" strokeDasharray="2 1.5" />
-  <line x1={x1} x2={x2} y1={y + h} y2={y + h} stroke="#60a5fa" strokeWidth=".7" />
-</g>
-const K = ({ x, y, size, fill = '#111', children }) => <text x={x} y={y} fontSize={size} fontFamily={KTAV} fill={fill} textAnchor="middle" direction="rtl">{children}</text>
 
 function ChartSheet({ title = 'אותיות בכתב יד — דפוס וכתב' }) {
   return <Sheet label={title}>
@@ -39,26 +32,6 @@ function ChartSheet({ title = 'אותיות בכתב יד — דפוס וכתב'
       </g>
     })}
     <T x={100} y={268} size={4} fill="#666">בפינה — האות בדפוס · באמצע — אותה אות בכתב יד · בסגול: אותיות סופיות</T>
-  </Sheet>
-}
-
-// One letter per band: a model, then grey copies to trace, then an empty line.
-function PracticeSheet({ letters }) {
-  return <Sheet label={`תרגול כתב: ${letters.map(x => x.l).join(' ')}`}>
-    <T x={100} y={14} size={8} weight={900}>תרגול כתיבה בכתב יד</T>
-    <T x={190} y={14} size={4} anchor="start" fill="#666">שם: ____________</T>
-    {letters.map((x, i) => {
-      const y = 24 + i * 61
-      return <g key={x.l}>
-        <rect x={168} y={y} width={22} height={22} rx={3} fill="#fef9c3" />
-        <T x={179} y={y + 9} size={8} weight={700}>{x.l}</T>
-        <K x={179} y={y + 20} size={11} fill="#7548b3">{x.l}</K>
-        <Lines y={y + 2} h={16} x2={164} />
-        {Array.from({ length: 7 }, (_, k) => <K key={k} x={154 - k * 21} y={y + 18} size={20} fill={k === 0 ? '#111' : '#cbd5e1'}>{x.l}</K>)}
-        <Lines y={y + 27} h={16} x2={188} />
-        <Lines y={y + 49} h={0} x2={188} />
-      </g>
-    })}
   </Sheet>
 }
 

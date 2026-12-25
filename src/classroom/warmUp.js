@@ -9,6 +9,7 @@ export const THEMES = [
   { id: 'math', label: 'חשבון בתנועה', emoji: '🔢', hint: 'פותרים בגוף' },
   { id: 'english', label: 'Simon says באנגלית', emoji: '🇬🇧', hint: 'הוראות באנגלית' },
   { id: 'calm', label: 'נרגעים אחרי הפסקה', emoji: '🫧', hint: 'נשימות ומתיחות' },
+  { id: 'morning', label: 'שאלות פתיחת בוקר', emoji: '☀️', hint: 'משתפים בשבת, בלי תנועה' },
 ]
 
 export const LENGTHS = [
@@ -78,6 +79,27 @@ const CALM = [
   ['👀', 'חמישה דברים', 'בשקט, בלי לדבר: מוצאים בעיניים 5 דברים כחולים בכיתה. מי מצא את כולם — מרים אגודל.'],
 ]
 
+// A quiet way to open the morning: one question at a time, no standing up. Light questions only, so that
+// every child can answer in front of the class (nothing about money, family or presents).
+const MORNING = [
+  ['🌤️', 'איזה מזג אוויר אני היום?', 'שמש, ענן, רוח או קשת? בוחרים אחד ומספרים לשכן למה.'],
+  ['🦸', 'כוח־על ליום אחד', 'איזה כוח הייתם בוחרים רק להיום, ומה הייתם עושים איתו בבית הספר?'],
+  ['🔢', 'המספר שלי', 'חושבים על מספר שאוהבים. מי שיש לו אותו מספר כמו לשכן, מרים יד.'],
+  ['🧭', 'טיול של הכיתה', 'אם הכיתה יכלה לצאת עכשיו לכל מקום בעולם, לאן הייתם מציעים?'],
+  ['🎨', 'צבע הבוקר', 'איזה צבע מתאים לבוקר הזה? מוצאים בעיניים שלושה דברים בצבע הזה בכיתה.'],
+  ['🐾', 'חיה לשיחה', 'עם איזו חיה הייתם רוצים לדבר, ומה השאלה הראשונה שתשאלו אותה?'],
+  ['💡', 'משהו שלמדתי', 'מספרים לשכן דבר אחד שלמדתם אתמול. גם דבר קטן נחשב.'],
+  ['🤝', 'מילה טובה', 'חושבים על מישהו בכיתה שעזר לכם השבוע. מי שרוצה, אומר לו תודה בקול.'],
+  ['📖', 'דמות מספר', 'איזו דמות מספר או מסרט הייתם מזמינים לשבת לידכם היום?'],
+  ['🎯', 'מטרה קטנה', 'מה דבר אחד קטן שתרצו להצליח בו היום? כותבים אותו בפינת המחברת.'],
+  ['🕰️', 'לאן בזמן?', 'לעבר או לעתיד? בוחרים, מרימים יד וסופרים מה הרוב בחר.'],
+  ['🔎', 'מה השתנה?', 'מסתכלים סביב בשקט. מה שונה היום בכיתה, או מה לא שמתם לב אליו קודם?'],
+  ['🍽️', 'טעם אחד', 'מתוק, מלוח או חמוץ? כל אחד בוחר אחד. שני שכנים אומרים מאכל שמתאים.'],
+  ['🎵', 'קצב הבוקר', 'תלמיד אחד מתופף קצב קצר על השולחן, וכולם חוזרים אחריו בשקט.'],
+  ['🔤', 'מילה באות אחת', 'המורה אומר/ת אות. בלי לצעוק, חושבים על שלוש מילים שמתחילות בה.'],
+  ['😄', 'מה הצחיק אותי', 'מספרים לשכן על רגע מצחיק מהשבוע. משפט אחד מספיק.'],
+]
+
 // [English instruction, Hebrew hint, emoji]
 const ENGLISH = [
   ['Touch your nose!', 'געו באף', '👃'],
@@ -136,9 +158,9 @@ export function buildRoutine({ theme = 'sport', minutes = 3, band = 'mid' } = {}
   if (theme === 'english') {
     return shuffle(ENGLISH, rand).slice(0, count).map(([en, he, emoji]) => ({ kind: 'english', emoji, title: en, text: he, seconds, ltr: true }))
   }
-  const pool = { hanukkah: HANUKKAH, purim: PURIM, calm: CALM }[theme] || SPORT
+  const pool = { hanukkah: HANUKKAH, purim: PURIM, calm: CALM, morning: MORNING }[theme] || SPORT
   // Always end a moving routine (sport, holidays) with a calming breath so the class is ready to learn.
-  const ending = theme === 'calm' ? null : CALM[0]
+  const ending = theme === 'calm' || theme === 'morning' ? null : CALM[0]
   const body = shuffle(pool, rand).slice(0, ending ? count - 1 : count)
   const steps = body.map(([emoji, title, text]) => ({ kind: 'move', emoji, title, text, seconds }))
   if (ending) steps.push({ kind: 'move', emoji: ending[0], title: 'ונרגעים: ' + ending[1], text: ending[2], seconds })
@@ -168,4 +190,4 @@ export function suggestedTheme(date = new Date()) {
   return SEASONS.find(([, from, to]) => t >= from.getTime() && t < to.getTime())?.[0] || 'sport'
 }
 
-export const POOLS = { sport: SPORT, hanukkah: HANUKKAH, purim: PURIM, calm: CALM, english: ENGLISH }
+export const POOLS = { sport: SPORT, hanukkah: HANUKKAH, purim: PURIM, calm: CALM, english: ENGLISH, morning: MORNING }
