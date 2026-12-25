@@ -1,6 +1,8 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-25', emoji: '☀️', title: 'שאלות לפתיחת בוקר על המקרן', blurb: 'שאלה קלה, טיימר וכל הכיתה עונה בלי לקום מהכיסא. ויש גם חימום בתנועה, חשבון ו־Simon says.', to: '/classroom/warm-up', kind: 'play' },
+  { date: '2026-12-25', emoji: '✏️', title: 'דפי אותיות: דפוס, כתב יד וסופיות בעמוד אחד', blurb: 'בוחרים דפוס או כתב יד ומדפיסים את כל האותיות, רק את הסופיות או אות אחת.', to: '/printables/hebrew-letters', kind: 'print' },
   { date: '2026-12-25', emoji: '🎒', title: 'חוברת ט״ו בשבט בלחיצה אחת, ושיר חדש', blurb: 'בוחרים כיתה, מסמנים דפים ומדפיסים הכול יחד עם שם על השער. ויש גם שיר קצר עם תנועות, שמתנגן בעמוד.', to: '/holidays/tu-bishvat', kind: 'print' },
   { date: '2026-12-25', emoji: '🗺️', title: 'מבחן מחצית בגאוגרפיה לכיתה ה׳', blurb: 'מפה של אי דמיוני לקריאה, שאלות סגורות ושאלות פתוחות. בוחרים רק את הנושאים שנלמדו ומדפיסים עם תשובות ומחוון.', to: '/learn/geography/grade-5/mid-year', kind: 'print' },
   { date: '2026-12-25', emoji: '🍇', title: 'הגדה לט״ו בשבט עם שם המשפחה', blurb: 'כותבים את שם המשפחה, והוא מודפס על דף הפתיחה: ארבע כוסות, פירות, שבעת המינים וחידות לשולחן.', to: '/holidays/tu-bishvat/seder', kind: 'print' },

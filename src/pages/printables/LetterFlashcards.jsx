@@ -29,7 +29,10 @@ export default function LetterFlashcards() {
   const [style, setStyle] = useState('full')
   const [color, setColor] = useState(true)
   const [print, setPrint] = useState(null)
-  const cards = lang === 'he' ? heCards() : enCards()
+  const [picked, setPicked] = useState([])
+  const all = lang === 'he' ? heCards() : enCards()
+  // An empty choice means the whole alphabet.
+  const cards = picked.length ? all.filter(c => picked.includes(c.l)) : all
   const pages = chunk(cards, PER_SHEET)
   const title = lang === 'he' ? 'כרטיסיות אותיות בעברית' : 'כרטיסיות אותיות באנגלית – ABC'
 
@@ -38,12 +41,12 @@ export default function LetterFlashcards() {
       <SEO title="כרטיסיות אותיות להדפסה חינם — עברית ואנגלית" description="כרטיסיות אותיות להדפסה בחינם: א׳–ת׳ ו־A–Z עם תמונה ומילה, 8 כרטיסיות בדף A4 עם קווי גזירה. בצבע או בשחור־לבן, לגן ולכיתה א׳." path="/printables/letter-flashcards" structuredData={faqSchema(faq)} />
       <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'דפים להדפסה', href: '/printables' }, { label: 'כרטיסיות אותיות' }]} />
       <h1 className="text-4xl sm:text-5xl text-center mb-3">🃏 כרטיסיות אותיות להדפסה חינם</h1>
-      <p className="text-center font-hand text-lg text-[var(--muted-foreground)] mb-6">כל אות עם תמונה ומילה · 8 כרטיסיות בדף · עברית ואנגלית</p>
+      <p className="text-center font-hand text-lg text-[var(--muted-foreground)] mb-6">כל אות עם תמונה ומילה · 8 כרטיסיות בדף A4 · מדפיסים או שומרים כ־PDF, את כל האותיות או רק את אלה שבחרתם</p>
 
       <div className="rounded-3xl border-2 border-[var(--border)] bg-[var(--postit)] p-5 sketch-shadow mb-8">
         <div className="flex flex-wrap items-center justify-center gap-2 mb-3" role="radiogroup" aria-label="שפה">
-          <Pill on={lang === 'he'} onClick={() => setLang('he')}>🇮🇱 עברית א–ת</Pill>
-          <Pill on={lang === 'en'} onClick={() => setLang('en')}>🔤 אנגלית A–Z</Pill>
+          <Pill on={lang === 'he'} onClick={() => { setLang('he'); setPicked([]) }}>🇮🇱 עברית א–ת</Pill>
+          <Pill on={lang === 'en'} onClick={() => { setLang('en'); setPicked([]) }}>🔤 אנגלית A–Z</Pill>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-2 mb-3" role="radiogroup" aria-label="סגנון">
           <Pill on={style === 'full'} onClick={() => setStyle('full')}>אות + תמונה + מילה</Pill>
@@ -53,8 +56,15 @@ export default function LetterFlashcards() {
           <Pill on={color} onClick={() => setColor(true)}>🎨 צבעוני</Pill>
           <Pill on={!color} onClick={() => setColor(false)}>🖍️ שחור־לבן לצביעה</Pill>
         </div>
+        <details className="mb-4 rounded-2xl border-2 border-slate-300 bg-white p-3">
+          <summary className="min-h-[44px] cursor-pointer py-2 text-center text-lg font-bold">רק חלק מהאותיות? בחרו אותן כאן{picked.length > 0 && ` (${picked.length} נבחרו)`}</summary>
+          <div role="group" aria-label="בחירת אותיות" className="mt-2 flex flex-wrap justify-center gap-2">
+            {all.map(c => <button key={c.l} type="button" aria-pressed={picked.includes(c.l)} onClick={() => setPicked(p => p.includes(c.l) ? p.filter(l => l !== c.l) : [...p, c.l])} className={`h-12 w-12 rounded-xl border-2 text-xl font-bold ${picked.includes(c.l) ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-400 bg-white text-slate-900'}`}>{c.l}</button>)}
+          </div>
+          {picked.length > 0 && <p className="mb-0 mt-3 text-center"><button type="button" onClick={() => setPicked([])} className="min-h-[44px] px-3 font-bold underline">חזרה לכל האותיות</button></p>}
+        </details>
         <div className="text-center">
-          <button data-print-main type="button" onClick={() => setPrint(pages)} className="min-h-[52px] rounded-2xl bg-pink-600 px-8 text-xl font-bold text-white">🖨️ הדפיסו {cards.length} כרטיסיות ({pages.length} דפים)</button>
+          <button data-print-main type="button" onClick={() => setPrint(pages)} className="min-h-[52px] rounded-2xl bg-pink-600 px-8 text-xl font-bold text-white">🖨️ הדפיסו {cards.length === 1 ? 'כרטיסייה אחת' : `${cards.length} כרטיסיות`} ({pages.length === 1 ? 'דף אחד' : `${pages.length} דפים`})</button>
         </div>
       </div>
 

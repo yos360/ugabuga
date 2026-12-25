@@ -18,6 +18,7 @@ import { DEAD, extraPeople, nameKey, parseBorn } from '../../utils/birthdayFamou
 const today = new Date()
 const pad = n => String(n).padStart(2, '0')
 const MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר']
+const DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 const MONTH_FILES = import.meta.glob('../../data/today-game/*.json')
 const API = 'https://he.wikipedia.org/w/api.php'
 
@@ -93,7 +94,7 @@ const NEXT_STEPS = [
 const yearLabel = y => (y < 0 ? `${-y} לפנה״ס` : String(y))
 
 export default function BirthdayFamous() {
-  const [date, setDate] = useState(`${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`)
+  const [date, setDate] = useState(`2000-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`)
   const [people, setPeople] = useState([])
   const [loading, setLoading] = useState(true)
 
@@ -134,6 +135,8 @@ export default function BirthdayFamous() {
   }, [date])
 
   const [, m, d] = date.split('-').map(Number)
+  // Only day and month matter; the year in `date` is a fixed leap year so that 29.2 exists.
+  const pickDate = (month, day) => setDate(`2000-${pad(month)}-${pad(Math.min(day, DAYS[month - 1]))}`)
   const prettyDate = d && m ? `${d} ב${MONTHS[m - 1]}` : ''
   const tunnelHref = d && m ? `/time-tunnel/${pad(m)}-${pad(d)}` : '/time-tunnel'
 
@@ -154,15 +157,15 @@ export default function BirthdayFamous() {
       />
       <header className="mx-auto max-w-3xl text-center">
         <div className="text-6xl">🎂✨</div>
-        <h1 className="mt-3 text-4xl font-black sm:text-6xl">מי נולד ביום שלי?</h1>
-        <p className="mt-3 text-xl text-[var(--muted-foreground)]">מי נולד בתאריך שלי? בחרו תאריך ונגלה אילו אנשים מפורסמים נולדו בו.</p>
+        <h1 className="mt-3 text-4xl font-black sm:text-6xl">מי נולד ביום ההולדת שלי?</h1>
+        <p className="mt-3 text-xl text-[var(--muted-foreground)]">בחרו יום וחודש, בלי שנה, ותראו מי מהמפורסמים מישראל ומהעולם נולד בתאריך שלכם.</p>
         <div className="mx-auto mt-6 flex max-w-md gap-2">
-          <input
-            type="date"
-            value={date}
-            onChange={e => setDate(e.target.value)}
-            className="w-full rounded-2xl border-2 border-slate-300 bg-white px-4 py-3 text-lg"
-          />
+          <select aria-label="יום" value={d} onChange={e => pickDate(m, Number(e.target.value))} className="min-h-[52px] w-1/3 rounded-2xl border-2 border-slate-400 bg-white px-4 text-xl font-bold">
+            {Array.from({ length: DAYS[m - 1] }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1}</option>)}
+          </select>
+          <select aria-label="חודש" value={m} onChange={e => pickDate(Number(e.target.value), d)} className="min-h-[52px] w-2/3 rounded-2xl border-2 border-slate-400 bg-white px-4 text-xl font-bold">
+            {MONTHS.map((name, i) => <option key={name} value={i + 1}>{name}</option>)}
+          </select>
         </div>
       </header>
 

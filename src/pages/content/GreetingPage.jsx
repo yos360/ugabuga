@@ -87,6 +87,10 @@ export function GreetingsHub() {
   )
 }
 
+const STYLES = [['short', '📱 ברכות קצרות לוואטסאפ'], ['warm', '💌 ברכות מרגשות לכרטיס'], ['fun', '😄 ברכות מצחיקות ובחרוזים']]
+// Relatives who often celebrate a round birthday: links to the pages by age.
+const ROUND_AGES = { mom: [40, 50, 60, 70, 80], dad: [40, 50, 60, 70, 80], grandma: [60, 70, 80, 90], grandpa: [60, 70, 80, 90] }
+
 export default function GreetingPage() {
   const { slug } = useParams()
   const p = GREETING_PAGES.find(x => x.slug === slug)
@@ -101,7 +105,7 @@ export default function GreetingPage() {
   const crossLinks = ['short', 'funny', 'belated'].filter(s => s !== slug && !sameGroup.some(o => o.slug === s)).map(bySlug).filter(Boolean)
   return (
     <div className="max-w-3xl mx-auto px-4 py-8 buga-fade-in">
-      <SEO title={p.title + ' — ברכות מקוריות להעתקה'} description={p.description} path={'/greetings/' + slug} structuredData={faqSchema(x.faq)} />
+      <SEO title={p.seoTitle || p.title + ' — ברכות מקוריות להעתקה'} description={p.description} path={'/greetings/' + slug} structuredData={faqSchema(x.faq)} />
       <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'ברכות ליום הולדת', href: '/birthday-greetings' }, { label: p.title }]} />
       <header className="text-center mb-6">
         <div className="text-6xl mb-2">{p.emoji}</div>
@@ -109,22 +113,33 @@ export default function GreetingPage() {
         <p className="text-lg">{p.intro}</p>
       </header>
       {p.title.includes('יום הולדת') && slug !== 'belated' && <GreetingNextSteps slug={slug} />}
+      {x.more?.length > 0 && GREETING_MORE[slug] && (
+        <nav aria-label="סוגי הברכות בעמוד" className="mb-6 flex flex-wrap justify-center gap-2">
+          {[...STYLES.filter(([k]) => GREETING_MORE[slug][k]?.length > 0).map(([k, label]) => [`#style-${k}`, label]), ...x.more.map((g, i) => [`#more-${i}`, g.title])].map(([to, label]) => <a key={to} href={to} className="inline-flex min-h-[44px] items-center rounded-full border-2 border-[var(--border)] bg-white px-4 font-bold">{label}</a>)}
+        </nav>
+      )}
       {p.split && <h2 className="text-2xl font-bold mb-3">ברכות לו</h2>}
       <div className="space-y-4">{his.map(t => <Card key={t} text={t} />)}</div>
       {p.split && <><h2 className="text-2xl font-bold mt-8 mb-3">ברכות לה</h2><div className="space-y-4">{hers.map(t => <Card key={t} text={t} />)}</div></>}
-      {x.more?.map(g => (
-        <section key={g.title} className="mt-8">
+      {x.more?.map((g, i) => (
+        <section key={g.title} id={`more-${i}`} className="mt-8 scroll-mt-4">
           <h2 className="text-2xl font-bold mb-3">{g.title}</h2>
           <div className="space-y-4">{g.items.map(t => <Card key={t} text={t} />)}</div>
         </section>
       ))}
       {/* More original greetings by style (src/data/content/greetingsMore.js). */}
-      {[['short', '📱 ברכות קצרות לוואטסאפ'], ['warm', '💌 ברכות מרגשות לכרטיס'], ['fun', '😄 ברכות מצחיקות ובחרוזים']].map(([k, title]) => GREETING_MORE[slug]?.[k]?.length > 0 && (
-        <section key={k} className="mt-8">
+      {STYLES.map(([k, title]) => GREETING_MORE[slug]?.[k]?.length > 0 && (
+        <section key={k} id={`style-${k}`} className="mt-8 scroll-mt-4">
           <h2 className="text-2xl font-bold mb-3">{title}</h2>
           <div className="space-y-4">{GREETING_MORE[slug][k].map(t => <Card key={t} text={t} />)}</div>
         </section>
       ))}
+      {ROUND_AGES[slug] && (
+        <section className="mt-8">
+          <h2 className="text-2xl font-bold mb-3">יום הולדת עגול?</h2>
+          <div className="flex flex-wrap gap-2">{ROUND_AGES[slug].map(n => <Link key={n} to={`/greetings/age-${n}`} className="inline-flex min-h-[44px] items-center rounded-full border-2 border-[var(--border)] bg-[var(--postit)] px-4 font-bold">ברכות לגיל {n}</Link>)}</div>
+        </section>
+      )}
       {x.about?.length > 0 && (
         <section className="mt-8">
           <h2 className="text-2xl font-hand font-bold mb-3">איך כותבים {p.title}</h2>

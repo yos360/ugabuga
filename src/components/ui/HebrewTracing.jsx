@@ -1,9 +1,13 @@
 import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import PrintPreview from './PrintPreview'
+import { CursivePracticeSheet } from '../letters/CursivePracticeSheet'
 import { HERSHEY, HERSHEY_CAP, HERSHEY_BASE, HERSHEY_XH } from '../../data/hersheyLatin'
 
-const LETTERS = [...'אבגדהוזחטיכלמנסעפצקרשת']
+const LETTERS = [...'אבגדהוזחטיכלמנסעפצקרשת'], FINALS = [...'ךםןףץ']
+// Handwriting pages: four letters on a page, the final forms right after their letter.
+const CURSIVE = [...'אבגדהוזחטיכךלמםנןסעפףצץקרשת'].map(l => ({ l }))
+const CURSIVE_PAGES = Array.from({ length: Math.ceil(CURSIVE.length / 4) }, (_, i) => CURSIVE.slice(i * 4, i * 4 + 4))
 const isHebrew = s => /[\u0590-\u05FF]/.test(s)
 const ABC = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']
 
@@ -182,15 +186,31 @@ export function ClassNames({dotted}) {
 }
 
 export default function HebrewTracing({ lang = 'he' }){
-  const en=lang==='en', letters=en?ABC:LETTERS, dotted=false, [selection,setSelection]=useState(null)
+  const en=lang==='en', letters=en?ABC:[...LETTERS,...FINALS], dotted=false, [selection,setSelection]=useState(null)
+  const [cursive,setCursive]=useState(false), [pages,setPages]=useState(null)
   const label=l=>en?`${l}${l.toLowerCase()}`:l
+  const tab=on=>`min-h-[48px] rounded-full border-2 px-5 text-lg font-bold ${on?'border-slate-900 bg-slate-900 text-white':'border-slate-400 bg-white text-slate-900'}`
   return <section dir="rtl">
+    {!en&&<div role="group" aria-label="דפוס או כתב יד" className="mb-4 flex flex-wrap justify-center gap-2">
+      <button type="button" aria-pressed={!cursive} onClick={()=>setCursive(false)} className={tab(!cursive)}>אותיות דפוס</button>
+      <button type="button" aria-pressed={cursive} onClick={()=>setCursive(true)} className={tab(cursive)}>אותיות כתב יד</button>
+    </div>}
     <div className="mb-6 flex flex-wrap justify-center gap-3" aria-label="הדפסה">
-      <button data-print-main onClick={()=>setSelection(letters)} className="min-h-[44px] rounded-xl bg-pink-600 px-5 py-3 font-bold text-white">הדפיסו את כל {letters.length} האותיות</button>
+      {cursive
+        ?<button data-print-main onClick={()=>setPages(CURSIVE_PAGES)} className="min-h-[44px] rounded-xl bg-pink-600 px-5 py-3 font-bold text-white">הדפיסו את כל האותיות בכתב יד ({CURSIVE_PAGES.length} דפים)</button>
+        :<button data-print-main onClick={()=>setSelection(letters)} className="min-h-[44px] rounded-xl bg-pink-600 px-5 py-3 font-bold text-white">{en?`הדפיסו את כל ${letters.length} האותיות`:`הדפיסו את כל האותיות (${letters.length} דפים)`}</button>}
+      {!en&&!cursive&&<button type="button" onClick={()=>setSelection(FINALS)} className="min-h-[44px] rounded-xl border-2 border-slate-800 bg-white px-5 py-3 font-bold">רק האותיות הסופיות (5 דפים)</button>}
     </div>
+    {cursive?<>
+      <p className="mb-5 text-center">ארבע אותיות בדף: דוגמה, אותיות אפורות למעבר בעיפרון ושורות ריקות. טבלה של דפוס מול כתב, ואות אחת בדף, יש בעמוד <Link to="/letters/cursive" className="font-bold underline">אותיות בכתב יד</Link>.</p>
+      <div className="mb-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">{CURSIVE_PAGES.map(p=>{const names=p.map(x=>x.l).join(' ');return <button key={names} type="button" onClick={()=>setPages([p])} aria-label={`פתחו והדפיסו כתב יד: ${names}`} className="rounded-2xl border-2 bg-white p-3 shadow-sm focus-visible:outline-4 focus-visible:outline-cyan-500"><div className="aspect-[210/297]"><CursivePracticeSheet letters={p}/></div><strong className="block py-2">{names} · פתיחה והדפסה</strong></button>})}</div>
+    </>:null}
     <ClassNames dotted={dotted}/>
-    <p className="mb-5 text-center">שחור־לבן בלבד · כל אות בדף A4 נפרד{en?' · אות גדולה ואות קטנה על שורות כתיבה באנגלית':''} · האות הגדולה ושורות התרגול ניתנות למעבר בעיפרון</p>
-    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">{letters.map(letter=><button key={letter} onClick={()=>setSelection([letter])} aria-label={`פתחו והדפיסו את האות ${label(letter)}`} className="rounded-2xl border-2 bg-white p-3 shadow-sm focus-visible:outline-4 focus-visible:outline-cyan-500"><div className="aspect-[210/297]"><LetterSheet letter={letter}/></div><strong className="block py-2">אות <bdi dir="ltr">{label(letter)}</bdi> · פתיחה והדפסה</strong></button>)}</div>
-    {selection&&<PrintPreview title={selection.length===1?`תרגול האות ${label(selection[0])}`:en?'כל אותיות ה-ABC':'כל אותיות האלף־בית'} onClose={()=>setSelection(null)}>{selection.map(letter=><article className="buga-a4" key={letter}><div className="print-art"><LetterSheet letter={letter}/></div><footer>עוגה בוגה · ugabuga.co.il</footer></article>)}</PrintPreview>}
+    {!cursive&&<>
+      <p className="mb-5 text-center">שחור־לבן בלבד · כל אות בדף A4 נפרד{en?' · אות גדולה ואות קטנה על שורות כתיבה באנגלית':''} · האות הגדולה ושורות התרגול ניתנות למעבר בעיפרון</p>
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">{letters.map(letter=><button key={letter} onClick={()=>setSelection([letter])} aria-label={`פתחו והדפיסו את האות ${label(letter)}`} className="rounded-2xl border-2 bg-white p-3 shadow-sm focus-visible:outline-4 focus-visible:outline-cyan-500"><div className="aspect-[210/297]"><LetterSheet letter={letter}/></div><strong className="block py-2">אות <bdi dir="ltr">{label(letter)}</bdi> · פתיחה והדפסה</strong></button>)}</div>
+    </>}
+    {selection&&<PrintPreview title={selection.length===1?`תרגול האות ${label(selection[0])}`:en?'כל אותיות ה-ABC':selection===FINALS?'האותיות הסופיות':'כל אותיות האלף־בית'} onClose={()=>setSelection(null)}>{selection.map(letter=><article className="buga-a4" key={letter}><div className="print-art"><LetterSheet letter={letter}/></div><footer>עוגה בוגה · ugabuga.co.il</footer></article>)}</PrintPreview>}
+    {pages&&<PrintPreview title="אותיות בכתב יד" onClose={()=>setPages(null)}>{pages.map((p,i)=><article className="buga-a4" key={i}><div className="print-art"><CursivePracticeSheet letters={p}/></div></article>)}</PrintPreview>}
   </section>
 }
