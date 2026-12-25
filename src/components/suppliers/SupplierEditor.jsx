@@ -88,7 +88,7 @@ function ListEdit({ items, onChange, fields, addLabel, max }) {
   </div>
 }
 
-export default function SupplierEditor({ initial, mode = 'supplier', onSave, saveLabel = 'שמירה' }) {
+export default function SupplierEditor({ initial, mode = 'supplier', onSave, saveLabel = 'שמירה', canSave = true }) {
   const owner = mode === 'owner'
   const [f, setF] = useState(() => ({ ...EMPTY, ...(initial || {}), tags: initial?.tags || [] }))
   const [tagDraft, setTagDraft] = useState('')
@@ -100,7 +100,7 @@ export default function SupplierEditor({ initial, mode = 'supplier', onSave, sav
   const addTag = () => { const t = tagDraft.trim(); if (t && f.tags.length < 6 && !f.tags.includes(t)) set('tags', [...f.tags, t]); setTagDraft('') }
 
   const submit = async e => {
-    e.preventDefault(); setBusy(true); setMsg(null)
+    e.preventDefault(); if (!canSave || busy) return; setBusy(true); setMsg(null)
     const p = { ...f, gallery: f.gallery.filter(g => g.url), videos: f.videos.filter(v => v.url), services: f.services.filter(s => s.title?.trim()) }
     if (!otherPhone || !digits(p.phone)) p.phone = p.whatsapp
     for (const k of ['instagram', 'facebook', 'tiktok', 'youtube', 'website']) p[k] = socialUrl(k, p[k])
@@ -113,7 +113,7 @@ export default function SupplierEditor({ initial, mode = 'supplier', onSave, sav
       {owner && <Box title="⚙️ ניהול (רק אתה רואה)" tone="bg-violet-50">
         <div className="grid gap-3 sm:grid-cols-3">
           <Field label="סטטוס"><select value={f.status || 'approved'} onChange={e => set('status', e.target.value)} className={input}><option value="approved">✅ מפורסם</option><option value="pending">⏳ ממתין</option><option value="hidden">🙈 מוסתר</option></select></Field>
-          <Field label="סוג"><select value={f.plan || 'card'} onChange={e => set('plan', e.target.value)} className={input}><option value="card">כרטיס חינמי</option><option value="page">⭐ דף נחיתה</option></select></Field>
+          <Field label="סוג"><select value={f.plan || 'card'} onChange={e => set('plan', e.target.value)} className={input}><option value="card">כרטיס בסיסי</option><option value="page">⭐ הרשאת דף נחיתה ידנית</option></select></Field>
           <Field label="כתובת הדף" hint="באנגלית"><input value={f.slug || ''} onChange={e => set('slug', e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))} placeholder="magic-dani" dir="ltr" className={input} /></Field>
         </div>
       </Box>}
@@ -188,7 +188,7 @@ export default function SupplierEditor({ initial, mode = 'supplier', onSave, sav
       </Box>}
 
       <div className="flex flex-wrap items-center gap-3">
-        <button disabled={busy} className="min-h-[52px] flex-1 rounded-2xl bg-[var(--ink)] px-6 text-lg font-bold text-white disabled:opacity-60 sm:flex-none">{busy ? 'שומרים…' : saveLabel}</button>
+        <button disabled={busy || !canSave} className="min-h-[52px] flex-1 rounded-2xl bg-[var(--ink)] px-6 text-lg font-bold text-white disabled:opacity-60 sm:flex-none">{busy ? 'שומרים…' : saveLabel}</button>
         {msg && <span role="status" className={`font-bold ${msg.ok ? 'text-emerald-700' : 'text-rose-700'}`}>{msg.text}</span>}
       </div>
     </div>

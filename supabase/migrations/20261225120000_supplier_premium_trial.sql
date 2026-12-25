@@ -9,7 +9,7 @@ do $$ begin
   if not exists (select 1 from pg_constraint where conname='suppliers_trial_window' and conrelid='public.suppliers'::regclass) then
     alter table public.suppliers add constraint suppliers_trial_window check (
       (trial_started_at is null and trial_ends_at is null) or
-      (trial_started_at is not null and trial_ends_at is not null and trial_ends_at = trial_started_at + interval '2160 hours')
+      (trial_started_at is not null and trial_ends_at is not null and trial_ends_at = trial_started_at + interval '720 hours')
     );
   end if;
 end $$;
@@ -19,6 +19,9 @@ returns text language sql stable set search_path = '' as $$
   select case when s.plan = 'page' or (s.trial_started_at <= p_at and s.trial_ends_at > p_at)
     then 'page' else 'card' end;
 $$;
+
+create or replace function public.sup_can_publish(s public.suppliers,p_at timestamptz) returns boolean language sql stable set search_path='' as $$ select s.status='approved' $$;
+revoke all on function public.sup_can_publish(public.suppliers,timestamptz) from public,anon,authenticated;
 
 create or replace function public.sup_trial_state(s public.suppliers, p_at timestamptz)
 returns jsonb language sql stable set search_path = '' as $$
@@ -63,7 +66,7 @@ $$;
 -- Capability gate prevents a frontend-only release making unavailable promises.
 create or replace function public.supplier_trial_offer()
 returns jsonb language sql stable set search_path = '' as $$
-  select jsonb_build_object('version','premium-trial-v1','days',90,'monthly_price_ils','49.90','billing',false);
+  select jsonb_build_object('version','premium-trial-v2','days',30,'monthly_price_ils','50.00','billing',false);
 $$;
 
 create or replace function public.supplier_start_trial(p_id uuid, p_accept_version text)
@@ -71,21 +74,21 @@ returns jsonb language plpgsql security definer set search_path = '' as $$
 declare s public.suppliers; t timestamptz; uid uuid := auth.uid();
 begin
   if uid is null then raise exception 'not_signed_in'; end if;
-  if p_accept_version is distinct from 'premium-trial-v1' then raise exception 'trial_terms_required'; end if;
+  if p_accept_version is distinct from 'premium-trial-v2' then raise exception 'trial_terms_required'; end if;
   -- Serialize per account, including pre-existing duplicate cards.
   perform pg_advisory_xact_lock(hashtextextended(uid::text,925));
   -- Lock and re-check under concurrent requests; inaccessible cards are indistinguishable.
   select * into s from public.suppliers where id=p_id and user_id=uid for update;
   if not found then raise exception 'not_allowed'; end if;
   t := clock_timestamp();
-  if s.plan='page' then return public.sup_trial_state(s,t); end if;
+  if public.sup_trial_state(s,t)->>'state' in ('manual','paid') then return public.sup_trial_state(s,t); end if;
   if s.trial_started_at is not null then
     if s.trial_ends_at > t then return public.sup_trial_state(s,t); end if;
     raise exception 'trial_used';
   end if;
   if exists(select 1 from public.suppliers other where other.user_id=uid and other.id<>s.id and other.trial_started_at is not null) then raise exception 'trial_used'; end if;
   if s.status <> 'approved' then raise exception 'trial_wait_approval'; end if;
-  update public.suppliers set trial_started_at=t, trial_ends_at=t+interval '2160 hours', page_request=false, updated_at=t
+  update public.suppliers set trial_started_at=t, trial_ends_at=t+interval '720 hours', page_request=false, updated_at=t
     where id=s.id returning * into s;
   return public.sup_trial_state(s,t);
 end $$;

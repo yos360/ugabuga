@@ -33,7 +33,7 @@ begin
   if p_consent_version is distinct from 'social-2026-12-v1' or not (coalesce(p_instagram,false) or coalesce(p_tiktok,false)) then raise exception 'social_consent_required'; end if;
   select * into s from public.suppliers where id=p_supplier and user_id=uid for update;
   if not found then raise exception 'not_allowed'; end if;
-  if s.status <> 'approved' then raise exception 'social_card_not_approved'; end if;
+  if not public.sup_can_publish(s,now()) then raise exception 'social_card_not_approved'; end if;
   if exists (select 1 from public.supplier_social_queue where supplier_id=s.id and status in ('requested','approved')) then raise exception 'social_open_request'; end if;
   k := case when exists (select 1 from public.supplier_social_queue where supplier_id=s.id and (instagram_url is not null or tiktok_url is not null)) then 'followup' else 'intro' end;
   if k='followup' and public.sup_effective_plan(s,now())<>'page' then raise exception 'social_premium_required'; end if;
@@ -64,7 +64,7 @@ declare q public.supplier_social_queue; begin
   if not public.sup_is_owner() then raise exception 'not_allowed'; end if;
   if p_decision is null or p_decision not in ('approved','rejected') then raise exception 'not_allowed'; end if;
   update public.supplier_social_queue t set status=p_decision,updated_at=now() where t.id=p_id and t.status='requested'
-    and (p_decision='rejected' or exists(select 1 from public.suppliers s where s.id=t.supplier_id and s.status='approved' and (t.kind='intro' or public.sup_effective_plan(s,now())='page'))) returning * into q;
+    and (p_decision='rejected' or exists(select 1 from public.suppliers s where s.id=t.supplier_id and public.sup_can_publish(s,now()) and (t.kind='intro' or public.sup_effective_plan(s,now())='page'))) returning * into q;
   if not found then raise exception 'not_allowed'; end if; return to_jsonb(q);
 end $$;
 -- Record only a link an operator has verified after separate publication. Does not publish anything.
@@ -72,7 +72,7 @@ create or replace function public.supplier_social_record_link(p_id uuid,p_platfo
 declare q public.supplier_social_queue; begin
   if not public.sup_is_owner() then raise exception 'not_allowed'; end if;
   if p_platform is null or p_platform not in ('instagram','tiktok') or public.sup_url(p_url) is null or not ((p_platform='instagram' and p_url ~ '^https://(www\.)?instagram\.com/(p|reel)/[A-Za-z0-9_-]+/?$') or (p_platform='tiktok' and p_url ~ '^https://(www\.)?tiktok\.com/@[A-Za-z0-9._-]+/video/[0-9]+/?$')) then raise exception 'social_bad_link'; end if;
-  select * into q from public.supplier_social_queue t where t.id=p_id and t.status='approved' and exists(select 1 from public.suppliers s where s.id=t.supplier_id and s.status='approved' and (t.kind='intro' or public.sup_effective_plan(s,now())='page')) for update;
+  select * into q from public.supplier_social_queue t where t.id=p_id and t.status='approved' and exists(select 1 from public.suppliers s where s.id=t.supplier_id and public.sup_can_publish(s,now()) and (t.kind='intro' or public.sup_effective_plan(s,now())='page')) for update;
   if not found or (p_platform='instagram' and (not q.instagram or q.instagram_url is not null)) or (p_platform='tiktok' and (not q.tiktok or q.tiktok_url is not null)) then raise exception 'not_allowed'; end if;
   if p_platform='instagram' then q.instagram_url:=p_url; else q.tiktok_url:=p_url; end if;
   update public.supplier_social_queue set instagram_url=q.instagram_url,tiktok_url=q.tiktok_url,updated_at=now(),status=case when (not q.instagram or q.instagram_url is not null) and (not q.tiktok or q.tiktok_url is not null) then 'published' else 'approved' end where id=q.id returning * into q;

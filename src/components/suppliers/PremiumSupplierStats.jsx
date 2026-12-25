@@ -16,13 +16,14 @@ export default function PremiumSupplierStats({card}){
 // This summary is available on the free card after expiry, and uses exactly the
 // server-stored trial interval instead of a rolling calendar date range.
 const localTime = value => new Date(value).toLocaleString('he-IL',{timeZone:'Asia/Jerusalem',dateStyle:'medium',timeStyle:'short'})
-export function TrialSummary({card}) {
-  const started=card.premium_trial?.started_at, ended=card.premium_trial?.ends_at
+export function TrialSummary({card,kind='premium'}) {
+  const trial=kind==='basic'?card.basic_access:card.premium_trial
+  const started=trial?.started_at, ended=trial?.ends_at
   const [data,setData]=useState(undefined),[failed,setFailed]=useState(false),[retry,setRetry]=useState(0)
-  useEffect(()=>{if(!started||!ended)return;let live=true;suppliersDb.trialSummary(card.id).then(v=>{if(live){setData(v);setFailed(false)}}).catch(()=>{if(live){setFailed(true);setData(undefined)}});return()=>{live=false}},[card.id,started,ended,retry])
+  useEffect(()=>{if(!started||!ended)return;let live=true;(kind==='basic'?suppliersDb.basicSummary(card.id):suppliersDb.trialSummary(card.id)).then(v=>{if(live){setData(v);setFailed(false)}}).catch(()=>{if(live){setFailed(true);setData(undefined)}});return()=>{live=false}},[card.id,started,ended,retry,kind])
   if(!started||!ended)return null
-  return <section className="rounded-3xl border-2 border-emerald-200 bg-emerald-50 p-4 sm:p-6" aria-labelledby="trial-summary-title"><h2 id="trial-summary-title" className="text-2xl font-black">סיכום תקופת הניסיון</h2>
-    <p className="mt-1 text-sm">הניסיון התחיל ב־{localTime(started)} ומסתיים ב־{localTime(ended)} (שעון ישראל). הסיכום נשאר נגיש גם בכרטיס החינמי.</p>
+  return <section className="rounded-3xl border-2 border-emerald-200 bg-emerald-50 p-4 sm:p-6" aria-labelledby={`trial-summary-${kind}`}><h2 id={`trial-summary-${kind}`} className="text-2xl font-black">{kind==='basic'?'סיכום ניסיון בסיסי':'סיכום תקופת הניסיון'}</h2>
+    <p className="mt-1 text-sm">הניסיון התחיל ב־{localTime(started)} ומסתיים ב־{localTime(ended)} (שעון ישראל). הסיכום נשאר נגיש באזור האישי גם אם הדף אינו מוצג.</p>
     {failed?<p role="alert" className="mt-3 text-sm font-bold text-rose-800">לא ניתן לטעון את נתוני הניסיון כרגע. <button type="button" className="underline" onClick={()=>setRetry(v=>v+1)}>נסו שוב</button></p>:data===undefined?<p className="mt-3">טוענים את סיכום הניסיון…</p>:data===null?<p className="mt-3">לא נמצא סיכום ניסיון.</p>:<><p className="mt-2 font-bold">{data.expired?'סיכום סופי':'סיכום עד כה'} · עד {localTime(data.through)}</p><div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">{metrics.map(([key,label,color])=><div className="rounded-2xl bg-white p-3" key={key}><span className={`inline-block size-2 rounded-full ${color}`}/><b className="block text-2xl tabular-nums">{data.totals?.[key]??0}</b><span className="text-sm">{label}</span></div>)}</div></>}
     <p className="mt-3 text-sm text-slate-600">הנתונים כוללים רק פעילות שנמדדה באתר במהלך הניסיון. לחיצות אינן בהכרח פניות שהושלמו, שיחות או הזמנות. אין שיוך למקור כמו אינסטגרם או טיקטוק.</p></section>
 }

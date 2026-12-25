@@ -3,49 +3,48 @@ import { useEffect, useState } from 'react'
 import { suppliersDb, waLink, OWNER_WHATSAPP } from '../../utils/suppliersDb'
 
 // One place for the supplier offer: free card + בוגה פרימיום (coming soon).
-export const PREMIUM = { name: 'בוגה פרימיום', month: '49.90', year: '500', soon: true }
+export const PREMIUM = { name: 'בוגה פרימיום', month: '50', soon: true }
 export const PREMIUM_PITCH = 'בוגה פרימיום הוא לא עוד פרסום. זה עמוד מכירה מקצועי לספקים של ימי הולדת ואירועים לילדים: עמוד שאפשר לשלוח ללקוחות, לשים באינסטגרם או בוואטסאפ, ולהציג בו את העסק בצורה ברורה, יפה ומשכנעת.'
 
 const FREE = ['כרטיס ספק באתר', 'שם העסק, תחום ואזור', 'תמונה ולוגו', 'תיאור קצר', 'פנייה ישירה בוואטסאפ', 'הופעה לפי קטגוריה ואזור']
-const PREM = ['עמוד משלכם באתר, לשימוש גם מחוץ לבוגה: בביו באינסטגרם, בוואטסאפ ובכל מקום', 'דף נחיתה מרשים ומותאם אישית, שבונים בקלות', 'גלריות תמונות ולינקים לסרטונים', 'חבילות, שירותים ומחירים', 'קישורים להמלצות ולתיק עבודות', 'שאלות נפוצות ופרטי קשר', 'כל מה שיש בחינם']
+const PREM = ['עמוד משלכם באתר, לשימוש גם מחוץ לבוגה: בביו באינסטגרם, בוואטסאפ ובכל מקום', 'דף נחיתה מרשים ומותאם אישית, שבונים בקלות', 'גלריות תמונות ולינקים לסרטונים', 'חבילות, שירותים ומחירים', 'קישורים להמלצות ולתיק עבודות', 'שאלות נפוצות ופרטי קשר', 'כל מה שיש במסלול הבסיסי']
 
 export const premiumWa = (name, kind = 'want') => waLink(OWNER_WHATSAPP, kind === 'example'
   ? `היי! ${name ? `אני ${name}, ` : ''}אשמח לראות דוגמה לעמוד ${PREMIUM.name} 🙂`
   : `היי! ${name ? `אני ${name} מעוגה בוגה, ` : ''}אני רוצה עמוד ${PREMIUM.name} 🙂`)
 
-export function useTrialOffer() {
-  const [available, setAvailable] = useState(false)
-  useEffect(() => { let alive = true; suppliersDb.trialOffer().then(v => { if (alive) setAvailable(v?.version === 'premium-trial-v1' && v.days === 90 && v.monthly_price_ils === '49.90' && v.billing === false) }).catch(() => {}); return () => { alive = false } }, [])
-  return available
+export function useLaunchOffer() {
+  const [offer, setOffer] = useState(undefined)
+  useEffect(() => { let alive = true; suppliersDb.trialOffer().then(v => { if (alive) setOffer(v?.version === 'premium-trial-v2' && v.days === 30 && v.monthly_price_ils === '50.00' && v.basic_version === 'supplier-launch-v2' && v.basic_monthly_ils === '10.00' && v.basic_trial_days === 30 && v.basic_limit === 50 && v.billing === false ? v : null) }).catch(() => { if (alive) setOffer(null) }); return () => { alive = false } }, [])
+  return offer
+}
+export function BasicPrice({offer,className=''}) {
+  if(!offer) return <p className={className}>מחיר ותנאי המסלול אינם זמינים כרגע.</p>
+  return <div className={className}><p><b className="text-4xl font-black">10 ₪</b> לחודש</p>{offer.basic_remaining>0?<><p className="mt-1 font-black text-emerald-800">חודש ראשון חינם ל־50 הספקים החדשים הראשונים</p><p className="mt-1 text-sm">נותרו {offer.basic_remaining} מתוך 50 מקומות. הזכאות נקבעת בעת שמירת הכרטיס.</p></>:<p className="mt-1 text-sm font-bold">מקומות הניסיון הבסיסי התמלאו.</p>}<p className="mt-1 text-sm text-slate-600">החודש החינמי הוא 30 יום מהאישור; אין חיוב אוטומטי. הטבות שכבר הובטחו נשמרות.</p></div>
 }
 
 export function PremiumPrice({ className = '', trialAvailable = false, trialUsed = false }) {
   if (trialAvailable) return <div className={className}>
-    <p className="text-xl font-black text-emerald-800">{trialUsed ? 'הניסיון הסתיים' : '90 יום ניסיון חינם'}</p>
-    <p className="mt-1 text-slate-800">מחיר רגיל להמשך: <bdi className="font-black">49.90 ₪</bdi> לחודש, בבחירה בלבד.</p>
-    <p className="mt-1 text-sm text-slate-600">בלי כרטיס אשראי ובלי חיוב אוטומטי. בסיום הניסיון חוזרים לכרטיס החינמי. הטבות מייסדים נשמרות.</p>
+    <p className="text-xl font-black text-emerald-800">{trialUsed ? 'הניסיון הסתיים' : 'חודש ניסיון חינם (30 יום)'}</p>
+    <p className="mt-1 text-slate-800">מחיר רגיל להמשך: <bdi className="font-black">50 ₪</bdi> לחודש, בבחירה בלבד.</p>
+    <p className="mt-1 text-sm text-slate-600">בלי כרטיס אשראי ובלי חיוב אוטומטי. בסיום הניסיון אפשר לבחור בסיסי ב־10 ₪ או פרימיום ב־50 ₪, בהתאם לזכאות הקיימת. אם לא בוחרים להמשיך, הדף לא יפורסם לאחר תום תקופת הגישה. הטבות שניתנו בעבר נשמרות.</p>
   </div>
-  return <div className={className}>
-    <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-slate-800">
-      <span><b className="text-lg font-black"><bdi>{PREMIUM.month}</bdi> ₪</b> לחודש</span>
-      <span>או <b className="text-lg font-black"><bdi>{PREMIUM.year}</bdi> ₪</b> לשנה</span>
-    </p>
-    <p className="mt-1 text-sm text-slate-600">להרשמת התעניינות בלבד. אין חיוב או רכישה בשלב זה.</p>
-  </div>
+  return <div className={className}><p className="font-bold">פרטי המסלול יופיעו כשהמערכת זמינה.</p><p className="mt-1 text-sm text-slate-600">להרשמת התעניינות בלבד. אין חיוב או רכישה בשלב זה.</p></div>
 }
 
 const Tick = ({ children }) => <li className="flex gap-2"><span aria-hidden="true" className="font-black text-emerald-600">✓</span><span>{children}</span></li>
 
-export function PlansCompare({ freeCta = true, name = '', trialAvailable = false }) {
+export function PlansCompare({ freeCta = true, name = '', offer = null }) {
+  const trialAvailable = !!offer
   const [contentReady, setContentReady] = useState(false), [socialReady, setSocialReady] = useState(false)
   useEffect(() => { let alive = true; suppliersDb.contentOffer().then(v => { if (alive) setContentReady(v === true) }).catch(() => {}); suppliersDb.socialOffer().then(v => { if (alive) setSocialReady(v === true) }).catch(() => {}); return () => { alive = false } }, [])
   return <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
     <div className="wobbly flex flex-col border-2 border-[var(--border)] bg-white p-6 sketch-shadow">
-      <p className="text-sm font-bold text-slate-500">מסלול חינם</p>
+      <p className="text-sm font-bold text-slate-500">מסלול בסיסי</p>
       <h3 className="mt-1 text-3xl font-black">כרטיס ספק</h3>
-      <p className="mt-2"><b className="text-4xl font-black">0 ₪</b> <span className="text-slate-600">תמיד</span></p>
+      <BasicPrice offer={offer} className="mt-2" />
       <ul className="mt-4 flex-1 space-y-1.5 text-[17px]">{FREE.map(t => <Tick key={t}>{t}</Tick>)}{socialReady && <Tick>אפשר לבקש פרסום היכרות באינסטגרם ובטיקטוק שלנו, באישור תוכן והסכמה</Tick>}</ul>
-      {freeCta && <Link to="/suppliers/me" className="mt-5 rounded-2xl border-2 border-[var(--ink)] bg-white px-5 py-3 text-center text-lg font-bold">פתחו כרטיס חינם ←</Link>}
+      {freeCta && <Link to="/suppliers/me" className="mt-5 rounded-2xl border-2 border-[var(--ink)] bg-white px-5 py-3 text-center text-lg font-bold">פתיחת כרטיס ספק ←</Link>}
     </div>
     <div className="wobbly relative flex flex-col border-2 border-[var(--border)] bg-[var(--postit)] p-6 sketch-shadow">
       {!trialAvailable && <span className="absolute left-4 top-4 -rotate-3 rounded-full bg-[var(--ink)] px-3 py-1 text-sm font-bold text-white">🚀 בקרוב</span>}
@@ -63,15 +62,16 @@ export function PlansCompare({ freeCta = true, name = '', trialAvailable = false
 }
 
 const FAQ = [
-  ['האם חייבים לשלם כדי להופיע בבוגה?', 'לא. כרטיס ספק בסיסי בבוגה הוא בחינם.'],
-  ['מה ההבדל בין כרטיס חינם לפרימיום?', 'הכרטיס החינמי נותן נוכחות בסיסית באתר. בוגה פרימיום נותן עמוד ספק מקצועי ומעוצב, עם גלריה, חבילות, המלצות וקישור אישי שאפשר לשלוח ללקוחות.'],
+  ['האם חייבים לשלם כדי להופיע בבוגה?', 'תנאי ההצטרפות מוצגים כשהמערכת זמינה. לא מתבצע חיוב אוטומטי.'],
+  ['מה ההבדל בין כרטיס בסיסי לפרימיום?', 'הכרטיס הבסיסי נותן נוכחות באתר. בוגה פרימיום נותן עמוד ספק מקצועי ומעוצב, עם גלריה, חבילות, המלצות וקישור אישי שאפשר לשלוח ללקוחות.'],
   ['האם אתם מבטיחים פניות?', 'לא. בוגה לא מבטיחה כמות פניות. המטרה של פרימיום היא לתת לספק עמוד מכירה מקצועי ונראות טובה יותר.'],
-  ['אפשר להתחיל בחינם ולשדרג אחר כך?', 'כן. הכרטיס הבסיסי נשאר בחינם, ושדרוג נעשה רק אם בוחרים בו.'],
+  ['אפשר להתחיל בחינם ולשדרג אחר כך?', 'שדרוג נעשה רק אם בוחרים בו; יש לבדוק את תנאי ההצטרפות שמופיעים באזור הספקים.'],
   ['למי מתאים פרימיום?', 'לספקים שרוצים להיראות מקצועיים יותר, לשלוח ללקוחות עמוד מסודר עם תמונות, חבילות והמלצות, ולא להסתמך רק על וואטסאפ או אינסטגרם. במיוחד למי שאין לו אתר מסודר.'],
 ]
 
-export function SupplierFAQ() {
-  return <div className="space-y-2">{FAQ.map(([q, a]) => <details key={q} className="rounded-2xl border-2 border-slate-200 bg-white p-4">
+export function SupplierFAQ({offer=null}) {
+  const faq = offer ? [['כמה עולה להופיע בבוגה?', 'בסיסי: 10 ₪ לחודש; ל־50 הספקים החדשים הראשונים 30 ימי ניסיון חינם מהאישור. פרימיום: 30 יום חינם ואז 50 ₪ לחודש. אין חיוב אוטומטי.'], ['מה קורה בסוף הניסיון?', 'אפשר לבחור מסלול המשך. בלי בחירה ותשלום שהוסדר, החשיפה הציבורית תיפסק כשמסתיימת הזכאות. הנתונים והסיכום נשארים באזור האישי. הטבות שהובטחו בעבר נשמרות.'], FAQ[1], FAQ[2], FAQ[4]] : FAQ
+  return <div className="space-y-2">{faq.map(([q, a]) => <details key={q} className="rounded-2xl border-2 border-slate-200 bg-white p-4">
     <summary className="cursor-pointer text-lg font-bold">{q}</summary>
     <p className="mt-2 leading-relaxed text-slate-700">{a}</p>
   </details>)}</div>
