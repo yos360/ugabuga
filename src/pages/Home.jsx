@@ -11,7 +11,6 @@ import { CHANNEL_GO } from '../data/brand'
 import { SOCIAL_LIVE } from '../data/social'
 import { ElectionChip, BringChip, ShoppingChip } from '../components/home/HomeTopExtras'
 import { logSponsorClick } from '../utils/liveActivity'
-import IqWarmup from '../components/ui/IqWarmup'
 import './Home.css'
 import './home-v3.css'
 import SponsorBanner from '../components/ui/SponsorBanner'
@@ -286,6 +285,12 @@ export default function Home() {
       <Suspense fallback={null}><MyBuga /></Suspense>
       <nav className="hp-quick" aria-label="הכי נצפים באתר">{quick.map(([e, t, to]) => <Link key={to} to={to}><span aria-hidden="true">{e}</span> {t}</Link>)}</nav>
     </section>
+    {/* Owner, 25.12.2026: the big IQ banner is back up here. The arrows puzzle that replaced it lower down got 4 clicks in a week. */}
+    <Link to="/iq-test" className="travel-spotlight iq-spotlight" onClick={() => { try { logSponsorClick('home-iq') } catch { /* ignore */ } }} aria-label="מבחן ה־IQ של עוגה בוגה">
+      <span className="travel-plane" aria-hidden="true">🧠</span>
+      <span className="travel-copy"><b>חושבים שאתם חכמים? בואו נראה אתכם מנצחים את מבחן ה־IQ שלנו</b><small>25 שאלות שמתאימות את עצמן אליכם. המבחן בחינם ובלי הרשמה, הציון 3.90 ₪ בסוף</small></span>
+      <span className="travel-cta">למבחן ←</span>
+    </Link>
     {new Date() < SEASON_ENDS ? <HolidayHome /> : <Suspense fallback={null}><SeasonColoring top /></Suspense>}
     <section className="hp-sec hp-hero hp-featured">
       {featured}
@@ -294,7 +299,6 @@ export default function Home() {
     </section>
     <NearViewport minHeight={300}><NewsToday /></NearViewport>
     <NearViewport minHeight={300}><ShapesDaily /></NearViewport>
-    <IqWarmup surface="home" onFollow={() => logSponsorClick('home-iq')} />
     {BIRTHDAY_HOME_TRIAL ? <BirthdayHomeTrial /> : <RainBanner />}
     <CollageSpotlight />
     <BugaCarRun />
