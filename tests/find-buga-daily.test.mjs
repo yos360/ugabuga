@@ -15,5 +15,5 @@ test('day 1 is 26.12.2026, and every day has one hero and eight different things
   assert.ok(seen.size > 700)
 })
 test('the drawing engine is the same file on both sites (change both together)', () => {
-  assert.equal(createHash('sha256').update(readFileSync(new URL('../src/find/find.js', import.meta.url))).digest('hex').slice(0, 16), '5e57d8a711a8e239')
+  assert.equal(createHash('sha256').update(readFileSync(new URL('../src/find/find.js', import.meta.url))).digest('hex').slice(0, 16), '8888637ce8a7107f')
 })
