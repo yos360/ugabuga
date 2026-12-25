@@ -186,10 +186,10 @@
     ctx.save(); ctx.globalAlpha = a;
     const cy = 232, ch = 330;
     card(ctx, 70, cy, 940, ch, { fill: '#fffefa', r: 40, seed: 20 + q.n, shadow: 12, lw: 4.5 });
-    he(ctx, q.lead, 540, cy + 78, { size: 42, w: 800, color: C.purple, maxW: 860 });
-    const lines = wrap(ctx, q.clue, 56, 900, 860);
-    const lh = 76, y0 = cy + 168 + (lines.length < 3 ? 22 : 0) - (lines.length > 2 ? (lines.length - 2) * 14 : 0);
-    lines.forEach((ln, i) => he(ctx, ln, 540, y0 + i * lh, { size: 56, w: 900, maxW: 880 }));
+    he(ctx, q.lead, 540, cy + 78, { size: 50, w: 800, color: C.purple, maxW: 860 });
+    const fs = q.size || 56, lines = wrap(ctx, q.clue, fs, 900, 860);
+    const lh = q.size ? 100 : 76, y0 = cy + 168 + (lines.length < 3 ? 22 : 0) - (lines.length > 2 ? (lines.length - 2) * 14 : 0);
+    lines.forEach((ln, i) => he(ctx, ln, 540, y0 + i * lh, { size: fs, w: 900, maxW: 880 }));
     ctx.restore();
     // options
     for (let i = 0; i < 4; i++) {
@@ -207,7 +207,7 @@
       ctx.fillStyle = OPT_COL[i]; ctx.beginPath(); ctx.arc(405, 0, 46, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 4; ctx.stroke();
       he(ctx, S.LETTERS[i], 405, 22, { size: 62, w: 900, color: '#fff' });
       const ol = wrap(ctx, q.opts[i], 44, 800, 700);
-      const sz = ol.length > 1 ? 40 : 46, lh2 = 48;
+      const sz = ol.length > 1 ? 40 : q.size ? 64 : 46, lh2 = 48;
       ol.forEach((ln, k) => he(ctx, ln, 340, 14 + (k - (ol.length - 1) / 2) * lh2 - (ol.length > 1 ? 2 : 0), { size: sz, w: 800, align: 'right', maxW: 690 }));
       if (rev && right) checkMark(ctx, -405, 0, 42, UI.fadeIn(t, q.c1 + 0.05, 0.4));
       ctx.restore();
@@ -237,13 +237,13 @@
       banner(ctx, t, q.n);
       question(ctx, t, q, mode);
       if (t >= q.c0 - 0.4) clockBar(ctx, t, q);
-      if (q.reveal && t >= q.c1 + 0.15) popAt(ctx, t, q.c1 + 0.15, 540, 1835, (c) => pill(c, 0, 0, 'מי צדק? ההורים או הילדים?', { size: 44, w: 900, bg: C.yellow, padX: 40, seed: 80 + q.n, shadow: 6 }), { rot: -0.015, dur: 0.3 });
+      if (q.reveal && t >= q.c1 + 0.15) popAt(ctx, t, q.c1 + 0.15, 540, 1835, (c) => pill(c, 0, 0, 'מי צדק אצלכם?', { size: 44, w: 900, bg: C.yellow, padX: 40, seed: 80 + q.n, shadow: 6 }), { rot: -0.015, dur: 0.3 });
       if (!q.reveal) {
         if (t >= q.c1) {
           const pr = Math.max(0.2, UI.pop(t, q.c1, 0.1, 1.6));
-          ctx.save(); ctx.translate(540, 905); ctx.rotate(-0.07); ctx.scale(pr, pr);
-          card(ctx, -330, -90, 660, 180, { fill: C.red, r: 40, seed: 88, shadow: 10, lw: 5 });
-          he(ctx, 'נגמר הזמן!', 0, 28, { size: 100, w: 900, color: '#fff' });
+          ctx.save(); ctx.translate(540, 1262); ctx.rotate(-0.03); ctx.scale(pr, pr);
+          card(ctx, -300, -60, 600, 120, { fill: C.red, r: 40, seed: 88, shadow: 10, lw: 5 });
+          he(ctx, 'נגמר הזמן!', 0, 27, { size: 78, w: 900, color: '#fff' });
           ctx.restore();
           popAt(ctx, t, ev.ask, 540, 1835, (c) => pill(c, 0, 0, 'כתבו את האות בתגובות 👇', { size: 52, w: 900, bg: C.yellow, padX: 44, seed: 89, shadow: 7, maxW: 900 }), { rot: -0.02, dur: 0.35 });
         }
@@ -265,7 +265,7 @@
     he(ctx, 'התשובה לשאלה 3 מחכה במנהרת הזמן', 540, 650, { size: 48, w: 800, color: C.ink, alpha: UI.fadeIn(t, L[0], 0.25), maxW: 860 });
     popAt(ctx, t, L[1], 540, 760, (c) => pill(c, 0, 0, 'ugabuga.co.il/time-tunnel/12-25', { size: 38, w: 600, bg: C.blue, fg: '#fff', padX: 36, dir: 'ltr', fam: 'Fredoka', seed: 92, maxW: 880 }));
     he(ctx, 'חידון חדש כל יום · בחינם', 540, 860, { size: 42, w: 700, color: C.muted, alpha: UI.fadeIn(t, L[2], 0.25), maxW: 860 });
-    popAt(ctx, t, L[3], 540, 1010, (c) => { card(c, -400, -92, 800, 184, { fill: C.red, r: 40, seed: 93, shadow: 8, lw: 4.5 }); he(c, 'הורים או ילדים?', 0, -8, { size: 66, w: 900, color: '#fff' }); he(c, 'כתבו את האות בתגובות', 0, 62, { size: 52, w: 800, color: '#fff4bb' }); }, { rot: -0.02 });
+    popAt(ctx, t, L[3], 540, 1010, (c) => { card(c, -400, -92, 800, 184, { fill: C.red, r: 40, seed: 93, shadow: 8, lw: 4.5 }); he(c, 'מה התשובה לשאלה 3?', 0, -8, { size: 66, w: 900, color: '#fff' }); he(c, 'כתבו א, ב, ג או ד בתגובות', 0, 62, { size: 52, w: 800, color: '#fff4bb' }); }, { rot: -0.02 });
     confetti(ctx, t, ev.logo, 540, 600, { n: 30, seed: 9, spread: 900 });
   }
 
