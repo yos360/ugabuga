@@ -94,12 +94,12 @@ function Tree({ x, y }) {
 }
 
 // A4 cover (600 × 820): border, title, tree, the four cups, the seven species and a table checklist.
-export function SederCover({ version }) {
+export function SederCover({ version, family }) {
   const cls = version === 'class'
   return <svg viewBox="0 0 600 820" role="img" aria-label="סדר ט״ו בשבט — דף פתיחה" style={{ width: '100%', height: '100%', background: 'white' }}>
     <Frame />
     <T x={300} y={86} size={48} weight={900} fill={GREEN}>סדר ט״ו בשבט</T>
-    <T x={300} y={120} size={20} weight={700}>{cls ? 'לכיתה ולגן — עם תפקידים' : 'למשפחה — סדר קצר לשולחן'}</T>
+    <T x={300} y={120} size={family ? 28 : 20} weight={family ? 900 : 700}>{cls ? 'לכיתה ולגן — עם תפקידים' : family ? `של משפחת ${family}` : 'למשפחה — סדר קצר לשולחן'}</T>
     <Tree x={300} y={262} />
     <T x={300} y={428} size={19} weight={800}>ארבע כוסות — מלבן לאדום</T>
     {CUPS.map((c, i) => {

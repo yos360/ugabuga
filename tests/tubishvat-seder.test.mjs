@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
-  SEDER_PATH, CUPS, FRUIT_GROUPS, SEDER_SPECIES, BLESSINGS, ROLES, RIDDLES, STEPS, CRAFTS, SEDER_FAQ, FAMILY_RIDDLES, buildSeder,
+  SEDER_PATH, CUPS, FRUIT_GROUPS, SEDER_SPECIES, BLESSINGS, ROLES, RIDDLES, STEPS, CRAFTS, SEDER_FAQ, FAMILY_RIDDLES, FAMILY_NAME_MAX, cleanFamilyName, buildSeder,
 } from '../src/data/tubishvatSeder.js'
 import { SEVEN_SPECIES } from '../src/data/tubishvat.js'
 
@@ -57,4 +57,14 @@ test('page is wired: route before /holidays/:slug/:kind, area tab, sitemap and s
   assert.ok(read('../public/sitemap-static.xml').includes(`https://ugabuga.co.il${SEDER_PATH}<`))
   assert.ok(read('../src/data/searchStatic.js').includes(`to: '${SEDER_PATH}'`))
   assert.ok(read('../src/data/tubishvat.js').includes(`to: '${SEDER_PATH}'`))
+})
+
+test('the family name on the printed seder is tidied, and never doubles the word "משפחת"', () => {
+  assert.equal(cleanFamilyName('  כהן  לוי '), 'כהן לוי')
+  assert.equal(cleanFamilyName('משפחת כהן'), 'כהן')
+  assert.equal(cleanFamilyName('משפחת'), '')
+  assert.equal(cleanFamilyName(undefined), '')
+  assert.ok(cleanFamilyName('א'.repeat(80)).length <= FAMILY_NAME_MAX)
+  const page = read('../src/pages/holidays/TuBishvatSeder.jsx')
+  assert.match(page, /<SederCover version=\{print\.version\} family=\{family\}/)
 })

@@ -9,7 +9,7 @@ import { Cup, GroupIcon, VineDivider, SederCover, AlmondTemplate } from '../../c
 import { FONT } from '../../components/holidays/printKit'
 import { TUBISHVAT_H } from '../../holidays/tubishvat'
 import {
-  SEDER_PATH, SEDER_INTRO, CUPS, FRUIT_GROUPS, SEDER_SPECIES, BLESSINGS, ROLES, SAFETY, CRAFTS, SEDER_FAQ, buildSeder,
+  SEDER_PATH, SEDER_INTRO, CUPS, FRUIT_GROUPS, SEDER_SPECIES, BLESSINGS, ROLES, SAFETY, CRAFTS, SEDER_FAQ, FAMILY_NAME_MAX, cleanFamilyName, buildSeder,
 } from '../../data/tubishvatSeder'
 
 // /holidays/tu-bishvat/seder — an original Tu BiShvat seder in two versions (family: short;
@@ -71,10 +71,10 @@ const Blessing = ({ b }) => <div className="mt-3 rounded-2xl border-2 border-das
 
 // Print: the seder as a flowing booklet after the A4 cover.
 const P = { fontSize: 15, lineHeight: 1.55, margin: '0 0 4px' }
-function SederBooklet({ version, steps }) {
+function SederBooklet({ version, steps, family }) {
   const cls = version === 'class'
   return <article className="buga-flow" dir="rtl" style={{ fontFamily: FONT, color: '#111' }}>
-    <h2 style={{ fontSize: 26, fontWeight: 900, textAlign: 'center', color: '#3f7d20', margin: 0 }}>סדר ט״ו בשבט {cls ? 'לכיתה ולגן' : 'למשפחה'}</h2>
+    <h2 style={{ fontSize: 26, fontWeight: 900, textAlign: 'center', color: '#3f7d20', margin: 0 }}>סדר ט״ו בשבט {cls ? 'לכיתה ולגן' : family ? `של משפחת ${family}` : 'למשפחה'}</h2>
     <VineDivider />
     {cls && <>
       <h3 style={{ fontSize: 18, fontWeight: 800, margin: '4px 0' }}>🎭 מי קורא מה</h3>
@@ -123,7 +123,8 @@ function CraftCard({ c, onPrint }) {
 }
 
 export default function TuBishvatSeder() {
-  const [version, setVersion] = useState('family'), [print, setPrint] = useState(null)
+  const [version, setVersion] = useState('family'), [print, setPrint] = useState(null), [name, setName] = useState('')
+  const family = version === 'family' ? cleanFamilyName(name) : ''
   const steps = useMemo(() => buildSeder(version), [version])
   const chip = on => `min-h-[44px] rounded-full border-2 px-4 font-bold ${on ? 'border-slate-800 bg-green-200' : 'border-[var(--border)] bg-white'}`
   return <HolidayShell h={TUBISHVAT_H} crumb="סדר ט״ו בשבט">
@@ -134,8 +135,13 @@ export default function TuBishvatSeder() {
     <div className="mb-3 flex flex-wrap justify-center gap-2" role="group" aria-label="גרסה">
       {VERSIONS.map(v => <button key={v.id} type="button" aria-pressed={version === v.id} onClick={() => setVersion(v.id)} className={chip(version === v.id)}>{v.label}</button>)}
     </div>
+    {version === 'family' && <div className="mx-auto mb-4 max-w-sm text-center">
+      <label htmlFor="seder-family" className="mb-1 block text-lg font-bold">שם המשפחה על ההגדה (לא חובה)</label>
+      <input id="seder-family" value={name} maxLength={FAMILY_NAME_MAX + 6} autoComplete="off" onChange={e => setName(e.target.value)} placeholder="למשל: כהן" className="min-h-[48px] w-full rounded-2xl border-2 border-slate-800 bg-white px-4 text-center text-xl font-bold" />
+      <p className="mt-1 text-sm text-[var(--muted-foreground)]">השם יודפס על דף הפתיחה ובראש ההגדה. הוא נשאר במכשיר שלכם.</p>
+    </div>}
     <div className="mb-6 flex justify-center">
-      <button data-print-main type="button" onClick={() => setPrint({ kind: 'seder', version })} className="min-h-[52px] rounded-2xl bg-green-700 px-6 text-xl font-bold text-white">🖨️ הדפסת הסדר {version === 'class' ? 'לכיתה' : 'למשפחה'}</button>
+      <button data-print-main type="button" onClick={() => setPrint({ kind: 'seder', version })} className="min-h-[52px] rounded-2xl bg-green-700 px-6 text-xl font-bold text-white">🖨️ הדפסת הסדר {version === 'class' ? 'לכיתה' : family ? `של משפחת ${family}` : 'למשפחה'}</button>
     </div>
 
     <section className="mb-8 rounded-3xl border-2 border-[var(--border)] bg-green-50 p-5" aria-labelledby="what">
@@ -169,8 +175,8 @@ export default function TuBishvatSeder() {
       {print.kind === 'template'
         ? <article className="buga-a4"><div className="print-art"><AlmondTemplate /></div></article>
         : <>
-          <article className="buga-a4"><div className="print-art"><SederCover version={print.version} /></div></article>
-          <SederBooklet version={print.version} steps={buildSeder(print.version)} />
+          <article className="buga-a4"><div className="print-art"><SederCover version={print.version} family={family} /></div></article>
+          <SederBooklet version={print.version} steps={buildSeder(print.version)} family={family} />
         </>}
     </PrintPreview>}
 
