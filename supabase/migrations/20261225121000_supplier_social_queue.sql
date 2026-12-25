@@ -33,7 +33,7 @@ begin
   if p_consent_version is distinct from 'social-2026-12-v1' or not (coalesce(p_instagram,false) or coalesce(p_tiktok,false)) then raise exception 'social_consent_required'; end if;
   select * into s from public.suppliers where id=p_supplier and user_id=uid for update;
   if not found then raise exception 'not_allowed'; end if;
-  if not public.sup_can_publish(s,now()) then raise exception 'social_card_not_approved'; end if;
+  if s.status<>'approved' or not public.sup_can_publish(s,now()) then raise exception 'social_card_not_approved'; end if;
   if exists (select 1 from public.supplier_social_queue where supplier_id=s.id and status in ('requested','approved')) then raise exception 'social_open_request'; end if;
   k := case when exists (select 1 from public.supplier_social_queue where supplier_id=s.id and (instagram_url is not null or tiktok_url is not null)) then 'followup' else 'intro' end;
   if k='followup' and public.sup_effective_plan(s,now())<>'page' then raise exception 'social_premium_required'; end if;

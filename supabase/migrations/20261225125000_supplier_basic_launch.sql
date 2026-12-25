@@ -10,6 +10,30 @@ alter table public.suppliers add column if not exists basic_paid_until timestamp
 alter table public.suppliers add column if not exists premium_paid_until timestamptz;
 alter table public.suppliers add column if not exists basic_request boolean not null default false;
 alter table public.suppliers add column if not exists basic_legacy_reason text;
+-- Store only the already public, reviewed fields, not private account or billing information.
+alter table public.suppliers add column if not exists approved_snapshot jsonb;
+alter table public.suppliers add column if not exists review_revision uuid not null default gen_random_uuid();
+update public.suppliers s set approved_snapshot=public.sup_public(s) where s.status='approved' and s.approved_snapshot is null;
+
+create or replace function public.sup_snapshot_guard() returns trigger language plpgsql security definer set search_path='' as $$
+begin
+  if tg_op='INSERT' then
+    new.review_revision:=gen_random_uuid();
+    new.approved_snapshot:=case when new.status='approved' then public.sup_public(new) else null end;
+  else
+    if new.status is distinct from old.status or (public.sup_public(new)-'plan'-'founder') is distinct from (public.sup_public(old)-'plan'-'founder') then
+      new.review_revision:=gen_random_uuid();
+    else new.review_revision:=old.review_revision; end if;
+    if new.status='approved' then new.approved_snapshot:=public.sup_public(new);
+    elsif new.status='pending' then new.approved_snapshot:=old.approved_snapshot;
+    else new.approved_snapshot:=null; end if;
+  end if;
+  return new;
+end $$;
+drop trigger if exists suppliers_snapshot_guard on public.suppliers;
+create trigger suppliers_snapshot_guard before insert or update on public.suppliers for each row execute function public.sup_snapshot_guard();
+revoke all on function public.sup_snapshot_guard() from public,anon,authenticated;
+
 -- New launch terms supersede future automatic founding benefits; old founder flags remain unchanged.
 drop trigger if exists suppliers_auto_founder on public.suppliers;
 
@@ -67,7 +91,7 @@ create or replace function public.sup_effective_plan(s public.suppliers,p_at tim
   select case when s.plan='page' or s.premium_paid_until>p_at or (s.trial_started_at<=p_at and s.trial_ends_at>p_at) then 'page' else 'card' end;
 $$;
 create or replace function public.sup_can_publish(s public.suppliers,p_at timestamptz) returns boolean language sql stable set search_path='' as $$
-  select s.status='approved' and (s.basic_legacy or coalesce(s.basic_paid_until>p_at,false) or coalesce(s.basic_started_at<=p_at and s.basic_ends_at>p_at,false) or public.sup_effective_plan(s,p_at)='page');
+  select (s.status='approved' or (s.status='pending' and s.approved_snapshot is not null)) and (s.basic_legacy or coalesce(s.basic_paid_until>p_at,false) or coalesce(s.basic_started_at<=p_at and s.basic_ends_at>p_at,false) or public.sup_effective_plan(s,p_at)='page');
 $$;
 create or replace function public.sup_basic_state(s public.suppliers,p_at timestamptz) returns jsonb language sql stable set search_path='' as $$
   select jsonb_build_object('state',case when s.basic_legacy then 'legacy' when s.basic_paid_until>p_at then 'paid' when s.basic_started_at<=p_at and s.basic_ends_at>p_at then 'active' when s.basic_started_at is null and exists(select 1 from public.supplier_basic_launch_slots where supplier_id=s.id) then 'reserved' else 'payment_required' end,
@@ -80,6 +104,14 @@ $$;
 create or replace function public.supplier_trial_offer() returns jsonb language sql stable security definer set search_path='' as $$
   select jsonb_build_object('version','premium-trial-v2','days',30,'monthly_price_ils','50.00','basic_version','supplier-launch-v2','basic_monthly_ils','10.00','basic_trial_days',30,'basic_limit',50,'basic_remaining',50-(select count(*) from public.supplier_basic_launch_slots),'billing',false);
 $$;
+-- Pending edits never reach the public API. Apply entitlement to the last approved
+-- payload at request time; do not let a snapshot prolong an expired or hidden card.
+create or replace function public.sup_trial_public(s public.suppliers,p_at timestamptz) returns jsonb language sql stable set search_path='' as $$
+  with reviewed as (select case when s.status='pending' then s.approved_snapshot else public.sup_public(s) end as data)
+  select case when public.sup_effective_plan(s,p_at)='page' then data||jsonb_build_object('plan','page')
+   else (data-'gallery'-'videos'-'services'-'page_accent')||jsonb_build_object('plan','card') end from reviewed;
+$$;
+
 create or replace function public.suppliers_public_list() returns jsonb language sql stable security definer set search_path='' as $$
   select coalesce(jsonb_agg(public.sup_trial_public(s,now())-'gallery'-'videos'-'services' order by(public.sup_effective_plan(s,now())='page')desc,s.created_at desc),'[]'::jsonb) from public.suppliers s where public.sup_can_publish(s,now());
 $$;
@@ -87,12 +119,12 @@ create or replace function public.supplier_public_get(p_slug text) returns jsonb
   select public.sup_trial_public(s,now()) from public.suppliers s where s.slug=p_slug and public.sup_can_publish(s,now()) limit 1;
 $$;
 create or replace function public.supplier_mine() returns jsonb language sql stable security definer set search_path='' as $$
-  select coalesce(jsonb_agg(public.sup_public(s)||jsonb_build_object('status',s.status,'page_request',s.page_request,'stats',public.sup_stats(s.id,30),'plan',public.sup_effective_plan(s,now()),'premium_trial',public.sup_trial_state(s,now()),'basic_access',public.sup_basic_state(s,now())) order by s.created_at),'[]'::jsonb) from public.suppliers s where auth.uid() is not null and s.user_id=auth.uid();
+  select coalesce(jsonb_agg(public.sup_public(s)||jsonb_build_object('status',s.status,'page_request',s.page_request,'stats',public.sup_stats(s.id,30),'plan',public.sup_effective_plan(s,now()),'premium_trial',public.sup_trial_state(s,now()),'basic_access',public.sup_basic_state(s,now()),'review_revision',s.review_revision,'has_live_snapshot',s.approved_snapshot is not null) order by s.created_at),'[]'::jsonb) from public.suppliers s where auth.uid() is not null and s.user_id=auth.uid();
 $$;
 create or replace function public.supplier_admin_list() returns jsonb language plpgsql stable security definer set search_path='' as $$
 begin
  if not public.sup_is_owner() then raise exception 'not_allowed'; end if;
- return coalesce((select jsonb_agg(public.sup_public(s)||jsonb_build_object('status',s.status,'page_request',s.page_request,'has_user',s.user_id is not null,'created_at',s.created_at,'stats',public.sup_stats(s.id,30),'basic_access',public.sup_basic_state(s,now()),'premium_trial',public.sup_trial_state(s,now())) order by (s.status='pending') desc,s.page_request desc,s.created_at desc) from public.suppliers s),'[]'::jsonb);
+ return coalesce((select jsonb_agg(public.sup_public(s)||jsonb_build_object('status',s.status,'page_request',s.page_request,'has_user',s.user_id is not null,'created_at',s.created_at,'stats',public.sup_stats(s.id,30),'basic_access',public.sup_basic_state(s,now()),'premium_trial',public.sup_trial_state(s,now()),'review_revision',s.review_revision,'has_live_snapshot',s.approved_snapshot is not null) order by (s.status='pending') desc,s.page_request desc,s.created_at desc) from public.suppliers s),'[]'::jsonb);
 end $$;
 create or replace function public.supplier_request_basic(p_id uuid) returns void language plpgsql security definer set search_path='' as $$
 begin
@@ -117,7 +149,7 @@ declare s public.suppliers;r public.supplier_manual_access_receipts; until_at ti
  select * into r from public.supplier_manual_access_receipts where reference=ref;
  if found then if r.supplier_id=p_id and r.plan=p_plan then return jsonb_build_object('access_until',r.access_until,'reused',true);end if;raise exception 'manual_reference_used';end if;
  select * into s from public.suppliers where id=p_id for update;
- if not found or s.status<>'approved' then raise exception 'not_allowed'; end if;
+ if not found or not (s.status='approved' or (s.status='pending' and s.approved_snapshot is not null)) then raise exception 'not_allowed'; end if;
  if p_plan='basic' then
    if s.basic_legacy then raise exception 'not_allowed'; end if;
    until_at:=greatest(now(),s.basic_ends_at,s.basic_paid_until)+interval '720 hours';
@@ -153,6 +185,7 @@ begin
     select * into cur from public.suppliers where id = (p->>'id')::uuid for update;
     if cur.id is null then raise exception 'not_found'; end if;
     if not owner and cur.user_id is distinct from uid then raise exception 'not_allowed'; end if;
+    if owner and (p ? 'review_revision' or (cur.status<>'approved' and p->>'status'='approved')) and p->>'review_revision' is distinct from cur.review_revision::text then raise exception 'review_stale';end if;
   else
     if not owner then
       perform pg_advisory_xact_lock(hashtextextended(uid::text,926));
@@ -194,7 +227,7 @@ begin
       case when p->>'page_accent' ~ '^#[0-9A-Fa-f]{6}$' then lower(p->>'page_accent') when coalesce(p->>'page_accent','')='' then null else page_accent end
       else page_accent end,
     template = case when (p->>'template') ~ '^[1-5]$' then (p->>'template')::int else template end,
-    slug = case when owner and slug_in <> '' then slug_in else slug end,
+    slug = case when owner and slug_in <> '' and (coalesce(p->>'status',status)<>'pending' or approved_snapshot is null) then slug_in else slug end,
     -- A supplier's own edit to a live card goes back to review: nothing new reaches the public page unchecked.
     status = case when owner and p->>'status' in ('pending','approved','hidden') then p->>'status'
                   when not owner and status = 'approved' then 'pending' else status end,
@@ -202,7 +235,7 @@ begin
     page_request = case when owner and p->>'plan' = 'page' then false else page_request end,
     updated_at = now()
   where id = sid returning * into cur;
-  return sup_public(cur) || jsonb_build_object('status', cur.status, 'page_request', cur.page_request);
+  return sup_public(cur) || jsonb_build_object('status', cur.status, 'page_request', cur.page_request,'review_revision',cur.review_revision,'has_live_snapshot',cur.approved_snapshot is not null);
 end; $$;
 
 
@@ -217,3 +250,18 @@ begin
 end $$;
 revoke all on function public.supplier_track(uuid,text,uuid) from public;
 grant execute on function public.supplier_track(uuid,text,uuid) to anon,authenticated;
+
+-- Owner reviews the precise revision shown in their moderation list. Hide is always
+-- immediate, even if a draft changed while the admin was looking at it.
+create or replace function public.supplier_admin_set_status(p_id uuid,p_status text,p_revision uuid) returns jsonb language plpgsql security definer set search_path='' as $$
+declare s public.suppliers;begin
+ if not public.sup_is_owner() then raise exception 'not_allowed';end if;
+ if p_status is null or p_status not in ('approved','hidden') then raise exception 'not_allowed';end if;
+ select * into s from public.suppliers where id=p_id for update;if not found then raise exception 'not_allowed';end if;
+ if p_status='approved' and s.review_revision is distinct from p_revision then raise exception 'review_stale';end if;
+ update public.suppliers set status=p_status,updated_at=now() where id=p_id returning * into s;
+ return jsonb_build_object('status',s.status,'review_revision',s.review_revision,'is_public',public.sup_can_publish(s,now()));
+end $$;
+revoke all on function public.supplier_admin_set_status(uuid,text,uuid) from public,anon;
+grant execute on function public.supplier_admin_set_status(uuid,text,uuid) to authenticated;
+revoke all on function public.sup_trial_public(public.suppliers,timestamptz) from public,anon,authenticated;

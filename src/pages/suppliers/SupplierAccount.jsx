@@ -83,7 +83,7 @@ export default function SupplierAccount() {
   const card = cards?.[0]
   const trial = card?.premium_trial
   const basic = card?.basic_access
-  const publicCard = card?.status === 'approved' && (basic?.is_public ?? true)
+  const publicCard = !!card && (basic?.is_public ?? card.status === 'approved')
   const requestBasic=async()=>{if(!card||basicBusy)return;setBasicBusy(true);setErr('');try{await suppliersDb.requestBasic(card.id);await load()}catch(e){setErr(e.message)}finally{setBasicBusy(false)}}
   const startTrial = async () => {
     if (!card || !trialAccepted || trialPending.current) return
@@ -130,8 +130,8 @@ export default function SupplierAccount() {
         {cards === null ? <p className="py-10 text-center">טוענים…</p> : <>
           {card && <>
             <div className={`rounded-3xl border-2 p-5 ${STATUS[card.status]?.[2]}`}>
-              <b className="text-xl">{card.status==='approved'&&!publicCard?'הכרטיס אושר, אך אינו מוצג כרגע':STATUS[card.status]?.[0]}</b>
-              <p className="mt-1">{card.status==='approved'&&!publicCard?'אפשר לבחור מסלול כדי להציג את הכרטיס לציבור. הנתונים נשמרים.':card.status==='pending'&&basic?'הכרטיס נשמר לבדיקה; יוצג לאחר אישור ובהתאם לזכאות למסלול.':STATUS[card.status]?.[1]}</p>
+              <b className="text-xl">{card.status==='pending'&&publicCard?'השינויים ממתינים לבדיקה':card.status==='approved'&&!publicCard?'הכרטיס אושר, אך אינו מוצג כרגע':STATUS[card.status]?.[0]}</b>
+              <p className="mt-1">{card.status==='pending'&&publicCard?'הגרסה המאושרת הקודמת עדיין מוצגת בקישור שלכם כל עוד זכאות המסלול פעילה. השינויים יופיעו רק אחרי אישור.':card.status==='approved'&&!publicCard?'אפשר לבחור מסלול כדי להציג את הכרטיס לציבור. הנתונים נשמרים.':card.status==='pending'&&basic?'הכרטיס נשמר לבדיקה; יוצג לאחר אישור ובהתאם לזכאות למסלול.':STATUS[card.status]?.[1]}</p>
               {publicCard && <Link to={`/suppliers/${card.slug}`} className="mt-3 inline-block rounded-xl bg-white px-4 py-2 font-bold shadow-sm">לצפייה בדף שלי ←</Link>}
             </div>
             {card.founder && (!basic || basic.state==='legacy') && <FoundingOffer isFounder />}
@@ -163,6 +163,7 @@ export default function SupplierAccount() {
           {!card && googleFill(user) && <p className="rounded-2xl bg-emerald-50 p-3 text-sm font-bold text-emerald-800">✓ מילאנו את השם והתמונה מחשבון הגוגל שלך — אפשר לשנות הכול.</p>}
           {!card && !offer && <p className="font-bold text-slate-600">{offer===undefined?'טוענים את תנאי המסלולים…':'לא ניתן לפתוח כרטיס עד שתנאי המסלול זמינים.'}</p>}
           {!card && offer && <div className="rounded-2xl border bg-white p-4"><BasicPrice offer={offer}/><p className="text-sm">קיבלתם מאיתנו הבטחה קודמת לכרטיס חינם? פנו אלינו ונכבד אותה.</p><label className="mt-3 flex items-start gap-2 font-bold"><input type="checkbox" checked={basicAccepted} onChange={e=>setBasicAccepted(e.target.checked)} className="mt-1 size-5 shrink-0"/>אני מאשר/ת: בסיסי 10 ₪ לחודש, חודש חינם רק אם נשאר מקום מתוך 50 ספקים חדשים. פרימיום בנפרד: 30 יום חינם ואז 50 ₪ לחודש בבחירה. אין חיוב אוטומטי, ואם לא ממשיכים בתשלום הדף יוסתר כשנגמרת הזכאות.</label></div>}
+          {card?.has_live_snapshot && <p className="rounded-xl bg-slate-50 p-3 text-sm">השינויים נשמרים לבדיקה ולא מחליפים את הגרסה המאושרת שמוצגת לציבור עד אישור. תוקף המסלול אינו משתנה.</p>}
           <SupplierEditor key={card?.id || 'new'} initial={card || googleFill(user) || undefined} canSave={!!card || (!!offer&&basicAccepted)} saveLabel={card ? 'שמירת שינויים' : 'שמירת כרטיס ספק לבדיקה'}
             onSave={async p => { if(!card && offer && !basicAccepted) throw new Error('יש לאשר את תנאי המסלול לפני השמירה.'); const saved = await suppliersDb.save(card ? { ...p, id: card.id } : {...p,...(offer&&basicAccepted?{basic_terms_version:'supplier-launch-v2'}:{})}); const rows = await load(); return rows?.find(row => row.id === saved?.id) || saved }} />
         </>}

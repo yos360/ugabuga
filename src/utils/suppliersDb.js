@@ -37,6 +37,7 @@ const ERRORS = {
   trial_wait_approval: 'אפשר להתחיל את הניסיון לאחר אישור הכרטיס.',
   trial_used: 'תקופת הניסיון כבר נוצלה. אפשר לבחור מסלול המשך.',
   basic_terms_required: 'כדי לפתוח כרטיס, יש לאשר את תנאי המסלול.',
+  review_stale: 'הכרטיס השתנה מאז שפתחתם אותו. רעננו ובדקו את הגרסה העדכנית לפני אישור.',
   manual_reference_required: 'יש להזין מזהה אסמכתה תקין, ללא פרטים אישיים.',
   manual_reference_used: 'אסמכתה זו כבר שויכה לתשלום אחר.',
   social_consent_required: 'יש לבחור ערוץ פרסום ולאשר את ההסכמה.',
@@ -104,6 +105,7 @@ export const suppliersDb = {
   // owner
   adminList: () => ownerDb.rpc('supplier_admin_list').then(run),
   preserveBasic: id => ownerDb.rpc('supplier_admin_preserve_basic',{p_id:id}).then(run),
+  adminSetStatus: (id,status,revision) => ownerDb.rpc('supplier_admin_set_status',{p_id:id,p_status:status,p_revision:revision}).then(run),
   grantAccess: (id,plan,reference) => ownerDb.rpc('supplier_admin_grant_access',{p_id:id,p_plan:plan,p_reference:reference}).then(run),
   socialAdminList: () => ownerDb.rpc('supplier_social_admin_list').then(run),
   contentAdminList: () => ownerDb.rpc('supplier_content_admin_list').then(run),

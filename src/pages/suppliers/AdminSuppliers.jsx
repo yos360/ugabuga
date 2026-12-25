@@ -96,7 +96,7 @@ function SearchReport() {
 function ManualAccess({supplier,onDone}) {
   const [plan,setPlan]=useState('basic'),[ref,setRef]=useState(''),[confirmed,setConfirmed]=useState(false),[busy,setBusy]=useState(false),[err,setErr]=useState('')
   const run=async e=>{e.preventDefault();if(!confirmed||busy)return;setBusy(true);setErr('');try{await suppliersDb.grantAccess(supplier.id,plan,ref.trim());setRef('');setConfirmed(false);onDone()}catch(x){setErr(x.message)}finally{setBusy(false)}}
-  if(!supplier.basic_access||supplier.status!=='approved')return null
+  if(!supplier.basic_access||!(supplier.status==='approved'||(supplier.status==='pending'&&supplier.has_live_snapshot)))return null
   return <details className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3"><summary className="cursor-pointer font-bold">תיעוד תשלום ידני שהתקבל (לא סליקה)</summary><form className="mt-2 space-y-2" onSubmit={run}><select className="w-full rounded-xl border p-2" value={plan} onChange={e=>{setPlan(e.target.value);setConfirmed(false)}}><option value="basic">בסיסי – 10 ₪</option><option value="premium">פרימיום – 50 ₪</option></select><label className="block">מזהה אסמכתה, ללא מידע אישי<input className="w-full rounded-xl border p-2" value={ref} onChange={e=>{setRef(e.target.value);setConfirmed(false)}} required minLength={4} maxLength={80} pattern="[A-Za-z0-9_-]+" dir="ltr"/></label><label className="flex items-start gap-2"><input type="checkbox" className="mt-1" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/>בדקתי שהתקבל בפועל תשלום מתאים לספק ולמסלול שבחר. התיעוד מפעיל 30 יום ואינו מחייב את הספק.</label><button className="rounded-xl bg-[var(--ink)] px-4 py-2 font-bold text-white disabled:opacity-50" disabled={busy||!confirmed||ref.trim().length<4}>תיעוד והפעלת גישה</button>{err&&<p role="alert" className="text-rose-800">{err}</p>}</form></details>
 }
 export default function AdminSuppliers() {
@@ -111,7 +111,7 @@ export default function AdminSuppliers() {
 
   const counts = useMemo(() => ({ pending: (list || []).filter(s => s.status === 'pending').length, request: (list || []).filter(s => s.page_request).length }), [list])
   const shown = (list || []).filter(s => filter === 'all' || (filter === 'request' ? s.page_request : s.status === filter))
-  const quick = async (s, patch) => { try { await suppliersDb.adminSave({ ...s, ...patch }); load() } catch (e) { setErr(e.message) } }
+  const quick = async (s, patch) => { try { if(s.review_revision && patch.status) await suppliersDb.adminSetStatus(s.id,patch.status,s.review_revision); else await suppliersDb.adminSave({ ...s, ...patch }); await load() } catch (e) { setErr(e.message); await load() } }
 
   return <div className="mx-auto max-w-5xl px-4 py-8" dir="rtl">
     <SEO title="ניהול ספקים" path="/admin/suppliers" noindex />
@@ -146,11 +146,11 @@ export default function AdminSuppliers() {
         </div>
         <div className="mt-3 flex flex-wrap gap-2 text-sm">
           {s.status !== 'approved' && <button onClick={() => quick(s, { status: 'approved' })} className="rounded-xl bg-emerald-600 px-3 py-2 font-bold text-white">✅ אישור כרטיס</button>}
-          {s.status === 'approved' && <button onClick={() => quick(s, { status: 'hidden' })} className="rounded-xl border-2 border-slate-300 px-3 py-2 font-bold">🙈 הסתרה</button>}
+          {(s.status === 'approved' || s.basic_access?.is_public) && <button onClick={() => quick(s, { status: 'hidden' })} className="rounded-xl border-2 border-slate-300 px-3 py-2 font-bold">🙈 הסתרה</button>}
           {s.plan !== 'page' && (!s.basic_access || s.basic_access.state==='legacy') ? <button onClick={() => quick(s, { plan: 'page' })} className="rounded-xl border-2 border-violet-300 px-3 py-2 font-bold text-violet-800">⭐ הרשאת דף נחיתה ידנית</button>
             : s.plan==='page' ? <button onClick={() => quick(s, { plan: 'card' })} className="rounded-xl border-2 border-slate-300 px-3 py-2 font-bold">חזרה לכרטיס</button> : null}
           <button onClick={() => setEditing(s)} className="rounded-xl border-2 border-slate-800 px-3 py-2 font-bold">✏️ עריכה</button>
-          {s.status === 'approved' && (s.basic_access?.is_public ?? true) && <a href={`/suppliers/${s.slug}`} target="_blank" rel="noopener" className="rounded-xl border-2 border-slate-200 px-3 py-2 font-bold">👀 צפייה</a>}
+          {(s.basic_access?.is_public ?? s.status==='approved') && <a href={`/suppliers/${s.slug}`} target="_blank" rel="noopener" className="rounded-xl border-2 border-slate-200 px-3 py-2 font-bold">👀 צפייה</a>}
           <button onClick={() => setConfirmDel(s)} className="rounded-xl px-3 py-2 text-rose-700 underline">מחיקה</button>
         </div>
         {s.basic_access && s.basic_access.state!=='legacy' && <button className="mt-3 text-sm font-bold text-blue-800 underline" onClick={async()=>{if(!window.confirm('האם ניתנה לספק הזה הבטחה לכרטיס בסיסי חינם לפני השקת התמחור?'))return;try{await suppliersDb.preserveBasic(s.id);await load()}catch(e){setErr(e.message)}}}>כיבוד הבטחה קודמת לכרטיס חינם</button>}

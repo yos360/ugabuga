@@ -26,7 +26,7 @@ $$;
 create or replace function public.supplier_content_public(p_supplier uuid) returns jsonb language sql stable security definer set search_path='' as $$
   select coalesce(jsonb_agg(public.sup_content_display(c) order by c.created_at desc),'[]'::jsonb)
   from (select t.* from public.supplier_page_content t where t.supplier_id=p_supplier and t.status='approved'
-    and exists(select 1 from public.suppliers s where s.id=p_supplier and s.status='approved' and public.sup_effective_plan(s,now())='page')
+    and exists(select 1 from public.suppliers s where s.id=p_supplier and public.sup_can_publish(s,now()) and public.sup_effective_plan(s,now())='page')
     and (t.kind<>'comment' or exists(select 1 from public.supplier_page_content p where p.id=t.parent_id and p.supplier_id=p_supplier and p.kind='post' and p.status='approved'))
     order by t.created_at desc limit 100) c;
 $$;
@@ -43,7 +43,7 @@ begin
   if char_length(clean) not between 10 and 1200 or clean ~ '[<>]' then raise exception 'content_invalid'; end if;
   -- Never collect phone, email, links or child identifiers from public comments/reviews; human moderation also required.
   if p_kind<>'post' and (clean ~* '(https?://|www\.|[[:alnum:]._%+-]+@[[:alnum:].-]+\.[[:alpha:]]{2,}|[0-9][0-9 +().-]{7,}[0-9])') then raise exception 'content_private_info'; end if;
-  select * into s from public.suppliers where id=p_supplier and status='approved' for update;
+  select * into s from public.suppliers where id=p_supplier and public.sup_can_publish(suppliers,now()) for update;
   if not found or public.sup_effective_plan(s,now())<>'page' then raise exception 'content_premium_required'; end if;
   if p_kind='post' then
     if s.user_id is distinct from uid or p_parent is not null or p_rating is not null then raise exception 'not_allowed'; end if;
@@ -75,7 +75,7 @@ declare c public.supplier_page_content; begin
   if p_status is null or p_status not in ('approved','rejected','hidden') then raise exception 'not_allowed'; end if;
   update public.supplier_page_content t set status=p_status,updated_at=now() where t.id=p_id
     and ((t.status='pending' and p_status in ('approved','rejected','hidden')) or(t.status='approved' and p_status='hidden'))
-    and (p_status<>'approved' or (exists(select 1 from public.suppliers s where s.id=t.supplier_id and s.status='approved' and public.sup_effective_plan(s,now())='page')
+    and (p_status<>'approved' or (exists(select 1 from public.suppliers s where s.id=t.supplier_id and public.sup_can_publish(s,now()) and public.sup_effective_plan(s,now())='page')
     and (t.kind<>'comment' or exists(select 1 from public.supplier_page_content p where p.id=t.parent_id and p.supplier_id=t.supplier_id and p.kind='post' and p.status='approved')))) returning * into c;
   if not found then raise exception 'not_allowed'; end if;return public.sup_content_display(c)||jsonb_build_object('status',c.status);
 end $$;
