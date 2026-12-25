@@ -765,14 +765,18 @@
   "xi": 0,
   "level": "mod-e",
   "title": "The Shrinking Sea",
-  "note": "over 3 minutes: approved by Yossi 2026-12-22 (up to about 4 minutes)"
+  "note": "over 3 minutes: approved by Yossi 2026-12-22 (up to about 4 minutes)",
+  "youtube": "https://youtu.be/sWpbzfH5aGU",
+  "uploaded": "2026-12-25"
  },
  {
   "slug": "en-mod-g-science-of-laughter",
   "xi": 0,
   "level": "mod-g",
   "title": "Why Do We Laugh?",
-  "note": "over 3 minutes: approved by Yossi 2026-12-22 (up to about 4 minutes)"
+  "note": "over 3 minutes: approved by Yossi 2026-12-22 (up to about 4 minutes)",
+  "youtube": "https://youtu.be/hIAocK_Nbag",
+  "uploaded": "2026-12-25"
  },
  {
   "slug": "en-g5-my-turtle-shelly",
@@ -833,14 +837,17 @@
   "xi": 0,
   "level": "mod-e",
   "title": "Greening the Concrete",
-  "note": "over 3 minutes: approved by Yossi 2026-12-22 (up to about 4 minutes)"
+  "note": "over 3 minutes: approved by Yossi 2026-12-22 (up to about 4 minutes)",
+  "youtube": "https://youtu.be/RtnqeZgX59c",
+  "uploaded": "2026-12-25"
  },
  {
   "slug": "en-mod-g-voting-at-sixteen",
   "xi": 0,
   "level": "mod-g",
   "title": "Old Enough to Vote?",
-  "note": "over 3 minutes: approved by Yossi 2026-12-22 (up to about 4 minutes)"
+  "note": "over 3 minutes: approved by Yossi 2026-12-22 (up to about 4 minutes)",
+  "skip": "waiting for Yossi: opinion piece for lowering the voting age in Israel vs the politically-neutral rule; the video itself passed the checks"
  },
  {
   "slug": "en-g5-new-school-diary",
