@@ -293,7 +293,7 @@ export default function IqTest() {
   const share = result ? `https://wa.me/?text=${encodeURIComponent(`קיבלתי ${shareScore} במבחן ה־IQ הקשה של עוגה בוגה 🧠\nנראה אתכם עוקפים אותי באותו מבחן בדיוק:\nhttps://ugabuga.co.il/iq-test?c=${seed}${paid ? `&s=${result.iq}` : ''}`)}` : ''
 
   return <div className="mx-auto max-w-3xl px-4 py-8" dir="rtl" ref={top}>
-    <SEO title="מבחן IQ חינם בעברית — 25 שאלות, דוגמאות פתורות וטבלת ציונים" description="מבחן IQ בעברית: 25 שאלות חשיבה ב־17 דקות, בחינם ובלי הרשמה. בעמוד יש גם דוגמאות עם פתרון וטבלה שמסבירה מה נחשב ציון טוב. הציון בסוף המבחן בתשלום." path="/iq-test" structuredData={faqSchema(FAQ)} />
+    <SEO title="מבחן IQ חינם בעברית, אונליין, לנוער ולמבוגרים: 25 שאלות בלי הרשמה" description="מבחן IQ בעברית: 25 שאלות חשיבה ב־17 דקות, בחינם ובלי הרשמה. בעמוד יש גם דוגמאות עם פתרון וטבלה שמסבירה מה נחשב ציון טוב. הציון בסוף המבחן בתשלום." path="/iq-test" structuredData={faqSchema(FAQ)} />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'משחקי חשיבה', href: '/online-games' }, { label: 'מבחן IQ' }]} />
 
     {phase === 'intro' && <>
