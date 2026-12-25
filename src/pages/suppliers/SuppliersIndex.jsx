@@ -5,7 +5,7 @@ import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import { SupplierCard } from '../../components/suppliers/SupplierBits'
 import TrafficProof from '../../components/suppliers/TrafficProof'
-import { PremiumPrice, premiumWa } from '../../components/suppliers/SupplierPlans'
+import { PremiumPrice, premiumWa, useTrialOffer } from '../../components/suppliers/SupplierPlans'
 import { premiumExamples } from '../../data/premiumSupplierExamples'
 import { suppliersDb } from '../../utils/suppliersDb'
 import { SUPPLIER_AREAS } from '../../data/supplierOptions'
@@ -42,6 +42,7 @@ function SuppliersGuide() {
 }
 
 export default function SuppliersIndex() {
+  const trialAvailable = useTrialOffer()
   const [list, setList] = useState(null)
   const [error, setError] = useState('')
   const [area, setArea] = useState('')
@@ -103,8 +104,8 @@ export default function SuppliersIndex() {
 
     <section className="wobbly mt-10 border-2 border-[var(--border)] bg-[var(--postit)] p-6 text-center sm:p-8">
       <h2 className="font-display text-3xl font-bold">נותנים שירות לימי הולדת?</h2>
-      <p className="mx-auto mt-2 max-w-xl text-lg">כרטיס ספק בעוגה בוגה הוא בחינם: לוגו, תמונה, קצת עליכם ופנייה ישירה בוואטסאפ. ובקרוב ⭐ בוגה פרימיום: עמוד ספק מקצועי שאפשר לשלוח ללקוחות, לשים בביו ובוואטסאפ.</p>
-      <PremiumPrice className="mx-auto mt-4 flex w-fit flex-col items-center" />
+      <p className="mx-auto mt-2 max-w-xl text-lg">כרטיס ספק בעוגה בוגה הוא בחינם: לוגו, תמונה, קצת עליכם ופנייה ישירה בוואטסאפ. {trialAvailable ? 'ולבחירה ⭐ בוגה פרימיום:' : 'ובקרוב ⭐ בוגה פרימיום:'} עמוד ספק מקצועי שאפשר לשלוח ללקוחות, לשים בביו ובוואטסאפ.</p>
+      <PremiumPrice className="mx-auto mt-4 flex w-fit flex-col items-center" trialAvailable={trialAvailable} />
       {showcased.length > 0 && <div id="premium-examples" className="mx-auto mt-4 flex max-w-xl flex-wrap justify-center gap-2" aria-label="דוגמאות לבוגה פרימיום">
         {showcased.map(s => <Link key={s.slug} to={`/suppliers/${s.slug}`} className="inline-flex min-h-11 flex-col justify-center rounded-xl border border-violet-200 bg-white px-4 py-2 text-center font-bold text-slate-900"><span>{s.name} ←</span><span className="text-sm font-normal text-slate-600">{s.subtitle}</span></Link>)}
       </div>}

@@ -7,6 +7,8 @@ import { suppliersDb } from '../../utils/suppliersDb'
 import { categoryLabel } from '../../data/supplierOptions'
 import { categoryPageBySlug } from '../../data/supplierCategoryPages'
 import TrafficProof from '../../components/suppliers/TrafficProof'
+import { AdminSocialQueue } from '../../components/suppliers/SupplierSocialQueue'
+import { AdminSupplierContent } from '../../components/suppliers/SupplierPageContent'
 import useModalDialog from '../../hooks/useModalDialog'
 
 const FILTERS = [['all', 'הכול'], ['pending', '⏳ ממתינים'], ['request', '⭐ ביקשו דף'], ['approved', '✅ מפורסמים'], ['hidden', '🙈 מוסתרים']]
@@ -20,7 +22,7 @@ const INVITE_TEXT = `היי! 🎈
 🎁 כרטיס ספק בחינם:
 ✅ לוגו, תמונה וקצת עליך
 ✅ פנייה ישירה אליך בוואטסאפ, בלי עמלות ובלי תיווך
-✅ רואים כמה צפו וכמה פנו
+✅ רואים צפיות ולחיצות ליצירת קשר
 
 ⭐ ובקרוב בוגה פרימיום: עמוד ספק מקצועי עם גלריה, חבילות והמלצות, שאפשר לשלוח ללקוחות ולשים בביו באינסטגרם.
 
@@ -109,6 +111,8 @@ export default function AdminSuppliers() {
     <InviteBox />
     <TrafficProof forSuppliers={false} />
     <SearchReport />
+    <AdminSocialQueue />
+    <AdminSupplierContent />
     {err && <p className="mb-4 rounded-2xl bg-rose-50 p-4 font-bold text-rose-800">{err}</p>}
     <div className="mb-4 flex flex-wrap gap-2">{FILTERS.map(([id, l]) => <button key={id} onClick={() => setFilter(id)} className={`rounded-full border-2 px-3 py-1.5 text-sm font-bold ${filter === id ? 'border-violet-600 bg-violet-600 text-white' : 'border-slate-200 bg-white'}`}>{l}</button>)}</div>
 
