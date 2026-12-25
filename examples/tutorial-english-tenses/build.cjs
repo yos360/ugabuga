@@ -1,0 +1,18 @@
+const fs = require('fs'); let f = fs.readFileSync('../tutorial-2026-12-23-1/film.js', 'utf8'), s = fs.readFileSync('../tutorial-2026-12-23-1/score.js', 'utf8');
+const rep = (x, a, b) => { if (!x.includes(a)) throw new Error('missing ' + a); return x.replace(a, () => b); };
+const i0 = f.indexOf('  // page captures:'), i1 = f.indexOf('  function shotEnd');
+f = f.slice(0, i0) + fs.readFileSync('scenes.js', 'utf8') + f.slice(i1);
+f = f.replace(/^\/\/ THE FILM[\s\S]*?\(function/, "// THE FILM (16:9 tutorial): English tense worksheets (/learn/english-grammar/worksheets). Real captures on the left, step header + tips on the right.\n// The hook's sentence is row 2 of the real sheet and is solved in step 2. Hook and end card: the pixelcore reading room (px/), nearest-neighbour at 4x.\n(function");
+f = rep(f, "he(ctx, 'חשבון בכסף', X, 230", "he(ctx, 'זמנים באנגלית', X, 230");
+f = rep(f, 'ugabuga.co.il/printables/money-worksheets', 'ugabuga.co.il/learn/english-grammar/worksheets');
+f = rep(f, 'מה הייתם מוכרים בחנות שלכם? 💬', 'איזה זמן הכי מבלבל אתכם? 💬');
+f = rep(f, "['top', 'g1', 'g3', 'fresh', 'kit', 'lists', 'change', 'answers2', 'coins', 'notes', 'tags', 'papers']", "['top', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'f8', 'full', 'checked', 'fresh', 'hard', 'pg1', 'pg2', 'dlg']");
+fs.writeFileSync('film.js', f);
+s = rep(s, '"חשבון בכסף" (/printables/money-worksheets)', '"זמנים באנגלית" (/learn/english-grammar/worksheets)');
+s = rep(s, 'src/pages/printables/ShoppingMath.jsx + data/shoppingMath.js. Screens: shoot.js', 'src/learn/englishGrammar/TenseSheets.jsx + tenses.js. Screens: shoot.cjs, shoot-print.cjs');
+s = s.replace('// 1. grade buttons: a, then c', '// 1. tense list, then levels').replace('// 2. shelf + list 1: ball, notebook, eraser, total', '// 2. type the verbs, then pick a form').replace('// 3. change: 24 -> 30 -> 50', '// 3. check: one mistake, the score').replace('// 4. new exercises, then the answer page', '// 4. new sheet, hard level, its three extra parts').replace('// 5. shop kit, its pages, print', '// 5. print: pupil page, answer page, PDF');
+s = rep(s, 'tipTeach: T(12, 3),', 'tipTeach: T(12, 2), parts: T(12, 3.75),');
+const st = [['בוחרים זמן ורמה', 'הווה, עבר או עתיד,|והדף מוכן מיד'], ['פותרים על המסך', 'משלימים את הפועל|בצורה הנכונה'], ['בודקים תשובות', 'לחיצה אחת, ורואים|מה נכון ומה לתקן'], ['מקבלים דף חדש', 'לוחצים על ״דף חדש״,|והמשפטים מתחלפים'], ['מדפיסים', 'לוחצים על ״הדפסה|עם תשובות״']];
+let n = 0; s = s.replace(/title: '[^']*', sub: '[^']*'/g, () => { const [a, b] = st[n++]; return `title: '${a}', sub: '${b}'`; }); if (n !== 5) throw new Error('steps');
+s = s.replace(/const CHIPS = .*;/, "const CHIPS = [['✍️', 'פותרים'], ['✅', 'בודקים'], ['🖨️', 'מדפיסים']];");
+fs.writeFileSync('score.js', s);
