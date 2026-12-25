@@ -152,7 +152,7 @@ export default function SupplierEditor({ initial, mode = 'supplier', onSave, sav
           מספר אחר לחיוג
         </label>
         {otherPhone && <Field label="טלפון לחיוג"><input value={f.phone || ''} onChange={e => set('phone', e.target.value)} inputMode="tel" placeholder="050-1234567" dir="ltr" className={input} /></Field>}
-        <p className="text-sm text-slate-500">כל לחיצה על וואטסאפ או חיוג נספרת — תראו כמה פניות הגיעו מעוגה בוגה.</p>
+        <p className="text-sm text-slate-500">באזור האישי תוכלו לראות לחיצות שנמדדו על כפתורי וואטסאפ וטלפון. לחיצה אינה בהכרח פנייה שהושלמה.</p>
       </Box>
 
       <Box title="🌐 רשתות חברתיות">

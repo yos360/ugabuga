@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
 import SupplierEditor from '../../components/suppliers/SupplierEditor'
@@ -25,13 +25,19 @@ function googleFill(user) {
 function SignIn() {
   const [email, setEmail] = useState(''), [sent, setSent] = useState(false), [err, setErr] = useState('')
   const [google, setGoogle] = useState(false)
+  const [sending, setSending] = useState(false)
+  const pendingMail = useRef(false)
   useEffect(() => { googleEnabled().then(setGoogle) }, [])
   const googleSignIn = async () => { setErr(''); const { error } = await signInWithGoogle(); if (error) setErr('ההתחברות עם גוגל עוד לא זמינה. נסו עם קישור למייל.') }
   const mail = async e => {
-    e.preventDefault(); setErr('')
-    const { error } = await signInWithEmail(email.trim())
-    if (error) setErr(/rate|limit/i.test(error.message) ? 'נשלחו כבר קישורים לאחרונה. נסו שוב בעוד כמה דקות.' : 'לא הצלחנו לשלוח קישור. בדקו את כתובת המייל.')
-    else setSent(true)
+    e.preventDefault(); if (pendingMail.current) return
+    pendingMail.current = true; setSending(true); setErr('')
+    try {
+      const { error } = await signInWithEmail(email.trim())
+      if (error) setErr(/rate|limit/i.test(error.message) ? 'נשלחו כבר קישורים לאחרונה. נסו שוב בעוד כמה דקות.' : 'לא הצלחנו לשלוח קישור. בדקו את כתובת המייל.')
+      else setSent(true)
+    } catch { setErr('לא הצלחנו לשלוח קישור. נסו שוב בעוד רגע.') }
+    finally { pendingMail.current = false; setSending(false) }
   }
   return <div className="mx-auto max-w-md space-y-4">
     {google && <><button onClick={googleSignIn} className="flex min-h-[56px] w-full items-center justify-center gap-3 rounded-2xl border-2 border-slate-800 bg-white text-lg font-bold">
@@ -42,8 +48,8 @@ function SignIn() {
     {!google && <p className="text-center font-bold">מכניסים מייל ומקבלים קישור כניסה — בלי סיסמה:</p>}
     {sent ? <p className="rounded-2xl bg-emerald-50 p-4 text-center font-bold">📬 שלחנו קישור ל-{email}. לחצו עליו כדי להיכנס.</p>
       : <form onSubmit={mail} className="flex gap-2">
-        <input type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="המייל שלך" dir="ltr" className="min-w-0 flex-1 rounded-xl border-2 border-slate-200 px-3 py-3 text-lg focus:border-slate-800 focus:outline-none" />
-        <button className="shrink-0 rounded-xl bg-[var(--ink)] px-4 font-bold text-white">שליחת קישור</button>
+        <input type="email" required disabled={sending} value={email} onChange={e => setEmail(e.target.value)} placeholder="המייל שלך" dir="ltr" className="min-w-0 flex-1 rounded-xl border-2 border-slate-200 px-3 py-3 text-lg focus:border-slate-800 focus:outline-none" />
+        <button disabled={sending} className="shrink-0 rounded-xl bg-[var(--ink)] px-4 font-bold text-white disabled:opacity-60">{sending ? 'שולחים…' : 'שליחת קישור'}</button>
       </form>}
     {err && <p className="text-center text-sm font-bold text-rose-700">{err}</p>}
   </div>
@@ -51,7 +57,7 @@ function SignIn() {
 
 function Stats({ stats }) {
   const k = stats?.by_kind || {}
-  const cells = [['👀', 'צפיות בדף', k.view || 0], ['💬', 'פניות בוואטסאפ', k.whatsapp || 0], ['📞', 'חיוגים', k.phone || 0], ['🌐', 'כניסות לרשתות', (k.social || 0) + (k.website || 0)]]
+  const cells = [['👀', 'צפיות בדף', k.view || 0], ['💬', 'לחיצות לוואטסאפ', k.whatsapp || 0], ['📞', 'לחיצות לחיוג', k.phone || 0], ['🌐', 'לחיצות לאתר ולרשתות', (k.social || 0) + (k.website || 0)]]
   return <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{cells.map(([i, l, n]) => <div key={l} className="rounded-2xl bg-white p-4 text-center shadow-sm"><b className="block text-3xl">{n}</b><span className="text-sm text-slate-600">{i} {l}</span></div>)}</div>
 }
 
@@ -112,7 +118,7 @@ export default function SupplierAccount() {
               {card.status === 'approved' && <Link to={`/suppliers/${card.slug}`} className="mt-3 inline-block rounded-xl bg-white px-4 py-2 font-bold shadow-sm">לצפייה בדף שלי ←</Link>}
             </div>
             {card.founder && <FoundingOffer isFounder />}
-            <div><h2 className="mb-3 text-2xl font-black">📊 30 הימים האחרונים</h2><Stats stats={card.stats} /></div>
+            <div><h2 className="mb-3 text-2xl font-black">📊 30 הימים האחרונים</h2><Stats stats={card.stats} /><p className="mt-2 text-sm text-slate-600">הנתונים מציגים פעולות שנמדדו באתר, לא מספר לקוחות או פניות שהושלמו בפועל.</p></div>
             {card.plan !== 'page' && <div className="wobbly relative border-2 border-[var(--border)] bg-[var(--postit)] p-5 sm:p-6">
               {PREMIUM.soon && <span className="absolute left-4 top-4 -rotate-3 rounded-full bg-[var(--ink)] px-3 py-1 text-sm font-bold text-white">🚀 בקרוב</span>}
               <h2 className="font-display text-2xl font-bold">⭐ {PREMIUM.name}</h2>
