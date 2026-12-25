@@ -9,6 +9,7 @@ import { BOOKLETS, bookletBySlug, bookletHref } from '../../booklets/registry'
 import { newSeed } from '../../motor/rng'
 import { parsePageRange, pageKind } from '../../utils/pageRange'
 import { GRADES, gradesOf } from '../../booklets/grades'
+import { relatedBooklets, seasonalSiblings } from '../../booklets/related.js'
 import { CHANNEL_GO } from '../../data/brand'
 import PlannerBanner from '../../components/ui/PlannerBanner'
 import './booklets.css'
@@ -158,10 +159,8 @@ function BookletView({ b }) {
   const Booklet = useBooklet(b)
   const [seed, setSeed] = useState(null)
   const choice = usePageChoice(b)
-  // Same subject first, then same stage — six at most (the hub has the rest).
-  const others = BOOKLETS.filter(o => o.slug !== b.slug)
-    .map(o => ({ o, score: (subjectOf(o) === subjectOf(b) ? 2 : 0) + (stageOf(o) === stageOf(b) ? 1 : 0) }))
-    .filter(x => x.score > 0).sort((x, y) => y.score - x.score).slice(0, 6).map(x => x.o)
+  const others = relatedBooklets(b, BOOKLETS, subjectOf, stageOf)
+  const siblings = seasonalSiblings(b, BOOKLETS, subjectOf)
   const school = stageOf(b) !== 'גן' && !['חגים', 'עוד'].includes(subjectOf(b))
   return <div className="mx-auto max-w-5xl px-4 py-8" dir="rtl">
     <SEO title={b.seoTitle} description={b.description} path={bookletHref(b)} structuredData={[learningSchema(b), faqSchema(b.faq)].filter(Boolean)} />
@@ -174,6 +173,10 @@ function BookletView({ b }) {
       <p className="mx-auto mt-3 max-w-2xl text-sm text-[var(--muted-foreground)]">✍️ נכתבה במיוחד לעוגה בוגה{school ? ', לפי תוכנית הלימודים של משרד החינוך' : ''}{b.added ? ` · נוספה ב־${dayLabel(b.added)}` : ''} · <Link to="/about" className="underline">איך אנחנו כותבים ובודקים</Link></p>
       <button type="button" onClick={() => setSeed(newSeed())} className={`${button} mt-5 bg-violet-600 text-white shadow-[0_4px_0_#5b21b6]`}>📘 לחוברת המלאה — הדפסה או PDF</button>
     </header>
+    {siblings.length > 1 && siblings.length <= 8 && <nav className="mt-5 rounded-3xl border-2 border-[var(--border)] bg-[var(--card)] p-4" aria-label="חוברות באותו נושא לפי כיתה">
+      <h2 className="text-lg font-black">מחפשים חוברת לגיל אחר?</h2>
+      <div className="mt-3 flex flex-wrap gap-2">{siblings.map(o => <Link key={o.slug} to={bookletHref(o)} aria-current={o.slug === b.slug ? 'page' : undefined} className={`inline-flex min-h-[44px] items-center justify-center rounded-full border-2 px-4 font-bold ${o.slug === b.slug ? 'border-violet-600 bg-violet-600 text-white' : 'border-[var(--border)] hover:border-violet-600'}`}>{o.audience}</Link>)}</div>
+    </nav>}
     <section className="mt-8" aria-label="מה יש בחוברת">
       <h2 className="text-2xl font-bold">מה יש בחוברת?</h2>
       <ol className="mt-3 grid list-decimal gap-x-8 gap-y-1 pr-6 sm:grid-cols-2">{b.pages.map(p => <li key={p}>{p}</li>)}</ol>
