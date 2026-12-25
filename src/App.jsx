@@ -368,6 +368,7 @@ const QuadraticSolver = lazy(() => import('./pages/tools/QuadraticSolver'))
 const MemoryCitrus = lazy(() => import('./pages/games/MemoryThemed').then(m => ({ default: m.MemoryCitrus })))
 const MemoryLetters = lazy(() => import('./pages/games/MemoryThemed').then(m => ({ default: m.MemoryLetters })))
 const MemoryEnglish = lazy(() => import('./pages/games/MemoryThemed').then(m => ({ default: m.MemoryEnglish })))
+const MyTime = lazy(() => import('./pages/arcade/MyTime'))
 const MemorySeniors = lazy(() => import('./pages/games/MemoryThemed').then(m => ({ default: m.MemorySeniors })))
 const AdultsHub = lazy(() => import('./adults/AdultPages').then(m => ({ default: m.AdultsHub })))
 const CrosswordList = lazy(() => import('./adults/AdultPages').then(m => ({ default: m.CrosswordList })))
@@ -1280,6 +1281,7 @@ export default function App() {
               <Route path="/adults/crosswords" element={<CrosswordList />} />
               <Route path="/adults/crosswords/:id" element={<CrosswordPage />} />
               <Route path="/adults/mandalas" element={<MandalaMaker />} />
+              <Route path="/adults/my-time" element={<MyTime />} />
               <Route path="/adults/memory" element={<MemorySeniors />} />
               <Route path="/online-games/memory-letters" element={<MemoryLetters />} />
               <Route path="/online-games/memory-citrus" element={<MemoryCitrus />} />

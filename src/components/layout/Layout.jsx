@@ -66,6 +66,12 @@ export default function Layout({ children }) {
     setMounted(true)
     installCreationCapture()
   }, [])
+  // No ads while a game is running (utils/playQuiet.js).
+  useEffect(() => {
+    let stop = null, gone = false
+    import('../../utils/playQuiet').then(m => { if (!gone) stop = m.watchPlay(pathname) }).catch(() => {})
+    return () => { gone = true; stop?.() }
+  }, [pathname])
   // The chat widget loads on the home page; anywhere else it loads the first time a page asks to open
   // it ("send us a request" buttons), and gets that request once it's ready.
   const [chatWanted, setChatWanted] = useState(false)

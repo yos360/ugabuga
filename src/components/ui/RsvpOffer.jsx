@@ -11,7 +11,7 @@ export default function RsvpOffer({ pathname }) {
   const type = [[/bat-mitzv/, 'bat-mitzvah'], [/bar-mitzv/, 'bar-mitzvah'], [/wedding/, 'wedding'], [/henna/, 'henna'], [/\/brit(\/|$)/, 'brit'], [/adult/, 'adult-birthday']]
     .find(([re]) => re.test(pathname))?.[1]
   const to = type ? `/rsvp/${type}` : '/rsvp'
-  return <aside className="no-print no-present mx-auto my-8 max-w-3xl px-4" dir="rtl" aria-labelledby="rsvp-offer-h">
+  return <aside className="no-print buga-ad no-present mx-auto my-8 max-w-3xl px-4" dir="rtl" aria-labelledby="rsvp-offer-h">
     <div className="wobbly flex flex-col gap-4 border-2 border-[var(--border)] bg-[var(--postit)] p-5 shadow-[4px_4px_0_var(--border)] sm:flex-row sm:items-center sm:p-6">
       <span className="text-5xl" aria-hidden="true">💌</span>
       <div className="min-w-0 flex-1">

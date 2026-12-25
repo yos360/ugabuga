@@ -346,3 +346,7 @@ html[data-theme="dark"] :is(img, video, canvas, picture, iframe, .home-art, [dat
 .ug-iq-in{animation:ug-iq-in .35s ease both}
 @keyframes ug-iq-in{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){.ug-iq-hop,.ug-iq-in{animation:none}}
+
+/* No ads while a game is running (src/utils/playQuiet.js). The bar above the game keeps its space, so the board never jumps. */
+html.game-on .buga-ad:not(.buga-ad-top) { display: none !important; }
+html.game-on .buga-ad-top { visibility: hidden !important; }

@@ -32,7 +32,7 @@ export default function HolidayCalendarPop({ pathname }) {
   const add = app => { mark(() => localStorage); logInviteCta(`calendar-week-${app}-pop`, pathname); setTimeout(() => setOpen(false), 300) }
   const btn = 'flex min-h-[44px] flex-1 items-center justify-center rounded-xl px-3 text-center font-bold'
   return <aside role="complementary" aria-label="תזכורת ביומן לחגים" dir="rtl"
-    className="no-print no-present fixed bottom-20 left-4 z-40 w-[min(21rem,calc(100vw-2rem))] rounded-2xl border-2 border-[var(--border)] bg-sky-50 p-4 text-slate-900 shadow-[4px_4px_0_var(--border)] buga-fade-in">
+    className="no-print buga-ad no-present fixed bottom-20 left-4 z-40 w-[min(21rem,calc(100vw-2rem))] rounded-2xl border-2 border-[var(--border)] bg-sky-50 p-4 text-slate-900 shadow-[4px_4px_0_var(--border)] buga-fade-in">
     <button type="button" onClick={() => setOpen(false)} aria-label="סגירה" className="absolute left-1 top-1 flex h-11 w-11 items-center justify-center text-xl font-bold">✕</button>
     <p className="pl-8 text-lg font-bold leading-snug"><span aria-hidden="true">📅 </span>{name ? `להזכיר לכם לפני ${name} ולפני כל חג?` : 'להזכיר לכם לפני כל חג?'}</p>
     <p className="mt-1 text-sm">היומן שלכם יזכיר שבוע מראש, עם קישור לדפים להדפסה. בלי הרשמה ובלי מייל.</p>

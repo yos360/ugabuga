@@ -16,7 +16,7 @@ export default function ClassroomOffer() {
     return () => { window.removeEventListener('buga:classroom-share', show); document.removeEventListener('keydown', esc) }
   }, [])
   if (!open) return null
-  return <div role="dialog" aria-labelledby="gco-h" dir="rtl" className="no-print fixed bottom-24 right-4 z-[120] w-[min(360px,calc(100vw-32px))] rounded-2xl border-2 border-slate-900 bg-white p-5 text-slate-900 shadow-xl">
+  return <div role="dialog" aria-labelledby="gco-h" dir="rtl" className="no-print buga-ad fixed bottom-24 right-4 z-[120] w-[min(360px,calc(100vw-32px))] rounded-2xl border-2 border-slate-900 bg-white p-5 text-slate-900 shadow-xl">
     <button type="button" onClick={() => setOpen(false)} aria-label="סגירה" className="absolute left-2 top-2 h-11 w-11 text-lg">✕</button>
     <b id="gco-h" className="block pl-10 text-xl">מלמדים עם זה היום?</b>
     <p className="mt-1 leading-relaxed">יש לנו לוח כיתה מוכן למקרן: טיימר, בוחר שמות, קבוצות, רמזור ומד רעש על מסך אחד. בחינם ובלי הרשמה.</p>

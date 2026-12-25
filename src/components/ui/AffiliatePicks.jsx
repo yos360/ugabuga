@@ -13,7 +13,7 @@ function trackClick(topic, product) {
 export function AffiliateGrid({ topic, products, title = topic.title, as: Heading = 'p', id }) {
   if (!products?.length) return null
   return (
-    <aside id={id} className="affiliate-picks no-print mx-auto my-10 w-full max-w-3xl border-2 border-[var(--border)] bg-[var(--card)] px-4 pb-4 pt-3 wobbly sketch-shadow" dir="rtl" aria-label={`${AFFILIATE_LABEL}: ${title}`}>
+    <aside id={id} className="affiliate-picks no-print buga-ad mx-auto my-10 w-full max-w-3xl border-2 border-[var(--border)] bg-[var(--card)] px-4 pb-4 pt-3 wobbly sketch-shadow" dir="rtl" aria-label={`${AFFILIATE_LABEL}: ${title}`}>
       <style>{'@media print{.affiliate-picks{display:none!important}}'}</style>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <Heading className="m-0 font-hand text-2xl font-bold">{title}</Heading>

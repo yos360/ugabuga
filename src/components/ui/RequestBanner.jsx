@@ -13,7 +13,7 @@ const skip = path => path === '/request' || path.startsWith('/admin') || NO_SPON
 
 export function RequestCard({ from, source = 'site', message, query, className = '' }) {
   const m = message || pickBanner()
-  return <div className={`request-card no-print mx-auto flex max-w-3xl flex-wrap items-center gap-3 rounded-3xl border-2 border-dashed border-violet-300 bg-violet-50 px-5 py-4 text-slate-800 ${className}`} dir="rtl">
+  return <div className={`request-card no-print buga-ad mx-auto flex max-w-3xl flex-wrap items-center gap-3 rounded-3xl border-2 border-dashed border-violet-300 bg-violet-50 px-5 py-4 text-slate-800 ${className}`} dir="rtl">
     <span className="text-3xl" aria-hidden="true">📝</span>
     <div className="min-w-[12rem] flex-1"><b className="block text-lg">{m.title}</b><span className="text-sm">{m.line}</span></div>
     <Link to={`/request?from=${encodeURIComponent(from || '/')}&src=${source}${query ? `&q=${encodeURIComponent(query.slice(0, 120))}` : ''}`} className="inline-flex min-h-[44px] items-center rounded-2xl bg-violet-700 px-5 font-bold text-white hover:bg-violet-800">לבקשת דף ←</Link>

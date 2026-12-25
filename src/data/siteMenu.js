@@ -534,6 +534,7 @@ export const MENU_DOMAINS = [
         title: 'פנאי למבוגרים', icon: '☕', to: '/adults',
         items: [
           { to: '/adults', label: 'פנאי למבוגרים — הכול בגדול', icon: '☕' },
+          { to: '/adults/my-time', label: 'הזמן שלי — משחקים מרגיעים', icon: '☕' },
           { to: '/adults/crosswords', label: 'תשחצים להדפסה', icon: '✏️' },
           { to: '/adults/mandalas', label: 'מחולל מנדלות לצביעה', icon: '🌸' },
           { to: '/adults/memory', label: 'משחק זיכרון בקלפים גדולים', icon: '🧠' },

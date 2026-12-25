@@ -35,7 +35,7 @@ export default function SponsorBanner({ className = '' }) {
   const close = () => { hide(sponsor.id); setClosedId(sponsor.id) }
   const img = sponsor.image
   return (
-    <div className={`sponsor-banner no-print mx-auto my-10 w-full max-w-3xl ${className}`} dir="rtl">
+    <div className={`sponsor-banner no-print buga-ad mx-auto my-10 w-full max-w-3xl ${className}`} dir="rtl">
       <style>{'@media print{.sponsor-banner{display:none!important}}'}</style>
       <aside aria-label={`${SPONSOR_LABEL}: ${sponsor.name}`} data-sponsor={sponsor.id}
         className="relative border-2 border-[var(--border)] bg-[var(--card)] px-4 pb-4 pt-3 wobbly sketch-shadow">
