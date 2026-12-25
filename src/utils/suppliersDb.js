@@ -93,6 +93,7 @@ export const suppliersDb = {
   socialWithdraw: id => supplierAuth.rpc('supplier_social_withdraw', { p_id: id }).then(run),
   contentMine: id => supplierAuth.rpc('supplier_content_mine', { p_supplier: id }).then(run),
   premiumStats: (id,days) => supplierAuth.rpc('supplier_premium_stats',{p_id:id,p_days:days}).then(run),
+  trialSummary: id => supplierAuth.rpc('supplier_trial_summary',{p_id:id}).then(run),
   contentSubmit: (id, {kind,body,rating=null,parent=null,adult}) => supplierAuth.rpc('supplier_content_submit', { p_supplier: id,p_kind: kind,p_body:body,p_rating:rating,p_parent:parent,p_adult:adult }).then(run),
   contentWithdraw: id => supplierAuth.rpc('supplier_content_withdraw', {p_id:id}).then(run),
   // owner

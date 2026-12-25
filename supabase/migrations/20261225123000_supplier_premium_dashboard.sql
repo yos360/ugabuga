@@ -19,3 +19,25 @@ begin
 end $$;
 revoke all on function public.supplier_premium_stats(uuid,int) from public,anon;
 grant execute on function public.supplier_premium_stats(uuid,int) to authenticated;
+
+-- A trial receipt survives the return to the free card; never paywall the evidence
+-- that a supplier needs when deciding whether premium is worthwhile.
+create or replace function public.supplier_trial_summary(p_id uuid) returns jsonb
+language plpgsql stable security definer set search_path='' as $$
+declare s public.suppliers; cutoff timestamptz;
+begin
+  if auth.uid() is null then raise exception 'not_signed_in'; end if;
+  select * into s from public.suppliers where id=p_id and user_id=auth.uid();
+  if not found then raise exception 'not_allowed'; end if;
+  if s.trial_started_at is null or s.trial_ends_at is null then return null; end if;
+  cutoff:=least(now(),s.trial_ends_at);
+  return (select jsonb_build_object('started_at',s.trial_started_at,'ends_at',s.trial_ends_at,'through',cutoff,
+    'expired',now()>=s.trial_ends_at,'totals',jsonb_build_object(
+      'views',count(*) filter(where kind='view'),
+      'whatsapp',count(*) filter(where kind='whatsapp'),
+      'phone',count(*) filter(where kind='phone'),
+      'links',count(*) filter(where kind in ('social','website'))))
+    from public.supplier_events where supplier_id=s.id and created_at>=s.trial_started_at and created_at<cutoff);
+end $$;
+revoke all on function public.supplier_trial_summary(uuid) from public,anon;
+grant execute on function public.supplier_trial_summary(uuid) to authenticated;

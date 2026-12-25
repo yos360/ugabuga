@@ -8,7 +8,7 @@ import TrafficProof from '../../components/suppliers/TrafficProof'
 import FoundingOffer from '../../components/suppliers/FoundingOffer'
 import { SupplierSocialQueue } from '../../components/suppliers/SupplierSocialQueue'
 import { SupplierContentEditor } from '../../components/suppliers/SupplierPageContent'
-import PremiumSupplierStats from '../../components/suppliers/PremiumSupplierStats'
+import PremiumSupplierStats, { TrialSummary } from '../../components/suppliers/PremiumSupplierStats'
 
 const STATUS = {
   pending: ['🎈 ברוכים הבאים למשפחת עוגה בוגה!', 'הכרטיס נשמר ויעלה לאתר אחרי שנבדוק שהפרטים והתמונות מתאימים, בדרך כלל תוך יום. בינתיים אפשר להמשיך לשפר אותו.', 'bg-amber-50 border-amber-300'],
@@ -135,6 +135,7 @@ export default function SupplierAccount() {
             <SupplierContentEditor key={'content-'+card.id} card={card} />
             <div><h2 className="mb-3 text-2xl font-black">📊 30 הימים האחרונים</h2><Stats stats={card.stats} /><p className="mt-2 text-sm text-slate-600">הנתונים מציגים פעולות שנמדדו באתר, לא מספר לקוחות או פניות שהושלמו בפועל.</p></div>
             <PremiumSupplierStats key={'stats-'+card.id} card={card} />
+            <TrialSummary key={'receipt-'+card.id} card={card} />
             {trial?.state === 'active' && <section className="rounded-3xl border-2 border-emerald-200 bg-emerald-50 p-5"><h2 className="text-2xl font-black">⭐ ניסיון הפרימיום פעיל</h2><p className="mt-1">עד {new Date(trial.ends_at).toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem', dateStyle: 'medium', timeStyle: 'short' })}. אפשר לעצב את דף העסק עכשיו.</p><p className="mt-2 text-sm">אין חיוב אוטומטי. אחרי הניסיון חוזרים לכרטיס החינמי; מחיר רגיל להמשך, לבחירה בלבד, הוא 49.90 ₪ לחודש.</p></section>}
             {card.plan !== 'page' && <div className="wobbly relative border-2 border-[var(--border)] bg-[var(--postit)] p-5 sm:p-6">
               {!trialAvailable && <span className="absolute left-4 top-4 -rotate-3 rounded-full bg-[var(--ink)] px-3 py-1 text-sm font-bold text-white">🚀 בקרוב</span>}

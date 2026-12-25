@@ -23,9 +23,10 @@ try {
    if(fn==='supplier_social_admin_list')data=[adminSocial]
    if(fn==='supplier_social_admin_decide'){socialDecisions++;adminSocial.status='approved';data=adminSocial}
    if(fn==='supplier_content_submit'){postCount++;const p=req.postDataJSON();data={id:'test-post',kind:p.p_kind,body:p.p_body,status:'pending',created_at:new Date().toISOString()};posts=[data]}
+   if(fn==='supplier_trial_summary')data={started_at:card.premium_trial.started_at,ends_at:card.premium_trial.ends_at,through:card.premium_trial.state==='used'?card.premium_trial.ends_at:new Date().toISOString(),expired:card.premium_trial.state==='used',totals:{views:7,whatsapp:2,phone:1,links:0}}
    if(fn==='supplier_premium_stats'){const d=req.postDataJSON().p_days;data={days:d,from:'2026-12-19',to:'2026-12-25',series:Array.from({length:d},(_,i)=>({day:'d'+i,views:i,whatsapp:0,phone:0,links:0})),totals:{views:8,whatsapp:3,phone:2,links:1}}}
    if(fn==='supplier_mine')data=[card]
-   if(fn==='supplier_start_trial'){starts++;card.plan='page';card.premium_trial={state:'active',ends_at:new Date(Date.now()+90*864e5).toISOString(),billing:false};data=card.premium_trial}
+   if(fn==='supplier_start_trial'){starts++;card.plan='page';card.premium_trial={state:'active',started_at:new Date().toISOString(),ends_at:new Date(Date.now()+90*864e5).toISOString(),billing:false};data=card.premium_trial}
    if(fn==='supplier_social_mine')data=items
    if(fn==='supplier_social_submit'){subs++;const p=req.postDataJSON();assert.equal(p.p_consent_version,'social-2026-12-v1');assert.equal(p.p_instagram,true);assert.equal(p.p_tiktok,false);data={id:'test-request',kind:'intro',caption:p.p_caption,instagram:true,tiktok:false,status:'requested'};items=[data]}
    if(fn==='supplier_social_withdraw'){withdrawals++;items[0].status='withdrawn';data=items[0]}
@@ -52,6 +53,7 @@ try {
   assert.match(await page.getByText('לחיצות לוואטסאפ',{exact:false}).first().innerText(),/לחיצות לוואטסאפ/)
   await page.goto(base+'/suppliers/test-vendor');await page.getByRole('heading',{name:'עדכונים וביקורות'}).waitFor();assert.equal(await page.getByRole('article').getByText('הודעה חדשה ומקורית עבור העסק',{exact:true}).count(),0)
   await page.goto(base+'/__test/admin-suppliers');await page.getByRole('heading',{name:'תור פרסום ספקים ברשתות'}).waitFor();await page.getByRole('button',{name:'אישור לתור',exact:true}).click();await page.getByText('תיעוד ידני של פרסום שכבר בוצע ואומת, לא כפתור פרסום:').waitFor();assert.equal(socialDecisions,1);await page.getByRole('heading',{name:'בדיקת פוסטים, תגובות וביקורות ספקים'}).waitFor();await page.getByRole('button',{name:'אישור',exact:true}).click();await page.getByRole('button',{name:'הסתרה',exact:true}).waitFor();assert.equal(decisions,1);await page.goto(base+'/suppliers/test-vendor');await page.getByRole('article').getByText('הודעה חדשה ומקורית עבור העסק',{exact:true}).waitFor();
-  console.log(`${width}px: trial consent, activation, dashboard, moderated post, page preview, social consent and withdrawal, admin moderation, public visibility, no account overflow`);await context.close()
+  card.plan='card';card.premium_trial.state='used';await page.goto(base+'/suppliers/me');const receipt=page.getByRole('heading',{name:'סיכום תקופת הניסיון'}).locator('..');await receipt.getByText('סיכום סופי',{exact:false}).waitFor();assert.match(await receipt.innerText(),/לחיצות וואטסאפ/);assert.equal(await page.getByRole('heading',{name:'📈 ניתוח חשיפה לפרימיום'}).count(),0);await page.getByRole('button',{name:'בקשת המשך פרימיום'}).waitFor();
+  console.log(`${width}px: trial consent, activation, dashboard, moderated post, page preview, social consent and withdrawal, admin moderation, public visibility, expired trial receipt, no account overflow`);await context.close()
  }
 } finally {await browser.close()}
