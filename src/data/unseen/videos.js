@@ -155,4 +155,7 @@ export const UNSEEN_VIDEOS = {
   'en-mod-g-grandmothers-baskets': ['vNVF4g8RgYs'],
   'en-mod-e-science-of-habits': ['SjtH4zLL93Y'],
   'en-mod-g-microplastics': ['_GD0YSk5iaA'],
+  'en-mod-e-shrinking-dead-sea': ['sWpbzfH5aGU'],
+  'en-mod-g-science-of-laughter': ['hIAocK_Nbag'],
+  'en-mod-e-urban-heat-trees': ['RtnqeZgX59c'],
 }
