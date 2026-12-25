@@ -65,7 +65,7 @@ export default function About() {
       <h2 className="text-center text-3xl font-black sm:text-4xl">למי זה?</h2>
       <div className="mt-6 grid gap-4 sm:grid-cols-3">{WHO.map(([emoji, title, desc]) =>
         <div key={title} className="rounded-3xl bg-white p-6 text-center shadow-sm"><span className="text-5xl">{emoji}</span><h3 className="mt-2 text-2xl font-black">{title}</h3><p className="mt-2 leading-relaxed text-slate-700">{desc}</p></div>)}</div>
-      <p className="mt-5 text-center"><Link to="/suppliers/me" className="inline-block rounded-2xl bg-[var(--ink)] px-6 py-3 font-bold text-white">ספקים? הצטרפו למדריך ←</Link></p>
+      <p className="mt-5 text-center"><Link to="/suppliers/me" className="inline-block rounded-2xl bg-[var(--ink)] px-6 py-3 font-bold text-white">ספקים? הצטרפו בחינם ←</Link></p>
     </section>
 
     <section className="mt-12 wobbly border-2 border-[var(--border)] bg-white p-6 sm:p-8" aria-labelledby="how-we-check">

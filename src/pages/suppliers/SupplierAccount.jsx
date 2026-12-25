@@ -100,8 +100,8 @@ export default function SupplierAccount() {
     <SEO title="אזור ספקים" description="כרטיס ספק ועמוד עסק מקצועי בעוגה בוגה." path="/suppliers/me" noindex />
     <header className="mb-6 text-center">
       <h1 className="text-4xl sm:text-5xl">🎪 אזור ספקים</h1>
-      <p className="mx-auto mt-2 max-w-2xl text-xl font-bold">{offer ? 'כרטיס בסיסי ב־10 ₪ או פרימיום ב־50 ₪ לחודש' : 'כרטיס ספק ועמוד פרימיום מקצועי'}</p>
-      <p className="mx-auto mt-1 max-w-2xl text-[var(--muted-foreground)]">{offer ? 'תקופת ניסיון לפי הזכאות, בלי כרטיס אשראי ובלי חיוב אוטומטי.' : 'תנאי ההצטרפות יוצגו כשהמערכת זמינה.'}</p>
+      <p className="mx-auto mt-2 max-w-2xl text-xl font-bold">{offer ? 'כרטיס בסיסי ב־10 ₪ או פרימיום ב־50 ₪ לחודש' : 'פותחים כרטיס ספק בחינם'}</p>
+      <p className="mx-auto mt-1 max-w-2xl text-[var(--muted-foreground)]">{offer ? 'תקופת ניסיון לפי הזכאות, בלי כרטיס אשראי ובלי חיוב אוטומטי.' : 'בלי כרטיס אשראי ובלי חיוב אוטומטי. עמוד פרימיום ייפתח בקרוב.'}</p>
     </header>
     <div className="mx-auto max-w-4xl"><TrafficProof forSuppliers={false} /></div>
 
@@ -161,10 +161,10 @@ export default function SupplierAccount() {
           </>}
           <h2 className="text-2xl font-black">{card ? '✏️ עריכת הכרטיס' : '✨ יצירת הכרטיס שלך'}</h2>
           {!card && googleFill(user) && <p className="rounded-2xl bg-emerald-50 p-3 text-sm font-bold text-emerald-800">✓ מילאנו את השם והתמונה מחשבון הגוגל שלך — אפשר לשנות הכול.</p>}
-          {!card && !offer && <p className="font-bold text-slate-600">{offer===undefined?'טוענים את תנאי המסלולים…':'לא ניתן לפתוח כרטיס עד שתנאי המסלול זמינים.'}</p>}
+          {!card && offer===undefined && <p className="font-bold text-slate-600">טוענים את תנאי המסלולים…</p>}
           {!card && offer && <div className="rounded-2xl border bg-white p-4"><BasicPrice offer={offer}/><p className="text-sm">קיבלתם מאיתנו הבטחה קודמת לכרטיס חינם? פנו אלינו ונכבד אותה.</p><label className="mt-3 flex items-start gap-2 font-bold"><input type="checkbox" checked={basicAccepted} onChange={e=>setBasicAccepted(e.target.checked)} className="mt-1 size-5 shrink-0"/>אני מאשר/ת: בסיסי 10 ₪ לחודש, חודש חינם רק אם נשאר מקום מתוך 50 ספקים חדשים. פרימיום בנפרד: 30 יום חינם ואז 50 ₪ לחודש בבחירה. אין חיוב אוטומטי, ואם לא ממשיכים בתשלום הדף יוסתר כשנגמרת הזכאות.</label></div>}
           {card?.has_live_snapshot && <p className="rounded-xl bg-slate-50 p-3 text-sm">השינויים נשמרים לבדיקה ולא מחליפים את הגרסה המאושרת שמוצגת לציבור עד אישור. תוקף המסלול אינו משתנה.</p>}
-          <SupplierEditor key={card?.id || 'new'} initial={card || googleFill(user) || undefined} canSave={!!card || (!!offer&&basicAccepted)} saveLabel={card ? 'שמירת שינויים' : 'שמירת כרטיס ספק לבדיקה'}
+          <SupplierEditor key={card?.id || 'new'} initial={card || googleFill(user) || undefined} canSave={!!card || offer===null || (!!offer&&basicAccepted)} saveLabel={card ? 'שמירת שינויים' : 'שמירת כרטיס ספק לבדיקה'}
             onSave={async p => { if(!card && offer && !basicAccepted) throw new Error('יש לאשר את תנאי המסלול לפני השמירה.'); const saved = await suppliersDb.save(card ? { ...p, id: card.id } : {...p,...(offer&&basicAccepted?{basic_terms_version:'supplier-launch-v2'}:{})}); const rows = await load(); return rows?.find(row => row.id === saved?.id) || saved }} />
         </>}
       </div>}

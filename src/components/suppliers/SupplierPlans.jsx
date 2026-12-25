@@ -19,7 +19,8 @@ export function useLaunchOffer() {
   return offer
 }
 export function BasicPrice({offer,className=''}) {
-  if(!offer) return <p className={className}>מחיר ותנאי המסלול אינם זמינים כרגע.</p>
+  // Owner, 25.12.2026: a basic card is free for now. The paid terms show only once the database holds them.
+  if(!offer) return <p className={className}><b className="text-4xl font-black">חינם</b> למצטרפים עכשיו</p>
   return <div className={className}><p><b className="text-4xl font-black">10 ₪</b> לחודש</p>{offer.basic_remaining>0?<><p className="mt-1 font-black text-emerald-800">חודש ראשון חינם ל־50 הספקים החדשים הראשונים</p><p className="mt-1 text-sm">נותרו {offer.basic_remaining} מתוך 50 מקומות. הזכאות נקבעת בעת שמירת הכרטיס.</p></>:<p className="mt-1 text-sm font-bold">מקומות הניסיון הבסיסי התמלאו.</p>}<p className="mt-1 text-sm text-slate-600">החודש החינמי הוא 30 יום מהאישור; אין חיוב אוטומטי. הטבות שכבר הובטחו נשמרות.</p></div>
 }
 
@@ -29,7 +30,7 @@ export function PremiumPrice({ className = '', trialAvailable = false, trialUsed
     <p className="mt-1 text-slate-800">מחיר רגיל להמשך: <bdi className="font-black">50 ₪</bdi> לחודש, בבחירה בלבד.</p>
     <p className="mt-1 text-sm text-slate-600">בלי כרטיס אשראי ובלי חיוב אוטומטי. בסיום הניסיון אפשר לבחור בסיסי ב־10 ₪ או פרימיום ב־50 ₪, בהתאם לזכאות הקיימת. אם לא בוחרים להמשיך, הדף לא יפורסם לאחר תום תקופת הגישה. הטבות שניתנו בעבר נשמרות.</p>
   </div>
-  return <div className={className}><p className="font-bold">פרטי המסלול יופיעו כשהמערכת זמינה.</p><p className="mt-1 text-sm text-slate-600">להרשמת התעניינות בלבד. אין חיוב או רכישה בשלב זה.</p></div>
+  return <div className={className}><p className="text-xl font-black">נפתח בקרוב</p><p className="mt-1 text-sm text-slate-600">להרשמת התעניינות בלבד. אין חיוב או רכישה בשלב זה.</p></div>
 }
 
 const Tick = ({ children }) => <li className="flex gap-2"><span aria-hidden="true" className="font-black text-emerald-600">✓</span><span>{children}</span></li>
@@ -62,10 +63,10 @@ export function PlansCompare({ freeCta = true, name = '', offer = null }) {
 }
 
 const FAQ = [
-  ['האם חייבים לשלם כדי להופיע בבוגה?', 'תנאי ההצטרפות מוצגים כשהמערכת זמינה. לא מתבצע חיוב אוטומטי.'],
+  ['האם חייבים לשלם כדי להופיע בבוגה?', 'לא. פתיחת כרטיס ספק היום היא בחינם, בלי כרטיס אשראי ובלי חיוב אוטומטי. מי שמצטרף עכשיו נשאר עם כרטיס בסיסי בחינם.'],
   ['מה ההבדל בין כרטיס בסיסי לפרימיום?', 'הכרטיס הבסיסי נותן נוכחות באתר. בוגה פרימיום נותן עמוד ספק מקצועי ומעוצב, עם גלריה, חבילות, המלצות וקישור אישי שאפשר לשלוח ללקוחות.'],
   ['האם אתם מבטיחים פניות?', 'לא. בוגה לא מבטיחה כמות פניות. המטרה של פרימיום היא לתת לספק עמוד מכירה מקצועי ונראות טובה יותר.'],
-  ['אפשר להתחיל בחינם ולשדרג אחר כך?', 'שדרוג נעשה רק אם בוחרים בו; יש לבדוק את תנאי ההצטרפות שמופיעים באזור הספקים.'],
+  ['אפשר להתחיל בחינם ולשדרג אחר כך?', 'כן. פותחים כרטיס בחינם, וכשהפרימיום ייפתח אפשר לשדרג, רק אם בוחרים בזה.'],
   ['למי מתאים פרימיום?', 'לספקים שרוצים להיראות מקצועיים יותר, לשלוח ללקוחות עמוד מסודר עם תמונות, חבילות והמלצות, ולא להסתמך רק על וואטסאפ או אינסטגרם. במיוחד למי שאין לו אתר מסודר.'],
 ]
 
