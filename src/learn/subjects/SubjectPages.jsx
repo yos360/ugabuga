@@ -31,7 +31,7 @@ function useLoaded(load, key) {
   }, [load, key])
   return data
 }
-const useTopics = key => useLoaded(loadTopics, key)
+export const useTopics = key => useLoaded(loadTopics, key)
 const useConcepts = key => useLoaded(loadConcepts, key)
 
 const LETTERS = ['א', 'ב', 'ג', 'ד']
@@ -269,6 +269,7 @@ function GradePage({ subjectKey, grade }) {
     </div>
     {printing && <PrintPreview title={`חוברת ${name}`} onClose={() => setPrinting(false)}><Booklet s={s} grade={grade} list={list} /></PrintPreview>}
     {subjectKey === 'lashon' && grade === 2 && <p className="ln-box mt-6 text-center text-lg">🌱 <Link to="/booklets/lashon-grade-2" className="font-bold underline">חוברת לשון לכיתה ב׳ לפי נושאים</Link>: הסבר ושני דפי תרגול לכל נושא, עם תשובות.</p>}
+    {subjectKey === 'geography' && grade === 5 && <p className="ln-box mt-6 text-center text-lg">🗺️ <Link to="/learn/geography/grade-5/mid-year" className="font-bold underline">מבחן מחצית בגאוגרפיה לכיתה ה׳</Link>: מפה לקריאה, שאלות סגורות ופתוחות, עם תשובות ומחוון.</p>}
     <h2 id="lessons" className="mt-10 mb-3 scroll-mt-24 text-2xl font-black">השיעורים לכיתה {L}</h2>
     <ul className="sj-grid">{list.map(t => <li key={t.slug}><Link to={`/learn/${s.key}/${t.slug}`} className="sj-card card-lift">
       <span className="sj-ico" aria-hidden="true">{t.emoji}</span><span><b>{t.title}</b><small>{t.intro.length > 90 ? `${t.intro.slice(0, t.intro.lastIndexOf(' ', 88))}…` : t.intro}</small></span>
@@ -315,11 +316,14 @@ function ExamPage({ subjectKey, grade }) {
   const topics = useTopics(subjectKey)
   const [seed, setSeed] = useState(0), [picks, setPicks] = useState({}), [done, setDone] = useState(false), [printing, setPrinting] = useState(false)
   const list = useMemo(() => topics ? topicsForGrade(topics, grade) : [], [topics, grade])
-  const qs = useMemo(() => examQuestions(list, 20, seed), [list, seed])
+  // Topics ticked for a partial test (mid-year, or one unit); nothing ticked = the whole year.
+  const [picked, setPicked] = useState([])
+  const chosen = useMemo(() => picked.length ? list.filter(t => picked.includes(t.slug)) : list, [list, picked])
+  const qs = useMemo(() => examQuestions(chosen, 20, seed), [chosen, seed])
   // ?mode=adapted: the adapted exam (read-aloud, large type, three answers, no clock) on the same questions.
   const [params, setParams] = useSearchParams()
   const adapted = params.get('mode') === 'adapted'
-  const aqs = useMemo(() => examQuestions(list, 10, seed).map(adaptQuestion), [list, seed])
+  const aqs = useMemo(() => examQuestions(chosen, 10, seed).map(adaptQuestion), [chosen, seed])
   const setAdapted = on => { setParams(on ? { mode: 'adapted' } : {}, { replace: true }); window.scrollTo(0, 0) }
   if (!topics) return <Page><Loading /></Page>
   if (!s.gradeList.includes(grade) || list.length < MIN_GRADE_TOPICS) return <NotFound />
@@ -327,6 +331,7 @@ function ExamPage({ subjectKey, grade }) {
   const score = qs.filter(q => picks[q.id] === q.answer).length
   const answered = qs.filter(q => picks[q.id] !== undefined).length
   const fresh = () => { setSeed(Math.floor(Math.random() * 1e9) + 1); setPicks({}); setDone(false); window.scrollTo(0, 0) }
+  const pick = slugs => { setPicked(slugs); setPicks({}); setDone(false) }
   const faq = [
     { q: `ממה בנוי המבחן ${inSubject(s)} לכיתה ${L}?`, a: `מ־20 שאלות אמריקאיות שנבחרות מתוך ${list.length} השיעורים של כיתה ${L}, משאלה אחת או שתיים מכל נושא. בכל לחיצה על "מבחן חדש" מתקבלות שאלות אחרות.` },
     { q: 'זה המבחן האמיתי של בית הספר?', a: 'לא. זה מבחן לדוגמה לתרגול, שנבנה מהשיעורים באתר. המבחנים בבית הספר נכתבים בידי המורים ויכולים לכלול נושאים אחרים.' },
@@ -343,12 +348,20 @@ function ExamPage({ subjectKey, grade }) {
     <SEO title={`מבחן ${name} — מבחן סוף שנה לדוגמה עם תשובות`} description={`מבחן לדוגמה ${inSubject(s)} לכיתה ${L}: 20 שאלות מכל נושאי השנה, עם ציון והסבר לכל תשובה. פותרים אונליין או מדפיסים עם דף תשובות — בחינם.`} path={`${path}/exam`} structuredData={faqSchema(faq)} />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, LEARN_CRUMB, crumb(s), { label: `כיתה ${L}`, href: path }, { label: 'מבחן לדוגמה' }]} />
     <h1 className="text-4xl sm:text-5xl text-center mb-2"><span aria-hidden="true">📝 </span>מבחן {name}</h1>
-    <p className="text-center font-hand text-lg text-[var(--muted-foreground)] mb-4">מבחן סוף שנה לדוגמה · 20 שאלות · {list.length} נושאים</p>
+    <p className="text-center font-hand text-lg text-[var(--muted-foreground)] mb-4">{picked.length ? 'מבחן על הנושאים שבחרתם' : 'מבחן סוף שנה לדוגמה'} · {qs.length} שאלות · {chosen.length === 1 ? 'נושא אחד' : `${chosen.length} נושאים`}</p>
     <div className="mb-6 flex flex-wrap justify-center gap-2">
       <button type="button" className="ln-btn alt" onClick={() => setPrinting(true)}>🖨️ להדפסה</button>
       <button type="button" className="ln-btn alt" onClick={fresh}>🎲 מבחן חדש</button>
       <button type="button" className="ln-btn" onClick={() => setAdapted(true)}>🎧 מבחן מותאם: הקראה והקלות</button>
     </div>
+    <details className="ln-box mb-6">
+      <summary className="cursor-pointer text-lg font-bold">🗓️ מבחן מחצית: רק על הנושאים שלמדתם</summary>
+      <p className="mt-2 mb-3">מסמנים את הנושאים, והמבחן מתחלף מיד. בלי סימון המבחן הוא על כל נושאי השנה.</p>
+      <div className="flex max-h-80 flex-wrap gap-2 overflow-y-auto p-1" role="group" aria-label="נושאי המבחן">{list.map(t => <button key={t.slug} type="button" className="ln-chip" aria-pressed={picked.includes(t.slug)}
+        onClick={() => pick(picked.includes(t.slug) ? picked.filter(x => x !== t.slug) : [...picked, t.slug])}>{t.emoji} {t.title}</button>)}</div>
+      {picked.length > 0 && <button type="button" className="mt-3 min-h-[44px] font-bold underline" onClick={() => pick([])}>ניקוי הסימונים</button>}
+    </details>
+    {subjectKey === 'geography' && grade === 5 && <p className="mb-6 text-center text-lg">רוצים גם קריאת מפה ושאלות פתוחות? <Link to="/learn/geography/grade-5/mid-year" className="font-bold underline">מבחן מחצית בגאוגרפיה לכיתה ה׳</Link>, עם מחוון.</p>}
     {subjectKey === 'lashon' && (grade === 3 || grade === 4) && <p className="mb-6 text-center text-lg">מחפשים מבחן לאמצע השנה? <Link to={`/learn/reading/language-test-grade-${grade}`} className="font-bold underline">מבחן אמצע שנה בשפה לכיתה {L}</Link>, עם מחוון.</p>}
     {printing && <PrintPreview title={`מבחן ${name}`} onClose={() => setPrinting(false)}><ExamSheet name={name} qs={qs} /></PrintPreview>}
     <ol className="space-y-4">{qs.map((q, i) => {

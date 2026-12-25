@@ -382,6 +382,7 @@ const SpotTheMistake = lazy(() => import('./learn/ai/AiTools').then(m => ({ defa
 const WhichSign = lazy(() => import('./learn/zodiac/ZodiacTools').then(m => ({ default: m.WhichSign })))
 const SubjectHub = lazy(() => import('./learn/subjects/SubjectPages').then(m => ({ default: m.SubjectHub })))
 const SubjectTopic = lazy(() => import('./learn/subjects/SubjectPages').then(m => ({ default: m.SubjectTopic })))
+const GeographyMidYear = lazy(() => import('./learn/subjects/GeographyMidYear'))
 const SubjectExam = lazy(() => import('./learn/subjects/SubjectPages').then(m => ({ default: m.SubjectExam })))
 const ConceptIndex = lazy(() => import('./learn/subjects/SubjectPages').then(m => ({ default: m.ConceptIndex })))
 const ConceptPage = lazy(() => import('./learn/subjects/SubjectPages').then(m => ({ default: m.ConceptPage })))
@@ -1501,6 +1502,7 @@ export default function App() {
               <Route path="/learn/geography" element={<SubjectHub key="geography" subjectKey="geography" />} />
               <Route path="/learn/geography/concepts" element={<ConceptIndex key="geography-c" subjectKey="geography" />} />
               <Route path="/learn/geography/concepts/:term" element={<ConceptPage key="geography-ct" subjectKey="geography" />} />
+              <Route path="/learn/geography/grade-5/mid-year" element={<GeographyMidYear />} />
               <Route path="/learn/geography/:slug/exam" element={<SubjectExam key="geography-e" subjectKey="geography" />} />
               <Route path="/learn/geography/:slug" element={<SubjectTopic key="geography" subjectKey="geography" />} />
               <Route path="/learn/english-grammar" element={<GrammarHub />} />

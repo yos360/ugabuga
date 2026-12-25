@@ -1,6 +1,7 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-25', emoji: '🗺️', title: 'מבחן מחצית בגאוגרפיה לכיתה ה׳', blurb: 'מפה של אי דמיוני לקריאה, שאלות סגורות ושאלות פתוחות. בוחרים רק את הנושאים שנלמדו ומדפיסים עם תשובות ומחוון.', to: '/learn/geography/grade-5/mid-year', kind: 'print' },
   { date: '2026-12-25', emoji: '🍇', title: 'הגדה לט״ו בשבט עם שם המשפחה', blurb: 'כותבים את שם המשפחה, והוא מודפס על דף הפתיחה: ארבע כוסות, פירות, שבעת המינים וחידות לשולחן.', to: '/holidays/tu-bishvat/seder', kind: 'print' },
   { date: '2026-12-25', emoji: '📅', title: 'פרשת השבוע נכנסה ללוח השנה 2027', blurb: 'בכל שבת בלוח להדפסה מופיע עכשיו שם הפרשה, לצד התאריך העברי והחגים. אפשר גם בלי.', to: '/printables/calendar-2027', kind: 'print' },
   { date: '2026-12-25', emoji: '🔎', title: 'בוגה מסתתר בתמונה חדשה בכל יום', blurb: 'בוגה והציפור הכחולה בתוך קהל של חיות, ועוד שמונה חפצים קטנים למצוא. משחקים על המסך או מדפיסים וצובעים.', to: '/online-games/find-buga', kind: 'play' },
