@@ -61,10 +61,10 @@ const MATH_PAGE_SLUGS = [...Object.keys(ADD_SUB_PRESETS), ...Object.keys(TABLE_P
 const PRESETS = {
   hub: {
     path: '/printables/math-worksheets', range: 10, mode: 'exercises',
-    title: 'דפי עבודה בחשבון לכיתות א׳–ג׳ — חיבור, חיסור ולוח הכפל להדפסה',
-    h1: '🔢 דפי עבודה בחשבון — כיתות א׳–ג׳',
-    sub: 'חיבור וחיסור עד 10, 20 ו-100, מספר חסר, במאונך, שבילים ולוח הכפל — דף חדש בכל לחיצה',
-    desc: 'דפי עבודה בחשבון לכיתה א׳ להדפסה בחינם: חיבור וחיסור עד 10 ועד 20, מספר חסר, תרגילים במאונך, תרגילים עם ציורים ושבילים — דף חדש בכל לחיצה, עם דף פתרונות.',
+    title: 'דפי עבודה בחשבון להדפסה לפי כיתה, מא׳ עד י״ב, בחינם',
+    h1: '🔢 דפי עבודה בחשבון להדפסה לפי כיתה',
+    sub: 'בוחרים כיתה ונושא, או מכינים כאן דף חדש לכיתות א׳–ג׳: חיבור, חיסור ולוח הכפל, עם פתרונות',
+    desc: 'דפי עבודה בחשבון ובמתמטיקה להדפסה בחינם, לפי כיתה מא׳ עד י״ב ולפי נושא. לכיתות א׳–ג׳: חיבור וחיסור, מספר חסר ולוח הכפל, דף חדש בכל לחיצה, עם דף פתרונות.',
     crumb: 'דפי עבודה בחשבון',
   },
   '10': {
@@ -216,6 +216,11 @@ export default function MathWorksheets({ preset: fixedPreset }) {
         <span className="font-bold">דפים מוכנים:</span>
         {[['10', 'חיבור וחיסור עד 10', '/printables/math-worksheets/up-to-10'], ['20', 'חיבור וחיסור עד 20', '/printables/math-worksheets/up-to-20'], ['paths', '🛤️ שבילים', '/printables/math-paths'], ['order', '🧩 פותרים ומסדרים', '/printables/math-order-puzzles'], ['money', '🛒 כסף ועודף', '/printables/money-worksheets']].filter(([id]) => id !== preset).map(([id, label, href]) =>
           <Link key={id} to={href} className="rounded-full border-2 border-[var(--border)] bg-white px-4 py-1.5 font-bold">{label}</Link>)}
+      </nav>}
+
+      {preset === 'hub' && <nav className="mb-6 flex flex-wrap items-center justify-center gap-2" aria-label="דפי עבודה לפי כיתה">
+        <span className="font-bold">לפי כיתה:</span>
+        {['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳', 'י״א', 'י״ב'].map((g, i) => <Link key={g} to={`/math/grade-${i + 1}`} aria-label={`דפי עבודה במתמטיקה לכיתה ${g}`} className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-2xl border-2 border-slate-800 bg-white px-3 text-lg font-black">{g}</Link>)}
       </nav>}
 
       {preset === 'hub' && <section className="mb-8 rounded-3xl border-2 border-[var(--border)] bg-sky-50 p-4 text-center sketch-shadow-sm" aria-labelledby="times-tables-title">
