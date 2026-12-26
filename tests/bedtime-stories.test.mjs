@@ -111,3 +111,18 @@ test('the light story-count module matches the library', async () => {
   const { BEDTIME_STORY_COUNT } = await import('../src/data/bedtimeStoryCount.js')
   assert.equal(BEDTIME_STORY_COUNT, BEDTIME_STORIES.length)
 })
+
+test('every story has two questions with answers and one to talk about, and they fill in for any cast', async () => {
+  const { STORY_QUESTIONS } = await import('../src/data/bedtimeStoryQuestions.js')
+  assert.deepEqual(Object.keys(STORY_QUESTIONS).sort(), BEDTIME_STORIES.map(s => s.slug).sort())
+  for (const s of BEDTIME_STORIES) {
+    const { ask, talk } = STORY_QUESTIONS[s.slug]
+    assert.equal(ask.length, 2, s.slug)
+    for (const g of ['m', 'f']) for (const text of [...ask.flat(), talk]) {
+      const out = fillText(text, s, castFor(s, g, 'נועה'))
+      assert.ok(out.trim().length > 4 && !/[{}|]/.test(out), `${s.slug}: ${out}`)
+    }
+    for (const [, k] of [...ask.flat(), talk].join(' ').matchAll(/\{(\w+):/g)) assert.ok(s.chars[k]?.gendered, `${s.slug}: ${k}`)
+    for (const q of [ask[0][0], ask[1][0], talk]) assert.ok(q.endsWith('?'), `${s.slug}: ${q}`)
+  }
+})

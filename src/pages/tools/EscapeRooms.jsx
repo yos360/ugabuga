@@ -15,6 +15,8 @@ import { ESCAPE_ROOM_GUIDES } from '../../data/escapeRoomGuides'
 import { nearby } from '../../utils/nearby'
 
 const escapeRoomsFaq = [
+  { q: 'חדרי הבריחה כאן בחינם? צריך להירשם?', a: 'כן, כל החדרים בחינם ובלי הרשמה. לוחצים על כפתור ההדפסה ליד החדר, ובתצוגה שנפתחת בוחרים אם להדפיס או להוריד קובץ PDF.' },
+  { q: 'כמה דפים מדפיסים לחדר אחד?', a: 'ברמה הקלה הקיט כולל דף למנחה ועוד 6 כרטיסי שלבים בגודל A4. ברמה הבינונית יש 8 כרטיסים וברמה הקשה 10. את רוב הכרטיסים אפשר להדפיס בשחור־לבן; רק כשחידה מדברת על צבעים עדיף להדפיס בצבע.' },
   { q: 'איזה חדר בריחה מתאים ליום הולדת של ילד בן 8?', a: 'יש כמה חדרים שנבנו לגילאי 6–9 ו-7–9 — קהל היעד מופיע בכרטיס של כל חדר. לילדים צעירים יותר מתאים במיוחד תעלומת העוגה הנעלמת, חדר קליל של 10–15 דקות.' },
   { q: 'צריך ציוד מיוחד חוץ מהדפסה?', a: 'לרוב לא — רק מדפסת, מספריים, ולפעמים מעטפות או תיבה קטנה להסתרת רמזים, לפי ההוראות שמצורפות לכל חדר.' },
 ]
@@ -30,6 +32,31 @@ const escapeRoomsHowTo = [
   'מפעילים טיימר. כשקבוצה נתקעת נותנים רמז אחד בכל פעם — הרמזים מדורגים, והראשון אף פעם לא מגלה את התשובה.',
   'הקוד האחרון פותח קופסה או מעטפה עם הפרס: שקיות הפתעה, העוגה, תעודה או כל מה שמתאים לאירוע.',
 ]
+const AGE_FILTERS = [['', 'כל הגילים'], ['4-6', 'גיל 4–6'], ['7-9', 'גיל 7–9'], ['10-12', 'גיל 10–12'], ['13+', 'נוער'], ['adults', 'מבוגרים']]
+// Things to bring from home: the materials list without what the kit itself prints.
+const bringList = item => { const all = (item.materials || []).filter(m => !/מודפס|דפי |טיוטה|עטים|עפרונות/.test(m)); return all.slice(0, 3).join(', ') + (all.length > 3 ? ' ועוד' : '') }
+
+// Every room in one table: who it is for, how long it takes, how many pages it prints and what to bring.
+function RoomTable({ onPrint }) {
+  const [age, setAge] = useState('')
+  const rows = useMemo(() => ESCAPE_ROOMS.map(item => ({ item, pages: buildEscapeAdventure(item, 'easy', 0).steps.length + 1 })), [])
+  const list = rows.filter(({ item }) => !age || (item.tags?.ages || []).includes(age))
+  return <section id="all-rooms" className="mt-12 scroll-mt-6" aria-labelledby="all-rooms-title">
+    <h2 id="all-rooms-title" className="text-2xl font-bold mb-3">כל {ESCAPE_ROOMS.length} חדרי הבריחה: גיל, זמן ומה מדפיסים</h2>
+    <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="סינון לפי גיל">{AGE_FILTERS.map(([id, label]) => <button key={id} type="button" aria-pressed={age === id} onClick={() => setAge(id)} className={`min-h-[44px] rounded-full border-2 border-[var(--border)] px-4 font-bold ${age === id ? 'bg-[var(--yellow)]' : 'bg-white'}`}>{label}</button>)}</div>
+    <p className="mb-3 text-sm text-[var(--muted-foreground)]" aria-live="polite">{list.length} חדרים. מספר העמודים הוא ברמה הקלה, כולל דף המנחה עם התשובות.</p>
+    <div className="overflow-x-auto rounded-2xl border-2 border-[var(--border)] bg-white">
+      <table className="w-full min-w-[720px] border-collapse text-right text-[15px]">
+        <thead><tr className="border-b-2 border-[var(--border)]">{['חדר', 'הדפסה', 'למי', 'זמן משחק', 'עמודים', 'מביאים מהבית'].map(h => <th key={h} scope="col" className="p-3">{h}</th>)}</tr></thead>
+        <tbody>{list.map(({ item, pages }) => <tr key={item.id} className="border-b border-[var(--border)]/30 align-top">
+          <th scope="row" className="p-3 font-bold"><Link to={'/tools/escape-rooms/' + item.id} className="underline">{item.emoji} {item.title}</Link></th>
+          <td className="p-3"><button type="button" onClick={() => onPrint(item)} aria-label={`הדפסה או PDF: ${item.title}`} className="min-h-[44px] whitespace-nowrap rounded-xl bg-slate-900 px-3 font-bold text-white">🖨️ PDF</button></td>
+          <td className="p-3">{item.audience}</td><td className="p-3 whitespace-nowrap">{item.duration}</td><td className="p-3">{pages}</td><td className="p-3">{bringList(item) || 'רק מה שמדפיסים'}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+}
 const SETTING_LABELS = { birthday: 'יום הולדת', classroom: 'כיתה', family: 'משפחה', team: 'גיבוש', holiday: 'חגים' }
 const escapeRoomsRelated = [ { label: 'חדר בריחה לט״ו בשבט לכיתה ולגן', href: '/holidays/tu-bishvat/escape-room' }, { label: 'חדר בריחה לחנוכה לכיתה ולגן', href: '/holidays/hanukkah/escape-room' }, { label: 'כתב סתרים וצפנים', href: '/tools/secret-codes' }, { label: 'יוצר ציד אוצרות', href: '/tools/scavenger-hunt-maker' },{ label: 'יום הולדת בבית', href: '/ideas/at-home' }, { label: 'מתחם יוצרים', href: '/create' } ]
 
@@ -111,6 +138,7 @@ export default function EscapeRooms() {
   const [completedSteps, setCompletedSteps] = useState([])
   const [showAllRooms, setShowAllRooms] = useState(false)
   const [printingKit, setPrintingKit] = useState(false)
+  const [tableRoom, setTableRoom] = useState(null) // the room whose kit was opened from the table of all rooms
   const roomPanelRef = useRef(null)
   const advanceTimerRef = useRef(null)
 
@@ -219,8 +247,8 @@ export default function EscapeRooms() {
         <SEO title={`${base.title} — חדר בריחה ל${base.audience}`} description={base.description} path={'/tools/escape-rooms/' + roomId} structuredData={faqSchema(roomFaq)} />
       ) : (
         <SEO
-          title="חדר בריחה להדפסה לילדים ולנוער"
-          description={`${ESCAPE_ROOMS.length} חדרי בריחה בחינם — לגן, לילדים, לנוער, למבוגרים, לכיתה ולחגים. לשחק באתר או להדפיס קיט מלא עם רמזים ופתרונות.`}
+          title={`חדר בריחה להדפסה לילדים בחינם — ${ESCAPE_ROOMS.length} ערכות עם פתרונות`}
+          description={`${ESCAPE_ROOMS.length} חדרי בריחה להדפסה בחינם ובלי הרשמה, מגיל 4 ועד מבוגרים. לכל חדר קיט A4 או PDF עם סיפור, כרטיסי שלבים, רמזים ופתרונות, ב־3 רמות קושי. ליום הולדת, לכיתה ולבית.`}
           path="/tools/escape-rooms"
           structuredData={faqSchema(escapeRoomsFaq)}
         />
@@ -254,10 +282,10 @@ export default function EscapeRooms() {
         </section>
       ) : (
       <>
-      <h1 className="text-4xl md:text-5xl font-hand font-bold text-center mb-2">🔐 חדרי בריחה BUGA</h1>
+      <h1 className="text-4xl md:text-5xl font-hand font-bold text-center mb-2">🔐 חדר בריחה להדפסה לילדים</h1>
       <p className="text-center text-[var(--ink)]/70 mb-8 max-w-3xl mx-auto">
-        משחק דיגיטלי בתוך האתר וגם קיט להפעלה בכיתה, בבית או במסיבת מבוגרים. כל חדר בנוי מרמזים מדויקים,
-        תשובות ברורות והתקדמות שלב־אחרי־שלב.
+        {ESCAPE_ROOMS.length} חדרי בריחה בחינם ובלי הרשמה, מגיל 4 ועד מבוגרים. מדפיסים או מורידים PDF: דף מנחה עם הסיפור, הרמזים והפתרונות,
+        וכרטיס A4 לכל שלב. אפשר גם לשחק ישר על המסך. <a href="#all-rooms" className="font-bold underline">לטבלה של כל החדרים לפי גיל וזמן</a>
       </p>
       <nav aria-label="חדרי בריחה לפי נושא" className="mb-8 flex flex-wrap justify-center gap-2">
         {Object.entries(ESCAPE_COLLECTIONS).map(([slug, c]) => <Link key={slug} to={'/tools/escape-rooms/topic/' + slug} className="wobbly-sm border-2 border-[var(--border)] bg-white px-3 py-2 font-bold">{c.emoji} {c.title}</Link>)}
@@ -430,6 +458,12 @@ export default function EscapeRooms() {
         </PrintPreview>
       )}
 
+      {tableRoom && (
+        <PrintPreview title={`קיט הפעלה: ${tableRoom.title}`} onClose={() => setTableRoom(null)}>
+          <EscapePrintKit room={buildEscapeAdventure(tableRoom, 'easy', 0)} base={tableRoom} levelLabel={ESCAPE_LEVELS[0].label} />
+        </PrintPreview>
+      )}
+
       {isRoomPage && (
         <section className="mt-12 space-y-8" aria-label={`מדריך הפעלה: ${base.title}`}>
           <h2 className="text-3xl font-hand font-bold">מדריך הפעלה: {base.emoji} {base.title}</h2>
@@ -492,13 +526,12 @@ export default function EscapeRooms() {
         </section>
       )}
 
+      {!isRoomPage && <RoomTable onPrint={setTableRoom} />}
       {!isRoomPage && (
         <div className="mt-12 max-w-3xl">
           <h2 className="text-2xl font-bold mb-3">איך מפעילים חדר בריחה מודפס</h2>
           <ol className="list-decimal pr-5 space-y-1 leading-relaxed mb-8">{escapeRoomsHowTo.map((t) => <li key={t}>{t}</li>)}</ol>
           <SeoBody paragraphs={escapeRoomsBody} faq={escapeRoomsFaq} related={escapeRoomsRelated} />
-          <h2 className="text-2xl font-bold mb-3 mt-8">כל {ESCAPE_ROOMS.length} חדרי הבריחה</h2>
-          <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-1">{ESCAPE_ROOMS.map((item) => <li key={item.id}><Link to={'/tools/escape-rooms/' + item.id} className="underline">{item.emoji} {item.title}</Link> <span className="text-sm text-[var(--muted-foreground)]">· {item.audience}</span></li>)}</ul>
         </div>
       )}
     </div>

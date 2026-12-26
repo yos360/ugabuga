@@ -30,3 +30,5 @@
 ul.bn-facts{list-style:none;padding:0;margin:0}
 .bn-letter-facts .bn-fact b{font-size:28px;color:inherit;line-height:1.1}
 .bn-letter-facts .bn-fact span{font-size:15px;font-weight:700}
+.bn-source{margin:0;font-size:14px;font-weight:700;color:var(--muted-foreground,#555)}
+.bn-badge.unsure{background:#ffe8d1}

@@ -16,9 +16,9 @@
 .st-moral{border:2px dashed var(--border,#1d2233);border-radius:18px;padding:14px 16px;background:#fff8e1;color:#1d2233}
 .st-print h2{font-size:22pt;text-align:center;margin:0 0 2px}
 .st-print .st-print-sub{text-align:center;font-size:12pt;color:#555;margin:0 0 10px}
-.st-print p{font-size:13.5pt;line-height:1.7;margin:0 0 7px}
+.st-print p{font-size:12.5pt;line-height:1.5;margin:0 0 5px}
 .st-print .st-print-moral{border:1px dashed #888;border-radius:10px;padding:6px 10px;margin-top:10px}
-@media print{#buga-print-output .st-print p{font-size:13.5pt;line-height:1.7;margin:0 0 7px}#buga-print-output .st-print h2{font-size:22pt}}
+@media print{#buga-print-output .st-print p{font-size:12.5pt;line-height:1.5;margin:0 0 5px}#buga-print-output .st-print h2{font-size:22pt}}
 /* read-aloud */
 .st-reader{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 0 20px;padding:14px;border:2px dashed #ffd23f;border-radius:18px;background:rgba(255,210,63,.08)}
 .st-reader-main,.st-reader-opts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
@@ -57,3 +57,11 @@ p.st-reader-note.no-print .ln-chip{color:#1d2233;margin-inline-start:6px}
 .st-fav.is-big{position:static;display:inline-flex;gap:4px;padding:0 14px;font-size:16px;font-weight:700;box-shadow:none;border:2px solid var(--border);background:var(--card)}
 .st-fav.is-big.is-on{background:#fff6cc;border-color:#f3cf4a}
 .st-tonight{padding:18px;border-radius:24px;background:linear-gradient(160deg,#eef0ff,#fdf6ff);border:2px solid #dcd8f7}
+
+/* questions after the story */
+.st-ask{padding:16px 20px;border:2px solid var(--border);border-radius:20px;background:var(--card)}
+.st-ask ol{margin:10px 0 0;padding-inline-start:22px;list-style:decimal;display:grid;gap:12px;font-size:18px}
+.st-ask summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-weight:700;color:#3b4fa3;text-decoration:underline}
+.st-print-ask{padding:0;margin:14px 0 0;list-style:none;font-size:14pt}
+.st-print-ask li{margin:0 0 22px;break-inside:avoid}
+.st-print-ask i{display:block;height:34px;border-bottom:2px solid #888}

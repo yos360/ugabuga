@@ -10,7 +10,7 @@ import { shareOnWhatsApp, shareLink } from '../../utils/share'
 import {
   BABY_NAMES, GENDERS, LETTERS, LETTER_NAMES, ORIGIN_FILTERS, POPULAR_NOTE, LETTER_PAGE_MIN,
   filterNames, sortNames, lettersWithNames, letterPagePath, letterFromSlug, namePath, nameBySlug, nameLength,
-  similarNames, nameTitle, nameDescription, nameFaq, favoritesShareText, firstLetter,
+  similarNames, nameTitle, nameDescription, nameFaq, favoritesShareText, firstLetter, isUnsure,
 } from '../../data/babyNames'
 import {
   gematria, nameChars, letterLabel, letterValue, sameGematria, hiddenNames, containingNames, counterpart, sameStart, sameEnding, nameEnding,
@@ -54,7 +54,9 @@ function NameCard({ n, fav, onFav, picked }) {
     <h3><Link to={namePath(n)}>{n.name}</Link></h3>
     <div className="bn-en" lang="en">{n.en}</div>
     <p className="bn-meaning">{n.meaning}</p>
+    {n.source && <p className="bn-source">📖 {n.source}</p>}
     <div className="bn-badges">
+      {isUnsure(n) && <span className="bn-badge unsure">פירוש לא ודאי</span>}
       <span className="bn-badge">{genderBadge(n.gender)}</span>
       <span className="bn-badge">{n.origin}</span>
       {n.tags.filter(t => t !== n.origin).map(t => <span key={t} className={`bn-badge ${t === 'פופולרי' ? 'pop' : ''}`}>{t}</span>)}
@@ -87,14 +89,15 @@ function NameBrowser({ gender = '', letter: fixedLetter = '', fav }) {
   const [letter, setLetter] = useState(() => fixedLetter || firstLetter(params.get('letter') || ''))
   const [origin, setOrigin] = useState('')
   const [tag, setTag] = useState('')
+  const [sureOnly, setSureOnly] = useState(false)
   const [picked, setPicked] = useState('')
   const pool = useMemo(() => filterNames(BABY_NAMES, { gender }), [gender])
   const usedLetters = useMemo(() => new Set(pool.map(n => n.letter)), [pool])
-  const list = useMemo(() => sortNames(filterNames(pool, { letter, origin, tag, q })), [pool, letter, origin, tag, q])
+  const list = useMemo(() => sortNames(filterNames(pool, { letter, origin, tag, q })).filter(n => !sureOnly || !isUnsure(n)), [pool, letter, origin, tag, q, sureOnly])
   const pickedName = picked ? list.find(n => n.slug === picked) : null
   const shown = pickedName ? [pickedName, ...list.filter(n => n !== pickedName)] : list
-  const anyFilter = q || (!fixedLetter && letter) || origin || tag
-  const reset = () => { setQ(''); if (!fixedLetter) setLetter(''); setOrigin(''); setTag(''); setPicked('') }
+  const anyFilter = q || (!fixedLetter && letter) || origin || tag || sureOnly
+  const reset = () => { setQ(''); if (!fixedLetter) setLetter(''); setOrigin(''); setTag(''); setSureOnly(false); setPicked('') }
   const random = () => {
     const from = list.length ? list : filterNames(pool, { letter: fixedLetter })
     const choices = from.length > 1 ? from.filter(n => n.slug !== picked) : from
@@ -115,6 +118,7 @@ function NameBrowser({ gender = '', letter: fixedLetter = '', fav }) {
       <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="סינון">
         {ORIGIN_FILTERS.map(o => <Chip key={o.id} on={origin === o.id} onClick={() => { setOrigin(origin === o.id ? '' : o.id); setPicked('') }}>{o.label}</Chip>)}
         {FILTER_TAGS.map(t => <Chip key={t} on={tag === t} onClick={() => { setTag(tag === t ? '' : t); setPicked('') }}>{t}</Chip>)}
+        <Chip on={sureOnly} onClick={() => { setSureOnly(!sureOnly); setPicked('') }}>בלי פירושים לא ודאיים</Chip>
       </div>
       <div className="flex flex-wrap justify-center gap-2">
         <button type="button" className="ln-btn" onClick={random}>🎲 שם אקראי</button>
@@ -152,6 +156,7 @@ const HUB_FAQ = [
   { q: 'איך בוחרים שם לתינוק?', a: 'מתחילים ברשימה ארוכה של שמות שאוהבים, אומרים כל שם בקול יחד עם שם המשפחה, בודקים ראשי תיבות וכתיב באנגלית, ומחפשים משמעות שמדברת אליכם. אפשר לשמור מועמדים ב"❤️ שמרו לרשימה" ולשלוח אותם לבן או לבת הזוג.' },
   { q: 'מהם השמות הנפוצים בישראל?', a: 'לפי נתוני הלשכה המרכזית לסטטיסטיקה על ילידי 2024, בין השמות הנפוצים ביותר בקרב תינוקות יהודים היו אביגיל, איילה, שרה ותמר לבנות, ודוד, לביא ואריאל לבנים. שמות אלה מסומנים כאן בתגית "פופולרי".' },
   { q: 'מה ההבדל בין שם עברי לשם תנ"כי?', a: 'שם תנ"כי הוא שם של דמות שמופיעה בתנ"ך, כמו רחל, דוד או נועה. שם עברי הוא שם שנשען על מילה עברית, כמו טל, שקד או ליאור — רבים מהם שמות מודרניים. בכל שם מקראי מופיע גם המקום בתנ"ך שבו הוא מוזכר.' },
+  { q: 'איך יודעים שהמשמעות של השם נכונה?', a: 'ליד שם מהתנ"ך כתוב באיזה ספר ופרק הוא מופיע, וכשהתורה עצמה מסבירה את השם הבאנו את ההסבר שלה, כמו "כי מן המים משיתהו" אצל משה. שמות שיש להם רק פירוש מקובל, או כמה פירושים, מסומנים בתגית "פירוש לא ודאי", ואפשר גם להסתיר אותם בסינון.' },
   { q: 'מה זה שם יוניסקס?', a: 'שם שניתן גם לבנים וגם לבנות, כמו עדי, טל, נוי, שחר או אריאל. בישראל יש הרבה שמות כאלה, בעיקר שמות עבריים שנשענים על מילים מהטבע ומהיום־יום.' },
   { q: 'איפה נשמרת רשימת השמות שאהבתי?', a: 'רק בדפדפן שלכם, במכשיר שבו שמרתם. הרשימה לא נשלחת לשום מקום — אלא אם תבחרו לשלוח אותה בוואטסאפ.' },
 ]
@@ -161,12 +166,12 @@ export function BabyNamesHub() {
   const fav = useFavorites()
   const count = g => filterNames(BABY_NAMES, { gender: g }).length
   return <div className="mx-auto max-w-6xl px-4 py-8 buga-fade-in" dir="rtl">
-    <SEO title="שמות לתינוקות — שמות לבנים ולבנות עם משמעות ומקור" description={`מאגר שמות לתינוקות: ${BABY_NAMES.length} שמות לבנות, לבנים ויוניסקס עם משמעות ומקור — עבריים, תנ"כיים ולועזיים. חיפוש לפי אות, שם אקראי ורשימה לשיתוף.`} path="/baby-names" structuredData={faqSchema(HUB_FAQ)} />
+    <SEO title={`שמות לתינוקות עם משמעות ומקור — ${BABY_NAMES.length} שמות לבנים ולבנות`} description={`שמות לתינוקות עם משמעות: ${BABY_NAMES.length} שמות לבנות, לבנים ויוניסקס, ולשמות מהתנ"ך גם הספר והפרק. חיפוש לפי אות או משמעות, סימון לפירוש לא ודאי ורשימה לשיתוף. בחינם.`} path="/baby-names" structuredData={faqSchema(HUB_FAQ)} />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: HUB.label }]} />
     <header className="text-center">
       <span className="inline-flex rounded-full bg-pink-100 px-4 py-2 font-bold text-[#1d2233]">{BABY_NAMES.length} שמות עם משמעות</span>
-      <h1 className="mt-3 text-4xl sm:text-5xl"><span aria-hidden="true">👶 </span>שמות לתינוקות</h1>
-      <p className="mx-auto mt-2 max-w-2xl text-lg text-[var(--muted-foreground)]">שמות לבנות, שמות לבנים ושמות יוניסקס — עם המשמעות, המקור והכתיב באנגלית. מחפשים לפי אות, מסננים, שומרים את האהובים ושולחים את הרשימה בוואטסאפ.</p>
+      <h1 className="mt-3 text-4xl sm:text-5xl"><span aria-hidden="true">👶 </span>שמות לתינוקות עם משמעות</h1>
+      <p className="mx-auto mt-2 max-w-2xl text-lg text-[var(--muted-foreground)]">{BABY_NAMES.length} שמות לבנות, לבנים ויוניסקס. ליד כל שם מופיעים המשמעות והכתיב באנגלית, ולשמות מהתנ"ך גם הספר והפרק. כשהפירוש לא ודאי, כתוב שהוא לא ודאי.</p>
     </header>
     <nav className="mx-auto mt-6 grid max-w-3xl gap-3 sm:grid-cols-3" aria-label="שמות לפי מין">
       {['f', 'm', 'u'].map(g => <Link key={g} to={GENDERS[g].path} className="ln-box card-lift text-center no-underline">
@@ -179,7 +184,7 @@ export function BabyNamesHub() {
     <LetterLinks gender="f" />
     <LetterLinks gender="m" />
     <section className="mt-10"><h2 className="mb-3 text-2xl font-black">שמות לפי משמעות</h2><div className="flex flex-wrap gap-2">{[['strength','💪','כוח וגבורה'],['light','☀️','אור ושמש'],['joy','😊','שמחה'],['nature','🌿','טבע ופרחים'],['love','💗','אהבה וחסד'],['faith','🙏','אמונה'],['gift','🎁','מתנה וברכה'],['unique','✨','מיוחדים ונדירים']].map(([slug, e, t]) => <Link key={slug} to={`/baby-names/meaning/${slug}`} className="rounded-xl border-2 border-slate-200 bg-white px-3 py-2 font-bold">{e} {t}</Link>)}</div></section>
-    <div className="mt-10"><SeoBody paragraphs={[...CHOOSING, `על הנתונים: המשמעויות נבדקו מול מקורות מקובלים — לשמות מקראיים מופיע המקום בתנ"ך, וכשמשמעות שנויה במחלוקת כתבנו זאת. התגית "פופולרי" מבוססת על נתוני הלמ"ס על ילידי 2024.`]} faq={HUB_FAQ} related={RELATED} /></div>
+    <div className="mt-10"><SeoBody paragraphs={[...CHOOSING, `על הנתונים: המשמעויות נבדקו מול מקורות מקובלים — לשמות מקראיים מופיע המקום בתנ"ך, ו־${BABY_NAMES.filter(isUnsure).length} שמות שהפירוש שלהם אינו ודאי מסומנים בתגית "פירוש לא ודאי". התגית "פופולרי" מבוססת על נתוני הלמ"ס על ילידי 2024.`]} faq={HUB_FAQ} related={RELATED} /></div>
   </div>
 }
 

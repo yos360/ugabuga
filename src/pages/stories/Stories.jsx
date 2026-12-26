@@ -7,8 +7,9 @@ import PrintPreview from '../../components/ui/PrintPreview'
 import NotFound from '../NotFound'
 import {
   BEDTIME_STORIES, STORY_AGES, STORY_THEMES, MAX_NAME, cleanName, renderStory, storyWords, readingMinutes,
-  ageLabel, themeOf, relatedStories,
+  ageLabel, themeOf, relatedStories, fillText,
 } from '../../data/bedtimeStories'
+import { storyQuestions } from '../../data/bedtimeStoryQuestions'
 import '../../learn/learn.css'
 import './stories.css'
 import StoryReader from './StoryReader'
@@ -67,6 +68,7 @@ const HUB_FAQ = [
   { q: 'אפשר שהילד יהיה הגיבור של הסיפור?', a: 'כן. כותבים את שם הילד או הילדה ובוחרים בן או בת — והסיפור משתנה בהתאם, כולל כל הפעלים וכינויי הגוף. בחלק מהסיפורים אפשר לתת שם גם לחבר, לאח או לחיית המחמד. השם נשמר רק בדפדפן שלכם.' },
   { q: 'כמה זמן לוקח לקרוא סיפור?', a: 'כל סיפור הוא בין 350 ל־600 מילים, כלומר כ־4 דקות של הקראה רגועה. ליד כל סיפור מופיע זמן הקריאה המשוער.' },
   { q: 'אפשר להדפיס את הסיפורים?', a: 'כן. בכל סיפור יש כפתור הדפסה שמכין דף נקי ומסודר, בלי פרסומות ובלי תפריטים — כולל השם שבחרתם. אפשר גם לשמור כ־PDF.' },
+  { q: 'יש שאלות הבנה לסיפורים?', a: 'כן. בסוף כל סיפור יש שתי שאלות על מה שקרה בו, עם תשובות שנפתחות בלחיצה, ושאלה אחת לשיחה. בהדפסה אפשר להוסיף דף שאלות עם שורות לכתיבה.' },
   { q: 'לאיזה גיל מתאימים הסיפורים?', a: 'יש סיפורים לגילאי 3–5 (קצרים ופשוטים, עם חזרות), לגילאי 5–7 ולגילאי 7–9 (עלילה קצת יותר עשירה). אפשר לסנן לפי גיל ולפי נושא.' },
 ]
 
@@ -84,12 +86,12 @@ export function StoriesHub() {
   const ordered = day === null ? BEDTIME_STORIES : dailyOrder(BEDTIME_STORIES, day)
   const list = ordered.filter(s => (!age || s.age === age) && (!theme || s.theme === theme) && (!onlyFav || favs.includes(s.slug)))
   return <div className="mx-auto max-w-6xl px-4 py-8 buga-fade-in" dir="rtl">
-    <SEO title={`סיפורים לילדים לפני השינה — ${BEDTIME_STORIES.length} סיפורים קצרים, גם עם שם הילד`} description={`סיפורים לילדים לפני השינה: ${BEDTIME_STORIES.length} סיפורים מקוריים וקצרים בעברית לגילאי 3–9, לפי גיל ונושא. סיפור אישי עם שם הילד, זמן קריאה, מסר קטן והדפסה נקייה. חינם.`} path="/stories" structuredData={faqSchema(HUB_FAQ)} />
+    <SEO title={`סיפורים לילדים לקריאה אונליין ולפני השינה — ${BEDTIME_STORIES.length} סיפורים בחינם`} description={`${BEDTIME_STORIES.length} סיפורים לילדים לקריאה אונליין בחינם ובלי הרשמה: סיפורים קצרים בעברית לגיל 3–9, לפני השינה או לקריאה עצמית. עם שאלות הבנה, הדפסה, וגם עם שם הילד.`} path="/stories" structuredData={faqSchema(HUB_FAQ)} />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: HUB.label }]} />
     <header className="text-center">
-      <span className="inline-flex rounded-full bg-indigo-100 px-4 py-2 font-bold text-[#1d2233]">{BEDTIME_STORIES.length} סיפורים מקוריים · חינם</span>
-      <h1 className="mt-3 text-4xl sm:text-5xl"><span aria-hidden="true">🌙 </span>סיפורים לילדים לפני השינה</h1>
-      <p className="mx-auto mt-2 max-w-2xl text-lg text-[var(--muted-foreground)]">סיפורים לילדים לפני השינה: קצרים, חמים ורגועים — על חברות, חיות, משפחה, פחדים קטנים ודמיון גדול. כל סיפור נגמר בשקט, בדיוק כשהעיניים נעצמות.</p>
+      <span className="inline-flex rounded-full bg-indigo-100 px-4 py-2 font-bold text-[#1d2233]">{BEDTIME_STORIES.length} סיפורים מקוריים · חינם · בלי הרשמה</span>
+      <h1 className="mt-3 text-4xl sm:text-5xl"><span aria-hidden="true">🌙 </span>סיפורים לילדים לקריאה ולפני השינה</h1>
+      <p className="mx-auto mt-2 max-w-2xl text-lg text-[var(--muted-foreground)]">סיפורים קצרים ורגועים לגיל 3–9, על חברות, חיות, משפחה ופחדים קטנים. קוראים כאן באתר או מדפיסים, כ־4 דקות לסיפור, ובסוף כל סיפור יש שלוש שאלות לדבר עליהן.</p>
     </header>
 
     <section className="ln-box st-panel mx-auto mt-6 max-w-3xl space-y-3 text-center" aria-labelledby="hub-name">
@@ -120,6 +122,7 @@ export function StoriesHub() {
         <Chip on={!theme} onClick={() => setTheme('')}>כל הנושאים</Chip>
         {STORY_THEMES.map(t => <Chip key={t.id} on={theme === t.id} onClick={() => setTheme(t.id)}><span aria-hidden="true">{t.emoji}</span> {t.label}</Chip>)}
       </div>
+      <p className="m-0 text-center">לומדים לקרוא? <Link to="/learn/reading" className="font-bold underline">קטעי קריאה עם שאלות לפי כיתה</Link> · <Link to="/letters/first-reading-stories" className="font-bold underline">סיפורים מנוקדים לפי תנועות</Link></p>
     </section>
 
     <h2 className="mt-8 mb-4 text-center text-2xl font-black">{list.length === BEDTIME_STORIES.length ? 'כל הסיפורים' : `${list.length} סיפורים`}</h2>
@@ -133,7 +136,7 @@ export function StoriesHub() {
 
     <div className="mt-10"><SeoBody paragraphs={[
       `סיפור לפני השינה הוא אחד הרגעים הכי שקטים וקרובים ביום: האור כבר נמוך, השמיכה חמימה, וההורה והילד יחד, בלי מסכים. בספרייה הזאת יש ${BEDTIME_STORIES.length} סיפורים לילדים שנכתבו במיוחד לרגע הזה — קצרים מספיק כדי להיגמר לפני שהעיניים נעצמות, ורגועים מספיק כדי לא להעיר אותן מחדש.`,
-      'כל סיפור מתאים לטווח גילים מסוים: לגילאי 3–5 יש סיפורים פשוטים עם חזרות וקצב איטי, לגילאי 5–7 עלילה קצת יותר מפותחת, ולגילאי 7–9 סיפורים עם רגש ומחשבה, שאפשר לדבר עליהם אחרי הקריאה. בסוף כל סיפור יש "מסר" קצר — רעיון אחד לשיחה, בלי הטפה.',
+      'כל סיפור מתאים לטווח גילים מסוים: לגילאי 3–5 יש סיפורים פשוטים עם חזרות וקצב איטי, לגילאי 5–7 עלילה קצת יותר מפותחת, ולגילאי 7–9 סיפורים עם רגש ומחשבה, שאפשר לדבר עליהם אחרי הקריאה. בסוף כל סיפור יש "מסר" קצר, שתי שאלות על מה שקרה בסיפור ושאלה אחת לשיחה.',
       'הנושאים מגוונים: חברות ושיתוף, חיות וטבע, משפחה, פחד מהחושך ומרעמים, דמיון, וגם חגים ועונות — סוכות, חנוכה והגשם הראשון. וכל סיפור יכול להפוך לסיפור אישי: כותבים את שם הילד, בוחרים בן או בת, והסיפור מתאים את עצמו.',
     ]} faq={HUB_FAQ} related={[{ label: 'סיפור לפני השינה עם השם של הילד', href: '/family/bedtime-story' }, { label: 'בבית עם הילדים', href: '/family' }, { label: 'הבנת הנקרא', href: '/learn/reading' }, { label: 'דפי צביעה', href: '/printables/coloring' }]} /></div>
   </div>
@@ -169,6 +172,7 @@ function Story({ story, params }) {
   const [custom, setCustom] = useState(() => initialCast(story, params))
   const [big, setBig] = useState(false)
   const [printing, setPrinting] = useState(false)
+  const [withQuestions, setWithQuestions] = useState(false)
   const [copied, setCopied] = useState('')
   const [reading, setReading] = useState(null) // { p, s } being read aloud; s=-1 → the whole paragraph
   const [recCount, setRecCount] = useState(0) // files in the "Noa" recording (0 = not recorded / not known yet)
@@ -202,6 +206,8 @@ function Story({ story, params }) {
   const minutes = readingMinutes(words)
   const defaults = renderStory(story)
   const heroName = cleanName(custom.hero?.name)
+  const fill = text => fillText(text, story, custom)
+  const questions = storyQuestions(story.slug)
   const personalized = Object.values(custom).some(c => c?.name || c?.g)
   const shareUrl = () => {
     const q = new URLSearchParams()
@@ -303,7 +309,14 @@ function Story({ story, params }) {
 
     <aside className="st-moral mt-5"><h2 className="text-xl font-black">💡 המסר</h2><p className="m-0 text-lg">{r.moral}</p></aside>
 
+    {questions && <section className="st-ask no-print mt-5" aria-labelledby="st-ask-title">
+      <h2 id="st-ask-title" className="text-xl font-black">💬 שאלות על הסיפור</h2>
+      <ol>{questions.ask.map(([q, a]) => <li key={q}><b>{fill(q)}</b><details><summary>תשובה</summary><p className="m-0">{fill(a)}</p></details></li>)}
+        <li><b>{fill(questions.talk)}</b><p className="m-0 text-sm">לשאלה הזאת אין תשובה אחת נכונה. פשוט מדברים.</p></li></ol>
+    </section>}
+
     {printing && <PrintPreview title={heroName ? `${r.title} — ${printTitle}` : r.title} onClose={() => setPrinting(false)}>
+      {questions && <div className="no-print mb-3 text-center"><button type="button" className="ln-chip" aria-pressed={withQuestions} onClick={() => setWithQuestions(!withQuestions)}>💬 עם דף שאלות</button></div>}
       <article className="buga-flow st-print" dir="rtl">
         <p className="st-print-sub">{printTitle} · {ageLabel(story.age)}</p>
         <h2>{r.title}</h2>
@@ -311,6 +324,11 @@ function Story({ story, params }) {
         <p style={{ textAlign: 'center' }}>~ לילה טוב ~</p>
         <p className="st-print-moral"><b>המסר:</b> {r.moral}</p>
       </article>
+      {questions && withQuestions && <article className="buga-flow st-print" dir="rtl">
+        <p className="st-print-sub">שם: ________________ · תאריך: ____________</p>
+        <h2>שאלות על הסיפור: {r.title}</h2>
+        <ol className="st-print-ask">{[...questions.ask.map(([q]) => q), questions.talk].map((q, i) => <li key={q}><b>{i + 1}. {fill(q)}</b><i /><i /><i /></li>)}</ol>
+      </article>}
     </PrintPreview>}
 
     <section className="no-print mt-10">

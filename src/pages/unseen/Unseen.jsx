@@ -70,7 +70,7 @@ function LevelCards({ lang }) {
 // ── /unseen ──
 export function UnseenHub() {
   return <Page>
-    <SEO title="אנסין — תרגול Unseen באנגלית ובעברית לכיתות ה׳–י״ב ולבגרות" description={`${UNSEEN_INDEX.length} אנסינים מקוריים לתרגול: אנגלית לכיתות ה׳–ט׳ ולרמות 3, 4 ו־5 יחידות, ועברית לכיתות ז׳–ט׳ ולבגרות בלשון. שאלות אמריקאיות ופתוחות, הסבר לכל תשובה, טיימר והדפסה. בחינם.`} path="/unseen" structuredData={faqSchema(HUB_FAQ)} />
+    <SEO title="אנסין — תרגול Unseen באנגלית ובעברית לכיתות ג׳–י״ב ולבגרות" description={`${UNSEEN_INDEX.length} אנסינים עם שאלות ותשובות, להדפסה ולתרגול אונליין: אנגלית לכיתות ג׳–ט׳ ול־3, 4 ו־5 יחידות, ועברית לכיתות ז׳–ט׳ ולבגרות בלשון. הסבר לכל תשובה וטיימר. בחינם.`} path="/unseen" structuredData={faqSchema(HUB_FAQ)} />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'לומדים', href: '/learn' }, { label: HUB.label }]} />
     <h1 className="mb-2 text-center text-4xl sm:text-5xl"><span aria-hidden="true">📝 </span>אנסין — תרגול באנגלית ובעברית</h1>
     <p className="mb-6 text-center font-hand text-lg text-[var(--muted-foreground)]">קטעי Unseen מקוריים לכיתות ג׳–י״ב ולבגרות, עם הסבר לכל תשובה</p>
@@ -78,6 +78,10 @@ export function UnseenHub() {
     <div className="us-hero">
       <Link to="/unseen/english" className="us-hero-card is-en"><span aria-hidden="true">🇬🇧</span><b>אנסין באנגלית</b><small>ג׳–ט׳ · 3, 4 ו־5 יחידות</small></Link>
       <Link to="/unseen/hebrew" className="us-hero-card is-he"><span aria-hidden="true">📖</span><b>אנסין בעברית</b><small>ז׳ · ח׳ · ט׳ · בגרות בלשון</small></Link>
+    </div>
+    <div className="ln-box mb-6" aria-label="הבנת הנקרא בעברית ליסודי">
+      <p className="m-0 mb-2 font-bold">מחפשים הבנת הנקרא בעברית ליסודי? קטעים עם שאלות ותשובות, גם להדפסה:</p>
+      <div className="flex flex-wrap gap-2">{[['1', 'א׳'], ['2', 'ב׳'], ['3', 'ג׳'], ['4', 'ד׳'], ['5', 'ה׳'], ['6', 'ו׳']].map(([n, l]) => <Link key={n} to={`/learn/reading/grade-${n}`} className="ln-chip">כיתה {l}</Link>)}</div>
     </div>
     <RandomTest />
     <SkillSummary />

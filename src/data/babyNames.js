@@ -389,6 +389,10 @@ export function nameDescription(n) {
   return d
 }
 
+// The texts say so in words when a meaning is only the accepted reading; this finds those names for the badge and the filter.
+const UNSURE = /משמעות מקובלת|הפירוש המקובל|שנויה במחלוקת|אינו ודאי|כמה מקורות/
+export const isUnsure = n => UNSURE.test(n.meaning)
+
 export function nameFaq(n) {
   const faq = [
     { q: `מה המשמעות של השם ${n.name}?`, a: `${n.meaning} מקור השם: ${n.origin}.` },

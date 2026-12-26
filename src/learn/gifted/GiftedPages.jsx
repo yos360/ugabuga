@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
@@ -38,10 +38,19 @@ const optionText = (type, opt) => type === 'matrices' ? describeCell(opt) : Stri
 const prompt = type => type === 'verbal' ? 'איזו מילה מתאימה במקום סימן השאלה?' : type === 'series' ? 'מה המספר הבא בסדרה?' : type === 'matrices' ? 'איזו צורה משלימה את המשבצת החסרה?' : null
 
 // ── online quiz: explanation after each answer, score at the end ──
-function Quiz({ pool, count, label, make }) {
+// `exam`: like a test. A minute per question on a clock, and answers and explanations only at the end.
+function Quiz({ pool, count, label, make, exam = false }) {
   const [run, setRun] = useState(null) // { qs:[{type,item}], i, picks:[] }
+  const [left, setLeft] = useState(0) // seconds, exam only
+  const running = exam && run && run.i < run.qs.length
+  useEffect(() => {
+    if (!running) return
+    const t = setInterval(() => setLeft(s => Math.max(0, s - 1)), 1000)
+    return () => clearInterval(t)
+  }, [running])
+  useEffect(() => { if (running && left === 0) setRun(r => ({ ...r, i: r.qs.length, late: true })) }, [running, left])
   // `make` builds a brand-new round each time (generated practice); otherwise draw from the fixed pool
-  const start = () => setRun({ qs: make ? make() : shuffle(pool).slice(0, count), i: 0, picks: [] })
+  const start = () => { const qs = make ? make() : shuffle(pool).slice(0, count); setLeft(qs.length * 60); setRun({ qs, i: 0, picks: [] }) }
   if (!run) return <div className="ln-box text-center space-y-3">
     <p className="text-lg">{label}</p>
     <button type="button" className="ln-btn go" onClick={start}>▶ מתחילים ({make ? count : Math.min(count, pool.length)} שאלות)</button>
@@ -49,18 +58,24 @@ function Quiz({ pool, count, label, make }) {
   const done = run.i >= run.qs.length
   if (done) {
     const score = run.qs.filter((q, i) => run.picks[i] === q.item.answer).length
+    const byType = {}
+    run.qs.forEach((q, i) => { const b = (byType[q.type] ||= [0, 0]); b[1]++; if (run.picks[i] === q.item.answer) b[0]++ })
     return <div className="ln-box text-center space-y-4">
+      {run.late && <p className="font-bold">⏱️ הזמן נגמר. שאלות שלא עניתם עליהן נספרות כלא נכונות.</p>}
       <h3 className="text-3xl font-black">{score} מתוך {run.qs.length} {score === run.qs.length ? '🌟' : score >= run.qs.length * 0.7 ? '👏' : '💪'}</h3>
       <p>{score === run.qs.length ? 'מושלם! אפשר לנסות סבב נוסף עם שאלות אחרות.' : 'כל טעות היא הזדמנות להבין את החוק. אפשר לחזור על השאלות שפספסתם:'}</p>
-      <ol className="gt-review">{run.qs.map((q, i) => { const ok = run.picks[i] === q.item.answer; return <li key={q.item.id}><span aria-hidden="true">{ok ? '✅' : '❌'}</span> {TYPE_BY_KEY[q.type].short} · שאלה {i + 1}{!ok && <> — התשובה הנכונה: <b>{LETTERS[q.item.answer]}</b></>}</li> })}</ol>
+      {Object.keys(byType).length > 1 && <p className="flex flex-wrap justify-center gap-2">{Object.entries(byType).map(([k, [r, n]]) => <span key={k} className="rounded-full border-2 border-[var(--border)] px-3 py-1 font-bold">{TYPE_BY_KEY[k].short} {r}/{n}</span>)}</p>}
+      <ol className="gt-review">{run.qs.map((q, i) => { const ok = run.picks[i] === q.item.answer; return <li key={q.item.id}><span aria-hidden="true">{ok ? '✅' : '❌'}</span> {TYPE_BY_KEY[q.type].short} · שאלה {i + 1}{!ok && <> — התשובה הנכונה: <b>{LETTERS[q.item.answer]}</b>{exam && <details><summary>השאלה וההסבר</summary><Stem type={q.type} item={q.item} /><p>התשובה: {optionText(q.type, q.item.options[q.item.answer])}. {explain(q.type, q.item)}</p></details>}</>}</li> })}</ol>
       <div className="flex flex-wrap justify-center gap-3"><button type="button" className="ln-btn go" onClick={start}>🔁 סבב חדש</button><button type="button" className="ln-btn alt" onClick={() => setRun(null)}>סיום</button></div>
     </div>
   }
   const { type, item } = run.qs[run.i]
   const picked = run.picks[run.i]
-  const answered = picked !== undefined
+  const chosen = picked !== undefined
+  const answered = chosen && !exam // the answer is shown
   const pick = j => { if (answered) return; const picks = [...run.picks]; picks[run.i] = j; setRun({ ...run, picks }) }
   return <div className="ln-box">
+    {exam && <p className="mb-2 text-center text-xl font-black" role="timer">⏱️ <bdi>{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</bdi></p>}
     <div className="flex justify-between text-sm font-bold"><span>שאלה {run.i + 1} מתוך {run.qs.length}</span><span>{TYPE_BY_KEY[type].short} · {LEVELS[item.level]}</span></div>
     <div className="ln-bar my-3"><i style={{ width: `${(run.i / run.qs.length) * 100}%` }} /></div>
     {prompt(type) && <p className="font-bold text-center mb-2">{prompt(type)}</p>}
@@ -73,7 +88,8 @@ function Quiz({ pool, count, label, make }) {
       <b>{picked === item.answer ? '✔ נכון!' : `✘ לא בדיוק — התשובה הנכונה היא ${LETTERS[item.answer]}.`}</b> {explain(type, item)}
     </div>}
     <div className="mt-4 flex flex-wrap justify-center gap-3">
-      {answered && <button type="button" className="ln-btn go" onClick={() => setRun({ ...run, i: run.i + 1 })}>{run.i + 1 < run.qs.length ? 'לשאלה הבאה ◀' : 'לתוצאה ◀'}</button>}
+      {exam && run.i > 0 && <button type="button" className="ln-btn alt" onClick={() => setRun({ ...run, i: run.i - 1 })}>▶ הקודמת</button>}
+      {(chosen || exam) && <button type="button" className="ln-btn go" onClick={() => setRun({ ...run, i: run.i + 1 })}>{run.i + 1 < run.qs.length ? (chosen ? 'לשאלה הבאה ◀' : 'לדלג ◀') : (exam ? 'סיום ובדיקה ◀' : 'לתוצאה ◀')}</button>}
       <button type="button" className="underline" onClick={() => setRun(null)}>יציאה</button>
     </div>
   </div>
@@ -312,6 +328,7 @@ function MixedPrint({ title, items, from, path }) {
 export function GiftedGrade({ slug }) {
   const g = GRADE_SETS.find(x => x.slug === slug)
   const [count, setCount] = useState(10)
+  const [exam, setExam] = useState(false)
   const [printFrom, setPrintFrom] = useState(null)
   const qr = useQrLanding()
   if (!g) return <NotFound />
@@ -326,7 +343,7 @@ export function GiftedGrade({ slug }) {
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'לומדים', href: '/learn' }, HUB_CRUMB, { label: g.label }]} />
     {shownSet !== null && <QrAnswers title={`💡 תשובות והסברים: שאלות ${shownSet + 1}–${last(shownSet)}`} note="האות היא התשובה הנכונה. אחריה מופיע ההסבר."><ol className="gt-print-key">{g.pool.slice(shownSet, shownSet + 10).map(({ type, item }, i) => <li key={item.id} value={shownSet + i + 1}><b>{LETTERS[item.answer]}</b> — {explain(type, item)}</li>)}</ol></QrAnswers>}
     <h1 className="text-4xl sm:text-5xl text-center mb-2"><span aria-hidden="true">{g.emoji} </span>{txt.h1}</h1>
-    <p className="text-center font-hand text-lg text-[var(--muted-foreground)] mb-4">{g.pool.length} שאלות תרגול · רמה: {g.levels.map(l => LEVELS[l]).join(' ו')}</p>
+    <p className="text-center font-hand text-lg text-[var(--muted-foreground)] mb-4">{g.pool.length} שאלות תרגול · חינם ובלי הרשמה · אונליין ולהדפסה · רמה: {g.levels.map(l => LEVELS[l]).join(' ו')}</p>
     <p className="text-lg leading-relaxed mb-4">{txt.intro}</p>
     <p className="gt-note">התרגול נכתב במיוחד לעוגה בוגה. הוא <b>אינו</b> המבחן הרשמי, אינו קשור למשרד החינוך, והשאלות אינן לקוחות ממבחנים אמיתיים.</p>
     <h2 className="mt-8 mb-3 text-3xl font-black">תרגול אונליין</h2>
@@ -334,7 +351,11 @@ export function GiftedGrade({ slug }) {
       <Chip on={count === 10} onClick={() => setCount(10)}>10 שאלות</Chip>
       <Chip on={count === 20} onClick={() => setCount(20)}>20 שאלות</Chip>
     </div>
-    <Quiz key={`${g.slug}-${count}`} pool={g.pool} count={count} label={`${count} שאלות אקראיות מתוך ${g.pool.length}: ${countOf('verbal')} אנלוגיות, ${countOf('series')} סדרות, ${countOf('matrices')} מטריצות ו־${countOf('logic')} שאלות היגיון. אחרי כל תשובה מופיע הסבר.`} />
+    <div className="my-3 flex flex-wrap justify-center gap-2" role="group" aria-label="איך מתרגלים">
+      <Chip on={!exam} onClick={() => setExam(false)}>💡 עם הסבר אחרי כל שאלה</Chip>
+      <Chip on={exam} onClick={() => setExam(true)}>⏱️ כמו במבחן, עם שעון</Chip>
+    </div>
+    <Quiz key={`${g.slug}-${count}-${exam}`} pool={g.pool} count={count} exam={exam} label={`${count} שאלות אקראיות מתוך ${g.pool.length}: ${countOf('verbal')} אנלוגיות, ${countOf('series')} סדרות, ${countOf('matrices')} מטריצות ו־${countOf('logic')} שאלות היגיון. ${exam ? `יש ${count} דקות, דקה לשאלה. אפשר לדלג ולחזור, והתשובות וההסברים מופיעים רק בסוף. את הזמן קבענו לתרגול, והוא לא הזמן במבחן הרשמי.` : 'אחרי כל תשובה מופיע הסבר.'}`} />
     <div className="ln-box mt-6 text-center">
       <h2 className="text-2xl font-black mb-2">🖨️ דפי תרגול להדפסה</h2>
       <p className="mb-3">בכל דף 10 שאלות מעורבבות מכל הסוגים, ואחריו דף תשובות עם הסבר לכל שאלה.</p>
