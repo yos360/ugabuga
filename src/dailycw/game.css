@@ -8,6 +8,7 @@
 .dcw-mine { text-align: center; margin: 0 0 10px; }
 .dcw-mine button { border: 0; background: none; color: #0b6f6a; font-weight: 800; text-decoration: underline; padding: 8px; }
 .dcw-pick, .dcw-board { background: #fffdf8; border: 2px solid #e3d3bf; border-radius: 18px; padding: 14px; }
+.dcw-board { scroll-margin-top: 118px; }
 .dcw-pick { text-align: center; }
 .dcw-pick h2 { margin: 6px 0; font-size: 1.5rem; }
 .dcw-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 16px 0; }

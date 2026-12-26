@@ -67,6 +67,7 @@ function Board({ id, day, bank, topics, t }) {
   useEffect(() => {
     if (solved || !all.every(([k, ch]) => vals[k] === ch)) return
     setSolved(true); setCheck(false)
+    setTimeout(() => box.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60)
     const s = read('streak', { last: 0, n: 0 })
     if (s.last !== day) save('streak', { last: day, n: s.last === day - 1 ? s.n + 1 : 1 })
     // Keep a week of saved boards, not more.
