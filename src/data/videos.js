@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'bc6VTCzM5cE', kind: 'tutorial', title: 'חוברת ט״ו בשבט להדפסה, מגן עד כיתה ו׳', paths: ['/holidays/tu-bishvat'], category: 'holidays', date: '2026-12-26',
+    desc: 'מדריך קצר לחוברת ט״ו בשבט: בוחרים כיתה, מסמנים דפים, כותבים שם על השער ומדפיסים הכול יחד. ויש גם שיר עם תנועות, שמתנגן בעמוד. חינם ובלי הרשמה.' },
   { id: 'FzPG-_Xqaak', kind: 'tutorial', title: 'דפי עבודה בזמנים באנגלית: Present Simple ועוד', paths: ['/learn/english-grammar/worksheets'], category: 'learning', date: '2026-12-25',
     desc: 'מדריך קצר לדפי העבודה בזמנים באנגלית: בוחרים זמן ורמה, משלימים פעלים, בודקים תשובות על המסך, מקבלים דף חדש בלחיצה ומדפיסים דף לתלמיד ודף תשובות. חינם ובלי הרשמה.' },
   { id: '3oXlCwoq7Yg', kind: 'tutorial', title: 'לוח הסעות לבית הספר ולחוגים: תורנות הורים', paths: ['/tools/hasaot'], category: 'tools', date: '2026-12-24',
@@ -220,6 +222,7 @@ export const VIDEOS = [
 
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
+  '/holidays/tu-bishvat': 'חוברת ט״ו בשבט',
   '/learn/english-grammar/worksheets': 'דפי עבודה בזמנים',
   '/tools/hasaot': 'לוח הסעות',
   '/printables/money-worksheets': 'חשבון בכסף',
