@@ -38,3 +38,14 @@
 .ei-summary{text-align:center}.ei-summary ol{list-style:none;padding:0;max-width:380px;margin:10px auto;display:grid;gap:8px}.ei-summary li{display:flex;justify-content:space-between;background:#fff7d6;border-radius:14px;padding:10px 14px;font-size:20px;font-weight:800}
 .ei-running{text-align:center;color:#5d6377;font-weight:700;margin:12px 0 0;font-size:15px}
 .ei-print{direction:rtl}.ei-print-sub{display:flex;justify-content:space-between;width:100%;font-size:12px;margin:0 0 8px}.ei-print table{width:100%;flex:1;border-collapse:collapse;table-layout:fixed}.ei-print th,.ei-print td{border:1.5px solid #333;font-size:12px;padding:4px;text-align:center}.ei-print th:first-child,.ei-print td:first-child,.ei-print th:last-child,.ei-print td:last-child{width:9%}
+
+.ei-could{flex-basis:100%;color:#1c6b43;font-weight:700;font-size:15px}
+.ei-ideas{margin-top:12px;background:#effcf3;border:2px solid #bfe8cf;border-radius:14px;padding:10px 12px;font-size:16px}.ei-ideas summary{cursor:pointer;font-weight:800}.ei-ideas ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.ei-answers{margin-top:28px}.ei-answers h2{font-size:26px;margin:0 0 4px}.ei-answers>p{margin:0 0 10px}
+.ei-abc{display:grid;grid-template-columns:repeat(11,1fr);gap:6px}.ei-abc button{min-width:0;height:46px;padding:0;border:2px solid #d7dbe6;border-radius:12px;background:#fff;color:#1d2233;font-size:22px;font-weight:800}.ei-abc button.is-on{background:#7548b3;border-color:#7548b3;color:#fff}
+@media(max-width:560px){.ei-abc{grid-template-columns:repeat(6,1fr)}}
+.ei-card{margin-top:12px;background:#fff;color:#1d2233;border:2px solid #1d2233;border-radius:20px;padding:14px 16px}.ei-card[hidden]{display:none}.ei-card h3{font-size:22px;margin:0 0 8px}.ei-card p{margin:10px 0 0;font-size:16px;line-height:1.6}
+.ei-card dl{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 20px}.ei-card dl div{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid #e3e5ee}.ei-card dt{flex:0 0 92px;font-weight:800}.ei-card dd{margin:0}
+.ei-print-answers th,.ei-print-answers td{font-size:12.5px;line-height:1.2;padding:3px 2px}.ei-print-answers tbody th{font-size:16px}.ei-print-answers td:last-child,.ei-print-answers th:last-child{width:auto}.ei-print-answers th:first-child{width:6%}
+/* A full sheet: the table keeps its own height, so its last row stays above the QR code. */
+.buga-a4.ei-print-answers table{flex:none;margin-bottom:12px}.ei-print-answers h2{margin:0}.ei-print-answers .ei-print-sub{margin:0 0 4px}
