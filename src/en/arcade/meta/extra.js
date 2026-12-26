@@ -19,7 +19,7 @@ export const EXTRA = {
     description: 'Spot the difference online: two pictures of animals, space, the sea and more, each with a few changes. 20 levels, 3 to 7 differences, hints and stars.',
     ages: '4+',
     how: ['Pick a level. Two pictures appear that look almost the same.', 'Find something that is different and tap it, in either picture.', 'Every difference you find gets a red circle in both pictures.', 'Stuck for a while? The hint button circles an area with a difference in orange.'],
-    tips: ['Scan the pictures row by row instead of jumping around.', 'Look for four kinds of change: something missing, something swapped, something bigger or smaller, and something extra.', 'Fewer misses and no hints earn three stars.'],
+    tips: ['Scan the pictures row by row instead of jumping around.', 'Look for four kinds of change: something missing, something swapped, something bigger or smaller, and something extra.', 'Fewer misses and no hints earn three stars.', 'Prefer to take your time? Pick a theme under the levels and play with no clock and no stars.'],
     skills: ['Visual attention and focus', 'Comparing details', 'Patience and careful looking'],
   },
   'word-guess': {

@@ -1,8 +1,9 @@
-import { lazy, useCallback, useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import { faqSchema } from '../../components/ui/SeoBody'
+import QuickAnswer from '../../components/ui/QuickAnswer'
 import { EnglishNotFound } from '../EnglishLayout'
 import { arcadeGame } from '../../arcade/registry'
 import ArcadeStage from '../../arcade/ArcadeStage'
@@ -22,6 +23,7 @@ const EN_COMPONENTS = {
   'find-differences': lazy(() => import('./games/SpotDiffEn')),
   'word-guess': lazy(() => import('./games/WordGuessEn')),
 }
+const MatchstickSheet = lazy(() => import('../../arcade/MatchstickSheet'))
 const withHe = slug => {
   const en = ARCADE_EN[slug], he = arcadeGame(slug)
   return en && he ? { ...he, ...en, slug, ...(EN_COMPONENTS[slug] ? { component: EN_COMPONENTS[slug] } : {}) } : null
@@ -78,6 +80,8 @@ export function EnglishArcadeGame({ params }) {
           <div className="arc-meta"><span>🎂 Ages {game.ages}</span><span>📱 Phone and computer</span><span>🆓 Free, no sign-up</span></div>
         </div>
       </section>
+      {game.quick && <QuickAnswer lang="en" {...game.quick} />}
+      {slug === 'matchsticks' && <Suspense fallback={<div style={{ minHeight: 80 }} />}><MatchstickSheet lang="en" /></Suspense>}
       <div className="arc-info">
         <section className="arc-box"><h2>How to play</h2><ol>{game.how.map(s => <li key={s}>{s}</li>)}</ol></section>
         <section className="arc-box">

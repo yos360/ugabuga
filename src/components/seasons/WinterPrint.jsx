@@ -1,5 +1,6 @@
 import { Page, At, S, TraceWordsPage, GreetingPage, CountPage, MatchPage, BigPage, FONT } from '../holidays/printKit'
 import { Umbrella } from '../sigd/SigdPrint'
+import { generateMaze } from '../../motor/generators/maze.js'
 
 // Winter & rain — line drawings in a 100×100 box (use with <At>).
 const L = { ...S, strokeWidth: 3 }
@@ -63,6 +64,58 @@ function WinterClothes() {
   </Page>
 }
 
+// Memory game: 6 pairs (12 cards) on one page, dashed lines to cut along.
+const WORDED = [['מטרייה', Umbrella], ['ענן', Cloud], ['מגף', Boot], ['קשת', Rainbow], ['איש שלג', Snowman], ['טיפה', Drop]]
+const WinterMemory = () => <Page title="משחק זיכרון: חורף" sub="צובעים, גוזרים 12 קלפים, הופכים ומחפשים זוגות">
+  {[0, 3, 1, 4, 2, 5, 5, 1, 3, 0, 4, 2].map((k, i) => {
+    const [name, C] = WORDED[k], x = 30 + (i % 3) * 180, y = 126 + Math.floor(i / 3) * 170
+    return <g key={i}>
+      <rect x={x} y={y} width="180" height="170" fill="white" stroke="#111" strokeWidth="1.5" strokeDasharray="7 5" />
+      <At x={x + 90} y={y + 72} size={108}><C /></At>
+      <text x={x + 90} y={y + 156} textAnchor="middle" fontFamily={FONT} fontSize="20" fontWeight="700" direction="rtl">{name}</text>
+    </g>
+  })}
+</Page>
+// Cut and paste: a word under every empty box, the pictures wait in a strip at the bottom.
+const CutPaste = () => <Page title="גוזרים ומדביקים" sub="גזרו את הציורים שלמטה והדביקו כל ציור מעל המילה שלו">
+  {WORDED.map(([name], i) => {
+    const x = 60 + (2 - i % 3) * 170, y = 130 + Math.floor(i / 3) * 205
+    return <g key={name}>
+      <rect x={x} y={y} width="140" height="140" rx="10" fill="white" stroke="#111" strokeWidth="2.5" />
+      <text x={x + 70} y={y + 174} textAnchor="middle" fontFamily={FONT} fontSize="26" fontWeight="800" direction="rtl">{name}</text>
+    </g>
+  })}
+  <text x="300" y="558" textAnchor="middle" fontFamily={FONT} fontSize="17" fontWeight="700" direction="rtl">✂ גוזרים על הקו המקווקו</text>
+  {[4, 2, 0, 5, 1, 3].map((k, i) => {
+    const C = WORDED[k][1], x = 105 + (i % 3) * 130, y = 570 + Math.floor(i / 3) * 120
+    return <g key={k}><rect x={x} y={y} width="130" height="120" fill="white" stroke="#111" strokeWidth="1.5" strokeDasharray="7 5" /><At x={x + 65} y={y + 60} size={96}><C /></At></g>
+  })}
+</Page>
+// Two mazes from fixed seeds (each has exactly one route): an easy one for kindergarten and one for grade 1.
+const mazePage = (level, seed, title) => {
+  const m = generateMaze({ level, seed, theme: {} }), step = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] }
+  const spot = p => [m.ox + (p.c + 0.5) * m.cell + step[p.open][0] * (m.cell / 2 + 7), m.oy + (p.r + 0.5) * m.cell + step[p.open][1] * (m.cell / 2 + 7)]
+  let d = ''
+  m.walls.forEach((row, r) => row.forEach((w, c) => {
+    const x = m.ox + c * m.cell, y = m.oy + r * m.cell, e = m.cell
+    if (w.n) d += `M${x} ${y}h${e}`
+    if (w.w) d += `M${x} ${y}v${e}`
+    if (w.e && c === m.cols - 1) d += `M${x + e} ${y}v${e}`
+    if (w.s && r === m.rows - 1) d += `M${x} ${y + e}h${e}`
+  }))
+  const [sx, sy] = spot(m.start), [gx, gy] = spot(m.goal)
+  return function WinterMaze() {
+    return <Page title={title} sub="מתחילים ליד הטיפה ומגיעים למטרייה, בלי לעבור דרך קיר">
+      <g transform="translate(12 150) scale(3.2)">
+        <path d={d} fill="none" stroke="#111" strokeWidth={m.stroke} strokeLinecap="round" />
+        <At x={sx} y={sy} size={12}><Drop /></At><At x={gx} y={gy} size={13}><Umbrella /></At>
+      </g>
+    </Page>
+  }
+}
+const MazeEasy = mazePage(1, 2601, 'מבוך חורף, קל')
+const MazeHarder = mazePage(3, 2612, 'מבוך חורף')
+
 export const WINTER_ART = [
   { id: 'umbrella-rain', name: 'מטרייה בגשם', C: UmbrellaRain },
   { id: 'rain-cloud', name: 'ענן גשום', C: CloudPage },
@@ -76,4 +129,10 @@ export const WINTER_SHEETS = [
   { id: 'clothes', name: 'מה לובשים בחורף?', age: 'גן', C: WinterClothes },
   { id: 'match', name: 'מה זה? — התאמה', age: 'גן–א׳', C: MatchWinter },
   { id: 'trace', name: 'מילים של חורף', age: 'גן–א׳', C: TraceWinter },
+  { id: 'maze-easy', name: 'מבוך: מהטיפה למטרייה', age: 'גן', C: MazeEasy },
+  { id: 'maze', name: 'מבוך חורף', age: 'א׳', C: MazeHarder },
+]
+export const WINTER_CRAFT = [
+  { id: 'memory', name: 'משחק זיכרון, 6 זוגות', age: 'גן–א׳', C: WinterMemory },
+  { id: 'cut-paste', name: 'גוזרים ומדביקים', age: 'גן–א׳', C: CutPaste },
 ]

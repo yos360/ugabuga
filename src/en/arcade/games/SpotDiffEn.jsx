@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { spotLevel, hitDiff, spotStars, SPOT_LEVELS, SPOT_THEMES } from '../../../arcade/logic/spotDiff'
+import { spotLevel, spotFree, hitDiff, spotStars, SPOT_LEVELS, SPOT_THEMES } from '../../../arcade/logic/spotDiff'
 import { useBox, useProgress } from '../../../arcade/hooks'
 import { Hud, ToolButton, EndCard } from '../../../arcade/ui'
 import { sfx, buzz } from '../../../arcade/sfx'
@@ -20,7 +20,9 @@ export default function SpotDiffEn({ onReport, onShare }) {
   const [miss, setMiss] = useState(null)
   const [boxRef, box] = useBox()
   const timers = useRef([])
-  const data = useMemo(() => spotLevel(level), [level])
+  // Free play by theme: no clock, no stars, a hint at any moment.
+  const [free, setFree] = useState(null) // { theme, seed }
+  const data = useMemo(() => (free ? spotFree(free.theme, free.seed) : spotLevel(level)), [level, free])
   const themeName = THEME_EN[data.theme] || data.theme
 
   useEffect(() => {
@@ -31,7 +33,8 @@ export default function SpotDiffEn({ onReport, onShare }) {
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
   const later = (fn, ms) => timers.current.push(setTimeout(fn, ms))
 
-  const open = lv => { setLevel(lv); setFound([]); setTime(0); setMisses(0); setHints(0); setHint(null); setMiss(null); setPhase('play'); sfx('pick') }
+  const open = lv => { setLevel(lv); setFound([]); setTime(0); setMisses(0); setHints(0); setHint(null); setMiss(null); setFree(null); setPhase('play'); sfx('pick') }
+  const openFree = (theme, seed = Math.floor(Math.random() * 500)) => { open(level); setFree({ theme, seed }) }
   const tap = which => (x, y) => {
     if (phase !== 'play') return
     const i = hitDiff(data.diffs, found, x, y)
@@ -39,6 +42,7 @@ export default function SpotDiffEn({ onReport, onShare }) {
     const next = [...found, i]
     setFound(next); setHint(null); sfx('match'); buzz(20)
     if (next.length === data.diffs.length) {
+      if (free) { later(() => setPhase('won'), 900); return }
       const stars = spotStars(time, misses, hints)
       saveProgress(p => ({
         unlocked: Math.max(p.unlocked, level + 1),
@@ -67,8 +71,8 @@ export default function SpotDiffEn({ onReport, onShare }) {
 
   return (
     <div className="arc-game">
-      <Hud stats={[['Level', level], ['🔎', `${found.length}/${data.diffs.length}`], ['⏱️', time], ['❌', misses]]}>
-        {phase === 'play' && <ToolButton onClick={askHint} disabled={time < 10 || hint != null} label="Hint">💡</ToolButton>}
+      <Hud stats={free ? [['Theme', themeName], ['🔎', `${found.length}/${data.diffs.length}`]] : [['Level', level], ['🔎', `${found.length}/${data.diffs.length}`], ['⏱️', time], ['❌', misses]]}>
+        {phase === 'play' && <ToolButton onClick={askHint} disabled={(!free && time < 10) || hint != null} label="Hint">💡</ToolButton>}
         {phase !== 'menu' && <ToolButton onClick={() => setPhase('menu')} label="Levels">🏠</ToolButton>}
       </Hud>
       <div className="arc-field" ref={boxRef} style={{ overflow: 'auto' }}>
@@ -85,6 +89,10 @@ export default function SpotDiffEn({ onReport, onShare }) {
                 </button>
               })}
             </div>
+            <h3 style={{ fontSize: 20 }}>Or pick a theme and play without a clock</h3>
+            <div className="fb-themes" role="group" aria-label="Free play by theme">
+              {Object.entries(SPOT_THEMES).map(([id, t]) => <button key={id} type="button" className="fb-lv" onClick={() => openFree(id)}><span aria-hidden="true">{t.icon}</span>{THEME_EN[id] || id}</button>)}
+            </div>
           </div>
         )}
         {phase !== 'menu' && (
@@ -95,7 +103,10 @@ export default function SpotDiffEn({ onReport, onShare }) {
         )}
       </div>
       {phase === 'play' && <p className="fb-tip" aria-live="polite">{hint != null ? '💡 There is a difference inside the orange circle' : left === 1 ? 'Just one more difference!' : `${left} differences to go`}</p>}
-      {phase === 'won' && <EndCard lang="en" title="🎉 You found every difference!" stars={spotStars(time, misses, hints)}
+      {phase === 'won' && free && <EndCard lang="en" title="🎉 You found every difference!" text={`${data.diffs.length} differences, theme: ${themeName}.`}
+        primary="▶ Another picture, same theme" onPrimary={() => openFree(free.theme, free.seed + 1)}
+        secondary="🏠 All themes" onSecondary={() => { setFree(null); setPhase('menu') }} />}
+      {phase === 'won' && !free && <EndCard lang="en" title="🎉 You found every difference!" stars={spotStars(time, misses, hints)}
         text={`${time} seconds, ${misses === 0 ? 'no mistakes' : plural(misses, 'mistake', 'mistakes')}${hints ? `, ${plural(hints, 'hint', 'hints')}` : ''}.`}
         primary={level < SPOT_LEVELS ? `▶ Level ${level + 1}` : '🏠 All levels'}
         onPrimary={() => (level < SPOT_LEVELS ? open(level + 1) : setPhase('menu'))}

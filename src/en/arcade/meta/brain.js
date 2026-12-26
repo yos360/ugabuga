@@ -7,10 +7,17 @@ export const BRAIN = {
   'matchsticks': {
     emoji: '🔥', name: 'Matchstick Puzzles',
     tagline: '200 levels · hints · stars · progress saved',
-    title: 'Matchstick Puzzles - free brain game for kids',
-    description: '200 matchstick puzzles: move or remove exactly 1-3 matches to fix an equation. Every puzzle is checked by a solver. An original Ugabuga game, free on any device.',
+    title: 'Free matchstick puzzles online - 200 levels, easy to hard',
+    h1: 'Matchstick puzzles to play online, free',
+    description: '200 free matchstick puzzles to play online: easy, medium and hard. Move or remove 1 to 3 matches to fix the equation. Hints, no sign-up, printable sheet.',
     how: ['Pick a digit in the equation to edit it.', 'To move: choose a match, then an empty place, even in another digit. To remove: tap a match.', 'Make exactly the number of moves asked for. The math signs never change.'],
     skills: COMMON_SKILLS, tips: COMMON_TIPS,
+    quick: { q: 'Which matchstick puzzles can I play here?', a: 'All 200 levels are math equations made of matches. They are open from the start, so you can begin at any difficulty. Every puzzle was checked by a solver and has a solution.', rows: [['Easy', 'Levels 1 to 70: move or remove one match'], ['Medium', 'Levels 71 to 140: two matches'], ['Hard', 'Levels 141 to 200: three matches'], ['Print', '12 puzzles on one page, with a page of answers'], ['Price', 'Free, no sign-up and no download']], updated: '2026-12-26' },
+    faq: [
+      { q: 'Do I have to solve the levels in order?', a: 'No. Open the level map and tap any level. Your stars and your place are saved in this browser.' },
+      { q: 'Is there a daily puzzle?', a: 'Not a daily matchstick puzzle, but Buga IQ has one puzzle a day that is the same for everyone. Some days it is a matchstick puzzle.' },
+      { q: 'Can a puzzle have more than one answer?', a: 'Sometimes. The game accepts any correct equation made with the exact number of moves. The printed answer page shows one way to do it.' },
+    ],
   },
   'water-jugs': {
     emoji: '💧', name: 'Water Jugs',

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
@@ -23,11 +23,23 @@ const BY_AGE = [
   { age: 'גיל 7–9', text: 'כאן מתחילים לתכנן כמה צעדים קדימה: פקק תנועה, מצאו את ההבדלים, פאזל 15 וצוללות.', games: ['traffic-jam', 'find-differences', 'sliding-puzzle', 'battleship'] },
   { age: 'גיל 10 ומעלה ומבוגרים', text: 'אתגרים ארוכים יותר של היגיון וחשבון: 2048, סודוקו, שולה מוקשים ובוגה 24.', games: ['merge-2048', 'sudoku', 'minesweeper', 'buga-24'] },
 ]
+// Age buttons at the top: a game belongs to the band of the age it starts at.
+const BANDS = [
+  { id: 'all', label: 'כל הגילאים', fits: () => true },
+  { id: 'gan', label: 'גן, גיל 3 עד 5', fits: a => a <= 5 },
+  { id: 'ab', label: 'כיתות א׳–ב׳', fits: a => a === 6 || a === 7 },
+  { id: 'cd', label: 'כיתות ג׳–ד׳', fits: a => a === 8 || a === 9 },
+  { id: 'big', label: 'גיל 10 ומעלה', fits: a => a >= 10 },
+].map(b => ({ ...b, games: ARCADE.filter(g => b.fits(parseInt(g.ages, 10))) }))
 const TWO_PLAYER_BOARD = ['checkers', 'backgammon', 'chess', 'reversi', 'mancala', 'dots-and-boxes']
 
 export default function OnlineGamesHub() {
   const daily = useDailyChallenge()
   const { hash } = useLocation()
+  const [band, setBand] = useState('all')
+  const grid = useRef(null)
+  const shown = BANDS.find(b => b.id === band)
+  const pickBand = id => { setBand(id); setTimeout(() => grid.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60) }
   // footer/board-games links point at #two-players; scroll there after the page's scroll-to-top
   useEffect(() => {
     if (hash !== '#two-players') return undefined
@@ -44,13 +56,17 @@ export default function OnlineGamesHub() {
   }
   return (
     <div className="arc-page" dir="rtl">
-      <SEO title="משחקי אונליין בחינם לילדים – משחקי חשיבה בלי הורדה" description="משחקי חשיבה ופאזלים אונליין בחינם: אתגר יומי חדש, משחקים לשניים (ארבע בשורה, איקס עיגול), צוללות, סוליטר, ספיידר סוליטר, שולה מוקשים, סודוקו, משחק זיכרון, נחש, 2048, קוביות מעופפות בתלת־ממד ועוד. ישר מהדפדפן, על כל המסך, עם מוזיקה נעימה — במחשב ובטלפון." path="/online-games" structuredData={[schema, faqSchema(FAQ)]} />
+      <SEO title="משחקים אונליין לילדים בחינם, בלי הרשמה – משחקי חשיבה" description="משחקים אונליין לילדים בחינם, לפי גיל, בלי הרשמה ובלי הורדה: אתגר יומי חדש, משחקים לשניים (ארבע בשורה, איקס עיגול), צוללות, סוליטר, ספיידר סוליטר, שולה מוקשים, סודוקו, משחק זיכרון, נחש, 2048, קוביות מעופפות בתלת־ממד ועוד. ישר מהדפדפן, על כל המסך, עם מוזיקה נעימה — במחשב ובטלפון." path="/online-games" structuredData={[schema, faqSchema(FAQ)]} />
       <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'משחקי אונליין' }]} />
       <header className="arc-hero">
-        <h1>🕹️ משחקי אונליין ומשחקי חשיבה – לוחצים ומשחקים</h1>
+        <h1>🕹️ משחקים אונליין לילדים – בוחרים גיל ומשחקים</h1>
         <p>משחקי אונליין בחינם לילדים ולמבוגרים: הקלאסיקות שכולם אוהבים — צוללות, ארבע בשורה, איקס עיגול, סוליטר, שולה מוקשים, סודוקו, נחש ועוד — לצד משחקי חשיבה ופאזלים מקוריים. בלי הורדה, בלי הרשמה ובלי פרסומות בתוך המשחק. כל משחק נפתח על כל המסך, עם מוזיקת רקע נעימה (אפשר להשתיק ב־🎵).</p>
       </header>
-      <QuickAnswer q="איפה משחקים משחקי חשיבה אונליין בחינם בלי הורדה?" a="כאן: צוללות, ארבע בשורה, איקס עיגול, סוליטר, שולה מוקשים, סודוקו, נחש, 2048 ועוד משחקי חשיבה — ישר מהדפדפן, על כל המסך, בטלפון ובמחשב. בלי הורדה, בלי הרשמה ובלי פרסומות בתוך המשחק, וכל יום יש אתגר יומי חדש." rows={[['מספר משחקים', `${ARCADE.length} משחקים`], ['משחקים לשניים', 'ארבע בשורה, איקס עיגול, צוללות'], ['מתאים ל', 'ילדים ומבוגרים, בבית ובכיתה'], ['מחיר', 'חינם, בלי הורדה ובלי הרשמה']]} updated="2026-10-21" />
+      <QuickAnswer q="איפה משחקים משחקי חשיבה אונליין בחינם בלי הורדה?" a="כאן: צוללות, ארבע בשורה, איקס עיגול, סוליטר, שולה מוקשים, סודוקו, נחש, 2048 ועוד משחקי חשיבה — ישר מהדפדפן, על כל המסך, בטלפון ובמחשב. בלי הורדה, בלי הרשמה ובלי פרסומות בתוך המשחק, וכל יום יש אתגר יומי חדש." rows={[['מספר משחקים', `${ARCADE.length} משחקים`], ['משחקים לשניים', 'ארבע בשורה, איקס עיגול, צוללות'], ['מתאים ל', 'ילדים ומבוגרים, בבית ובכיתה'], ['מחיר', 'חינם, בלי הורדה ובלי הרשמה']]} updated="2026-12-26" />
+      <div className="arc-related" role="group" aria-label="בחירת משחקים לפי גיל" style={{ marginBottom: 18 }}>
+        <span>משחקים לפי גיל:</span>
+        {BANDS.map(b => <button key={b.id} type="button" className="arc-band" aria-pressed={band === b.id} onClick={() => pickBand(b.id)}>{b.label} ({b.games.length})</button>)}
+      </div>
       <Link to="/online-games/today" className="dl-banner" style={{ '--game-color': ARCADE.find(g => g.slug === daily.slug)?.color }}>
         <span className="dl-banner-art" aria-hidden="true">{daily.emoji}</span>
         <span><b>🌟 אתגר היום: {daily.name}</b><small>{daily.goal} · אותו אתגר לכולם, מתחלף כל יום</small></span>
@@ -76,14 +92,17 @@ export default function OnlineGamesHub() {
         <span><b>לא יודעים במה להתחיל?</b><small>עמוד ניסיוני: להדפיס, לשחק, ללמוד או לחגוג — בלחיצה אחת</small></span>
         <span className="arc-play-chip">לעמוד</span>
       </Link>
+      <div ref={grid} style={{ scrollMarginTop: 90 }}>
+        <p aria-live="polite" style={{ textAlign: 'center', fontWeight: 800, margin: '18px 0 10px' }}>{band === 'all' ? 'כל המשחקים' : `${shown.label}: ${shown.games.length} משחקים שמתחילים בגיל הזה`}</p>
+      </div>
       <div className="arc-grid">
-        <a href="/online-games/arrow-maze-3d/" data-full-page className="arc-card" style={{ '--game-color': '#77c4aa' }}>
+        {band === 'all' && <a href="/online-games/arrow-maze-3d/" data-full-page className="arc-card" style={{ '--game-color': '#77c4aa' }}>
           <span className="arc-card-art" aria-hidden="true">✦</span>
           <h2>מבוך האור בתלת־ממד</h2>
           <p>פנו שלוש שכבות של חצים, שחררו את עמודי האבן וחשפו את התמונה.</p>
           <span className="arc-play-chip">▶ שחקו</span>
-        </a>
-        {ARCADE.map(g => (
+        </a>}
+        {shown.games.map(g => (
           <Link key={g.slug} to={`/online-games/${g.slug}#play`} className="arc-card" style={{ '--game-color': g.color }}>
             <span className="arc-card-art" aria-hidden="true">{g.emoji}</span>
             <h2>{g.name}</h2>

@@ -447,6 +447,10 @@ button.bs2-cell{cursor:default}
 .arc-faq p{margin:0;line-height:1.7;font-size:16.5px}
 .arc-related{max-width:860px;margin:0 auto 22px;display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;align-items:center;font-weight:700}
 .arc-related a{background:#fff;border:2px solid var(--arc-ink);border-radius:999px;padding:6px 14px;box-shadow:2px 2px 0 var(--arc-ink);color:var(--arc-ink);text-decoration:none}
+.arc-band{min-height:44px;background:#fff;border:2px solid var(--arc-ink);border-radius:999px;padding:6px 14px;box-shadow:2px 2px 0 var(--arc-ink);color:var(--arc-ink);font-weight:800;cursor:pointer}
+.arc-band[aria-pressed=true]{background:var(--arc-ink);color:#fff}
+.fb-themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;width:100%;max-width:420px}
+.fb-themes .fb-lv{height:48px;padding:0 4px;font-size:14px}
 .arc-related a:hover{background:var(--game-color,#ffd23f)}
 .arc-two{max-width:980px;margin:30px auto 0}
 .arc-two h2{text-align:center;font-size:26px;font-weight:900;margin:0 0 6px}

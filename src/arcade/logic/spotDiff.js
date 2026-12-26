@@ -75,6 +75,11 @@ export function spotLevel(level) {
   const count = Math.min(26, 9 + L)
   return { level: L, theme, diffs, count, ...buildSpotDiff({ items: SPOT_THEMES[theme].items, count, diffs, seed: 500 + L }) }
 }
+// Free play: a chosen theme, always 5 differences, a new picture for every seed.
+export function spotFree(theme, seed) {
+  const diffs = 5, count = 12
+  return { theme, diffs, count, ...buildSpotDiff({ items: SPOT_THEMES[theme].items, count, diffs, seed: 9000 + seed }) }
+}
 // tap (x, y) in panel coordinates → index of the difference it hits, or -1
 export function hitDiff(diffs, found, x, y) {
   let best = -1, dist = Infinity

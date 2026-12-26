@@ -1,6 +1,8 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-26', emoji: '☔', title: 'דפי חורף חדשים: מבוכים, משחק זיכרון וגזירה', blurb: 'שני מבוכים, 12 קלפי זיכרון לצביעה ולגזירה, ודף שבו מדביקים כל ציור מעל המילה שלו. לגן ולכיתה א׳.', to: '/printables/winter', kind: 'print' },
+  { date: '2026-12-26', emoji: '🔍', title: 'מצאו את ההבדלים לפי נושא, בלי שעון', blurb: 'בוחרים אחד מ־12 נושאים, למשל חיות, חלל או חנוכה, ומשחקים בנחת. אפשר לבקש עוד תמונה באותו נושא.', to: '/online-games/find-differences', kind: 'play' },
   { date: '2026-12-25', emoji: '☕', title: 'הזמן שלי: משחקים מרגיעים למבוגרים', blurb: 'סוליטר, סודוקו, מילים וקלפים במקום אחד. ומהיום, מרגע שמתחילים משחק אין פרסומות עד הסוף.', to: '/adults/my-time', kind: 'play' },
   { date: '2026-12-25', emoji: '☀️', title: 'שאלות לפתיחת בוקר על המקרן', blurb: 'שאלה קלה, טיימר וכל הכיתה עונה בלי לקום מהכיסא. ויש גם חימום בתנועה, חשבון ו־Simon says.', to: '/classroom/warm-up', kind: 'play' },
   { date: '2026-12-25', emoji: '✏️', title: 'דפי אותיות: דפוס, כתב יד וסופיות בעמוד אחד', blurb: 'בוחרים דפוס או כתב יד ומדפיסים את כל האותיות, רק את הסופיות או אות אחת.', to: '/printables/hebrew-letters', kind: 'print' },
