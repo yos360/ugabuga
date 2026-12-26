@@ -1,6 +1,7 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-26', emoji: '🎒', title: 'חבילת מוכנות לכיתה א׳ בקובץ אחד', blurb: '24 עמודים: אותיות, צליל פותח, חרוזים, ספירה, קווים, גזירה והקשבה להוראות. בפנים יש גם דף להורים: מה מתרגלים ומה לא חייבים לדעת.', to: '/booklets/first-grade-readiness', kind: 'print' },
   { date: '2026-12-26', emoji: '💬', title: 'שאלות הבנה בסוף כל סיפור', blurb: 'לכל 30 הסיפורים לילדים נוספו שתי שאלות עם תשובות ושאלה אחת לשיחה. אפשר גם להדפיס דף שאלות עם שורות לכתיבה.', to: '/stories', kind: 'learn' },
   { date: '2026-12-26', emoji: '🔐', title: 'כל חדרי הבריחה בטבלה אחת', blurb: 'מסננים לפי גיל, רואים כמה זמן משחקים, כמה עמודים מדפיסים ומה מביאים מהבית, ומורידים PDF ישר מהטבלה.', to: '/tools/escape-rooms', kind: 'print' },
   { date: '2026-12-26', emoji: '⏱️', title: 'תרגול מחוננים עם שעון', blurb: '10 או 20 שאלות, דקה לשאלה, והתשובות רק בסוף. מקבלים גם פירוט לפי סוג השאלה. לכל הכיתות והשלבים.', to: '/learn/gifted-test/grade-3', kind: 'learn' },

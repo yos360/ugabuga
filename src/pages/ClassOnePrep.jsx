@@ -72,6 +72,7 @@ function BookletSection({open}){
     <p className="mt-2 text-lg text-slate-700">15 עמודים שמשלבים את כל מה שכדאי לתרגל לפני כיתה א׳. מדפיסים בבית, או מורידים כקובץ PDF ושולחים לסבתא, לגננת או לחברים.</p>
     <ol className="mt-4 grid list-decimal gap-x-8 gap-y-1 pr-6 text-base sm:grid-cols-2 lg:grid-cols-3">{BOOKLET_PAGES.map(t=><li key={t}>{t}</li>)}</ol>
     <div className="mt-5 flex flex-wrap items-center gap-3"><button type="button" onClick={open} className="rounded-2xl bg-slate-900 px-6 py-3 text-lg font-black text-white">🖨️ פתיחת החוברת — הדפסה או PDF</button><span className="text-slate-600">בכל פתיחה מקבלים תרגילי חשבון חדשים.</span></div>
+    <p className="mt-4 text-lg">עוד לא שם? <Link to="/booklets/first-grade-readiness" className="font-bold text-violet-700 underline">חבילת מוכנות לכיתה א׳</Link>: 24 עמודים של צלילים, חרוזים, הקשבה, קווים וגזירה, עם דף להורים.</p>
   </section>
 }
 function ReadingPrepSection(){
