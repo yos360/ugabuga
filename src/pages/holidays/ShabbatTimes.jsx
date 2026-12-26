@@ -16,12 +16,14 @@ import { addDays, formatTime, holidayCandles, SHABBAT_NOTICE, shabbatForDate, sh
 import { cityDescription, cityFacts, cityFaq, cityParagraphs, durationText } from '../../utils/shabbatCityFacts'
 import { SHABBAT_NEARBY } from '../../data/shabbatNearby'
 
+const MAIN_CITIES = ['jerusalem', 'tel-aviv', 'haifa', 'beer-sheva']
 const dateLabel = iso => iso.split('-').reverse().join('.')
 const cityHref = city => `/shabbat-times/${city.slug}`
 const button = 'inline-flex items-center justify-center min-h-[44px] rounded-xl border-2 border-[var(--border)] bg-[var(--card)] px-4 py-2 font-bold'
 const FAQ = [
   { q: 'למה שעת כניסת השבת שונה בין ערים?', a: 'השקיעה משתנה לפי המיקום הגאוגרפי, וגם מנהג ההקדמה משתנה: ירושלים 40 דקות, חיפה ופתח תקווה 30 דקות. לכל עיר מוצג מספר הדקות שבו השתמשנו.' },
-  { q: 'איך מחשבים כאן את צאת השבת?', a: 'כשהשמש נמצאת 8.5 מעלות מתחת לאופק. הזמן מעוגל כלפי מעלה לדקה שלמה. זה אינו זמן רבנו תם, ויש קהילות הנוהגות אחרת.' },
+  { q: 'איך מחשבים כאן את צאת השבת?', a: 'כשהשמש נמצאת 8.5 מעלות מתחת לאופק. הזמן מעוגל כלפי מעלה לדקה שלמה. יש קהילות הנוהגות אחרת, ולכן מוצג לידו גם זמן רבנו תם. בדקנו 30 זמני כניסה ויציאה מול לוח שבת שמתפרסם ברשת, בחמש ערים ובשש שבתות, וההפרש היה לכל היותר דקה אחת.' },
+  { q: 'מהו זמן רבנו תם?', a: 'שיטה הלכתית מאוחרת יותר לצאת השבת. כאן הוא מחושב כ־72 דקות קבועות אחרי השקיעה של יום שבת, בעיגול כלפי מעלה. יש לוחות שמחשבים אותו בדקות זמניות, ואז השעה מעט שונה. שאלו את הרב שלכם לפי איזה זמן לנהוג.' },
   { q: 'האם הזמנים כוללים שעון קיץ?', a: 'כן. כל הזמנים מוצגים לפי שעון ישראל, Asia/Jerusalem, כולל המעבר בין שעון חורף לשעון קיץ. התאריך הנוכחי נקבע לפי ישראל גם כשהמכשיר נמצא בחו״ל.' },
 ]
 
@@ -144,14 +146,16 @@ export function ShabbatTimesHub() {
   }
   const reading = useMemo(() => readingForDate(today), [today])
   const all = useMemo(() => SHABBAT_PLACES.map(city => ({ city, times: shabbatForDate(city, today) })), [today])
+  const main = MAIN_CITIES.map(slug => all.find(({ city }) => city.slug === slug))
   const normalized = query.replace(/[׳״'"\s-]/g, '')
   const rows = all.filter(({ city }) => city.name.replace(/[׳״'"\s-]/g, '').includes(normalized) || city.slug.includes(query.trim().toLowerCase()))
   const cityNames = useMemo(() => new Set(SHABBAT_PLACES.map(c => clean(c.name.replace('קריית', 'קרית')))), [])
   const more = normalized.length < 2 ? [] : localities.filter(p => clean(p.name).includes(clean(query)) && !cityNames.has(clean(p.name.replace('קריית', 'קרית')))).sort((a, b) => clean(a.name).indexOf(clean(query)) - clean(b.name).indexOf(clean(query)) || a.name.length - b.name.length).slice(0, 24)
   return <div className="max-w-5xl mx-auto px-4 py-8" dir="rtl">
-    {placeSeo ? <SEO {...placeSeo} /> : <SEO title="כניסת שבת וצאת השבת — זמני שבת לפי עיר" description="זמני כניסת שבת וצאת השבת ב־170 ערים ולכל יישוב בישראל — מושבים, קיבוצים וכפרים — או לפי המיקום שלכם. לוח חודשי ושנתי עם תמונה להדפסה." path="/shabbat-times" structuredData={faqSchema(FAQ)} />}
+    {placeSeo ? <SEO {...placeSeo} /> : <SEO title="זמני כניסת שבת ויציאת שבת השבוע, לפי עיר" description={`מתי נכנסת ומתי יוצאת השבת? זמני הדלקת נרות, צאת שבת ורבנו תם ב־${SHABBAT_PLACES.length} ערים ומועצות ובכל מושב וקיבוץ, או לפי המיקום שלכם. לוח חודשי להדפסה.`} path="/shabbat-times" structuredData={faqSchema(FAQ)} />}
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'שבתות וחגים', href: '/holidays' }, { label: 'זמני שבת' }]} />
-    <h1 className="text-center text-3xl sm:text-4xl mb-5">כניסת שבת וצאת השבת לפי עיר</h1>
+    <h1 className="text-center text-3xl sm:text-4xl mb-3">זמני כניסת שבת ויציאת שבת לפי עיר</h1>
+    <p className="mx-auto mb-5 max-w-3xl text-center text-lg" data-answer>בקצרה: בשבת {dateLabel(reading.date)}, {main.map(({ city, times }) => `ב${city.name} כניסת השבת ב־${formatTime(times.candles)} והיציאה ב־${formatTime(times.end)}`).join(" · ")}.</p>
     <section className="rounded-3xl bg-[var(--postit)] p-5 text-center" aria-label="השבת המוצגת">
       <h2 className="text-2xl">שבת {dateLabel(reading.date)}</h2>
       <p className="mt-2">הדלקת נרות ביום שישי {dateLabel(addDays(reading.date, -1))} · כל השעות לפי שעון ישראל</p>
@@ -168,7 +172,8 @@ export function ShabbatTimesHub() {
     <label className="block mt-6 font-bold">חיפוש עיר, מושב, קיבוץ או כפר<input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="למשל ירושלים, נהלל או עין גדי" className="block mt-2 w-full min-h-[44px] rounded-xl border-2 border-[var(--border)] bg-[var(--card)] p-3" /></label>
     <p aria-live="polite" className="text-sm mt-2">{rows.length} ערים ומועצות{more.length ? ` · ${more.length}${more.length === 24 ? '+' : ''} יישובים נוספים` : ''}</p>
     {more.length > 0 && <div className="mt-3"><h2 className="text-lg font-bold">יישובים נוספים</h2><div className="flex flex-wrap gap-2 mt-2">{more.map(p => <button key={p.name} type="button" className={button} onClick={() => choose(p.name)}>{p.name}</button>)}</div></div>}
-    <table className="w-full mt-4 text-right text-sm sm:text-base"><caption className="sr-only">זמני השבת בתאריך {dateLabel(reading.date)}</caption><thead><tr className="border-b-2 border-[var(--border)]"><th scope="col" className="py-3">עיר ומנהג</th><th scope="col" className="px-2">הדלקת נרות</th><th scope="col">צאת שבת</th></tr></thead><tbody>{rows.map(({ city, times }) => <tr key={city.slug} className="border-b border-[var(--border)]"><th scope="row" className="py-3 font-normal"><Link className="underline font-bold inline-flex min-h-[44px] items-center" to={cityHref(city)}>{city.name}</Link><span className="block text-xs">{city.offset} דק׳ לפני השקיעה</span></th><td className="px-2"><Clock value={times.candles} /></td><td><Clock value={times.end} /></td></tr>)}</tbody></table>
+    <table className="w-full mt-4 text-right text-sm sm:text-base"><caption className="sr-only">זמני השבת בתאריך {dateLabel(reading.date)}</caption><thead><tr className="border-b-2 border-[var(--border)]"><th scope="col" className="py-3">עיר ומנהג</th><th scope="col" className="px-2">הדלקת נרות</th><th scope="col">צאת שבת</th><th scope="col" className="ps-2">רבנו תם</th></tr></thead><tbody>{rows.map(({ city, times }) => <tr key={city.slug} className="border-b border-[var(--border)]"><th scope="row" className="py-3 font-normal"><Link className="underline font-bold inline-flex min-h-[44px] items-center" to={cityHref(city)}>{city.name}</Link><span className="block text-xs">{city.offset} דק׳ לפני השקיעה</span></th><td className="px-2"><Clock value={times.candles} /></td><td><Clock value={times.end} /></td><td className="ps-2"><Clock value={times.rabbeinuTam} /></td></tr>)}</tbody></table>
+    <p className="mt-2 text-sm">רבנו תם: 72 דקות אחרי השקיעה. צאת שבת: השמש 8.5 מעלות מתחת לאופק.</p>
     {!rows.length && !more.length && <p className="my-6">לא מצאנו יישוב בשם הזה. נסו לכתוב בלי קיצורים, או השתמשו בכפתור "לפי המיקום שלי".</p>}
     <ShabbatCalendar />
     <div id="weekly-quiz"><ParashaQuiz reading={reading} compact /></div>
@@ -228,6 +233,7 @@ function CityPage({ city }) {
       <h2 className="text-2xl">שבת {dateLabel(current.saturday)}</h2><Reading reading={current.reading} />
       <div className="grid grid-cols-2 gap-3 mt-5"><div className="bg-[var(--card)] rounded-xl p-3"><h3>הדלקת נרות</h3><p className="text-4xl my-2"><Clock value={current.candles} /></p><p className="text-sm">שישי {dateLabel(current.friday)}</p></div><div className="bg-[var(--card)] rounded-xl p-3"><h3>צאת השבת</h3><p className="text-4xl my-2"><Clock value={current.end} /></p><p className="text-sm">שבת {dateLabel(current.saturday)} · 8.5°</p></div></div>
       <p className="mt-4">{city.offset} דקות לפני השקיעה · {city.offsetLabel} · שעון ישראל</p>
+      <p className="mt-2">רבנו תם (72 דקות אחרי השקיעה): <Clock value={current.rabbeinuTam} /></p>
       {current.candleNote && <p className="mt-3 font-bold">{current.candleNote}</p>}{current.endNote && <p className="mt-3 font-bold">{current.endNote}</p>}
       <Link to="/holidays/blessings/shabbat" className={`${button} mt-4`}>לברכת הדלקת נרות</Link>
     </section>

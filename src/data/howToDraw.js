@@ -308,3 +308,25 @@ export const howToDrawSrc = (slug, thumb = false) => `/how-to-draw/${slug}${thum
 export const findHowToDraw = slug => HOW_TO_DRAW.find(d => d.slug === slug) || null
 export const howToDrawTitle = d => `איך מציירים ${d.name} — ציור שלב אחר שלב לילדים`
 export const howToDrawDescription = d => `איך מציירים ${d.name} בשישה שלבים פשוטים: דף הדרכה מקורי לילדים בגילאי ${d.ages}, חינם להדפסה על דף A4 ולשמירה כ-PDF.`
+
+// Topics and ages for the finder on /how-to-draw. Every sheet belongs to exactly one topic (tests/how-to-draw.test.mjs).
+const words = text => text.split(' ')
+export const DRAW_GROUPS = {
+  animals: { name: 'חיות', emoji: '🐱', slugs: words('cat fish butterfly dog dinosaur owl bunny lion elephant penguin turtle giraffe dolphin mouse cow bee ladybug whale fox bear horse shark frog bird sloth cat-face hedgehog snail puppy-face hamster sheep pig chick panda koala monkey-face caterpillar flamingo parrot tiger') },
+  fantasy: { name: 'חלל ודמיון', emoji: '🦄', slugs: words('rocket astronaut unicorn planet alien crown flying-saucer moon unicorn-face satellite comet space-helmet dragon castle robot telescope') },
+  vehicles: { name: 'כלי תחבורה', emoji: '🚗', slugs: words('car school-bus airplane train sailboat hot-air-balloon fire-truck') },
+  nature: { name: 'טבע ואוכל', emoji: '🌳', slugs: words('sun flower tree rainbow mushroom rose ice-cream cupcake strawberry apple pineapple watermelon') },
+  winter: { name: 'חורף', emoji: '☔', slugs: words('snowman umbrella snowflake mitten cloud') },
+  hanukkah: { name: 'חנוכה', emoji: '🕎', slugs: words('dreidel hanukkiah sufganiyah candle oil-jug maccabee-shield latke gelt-bag olive-branch') },
+  things: { name: 'ספורט וחפצים', emoji: '⚽', slugs: words('house star soccer-ball trophy football-goal gift soccer-shoe heart balloons pencil soccer-player') },
+}
+export const DRAW_AGES = [3, 4, 5, 6, 7, 8, 9]
+export const drawGroupOf = d => Object.keys(DRAW_GROUPS).find(k => DRAW_GROUPS[k].slugs.includes(d.slug))
+const plain = text => String(text || '').replace(/[׳'"״]/g, '').trim()
+export function filterDrawings({ q = '', group = 'all', age = 0 } = {}) {
+  const key = plain(q)
+  return HOW_TO_DRAW.filter(d => {
+    const [from, to] = d.ages.split('–').map(Number)
+    return (group === 'all' || drawGroupOf(d) === group) && (!age || (age >= from && age <= to)) && (!key || plain(d.name).includes(key))
+  })
+}

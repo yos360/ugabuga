@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
@@ -34,7 +34,29 @@ function Explainer() {
   </section>
 }
 
+// The full list with the meaning next to every name: letter, origin and free text.
+function NameList() {
+  const [q, setQ] = useState(''), [letter, setLetter] = useState(''), [origin, setOrigin] = useState('')
+  const all = useMemo(() => byAlef(FAMILY_NAMES), [])
+  const letters = useMemo(() => [...new Set(all.map(x => x.name[0]))], [all])
+  const key = q.trim()
+  const list = all.filter(x => (!letter || x.name[0] === letter) && (!origin || x.origin === origin) && (!key || x.name.includes(key) || x.meaning.includes(key) || x.en.toLowerCase().includes(key.toLowerCase())))
+  const chip = on => `min-h-[44px] min-w-[44px] rounded-xl border-2 px-2 font-bold ${on ? 'border-violet-600 bg-violet-600 text-white' : 'border-[var(--border)] bg-[var(--card)]'}`
+  return <section className="mt-8" id="all-names"><h2 className="text-2xl font-black">כל {FAMILY_NAMES.length} השמות לפי א״ב, עם המשמעות</h2>
+    <div className="mt-3 grid gap-3 sm:grid-cols-2">
+      <label className="font-bold">חיפוש שם או משמעות<input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="למשל: גולדברג, נפח, ספרד" className="mt-1 block min-h-[48px] w-full rounded-xl border-2 border-[var(--border)] bg-white p-3 font-normal" /></label>
+      <label className="font-bold">מוצא<select value={origin} onChange={e => setOrigin(e.target.value)} className="mt-1 block min-h-[48px] w-full rounded-xl border-2 border-[var(--border)] bg-white p-3 font-normal"><option value="">כל המוצאים</option>{Object.entries(ORIGINS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+    </div>
+    <div role="group" aria-label="אות ראשונה" className="mt-3 flex flex-wrap gap-1.5"><button type="button" aria-pressed={!letter} onClick={() => setLetter('')} className={chip(!letter)}>הכול</button>{letters.map(l => <button key={l} type="button" aria-pressed={letter === l} onClick={() => setLetter(l)} className={chip(letter === l)}>{l}</button>)}</div>
+    <p className="mt-3 font-bold" aria-live="polite">{list.length === 1 ? 'שם אחד' : `${list.length} שמות`}</p>
+    <ul className="mt-2 divide-y divide-[var(--border)]">{list.map(x => <li key={x.slug} className="py-2"><Link to={familyNamePath(x)} className="inline-flex min-h-[44px] items-center text-lg font-black underline">{x.name}</Link>{x.unsure && <span className="ms-2 rounded-full bg-[var(--postit)] px-2 py-0.5 text-xs font-bold">יש כמה הסברים</span>}<p className="m-0">{x.meaning}</p></li>)}</ul>
+  </section>
+}
+
+const UNSURE = FAMILY_NAMES.filter(x => x.unsure).length
 const HUB_FAQ = [
+  { q: 'איך מוצאים את המקור של שם המשפחה שלי?', a: 'כותבים את השם בתיבה שבראש העמוד. אם הוא ברשימה מקבלים את המשמעות, ואם לא, מקבלים הסבר לפי צורת השם: סיומת כמו ־וביץ׳ או ־סקי, או מילה כמו "בן" ו"אבו". אחר כך שואלים במשפחה מאיזו עיר וארץ הגיעו הסבים, כי לאותו שם יכולים להיות מקורות שונים במשפחות שונות.' },
+  { q: 'איך בדקתם את המשמעויות?', a: `שם נכנס לרשימה רק כשהמקור שלו מתועד. בין המקורות שבדקנו: מאגר שמות המשפחה של אנו (מוזיאון העם היהודי), המחקר של אלכסנדר ביידר על שמות יהודי צפון אפריקה, האנציקלופדיה היהודית וויקימילון. ב־${UNSURE} שמות יש כמה הסברים ואין הכרעה, וזה מסומן ליד השם.` },
   { q: 'מהו שם המשפחה הנפוץ ביותר בישראל?', a: 'כהן. לפי הלשכה המרכזית לסטטיסטיקה (נתוני 2016) נושאים אותו יותר מ־180 אלף איש. אחריו: לוי, מזרחי, פרץ, ביטון, דהן, אברהם ופרידמן.' },
   { q: 'מתי ליהודים נהיו שמות משפחה?', a: 'בארצות האסלאם ובספרד היו שמות משפחה כבר בימי הביניים. באשכנז רוב היהודים קיבלו שם משפחה רק בסוף המאה ה־18 ובמאה ה־19, כשהשלטונות באוסטריה, בפרוסיה וברוסיה חייבו אותם לבחור אחד.' },
   { q: 'למה יש כל כך הרבה שמות עם ־ברג, ־שטיין ו־מן?', a: 'אלה מילים בגרמנית: ברג = הר, שטיין = אבן, מן = איש. כשהיהודים נדרשו לבחור שמות, רבים בחרו צירופים יפים כמו רוזנברג (הר ורדים) או גולדשטיין (אבן זהב). אלה נקראים "שמות נוי".' },
@@ -43,21 +65,19 @@ const HUB_FAQ = [
 export function FamilyNamesHub() {
   const top = FAMILY_NAMES.filter(x => x.top).sort((a, b) => a.top - b.top)
   return <div className="mx-auto max-w-5xl px-4 py-8" dir="rtl">
-    <SEO title="שמות משפחה — פירוש ומקור של שמות משפחה בישראל" description={`מה פירוש שם המשפחה שלכם? ${FAMILY_NAMES.length} שמות משפחה עם מקור ופירוש: כהן ולוי, שמות לפי בעלי מקצוע (שניידר, שוסטר, חדד), שמות לפי מקומות, שמות נוי ושמות שעוברתו.`} path="/family-names" structuredData={faqSchema(HUB_FAQ)} />
+    <SEO title={`שמות משפחה: מקור, פירוש ומשמעות של ${FAMILY_NAMES.length} שמות`} description={`מקור ומשמעות של שמות משפחה בישראל: ${FAMILY_NAMES.length} שמות לפי א״ב עם פירוש ליד כל שם, חיפוש לפי מוצא, ושמות לפי מקצוע (שניידר, חדד), מקום ושם האב.`} path="/family-names" structuredData={faqSchema(HUB_FAQ)} />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: HUB.label }]} />
-    <h1 className="text-center text-4xl sm:text-5xl"><span aria-hidden="true">🏷️ </span>שמות משפחה — פירוש ומקור</h1>
-    <p className="mx-auto mb-6 mt-3 max-w-2xl text-center text-lg">כל שם משפחה מספר סיפור: מאיזו עיר הגיעה המשפחה, במה עבד הסבא־רבא, או מי היה אבי המשפחה. כאן תמצאו את הפירוש והמקור של שמות משפחה נפוצים בישראל.</p>
+    <h1 className="text-center text-4xl sm:text-5xl"><span aria-hidden="true">🏷️ </span>שמות משפחה — מקור ומשמעות</h1>
+    <p className="mx-auto mb-6 mt-3 max-w-2xl text-center text-lg">כל שם משפחה מספר סיפור: מאיזו עיר הגיעה המשפחה, במה עבד הסבא־רבא, או מי היה אבי המשפחה. כאן תמצאו את המקור והמשמעות של {FAMILY_NAMES.length} שמות משפחה, בחינם ובלי הרשמה.</p>
     <Explainer />
     <section className="mt-8"><h2 className="text-2xl font-black">לפי סוג השם</h2>
       <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{Object.entries(NAME_CATEGORIES).map(([k, c]) => <Link key={k} to={c.path} className={`${card} hover:-translate-y-0.5 transition-transform`}><span className="text-3xl" aria-hidden="true">{c.emoji}</span><b className="mt-1 block text-lg">{c.title}</b><small className="text-[var(--muted-foreground)]">{namesIn(k).length} שמות</small></Link>)}</div>
     </section>
     <section className="mt-8"><h2 className="text-2xl font-black">שמות המשפחה הנפוצים בישראל</h2>
       <p className="mt-1 text-sm text-[var(--muted-foreground)]">לפי הלשכה המרכזית לסטטיסטיקה, נתוני 2016.</p>
-      <ol className="mt-3 grid list-decimal gap-x-8 gap-y-2 pr-6 sm:grid-cols-2">{top.map(x => <li key={x.slug}><Link to={familyNamePath(x)} className="font-bold underline">{x.name}</Link></li>)}</ol>
+      <ol className="mt-3 grid list-decimal gap-x-8 gap-y-2 pr-6 sm:grid-cols-2">{top.map(x => <li key={x.slug}><Link to={familyNamePath(x)} className="font-bold underline">{x.name}</Link> <span className="text-sm">{x.meaning}</span></li>)}</ol>
     </section>
-    <section className="mt-8"><h2 className="text-2xl font-black">כל השמות לפי א״ב</h2>
-      <div className="mt-3 flex flex-wrap gap-2">{byAlef(FAMILY_NAMES).map(x => <NameChip key={x.slug} x={x} />)}</div>
-    </section>
+    <NameList />
     <AskMissing />
     <div className="mt-10"><SeoBody paragraphs={[
       'שמות משפחה של יהודים נוצרו בדרכים רבות. בספרד ובארצות האסלאם הם נוצרו כבר בימי הביניים — לפי מקום (טולדנו), לפי מקצוע (חדד, הנפח) או לפי שם האב. באשכנז רוב היהודים קיבלו שם משפחה רק לפני כמאתיים שנה, בצו של השלטונות, ובחרו לפי מקצוע (שניידר, החייט), מקום (שפירא, מהעיר שפייר), שם האב (מנדלסון) או צירוף יפה בגרמנית (רוזנברג).',

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
-import { HOW_TO_DRAW, findHowToDraw, howToDrawPath, howToDrawTitle, howToDrawDescription } from '../src/data/howToDraw.js'
+import { DRAW_GROUPS, HOW_TO_DRAW, filterDrawings, findHowToDraw, howToDrawPath, howToDrawTitle, howToDrawDescription } from '../src/data/howToDraw.js'
 import { COLORING_SUBJECTS } from '../src/data/coloringSubjects.js'
 
 const xml = readFileSync(new URL('../public/sitemap-static.xml', import.meta.url), 'utf8')
@@ -32,4 +32,14 @@ test('every how-to-draw sheet has its image, six steps and one sitemap entry', (
 test('unknown sheets are not found and both routes exist', () => {
   for (const slug of ['missing', '__proto__', 'CAT', '']) assert.equal(findHowToDraw(slug), null)
   assert.ok(app.includes('path="/how-to-draw"') && app.includes('path="/how-to-draw/:slug"'))
+})
+
+test('the finder: every sheet has exactly one topic, and age, topic and name filters work', () => {
+  const all = Object.values(DRAW_GROUPS).flatMap(g => g.slugs)
+  assert.deepEqual([...all].sort(), HOW_TO_DRAW.map(d => d.slug).sort())
+  assert.equal(filterDrawings().length, HOW_TO_DRAW.length)
+  assert.ok(filterDrawings({ q: 'חתול' }).some(d => d.slug === 'cat'))
+  assert.ok(filterDrawings({ q: "ג'ירפה" }).some(d => d.slug === 'giraffe'))
+  assert.ok(filterDrawings({ age: 9 }).every(d => d.ages.endsWith('9')))
+  assert.equal(filterDrawings({ q: 'אין דבר כזה' }).length, 0)
 })

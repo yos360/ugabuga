@@ -3,6 +3,8 @@ import { civilDate, parseCivilDate, readingForDate } from './parashaCalendar.js'
 
 export const SHABBAT_NOTICE = 'הזמנים מחושבים לפי מיקום העיר ומנהגה. לשאלות הלכה ומנהג מקומי — התייעצו עם רב הקהילה.'
 const MINUTE = 60000
+// Rabbeinu Tam as most Israeli luchot print it: 72 fixed minutes after sunset, rounded up.
+export const RABBEINU_TAM_MINUTES = 72
 const clock = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jerusalem', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
 export const roundMinute = (date, direction) => new Date((direction === 'up' ? Math.ceil : Math.floor)(date.getTime() / MINUTE) * MINUTE)
 export const formatTime = date => clock.format(date)
@@ -29,6 +31,7 @@ export function shabbatForDate(city, iso) {
   return {
     friday, saturday, hebrewDate: reading.hebrewDate, reading,
     candles: start.candles, end: end.nightfall, sunset: start.sunset,
+    rabbeinuTam: roundMinute(new Date(end.sunset.getTime() + RABBEINU_TAM_MINUTES * MINUTE), 'up'),
     candleNote: fridayHoliday ? 'הדלקה מאש קיימת לפני הזמן המוצג, משום שיום שישי הוא חג.' : '',
     endNote: nextHoliday ? `בצאת השבת נכנס ${chagName(nextHoliday)}; איסור מלאכה נמשך בחג. הדלקת נרות מאש קיימת רק מהזמן המוצג ואילך.` : '',
   }

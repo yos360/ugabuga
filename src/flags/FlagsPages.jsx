@@ -10,7 +10,7 @@ import { shareLink, shareOnWhatsApp } from '../utils/share'
 import { WORLD_COUNTRIES, CONTINENTS, CONTINENT_BY_SLUG, COUNTRY_BY_CODE, FLAG_NOTES, byHebrewName, countriesOf, flagSrc } from './flagsData'
 import { LEVELS, buildRound, resultText, shuffle } from './flagQuiz'
 import { COLORING_FLAGS, PAINT, flagRegions } from './coloringFlags'
-import { CONTINENT_COPY, HUB_FAQ, HUB_PARAGRAPHS, QUIZ_FAQ, QUIZ_PARAGRAPHS, PRINT_FAQ, PRINT_PARAGRAPHS } from './flagsCopy'
+import { CONTINENT_COPY, FLAG_ACTIVITIES, HUB_FAQ, HUB_PARAGRAPHS, QUIZ_FAQ, QUIZ_PARAGRAPHS, PRINT_FAQ, PRINT_PARAGRAPHS } from './flagsCopy'
 import '../learn/learn.css'
 
 const HOME = { label: 'ראשי', href: '/' }
@@ -78,9 +78,13 @@ export function FlagsHub() {
     return sorted
   }, [q, cont, sort])
   return <Page>
-    <SEO title="דגלי מדינות — כל דגלי העולם עם שמות ובירות" description={`דגלי מדינות: כל ${WORLD_COUNTRIES.length} דגלי העולם עם שם המדינה בעברית, הבירה והיבשת. חיפוש דגל של מדינות, סינון לפי יבשת, חידון דגלים ודגלים להדפסה.`} path="/flags" structuredData={faqSchema(HUB_FAQ)} />
+    <SEO title="דגלי מדינות: כל דגלי העולם, חידון ודפים להדפסה" description={`כל ${WORLD_COUNTRIES.length} דגלי העולם עם שם המדינה בעברית, הבירה והיבשת. משחק זיהוי דגלים בשלוש רמות, כרטיסיות להדפסה ו־${COLORING_FLAGS.length} דגלים לצביעה. בחינם.`} path="/flags" structuredData={faqSchema(HUB_FAQ)} />
     <Breadcrumbs items={[HOME, DISCOVER, { label: 'דגלי מדינות' }]} />
     <Head emoji="🌍" h1="דגלי מדינות" lead={`כל דגלי המדינות במקום אחד: ${WORLD_COUNTRIES.length} דגלי העולם, עם שם המדינה בעברית, הבירה והיבשת. מחפשים דגל של מדינה מסוימת? כתבו את השם בתיבת החיפוש, או סננו לפי יבשת.`} />
+    <nav aria-label="משחק ודפים להדפסה" className="mb-6 flex flex-wrap justify-center gap-2">
+      <Link to="/flags/quiz" className="ln-btn go">🎯 משחק: של מי הדגל?</Link>
+      <Link to="/flags/print" className="ln-btn alt">🖨️ כרטיסיות ודפי צביעה</Link>
+    </nav>
 
     <div className="ln-box mb-4 space-y-3">
       <label className="block font-bold">חיפוש מדינה או בירה
@@ -109,6 +113,11 @@ export function FlagsHub() {
       <Link to="/flags/quiz" className="ln-box card-lift block"><h3 className="text-xl font-black">🎯 חידון דגלים</h3><p className="m-0">רואים דגל ובוחרים את המדינה מתוך ארבע אפשרויות — שלוש רמות קושי ורצף תשובות נכונות.</p></Link>
       <Link to="/flags/print" className="ln-box card-lift block"><h3 className="text-xl font-black">🖨️ דגלים להדפסה</h3><p className="m-0">כרטיסיות דגלים צבעוניות ודגלים לצביעה עם מקרא צבעים — לכיתה ולבית.</p></Link>
     </div>
+    <section className="ln-box mt-8" aria-label="פעילויות עם דגלים לכיתה">
+      <h2 className="text-2xl font-black">🧑‍🏫 ארבע פעילויות עם דגלים לכיתה או לבית</h2>
+      <ol className="mt-3 list-decimal space-y-3 pr-6">{FLAG_ACTIVITIES.map(a => <li key={a.title}><b>{a.title}</b> <span className="text-sm">({a.meta})</span><br />{a.text}</li>)}</ol>
+      <p className="mt-3 mb-0"><b>מה מתרגלים?</b> זיהוי מדינות ובירות, התבוננות בפרטים קטנים ועבודה בקבוצה. הכרטיסיות בדף ההדפסה: 12 בכל עמוד A4, עם שם ובירה או בלי.</p>
+    </section>
     <MoreLinks current="/flags" />
     <div className="mt-12"><SeoBody paragraphs={HUB_PARAGRAPHS} faq={HUB_FAQ} related={[{ label: 'ארץ עיר: מדינות לפי אות', href: '/tools/eretz-ir' }, { label: 'חידון בירות העולם', href: '/discover/capitals' }, { label: 'טריוויה על דגלים', href: '/trivia/countries-flags' }, { label: 'עולם ומדע', href: '/discover' }]} /></div>
     <p className="mt-6 text-xs text-[var(--muted-foreground)]">איורי הדגלים: flag-icons (רישיון MIT). כל הדגלים מוצגים במסגרת אחידה של 4:3 כדי שיהיה נוח להשוות ביניהם.</p>

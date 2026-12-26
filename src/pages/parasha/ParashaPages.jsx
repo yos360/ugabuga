@@ -38,6 +38,8 @@ function WorkbookButtons({ portions, label }) {
 }
 
 const FAQ = [
+  { q: 'אילו דפי עבודה יש לכל פרשה?', a: 'לכל אחת מ־54 הפרשות יש חוברת של 6 עמודים: שער עם פסוק, תקציר ודמויות, סידור אירועים ומושגים, שאלות, ציור, ודף תשובות למורה. החוברת קיימת בשתי רמות. בנוסף יש חידון של 10 שאלות עם תשובות ומקורות. הכול בחינם ובלי הרשמה, להדפסה או לשמירה כ־PDF.' },
+  { q: 'לאיזו כיתה מתאימה כל רמה?', a: 'ההמלצה שלנו: הרמה המותאמת לכיתות א׳–ב׳, לתלמידים מתקשים ולחינוך מיוחד, כי יש בה אותיות גדולות, פחות משימות והקפת תשובה במקום כתיבה. הרמה הרגילה מתאימה לכיתות ג׳–ו׳ ויש בה שאלות פתוחות. התקציר עצמו כתוב לגילי 6–12.' },
   { q: 'מה פרשת השבוע השבת?', a: 'הכותרת בראש הדף מציגה את הקריאה בשבת של השבוע הנבחר לפי לוח ארץ ישראל. בשבתות חג מוצגת קריאת החג במקום פרשה רגילה.' },
   { q: 'למה לפעמים יש שתי פרשות יחד?', a: 'מספר השבתות הפנויות לקריאה משתנה משנה לשנה. כדי להשלים את התורה במחזור השנתי, לפעמים מחברים שתי פרשות וקוראים אותן באותה שבת.' },
   { q: 'האם הקריאה זהה בישראל ובחוץ לארץ?', a: 'לא תמיד. יום טוב שני של גלויות עשוי לגרום להבדל בין הקריאות. החישוב כאן מיועד לארץ ישראל בלבד.' },
@@ -64,9 +66,10 @@ export function ParashaHub() {
   const [selected, setSelected] = useState(null)
   const reading = readingForDate(selected ?? today)
   return <div className="mx-auto max-w-5xl px-4 py-8" dir="rtl">
-    <SEO title="פרשת השבוע לילדים — מה קוראים השבת בארץ ישראל?" description="פרשת השבוע השבת לפי לוח ארץ ישראל: 54 פרשות עם תקצירים לילדים, שאלות ותשובות, רעיון לשולחן שבת ודף להדפסה. חיפוש פרשה לפי תאריך." path="/parasha" structuredData={faqSchema(FAQ)} />
+    <SEO title="פרשת השבוע לילדים — מה קוראים השבת בארץ ישראל?" description="פרשת השבוע השבת לפי לוח ארץ ישראל: 54 פרשות עם תקציר לילדים, שאלות ותשובות, ודפי עבודה להדפסה בשתי רמות. בחינם, עם דף תשובות למורה." path="/parasha" structuredData={faqSchema(FAQ)} />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'שבתות וחגים', href: '/holidays' }, { label: 'פרשת השבוע' }]} />
-    <h1 className="text-3xl sm:text-4xl text-center mb-6">פרשת השבוע לילדים</h1>
+    <h1 className="text-3xl sm:text-4xl text-center mb-3">פרשת השבוע לילדים: שאלות ודפי עבודה</h1>
+    <p className="mx-auto mb-6 max-w-2xl text-center text-lg">לכל 54 הפרשות: תקציר לגילי 6–12, חידון של 10 שאלות עם תשובות, וחוברת עבודה להדפסה בשתי רמות. בחינם ובלי הרשמה.</p>
     <section className="rounded-3xl border-2 border-[var(--border)] bg-[var(--postit)] p-5 sm:p-8 text-center" aria-label="הקריאה השבועית">
       <div aria-live="polite">{reading ? <>
         <h2 className="text-2xl sm:text-3xl">{reading.holiday ? 'השבת קוראים לחג: ' : selected ? 'הפרשה בשבת שנבחרה: ' : 'פרשת השבוע השבת: '}{reading.name}</h2>
@@ -78,6 +81,8 @@ export function ParashaHub() {
       <p className="text-sm mt-4">מציגים את השבת שבתאריך שנבחר או אחריו. במהלך שבת מוצגת קריאת אותו היום; המעבר לשבוע הבא בחצות לפי שעון ישראל.</p>
     </section>
     {reading?.portions?.length > 0 && <WorkbookButtons portions={reading.portions} label={`לפרשת ${reading.name}`} />}
+    {reading?.portions?.length > 0 && <p className="mt-3 text-center text-sm">הכפתור פותח תצוגה של כל העמודים, עוד לפני שמדפיסים.</p>}
+    <LessonPlan />
     <section className="mt-6 rounded-3xl border-2 border-[var(--border)] bg-[var(--card)] p-4 text-center" aria-label="הדפסה מראש">
       <p className="text-xl font-black">🗓️ למורים: מדפיסים מראש</p>
       <p>חוברות העבודה של כל הפרשות — לכל ספר או לכל השנה, בשתי רמות</p>
@@ -97,6 +102,19 @@ export function ParashaHub() {
       <p className="mt-4"><Link className="underline font-bold" to="/shabbat-times">כניסת שבת וצאת השבת לפי עיר ←</Link></p>
     </div>
   </div>
+}
+
+// What is in every workbook, and a 45-minute lesson that uses its pages in order.
+const PAGES = [['1', 'שער', 'פסוק מהפרשה והערך של השבוע', 'אותו דבר'], ['2', 'מה קורה בפרשה', 'התקציר המלא ועד 4 דמויות', 'שתי פסקאות ו־2 דמויות'], ['3', 'אירועים ומושגים', 'מסדרים את כל האירועים ומחברים מושגים', 'עד 4 אירועים ו־3 מושגים'], ['4', 'שאלות', 'נכון או לא נכון, ו־5 שאלות פתוחות', 'מקיפים תשובה אחת מכמה, בלי כתיבה'], ['5', 'חושבים ומציירים', 'שאלה לשיחה, ציור ודוגמה מהחיים', 'ציור גדול ודוגמה מהחיים'], ['6', 'דף תשובות', 'למורה ולהורה', 'למורה ולהורה']]
+const LESSON = [['5 דק׳', 'פותחים בפסוק שעל השער ושואלים: על מה תהיה הפרשה?'], ['10 דק׳', 'קוראים יחד את התקציר (עמוד 2) ומכירים את הדמויות.'], ['10 דק׳', 'בזוגות: מסדרים את האירועים ומחברים מושגים (עמוד 3).'], ['10 דק׳', 'עונים לבד על השאלות (עמוד 4) ובודקים יחד.'], ['10 דק׳', 'שיחה על הערך של השבוע, וציור (עמוד 5). מי שלא הספיק מסיים בבית.']]
+function LessonPlan() {
+  return <section className="mt-6 rounded-3xl border-2 border-[var(--border)] bg-[var(--card)] p-4 sm:p-6" aria-label="מה יש בחוברת">
+    <h2 className="text-center text-2xl font-black">מה יש בחוברת של כל פרשה?</h2>
+    <table className="mt-3 w-full text-right text-sm sm:text-base"><thead><tr className="border-b-2 border-[var(--border)]"><th scope="col" className="py-2 pe-2">עמוד</th><th scope="col" className="px-2">רמה רגילה</th><th scope="col" className="px-2">רמה מותאמת</th></tr></thead><tbody>{PAGES.map(([n, t, a, b]) => <tr key={n} className="border-b border-[var(--border)] align-top"><th scope="row" className="py-2 pe-2 font-bold">{n}. {t}</th><td className="p-2">{a}</td><td className="p-2">{b}</td></tr>)}</tbody></table>
+    <details className="mt-4"><summary className="min-h-[44px] cursor-pointer py-2 text-lg font-bold">🧑‍🏫 מערך שיעור של 45 דקות עם החוברת</summary>
+      <p className="mt-1"><b>המטרה:</b> התלמידים מספרים את סיפור הפרשה בסדר הנכון ומסבירים שלושה מושגים ממנה.</p>
+      <ol className="mt-2 space-y-1">{LESSON.map(([t, x]) => <li key={x}><b>{t}</b> · {x}</li>)}</ol></details>
+  </section>
 }
 
 function BookPrint({ book }) {
