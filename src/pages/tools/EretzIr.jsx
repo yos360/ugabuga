@@ -3,6 +3,7 @@ import SEO from '../../components/ui/SEO'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import PrintPreview from '../../components/ui/PrintPreview'
+import { ANSWER_CATS, LETTER_ANSWERS, countriesWith, examplesFor } from '../../data/eretzIrAnswers'
 import './eretz-ir.css'
 
 // Eretz-Ir (ארץ עיר) as a step-by-step flow a child can follow on a phone:
@@ -11,13 +12,16 @@ import './eretz-ir.css'
 const eretzIrFaq = [
   { q: 'איך משחקים ארץ עיר?', a: 'מגרילים אות, ובזמן קצוב כל שחקן כותב מילה שמתחילה באות הזו לכל קטגוריה – שם, עיר, ארץ, חיה, צומח, דומם ועוד. בסוף משווים: תשובה שרק לכם יש שווה 10 נקודות, תשובה שגם למישהו אחר יש שווה 5, ותשובה ריקה או לא נכונה – 0.' },
   { q: 'אפשר לשחק כמה ילדים על מכשיר אחד?', a: 'כן. בוחרים "על דף": המסך מגריל אות ומודד זמן, כל אחד כותב על דף משלו, ובסוף מוסיפים לכל שחקן נקודות בלחיצה. יש גם דף ארץ עיר מוכן להדפסה.' },
+  { q: 'איזו ארץ מתחילה באות ח׳?', a: 'חוף השנהב. זו המדינה היחידה ברשימת הדגלים שלנו שמתחילה ב־ח׳, ולכן זו האות הקשה ביותר לקטגוריית ארץ. גם ז׳, כ׳ ו־ש׳ קשות: לכל אחת יש רק שתי מדינות (זמביה וזימבבואה, כווית וכף ורדה, שוודיה ושווייץ).' },
+  { q: 'מה ההבדל בין צומח לדומם?', a: 'צומח הוא כל מה שגדל מהאדמה: עץ, פרח, ירק או פרי. דומם הוא דבר שאינו חי ואינו צומח, כמו אבן, כיסא או מפתח. לפני שמתחילים כדאי להחליט יחד אם מאכל כמו גזר מתאים גם לצומח וגם למאכל.' },
+  { q: 'יש דף תשובות לארץ עיר?', a: 'כן. למטה בעמוד בוחרים אות ורואים דוגמאות לשמונה קטגוריות, ואפשר להדפיס דף תשובות אחד לכל 22 האותיות. אלה דוגמאות ולא רשימה סגורה: כל מילה נכונה אחרת שווה אותן נקודות.' },
   { q: 'מתאים גם לילדים צעירים?', a: 'כן. בחבילה "קל" יש רק 5 קטגוריות פשוטות ואותיות נוחות, ואפשר לבחור זמן ארוך או משחק בלי טיימר.' },
 ]
 const eretzIrBody = [
   'ארץ-עיר הוא אחד המשחקים הכי ותיקים שיש. הגרסה כאן שומרת על החוויה המוכרת ופותרת את הבעיות הקבועות: הגרלת אות הוגנת (בלי לחזור על אות שכבר יצאה), טיימר שכולם רואים, וספירת נקודות פשוטה בסוף כל סיבוב.',
   'ארץ-עיר מתאים במיוחד לשולחן שבת, לנסיעה ארוכה או כהפסקה בכיתה. לילדים שאוהבים גם שאלות ידע, טריוויה היא המשך טבעי.',
 ]
-const eretzIrRelated = [{ label: 'טריוויה', href: '/tools/trivia-quiz' }, { label: 'הפכים ומילים נרדפות', href: '/words/opposites' }, { label: 'מתחם לכיתה', href: '/classroom' }]
+const eretzIrRelated = [{ label: 'טריוויה', href: '/tools/trivia-quiz' }, { label: 'הפכים ומילים נרדפות', href: '/words/opposites' }, { label: 'דגלי העולם', href: '/flags' }, { label: 'מתחם לכיתה', href: '/classroom' }]
 
 const PACKS = {
   easy: { label: 'קל', emoji: '🟢', hint: 'לקטנים', categories: ['שם', 'חיה', 'מאכל', 'צבע', 'עיר'], letters: 'אבגדהולמנסקרשת' },
@@ -48,6 +52,52 @@ function PrintSheet({ categories }) {
       </table>
       <footer>עוגה בוגה · ארץ עיר · ugabuga.co.il</footer>
     </article>
+  )
+}
+
+function AnswersSheet() {
+  return (
+    <article className="buga-a4 ei-print ei-print-answers">
+      <h2>ארץ עיר: דף תשובות</h2>
+      <p className="ei-print-sub"><span>דוגמאות לכל אות. כל מילה נכונה אחרת מתקבלת.</span></p>
+      <table>
+        <thead><tr><th>אות</th>{ANSWER_CATS.map(c => <th key={c}>{c}</th>)}</tr></thead>
+        <tbody>{LETTER_ANSWERS.map(({ letter, answers }) => <tr key={letter}><th>{letter}</th>{ANSWER_CATS.map(c => <td key={c}>{answers[c].slice(0, 2).join(', ')}</td>)}</tr>)}</tbody>
+      </table>
+      <footer>עוגה בוגה · ארץ עיר · ugabuga.co.il</footer>
+    </article>
+  )
+}
+
+// All 22 cards are in the page (search engines read them); only the chosen one is shown.
+function Answers({ onPrint }) {
+  const [open, setOpen] = useState('א')
+  const title = useRef(null)
+  // A link from a letter page: /tools/eretz-ir#ח opens that letter.
+  useEffect(() => {
+    let l = ''
+    try { l = decodeURIComponent(window.location.hash.slice(1)) } catch { /* not a letter */ }
+    if (!LETTER_ANSWERS.some(x => x.letter === l)) return
+    const t = setTimeout(() => { setOpen(l); title.current?.scrollIntoView({ block: 'start' }) }, 120)
+    return () => clearTimeout(t)
+  }, [])
+  return (
+    <section className="ei-answers" aria-labelledby="ei-answers-title">
+      <h2 id="ei-answers-title" ref={title}>תשובות לארץ עיר לפי אות</h2>
+      <p>נתקעתם? בחרו אות וקבלו דוגמאות לכל קטגוריה.</p>
+      <div className="ei-abc" role="group" aria-label="בחירת אות">
+        {LETTER_ANSWERS.map(({ letter }) => <button key={letter} type="button" className={open === letter ? 'is-on' : ''} aria-pressed={open === letter} onClick={() => setOpen(letter)}>{letter}</button>)}
+      </div>
+      {LETTER_ANSWERS.map(({ letter, answers }) => {
+        const all = countriesWith(letter)
+        return <div key={letter} className="ei-card" hidden={open !== letter}>
+          <h3>ארץ עיר באות {letter}׳</h3>
+          <dl>{ANSWER_CATS.map(c => <div key={c}><dt>{emo(c)} {c}</dt><dd>{answers[c].join(', ')}</dd></div>)}</dl>
+          <p>{all.length === 1 ? <>יש רק מדינה אחת ב־{letter}׳: <b>{all[0]}</b>.</> : <><b>{all.length} מדינות ב־{letter}׳:</b> {all.join(', ')}.</>}</p>
+        </div>
+      })}
+      <button type="button" className="ei-link" onClick={onPrint}>🖨️ דף תשובות להדפסה, כל האותיות</button>
+    </section>
   )
 }
 
@@ -128,7 +178,7 @@ export default function EretzIr() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 ei" dir="rtl">
-      <SEO title="ארץ עיר אונליין – משחק לכל המשפחה, עם טיימר, ניקוד ודף להדפסה" description="ארץ־עיר לילדים ולמשפחה: הגרלת אות, קטגוריות לפי גיל, טיימר, ספירת נקודות פשוטה ודף ארץ עיר להדפסה. משחקים בטלפון או על דף." path="/tools/eretz-ir" structuredData={faqSchema(eretzIrFaq)} />
+      <SEO title="ארץ עיר אונליין – הגרלת אות, תשובות לכל אות ודף להדפסה" description="משחק ארץ עיר בחינם ובלי הרשמה: הגרלת אות, טיימר, ניקוד ודף להדפסה. ויש גם תשובות לכל 22 האותיות: ארץ, עיר, חי, צומח, דומם, שם, מקצוע ומאכל." path="/tools/eretz-ir" structuredData={faqSchema(eretzIrFaq)} />
       <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'משחקים', href: '/games' }, { label: 'ארץ־עיר' }]} />
       <h1 className="ei-title">🗺️ ארץ עיר</h1>
 
@@ -219,6 +269,7 @@ export default function EretzIr() {
                 const m = markOf(c)
                 return <li key={c}>
                   <span className="ei-mark-q">{emo(c)} {c}: <b>{answers[c]?.trim() || '—'}</b></span>
+                  {!autoMark(c) && examplesFor(letter, c).length > 0 && <small className="ei-could">אפשר היה לכתוב: {examplesFor(letter, c).join(', ')}</small>}
                   <span className="ei-mark-btns">{[10, 5, 0].map(v => <button key={v} type="button" className={m === v ? 'is-on' : ''} aria-pressed={m === v} onClick={() => setMarks(x => ({ ...x, [c]: v }))}>{v === 10 ? '✅ 10' : v === 5 ? '🤝 5' : '❌ 0'}</button>)}</span>
                 </li>
               })}
@@ -230,6 +281,10 @@ export default function EretzIr() {
               <span className="ei-mark-btns"><button type="button" onClick={() => addPts(p, 10)}>+10</button><button type="button" onClick={() => addPts(p, 5)}>+5</button><button type="button" onClick={() => addPts(p, -5)}>−5</button></span>
             </li>)}
           </ul>}
+          {mode === 'paper' && categories.some(c => examplesFor(letter, c).length) && <details className="ei-ideas">
+            <summary>💡 מילים שאפשר היה לכתוב ב־{letter}</summary>
+            <ul>{categories.filter(c => examplesFor(letter, c).length).map(c => <li key={c}><b>{c}:</b> {examplesFor(letter, c).join(', ')}</li>)}</ul>
+          </details>}
           <div className="ei-actions">
             <button type="button" className="ei-go" onClick={nextRound}>🎲 סיבוב הבא</button>
             <button type="button" className="ei-link" onClick={endGame}>🏁 סיום המשחק</button>
@@ -246,8 +301,10 @@ export default function EretzIr() {
         {phase !== 'setup' && phase !== 'summary' && Object.keys(totals).length > 0 && <p className="ei-running">ניקוד עד עכשיו: {me.map(p => `${p === 'אני' ? 'אני' : p} ${totals[p] || 0}`).join(' · ')}</p>}
       </section>
 
+      {(phase === 'setup' || phase === 'summary') && <Answers onPrint={() => setPrinting('answers')} />}
+
       <div className="mt-10"><SeoBody paragraphs={eretzIrBody} faq={eretzIrFaq} related={eretzIrRelated} /></div>
-      {printing && <PrintPreview title="דף ארץ עיר" onClose={() => setPrinting(false)}><PrintSheet categories={categories} /></PrintPreview>}
+      {printing && <PrintPreview title={printing === 'answers' ? 'דף תשובות לארץ עיר' : 'דף ארץ עיר'} onClose={() => setPrinting(false)}>{printing === 'answers' ? <AnswersSheet /> : <PrintSheet categories={categories} />}</PrintPreview>}
     </div>
   )
 }

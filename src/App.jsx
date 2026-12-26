@@ -572,6 +572,7 @@ const OnlineGamePage = lazy(() => import('./pages/arcade/OnlineGamePage'))
 const SudokuHub = lazy(() => import('./pages/sudoku/SudokuPages').then(m => ({ default: m.SudokuHub })))
 const SudokuLevelPage = lazy(() => import('./pages/sudoku/SudokuPages').then(m => ({ default: m.SudokuLevelPage })))
 const SudokuKids = lazy(() => import('./pages/sudoku/SudokuPages').then(m => ({ default: m.SudokuKids })))
+const DailyCrosswordPage = lazy(() => import('./dailycw/DailyCrosswordPage'))
 const SudokuDaily = lazy(() => import('./pages/sudoku/SudokuPages').then(m => ({ default: m.SudokuDaily })))
 const SudokuPrint = lazy(() => import('./pages/sudoku/SudokuPages').then(m => ({ default: m.SudokuPrint })))
 const SudokuSolver = lazy(() => import('./pages/sudoku/SudokuPages').then(m => ({ default: m.SudokuSolver })))
@@ -1073,6 +1074,7 @@ export default function App() {
               <Route path="/sudoku/hard" element={<SudokuLevelPage key="hard" level="hard" />} />
               <Route path="/sudoku/very-hard" element={<SudokuLevelPage key="very-hard" level="very-hard" />} />
               <Route path="/sudoku/kids" element={<SudokuKids />} />
+              <Route path="/daily-crossword" element={<DailyCrosswordPage />} />
               <Route path="/sudoku/daily" element={<SudokuDaily />} />
               <Route path="/sudoku/print" element={<SudokuPrint />} />
               <Route path="/sudoku/solver" element={<SudokuSolver />} />

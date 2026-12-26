@@ -110,7 +110,7 @@ export function FlagsHub() {
       <Link to="/flags/print" className="ln-box card-lift block"><h3 className="text-xl font-black">🖨️ דגלים להדפסה</h3><p className="m-0">כרטיסיות דגלים צבעוניות ודגלים לצביעה עם מקרא צבעים — לכיתה ולבית.</p></Link>
     </div>
     <MoreLinks current="/flags" />
-    <div className="mt-12"><SeoBody paragraphs={HUB_PARAGRAPHS} faq={HUB_FAQ} related={[{ label: 'חידון בירות העולם', href: '/discover/capitals' }, { label: 'טריוויה על דגלים', href: '/trivia/countries-flags' }, { label: 'עולם ומדע', href: '/discover' }]} /></div>
+    <div className="mt-12"><SeoBody paragraphs={HUB_PARAGRAPHS} faq={HUB_FAQ} related={[{ label: 'ארץ עיר: מדינות לפי אות', href: '/tools/eretz-ir' }, { label: 'חידון בירות העולם', href: '/discover/capitals' }, { label: 'טריוויה על דגלים', href: '/trivia/countries-flags' }, { label: 'עולם ומדע', href: '/discover' }]} /></div>
     <p className="mt-6 text-xs text-[var(--muted-foreground)]">איורי הדגלים: flag-icons (רישיון MIT). כל הדגלים מוצגים במסגרת אחידה של 4:3 כדי שיהיה נוח להשוות ביניהם.</p>
   </Page>
 }

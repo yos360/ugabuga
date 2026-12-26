@@ -1,0 +1,53 @@
+/* The daily crossword. Same file on thinkabara.com and ugabuga.co.il. */
+.dcw { max-width: 1000px; margin: 0 auto 28px; color: #2a1d12; }
+.dcw button, .dcw a.dcw-go { font: inherit; cursor: pointer; touch-action: manipulation; }
+.dcw-load { min-height: 480px; text-align: center; }
+.dcw-tabs { display: flex; gap: 8px; justify-content: center; margin: 0 0 12px; }
+.dcw-tabs button { border: 2px solid #e3d3bf; background: #fff; color: inherit; border-radius: 999px; padding: 9px 18px; font-weight: 800; min-height: 44px; }
+.dcw-tabs button[aria-pressed=true] { background: #2a1d12; border-color: #2a1d12; color: #fff; }
+.dcw-mine { text-align: center; margin: 0 0 10px; }
+.dcw-mine button { border: 0; background: none; color: #0b6f6a; font-weight: 800; text-decoration: underline; padding: 8px; }
+.dcw-pick, .dcw-board { background: #fffdf8; border: 2px solid #e3d3bf; border-radius: 18px; padding: 14px; }
+.dcw-board { scroll-margin-top: 118px; }
+.dcw-pick { text-align: center; }
+.dcw-pick h2 { margin: 6px 0; font-size: 1.5rem; }
+.dcw-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 16px 0; }
+.dcw-chips button { border: 2px solid #e3d3bf; background: #fff; color: inherit; border-radius: 14px; padding: 10px 16px; font-weight: 700; min-height: 48px; }
+.dcw-chips button[aria-pressed=true] { background: #d8f2ee; border-color: #0b6f6a; }
+.dcw-go { display: inline-block; border: 0; background: #0b6f6a; color: #fff !important; border-radius: 999px; padding: 12px 26px; font-weight: 800 !important; text-decoration: none; min-height: 48px; }
+.dcw-go:disabled { background: #cfc5b8; cursor: default; }
+.dcw-alt { border: 2px solid #e3d3bf; background: #fff; color: inherit; border-radius: 999px; padding: 9px 16px; font-weight: 800 !important; min-height: 44px; }
+.dcw-top { display: flex; justify-content: space-between; font-size: 1.1rem; margin: 0 4px 10px; }
+.dcw-time { font-variant-numeric: tabular-nums; font-weight: 700; }
+.dcw-play { display: grid; gap: 18px; }
+.dcw-grid { display: grid; width: min(100%, calc(var(--c) * 50px), calc(var(--c) * 5.4dvh)); margin: 0 auto; }
+.dcw-grid button { aspect-ratio: 1; position: relative; margin: -.75px; padding: 0; border: 1.5px solid #2a1d12; border-radius: 0; background: #fff; color: #2a1d12; font-weight: 800 !important; font-size: clamp(16px, 5vw, 25px) !important; line-height: 1; min-width: 0; }
+.dcw-grid small { position: absolute; top: 2px; inset-inline-start: 3px; font-size: 10px; font-weight: 600; line-height: 1; }
+.dcw-grid .on { background: #d8f2ee; }
+.dcw-grid .cur { background: #ffd166; }
+.dcw-grid .ok { color: #1d7a3a; }
+.dcw-grid .bad { background: #ffd9d4; color: #b3261e; }
+.dcw-board.won .dcw-grid button { background: #e5f6e8; }
+.dcw-clue { display: flex; align-items: center; gap: 6px; background: #2a1d12; color: #fff; border-radius: 12px; margin: 10px auto; min-height: 58px; max-width: 520px; }
+.dcw-clue span { flex: 1; text-align: center; font-size: 1.05rem; line-height: 1.3; padding: 6px 0; }
+.dcw-clue b { color: #ffd166; margin-inline-end: 4px; }
+.dcw-clue button { border: 0; background: none; color: #fff; font-size: 1.9rem; width: 46px; align-self: stretch; }
+.dcw-keys { max-width: 520px; margin: 0 auto; user-select: none; -webkit-user-select: none; }
+.dcw-keys div { display: flex; gap: 4px; justify-content: center; margin-bottom: 5px; }
+.dcw-keys button { flex: 1 1 0; max-width: 48px; min-width: 0; height: 46px; padding: 0; border: 0; border-radius: 7px; background: #eadfce; color: #2a1d12; font-weight: 800 !important; font-size: 1.15rem !important; }
+.dcw-keys button:active { background: #ffd166; }
+.dcw-keys .wide { flex-grow: 1.6; max-width: 70px; }
+.dcw-note { text-align: center; font-weight: 700; min-height: 1.5em; margin: 6px 0; }
+.dcw-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.dcw-lists { display: grid; gap: 14px; align-content: start; }
+.dcw-lists h2 { margin: 0 0 4px; font-size: 1.15rem; }
+.dcw-lists ul { list-style: none; margin: 0; padding: 0; }
+.dcw-lists li { margin: 0; }
+.dcw-lists button { width: 100%; text-align: start; border: 0; background: none; color: inherit; padding: 8px; border-radius: 8px; line-height: 1.35; }
+.dcw-lists .has { opacity: .6; }
+.dcw-lists .on { background: #d8f2ee; opacity: 1; }
+.dcw-win { text-align: center; background: #e5f6e8; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+.dcw-win strong { font-size: 1.5rem; }
+.dcw-win p { margin: 6px 0 12px; }
+.dcw-win .dcw-small { margin: 10px 0 0; font-size: .95rem; }
+@media (min-width: 820px) { .dcw-play { grid-template-columns: minmax(0, 540px) 1fr; } .dcw-pick, .dcw-board { padding: 20px; } }
