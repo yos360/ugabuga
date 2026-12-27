@@ -10,6 +10,7 @@ import { newSeed } from '../../motor/rng'
 import { parsePageRange, pageKind } from '../../utils/pageRange'
 import { GRADES, gradesOf } from '../../booklets/grades'
 import { CHANNEL_GO } from '../../data/brand'
+import QuickAnswer from '../../components/ui/QuickAnswer'
 import PlannerBanner from '../../components/ui/PlannerBanner'
 import './booklets.css'
 
@@ -24,11 +25,13 @@ function useBooklet(b) {
   return Booklet
 }
 
+const hasAnswers = b => b.pages.some(p => p.includes('תשוב'))
+
 function Card({ b }) {
   return <Link to={bookletHref(b)} className="booklet-card wobbly flex flex-col border-2 border-[var(--border)] bg-[var(--card)] p-5 sketch-shadow-sm transition-transform hover:-translate-y-1">
     <span className="text-4xl" aria-hidden="true">{b.emoji}</span>
     <h2 className="mt-1 text-2xl font-bold">{b.title}</h2>
-    <p className="text-sm font-bold text-[var(--muted-foreground)]">{b.audience} · {b.pages.length} עמודים · PDF</p>
+    <p className="text-sm font-bold text-[var(--muted-foreground)]">{b.audience} · {b.pages.length} עמודים · PDF{hasAnswers(b) ? ' · עם תשובות' : ''}</p>
     <p className="mt-2 flex-1 text-[var(--muted-foreground)]">{b.pages.slice(1, 6).join(' · ')}…</p>
     <span className="mt-3 font-bold underline decoration-dashed">לחוברת ←</span>
   </Link>
@@ -56,6 +59,15 @@ const learningSchema = b => ({
 const STAGE_GRADES ={ 'יסודי': [1, 2, 3, 4, 5, 6], 'חטיבת ביניים': [7, 8, 9] }
 const Chip = ({ on, onClick, children }) => <button type="button" aria-pressed={on} onClick={onClick} className={`min-h-[44px] rounded-full border-2 px-4 font-bold ${on ? 'border-violet-600 bg-violet-600 text-white' : 'border-[var(--border)] bg-[var(--card)]'}`}>{children}</button>
 
+const HUB_FAQ = [
+  { q: 'החוברות באמת בחינם?', a: 'כן. כל החוברות בחינם ובלי הרשמה, להדפסה או להורדה כקובץ PDF.' },
+  { q: 'יש דף תשובות?', a: `כן, ב־${BOOKLETS.filter(hasAnswers).length} מתוך ${BOOKLETS.length} החוברות, וזה כתוב על כל חוברת. בחלון ההדפסה אפשר לבחור חוברת לתלמיד בלי דף התשובות, או רק את דף התשובות.` },
+  { q: 'החוברות מתאימות לתוכנית הלימודים?', a: 'החוברות לפי כיתה עוסקות בנושאים שנלמדים בדרך כלל באותה כיתה. אלה חוברות תרגול של עוגה בוגה ולא חוברות רשמיות של משרד החינוך, ולכן כדאי להציץ ברשימת העמודים ולבדוק מה כבר נלמד אצלכם.' },
+  { q: 'אפשר להדפיס רק חלק מהחוברת?', a: 'כן. בחלון ההדפסה כותבים אילו עמודים רוצים, למשל 2 עד 5.' },
+]
+// One row of the short answer: how many booklets each stage has, and in which subjects.
+const stageRow = s => { const list = BOOKLETS.filter(b => stageOf(b) === s); return [s, `${list.length} חוברות: ${SUBJECTS.map(x => x[0]).filter(x => list.some(b => subjectOf(b) === x)).join(', ')}`] }
+
 export function BookletsHub() {
   const [stage, setStage] = useState(null), [grade, setGrade] = useState(null), [subject, setSubject] = useState(null)
   const inLevel = b => (!stage || stageOf(b) === stage) && (!grade || gradesOf(b.audience).includes(grade))
@@ -63,10 +75,10 @@ export function BookletsHub() {
   const subjects = [...SUBJECTS.map(s => s[0]), 'עוד'].filter(s => BOOKLETS.some(b => subjectOf(b) === s && inLevel(b)))
   const grades = (STAGE_GRADES[stage] || []).filter(n => BOOKLETS.some(b => stageOf(b) === stage && gradesOf(b.audience).includes(n)))
   return <div className="mx-auto max-w-5xl px-4 py-8" dir="rtl">
-    <SEO title="חוברות עבודה להדפסה — PDF בחינם לגן ולבית הספר" description={`${BOOKLETS.length} חוברות עבודה להדפסה בחינם, מגיל 3 ועד התיכון: חשבון, עברית, אנגלית, מדעים, תנ״ך, היסטוריה וגאוגרפיה. כל חוברת להורדה כ־PDF, עם דף תשובות ותעודת סיום.`} path="/booklets" />
+    <SEO title="חוברות עבודה להדפסה בחינם לילדים, PDF מהגן עד התיכון" description={`${BOOKLETS.length} חוברות עבודה להדפסה בחינם, מגיל 3 ועד התיכון: חשבון, עברית, אנגלית, מדעים, תנ״ך, היסטוריה וגאוגרפיה. להורדה כ־PDF בלי הרשמה, עם תעודת סיום, וכמעט בכולן דף תשובות.`} path="/booklets" structuredData={faqSchema(HUB_FAQ)} />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'דפים להדפסה', href: '/printables' }, { label: CRUMB.label }]} />
-    <h1 className="mb-2 text-center text-4xl sm:text-5xl"><span aria-hidden="true">📚 </span>חוברות עבודה להדפסה</h1>
-    <p className="mx-auto mb-8 max-w-2xl text-center text-lg text-[var(--muted-foreground)]">חוברות שלמות לפי כיתה ונושא, להדפסה או לשמירה כ־PDF. בכל חוברת יש שער עם שם הילד, עמודי תרגול מגוונים ותעודת סיום.</p>
+    <h1 className="mb-2 text-center text-4xl sm:text-5xl"><span aria-hidden="true">📚 </span>חוברות עבודה להדפסה בחינם</h1>
+    <p className="mx-auto mb-8 max-w-2xl text-center text-lg text-[var(--muted-foreground)]">{BOOKLETS.length} חוברות שלמות לפי כיתה ונושא, מגיל 3 ועד התיכון, להדפסה או להורדה כ־PDF. בלי הרשמה. בכל חוברת יש שער עם שם הילד, עמודי תרגול ותעודת סיום.</p>
     <div className="mb-3 flex flex-wrap justify-center gap-2" role="group" aria-label="גיל">
       <Chip on={!stage} onClick={() => { setStage(null); setGrade(null) }}>כל הגילאים</Chip>
       {STAGES.map(s => <Chip key={s} on={stage === s} onClick={() => { setStage(s); setGrade(null); setSubject(null) }}>{s}</Chip>)}
@@ -83,7 +95,8 @@ export function BookletsHub() {
     <p className="mb-3 text-center font-bold text-[var(--muted-foreground)]" aria-live="polite">{shown.length} חוברות</p>
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{shown.map(b => <Card key={b.slug} b={b} />)}</div>
     <PlannerBanner className="mt-10" />
-    <div className="mt-10"><SeoBody paragraphs={[
+    <QuickAnswer q="אילו חוברות יש לכל גיל?" a="בוחרים למעלה שלב, כיתה ומקצוע, ורואים רק את החוברות שמתאימות. על כל חוברת כתוב כמה עמודים יש בה ואם יש דף תשובות." rows={STAGES.map(stageRow)} updated="2026-12-27" />
+    <div className="mt-10"><SeoBody faq={HUB_FAQ} paragraphs={[
       'חוברת עבודה נותנת לילד משהו שדף בודד לא נותן: התחלה, אמצע וסוף. יש שער שכותבים עליו את השם, עמודים שמתקדמים בהדרגה, ותעודה בסוף שאפשר לתלות על המקרר.',
       'כל החוברות כאן בחינם ובלי הרשמה. פותחים את החוברת, רואים את כל העמודים בתצוגה מקדימה, ובוחרים אם להדפיס או לשמור כ־PDF ולשלוח לטלפון או למורה.',
     ]} related={[{ label: 'כל הדפים להדפסה', href: '/printables' }, { label: 'חוברת הכנה לכיתה א׳', href: '/classroom/first-grade' }, { label: 'דפי עבודה לגן חובה', href: '/printables/kindergarten-worksheets' }]} /></div>

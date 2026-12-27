@@ -1,9 +1,11 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import QuickAnswer from '../../components/ui/QuickAnswer'
-import { PLANNED_SOUNDS, SOUNDS } from '../../data/speech/sounds'
+import { PLANNED_SOUNDS, SOUNDS, itemsFor, loadSound } from '../../data/speech/sounds'
+import { buildSheets } from './speechSheets'
 import SpeechNote from './SpeechNote'
 import { LANGUAGE_HUB, LANGUAGE_PAGES } from '../../data/speech/language'
 import BuyingGuideLink from '../../components/ui/BuyingGuideLink'
@@ -29,12 +31,40 @@ const AWARENESS = [
   ['✏️', 'דפי עבודה לגן חובה — צלילים, חרוזים והברות', '/printables/kindergarten-worksheets'],
 ]
 
+// What to print for which goal: only pages that already exist on the site.
+const GOALS = [
+  ['היגוי של צליל אחד', 'כרטיסיות, בינגו, לוטו וזיכרון עם מילים של הצליל', '/speech/sounds/r', 'דוגמה: הצליל ר׳'],
+  ['כמה צלילים באותו דף', 'בוחרים צלילים, מיקום ורמה', '/speech/card-maker', 'מחולל הכרטיסיות'],
+  ['להבחין בין שני צלילים', 'זוגות מילים כמו כף ותף', '/speech/minimal-pairs', 'זוגות מינימליים'],
+  ['אוצר מילים ומיון', 'בינגו קטגוריות ודפי מיון', '/speech/language/categories', 'קטגוריות ושיום'],
+  ['ילד שעדיין לא מדבר, או מדבר מעט', 'לוחות תקשורת תת״ח, A4 או A3', '/speech/aac', 'לוחות תקשורת'],
+  ['תרגול בבית בין הפגישות', 'יומן תרגול ומכתב להורים', '/speech/tools/practice-sheets', 'דפי עבודה לקלינאית'],
+]
+
+// Small pictures of the real sheets, drawn by the same code that prints them.
+function SheetsPeek() {
+  const [items, setItems] = useState(null)
+  useEffect(() => { let live = true; loadSound('r').then(d => { if (live && d) setItems(itemsFor(d, 'words', 'initial')) }); return () => { live = false } }, [])
+  const sheets = items ? [['cards', 'כרטיסיות עם תמונות'], ['bingo', 'בינגו'], ['log', 'טבלת תרגול בבית']].map(([type, label]) => [type, label, buildSheets(type, items, { per: 12, size: 3, boards: 1, title: label, soundLabel: 'הצליל ר׳' })[0]]) : []
+  return <section aria-labelledby="sp-peek" className="mt-10">
+    <h2 id="sp-peek" className="mb-2 text-center text-3xl font-black">🖨️ כך נראים הדפים</h2>
+    <p className="mb-4 text-center text-[var(--muted-foreground)]">שלושה דפי A4 של הצליל ר׳. אותם דפים יש לכל הצלילים, להדפסה או כקובץ PDF</p>
+    <div className="mx-auto grid min-h-[150px] max-w-3xl grid-cols-3 gap-3 sm:gap-5">
+      {sheets.map(([type, label, sheet]) => sheet && <Link key={type} to="/speech/sounds/r" className="block text-center font-bold">
+        <span className="block border-2 border-[var(--border)] bg-white p-1 sketch-shadow-sm sm:p-2" aria-hidden="true">{sheet.svg}</span>
+        <span className="mt-2 block text-sm sm:text-base">{label}</span>
+      </Link>)}
+    </div>
+  </section>
+}
+
 const faq = [
   { q: 'למי מיועדים החומרים?', a: 'לקלינאיות וקלינאי תקשורת שמחפשים חומרי תרגול מוכנים לפגישה ולשיעורי בית, ולהורים שהקלינאית ביקשה מהם לתרגל בבית. גם גננות וצוותי חינוך מיוחד משתמשים בכרטיסיות ובמשחקים.' },
   { q: 'החומרים מחליפים טיפול?', a: 'לא. אלה חומרי תרגול והעשרה בלבד. אם יש דאגה לגבי הדיבור או השפה של ילד/ה, כדאי לפנות לקלינאי/ת תקשורת להערכה, וגם לבדוק שמיעה.' },
   { q: 'איך המילים מסודרות?', a: 'לפי הצליל ולא לפי האות: מילה נכנסת לרשימה לפי איך שהיא נשמעת. למשל "שׂמלה" נמצאת בצליל ס׳, כי השין השמאלית נשמעת ס׳. בכל צליל יש מילים בתחילת המילה, באמצע ובסוף, צירופי עיצורים, הברות, משפטים וסיפור.' },
   { q: 'יש כאן בדיקת הגייה או הקלטה?', a: 'לא. אין הקלטה של ילדים ואין "ציון הגייה" אוטומטי — בדיקה כזו אינה אמינה. אפשר לשמוע כל מילה, ולתרגל עם מונה חזרות שסופר ניסיונות בלבד.' },
   { q: 'אילו צלילים יש?', a: (() => { const left = PLANNED_SOUNDS.filter(p => !SOUNDS.some(s => s.id === p.id)).map(p => p.label); return `${SOUNDS.map(s => s.label).join(', ')}.${left.length ? ` בהמשך יתווספו ${left.join(', ')}.` : ' לכל צליל יש מילים בתחילת, באמצע ובסוף המילה, עם תמונות.'}` })() },
+  { q: 'על מה מתבסס המידע להורים?', a: 'בעמודים על התפתחות שפה, על גיל רכישת הצלילים ועל גמגום יש רשימת מקורות בסוף העמוד, בהם משרד החינוך, האגודה הישראלית של קלינאי תקשורת ו־ASHA, האיגוד האמריקאי בתחום.' },
   { q: 'זה חינם?', a: 'כן — כל העמודים, הכרטיסיות והמשחקים חינמיים, בלי הרשמה, לבית, לגן ולקליניקה.' },
 ]
 
@@ -46,14 +76,14 @@ const Card = ([emoji, title, desc, href]) => <Link key={href} to={href} classNam
 
 export default function SpeechHub() {
   return <div className="mx-auto max-w-5xl px-4 py-8 buga-fade-in" dir="rtl">
-    <SEO title="קלינאות תקשורת: חומרים לתרגול היגוי ושפה להדפסה" description="חומרים לקלינאית תקשורת ולהורים: מילים לפי צליל ומיקום עם שמע, כרטיסיות היגוי, בינגו ולוטו להדפסה, זוגות מינימליים ומידע על התפתחות שפה. חינם, בלי הרשמה." path="/speech" structuredData={faqSchema(faq)} />
+    <SEO title="קלינאות תקשורת: חומרים לתרגול היגוי ושפה להדפסה" description="פעילויות להדפסה לקלינאית תקשורת ולהורים: מילים לפי צליל ומיקום עם שמע, כרטיסיות היגוי, בינגו ולוטו להדפסה, זוגות מינימליים ומידע על התפתחות שפה. חינם, בלי הרשמה." path="/speech" structuredData={faqSchema(faq)} />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'קלינאות תקשורת' }]} />
     <h1 className="mb-2 text-center text-4xl font-black sm:text-5xl"><span aria-hidden="true">🗣️ </span>קלינאות תקשורת: חומרים לתרגול היגוי ושפה</h1>
-    <p className="mb-4 text-center font-hand text-lg text-[var(--muted-foreground)]">לקלינאיות, להורים ולגננות — לתרגל בבית, בגן ובטיפול</p>
+    <p className="mb-4 text-center font-hand text-lg text-[var(--muted-foreground)]">פעילויות להדפסה לקלינאיות, להורים ולגננות. לתרגל בבית, בגן ובטיפול</p>
     <QuickAnswer q="איפה מוצאים חומרים לקלינאית תקשורת בעברית?"
       a="כאן: לכל צליל יש עמוד עם מילים בתחילת המילה, באמצע ובסוף, צירופים, הברות, משפטים וסיפור — עם שמע ומצב תרגול — ודפי עבודה להדפסה: כרטיסיות עם תמונות, בינגו, לוטו, זיכרון וטבלת תרגול בבית. המחולל משלב כמה צלילים באותו דף."
       rows={[['צלילים', SOUNDS.map(s => s.label).join(', ')], ['כלים', 'מחולל כרטיסיות, זוגות מינימליים, לוחות תקשורת תת״ח, דפי מעקב ותעודות'], ['שפה', 'קטגוריות, שאלות מי/מה/איפה, הוראות, רצף וסיפור'], ['להורים', 'התפתחות שפה לפי גיל, גיל רכישת הצלילים'], ['מחיר', 'חינם, בלי הרשמה']]}
-      updated="2026-10-24" />
+      updated="2026-12-27" />
     <SpeechNote />
 
     <section aria-labelledby="sp-sounds" className="mt-10">
@@ -71,6 +101,18 @@ export default function SpeechHub() {
             </div>
         })}
       </div>
+    </section>
+
+    <SheetsPeek />
+
+    <section aria-labelledby="sp-goals" className="mx-auto mt-10 max-w-3xl">
+      <h2 id="sp-goals" className="mb-4 text-center text-3xl font-black">🎯 מה להדפיס לפי מטרה</h2>
+      <ul className="divide-y divide-[var(--border)] rounded-2xl border border-[var(--border)] bg-white px-4">
+        {GOALS.map(([goal, what, href, label]) => <li key={goal} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <span><b className="block">{goal}</b><span className="text-[var(--muted-foreground)]">{what}</span></span>
+          <Link to={href} className="inline-flex min-h-[44px] shrink-0 items-center font-bold underline">{label} ←</Link>
+        </li>)}
+      </ul>
     </section>
 
     <section aria-labelledby="sp-tools" className="mt-10">

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
+import QuickAnswer from '../../components/ui/QuickAnswer'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import PrintPreview from '../../components/ui/PrintPreview'
 import { LANGS, LANG_CODES, languageTopics, languageTopic } from '../../data/languages'
@@ -434,12 +435,26 @@ export function LanguageHome() {
   </div>
 }
 
+const countWords = topics => topics.reduce((n, x) => n + x.words.length, 0)
+const LANGUAGE_STEPS = [
+  ['גיל 4–5', 'רואים תמונה, לוחצים ושומעים. נושא אחד בכל פעם, למשל צבעים או חיות. לא צריך לדעת לקרוא.'],
+  ['גיל 6–7', 'משחק התמונות של הנושא, ואחר כך כרטיסיות זיכרון או דף ״מתחו קו״ להדפסה.'],
+  ['גיל 8 ומעלה', 'המבחן הגדול עם נקודות ובונוסים (בכל השפות חוץ מאנגלית), ואז אותו נושא בשפה נוספת כדי להשוות.'],
+]
+const HUB_FAQ = [
+  { q: 'זה בחינם?', a: 'כן. כל השפות, המשחקים, המבחנים והדפים להדפסה בחינם ובלי הרשמה.' },
+  { q: 'מאיזה גיל אפשר להתחיל?', a: 'מגיל 4, עם התמונות והקול. לא צריך לדעת לקרוא.' },
+  { q: 'לומדים כאן גם לדבר במשפטים?', a: 'כאן לומדים מילים ראשונות ומילות נימוס, לא שיחה מלאה. באנגלית יש באתר גם דקדוק, קטעי קריאה ותרגול לפי כיתה.' },
+  { q: 'למה אין שפת סימנים?', a: 'שפת סימנים צריכה איורים או סרטונים מדויקים של כל סימן, וסימן לא מדויק מלמד טעות. נוסיף אותה רק עם מקור מוסמך.' },
+]
+
 export function LanguagesHub() {
+  const rows = [['אנגלית', ENGLISH_TOPICS], ...LANG_CODES.map(code => [LANGS[code].name, languageTopics(code)])].map(([name, topics]) => [name, `${countWords(topics)} מילים ב־${topics.length} נושאים`])
   return <div className="mx-auto max-w-5xl px-4 py-8 buga-fade-in" dir="rtl">
-    <SEO title="שפות לילדים — מילים ראשונות ב-6 שפות עם תמונות והגייה" description="מילים ראשונות לילדים ב-6 שפות: אנגלית, צרפתית, ספרדית, רוסית, ערבית ואמהרית — עם תמונה, הגייה בעברית, משחק וכרטיסיות להדפסה. חינם." path="/languages" />
+    <SEO title="לימוד שפות לילדים בחינם: 6 שפות עם תמונות והגייה" description="לימוד שפות לילדים בחינם ובלי הרשמה, עם הסברים בעברית: אנגלית, צרפתית, ספרדית, רוסית, ערבית ואמהרית. לכל מילה תמונה, קול והגייה באותיות עבריות, ויש משחקים וכרטיסיות להדפסה." path="/languages" structuredData={faqSchema(HUB_FAQ)} />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'שפות לילדים' }]} />
-    <h1 className="mb-3 text-center text-4xl sm:text-5xl">🌍 שפות לילדים</h1>
-    <p className="mx-auto mb-8 max-w-2xl text-center text-lg text-[var(--muted-foreground)]">מילים ראשונות בשש שפות — לסבא וסבתא שמדברים רוסית או אמהרית, לטיול לחו״ל, או סתם בשביל הכיף. עם תמונה, קול, הגייה בעברית, דפים להדפסה — ובכל שפה מחכה המבחן הגדול עם נקודות ובונוסים 📝</p>
+    <h1 className="mb-3 text-center text-4xl sm:text-5xl">🌍 לימוד שפות לילדים</h1>
+    <p className="mx-auto mb-8 max-w-2xl text-center text-lg text-[var(--muted-foreground)]">מילים ראשונות בשש שפות, בחינם ובלי הרשמה: לסבא וסבתא שמדברים רוסית או אמהרית, לטיול לחו״ל, או סתם בשביל הכיף. לכל מילה יש תמונה, קול והגייה בעברית, ויש גם משחקים ודפים להדפסה.</p>
     <div className="mb-10 grid grid-cols-2 gap-3 sm:grid-cols-3">
       <Link to="/english" className="flex flex-col items-center rounded-2xl border-2 border-[var(--border)] bg-white p-5 text-center shadow-sm transition hover:-translate-y-0.5">
         <span className="text-5xl">🇬🇧</span><b className="mt-2 text-2xl">אנגלית</b><span dir="ltr" className="text-[var(--muted-foreground)]">hello</span>
@@ -449,9 +464,14 @@ export function LanguagesHub() {
         <span className="text-[var(--muted-foreground)]"><Word code={code} className="font-normal">{LANGS[code].hello}</Word></span>
       </Link>)}
     </div>
+    <section aria-labelledby="lang-path" className="mx-auto mb-8 max-w-3xl">
+      <h2 id="lang-path" className="mb-3 text-center text-3xl">איך מתחילים, לפי גיל</h2>
+      <ol className="grid gap-3 sm:grid-cols-3">{LANGUAGE_STEPS.map(([age, text]) => <li key={age} className="rounded-2xl border-2 border-[var(--border)] bg-[var(--postit)] p-4"><b className="block text-xl">{age}</b>{text}</li>)}</ol>
+    </section>
+    <QuickAnswer q="אילו שפות יש וכמה מילים בכל אחת?" a="שש שפות. כל מילה מופיעה עם תמונה, תרגום והגייה באותיות עבריות, ואפשר ללחוץ ולשמוע אותה." rows={rows} updated="2026-12-27" />
     <SeoBody paragraphs={[
       'בכל שפה אותם נושאים: מילות נימוס, צבעים, מספרים מ-1 עד 10, חיות, אוכל, הגוף, דברים בבית וברחוב, טבע, בגדים, אנשים, בית ספר, ירקות ומתוקים ומשחקים. כך אפשר ללמוד את אותה מילה בכמה שפות, ולהשוות. כל מילה נבדקת מול השמות שדוברי השפה עצמם נותנים לתמונה שלה.',
       VERIFIED + ' בערבית המילים בערבית ספרותית, עם ניקוד.',
-    ]} faq={[{ q: 'למה אין שפת סימנים?', a: 'שפת סימנים צריכה איורים או סרטונים מדויקים של כל סימן, וסימן לא מדויק מלמד טעות. נוסיף אותה רק עם מקור מוסמך.' }]} related={[{ label: 'אנגלית לילדים', href: '/english' }, { label: 'אותיות באנגלית', href: '/abc' }]} />
+    ]} faq={HUB_FAQ} related={[{ label: 'אנגלית לילדים', href: '/english' }, { label: 'אותיות באנגלית', href: '/abc' }]} />
   </div>
 }

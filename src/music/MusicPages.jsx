@@ -27,23 +27,48 @@ function LabelsChoice({ value, onChange }) {
   </div>
 }
 
+// A first path for beginners, made only of pages that exist here. Song counts come from the song list.
+const songsAt = lv => SONGS.filter(s => s.level === lv).length
+const MUSIC_STEPS = [
+  ['מכירים את הקלידים', 'מנגנים חופשי ורואים את שם כל תו: דו, רה, מי.', '/music/piano', 'לפסנתר'],
+  ['מנגנים שיר ראשון', `${songsAt(1)} שירים למתחילים. הקליד הבא נדלק, ואפשר להאט.`, '/music/songs', 'לשירים'],
+  ['לומדים לקרוא תווים', 'משחק: איזה תו זה? מהחמשה אל הפסנתר.', '/music/read-notes', 'למשחק התווים'],
+  ['כותבים ומתרגלים על נייר', 'חוברת תווים להדפסה, 15 עמודים, לכיתות א׳ עד ד׳ ולמתחילים.', '/booklets/music-notes', 'לחוברת'],
+  ['שירים מתקדמים יותר', `עוד ${songsAt(2) + songsAt(3)} שירים, עד ״לאליזה״ של בטהובן.`, '/music/songs', 'לשירים'],
+  ['מבינים מה שומעים', 'קצב, סולם, מז׳ור ומינור, עם דוגמאות שמתנגנות.', '/music/concepts', 'למושגים'],
+]
+
 // ── /music ───────────────────────────────
 export function MusicHub() {
   const faq = [
+    { q: 'זה באמת בחינם?', a: 'כן. הפסנתר, השירים, משחק התווים, האקורדים, המטרונום והטיונר בחינם ובלי הרשמה.' },
+    { q: 'זה מחליף מורה?', a: 'לא. זו התחלה טובה לבד או עם הורה. האתר לא שומע ולא מתקן נגינה בכלי אמיתי, ומי שרוצה ללמוד טכניקה ייעזר במורה.' },
     { q: 'צריך פסנתר אמיתי?', a: 'לא. הפסנתר באתר עובד במחשב, בטאבלט ובטלפון. מי שיש לו פסנתר או אורגנית בבית יכול ללמוד כאן ולנגן שם.' },
     { q: 'השירים באמת חופשיים מזכויות יוצרים?', a: 'כן. בחרנו רק מנגינות עממיות או של מלחינים שנפטרו לפני הרבה שנים, כמו בטהובן, מוצרט וברהמס.' },
     { q: 'מאיזה גיל אפשר להתחיל?', a: 'כבר מגיל 4–5 עם השירים הקלים, כשהקליד הבא נדלק בירוק ורק צריך ללחוץ עליו.' },
   ]
   return <div className="mx-auto max-w-5xl px-4 py-8 buga-fade-in" dir="rtl">
-    <SEO title="לימוד מוזיקה לילדים — פסנתר, שירים, תווים ואקורדים" description="אזור מוזיקה בחינם: פסנתר אונליין, לימוד שירים בפסנתר עם קלידים שנדלקים, קריאת תווים, אקורדים לגיטרה, מושגים וסגנונות במוזיקה. בלי הרשמה." path="/music" structuredData={faqSchema(faq)} />
+    <SEO title="לימוד מוזיקה לילדים אונליין בחינם: פסנתר, שירים ותווים" description={`לימוד מוזיקה לילדים אונליין, בחינם ובעברית, מגיל 4–5: פסנתר על המסך, ${SONGS.length} שירים עם קלידים שנדלקים, משחק קריאת תווים, אקורדים לגיטרה וקורס פסנתר של 7 שיעורים.`} path="/music" structuredData={faqSchema(faq)} />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'מוזיקה' }]} />
-    <h1 className="text-4xl sm:text-5xl text-center mb-2"><span aria-hidden="true">🎵 </span>לומדים מוזיקה</h1>
-    <p className="text-center font-hand text-lg text-[var(--muted-foreground)] mb-6">פסנתר, שירים, תווים ואקורדים — מנגנים ולומדים באותו רגע</p>
+    <h1 className="text-4xl sm:text-5xl text-center mb-2"><span aria-hidden="true">🎵 </span>לימוד מוזיקה לילדים</h1>
+    <p className="text-center font-hand text-lg text-[var(--muted-foreground)] mb-6">פסנתר, שירים, תווים ואקורדים, אונליין ובחינם, מגיל 4–5</p>
     <div className="music-card mb-8"><WidePiano from={48} to={84} labels="solfege" /><p className="mt-3 text-center text-sm text-[var(--muted-foreground)]">נסו! לוחצים על הקלידים או על המקלדת (A, S, D…)</p></div>
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {MUSIC_SECTIONS.map(([to, e, t, d]) => <Link key={to} to={to} className="wobbly card-lift border-2 border-[var(--border)] bg-[var(--card)] sketch-shadow p-5 text-right">
         <div className="text-4xl mb-2" aria-hidden="true">{e}</div><h2 className="text-2xl font-bold">{t}</h2><p className="text-[var(--muted-foreground)]">{d}</p></Link>)}
     </div>
+    <section aria-labelledby="music-path" className="mx-auto mt-12 max-w-3xl">
+      <h2 id="music-path" className="mb-1 text-center text-3xl font-black">מאיפה מתחילים? שישה צעדים</h2>
+      <p className="mb-4 text-center text-[var(--muted-foreground)]">עוברים לצעד הבא כשהקודם כבר קל. אין מבחן ואין לוח זמנים.</p>
+      <ol className="divide-y divide-[var(--border)] rounded-2xl border-2 border-[var(--border)] bg-white px-4">
+        {MUSIC_STEPS.map(([title, text, to, label], i) => <li key={title} className="flex items-center gap-3 py-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--yellow)] font-black" aria-hidden="true">{i + 1}</span>
+          <span className="flex-1"><b className="block text-lg">{title}</b><span className="text-[var(--muted-foreground)]">{text}</span></span>
+          <Link to={to} className="inline-flex min-h-[44px] shrink-0 items-center font-bold underline">{label} ←</Link>
+        </li>)}
+      </ol>
+      <Link to="/courses/piano" className="mt-4 flex min-h-[56px] items-center justify-center rounded-2xl bg-violet-700 px-5 py-3 text-center text-lg font-black text-white">🎹 מעדיפים שיעורים לפי הסדר? קורס פסנתר בחינם, 7 שיעורים, מגיל 6 ←</Link>
+    </section>
     <div className="mt-12"><SeoBody paragraphs={['אזור המוזיקה של עוגה בוגה נבנה כדי שכל ילד — וגם כל מבוגר — יוכל להתחיל לנגן בלי מורה ובלי כלי בבית. הפסנתר עובד ישר בדפדפן, והשירים מלמדים את עצמם: הקליד הבא נדלק, לוחצים, וממשיכים.', 'מעבר לשירים יש משחק קריאת תווים שמחבר בין החמשה לפסנתר, דיאגרמות של אקורדים לגיטרה עם השמעה, מילון מושגים עם הדגמות שומעים, וסיור קצר בסגנונות — מבלוז ועד מוזיקה מזרחית. הכול חינם ובלי הרשמה.']} faq={faq} related={[{ label: 'דף תווים ריק להדפסה', href: '/printables/music-paper' }, { label: 'משחקים לכיתה', href: '/games/classroom' }]} /></div>
   </div>
 }
