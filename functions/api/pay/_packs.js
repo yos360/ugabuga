@@ -22,6 +22,11 @@ export const PACKS = {
   video: { sum: '9.99', name: 'סרטון מתמונות באיכות גבוהה', page: '/tools/photo-video', meta: s => /^[a-z0-9]{6,20}$/.test(s) },
   // Owner 22.12.2026: the video studio, clean Full HD downloads for 30 days on the buyer's device.
   videostudio: { sum: '9.99', name: 'סטודיו וידאו בלי סימן מים ל-30 יום', page: '/tools/video-maker', meta: s => s === 'studio' },
+  // Owner 27.12.2026: the memory movie maker, the same numbers as on Thinkabara in dollars, rounded, in shekels. Free up to 10 photos.
+  // One payment opens clean movies of that size for 30 days on the buyer's device.
+  movie30: { sum: '10', name: 'סרט מתמונות, עד 30 תמונות', page: '/tools/memory-movie', meta: s => s === '' },
+  movie100: { sum: '30', name: 'סרט מתמונות, עד 100 תמונות', page: '/tools/memory-movie', meta: s => s === '' },
+  movie200: { sum: '50', name: 'סרט מתמונות, עד 200 תמונות', page: '/tools/memory-movie', meta: s => s === '' },
   test: { sum: '1', name: 'תשלום בדיקה', page: '/', meta: () => true },
 }
 export const tokenOk = t => /^[a-f0-9]{24}$/.test(String(t || ''))

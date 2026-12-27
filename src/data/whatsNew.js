@@ -1,6 +1,7 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-27', emoji: '🎥', title: 'סרט זיכרונות מהתמונות שלכם', blurb: 'בוחרים פתיח, עיצוב ומוזיקה, מוסיפים תמונות, והסרט נבנה לבד בתלת־ממד. עד 10 תמונות בחינם, ב־Full HD ובלי הרשמה.', to: '/tools/memory-movie', kind: 'family' },
   { date: '2026-12-27', emoji: '🎮', title: 'שבעה משחקים חדשים בזמן שלי', blurb: 'מסלולי חיצים, רפסודה, מגדלי סמלים, מיון טבעות וקוביות בתלת־ממד. בעברית, בחינם ובלי פרסומות במשחק.', to: '/adults/my-time', kind: 'play' },
   { date: '2026-12-27', emoji: '🔁', title: 'מבחן ה־IQ: אחד, שניים או עשרה', blurb: 'הציון עם הסבר לכל טעות ב־3 ₪, שני מבחנים עם השוואה ביניהם ב־5 ₪, או עשרה ב־10 ₪: אחד לכם, ותשעה לתת לאחרים בקישור אחד.', to: '/iq-test', kind: 'play' },
   { date: '2026-12-27', emoji: '🏰', title: 'ירושלים עם ילדים, גם כשיורד גשם', blurb: 'מסלול ליום או יומיים, שישה מקומות מקורים, מה מזמינים מראש ודף משימות שהילדים ממלאים בדרך.', to: '/travel/jerusalem-with-kids', kind: 'family' },

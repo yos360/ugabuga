@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
-import { PRO_ITEMS, PRO_PAGES, SITE_PAGES, FREE_PCT, PRO_PCT } from '../../data/pro'
+import { PRO_ITEMS } from '../../data/proItems'
+import { PRO_PAGES, SITE_PAGES, FREE_PCT, PRO_PCT } from '../../data/pro'
 
 // /pro: everything that costs money on UGABUGA, in one place (owner 16.12.2026).
 export default function ProPage() {

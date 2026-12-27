@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ownerSupabase } from '../../utils/ownerAuth'
 import { visitorName } from '../../utils/visitorNames'
-import { PRO_ITEMS } from '../../data/pro'
+import { PRO_ITEMS } from '../../data/proItems'
 import { playKaching, unlockAudio } from '../../utils/arrivalSound'
 
 // UGABUGA Pro payments (owner 16.12.2026, like Thinkabara's payments table): every visit to the Tranzila page, how it

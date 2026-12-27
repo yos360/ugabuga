@@ -1,6 +1,7 @@
 # Google Search Console verification file must answer 200 at the exact .html path
 /googlea660df33f66f7081.html /googlea660df33f66f7081 200
 
+/movie /tools/memory-movie 301
 /games/all /games 301
 /winter-games /winter 301
 

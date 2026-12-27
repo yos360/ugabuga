@@ -3,7 +3,7 @@
 // anonymous visitors' actions and the last sale (product and sum); never an email, a name or a visitor id.
 import { ACTIVITY_LABELS, ACTION_LABELS } from '../../src/utils/liveActivity.js'
 import { visitorName } from '../../src/utils/visitorNames.js'
-import { PRO_ITEMS } from '../../src/data/pro.js'
+import { PRO_ITEMS } from '../../src/data/proItems.js'
 const HASH = '04d4f42f99170781bc155e154bfc0f992733e55e152f1d1eb4a850c41ae565c6'
 const TZ = 'Asia/Jerusalem'
 const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('')

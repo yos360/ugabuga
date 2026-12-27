@@ -1,4 +1,4 @@
-import { PRO_ITEMS } from '../../data/pro'
+import { PRO_ITEMS } from '../../data/proItems'
 
 // The same two boxes on every tool that has a free and a paid part (owner 22.12.2026): what is free, and what the
 // optional payment adds. Texts and prices come from PRO_ITEMS (tests/pro.test.mjs checks them against the checkout).
