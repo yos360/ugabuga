@@ -288,7 +288,7 @@ export default function Home() {
     {/* Owner, 25.12.2026: the big IQ banner is back up here. The arrows puzzle that replaced it lower down got 4 clicks in a week. */}
     <Link to="/iq-test" className="travel-spotlight iq-spotlight" onClick={() => { try { logSponsorClick('home-iq') } catch { /* ignore */ } }} aria-label="מבחן ה־IQ של עוגה בוגה">
       <span className="travel-plane" aria-hidden="true">🧠</span>
-      <span className="travel-copy"><b>חושבים שאתם חכמים? בואו נראה אתכם מנצחים את מבחן ה־IQ שלנו</b><small>25 שאלות שמתאימות את עצמן אליכם. המבחן בחינם ובלי הרשמה, הציון 3.90 ₪ בסוף</small></span>
+      <span className="travel-copy"><b>חושבים שאתם חכמים? בואו נראה אתכם מנצחים את מבחן ה־IQ שלנו</b><small>25 שאלות שמתאימות את עצמן אליכם. המבחן בחינם ובלי הרשמה, הציון 3 ₪ בסוף</small></span>
       <span className="travel-cta">למבחן ←</span>
     </Link>
     {new Date() < SEASON_ENDS ? <HolidayHome /> : <Suspense fallback={null}><SeasonColoring top /></Suspense>}

@@ -7,17 +7,33 @@ async function hash(text) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
   return [...new Uint8Array(buf)].slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join('')
 }
-// "שני דברים באותו מחיר" (owner 27.12.2026): a paid IQ score carries one more test with its own score. The second order's
+// The second test (owner 27.12.2026): it comes with the 5-shekel choice, iq2, and with every score that was sold for 3.90. The second order's
 // code comes from the first one and is the table's key, so it can exist only once. It is a "paid" order of 0 shekels, like
 // the board's gifts, so it never counts as income, and it brings no third test.
-export async function retestToken(o) {
-  const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('iq-retest|' + o)))
-  return [...h].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('')
+const derived = async text => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('')
+export const retestToken = o => derived('iq-retest|' + o)
+const IQ = ['iq', 'iq2', 'iq10'], HAS_RETEST = "(pack = 'iq2' OR (pack = 'iq' AND sum = '3.90'))", hasRetest = r => r.pack === 'iq2' || (r.pack === 'iq' && r.sum === '3.90')
+// Ten tests: the buyer's own score and nine more behind one link, /iq-test?gift=<code>. The code is an order of 0 shekels
+// (pack 'iqg') that never tells whose it is; each test taken with it is one more 0-shekel order with a fixed key, 1 to 9.
+export const GIFTS = 9
+export const giftToken = o => derived('iq-gift|' + o)
+const giftUsed = async (env, code) => { const k = await Promise.all(Array.from({ length: GIFTS }, (_, i) => derived(`iq-gift|${code}|${i + 1}`))), r = await env.DB.prepare(`SELECT COUNT(*) n FROM ug_orders WHERE token IN (${k.map(() => '?').join(',')})`).bind(...k).first(); return { k, used: r?.n || 0 } }
+const goodMeta = s => { try { const m = JSON.parse(s); return m && typeof m === 'object' && Number.isFinite(m.iq) && typeof m.seed === 'string' && PACKS.iq.meta(s) ? m : null } catch { return null } }
+async function gift(b, env, request) {
+  if (!tokenOk(b.gt)) return json({ ok: false, error: 'order' }, 400)
+  if (!(await env.DB.prepare("SELECT 1 x FROM ug_orders WHERE token = ? AND pack = 'iqg'").bind(b.gt).first())) return json({ ok: false, error: 'order' }, 404)
+  if (!goodMeta(b.meta)) return json({ ok: false, error: 'meta' }, 400)
+  const { k } = await giftUsed(env, b.gt), now = Math.floor(Date.now() / 1000)
+  for (const t of k) {
+    const r = await env.DB.prepare("INSERT OR IGNORE INTO ug_orders (token, ts, pack, sum, meta, v, country, tv, status, paid_ts) VALUES (?, ?, 'iq', '0', ?, 'gift', ?, '', 'paid', ?)").bind(t, now, b.meta, request.cf?.country || '', now).run()
+    if (r.meta?.changes > 0) return json({ ok: true, order: t })
+  }
+  return json({ ok: false, error: 'used' }, 409)
 }
 const json = (b, status = 200) => Response.json(b, { status, headers: { 'cache-control': 'no-store' } })
 async function retest(b, env, request) {
   if (!tokenOk(b.rt)) return json({ ok: false, error: 'order' }, 400)
-  const first = await env.DB.prepare("SELECT 1 x FROM ug_orders WHERE token = ? AND pack = 'iq' AND status = 'paid' AND sum != '0'").bind(b.rt).first()
+  const first = await env.DB.prepare("SELECT 1 x FROM ug_orders WHERE token = ? AND status = 'paid' AND " + HAS_RETEST).bind(b.rt).first()
   if (!first) return json({ ok: false, error: 'order' }, 404)
   let m = null
   try { m = JSON.parse(b.meta) } catch { /* refused below */ }
@@ -31,6 +47,7 @@ export async function onRequestPost({ request, env }) {
   let b = {}
   try { b = await request.json() } catch { return Response.json({ ok: false }, { status: 400 }) }
   if (b?.rt !== undefined) return retest(b, env, request)
+  if (b?.gt !== undefined) return gift(b, env, request)
   const p = PACKS[b.pack]
   if (!p || (b.pack === 'test' && b.k !== 'owner-check')) return Response.json({ ok: false, error: 'pack' }, { status: 400 })
   const meta = typeof b.meta === 'string' ? b.meta : ''
@@ -61,13 +78,18 @@ export async function onRequestGet({ request, env }) {
   const r = await env.DB.prepare('SELECT status, pack, meta, ts, sum FROM ug_orders WHERE token = ?').bind(o).first()
   if (!r) return Response.json({ ok: false }, { status: 404 })
   const paid = r.status === 'paid'
+  if (r.pack === 'iqg') return json({ ok: true, pack: 'iqg', status: r.status, left: GIFTS - (await giftUsed(env, o)).used })
   // The IQ score: is the second test still waiting, or the other test's result, for the comparison.
   let again = {}
-  if (paid && r.pack === 'iq') {
-    const metaOf = async t => (await env.DB.prepare("SELECT meta FROM ug_orders WHERE token = ? AND pack = 'iq' AND status = 'paid'").bind(t).first())?.meta || ''
+  if (paid && r.pack === 'iq10') {
+    const code = await giftToken(o)
+    await env.DB.prepare("INSERT OR IGNORE INTO ug_orders (token, ts, pack, sum, meta, v, country, tv, status, paid_ts) VALUES (?, ?, 'iqg', '0', '', 'gift', '', '', 'paid', ?)").bind(code, r.ts, r.ts).run()
+    again = { gift: code, used: (await giftUsed(env, code)).used }
+  } else if (paid && IQ.includes(r.pack)) {
+    const metaOf = async t => (await env.DB.prepare("SELECT meta FROM ug_orders WHERE token = ? AND pack IN ('iq', 'iq2') AND status = 'paid'").bind(t).first())?.meta || ''
     let rt = ''
     try { rt = JSON.parse(r.meta).rt } catch { /* an old order */ }
-    if (r.sum !== '0') { const t = await retestToken(o), m = await metaOf(t); again = { retest: m ? { order: t, meta: m } : 'open' } }
+    if (hasRetest(r)) { const t = await retestToken(o), m = await metaOf(t); again = { retest: m ? { order: t, meta: m } : 'open' } }
     else if (tokenOk(rt)) again = { first: await metaOf(rt) }
   }
   return Response.json({ ok: true, ...again, status: r.status, pack: r.pack, ts: r.ts, page: PACKS[r.pack]?.page || '/', meta: paid ? r.meta : '' }, { headers: { 'cache-control': 'no-store' } })
