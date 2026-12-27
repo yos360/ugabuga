@@ -15,7 +15,7 @@
 | מה עושים עם הילדים | https://www.facebook.com/groups/ligdol.group |
 | כל מה שמעניין הורים לילדים | https://www.facebook.com/groups/horim.leyladim |
 | חינוך ביתי | https://www.facebook.com/groups/442396495853027 |
-| מטיילים עם ילדים | https://www.facebook.com/groups/288666474617177 |
+| מטיילים עם ילדים | https://www.facebook.com/groups/288666474617177 (no-links: תגובה עם קישור נדחתה אוטומטית, 27.12.2026) |
 | מה עושים עם הילדים בשבת | https://www.facebook.com/groups/350838858420561 |
 | סטודנטים לחינוך | https://www.facebook.com/groups/1061443847822280 |
 
