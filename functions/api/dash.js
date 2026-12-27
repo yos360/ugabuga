@@ -4,6 +4,7 @@
 import { ACTIVITY_LABELS, ACTION_LABELS } from '../../src/utils/liveActivity.js'
 import { visitorName } from '../../src/utils/visitorNames.js'
 import { PRO_ITEMS } from '../../src/data/proItems.js'
+import { funnel } from '../_movie-funnel.js'
 const HASH = '04d4f42f99170781bc155e154bfc0f992733e55e152f1d1eb4a850c41ae565c6'
 const TZ = 'Asia/Jerusalem'
 const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('')
@@ -63,7 +64,7 @@ export async function onRequestGet(ctx) {
   if (new URL(request.url).searchParams.has('top')) return Response.json(await cached(ctx, 'top14', 21600, () => rpc(env, 'dash_top', { p_days: 14 })).catch(() => []), { headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } })
   const t0 = dayStart(), from = new Date(t0 * 1000).toISOString(), PAID = "FROM ug_orders WHERE status = 'paid' AND pack != 'test' AND sum != '0'" // '0' = a gift from the board (board-gift.js)
   const safe = p => p.catch(() => null)
-  const [today, live, records, yesterday, all, last, sum, wait, sources] = await Promise.all([
+  const [today, live, records, yesterday, all, last, sum, wait, sources, prev, steps, bought] = await Promise.all([
     safe(cached(ctx, `today-${t0}`, 30, () => rpc(env, 'dash_today', { p_from: from }))),
     safe(cached(ctx, 'live', 9, () => rpc(env, 'dash_live'))),
     safe(cached(ctx, `records2-${t0}`, 86400, () => rpc(env, 'dash_records', { p_before: from }))),
@@ -73,8 +74,13 @@ export async function onRequestGet(ctx) {
     safe(env.DB.prepare(`SELECT COUNT(*) c, SUM(CAST(sum AS REAL)) total ${PAID} AND paid_ts >= ?`).bind(t0).first()),
     safe(cached(ctx, 'board', 60, () => rpc(env, 'dash_board_wait'))), // posts on the board that wait for the owner
     safe(cached(ctx, `sources-${t0}`, 180, () => rpc(env, 'dash_day', { p_from: from, p_to: new Date().toISOString() }).then(r => r?.sources || {}))), // where today's visitors came from
+    // Yesterday until this very time, so every number can say how much it changed (owner, 27.12.2026).
+    safe(cached(ctx, `prev-${t0}`, 300, () => { const y = dayStart((t0 - 3600) * 1000), end = Math.min(t0, Math.floor(Date.now() / 1000) - 86400); return rpc(env, 'dash_day', { p_from: new Date(y * 1000).toISOString(), p_to: new Date(end * 1000).toISOString() }).then(r => ({ visitors: r.visitors, pageviews: r.pageviews, by_action: r.by_action, pages_by_action: r.pages_by_action, time_total: r.time_total, time_visitors: r.time_visitors, sources: r.sources })) })),
+    safe(env.DB.prepare('SELECT ts, v, kind, val, n, country, device, note FROM ug_movie_log WHERE ts >= ? ORDER BY id LIMIT 5000').bind(t0).all()),
+    safe(env.DB.prepare(`SELECT COUNT(*) n ${PAID} AND pack LIKE 'movie%' AND paid_ts >= ?`).bind(t0).first()),
   ])
-  return Response.json({ today, records, yesterday, now: live?.now ?? null, board: wait ?? null, sources: sources ?? null,
+  const log = steps?.results || [], movie = funnel(log, { paid: bought?.n || 0, name: v => { const w = visitorName(v); return w && `${w.emoji} ${w.name}` }, notes: log.filter(r => r.note).reverse().map(r => ({ t: r.ts, x: r.note, country: r.country })) })
+  return Response.json({ prev, movie, today, records, yesterday, now: live?.now ?? null, board: wait ?? null, sources: sources ?? null,
     people: people(live?.rows || []),
     sale: all ? { ring: all.n, paid: all.n, last: last ? { t: last.paid_ts, sum: '₪' + last.sum, name: PRO_ITEMS.find(x => x.id === last.pack)?.name || last.pack } : null, c: sum?.c || 0, total: sum?.total || 0 } : null }, { headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } })
 }

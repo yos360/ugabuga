@@ -5,10 +5,12 @@ import { readPhoto, revive, takenAt, COLORS } from './prints.js'
 import { TRACKS, trackOf, loopOf, decodeSong, joinSongs, play, mix } from './sound.js'
 import { Reel, readClip, clipSound, isVideo, isAudio } from './clips.js'
 import { payVisitor } from '../../utils/payVisitor'
+import { logMovie } from './log.js'
 import * as store from './store.js'
 import { SONGS as VOCALS } from './songs.js'
 import { mixById, OCCASIONS, MOST } from './mixes.js'
 import Easy from './Easy.jsx'
+import Tell from './Tell.jsx'
 import { beatsFor, findBeats } from './beats.js'
 import { TEMPLATES, MOVES, BACKS, template, readLines, guess, plan } from './lyrics-time.js'
 
@@ -22,7 +24,7 @@ const DEMO = ['1988', '1994', '1997', '2010', '2016', '2022', '2024', '2026'], D
 const DAYS = [['birthday', 'Birthday', 'gala', 'Happy Birthday', '', 'We love you', ''], ['wedding', 'Wedding', 'garden', 'Our Wedding', '', 'Happily ever after', ''], ['anniversary', 'Anniversary', 'black', 'Happy Anniversary', '', "Here's to many more", ''], ['memory', 'In loving memory', 'memory', 'In Loving Memory', '', 'Forever in our hearts', ''], ['class', 'End of the school year', 'chalk', 'Our Class', 'What a year!', 'See you next year', ''], ['preschool', 'Preschool', 'crayon', 'Our Preschool Year', '', 'We will miss you', ''], ['graduation', 'Graduation', 'carousel', 'Congratulations!', '', 'We are so proud of you', ''], ['baby', 'Baby', 'white', 'Our Little One', '', 'With all our love', ''], ['family', 'Family', 'table', 'הזיכרונות שלנו', '', 'With love', '']]
 const uid = () => Math.random().toString(36).slice(2, 9)
 const ls = k => { try { return localStorage.getItem(k) || '' } catch { return '' } }
-const track = (n, d) => { try { window.gtag?.('event', n.replace(/-/g, '_'), { c: d?.c, n: d?.n }) } catch { /* counting is optional */ } }
+const track = (n, d) => { logMovie(n, d); try { window.gtag?.('event', n.replace(/-/g, '_'), { c: d?.c, n: d?.n }) } catch { /* counting is optional */ } }
 const fresh = () => { const d = DESIGNS[0]; return { design: d.id, format: 'wide', title: 'אבא בן 70', subtitle: 'חיים שלמים בתמונות', end: 'אוהבים אותך', endSub: 'כל המשפחה', font: d.font, pace: d.pace, song: d.song, opening: d.opening, ending: d.ending, songStart: 0, slides: [] } }
 const first4 = k => { const d = DAYS.find(x => x[0] === k) || DAYS[8]; return { title: d[3], subtitle: d[4], end: d[5], endSub: d[6] } }
 const joined = async list => { const buf = await joinSongs(list); let found = null; try { found = findBeats(buf) } catch { /* the movie keeps its own pace */ } return { buf, found } }
@@ -169,7 +171,7 @@ export default function MovieMaker({ day: first = '', full = false }) {
   const named = slides.filter(x => !x.text && nameOf(x.p)).length, names = () => change(o => ({ ...o, slides: o.slides.map(x => { const y = !x.text && nameOf(photos.get(x.pid)); return y ? { ...x, text: y } : x }) }))
   // send a file with the phone's own share window
   const canSend = done && (() => { try { return navigator.canShare?.({ files: [new File([done.blob.slice(0, 10)], done.name, { type: done.blob.type })] }) } catch { return false } })()
-  const send = async () => { try { await navigator.share({ files: [new File([done.blob], done.name, { type: done.blob.type })], title: p.title, text: bought && !done.tease ? '' : 'נוצר בחינם במחולל הסרטים של עוגה בוגה: https://ugabuga.co.il/movie' }) } catch { /* closed */ } }
+  const send = async () => { try { track('movie-send', {}); await navigator.share({ files: [new File([done.blob], done.name, { type: done.blob.type })], title: p.title, text: bought && !done.tease ? '' : 'נוצר בחינם במחולל הסרטים של עוגה בוגה: https://ugabuga.co.il/movie' }) } catch { /* closed */ } }
   // render on the spot
   // The buyer pays in a new tab, so the photos stay here; this page opens by itself when the order is paid.
   const checkPaid = async () => { let c = 0; for (const o of orders()) { const j = await fetch('/api/pay?o=' + o).then(r => r.json()).catch(() => null), x = j?.ok && j.status === 'paid' && j.ts > Date.now() / 1000 - 31 * 86400 && TIERS.find(y => y[2] === j.pack); if (x) { c = Math.max(c, x[0]); R.current.order ||= o } } if (c) setCover(v => Math.max(v, c)); return c }
@@ -201,6 +203,9 @@ export default function MovieMaker({ day: first = '', full = false }) {
   const seen = useRef(new Set()), once = (k, c) => { if (!seen.current.has(k)) { seen.current.add(k); track(k, { c, n }) } }
   useEffect(() => { if (demo) return; if (n > FREE) once('movie-ten', 'big'); if (tab === 'finish' && !paid) once('movie-price', tier[2]) }, [n, tab, demo, paid])
   useEffect(() => { if (done && !done.tease) once('movie-done', n > FREE ? 'paid' : 'free') }, [done])
+  // Every step people reach, for the owner's numbers (27.12.2026).
+  useEffect(() => { track('movie-step', { c: 'enter' }) }, [])
+  const was = useRef(tab); useEffect(() => { if (was.current === tab) return; was.current = tab; track('movie-step', { c: tab }) }, [tab])
 
   // Before the last step: how long will it take on this very device?
   useEffect(() => { if (tab !== 'finish' || job || done || !n) return; let off = false; const x = setTimeout(() => { R.current.bench = (async () => { const m = movie.current; if (!m || R.current.playing || R.current.job) return; R.current.job = true; try { const [w, h] = dims(hd); m.shutter = film && hd ? 7 : 0; const ms = await m.measure(w, h); m.shutter = 0; if (!off) setEst(Math.max(4, tl.end * 30 * (ms + 7) / 1000)) } catch { /* no estimate */ } R.current.job = false; if (!off) sync() })() }, 500); return () => { off = true; clearTimeout(x) } }, [tab, tl, Boolean(job), Boolean(done), p.format, film, hd])
@@ -248,7 +253,7 @@ export default function MovieMaker({ day: first = '', full = false }) {
             <h3>{done ? 'הסרט שלכם מוכן' : 'מוכנים לבכורה?'}</h3>
             {!done && <dl className="mm-sum"><div><dt>תמונות וסרטונים</dt><dd>{n}</dd></div><div><dt>אורך</dt><dd>{clock(tl.end)}</dd></div><div><dt>עיצוב</dt><dd>{p.style && p.style !== 'mine' ? mixById(p.style).name : p.mix ? 'העיצוב שלי' : designById(p.design).name}</dd></div><div><dt>מוזיקה</dt><dd>{p.song === 'own' ? own?.name || 'השיר שלי' : vocal ? vocal.name : trackOf(p.song).name.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, '')}</dd></div></dl>}
             {!easy && !done && !words && !demo && <p className="mm-small">No photo has words yet. That is fine, or <button type="button" className="mm-link in" onClick={() => setWriting(true)}>write a few</button>.</p>}
-            {done ? <><a className="mm-go" href={done.url} download={done.name}>{done.tease ? 'שמירת הטעימה' : 'שמירת הסרט'} <small>{done.mb} MB</small></a>{canSend && <button type="button" className="mm-wide" onClick={send}>שליחה למשפחה</button>}<p className="mm-small">{done.tease ? '30 השניות הראשונות, להראות למשפחה.' : 'הוא מתנגן כאן עכשיו. שומרים אותו, ואז שולחים למשפחה או מקרינים בטלוויזיה.'}</p></>
+            {done ? <><a className="mm-go" href={done.url} download={done.name} onClick={() => track('movie-save', { c: done.tease ? 'tease' : 'full' })}>{done.tease ? 'שמירת הטעימה' : 'שמירת הסרט'} <small>{done.mb} MB</small></a>{canSend && <button type="button" className="mm-wide" onClick={send}>שליחה למשפחה</button>}<p className="mm-small">{done.tease ? '30 השניות הראשונות, להראות למשפחה.' : 'הוא מתנגן כאן עכשיו. שומרים אותו, ואז שולחים למשפחה או מקרינים בטלוויזיה.'}</p></>
               : paid && <><button type="button" className="mm-go" disabled={!!job || !n || !ready} onClick={() => render(hd)}>סיום הסרט</button><p className="mm-small">{!bought ? 'בחינם, בלי הרשמה. בסרט חינם יש שורה קטנה של עוגה בוגה למטה וסיום של 5 שניות.' : 'בלי השורה שלנו ובלי הסיום שלנו. אפשר לשנות ולשמור שוב במשך 30 יום.'} {est ? <b>זה ייקח בערך {est < 75 ? `${Math.ceil(est / 10) * 10} שניות` : `${Math.round(est / 60) || 1} דקות`} במכשיר הזה.</b> : 'הסרט נוצר במכשיר שלכם.'}{est > 480 && ' במחשב זה מהיר בהרבה: בשלב הצפייה, תחת "עוד", אפשר לשמור את הפרויקט ולפתוח אותו שם.'}</p></>}
             {paid && !done && <><details className="mm-more"><summary>איכות וזמן</summary><Seg label="איכות" list={[['film', 'הכי טוב: תנועה של סרט'], ['hd', 'Full HD'], ['quick', 'HD, הכי מהיר']]} value={hd ? film ? 'film' : 'hd' : 'quick'} set={v => { setEst(0); setHd(v !== 'quick'); setFilm(v === 'film') }} /><p className="mm-small">"תנועה של סרט" מוסיפה טשטוש עדין כמו במצלמה אמיתית. זה לוקח יותר זמן.</p></details></>}
             {!done && !job && !demo && n > 0 && <button type="button" className="mm-link" onClick={() => render(false, true)}>טעימה של 30 שניות להראות למשפחה (בחינם)</button>}
@@ -262,7 +267,7 @@ export default function MovieMaker({ day: first = '', full = false }) {
             {!easy && done && <button type="button" className="mm-link" onClick={() => setDone(null)}>Keep editing</button>}
             {!easy && !demo && !job && <button type="button" className="mm-link" onClick={async () => { if (!sure) { setSure(true); return } stop(); await store.clearAll(); location.reload() }}>{sure ? 'Delete this movie and start again?' : 'Start a new movie'}</button>}
           </>
-  const helpLine = <p className="mm-help"><b>נתקעתם?</b> <a href="/contact" target="_blank">כתבו לנו</a>, ואדם אמיתי עונה.</p>
+  const helpLine = <><p className="mm-help"><b>נתקעתם?</b> <a href="/contact" target="_blank">כתבו לנו</a>, ואדם אמיתי עונה.</p><Tell step={tab} /></>
   if (easy) return <><Easy x={{ p, slides, n, demo, tab, open: openEasy, Ico, FORMATS, clock, tl, t, playing, quiet, warming, job, done, busy, note, setNote, FREE, paid, tier, file, drop, own, rights, setRights, setSongs, onSong, TRACKS, screen, finish: finishPanel, helpLine, start, stop, seek, change, edit, move, remove, turn, swap, setSel, setDone, pickMix, myMix, pickOpening, occasion, pickSong, record, rec, canRecord: typeof MediaRecorder !== 'undefined', saveFile, openFile, byDate: () => sort('date'),
     songFile: <input type="file" multiple accept="audio/*,.mp3,.m4a,.wav" onChange={e => { const f = [...e.target.files]; e.target.value = ''; stop(); R.current.hear = true; songs(f) }} />, lyrics: d => words2(d), look: k => go(k), wide: () => (wrap.current?.requestFullscreen || wrap.current?.webkitRequestFullscreen)?.call(wrap.current), format: k => { stop(); setDone(null); change({ format: k }) },
     save: () => { stop(); setTab('finish'); if (paid && !(done && !done.tease)) render(hd) }, reset: async () => { stop(); await store.clearAll(); location.reload() } }} />
