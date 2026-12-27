@@ -134,6 +134,7 @@ function ConceptsLink({ s }) {
 }
 
 // /learn/<subject>/<slug>: a lesson, or a grade page when the slug is grade-<n>.
+const PROJECT_SLUGS = new Set(['creation', 'adam-eve', 'cain-abel', 'noah-ark', 'tower-of-babel', 'abraham', 'jacob-esau', 'joseph', 'moses', 'red-sea-sinai', 'david-goliath', 'jonah']) // the same slugs as src/data/tanakhProjects.js (tests/tanakh-projects.test.mjs)
 export function SubjectTopic({ subjectKey }) {
   const { slug } = useParams()
   const g = /^grade-(\d{1,2})$/.exec(slug)
@@ -180,6 +181,7 @@ function TopicPage({ subjectKey, slug }) {
       <p className="mb-3">8 שאלות, שאלות לחשיבה ודף תשובות עם הסברים.</p>
       <button type="button" className="ln-btn alt" onClick={() => setPrinting(true)}>להדפסה</button>
     </div>
+    {subjectKey === 'tanakh' && PROJECT_SLUGS.has(t.slug) && <Link to={`/printables/tanakh-projects/${t.slug}`} className="ln-box card-lift mt-4 block text-center"><b className="text-xl">📜 צריכים להגיש עבודה על {t.title}? ←</b><span className="mt-1 block">שני דפים מוכנים, שלטים ודמויות לדגם, להדפסה בחינם.</span></Link>}
     {t.more?.map(m => <Link key={m.to} to={m.to} className="ln-box card-lift mt-4 block text-center"><b className="text-xl">{m.emoji} {m.title} ←</b><span className="mt-1 block">{m.desc}</span></Link>)}
     {printing && <PrintPreview title={`${s.short}: ${t.title} — דף עבודה`} onClose={() => setPrinting(false)}><Worksheet s={s} t={t} quiz={quiz} /></PrintPreview>}
     {concepts?.some(c => c.lesson === t.slug) && <section className="mt-6" aria-labelledby="concepts-h"><h2 id="concepts-h" className="text-2xl font-black mb-2">📘 מושגים מהשיעור</h2>

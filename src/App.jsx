@@ -131,6 +131,8 @@ const PartyBags = lazy(() => import('./pages/birthday/PartyBags'))
 const SpaParty = lazy(() => import('./pages/birthday/SpaParty'))
 const EventGuide = lazy(() => import('./pages/events/EventGuide'))
 const SecretCodes = lazy(() => import('./pages/tools/SecretCodes'))
+const TanakhProjectsHub = lazy(() => import('./pages/printables/TanakhProjects').then(m => ({ default: m.TanakhProjectsHub })))
+const TanakhProjectPage = lazy(() => import('./pages/printables/TanakhProjects'))
 const RootsProject = lazy(() => import('./pages/printables/RootsProject'))
 const BirthdayNewspaper = lazy(() => import('./pages/printables/BirthdayNewspaper'))
 const ClassNewspaper = lazy(() => import('./pages/printables/BirthdayNewspaper').then(m => ({ default: m.ClassNewspaper })))
@@ -1097,6 +1099,8 @@ export default function App() {
               <Route path="/online-games/today" element={<DailyChallenge />} />
               <Route path="/online-games/marathon" element={<MarathonPage />} />
               <Route path="/online-games/:slug" element={<OnlineGamePage />} />
+              <Route path="/printables/tanakh-projects" element={<TanakhProjectsHub />} />
+              <Route path="/printables/tanakh-projects/:slug" element={<TanakhProjectPage />} />
               <Route path="/printables/roots-project" element={<RootsProject />} />
               <Route path="/printables/birthday-newspaper" element={<BirthdayNewspaper />} />
               <Route path="/printables/class-newspaper" element={<ClassNewspaper />} />

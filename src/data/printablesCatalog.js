@@ -55,6 +55,7 @@ const SHEET_EXTRA = {
   'color-by-number': { type: 'coloring', grades: range(0, 3), pop: 7 },
   'color-by-answer': { type: 'coloring', grades: range(1, 4), pop: 6 },
   'color-by-letter': { type: 'coloring', grades: range(0, 1), pop: 5 },
+  'tanakh-projects': { type: 'organizer', grades: range(2, 5), pop: 8 },
   'roots-project': { type: 'organizer', grades: [6], pop: 3 },
   'class-schedule': { type: 'organizer' }, 'calendar-2027': { type: 'organizer' }, 'calendar-2028': { type: 'organizer' }, 'calendar-5787': { type: 'organizer' }, 'lined-paper': { type: 'organizer' },
   'class-newspaper': { type: 'craft', grades: range(2, 6) },
