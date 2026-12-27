@@ -425,5 +425,32 @@
   "status": "skipped: account switch asks for a password",
   "experiment": "picture-sums",
   "text": "uploads/2026-12-27 (reels-daily): pumpkin-scales picture-sums riddle, /riddles/pumpkin-scales; published by the 08:00 local run, not re-uploaded at 16:23"
+ },
+ {
+  "date": "2026-12-27",
+  "kind": "video",
+  "platform": "youtube",
+  "url": "https://youtube.com/shorts/bNbJY_yAv00",
+  "status": "published 23:00, extra at the owner's request",
+  "experiment": "matchsticks",
+  "text": "5+3=7, scripts/matchsticks film 2026-12-27"
+ },
+ {
+  "date": "2026-12-27",
+  "kind": "video",
+  "platform": "instagram",
+  "url": "https://www.instagram.com/ugabuga.co.il/reel/Dhd1xposy-T/",
+  "status": "published 23:00, extra at the owner's request",
+  "experiment": "matchsticks",
+  "text": "5+3=7, the same film"
+ },
+ {
+  "date": "2026-12-27",
+  "kind": "video",
+  "platform": "instagram",
+  "url": "https://www.instagram.com/ugabuga.co.il/reel/Dhd2INEsWem/",
+  "status": "published 23:00, extra at the owner's request",
+  "experiment": "suppliers",
+  "text": "scripts/matchsticks film suppliers"
  }
 ]

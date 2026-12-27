@@ -13,11 +13,27 @@ unless this file says otherwise. Tutorials and unseen videos on YouTube are not 
    `reels-daily` branch, with a line in TOPICS.md, as always.
 2. **16:23 run (IQ promotion)**: part A (Facebook groups) stays as it is. In part B do NOT build an IQ puzzle video. Take today's
    `uploads/<date>/` from the `reels-daily` branch, watch a few frames, and publish it on YouTube, on TikTok through Buffer and on the Facebook page,
-   and on Instagram only if the account is already open. Skip every network that already has ✓ in today's line of TOPICS.md. Then mark
+   and YouTube and Instagram by the next section. Skip every network that already has ✓ in today's line of TOPICS.md. Then mark
    ✓ or ✗ and the links there and add the usual `video` entry to docs/iq-promo-log.json with `"experiment": "<format>"`.
    No folder for today: publish no video and say so. Never publish an older folder.
 3. **08:00 run on the owner's computer**: no supplier recruitment in these two weeks. It may upload today's folder by the same rules.
 4. **בוגה לייב video**: no separate daily video in these two weeks.
+
+## YouTube and Instagram, from 28.12.2026 (owner, 27.12.2026, 22:42 to 22:44; beats the lines above)
+He said: our Instagram always looks the same, make one of suppliers and one of the new riddles, matchsticks, try the letters, see what works; and nothing works on our YouTube, so try matchsticks there.
+**YouTube: only the matchstick film of the date** from `scripts/matchsticks/` (README there; the 08:00 run renders it, about 1 minute). The day's video from the table goes to TikTok and Facebook, not to YouTube.
+Title with the sum itself ("חידת גפרורים: 6 - 3 = 5? הזיזו גפרור אחד בלבד"), first line of the description https://ugabuga.co.il/online-games/matchsticks, not made for kids, tags up to 490 characters.
+**Instagram: one reel a day, a different kind each time:**
+| date | reel |
+|---|---|
+| 27.12 | matchsticks and suppliers (done) |
+| 28.12, 1.1, 5.1 | letters: the day's video from the table |
+| 29.12, 3.1, 6.1 | matchsticks: the film of the date |
+| 30.12, 4.1 | suppliers: `suppliers-2` on 30.12; on 4.1 a new one in the same style (other tiles, another place) |
+| 31.12 | the day's video (who am I) |
+No more "בוגה לייב" cards and no supplier cards on a plain background there. Chrome is usually on the thinkabara account. **Switch without a password:** instagram.com home page > "החלפה" beside the name >
+wait up to 10 s > ugabuga.co.il. (Not through "עוד" on a profile page, that one asks for a password.) Turn off sharing to the personal Facebook profile in each reel. At the end switch back to thinkabara.
+The check on 7.1: views per kind on Instagram, and the YouTube films against the median of 5 to 8.
 
 ## The table (Israel date; no video on Saturday)
 | date | format | what it is | page to start from |
