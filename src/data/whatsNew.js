@@ -1,6 +1,7 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-27', emoji: '📅', title: 'לוח שנה להדפסה, הרבה יותר פשוט', blurb: 'מדפיסים בלחיצה אחת. מוסיפים תמונה, גוררים אותה למקום, מגדילים וחותכים, והיא מופיעה בכל חודש.', to: '/printables/calendar-2027', kind: 'print' },
   { date: '2026-12-27', emoji: '👜', title: 'מאמר אורח: מה להביא לגן בגילאי 6 חודשים עד 3', blurb: 'במדור המומחים של עוגה בוגה, צוות גן דרקונצ׳יק מסדר את התיק של הגן: מה מביאים, מה מוסיפים בחורף, והרגל ערב של חמש דקות.', to: '/blog/what-to-bring-to-daycare-6-months-to-3', kind: 'family' },
   { date: '2026-12-27', emoji: '🌟', title: 'הורוסקופ יומי לילדים', blurb: 'לכל מזל מחשבה טובה, משהו על חברים ומשימה קטנה. מתחלף בכל יום, רק לכיף, ויש גם דף לכיתה.', to: '/horoscope', kind: 'family' },
   { date: '2026-12-27', emoji: '🙏', title: 'כל הברכות במקום אחד', blurb: 'ברכת המזון, תפילת הדרך, ברכות השחר, ברית, עלייה לתורה ומה מברכים על כל מאכל. בוחרים נוסח, מגדילים אותיות ומדפיסים.', to: '/blessings', kind: 'family' },

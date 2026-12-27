@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import PrintableShell, { Sheet, T, Choice, Field } from '../../components/printables/PrintableShell'
 import { shrinkPhoto } from '../../utils/shrinkPhoto'
+import { FitPhoto, PhotoControls, measurePhoto, photoText, PHOTO_START } from '../../components/printables/PhotoFit'
 import { saveFile } from '../../utils/sharedSpaceApi'
 import { buildIcs, eventsByDay, loadEvents, makeEvent, parseIcs, saveEvents, MAX_EVENTS, MAX_TITLE } from '../../utils/calendarEvents'
 import { gematria, hebrewParts, holidayMap, dayKey, HEB_MONTHS, HEB_DAY_LETTERS, HEB_DAYS } from '../../utils/hebrewCalendar'
@@ -119,11 +120,15 @@ function YearFacts({ months, holidays, title }) {
   )
 }
 
+// The month photo: 54 mm tall unless the visitor changed it.
+const BAND = [24, 100]
+const photoBand = pos => pos?.h ? Math.max(BAND[0], Math.min(BAND[1], pos.h)) : 54
+
 function MonthSheet({ y, m, color, opts, holidays, deco = {}, onDay }) {
   const first = new Date(y, m, 1).getDay(), days = monthDays(y, m)
   const rows = Math.ceil((first + days) / 7)
   // A month photo takes a band at the top; the title and the grid move down under it.
-  const head = deco.photo ? 58 : 0, clip = `cal-photo-${y}-${m}`
+  const band = photoBand(deco.pos), head = deco.photo ? band + 4 : 0, clip = `cal-photo-${y}-${m}`
   const L = 8, W = 184, cw = W / 7, top = 50 + head, gridH = (opts.notes ? 168 : 200) - head, rh = (gridH - 9) / rows
   const accent = opts.color ? color : '#fff'
   const cells = []
@@ -155,11 +160,7 @@ function MonthSheet({ y, m, color, opts, holidays, deco = {}, onDay }) {
   }
   return (
     <Sheet label={`לוח חודש ${HEB_MONTHS[m]} ${y}`}>
-      {deco.photo && <g>
-        <clipPath id={clip}><rect x={L} y={8} width={W} height={head - 4} rx={6} /></clipPath>
-        <image href={deco.photo} x={L} y={8} width={W} height={head - 4} preserveAspectRatio="xMidYMid slice" clipPath={`url(#${clip})`} />
-        <rect x={L} y={8} width={W} height={head - 4} rx={6} fill="none" stroke="#111" strokeWidth={0.8} />
-      </g>}
+      {deco.photo && <FitPhoto photo={deco.photo} pos={deco.pos} setPos={deco.setPos} x={L} y={8} w={W} h={band} id={clip} rx={6} line={0.8} label={photoText('he')[0]} />}
       <rect x={L} y={8 + head} width={W} height={34} rx={6} fill={accent} stroke="#111" strokeWidth={0.8} />
       {deco.icon && [24, 176].map(ix => <text key={ix} x={ix} y={31 + head} fontSize={15} textAnchor="middle">{deco.icon}</text>)}
       <T x={100} y={24 + head} size={15} weight={800}>{HEB_MONTHS[m]} {y}</T>
@@ -215,9 +216,11 @@ export default function CalendarPrint({ preset }) {
   const [parasha, setParasha] = useState(null)
   const months = useMemo(() => Array.from({ length: 12 }, (_, i) => { const d = new Date(p.start[0], p.start[1] + i, 1); return [d.getFullYear(), d.getMonth()] }), [p])
   const holidays = useMemo(() => holidayMap(new Date(...months[0], 1), new Date(months[11][0], months[11][1] + 1, 0)), [months])
+  // Print first, three choices in the open, the rest folded (owner + the four AI advisers, 27.12.2026).
   // Decorating the months: a photo and a header icon per month, and stickers on days (key = dayKey).
   const [edit, setEdit] = useState(0)
-  const [photos, setPhotos] = useState({})
+  const [photos, setPhotos] = useState({}) // 'all' = the same photo every month, 0–11 = one month's own; each { photo, pos }
+  const allRef = useRef()
   const [icons, setIcons] = useState({})
   const [stickers, setStickers] = useState({})
   const [sticker, setSticker] = useState(STICKERS[0])
@@ -260,7 +263,12 @@ export default function CalendarPrint({ preset }) {
   }
   const dayEvents = useMemo(() => eventsByDay(events, months), [events, months])
   const sorted = useMemo(() => [...events].sort((a, b) => a.m - b.m || a.d - b.d || a.title.localeCompare(b.title, 'he')), [events])
-  const decoFor = i => ({ photo: photos[i], icon: icons[i], stickers, events: dayEvents })
+  const setPosOf = k => pos => setPhotos(ph => ph[k] ? { ...ph, [k]: { ...ph[k], pos } } : ph)
+  const addPhoto = async (k, f) => { try { const u = f && await shrinkPhoto(f, 1200); if (u) { const photo = await measurePhoto(u); setPhotos(ph => ({ ...ph, [k]: { photo, pos: PHOTO_START } })) } } catch { /* not a picture */ } }
+  const dropPhoto = k => setPhotos(ph => { const n = { ...ph }; delete n[k]; return n })
+  const photoControls = k => photos[k] && <PhotoControls photo={photos[k].photo} pos={photos[k].pos} setPos={setPosOf(k)} w={184} h={photoBand(photos[k].pos)} minH={BAND[0]} maxH={BAND[1]} lang="he" btn="min-h-[40px] rounded-full border-2 border-[var(--border)] bg-white px-3 py-1 font-bold" />
+  const keyOf = i => photos[i] ? i : 'all'
+  const decoFor = i => ({ ...(photos[keyOf(i)] || {}), setPos: setPosOf(keyOf(i)), icon: icons[i], stickers, events: dayEvents })
   const putSticker = key => setStickers(s => { const n = { ...s }; if (n[key] === sticker) delete n[key]; else n[key] = sticker; return n })
   const pages = view === 'year'
     ? [{ key: 'year', svg: <YearSheet months={months} opts={opts} holidays={holidays} title={title || p.h1.replace(' להדפסה', '')} /> }]
@@ -268,15 +276,15 @@ export default function CalendarPrint({ preset }) {
   const pill = on => `min-h-[40px] rounded-full border-2 border-[var(--border)] px-3 py-1 font-bold ${on ? 'bg-[var(--yellow)]' : 'bg-white'}`
   const decorate = view === 'month' && (
     <section className="space-y-3 rounded-2xl border-2 border-[var(--border)] bg-white/70 p-3">
-      <h2 className="text-center text-xl font-black">🎨 מעצבים את הלוח</h2>
       <div role="group" aria-label="בחירת חודש לעיצוב" className="flex flex-wrap justify-center gap-1.5">
         {months.map(([, m], i) => <button key={i} type="button" aria-pressed={edit === i} onClick={() => setEdit(i)} className={pill(edit === i)}>{HEB_MONTHS[m]}{photos[i] ? ' 📷' : ''}</button>)}
       </div>
       <div className="flex flex-wrap items-center justify-center gap-2">
-        <button type="button" onClick={() => photoRef.current?.click()} className="min-h-[44px] rounded-xl bg-sky-600 px-4 py-2 font-bold text-white">📷 {photos[edit] ? 'החלפת התמונה' : 'הוספת תמונה'} לחודש {HEB_MONTHS[months[edit][1]]}</button>
-        {photos[edit] && <button type="button" onClick={() => setPhotos(ph => { const n = { ...ph }; delete n[edit]; return n })} className="text-sm font-bold underline">הסרת התמונה</button>}
-        <input ref={photoRef} className="sr-only" type="file" accept="image/*" onChange={async e => { const f = e.target.files?.[0]; e.target.value = ''; const u = await shrinkPhoto(f, 1200); if (u) setPhotos(ph => ({ ...ph, [edit]: u })) }} />
+        <button type="button" onClick={() => photoRef.current?.click()} className="min-h-[44px] rounded-xl bg-sky-600 px-4 py-2 font-bold text-white">📷 {photos[edit] ? 'החלפת התמונה' : 'תמונה אחרת'} ל{HEB_MONTHS[months[edit][1]]}</button>
+        {photos[edit] && <button type="button" onClick={() => dropPhoto(edit)} className="text-sm font-bold underline">הסרת התמונה</button>}
+        <input ref={photoRef} className="sr-only" type="file" accept="image/*" onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; addPhoto(edit, f) }} />
       </div>
+      {photoControls(edit)}
       <div className="text-center">
         <p className="font-bold">אייקון ליד שם החודש</p>
         <div role="group" aria-label="אייקון לכותרת החודש" className="mt-1 flex flex-wrap justify-center gap-1">
@@ -299,9 +307,7 @@ export default function CalendarPrint({ preset }) {
   )
   const myDates = (
     <section className="space-y-3 rounded-2xl border-2 border-[var(--border)] bg-white/70 p-3">
-      <h2 className="text-center text-xl font-black">🎂 ימי ההולדת של כל המשפחה והחברים</h2>
-      <p className="mx-auto max-w-xl text-center text-slate-700"><b>מקום אחד לכל התאריכים החשובים.</b> מוסיפים פעם אחת את יום ההולדת של סבתא, של האחיינים ושל החברים, והוא מופיע לבד בכל שנה: בלוח 2027, בלוח 2028 ובכל לוח שתדפיסו בהמשך. כך לא שוכחים אף אחד.</p>
-      <p className="text-center text-sm text-slate-600">הרשימה נשמרת במכשיר הזה. כדי שתהיה גם בטלפון ותזכיר לכם כל שנה, לוחצים למטה על "הוספת התאריכים ליומן בטלפון".</p>
+      <p className="mx-auto max-w-xl text-center text-slate-700">כותבים פעם אחת, והתאריך מופיע לבד בלוח של כל שנה. הרשימה נשמרת רק במכשיר הזה.</p>
       <div className="mx-auto grid max-w-xl gap-2 sm:grid-cols-2">
         <Field label="מה קורה ביום הזה?" value={evTitle} onChange={v => setEvTitle(v.slice(0, MAX_TITLE))} placeholder="למשל: יום הולדת למשה" />
         <label className="block text-right font-bold">תאריך
@@ -338,6 +344,7 @@ export default function CalendarPrint({ preset }) {
       {sorted.length > 0 && <button type="button" onClick={() => { keep([]); setEvNote('') }} className="mx-auto block text-sm font-bold underline">מחיקת כל התאריכים שלי</button>}
     </section>
   )
+  const fold = 'space-y-3 rounded-2xl border-2 border-[var(--border)] bg-white/60 px-3 pb-1', foldTitle = 'min-h-[48px] cursor-pointer py-2.5 text-lg font-black'
   const school = preset === 'school-year-5787'
   const answers = useMemo(() => (p.year ? yearAnswers(p.year, months, holidays) : {}), [p, months, holidays])
   return (
@@ -345,13 +352,24 @@ export default function CalendarPrint({ preset }) {
       path={p.path} seoTitle={p.seoTitle} description={p.description} emoji={p.emoji} h1={p.h1} sub={p.sub}
       siblings={SIBLINGS} crumbs={[{ label: 'לבית ולארגון', href: '/printables?topic=home' }]}
       controls={<>
-        <Choice label="תצוגה" value={view} onChange={setView} options={[['month', '🗓️ דף לכל חודש (12 דפים)'], ['year', '📄 כל השנה בדף אחד']]} />
-        <Choice label="צבע" value={color} onChange={setColor} options={[['color', '🌈 צבעוני'], ['bw', '🖍️ שחור-לבן לצביעה']]} />
-        <Choice label="תאריך עברי" value={hebrew} onChange={setHebrew} options={[['yes', 'עם תאריך עברי וחגים'], ['no', 'לועזי בלבד']]} />
-        {hebrew === 'yes' && view === 'month' && <Choice label="פרשת השבוע" value={portions} onChange={setPortions} options={[['yes', 'עם פרשת השבוע'], ['no', 'בלי']]} />}
-        <div className="mx-auto max-w-sm"><Field label="כותרת אישית (לא חובה)" value={title} onChange={setTitle} placeholder={school ? 'למשל: הלוח של כיתה ב׳2' : 'למשל: לוח המשפחה של נועה'} /></div>
-        {myDates}
-        {decorate}
+        <button type="button" onClick={() => document.querySelector('[data-print-main]')?.click()} className="mx-auto block min-h-[56px] w-full max-w-md rounded-xl bg-red-500 px-6 py-3 text-xl font-bold text-white">🖨️ להדפיס את הלוח עכשיו</button>
+        <Choice label="כמה דפים?" value={view} onChange={setView} options={[['month', '🗓️ דף לכל חודש'], ['year', '📄 כל השנה בדף אחד']]} />
+        <Choice label="איך זה ייראה?" value={color} onChange={setColor} options={[['color', '🌈 צבעוני'], ['bw', '🖍️ שחור-לבן לצביעה']]} />
+        {view === 'month' && <div className="text-center">
+          <button type="button" onClick={() => allRef.current?.click()} className="min-h-[44px] rounded-xl bg-sky-600 px-5 py-2 font-bold text-white">📷 {photos.all ? 'החלפת התמונה' : 'הוספת תמונה שלכם'}</button>
+          {photos.all && <button type="button" onClick={() => dropPhoto('all')} className="ms-3 min-h-[44px] text-sm font-bold underline">הסרת התמונה</button>}
+          <input ref={allRef} className="sr-only" type="file" accept="image/*" onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; addPhoto('all', f) }} />
+          <div className="mx-auto max-w-md text-right">{photoControls('all')}</div>
+        </div>}
+        <details className={fold}><summary className={foldTitle}>🎂 שמות וימי הולדת</summary>
+          <div className="mx-auto max-w-sm"><Field label="כותרת אישית (לא חובה)" value={title} onChange={setTitle} placeholder={school ? 'למשל: הלוח של כיתה ב׳2' : 'למשל: לוח המשפחה של נועה'} /></div>
+          {myDates}
+        </details>
+        <details className={fold}><summary className={foldTitle}>⚙️ עוד אפשרויות</summary>
+          <Choice label="תאריך עברי" value={hebrew} onChange={setHebrew} options={[['yes', 'עם תאריך עברי וחגים'], ['no', 'לועזי בלבד']]} />
+          {hebrew === 'yes' && view === 'month' && <Choice label="פרשת השבוע" value={portions} onChange={setPortions} options={[['yes', 'עם פרשת השבוע'], ['no', 'בלי']]} />}
+        </details>
+        {decorate && <details className={fold}><summary className={foldTitle}>🎨 מדבקות ותמונה לכל חודש</summary>{decorate}</details>}
       </>}
       pages={pages} printTitle={p.h1}
       after={<YearFacts months={months} holidays={holidays} title={p.tableTitle} />}
