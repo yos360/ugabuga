@@ -65,9 +65,11 @@ export default function OnlineGamePage() {
     publisher: { '@type': 'Organization', name: 'עוגה בוגה' },
   }
   const others = ARCADE.filter(g => g.slug !== game.slug)
+  // מחפשים "משחקים ללא פרסומות" (בעל האתר, 27.12.2026). נכון לכל משחק כאן: ראו src/utils/playQuiet.js.
+  const title = /פרסומות/.test(game.seoTitle) || game.seoTitle.length > 50 ? game.seoTitle : `${game.seoTitle}, ללא פרסומות`
   return (
     <div className={`arc-page${slug === 'solitaire' ? ' sol-page' : ''}`} dir="rtl" style={{ '--game-color': game.color }}>
-      <SEO title={game.seoTitle} description={game.description} path={`/online-games/${game.slug}`} structuredData={game.faq ? [schema, faqSchema(game.faq)] : schema} />
+      <SEO title={title} description={game.description} path={`/online-games/${game.slug}`} structuredData={game.faq ? [schema, faqSchema(game.faq)] : schema} />
       <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'משחקי אונליין', href: '/online-games' }, { label: game.name }]} />
       <header className="arc-hero">
         <h1>{slug === 'solitaire' ? '♠' : game.emoji} {game.h1 || game.name}</h1>
@@ -80,7 +82,7 @@ export default function OnlineGamePage() {
           <p>{game.description}</p>
           <button ref={playBtn} type="button" className="arc-play-btn" onClick={open}>▶ שחקו עכשיו</button>
           <div className="arc-meta">
-            <span>🎂 גיל {game.ages}</span><span>📱 טלפון ומחשב</span><span>🆓 חינם, בלי הרשמה</span>
+            <span>🎂 גיל {game.ages}</span><span>📱 טלפון ומחשב</span><span>🆓 חינם, בלי הרשמה</span><span>🚫 בלי פרסומות במשחק</span>
           </div>
         </div>
       </section>

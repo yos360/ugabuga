@@ -75,8 +75,9 @@ export function matchesPlacement(placement, path) {
 
 // Never an ad here: the kids zone (a child browsing alone), private and owner pages, shared links
 // people open to answer or play (RSVP, shared spaces, live games), embeds, the English site (the
-// product is in Hebrew), the advertise page itself and the travel play/offline screens.
-export const NO_SPONSOR = ['/kids', '/admin', '/account', '/auth', '/login', '/r', '/t', '/play', '/live', '/embed', '/en', '/advertise', '/__test', '/travel/play', '/travel/offline']
+// product is in Hebrew), the advertise page itself, the travel play/offline screens, and the game pages that promise
+// "ללא פרסומות" in their title (27.12.2026).
+export const NO_SPONSOR = ['/kids', '/admin', '/account', '/auth', '/login', '/r', '/t', '/play', '/live', '/embed', '/en', '/advertise', '/__test', '/travel/play', '/travel/offline', '/online-games', '/adults/my-time']
 
 // The active sponsor for a page (first match wins), or null.
 export function sponsorForPath(path, list = SPONSORS) {
