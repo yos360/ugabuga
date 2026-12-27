@@ -4,7 +4,7 @@ import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import { ARCADE } from '../../arcade/registry'
-import { MY_TIME_SLUGS } from '../../arcade/myTimeCatalog.js'
+import { MY_TIME_SLUGS, MY_TIME_GAMES } from '../../arcade/myTimeCatalog.js'
 import { useDailyChallenge } from '../../arcade/useDailyChallenge'
 import './my-time.css'
 
@@ -12,7 +12,7 @@ import './my-time.css'
 // headline; those words are in the description and the questions. The last game stays on this device only.
 const KEY = 'buga-my-time'
 const GROUPS = [
-  ['חדשים: משחקי חשיבה והרפתקאות', 'שבעה משחקים חדשים בעברית, תלת־ממד, ניקוד ושמירת התקדמות. חינם וללא פרסומות.', MY_TIME_SLUGS],
+  ['חדשים: משחקי חשיבה והרפתקאות', 'שבעה משחקים מקוריים בעברית: פינוי מסלולים וחיצים, התאמת סמלים, מיון טבעות, קוביות תלת־ממד והרפתקאות. חינם, עם ניקוד ושמירת התקדמות.', MY_TIME_SLUGS],
   ['להירגע', 'בלי שעון ובלי לחץ. עוצרים באמצע? לא קרה כלום.', ['solitaire', 'ball-sort', 'spider-solitaire', 'freecell', 'find-buga', 'memory']],
   ['להעיר את הראש', 'לקפה של הבוקר, או לרגע שסוף סוף שקט בבית.', ['sudoku', 'word-guess', 'find-differences', 'merge-2048', 'block-puzzle', 'minesweeper']],
   ['משחקי קלפים', 'שותפים שתמיד פנויים למשחק.', ['hearts', 'gin-rummy', 'crazy-eights']],
@@ -23,6 +23,7 @@ const FAQ = [
   { q: 'איזה משחק מתאים להפסקה של חמש דקות?', a: 'ניחוש מילים, מיון כדורים או סיבוב אחד של 2048. לסוליטר ולסודוקו קחו כוס קפה מלאה.' },
   { q: 'אלה משחקים לנשים בלבד?', a: 'ממש לא. הרבה מי שמחפשות משחקים לנשים מתכוונות למשחקי קלפים, מילים וחשיבה רגועים. את זה אספנו כאן, לכל מי שרוצה כמה דקות של שקט.' },
 ]
+const gameList = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'משחקים חינמיים ללא פרסומות בזמן המשחק', itemListElement: MY_TIME_GAMES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name, url: `https://ugabuga.co.il/online-games/${g.slug}` })) }
 const bySlug = Object.fromEntries(ARCADE.map(g => [g.slug, g]))
 const url = slug => `/online-games/${slug}#play`
 
@@ -32,11 +33,11 @@ export default function MyTime() {
   useEffect(() => { try { const s = localStorage.getItem(KEY); if (bySlug[s]) setLast(bySlug[s]) } catch { /* private mode */ } }, [])
   const keep = slug => () => { try { localStorage.setItem(KEY, slug) } catch { /* private mode */ } }
   return <div className="mytime" dir="rtl">
-    <SEO title="משחקים מרגיעים למבוגרים בחינם: סוליטר, סודוקו ומילים" description="משחקים לנשים, לאימהות ולכל מי שרוצה עשר דקות של שקט: סוליטר, סודוקו, מילים, קלפים ומשחקי חשיבה בתלת־ממד. בחינם, בלי הרשמה ובלי פרסומות באמצע המשחק."
-      structuredData={faqSchema(FAQ)} />
+    <SEO title="משחקים בחינם ללא פרסומות בזמן המשחק – הזמן שלי" description="משחקי חשיבה, חיצים, מיון טבעות וקוביות בתלת־ממד, סוליטר וסודוקו למבוגרים ולכל המשפחה. משחקים בדפדפן בחינם, בלי הרשמה ובלי פרסומות בזמן המשחק."
+      structuredData={[gameList, faqSchema(FAQ)]} />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'פנאי למבוגרים', href: '/adults' }, { label: 'הזמן שלי' }]} />
-    <h1>☕ הזמן שלי: משחקים מרגיעים למבוגרים</h1>
-    <p className="mytime-lead">מכינים קפה ובוחרים משחק. <b>בלי פרסומות באמצע</b>, ואפשר לעצור ברגע שקוראים לכם מהחדר השני.</p>
+    <h1>☕ הזמן שלי: משחקים בחינם ללא פרסומות בזמן המשחק</h1>
+    <p className="mytime-lead">משחקי חשיבה, פאזלים תלת־ממדיים, מילים וקלפים בעברית. <b>בלי הרשמה, בלי הורדה ובלי פרסומות בזמן המשחק.</b> משחקים בטלפון או במחשב.</p>
     {last && <Link to={url(last.slug)} className="mytime-last"><span aria-hidden="true">{last.emoji}</span><span><small>חוזרים אל</small><b>{last.name}</b></span><em>▶ לשחק</em></Link>}
     <div className="mytime-today">
       <Link to="/online-games/today"><i aria-hidden="true">{daily.emoji}</i><b>אתגר היום: {daily.name}</b><small>אותו אתגר לכולם, ומחר יש חדש</small></Link>

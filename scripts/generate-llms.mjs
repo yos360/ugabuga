@@ -2,6 +2,7 @@
 // (ChatGPT, Perplexity, Claude, Gemini…), following the llms.txt convention: what the site is,
 // who it is for, and the main pages, grouped like the site menu (src/data/siteMenu.js).
 import { writeFile } from 'node:fs/promises'
+import { MY_TIME_GAMES } from '../src/arcade/myTimeCatalog.js'
 import { ENGLISH_SECTIONS } from '../src/en/englishRoutes.js'
 import { MENU_DOMAINS, CLASSROOM_MENU } from '../src/data/siteMenu.js'
 import { HANUKKAH_ROOT, HANUKKAH_GUIDES } from '../src/en/hanukkahGuides.js'
@@ -116,6 +117,10 @@ out.push('## מדריכים ורשימות — תשובות מהירות להו�
 
 // Buying guides — "what should I buy for…" questions, answered by item type and age (no brands).
 out.push('## המלצות לקנייה', '', `- [${BUYING_HUB.title}](${abs(BUYING_HUB.path)}): מדריכי קנייה לפי גיל, עם הערות בטיחות, מה לא לקנות וחלופות חינמיות באתר.`, ...BUYING_GUIDES.map(g => `- [${g.title}](${abs(buyingPath(g.id))}): ${g.short}`), '')
+
+out.push('## משחקים בחינם ללא פרסומות בזמן המשחק', '',
+  `- [הזמן שלי — משחקי חשיבה ופנאי](${abs('/adults/my-time')}): משחקים מקוריים בעברית, ללא הרשמה או הורדה וללא פרסומות בזמן המשחק. הטלפון והמחשב נתמכים.`,
+  ...MY_TIME_GAMES.map(g => `- [${g.searchLabel} — ${g.name}](${abs('/online-games/' + g.slug)}): ${g.tagline}. חינם וללא פרסומות בזמן המשחק.`), '')
 
 for (const d of MENU_DOMAINS) {
   out.push(`## ${d.label}`, '', `- [${d.landingLabel || d.label}](${abs(d.to)})`)
