@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f4a4a">
+<meta name="description" content="אטלס החיצים של בוגה: משחק חידות חינמי ללא פרסומות. פנו מסלולים מתפתלים מהמפה, התקרבו, חקרו ונסו לשבור את השיא שלכם בשלבים אינסופיים.">
+<link rel="canonical" href="https://ugabuga.co.il/online-games/arrow-atlas">
+<title>אטלס החיצים של בוגה · משחק חידות ללא פרסומות | עוגה בוגה</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"אטלס החיצים של בוגה","description":"פנו מסלולים צבעוניים ומתפתלים ממפה שנוצרת בכל שלב מחדש, בעזרת שליטת מגע והגדלה.","genre":"חידות","gamePlatform":"דפדפן אינטרנט","inLanguage":"he","publisher":{"@type":"Organization","name":"עוגה בוגה"},"applicationCategory":"GameApplication","operatingSystem":"Any","isAccessibleForFree":true,"url":"https://ugabuga.co.il/online-games/arrow-atlas","offers":{"@type":"Offer","price":"0","priceCurrency":"ILS"}}</script>
+<style>
+*{box-sizing:border-box}
+:root{font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:#eaf7ff;background:#07152b;color-scheme:dark;font-synthesis:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:radial-gradient(ellipse at 50% 0,#25446d 0,#101e39 40%,#071429 100%)}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:inherit;font:inherit}
+button{cursor:pointer;border:0;background:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid #ffe077;outline-offset:2px}
+a{text-decoration:none}
+#app{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:7px;width:100%;height:100%;height:100dvh;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));overflow:hidden}
+#app.immersive{position:fixed;inset:0;z-index:9999;background:#07162e}
+.top{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;max-width:1250px;width:100%;margin:auto}
+.brand{display:flex;align-items:center;gap:7px;min-width:0}
+.brandmark{width:30px;height:30px;flex:none;border-radius:10px;background:linear-gradient(135deg,#36d5e4,#6b7ef6);box-shadow:0 4px 12px #56dbed33;display:grid;place-items:center;color:#0e2340}
+.brandmark svg{width:23px;height:23px}
+.brand h1{font-size:clamp(.92rem,3.8vw,1.45rem);line-height:1.15;margin:0;letter-spacing:-.045em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.brand small{display:block;font-size:.56rem;font-weight:800;letter-spacing:.08em;color:#a9c5e1;text-transform:uppercase}
+.top-actions{display:flex;gap:5px;align-items:center}
+.icon{width:39px;height:39px;border-radius:12px;background:#203b61;border:1px solid #496b93;display:grid;place-items:center;color:#e9f7fd;font-weight:900;font-size:1rem;padding:0;box-shadow:0 3px 0 #05132370}
+.icon:hover{background:#375a86}
+.icon[aria-pressed=true]{background:#22565c;border-color:#65f0d4;color:#caffef}
+.scoreline{grid-column:1/-1;display:grid;grid-template-columns:.93fr 1.12fr .95fr .95fr;align-items:center;gap:5px;min-width:0}
+.stat{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5px 4px;min-width:0;min-height:42px;border-radius:10px;border:1px solid #3a5880;background:linear-gradient(150deg,#244465,#172c4d);box-shadow:inset 0 1px 0 #ffffff11}
+.stat small{font-size:.57rem;text-transform:uppercase;letter-spacing:.07em;color:#b7cce5;font-weight:800;white-space:nowrap}
+.stat b{font-size:clamp(.81rem,3.5vw,1.15rem);font-variant-numeric:tabular-nums;color:#e9faff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.stat:first-child{border-color:#65e3cf55}.stat:first-child b{color:#94f9d9}
+.stat:nth-child(2) b{color:#ffda78}
+.stat:nth-child(4) b{color:#b5d3ff}
+.progress{height:5px;grid-column:1/-1;background:#0a192f;border-radius:20px;overflow:hidden;border:1px solid #46668a}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#2ce4c0,#6bc9fe,#f2aeff,#ffe480);border-radius:20px;transition:width .25s ease;width:0}
+.stage{position:relative;min-height:0;min-width:0;width:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0,#234773,#0c2444 50%,#07162b 100%);border:1px solid #4b6895;border-radius:19px;box-shadow:0 5px 28px #030a1d90,inset 0 1px 0 #91bcff44}
+#canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none;outline:none}
+#canvas:active{cursor:grabbing}
+#canvas:focus-visible{outline:3px solid #ffe077;outline-offset:-4px}
+.stage-label{pointer-events:none;position:absolute;top:10px;left:10px;right:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:2}
+.chip{display:flex;align-items:center;gap:5px;color:#d4fff2;font-size:.66rem;font-weight:900;letter-spacing:.035em;padding:6px 9px;border:1px solid #4b9c9a77;border-radius:30px;background:#143b4fe8;box-shadow:0 4px 10px #05122470}
+.chip i{width:7px;height:7px;background:#65f1c1;border-radius:50%;box-shadow:0 0 8px #65f1c1}
+.chip.ready{color:#ffe6a1;background:#573e1ce8;border-color:#b5844b}.chip.ready i{background:#ffc46d;box-shadow:0 0 8px #ffc46d}
+.zoom-chip{font-size:.65rem;background:#101e33dd;border:1px solid #5b789b;color:#c8e1fc;border-radius:12px;padding:5px 7px;font-weight:800}
+.zoomcontrols{position:absolute;right:9px;bottom:9px;display:flex;gap:5px;z-index:3}
+.zoomcontrols .icon{width:38px;height:38px;border-radius:11px;background:#172e4be8;font-size:1.15rem}
+.zoomcontrols .fit{font-size:.68rem}
+.helpnote{position:absolute;bottom:10px;left:11px;max-width:calc(100% - 145px);font-size:.67rem;line-height:1.2;padding:7px 9px;background:#101d37dd;border:1px solid #395a80;color:#c6e4ff;border-radius:10px;pointer-events:none}
+.overlay{position:absolute;inset:0;z-index:4;display:grid;place-items:center;padding:15px;background:radial-gradient(ellipse,#12284b88,#08162bc9);backdrop-filter:blur(3px)}
+.overlay[hidden]{display:none}
+.startcard{position:relative;max-width:370px;width:100%;text-align:center;padding:clamp(16px,4vw,27px);border-radius:26px;background:linear-gradient(142deg,#214271f5,#19294dfb);border:1px solid #7a9fd0aa;box-shadow:0 20px 60px #000823b0,inset 0 1px 0 #d5e7ff44}
+.startcard .tag{font-size:.66rem;color:#99f6de;letter-spacing:.12em;font-weight:900;text-transform:uppercase;margin:0}
+.startcard h2{font-size:clamp(1.7rem,7.5vw,2.8rem);letter-spacing:-.07em;margin:6px 0 3px;line-height:1.03;color:#fff}
+.startcard .intro{color:#d0e3fa;font-size:.85rem;line-height:1.45;margin:8px 0 13px}
+.hero-icon{width:78px;height:78px;margin:0 auto 7px;display:grid;place-items:center;transform:rotate(-9deg);background:radial-gradient(circle,#3b8eb0,#274667);border-radius:24px;border:1px solid #70e9d6;box-shadow:0 6px 0 #122b4b,0 0 23px #79f7e343}
+.hero-icon svg{width:64px;height:64px}
+.play{display:block;width:100%;background:linear-gradient(180deg,#fff0a0,#ffc962 48%,#f7ac4a);border:1px solid #ffdda2;border-radius:16px;color:#472b0f;font-weight:1000;font-size:1.1rem;min-height:50px;box-shadow:0 5px 0 #a9612e,0 10px 24px #02081c66;padding:11px}
+.play:active{transform:translateY(2px);box-shadow:0 2px 0 #a9612e}
+.startcard .fine{color:#aecce7;font-size:.7rem;margin:14px 0 0}
+.endstars{font-size:2rem;letter-spacing:.15em;color:#ffe077;text-shadow:0 0 16px #ffc976;line-height:1.1}
+.bottom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-width:1000px;width:100%;margin:0 auto}
+.control{border:1px solid #4d709d;border-radius:12px;min-height:45px;background:linear-gradient(#284b74,#203853);color:#edf8ff;display:flex;align-items:center;justify-content:center;gap:5px;font-size:.77rem;font-weight:900;box-shadow:0 3px 0 #030b1b73;white-space:nowrap}
+.control span{font-size:1rem;line-height:1}
+.control:disabled{opacity:.42;cursor:not-allowed}
+.control:not(:disabled):hover{filter:brightness(1.17)}
+.control.primary{background:linear-gradient(#335f62,#21474c);border-color:#62b9b5;color:#b9fff0}
+.control.share{background:linear-gradient(#ffec9b,#ffbe62);border-color:#ffeeab;color:#513b16}
+#toast{position:absolute;z-index:5;top:47px;left:50%;transform:translateX(-50%);padding:8px 13px;max-width:90%;border-radius:13px;font-size:.78rem;font-weight:900;color:#d9fff4;background:#103d4eea;border:1px solid #6ef0c8a0;box-shadow:0 7px 18px #061327bb;white-space:normal;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s}
+#toast.show{opacity:1}
+#toast.alert{background:#563754f2;color:#ffd8c6;border-color:#ffa18a}
+dialog{width:min(94vw,390px);max-height:90dvh;border-radius:20px;border:1px solid #6e91b7;background:#173252;color:#eefaff;padding:19px;box-shadow:0 20px 60px #02091b;text-align:left}
+dialog::backdrop{background:#08152bcc}
+dialog h2{margin:0 0 8px;font-size:1.24rem}
+dialog p{color:#c6dffa;font-size:.82rem;line-height:1.5}
+dialog textarea{display:block;width:100%;background:#102744;color:#e3f6ff;border:1px solid #567da9;border-radius:11px;padding:10px;font:inherit;font-size:.82rem;resize:vertical}
+dialog .control{width:100%;margin-top:12px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(min-width:700px) and (min-height:540px){#app{padding:11px;gap:9px}.top{grid-template-columns:minmax(180px,1fr) minmax(340px,580px) auto;gap:10px}.scoreline{grid-column:2;grid-row:1;gap:7px}.top-actions{grid-column:3;grid-row:1}.stat{min-height:44px}.progress{grid-column:1/-1}.bottom .control{min-height:45px}.stage-label{top:13px;left:15px;right:15px}}
+@media(max-height:480px) and (orientation:landscape){#app{grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr) 80px;gap:5px;padding:5px}.top{grid-column:1/-1;grid-template-columns:1fr 1.5fr auto;gap:5px}.brand small{display:none}.scoreline{grid-row:1;grid-column:2}.top-actions{grid-column:3;grid-row:1}.stat{min-height:32px;padding:3px}.stat small{font-size:.5rem}.stat b{font-size:.85rem}.progress{height:3px}.icon{width:34px;height:34px}.stage{border-radius:13px}.bottom{grid-template-columns:1fr;grid-column:2;grid-row:2;align-content:center;gap:5px}.control{min-height:43px;flex-direction:column;gap:1px;font-size:.66rem}.hero-icon{display:none}.startcard{padding:12px;max-width:345px}.startcard h2{font-size:1.8rem}.startcard .intro{font-size:.76rem;margin:5px 0 8px}.play{min-height:40px;font-size:.95rem}.startcard .fine{margin:9px 0 0;font-size:.62rem}.helpnote{font-size:.6rem}.zoomcontrols .icon{width:32px;height:32px}.chip{font-size:.6rem}}
+@media(max-width:335px){#app{padding:5px;gap:5px}.brandmark{width:27px;height:27px}.brandmark svg{width:19px;height:19px}.top-actions{gap:3px}.icon{width:34px;height:35px}.stat{min-height:38px}.control{font-size:.67rem;gap:3px;min-height:42px}.control span{font-size:.9rem}.stage{border-radius:13px}.helpnote{font-size:.6rem}.zoomcontrols{right:6px;bottom:6px}.zoomcontrols .icon{width:34px;height:35px}.stage-label{top:7px;left:7px;right:7px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}}
+
+/* RTL Hebrew shell — the canvas geometry and zoom-control order stay physical. */
+:root{font-family:"Assistant","Heebo",Arial,system-ui,sans-serif;color:#dcebe6;background:#24303a}
+body{background:radial-gradient(ellipse at 50% 0,#315b55 0,#24303a 50%,#15282d 100%)}
+#app.immersive{background:#24303a}
+.brandmark{background:linear-gradient(135deg,#f6c453,#dcebe6);color:#1f4a4a;box-shadow:0 4px 12px #f6c45333}
+.brand h1{letter-spacing:0;font-size:clamp(.88rem,3.5vw,1.34rem)}
+.brand small{color:#dcebe6;letter-spacing:0}
+.icon{background:#1f4a4a;border-color:#628b81;color:#dcebe6}
+.icon:hover{background:#386860}
+.stat{background:linear-gradient(150deg,#315b55,#1f4a4a);border-color:#628b81}
+.stat small{color:#dcebe6;letter-spacing:0}.stat b{direction:ltr;color:#dcebe6}
+.stat:nth-child(2) b{color:#f6c453}
+.progress{background:#24303a;border-color:#628b81}
+.stage{direction:ltr;border-color:#628b81}
+.stage-label,.helpnote,.overlay,#toast{direction:rtl}
+.zoomcontrols{direction:ltr}
+.zoom-chip{unicode-bidi:plaintext}
+.startcard{background:linear-gradient(142deg,#315b55fa,#1f4a4af8);border-color:#8eb3a8}
+.startcard h2,.startcard .tag{letter-spacing:0}
+.startcard .intro,.startcard .fine{color:#dcebe6}
+.play{background:linear-gradient(180deg,#ffe7a1,#f6c453 55%,#e6a944);color:#24303a}
+.control{background:linear-gradient(#386860,#1f4a4a);border-color:#628b81;color:#dcebe6}
+.control.primary{background:linear-gradient(#386860,#1f4a4a);border-color:#8eb3a8}
+.control.share{background:linear-gradient(#ffe7a1,#f6c453);color:#24303a;border-color:#ffe9a7}
+dialog{text-align:right;background:#1f4a4a;border-color:#8eb3a8;color:#dcebe6}
+dialog p{color:#dcebe6}dialog textarea{direction:rtl;background:#24303a}
+.chip{letter-spacing:0}
+@media(max-width:335px){.brandmark{display:none}.brand h1{font-size:.86rem}.stat small{font-size:.52rem}}
+
+</style>
+</head>
+<body>
+<main id="app">
+<header class="top">
+ <a class="brand" href="/adults/my-time" target="_top" aria-label="חזרה למשחקי הזמן שלי בעוגה בוגה"><span class="brandmark"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M4 21V8h9v7h10V6" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/><path d="m19 10 4-4 4 4" stroke="currentColor" stroke-width="2.9" stroke-linecap="round"/></svg></span><span><small>עוגה בוגה · משחקים מקוריים</small><h1>אטלס החיצים של בוגה</h1></span></a>
+ <div class="top-actions">
+   <button class="icon" id="sound" aria-label="צלילים" title="צלילים" aria-pressed="false">🔊</button>
+   <button class="icon" id="full" title="מסך מלא" aria-label="מסך מלא" aria-pressed="false">⛶</button>
+ </div>
+ <div class="scoreline">
+   <div class="stat"><small>שלב</small><b id="level">1</b></div>
+   <div class="stat"><small>מסלולים נותרו</small><b id="left">0</b></div>
+   <div class="stat"><small>ניקוד</small><b id="score">0</b></div>
+   <div class="stat"><small>שיא אישי</small><b id="best">0</b></div>
+ </div>
+ <div class="progress" role="progressbar" aria-label="התקדמות בשלב" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progress"></i></div>
+</header>
+<section class="stage" id="stage" aria-label="לוח אטלס החיצים">
+ <canvas id="canvas" tabindex="0" aria-label="לחצו על מסלול כדי לשחרר אותו. במקלדת: מקשי החיצים בוחרים מסלול, Enter או רווח משחררים את המסלול שנבחר, פלוס ומינוס מגדילים ומקטינים."></canvas>
+ <div class="stage-label"><span class="chip ready" id="state"><i></i><span>מוכנים</span></span><span class="zoom-chip" id="zoomLabel">100% · תצוגת מפה</span></div>
+ <div class="helpnote" id="helper">לחצו על מסלול לשחרור · גררו כדי לחקור</div>
+ <div class="zoomcontrols"><button class="icon" id="zoomOut" title="הקטנה" aria-label="הקטנה">−</button><button class="icon" id="zoomIn" title="הגדלה" aria-label="הגדלה">+</button><button class="icon fit" id="fit" title="התאמת המפה" aria-label="התאמת המפה">התאם</button></div>
+ <div id="toast" role="status" aria-live="polite"></div>
+ <div class="overlay" id="launch">
+  <div class="startcard"><div class="hero-icon"><svg viewBox="0 0 70 70" fill="none" aria-hidden="true"><g stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 55V37h18V17h23m-8-8 8 8-8 8" stroke="#6ff5d5"/><path d="M9 30h12V11m-6 6 6-6 6 6" stroke="#ffcb70"/><path d="M57 58H39V41h18m-7-7 7 7-7 7" stroke="#bca4ff"/></g></svg></div><p class="tag">מסע חידות אינסופי</p><h2 id="launchTitle">מצאו את הדרך החוצה!</h2><p class="intro" id="launchIntro">לכל מסלול מתפתל יש חץ. הראש שלו צריך דרך פנויה עד לקצה המפה. לחצו עליו כדי לשחרר אותו וצפו בו מחליק החוצה.</p><button id="play" class="play">▶ התחילו שלב 1</button><p class="fine">חינם · בלי פרסומות · בלי שעון · ההתקדמות נשמרת אוטומטית</p></div>
+ </div>
+ <div class="overlay" id="complete" hidden>
+  <div class="startcard"><div class="endstars" aria-hidden="true">✦ ✦ ✦</div><p class="tag">המפה פנויה!</p><h2 id="clearTitle">כל הכבוד!</h2><p class="intro" id="clearNote">מפה חדשה נפתחת…</p><button id="next" class="play">למפה הבאה ←</button></div>
+ </div>
+</section>
+<footer class="bottom">
+ <button class="control primary" id="hint"><span aria-hidden="true">✦</span> רמז</button>
+ <button class="control" id="undo"><span aria-hidden="true">↶</span> בטל</button>
+ <button class="control" id="restart"><span aria-hidden="true">⟳</span> מחדש</button>
+ <button class="control share" id="share"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 13v7h16v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> שתפו</button>
+</footer>
+</main>
+<dialog id="shareDialog"><h2>שתפו את הניקוד שלכם</h2><p>העתיקו את התוצאה ושלחו לחברים.</p><textarea readonly rows="4" id="shareText"></textarea><button id="shareClose" class="control">סגירה</button></dialog>
+<dialog id="restartDialog"><h2>להתחיל את השלב מחדש?</h2><p>השיא האישי שלכם נשמר. כל המסלולים במפה הנוכחית יחזרו למקומם.</p><button id="restartYes" class="control primary">התחילו מחדש</button><button id="restartNo" class="control">המשיכו לשחק</button></dialog>
+<script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id),canvas=$('canvas'),ctx=canvas.getContext('2d',{alpha:false}),stage=$('stage'),app=$('app');
+const KEY='ug-arrow-atlas-v1',SOUND='ug-me-time-sound',URL='https://ugabuga.co.il/online-games/arrow-atlas';
+const COLORS=['#69f2da','#b6a0ff','#ffc16e','#78d4ff','#ff94c8','#a7e980','#f5e77b','#ff9f8a'];
+const DIRS=[[1,0],[0,1],[-1,0],[0,-1]];
+function rng(seed){let x=seed>>>0||1;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return(x>>>0)/4294967296;};}
+function dimensions(l){return {cols:Math.min(48,7+Math.floor((l-1)*.55)),rows:Math.min(70,12+Math.floor((l-1)*.76))};}
+function rayClear(head,dir,occupied,cols,rows,self=-1){
+ const [dx,dy]=DIRS[dir];let x=head[0]+dx,y=head[1]+dy;
+ while(x>=0&&x<cols&&y>=0&&y<rows){const k=occupied[y*cols+x];if(k!==-1&&k!==self)return false;x+=dx;y+=dy;}
+ return true;
+}
+function generateAtlas(level){
+ const {cols,rows}=dimensions(level),random=rng((Math.imul(level,2654435761)^0x953bc719)>>>0);
+ const occupied=new Uint8Array(cols*rows),removal=[];
+ const take=a=>a[Math.floor(random()*a.length)],inside=(x,y)=>x>=0&&x<cols&&y>=0&&y<rows;
+ let remaining=0;
+ // Work backwards from a solid, lightly perforated sheet. Peeling an accessible
+ // edge head before drawing its winding body guarantees the whole sheet solves.
+ for(let i=0;i<occupied.length;i++){occupied[i]=random()<(level<=3?.94:.92)?1:0;remaining+=occupied[i];}
+ if(!remaining){occupied[0]=1;remaining=1;}
+ while(remaining){
+  const frontier=[];
+  for(let y=0;y<rows;y++){
+   for(let x=0;x<cols;x++)if(occupied[y*cols+x]){frontier.push([x,y,2]);break;}
+   for(let x=cols-1;x>=0;x--)if(occupied[y*cols+x]){frontier.push([x,y,0]);break;}
+  }
+  for(let x=0;x<cols;x++){
+   for(let y=0;y<rows;y++)if(occupied[y*cols+x]){frontier.push([x,y,3]);break;}
+   for(let y=rows-1;y>=0;y--)if(occupied[y*cols+x]){frontier.push([x,y,1]);break;}
+  }
+  // Prefer a head with room for a long body. Isolated cells remain valid paths.
+  const spacious=frontier.filter(([x,y,dir])=>{const d=DIRS[dir],a=x-d[0],b=y-d[1];return inside(a,b)&&occupied[b*cols+a];});
+  const [hx,hy,dir]=take(spacious.length&&random()<.94?spacious:frontier),head=[hx,hy],cells=[head];
+  occupied[hy*cols+hx]=0;remaining--;
+  let current=head,last=(dir+2)%4;
+  const target=level<4?3+Math.floor(random()*3):5+Math.floor(random()*6);
+  for(let k=1;k<target;k++){
+   const opts=[];
+   for(let d=0;d<4;d++){
+    if(k===1&&d!==last)continue;
+    const x=current[0]+DIRS[d][0],y=current[1]+DIRS[d][1];
+    if(inside(x,y)&&occupied[y*cols+x])opts.push(d);
+   }
+   if(!opts.length)break;
+   const d=opts.includes(last)&&random()<.40?last:take(opts);
+   current=[current[0]+DIRS[d][0],current[1]+DIRS[d][1]];cells.push(current);
+   occupied[current[1]*cols+current[0]]=0;remaining--;last=d;
+  }
+  removal.push({dir,cells:cells.reverse(),color:Math.floor(random()*COLORS.length)});
+ }
+ return {cols,rows,pieces:removal.reverse().map((p,id)=>({...p,id}))};
+}
+function occupants(list,cols,rows){const occ=new Int32Array(cols*rows).fill(-1);for(const p of list)for(const c of p.cells)occ[c[1]*cols+c[0]]=p.id;return occ;}
+function free(p,o,cols,rows){return rayClear(p.cells[p.cells.length-1],p.dir,o,cols,rows,p.id);}
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch{return null;}}
+const raw=load();let level=raw&&Number.isSafeInteger(raw.level)&&raw.level>0?Math.min(raw.level,1000000000):1;
+let high=raw&&Number.isSafeInteger(raw.best)&&raw.best>=0?raw.best:0;
+let all=[],active=[],occ=null,cols=0,rows=0,history=[],launched=false,cleared=false,selected=-1,hintId=-1,highlightUntil=0,blockedId=-1,blockedUntil=0,lastToast=0,advanceTimer=0;
+let W=1,H=1,dpr=1,zoom=1,panX=0,panY=0,base=1,scaleX=1,scaleY=1,rotated=false,angleShear=.09,tilt=.97,lastFrame=0,queued=false,animations=[],sparkles=[];
+let savedCamera=raw&&raw.camera||null;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nf=n=>Math.max(0,n).toLocaleString('he-IL');
+function score(){return (level-1)*1000+(all.length?Math.floor(1000*(all.length-active.length)/all.length):0);}
+function stateText(s,ready=false){$('state').querySelector('span').textContent=s;$('state').classList.toggle('ready',ready);}
+function refresh(){
+ const p=all.length?Math.round(100*(all.length-active.length)/all.length):0;
+ high=Math.max(high,score());$('level').textContent=nf(level);$('left').textContent=nf(active.length);$('score').textContent=nf(score());$('best').textContent=nf(high);
+ $('progress').style.width=p+'%';$('progress').parentElement.setAttribute('aria-valuenow',String(p));
+ $('undo').disabled=!launched||cleared||!history.length;$('hint').disabled=!launched||cleared;
+ $('restart').disabled=!launched||cleared;
+ $('zoomLabel').textContent=Math.round(100*zoom)+'% · '+(zoom>1.01?'חקרו את המפה':'תצוגת מפה');
+ $('zoomOut').disabled=zoom<=1.001;$('zoomIn').disabled=zoom>=3.999;
+}
+function save(){
+ high=Math.max(high,score());
+ try{const record=cleared||all.length&&!active.length?{level:Math.min(level+1,1000000000),best:high,started:true}:{level,best:high,started:launched,active:active.map(p=>p.id),history:[...history],camera:{zoom,x:panX/(base||1),y:panY/(base||1)}};
+ localStorage.setItem(KEY,JSON.stringify(record));}catch{}
+}
+function toast(s,alert=false){const t=$('toast');t.textContent=s;t.className=alert?'show alert':'show';lastToast=performance.now();setTimeout(()=>{if(performance.now()-lastToast>1250)t.className='';},1400);}
+function fitScale(){
+ rotated=W>H*1.5;const ww=rotated?rows:cols,hh=rotated?cols:rows;
+ const x=Math.max(1,(W-8)/(ww+Math.abs(angleShear)*hh+.8)),y=Math.max(1,(H-94)/(hh*tilt+1.2));
+ scaleX=Math.min(x,y*1.38);scaleY=Math.min(y,x*1.38);
+ return Math.min(scaleX,scaleY);
+}
+function clampPan(){const ww=rotated?rows:cols,hh=rotated?cols:rows;const extentX=(ww+Math.abs(angleShear)*hh)*scaleX*zoom,extentY=hh*tilt*scaleY*zoom;const maxX=Math.max(0,(extentX-W)/2+W*.24),maxY=Math.max(0,(extentY-H+65)/2+H*.22);panX=Math.max(-maxX,Math.min(maxX,panX));panY=Math.max(-maxY,Math.min(maxY,panY));if(zoom===1)panX=panY=0;}
+function resize(){
+ const box=stage.getBoundingClientRect();W=Math.max(1,box.width);H=Math.max(1,box.height);dpr=Math.min(2,devicePixelRatio||1);
+ const ob=base,wasRotated=rotated;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);base=fitScale();if(wasRotated!==rotated){panX=panY=0;}
+ if(ob>0){panX*=base/ob;panY*=base/ob;}clampPan();refresh();renderSoon();
+}
+function screen(x,y){const a=x-(cols-1)/2,b=y-(rows-1)/2,sx=rotated?b:a,sy=rotated?-a:b;return [W/2+panX+scaleX*zoom*(sx+angleShear*sy),H/2+panY+scaleY*zoom*sy*tilt];}
+function world(x,y){const sy=(y-H/2-panY)/(scaleY*zoom*tilt),sx=(x-W/2-panX)/(scaleX*zoom)-angleShear*sy;return [(rotated?-sy:sx)+(cols-1)/2,(rotated?sx:sy)+(rows-1)/2];}
+function zoomTo(newZoom,x=W/2,y=H/2){const point=world(x,y);zoom=Math.max(1,Math.min(4,newZoom));let p=screen(...point);panX+=x-p[0];panY+=y-p[1];clampPan();refresh();renderSoon();}
+function setInitial(record){
+ const g=generateAtlas(level);cols=g.cols;rows=g.rows;all=g.pieces;active=[...all];history=[];animations=[];sparkles=[];selected=-1;hintId=-1;blockedId=-1;cleared=false;
+ if(record&&Array.isArray(record.active)&&Array.isArray(record.history)){
+  const ai=new Set(record.active),hh=new Set(record.history);
+  const valid=ai.size===record.active.length&&hh.size===record.history.length&&record.active.every(id=>Number.isInteger(id)&&id>=0&&id<all.length)&&record.history.every(id=>Number.isInteger(id)&&id>=0&&id<all.length&&!ai.has(id))&&ai.size+hh.size===all.length&&ai.size>0;
+  if(valid){active=all.filter(p=>ai.has(p.id));history=[...record.history];}
+ }
+ occ=occupants(active,cols,rows);
+ zoom=1;panX=panY=0;base=fitScale();
+ if(record&&record.camera&&Number.isFinite(record.camera.zoom)&&Number.isFinite(record.camera.x)&&Number.isFinite(record.camera.y)){
+  zoom=Math.max(1,Math.min(4,record.camera.zoom));panX=record.camera.x*base;panY=record.camera.y*base;clampPan();
+ }
+ refresh();renderSoon();
+}
+function start(){if(launched)return;launched=true;$('launch').hidden=true;stateText('משחק פעיל · שלב '+nf(level));$('helper').textContent='לחצו על מסלול · גררו כדי לחקור · צבטו להגדלה';refresh();save();playSound('start');canvas.focus({preventScroll:true});}
+function nextLevel(){if(!cleared)return;clearTimeout(advanceTimer);level=Math.min(level+1,1000000000);$('complete').hidden=true;setInitial(null);stateText('משחק פעיל · שלב '+nf(level));save();playSound('start');toast('שלב '+nf(level)+' · מפה חדשה');}
+function finishLevel(){cleared=true;save();refresh();stateText('המפה פנויה',true);$('clearTitle').textContent='שלב '+nf(level)+' הושלם!';$('clearNote').textContent=nf(score())+' נקודות · המפה הבאה תיפתח אוטומטית.';$('complete').hidden=false;playSound('win');advanceTimer=setTimeout(nextLevel,reduced?850:1350);}
+function selectByTap(x,y){
+ if(!launched||cleared)return;
+ const p=world(x,y),gx=Math.round(p[0]),gy=Math.round(p[1]);if(gx<0||gx>=cols||gy<0||gy>=rows)return;
+ let id=occ[gy*cols+gx];
+ if(id<0){let md=.56;for(const q of active)for(const c of q.cells){const dd=Math.hypot(p[0]-c[0],p[1]-c[1]);if(dd<md){md=dd;id=q.id;}}}
+ if(id>=0)release(id);
+}
+function release(id){
+ if(!launched||cleared)return;
+ const p=active.find(q=>q.id===id);if(!p)return;
+ selected=-1;hintId=-1;
+ if(!free(p,occ,cols,rows)){
+  blockedId=id;blockedUntil=performance.now()+320;playSound('blocked');toast('חסום · פנו תחילה את המסלול שלפנים',true);renderSoon();return;
+ }
+ active=active.filter(q=>q.id!==id);history.push(id);for(const c of p.cells)occ[c[1]*cols+c[0]]=-1;
+ save(); // synchronous commit before feedback, including a fully cleared atlas
+ const head=p.cells[p.cells.length-1];const [dx,dy]=DIRS[p.dir];const distance=dx>0?cols-head[0]+1:dx<0?head[0]+2:dy>0?rows-head[1]+1:head[1]+2;
+ if(!reduced){animations.push({p,start:performance.now(),duration:Math.min(720,260+distance*12),distance:distance+p.cells.length});for(let i=0;i<6;i++){const a=i*Math.PI/3;sparkles.push({x:head[0],y:head[1],dx:Math.cos(a),dy:Math.sin(a),start:performance.now(),color:COLORS[p.color]});}}
+ refresh();playSound('clear');renderSoon();
+ if(!active.length)finishLevel();
+}
+function undo(){if(!launched||cleared||!history.length)return;const id=history.pop(),p=all[id];active.push(p);active.sort((a,b)=>a.id-b.id);animations=animations.filter(x=>x.p.id!==id);for(const c of p.cells)occ[c[1]*cols+c[0]]=id;selected=hintId=-1;save();refresh();playSound('tap');renderSoon();toast('המסלול שוחזר');}
+function hint(){if(!launched||cleared)return;const p=active.find(q=>free(q,occ,cols,rows));if(!p)return;hintId=p.id;selected=p.id;highlightUntil=performance.now()+2600;
+ const h=p.cells[p.cells.length-1],s=screen(...h);if(s[0]<25||s[0]>W-25||s[1]<45||s[1]>H-45){panX+=W/2-s[0];panY+=H/2-s[1];clampPan();save();}
+ toast('למסלול המודגש יש דרך פנויה החוצה');playSound('tap');renderSoon();}
+function pathPoints(cells){return cells.map(c=>screen(c[0],c[1]));}
+function poly(points,width,color){if(!points.length)return;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(...points[0]);for(let i=1;i<points.length;i++)ctx.lineTo(...points[i]);if(points.length===1){ctx.arc(points[0][0],points[0][1],width/2,0,2*Math.PI);ctx.fill();}else ctx.stroke();}
+function arrow(p,tip,size,color){
+ const [dx,dy]=DIRS[p.dir],a=screen(0,0),b=screen(dx,dy),ux=b[0]-a[0],uy=b[1]-a[1],l=Math.hypot(ux,uy),x=ux/l,y=uy/l;
+ ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(tip[0]+x*size*.58,tip[1]+y*size*.58);ctx.lineTo(tip[0]-x*size*.55-y*size*.52,tip[1]-y*size*.55+x*size*.52);ctx.lineTo(tip[0]-x*size*.42+y*size*.52,tip[1]-y*size*.42-x*size*.52);ctx.closePath();ctx.fill();
+}
+function drawPath(p,cells,alpha=1,focus=false,block=false){
+ const s=base*zoom,pts=pathPoints(cells),main=COLORS[p.color],w=Math.min(11,Math.max(1.5,s*.31)),tip=pts[pts.length-1];
+ if(!tip)return;
+ // Keep crisp paths at overview; richer depth and highlights when exploring.
+ ctx.globalAlpha=alpha;
+ if(focus||block){ctx.shadowColor=block?'#ff926f':'#fff3a1';ctx.shadowBlur=10;poly(pts,w+5,block?'#ff926f77':'#fff3a177');ctx.shadowBlur=0;}
+ poly(pts,w+Math.min(2,s*.11),'#031227');poly(pts,w,block?'#ff9a88':main);
+ if(s>10){poly(pts,Math.max(1,w*.22),'#ffffff60');}
+ arrow(p,tip,Math.max(3.8,s*.52),block?'#ffbaab':focus?'#fff8b9':main);
+ if(s>15&&pts.length>1){const tail=pts[0];ctx.fillStyle='#ffffffa5';ctx.beginPath();ctx.arc(tail[0],tail[1],Math.min(2.1,s*.10),0,2*Math.PI);ctx.fill();}
+ ctx.globalAlpha=1;
+}
+function drawMap(now){
+ ctx.setTransform(dpr,0,0,dpr,0,0);const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#182c51');bg.addColorStop(.52,'#0e2240');bg.addColorStop(1,'#09182d');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ const a=screen(-.7,-.7),b=screen(cols-.3,-.7),c=screen(cols-.3,rows-.3),d=screen(-.7,rows-.3);
+ const outline=[a,b,c,d];
+ ctx.fillStyle='#040d20';ctx.beginPath();ctx.moveTo(a[0],a[1]+4);for(let i=1;i<4;i++)ctx.lineTo(outline[i][0],outline[i][1]+7);ctx.closePath();ctx.fill();
+ const tile=ctx.createLinearGradient(a[0],a[1],c[0],c[1]);tile.addColorStop(0,'#24486c');tile.addColorStop(.47,'#1a365a');tile.addColorStop(1,'#142946');
+ ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineTo(...c);ctx.lineTo(...d);ctx.closePath();ctx.fillStyle=tile;ctx.fill();ctx.strokeStyle='#7198c569';ctx.lineWidth=1.5;ctx.stroke();
+ const s=base*zoom;
+ // Subtle original atlas crosshairs; no foreign sprites or fonts.
+ ctx.fillStyle='#8ccdf22b';const step=s<8?2:1;for(let y=0;y<rows;y+=step)for(let x=0;x<cols;x+=step){const p=screen(x,y);if(p[0]<0||p[0]>W||p[1]<0||p[1]>H)continue;ctx.beginPath();ctx.arc(p[0],p[1],Math.min(1.15,s*.075),0,2*Math.PI);ctx.fill();}
+ for(const p of active){const focus=p.id===selected||p.id===hintId&&now<highlightUntil,block=p.id===blockedId&&now<blockedUntil;drawPath(p,p.cells,1,focus,block);}
+ animations=animations.filter(a=>now-a.start<a.duration);
+ for(const a of animations){
+  const k=Math.min(1,(now-a.start)/a.duration),step=(1-Math.pow(1-k,2))*a.distance;const p=a.p,head=p.cells[p.cells.length-1],dir=DIRS[p.dir],source=[...p.cells];
+  for(let i=1;i<=Math.ceil(a.distance)+2;i++)source.push([head[0]+dir[0]*i,head[1]+dir[1]*i]);
+  const pts=[];for(let i=0;i<p.cells.length;i++){const at=i+step,j=Math.floor(at),r=at-j,l=source[j]||source[source.length-1],n=source[j+1]||l;pts.push([l[0]+(n[0]-l[0])*r,l[1]+(n[1]-l[1])*r]);}
+  drawPath(p,pts,Math.max(0,1-k*.65),true,false);
+ }
+ sparkles=sparkles.filter(p=>now-p.start<450);
+ for(const p of sparkles){const k=(now-p.start)/450,q=screen(p.x+p.dx*k*1.6,p.y+p.dy*k*1.6);ctx.globalAlpha=1-k;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(q[0],q[1],Math.max(.8,s*.14*(1-k)),0,2*Math.PI);ctx.fill();}
+ ctx.globalAlpha=1;
+ if(animations.length||sparkles.length||now<blockedUntil||now<highlightUntil)renderSoon();
+}
+function renderSoon(){if(queued)return;queued=true;requestAnimationFrame(t=>{queued=false;drawMap(t);});}
+const points=new Map();let gesture=null;
+function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+canvas.addEventListener('pointerdown',e=>{
+ if(!launched||cleared)return;canvas.setPointerCapture(e.pointerId);const p=point(e);points.set(e.pointerId,p);
+ if(points.size===1)gesture={start:p,moved:false,panX,panY};
+ else if(points.size===2){const [a,b]=[...points.values()];gesture={pinch:true,dist:Math.hypot(a.x-b.x,a.y-b.y),mid:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},zoom,panX,panY};}
+});
+canvas.addEventListener('pointermove',e=>{
+ if(!points.has(e.pointerId)||!gesture)return;const p=point(e);points.set(e.pointerId,p);
+ if(points.size===2&&gesture.pinch){const [a,b]=[...points.values()],d=Math.hypot(a.x-b.x,a.y-b.y),mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};zoom=gesture.zoom;panX=gesture.panX;panY=gesture.panY;zoomTo(gesture.zoom*d/Math.max(1,gesture.dist),gesture.mid.x,gesture.mid.y);panX+=mid.x-gesture.mid.x;panY+=mid.y-gesture.mid.y;clampPan();renderSoon();}
+ else if(points.size===1&&!gesture.pinch){const dx=p.x-gesture.start.x,dy=p.y-gesture.start.y;if(Math.hypot(dx,dy)>6)gesture.moved=true;if(gesture.moved&&zoom>1){panX=gesture.panX+dx;panY=gesture.panY+dy;clampPan();renderSoon();}}
+});
+function pointerEnd(e,cancel=false){if(!points.has(e.pointerId))return;const p=point(e),g=gesture;points.delete(e.pointerId);if(!points.size){if(g&&!g.pinch&&!g.moved&&!cancel)selectByTap(p.x,p.y);else if(g)save();gesture=null;}else if(g)g.moved=true;}
+canvas.addEventListener('pointerup',e=>pointerEnd(e));canvas.addEventListener('pointercancel',e=>pointerEnd(e,true));
+canvas.addEventListener('wheel',e=>{if(!launched)return;e.preventDefault();const p=point(e);zoomTo(zoom*Math.exp(-e.deltaY*.002),p.x,p.y);save();},{passive:false});
+canvas.addEventListener('keydown',e=>{
+ if(!launched||cleared)return;
+ if(['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();if(!active.length)return;const i=active.findIndex(p=>p.id===selected),a=e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:1;const p=active[(i<0?(a>0?0:active.length-1):(i+a+active.length)%active.length)];selected=p.id;
+  const tip=screen(...p.cells[p.cells.length-1]);if(tip[0]<15||tip[0]>W-15||tip[1]<35||tip[1]>H-35){panX+=W/2-tip[0];panY+=H/2-tip[1];clampPan();}renderSoon();
+ }else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(selected<0)hint();else release(selected);}else if(e.key==='+'||e.key==='='){e.preventDefault();zoomTo(zoom*1.35);save();}else if(e.key==='-'){e.preventDefault();zoomTo(zoom/1.35);save();}
+});
+$('zoomIn').onclick=()=>{zoomTo(zoom*1.4);save();};$('zoomOut').onclick=()=>{zoomTo(zoom/1.4);save();};$('fit').onclick=()=>{zoom=1;panX=panY=0;refresh();renderSoon();save();};$('play').onclick=start;$('next').onclick=nextLevel;$('hint').onclick=hint;$('undo').onclick=undo;
+$('restart').onclick=()=>{if(launched&&!cleared){try{$('restartDialog').showModal();}catch{$('restartDialog').setAttribute('open','');}}};$('restartNo').onclick=()=>$('restartDialog').close();$('restartYes').onclick=()=>{$('restartDialog').close();setInitial(null);save();playSound('tap');toast('המפה שוחזרה');};
+$('share').onclick=async()=>{const data={title:'אטלס החיצים של בוגה',text:'הניקוד שלי באטלס החיצים של בוגה: '+nf(score())+' · שיא אישי: '+nf(high)+' · שלב '+nf(level)+'. תוכלו לשבור את השיא שלי?',url:URL};if(navigator.share)try{await navigator.share(data);return;}catch(e){if(e&&e.name==='AbortError')return;}const message=data.text+'\n'+URL;if(navigator.clipboard?.writeText)try{await navigator.clipboard.writeText(message);toast('הניקוד הועתק!');return;}catch{}$('shareText').value=message;try{$('shareDialog').showModal();}catch{$('shareDialog').setAttribute('open','');}$('shareText').select();};
+$('shareClose').onclick=()=>$('shareDialog').close();
+let immersive=false;
+function fullscreenState(){const own=document.fullscreenElement===app||immersive;$('full').setAttribute('aria-pressed',String(own));const label=own?'יציאה ממסך מלא':'מסך מלא';$('full').setAttribute('aria-label',label);$('full').title=label;}
+$('full').onclick=async()=>{if(document.fullscreenElement){try{await document.exitFullscreen();}catch{}immersive=false;app.classList.remove('immersive');}else if(immersive){immersive=false;app.classList.remove('immersive');}else{try{if(typeof app.requestFullscreen!=='function')throw Error('unsupported');await app.requestFullscreen();}catch{immersive=true;app.classList.add('immersive');}}fullscreenState();resize();};
+document.addEventListener('fullscreenchange',()=>{fullscreenState();resize();});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&immersive){immersive=false;app.classList.remove('immersive');fullscreenState();resize();}});
+// Original physical foley, no song, no melody, no assets. Audio only after gesture.
+let audio=null,bus=null,noise=null,muted=false;
+try{muted=localStorage.getItem(SOUND)==='off';}catch{}
+function soundUI(){$('sound').textContent=muted?'🔇':'🔊';const label=muted?'הפעלת צלילים':'השתקת צלילים';$('sound').setAttribute('aria-label',label);$('sound').title=label;$('sound').setAttribute('aria-pressed',String(!muted));}
+function readySound(){if(muted)return false;try{if(!audio){if(navigator.userActivation&&!navigator.userActivation.isActive)return false;const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;audio=new A();bus=audio.createGain();bus.gain.value=.48;bus.connect(audio.destination);noise=audio.createBuffer(1,Math.ceil(audio.sampleRate*.8),audio.sampleRate);const x=noise.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;}if(audio.state==='suspended')audio.resume().catch(()=>{});return audio.state!=='closed';}catch{return false;}}
+function hiss(t,d,f0,f1,amp,q){const src=audio.createBufferSource(),flt=audio.createBiquadFilter(),gain=audio.createGain();src.buffer=noise;flt.type='bandpass';flt.Q.value=q;flt.frequency.setValueAtTime(f0,t);flt.frequency.exponentialRampToValueAtTime(f1,t+d);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(amp,t+.008);gain.gain.exponentialRampToValueAtTime(.0001,t+d);src.connect(flt);flt.connect(gain);gain.connect(bus);src.start(t,0,d);src.stop(t+d+.01);src.onended=()=>{src.disconnect();flt.disconnect();gain.disconnect();};}
+function thud(t,d,f0,f1,amp){const src=audio.createOscillator(),gain=audio.createGain();src.type='triangle';src.frequency.setValueAtTime(f0,t);src.frequency.exponentialRampToValueAtTime(f1,t+d);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(amp,t+.006);gain.gain.exponentialRampToValueAtTime(.0001,t+d);src.connect(gain);gain.connect(bus);src.start(t);src.stop(t+d+.01);src.onended=()=>{src.disconnect();gain.disconnect();};}
+function playSound(k){if(!readySound())return;try{const t=audio.currentTime+.008;if(k==='clear'){thud(t,.075,270,105,.23);hiss(t,.075,4450,1450,.27,1.5);hiss(t+.025,.23,2600,500,.20,.9);}
+else if(k==='blocked'){thud(t,.10,180,64,.32);hiss(t,.12,850,230,.28,1.2);}
+else if(k==='win'){thud(t,.16,185,75,.2);hiss(t,.30,650,3400,.22,.8);hiss(t+.07,.32,4100,1400,.25,2);hiss(t+.18,.17,5700,2700,.19,3);}
+else if(k==='start'){hiss(t,.17,900,5200,.15,.9);thud(t+.08,.09,230,90,.17);}
+else{thud(t,.055,300,130,.16);hiss(t,.063,2700,1300,.18,1.3);}}catch{}}
+$('sound').onclick=()=>{muted=!muted;try{localStorage.setItem(SOUND,muted?'off':'on');}catch{}soundUI();if(bus)bus.gain.setTargetAtTime(muted?0:.48,audio.currentTime,.015);if(!muted)playSound('tap');};
+soundUI();setInitial(raw);if(raw&&(raw.started||level>1||history.length)){ $('launchTitle').textContent='חזרתם לאטלס!';$('launchIntro').textContent=nf(active.length)+' מסלולים נותרו בשלב '+nf(level)+'. הניקוד וההתקדמות שמורים במכשיר הזה.';$('play').textContent='▶ המשיכו בשלב '+nf(level);}else $('play').textContent='▶ התחילו שלב '+nf(level);
+stateText('מוכנים · שלב '+nf(level),true);new ResizeObserver(resize).observe(stage);resize();
+})();
+</script>
+</body>
+</html>
+

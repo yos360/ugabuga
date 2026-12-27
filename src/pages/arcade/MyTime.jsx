@@ -4,6 +4,7 @@ import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import { ARCADE } from '../../arcade/registry'
+import { MY_TIME_SLUGS } from '../../arcade/myTimeCatalog.js'
 import { useDailyChallenge } from '../../arcade/useDailyChallenge'
 import './my-time.css'
 
@@ -11,6 +12,7 @@ import './my-time.css'
 // headline; those words are in the description and the questions. The last game stays on this device only.
 const KEY = 'buga-my-time'
 const GROUPS = [
+  ['חדשים: משחקי חשיבה והרפתקאות', 'שבעה משחקים חדשים בעברית, תלת־ממד, ניקוד ושמירת התקדמות. חינם וללא פרסומות.', MY_TIME_SLUGS],
   ['להירגע', 'בלי שעון ובלי לחץ. עוצרים באמצע? לא קרה כלום.', ['solitaire', 'ball-sort', 'spider-solitaire', 'freecell', 'find-buga', 'memory']],
   ['להעיר את הראש', 'לקפה של הבוקר, או לרגע שסוף סוף שקט בבית.', ['sudoku', 'word-guess', 'find-differences', 'merge-2048', 'block-puzzle', 'minesweeper']],
   ['משחקי קלפים', 'שותפים שתמיד פנויים למשחק.', ['hearts', 'gin-rummy', 'crazy-eights']],
@@ -30,7 +32,7 @@ export default function MyTime() {
   useEffect(() => { try { const s = localStorage.getItem(KEY); if (bySlug[s]) setLast(bySlug[s]) } catch { /* private mode */ } }, [])
   const keep = slug => () => { try { localStorage.setItem(KEY, slug) } catch { /* private mode */ } }
   return <div className="mytime" dir="rtl">
-    <SEO title="משחקים מרגיעים למבוגרים בחינם: סוליטר, סודוקו ומילים" description="משחקים לנשים, לאימהות ולכל מי שרוצה עשר דקות של שקט: סוליטר, סודוקו, מילים וקלפים. בחינם, בלי הרשמה ובלי פרסומות באמצע המשחק."
+    <SEO title="משחקים מרגיעים למבוגרים בחינם: סוליטר, סודוקו ומילים" description="משחקים לנשים, לאימהות ולכל מי שרוצה עשר דקות של שקט: סוליטר, סודוקו, מילים, קלפים ומשחקי חשיבה בתלת־ממד. בחינם, בלי הרשמה ובלי פרסומות באמצע המשחק."
       structuredData={faqSchema(FAQ)} />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'פנאי למבוגרים', href: '/adults' }, { label: 'הזמן שלי' }]} />
     <h1>☕ הזמן שלי: משחקים מרגיעים למבוגרים</h1>
