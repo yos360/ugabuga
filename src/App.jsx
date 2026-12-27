@@ -431,6 +431,7 @@ const WhatToDo = lazy(() => import('./family/FamilyTools').then(m => ({ default:
 const MorningRoutine = lazy(() => import('./family/FamilyTools').then(m => ({ default: m.MorningRoutine })))
 const BedtimeStory = lazy(() => import('./family/FamilyTools').then(m => ({ default: m.BedtimeStory })))
 const SchoolHolidaysHub = lazy(() => import('./pages/schoolHolidays/SchoolHolidays').then(m => ({ default: m.SchoolHolidaysHub })))
+const SpecialDays = lazy(() => import('./pages/schoolHolidays/SpecialDays'))
 const SchoolHolidayPage = lazy(() => import('./pages/schoolHolidays/SchoolHolidays').then(m => ({ default: m.SchoolHolidayPage })))
 const TriviaWithAnswers = lazy(() => import('./pages/content/TriviaWithAnswers').then(m => ({ default: m.TriviaWithAnswers })))
 const KereshJokes = lazy(() => import('./pages/content/KereshJokes').then(m => ({ default: m.KereshJokes })))
@@ -1587,6 +1588,7 @@ export default function App() {
               <Route path="/baby-names/name/:slug" element={<BabyNamePage />} />
               <Route path="/school-holidays" element={<SchoolHolidaysHub />} />
               <Route path="/school-holidays/hanukkah/home-camp" element={<HanukkahHomeCamp />} />
+              <Route path="/school-holidays/special-days" element={<SpecialDays />} />
               <Route path="/school-holidays/:slug" element={<SchoolHolidayPage />} />
               <Route path="/tools/hebrew-birthday" element={<HebrewBirthday />} />
               <Route path="/toddlers" element={<ToddlersHub />} />

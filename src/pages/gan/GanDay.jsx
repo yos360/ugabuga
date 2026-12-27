@@ -94,6 +94,6 @@ export default function GanDay() {
     <div className="mt-10"><SeoBody paragraphs={[
       'פעילות ליום הגננת לא חייבת להיות מתנה. הרבה ועדי הורים וגננות מחפשים משהו שהילדים והצוות עושים יחד: משחק, מפגש חגיגי או רגע של תודה. כאן יש שמונה פעילויות כאלה, כולן בלי קניות, עם חומרים שכבר יש בגן.',
       'אפשר לבחור פעילות אחת לבוקר, או לבנות שעה חגיגית משלוש: ריקוד מראה לפתיחה, חידון "כמה אנחנו מכירים את הצוות" באמצע, ורשת של תודה בכדור צמר לסיום. ההורים יכולים להדפיס את הדפים ולהכין את הכתר מראש, כדי שהצוות לא יצטרך להכין כלום ליום שלו.',
-    ]} faq={FAQ} related={[{ label: 'לגננת', href: '/gan' }, { label: 'פעילויות לגן', href: '/gan/activities' }, { label: 'מתנה ליום המחנך', href: '/gifts/teacher-day' }, { label: 'סדנה לצוות', href: '/gifts/teacher-day-workshop' }]} /></div>
+    ]} faq={FAQ} related={[{ label: 'מתי יום הגננת השנה?', href: '/school-holidays/special-days' }, { label: 'לגננת', href: '/gan' }, { label: 'פעילויות לגן', href: '/gan/activities' }, { label: 'מתנה ליום המחנך', href: '/gifts/teacher-day' }, { label: 'סדנה לצוות', href: '/gifts/teacher-day-workshop' }]} /></div>
   </div>
 }

@@ -502,6 +502,7 @@ export const MENU_DOMAINS = [
           { to: '/holidays/blessings', label: 'ברכות וקריאות לחגים', icon: '🙏' },
           { to: '/games/shabbat', label: 'משחקים לשבת', icon: '🕯️' },
           { to: '/school-holidays', label: 'לוח חופשות 2026–2027', icon: '📅' },
+          { to: '/school-holidays/special-days', label: 'מתי יום המשפחה ויום הגננת?', icon: '💐' },
           { to: '/hebrew-calendar', label: 'לוח שנה עברי לועזי', icon: '📅' },
           { to: '/tools/hebrew-birthday', label: 'יום הולדת עברי', icon: '✡️' },
           { to: '/omer', label: 'ספירת העומר היום', icon: '🌾' },

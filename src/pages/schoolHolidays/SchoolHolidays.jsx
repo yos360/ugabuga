@@ -10,6 +10,7 @@ import FeedButtons from '../../components/calendar/FeedButtons'
 import { schoolFeedPath } from '../../utils/calendarFeeds'
 import { SCHOOL_YEAR, HOLIDAYS, HUB_COPY, VERIFIED } from '../../data/schoolHolidays'
 import { LEVELS, rangeFor, breaksFor, nextBreak, countdown, buildIcs, formatLong, formatRange, formatShort, weekday, dayCount } from '../../data/schoolHolidaysLib'
+import useToday from './useToday'
 import '../../learn/learn.css'
 import './school-holidays.css'
 
@@ -18,12 +19,6 @@ const LEVEL_KEY = 'ugabuga-school-level' // per-viewer convenience: the last lev
 
 const Chip = ({ on, onClick, children }) => <button type="button" className="ln-chip" aria-pressed={on} onClick={onClick}>{children}</button>
 
-// Israel's date as YYYY-MM-DD. Computed after mount so the prerendered snapshot never freezes "today".
-function useToday() {
-  const [today, setToday] = useState(null)
-  useEffect(() => { setToday(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date())) }, [])
-  return today
-}
 function useLevel() {
   const [level, setLevel] = useState('yesodi')
   useEffect(() => { try { const v = localStorage.getItem(LEVEL_KEY); if (LEVELS.some(l => l.id === v)) setLevel(v) } catch { /* storage blocked */ } }, [])
@@ -128,6 +123,7 @@ export function SchoolHolidaysHub() {
     <Table level={level} today={today} />
     <Tools level={level} />
     <Verified />
+    <p className="mt-6 text-center text-lg">מחפשים יום מיוחד שאין בו חופש? <Link to="/school-holidays/special-days" className="font-bold underline">מתי יום המשפחה, יום הגננת ויום המחנך ←</Link></p>
     <section className="mt-10">
       <h2 className="text-2xl font-black mb-3">מה עושים בחופש?</h2>
       <div className="grid gap-3 sm:grid-cols-2">{HOLIDAYS.filter(b => b.page).map(b => <Link key={b.slug} to={`/school-holidays/${b.slug}`} className="wobbly-sm border-2 border-[var(--border)] bg-white p-4 block"><span className="text-2xl" aria-hidden="true">{b.emoji}</span> <b className="text-lg">{b.pageTitle}</b><p className="m-0 text-[var(--muted-foreground)]">{b.teaser}</p></Link>)}</div>
