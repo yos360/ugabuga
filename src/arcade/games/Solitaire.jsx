@@ -5,7 +5,7 @@ import { useBox, useProgress, useCardDrag } from '../hooks'
 import { EndCard } from '../ui'
 import { sfx } from '../sfx'
 import { readGame, writeGame, saveKey, HISTORY_LIMIT } from '../logic/solitaireSave'
-import { RotateCcw, Lightbulb, Plus, Trophy, Clock3, Layers3, Palette, X, CircleHelp, Play, Pause } from 'lucide-react'
+import { RotateCcw, Lightbulb, Plus, Trophy, Clock3, Layers3, Palette, X, CircleHelp, Play, Pause, SlidersHorizontal } from 'lucide-react'
 import './solitaire/solitaire.css'
 import { Card, Slot } from './solitaire/Cards'
 
@@ -23,7 +23,10 @@ const target = key => (key[0] === 'f' ? { type: 'found', pile: +key.slice(1) } :
 export default function Solitaire({ onReport, onShare, daily, lang = 'he' }) {
   const en = lang === 'en'
   // daily challenge: the same deal for everyone, picked so it can surely be won
-  const newDeal = () => (daily ? winnableDeal(daily.seed) : deal())
+  // Options (owner, 27.12.2026): draw one or three, a deal that can surely be won, and a hidden clock.
+  const [options, saveOptions] = useProgress('solitaire-options', { three: false, sure: true, clock: true })
+  const three = !daily && Boolean(options.three), sure = !three && options.sure !== false
+  const newDeal = () => (daily ? winnableDeal(daily.seed) : sure ? winnableDeal(Math.floor(Math.random() * 1e9)) : deal())
   const [progress, saveProgress] = useProgress('solitaire', { wins: 0, best: 0 })
   // A game left in the middle comes back as it was (the daily one only on its own day).
   const key = saveKey(daily)
@@ -63,7 +66,7 @@ export default function Solitaire({ onReport, onShare, daily, lang = 'he' }) {
   }
   const tap = key => {
     if (won) return
-    if (key === 'stock') { const n = draw(s); if (n !== s) commit(n); return }
+    if (key === 'stock') { const n = draw(s, three ? 3 : 1); if (n !== s) commit(n); return }
     const src = parse(key)
     const dst = bestTarget(s, src)
     const n = dst && apply(s, src, dst)
@@ -147,7 +150,7 @@ export default function Solitaire({ onReport, onShare, daily, lang = 'he' }) {
       <div className="sol-dashboard">
         <div className="sol-brand"><span className="sol-emblem" aria-hidden="true">♠</span><div><span className="sol-eyebrow">{en ? 'Ugabuga · Time to play' : 'עוגה בוגה · זמן לשחק'}</span><h3>{daily ? (en ? 'Your daily challenge' : 'האתגר היומי שלכם') : (en ? 'A little break. A big game.' : 'רגע קטן. משחק גדול.')}</h3></div></div>
         <div className="sol-stats" aria-label={en ? 'Game stats' : 'נתוני המשחק'}>
-          <div><Clock3 aria-hidden="true" /><span>{en ? 'Time' : 'זמן'}<strong dir="ltr">{fmt(time)}</strong></span></div>
+          {options.clock !== false && <div><Clock3 aria-hidden="true" /><span>{en ? 'Time' : 'זמן'}<strong dir="ltr">{fmt(time)}</strong></span></div>}
           <div><Layers3 aria-hidden="true" /><span>{en ? 'Moves' : 'מהלכים'}<strong>{s.moves}</strong></span></div>
           <div><Trophy aria-hidden="true" /><span>{en ? 'Wins' : 'ניצחונות'}<strong>{progress.wins}</strong></span></div>
         </div>
@@ -158,13 +161,14 @@ export default function Solitaire({ onReport, onShare, daily, lang = 'he' }) {
           <button className="sol-action" onClick={undo} disabled={!history.length} aria-label={en ? 'Undo' : 'ביטול מהלך'}><RotateCcw /><span>{en ? 'Undo' : 'ביטול'}</span></button>
           <button className="sol-action" onClick={showHint} aria-label={en ? 'Hint' : 'רמז'}><Lightbulb /><span>{en ? 'Hint' : 'רמז'}</span></button>
           <button className="sol-action" onClick={() => setPanel(panel === 'themes' ? null : 'themes')} aria-expanded={panel === 'themes'} aria-label={en ? 'Choose a background' : 'בחירת רקע'}><Palette /><span>{en ? 'Table' : 'רקע'}</span></button>
+          <button className="sol-action" onClick={() => setPanel(panel === 'options' ? null : 'options')} aria-expanded={panel === 'options'} aria-label={en ? 'Game options' : 'אפשרויות משחק'}><SlidersHorizontal /><span>{en ? 'Options' : 'אפשרויות'}</span></button>
           <button className="sol-action sol-help" onClick={() => setPanel('help')} aria-label={en ? 'How to play' : 'איך משחקים'}><CircleHelp /></button>
         </div>
       </div>
       <p className="sol-guide">{en ? 'Arrange the cards in descending order, alternating colors. Tap or drag a card; the goal is to build four piles from ace to king.' : 'סדרו את הקלפים בסדר יורד ובצבעים מתחלפים. לחצו או גררו קלף; המטרה היא לבנות ארבע ערימות מאס עד מלך.'}</p>
-      {panel && <div className="sol-panel" role="region" aria-label={panel === 'themes' ? (en ? 'Choose a background' : 'בחירת רקע') : panel === 'restart' ? (en ? 'New game' : 'משחק חדש') : (en ? 'How to play' : 'איך משחקים')}>
+      {panel && <div className="sol-panel" role="region" aria-label={panel === 'options' ? (en ? 'Game options' : 'אפשרויות משחק') : panel === 'themes' ? (en ? 'Choose a background' : 'בחירת רקע') : panel === 'restart' ? (en ? 'New game' : 'משחק חדש') : (en ? 'How to play' : 'איך משחקים')}>
         <button className="sol-panel-close sol-action" onClick={() => setPanel(null)} aria-label={en ? 'Close the panel' : 'סגירת החלונית'}><X /></button>
-        {panel === 'themes' ? <><h4>{en ? 'Which table suits you?' : 'איזה שולחן מתאים לכם?'}</h4><div className="sol-themes">{[['velvet', en ? 'Purple velvet' : 'קטיפה סגולה'], ['garden', en ? 'Green garden' : 'גן ירוק'], ['midnight', en ? 'Blue night' : 'לילה כחול']].map(([id, label]) => <button key={id} className="sol-theme" data-theme={id} aria-pressed={theme === id} onClick={() => saveAppearance({ theme: id })}><i />{label}<span>{theme === id ? '✓' : ''}</span></button>)}</div></> : panel === 'restart' ? <><h4>{en ? 'Start a new game?' : 'מתחילים משחק חדש?'}</h4><p>{en ? 'The current game will be replaced with a new deal.' : 'המשחק הנוכחי יוחלף בחלוקה חדשה.'}</p><button className="sol-action sol-primary" onClick={() => { restart(); setPanel(null) }}>{en ? 'Yes, start' : 'כן, מתחילים'}</button><button className="sol-action" onClick={() => setPanel(null)}>{en ? 'Keep playing' : 'ממשיכים לשחק'}</button></> : <><h4>{en ? 'Arrange, discover, win' : 'מסדרים, מגלים, מנצחים'}</h4><p>{en ? 'Build four piles from ace to king, one for each suit. On the table, arrange cards in descending order with alternating colors. Only a king can start an empty column.' : 'בונים ארבע ערימות מאס עד מלך, לפי צורה. על השולחן מסדרים בסדר יורד ובצבעים מתחלפים. רק מלך יכול להתחיל עמודה ריקה.'}</p><p>{en ? 'Tap a card to move it automatically, or drag it where you want it. The deck gives you a new card, and the hint helps when you get stuck.' : 'לחצו על קלף להעברה אוטומטית או גררו למקום הרצוי. החפיסה נותנת קלף חדש, והרמז עוזר כשנתקעים.'}</p></>}
+        {panel === 'options' ? <><h4>{en ? 'How do you like to play?' : 'איך אתם אוהבים לשחק?'}</h4><div className="sol-options">{!daily && <><button className="sol-option" role="switch" aria-checked={three} onClick={() => saveOptions(o => ({ ...o, three: !o.three }))}><b>{en ? 'Draw three cards' : 'שליפה של שלושה קלפים'}</b><small>{en ? 'Harder: only the top card can be played' : 'קשה יותר: משחקים רק בקלף העליון'}</small><i /></button><button className="sol-option" role="switch" aria-checked={sure} disabled={three} onClick={() => saveOptions(o => ({ ...o, sure: o.sure === false }))}><b>{en ? 'Only deals that can be won' : 'רק חלוקות שאפשר לנצח בהן'}</b><small>{en ? 'From the next game, when drawing one card' : 'מהמשחק הבא, בשליפה של קלף אחד'}</small><i /></button></>}<button className="sol-option" role="switch" aria-checked={options.clock !== false} onClick={() => saveOptions(o => ({ ...o, clock: o.clock === false }))}><b>{en ? 'Show the clock' : 'להציג שעון'}</b><small>{en ? 'Turn it off for a calm game' : 'לכבות, למשחק רגוע'}</small><i /></button></div></> : panel === 'themes' ? <><h4>{en ? 'Which table suits you?' : 'איזה שולחן מתאים לכם?'}</h4><div className="sol-themes">{[['velvet', en ? 'Purple velvet' : 'קטיפה סגולה'], ['garden', en ? 'Green garden' : 'גן ירוק'], ['midnight', en ? 'Blue night' : 'לילה כחול']].map(([id, label]) => <button key={id} className="sol-theme" data-theme={id} aria-pressed={theme === id} onClick={() => saveAppearance({ theme: id })}><i />{label}<span>{theme === id ? '✓' : ''}</span></button>)}</div></> : panel === 'restart' ? <><h4>{en ? 'Start a new game?' : 'מתחילים משחק חדש?'}</h4><p>{en ? 'The current game will be replaced with a new deal.' : 'המשחק הנוכחי יוחלף בחלוקה חדשה.'}</p><button className="sol-action sol-primary" onClick={() => { restart(); setPanel(null) }}>{en ? 'Yes, start' : 'כן, מתחילים'}</button><button className="sol-action" onClick={() => setPanel(null)}>{en ? 'Keep playing' : 'ממשיכים לשחק'}</button></> : <><h4>{en ? 'Arrange, discover, win' : 'מסדרים, מגלים, מנצחים'}</h4><p>{en ? 'Build four piles from ace to king, one for each suit. On the table, arrange cards in descending order with alternating colors. Only a king can start an empty column.' : 'בונים ארבע ערימות מאס עד מלך, לפי צורה. על השולחן מסדרים בסדר יורד ובצבעים מתחלפים. רק מלך יכול להתחיל עמודה ריקה.'}</p><p>{en ? 'Tap a card to move it automatically, or drag it where you want it. The deck gives you a new card, and the hint helps when you get stuck.' : 'לחצו על קלף להעברה אוטומטית או גררו למקום הרצוי. החפיסה נותנת קלף חדש, והרמז עוזר כשנתקעים.'}</p></>}
       </div>}
       <div className="arc-field cd-field" ref={boxRef}>
         <div className="sol-table-watermark" aria-hidden="true"><span>♠</span>{en ? 'Ugabuga' : 'עוגה בוגה'}<small>{en ? 'One more card, one more chance' : 'עוד קלף, עוד אפשרות'}</small></div>
@@ -187,7 +191,7 @@ export default function Solitaire({ onReport, onShare, daily, lang = 'he' }) {
         {hint?.none && <div className="arc-toast">{en ? 'No useful move - try drawing cards from the deck' : 'אין מהלך מועיל — נסו להפוך קלפים מהחפיסה'}</div>}
         {hint?.draw && <div className="arc-toast">{en ? '💡 Draw a card from the deck' : '💡 הפכו קלף מהחפיסה'}</div>}
       </div>
-      <div className="sol-footer"><span>{en ? 'Klondike · draw one' : 'קלונדייק · קלף אחד'}</span><span>{en ? 'Tap or drag, at your own pace' : 'לחיצה או גרירה — בקצב שלכם'}</span></div>
+      <div className="sol-footer"><span>{three ? (en ? 'Klondike · draw three' : 'קלונדייק · שלושה קלפים') : (en ? 'Klondike · draw one' : 'קלונדייק · קלף אחד')}</span><span>{en ? 'Tap or drag, at your own pace' : 'לחיצה או גרירה — בקצב שלכם'}</span></div>
       {won && !daily && <EndCard lang={lang} title={en ? '🎉 You won!' : '🎉 ניצחתם!'} text={en ? `Every card made it home in ${fmt(time)} and ${s.moves} moves.` : `כל הקלפים הגיעו הביתה תוך ${fmt(time)} ו־${s.moves} מהלכים.`}
         primary={en ? '🃏 New game' : '🃏 משחק חדש'} onPrimary={restart}
         secondary={en ? '📱 Share your win' : '📱 שתפו את הניצחון'} onSecondary={() => onShare?.(en ? `🃏 I won at Solitaire in ${fmt(time)}! Who is faster?` : `🃏 ניצחתי בסוליטר תוך ${fmt(time)}! מי מהיר יותר?`)} />}

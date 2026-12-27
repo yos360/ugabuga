@@ -1,0 +1,48 @@
+/* /blessings */
+.br-hero{border:2px solid #1d2233;border-radius:24px;background:linear-gradient(180deg,#1e3a8a,#0f766e);color:#fff;padding:22px 16px;text-align:center;box-shadow:4px 4px 0 #1d2233}
+.br-hero h1{color:#fff;font-size:clamp(1.9rem,6vw,3rem);line-height:1.15;margin:4px 0 8px}
+.br-hero p{margin:0 auto;max-width:42rem;font-size:1.1rem}.br-hero .br-emoji{font-size:2.6rem;line-height:1.1}
+.br-search{display:block;margin:14px auto 0;max-width:34rem;font-weight:800}
+.br-search input{display:block;width:100%;min-height:54px;margin-top:4px;padding:0 16px;font-size:1.15rem;border:2px solid #1d2233;border-radius:14px;background:#fff;color:#1d2233}
+.br-whenbox{margin:14px 0 0;padding:10px 14px;border-radius:14px;background:#dbeafe;color:#1d2233}
+.br-bar{display:grid;gap:10px;margin:16px 0}
+.br-chips{display:flex;flex-wrap:wrap;gap:8px}
+.br-chips .ln-chip{min-height:44px}
+.br-chips .ln-chip[aria-pressed=true]{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
+.br-text{border:2px solid var(--border,#1d2233);border-radius:18px;background:var(--card,#fff);padding:18px 16px}
+.br-z0{font-size:1.1rem}.br-z1{font-size:1.4rem}.br-z2{font-size:1.75rem}.br-z3{font-size:2.2rem}
+.br-t{line-height:1.95;margin:0 0 .7em;overflow-wrap:anywhere}
+.br-h{font-size:1.15rem;font-weight:900;margin:1.2em 0 .4em;padding-bottom:4px;border-bottom:2px dashed var(--border,#1d2233)}
+.br-h:first-child{margin-top:0}
+.br-i{font-size:1rem;margin:.6em 0 .3em;color:var(--muted-foreground);font-weight:700}
+.br-s b{font-size:.75em;background:#fde68a;color:#1d2233;border-radius:999px;padding:2px 10px;margin-inline-end:4px;white-space:nowrap}
+.br-say{margin-inline-start:6px;font-size:1rem;vertical-align:middle}
+.br-d{margin:0 0 .8em;border:2px dashed var(--border,#1d2233);border-radius:12px;padding:4px 12px}
+.br-d summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:1rem;font-weight:800}
+.br-x{margin:0 0 1.2em;padding:8px 12px;border-radius:12px;background:#ecfccb;color:#1d2233;font-size:1.02rem;line-height:1.6}
+.br-v sup{font-size:.55em;color:var(--muted-foreground);font-weight:800}
+.br-v .br-t{margin-bottom:.25em}.br-twice{color:var(--muted-foreground)}
+.br-o{font-size:.85em;line-height:1.8;margin:0 0 .8em;padding-inline-start:12px;border-inline-start:4px solid #0f766e}
+.br-text [hidden]{display:none}
+.br-cards{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
+@media(min-width:720px){.br-cards{grid-template-columns:1fr 1fr}}
+.br-cards li,.br-hit{border:2px solid var(--border,#1d2233);border-radius:16px;background:var(--postit,#fff8d6);padding:12px 16px;min-width:0}
+.br-cards .br-t,.br-hit .br-t{font-size:1.3rem}
+.br-card-h{display:flex;justify-content:space-between;gap:8px}
+.br-cards h3,.br-hit h3{margin:0;font-size:1.2rem;font-weight:900}
+.br-when{margin:4px 0 6px;font-weight:700}
+.br-note{margin:6px 0 0;font-size:.95rem;color:var(--muted-foreground)}
+.br-food{margin-top:16px;display:grid;gap:10px}.br-food .br-hit{margin-top:10px}
+.br-rel{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.br-rel a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--border,#1d2233);border-radius:999px;font-weight:800;background:var(--card,#fff)}
+.br-group{margin-top:26px}.br-group h2{font-size:1.5rem;font-weight:900;margin:0 0 10px}
+.br-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.br-grid a{display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 12px;border:2px solid var(--border,#1d2233);border-radius:14px;background:var(--card,#fff);font-weight:800;box-shadow:2px 2px 0 var(--border,#1d2233)}
+.br-grid span{font-size:1.5rem}
+.br-res{margin-top:14px;display:grid;gap:10px}
+.br-row{display:block;border:2px solid var(--border,#1d2233);border-radius:14px;padding:10px 14px;background:var(--postit,#fff8d6)}
+.br-row .br-t{display:block;margin:4px 0 0;font-size:1.2rem}
+.br-print h2{font-size:20pt;text-align:center;margin:0}
+.br-print .br-h{font-size:13pt;text-align:start;margin:10px 0 3px}
+.br-print .br-t{font-size:14pt;line-height:1.7;margin:0 0 6px}
+.br-print .br-i{font-size:10pt}.br-print .br-x,.br-print .br-o{font-size:11pt;margin-bottom:8px}

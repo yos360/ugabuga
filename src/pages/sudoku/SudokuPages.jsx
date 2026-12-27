@@ -7,7 +7,7 @@ import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import PrintPreview from '../../components/ui/PrintPreview'
 import { shareOnWhatsApp } from '../../utils/share'
-import SudokuGame, { bestTimes, fmtTime } from '../../sudoku/SudokuGame'
+import SudokuGame, { bestTimes, fmtTime, lastSeed } from '../../sudoku/SudokuGame'
 import { SudokuSheets, SudokuSvg, PER_PAGE_OPTIONS } from '../../sudoku/SudokuSheets'
 import { LEVEL_META, ADULT_LEVELS, ALL_LEVELS, puzzleFor, randomSeed, israelDate, dailyPuzzle, hebrewDate } from '../../sudoku/puzzles'
 import { countSolutions, conflicts, grade, TECHNIQUES, geom } from '../../sudoku/engine'
@@ -26,7 +26,7 @@ const appSchema = (name, description, path) => ({
 function useSeed(levels, defaultLevel) {
   const [params, setParams] = useSearchParams()
   const [level, setLevelState] = useState(() => (levels.includes(params.get('level')) ? params.get('level') : defaultLevel))
-  const [seed, setSeedState] = useState(() => { const p = Number(params.get('p')); return p > 0 && p < 1e9 ? Math.floor(p) : randomSeed() })
+  const [seed, setSeedState] = useState(() => { const p = Number(params.get('p')); return p > 0 && p < 1e9 ? Math.floor(p) : lastSeed(levels.includes(params.get('level')) ? params.get('level') : defaultLevel) || randomSeed() })
   const sync = (lv, sd) => setParams(prev => {
     const next = new URLSearchParams(prev)
     next.set('p', String(sd))
@@ -87,7 +87,7 @@ export function SudokuHub() {
   const [today] = useState(() => israelDate())
   const daily = useMemo(() => dailyPuzzle('medium', today), [today])
   const title = 'סודוקו אונליין בחינם – לשחק ולהדפיס, מקל ועד קשה מאוד'
-  const description = 'סודוקו אונליין בחינם בעברית: משחקים ישר בדפדפן בארבע רמות — קל, בינוני, קשה וקשה מאוד — עם טיוטה, ביטול ושעון. סודוקו יומי, סודוקו לילדים, הדפסה ופותר סודוקו.'
+  const description = 'סודוקו אונליין בחינם, בלי הרשמה ובלי פרסומות בזמן המשחק: קל, בינוני, קשה וקשה מאוד, עם טיוטה, רמזים ושמירה אוטומטית. גם יומי, לילדים ולהדפסה.'
   return <div className="mx-auto max-w-6xl px-4 py-8" dir="rtl">
     <SEO title={title} description={description} path={HUB} structuredData={[appSchema('סודוקו אונליין', description, HUB), faqSchema(HUB_FAQ)]} />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'סודוקו' }]} />

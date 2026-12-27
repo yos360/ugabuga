@@ -18,6 +18,20 @@ export function fmtTime(sec) {
   const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60
   return h ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}` : `${m}:${String(s).padStart(2, '0')}`
 }
+// Every unfinished board stays in this browser (the last 12), so a closed tab or a refresh loses nothing.
+const SAVE_KEY = 'ugabuga-sudoku-saved'
+const idOf = p => `${p.level}-${p.seed}`
+function savedGame(puzzle) {
+  const g = readJson(SAVE_KEY, {})[idOf(puzzle)], len = puzzle.puzzle.length
+  const ok = g && Array.isArray(g.grid) && g.grid.length === len && Array.isArray(g.notes) && g.notes.length === len &&
+    g.grid.every((v, i) => Number.isInteger(v) && v >= 0 && v <= puzzle.n && (!puzzle.puzzle[i] || v === puzzle.puzzle[i])) && g.notes.every(Number.isInteger)
+  return ok ? g : null
+}
+// The seed of the last unfinished board of this level, or 0.
+export function lastSeed(level) {
+  const list = Object.entries(readJson(SAVE_KEY, {})).filter(([k, g]) => k.startsWith(level + '-') && /^\d+$/.test(k.slice(level.length + 1)) && !g?.daily).sort((a, b) => (b[1].at || 0) - (a[1].at || 0))
+  return list.length ? Number(list[0][0].slice(level.length + 1)) : 0
+}
 export function bestTimes() { return readJson(BEST_KEY, {}) }
 
 const EN_LONG = { easy: 'Easy sudoku', medium: 'Medium sudoku', hard: 'Hard sudoku', 'very-hard': 'Very hard sudoku', kids4: 'Kids sudoku 4×4', kids6: 'Kids sudoku 6×6' }
@@ -28,16 +42,17 @@ export default function SudokuGame({ puzzle, onNew, onPrint, bestKey, newLabel: 
   const { n, solution } = puzzle
   const G = geom(n)
   const givens = puzzle.puzzle
-  const [grid, setGrid] = useState(() => givens.slice())
-  const [notes, setNotes] = useState(() => givens.map(() => 0))
+  const [saved] = useState(() => savedGame(puzzle))
+  const [grid, setGrid] = useState(() => saved?.grid || givens.slice())
+  const [notes, setNotes] = useState(() => saved?.notes || givens.map(() => 0))
   const [history, setHistory] = useState([])
   const [sel, setSel] = useState(() => givens.findIndex(v => !v))
   const [notesMode, setNotesMode] = useState(false)
   const [check, setCheck] = useState(() => readJson(PREF_KEY, true))
-  const [time, setTime] = useState(0)
+  const [time, setTime] = useState(() => saved?.time || 0)
   const [paused, setPaused] = useState(false)
-  const [mistakes, setMistakes] = useState(0)
-  const [hints, setHints] = useState(0)
+  const [mistakes, setMistakes] = useState(() => saved?.mistakes || 0)
+  const [hints, setHints] = useState(() => saved?.hints || 0)
   const [best, setBest] = useState(() => bestTimes()[bestKey || puzzle.level] || 0)
   const [newBest, setNewBest] = useState(false)
   const boardRef = useRef(null)
@@ -50,6 +65,23 @@ export default function SudokuGame({ puzzle, onNew, onPrint, bestKey, newLabel: 
     const t = setInterval(() => { if (document.visibilityState !== 'hidden') setTime(x => x + 1) }, 1000)
     return () => clearInterval(t)
   }, [won, paused])
+
+  // save the board after every move (and the clock with it); a solved board is forgotten
+  const clock = useRef(time)
+  clock.current = time
+  useEffect(() => {
+    const all = readJson(SAVE_KEY, {}), id = idOf(puzzle)
+    const touched = grid.some((v, i) => v !== givens[i]) || notes.some(Boolean)
+    if (won || !touched) { if (all[id]) { delete all[id]; writeJson(SAVE_KEY, all) } return undefined }
+    const store = () => {
+      const now = readJson(SAVE_KEY, {})
+      now[id] = { grid, notes, time: clock.current, mistakes, hints, at: Date.now(), ...(bestKey === 'daily' ? { daily: true } : {}) }
+      writeJson(SAVE_KEY, Object.fromEntries(Object.entries(now).sort((a, b) => (b[1].at || 0) - (a[1].at || 0)).slice(0, 12)))
+    }
+    store()
+    addEventListener('pagehide', store)
+    return () => removeEventListener('pagehide', store)
+  }, [grid, notes, won, mistakes, hints, puzzle, givens, bestKey])
 
   // record best time once, when solved without hints
   const recorded = useRef(false)

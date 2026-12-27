@@ -357,6 +357,7 @@ export const MENU_DOMAINS = [
       {
         title: 'סקרנות', icon: '✨', to: '/learn/what-is',
         items: [
+          { to: '/horoscope', label: 'הורוסקופ יומי לילדים', icon: '🌟' },
           { to: '/learn/zodiac', label: 'מזלות לילדים', icon: '♈' },
           { to: '/learn/professions', label: 'מקצועות לילדים', icon: '💼' },
           { to: '/learn/money', label: 'כסף לילדים: חיסכון, תקציב, בנק וריבית', icon: '💰' },
@@ -495,6 +496,8 @@ export const MENU_DOMAINS = [
           { to: '/parasha', label: 'פרשת השבוע וחידון להדפסה', icon: '📖' },
           { to: '/shabbat-activities', label: 'חבילת פעילויות לשבת', icon: '🕯️' },
           { to: '/shabbat-times', label: 'כניסת שבת וצאת השבת', icon: '🕯️' },
+          { to: '/blessings', label: 'כל הברכות והתפילות', icon: '🙏' },
+          { to: '/blessings/birkat-hamazon', label: 'ברכת המזון', icon: '🍞' },
           { to: '/holidays/blessings', label: 'ברכות וקריאות לחגים', icon: '🙏' },
           { to: '/games/shabbat', label: 'משחקים לשבת', icon: '🕯️' },
           { to: '/school-holidays', label: 'לוח חופשות 2026–2027', icon: '📅' },
@@ -696,6 +699,7 @@ export const FOOTER_COLUMNS = [
       ['/music', 'לומדים מוזיקה ופסנתר'],
       ['/learn/ai', 'אקדמיית ה־AI של בוגה'],
       ['/learn/photography', 'צילום לילדים ולמתחילים'],
+      ['/horoscope', 'הורוסקופ יומי לילדים'],
       ['/learn/zodiac', 'מזלות לילדים'],
       ['/learn/communities', 'עדות ישראל'],
       ['/learn/how-its-made', 'איך מכינים את זה?'],
@@ -751,6 +755,7 @@ export const FOOTER_COLUMNS = [
       ['/holidays/tu-bishvat', 'ט״ו בשבט'],
       ['/holidays/purim', 'פורים'],
       ['/holidays/pesach', 'פסח'],
+      ['/blessings', 'כל הברכות והתפילות'],
       ['/holidays/blessings', 'ברכות וקריאות לחגים'],
       ['/school-holidays', 'לוח חופשות משרד החינוך'],
       ['/games/shabbat', 'משחקים לשבת'],

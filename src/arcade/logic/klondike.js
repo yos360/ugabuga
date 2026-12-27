@@ -1,4 +1,4 @@
-// Klondike — the classic solitaire (public-domain card game), draw one card at a time.
+// Klondike — the classic solitaire (public-domain card game), draw one card at a time or three.
 // Build the four foundations up by suit from A to K; on the seven tableau piles cards go
 // down in alternating colors, and only a K may fill an empty pile.
 import { deck, shuffled, isRed, top, flipTop } from './cards.js'
@@ -56,9 +56,12 @@ export function apply(s, src, dst) {
   return n
 }
 
-// Tap the stock: turn one card over, or put the waste back when the stock is empty.
-export function draw(s) {
-  if (s.stock.length) return { ...s, stock: s.stock.slice(0, -1), waste: [...s.waste, { ...top(s.stock), up: true }], moves: s.moves + 1 }
+// Tap the stock: turn one card over (or three, "draw three"), or put the waste back when the stock is empty.
+export function draw(s, count = 1) {
+  if (s.stock.length) {
+    const n = Math.min(count, s.stock.length), turned = s.stock.slice(-n).reverse().map(c => ({ ...c, up: true }))
+    return { ...s, stock: s.stock.slice(0, -n), waste: [...s.waste, ...turned], moves: s.moves + 1 }
+  }
   if (!s.waste.length) return s
   return { ...s, stock: s.waste.slice().reverse().map(c => ({ ...c, up: false })), waste: [], moves: s.moves + 1 }
 }

@@ -614,6 +614,8 @@ const TuBishvatSeder = lazy(() => import('./pages/holidays/TuBishvatSeder'))
 const TuBishvatGrade = lazy(() => import('./pages/holidays/TuBishvatGrade'))
 const Grade1Worksheets = lazy(() => import('./pages/classroom/Grade1Worksheets'))
 const BugaDuel = lazy(() => import('./pages/games/BugaDuel'))
+const Horoscope = lazy(() => import('./pages/Horoscope'))
+const Brachot = lazy(() => import('./pages/blessings/Brachot'))
 const HolidayBlessings = lazy(() => import('./pages/holidays/HolidayBlessings'))
 const CoinFlip = lazy(() => import('./pages/tools/CoinFlip'))
 const MiniToolPage = lazy(() => import('./pages/tools/mini/Page'))
@@ -1684,6 +1686,9 @@ export default function App() {
               <Route path="/holidays/countdown" element={<HolidayCountdown />} />
               <Route path="/holidays/year-poster" element={<HolidayYearPoster />} />
               <Route path="/holidays/shabbat-parents" element={<ShabbatParents />} />
+              <Route path="/horoscope" element={<Horoscope />} />
+              <Route path="/blessings" element={<Brachot />} />
+              <Route path="/blessings/:slug" element={<Brachot />} />
               <Route path="/holidays/blessings" element={<HolidayBlessings />} />
               <Route path="/holidays/blessings/:slug" element={<HolidayBlessings />} />
               <Route path="/holidays/family-day" element={<FamilyDay />} />

@@ -788,6 +788,27 @@
   <url><loc>https://ugabuga.co.il/holidays</loc><priority>0.9</priority></url>
   <url><loc>https://ugabuga.co.il/holidays/countdown</loc><lastmod>2026-11-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/holidays/year-poster</loc><lastmod>2026-11-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/horoscope</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://ugabuga.co.il/blessings</loc><priority>0.9</priority></url>
+  <url><loc>https://ugabuga.co.il/blessings/birkat-hamazon</loc><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/blessings/meein-shalosh</loc><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/blessings/birkot-hanehenin</loc><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/blessings/birkot-hashachar</loc><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/blessings/modeh-ani</loc><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/blessings/asher-yatzar</loc><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/blessings/kriat-shema</loc><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/blessings/tefilat-haderech</loc><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/blessings/hagomel</loc><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/blessings/aliyah-latorah</loc><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/blessings/brit-mila</loc><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/blessings/pidyon-haben</loc><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/blessings/nishmat-kol-chai</loc><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/blessings/iggeret-haramban</loc><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/blessings/perek-shira</loc><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/blessings/parashat-haman</loc><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/blessings/shir-hashirim</loc><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/blessings/birkot-hateva</loc><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/blessings/birkot-habayit</loc><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/holidays/blessings</loc><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/holidays/blessings/rosh-hashana</loc><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/holidays/blessings/yom-kippur</loc><priority>0.7</priority></url>
