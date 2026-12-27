@@ -2,8 +2,8 @@
 // (English). Both languages have the same keys (tests/rsvp-english.test.mjs).
 export const RSVP_PAGE_COPY = {
   he: {
-    title: 'אישורי הגעה בחינם, בלי הגבלה: קישור לוואטסאפ וסידור שולחנות',
-    typeTitle: preset => `${preset.h1} בחינם, בוואטסאפ, בלי הגבלה`,
+    title: 'אישורי הגעה בחינם: קישור לוואטסאפ וסידור שולחנות',
+    typeTitle: preset => `${preset.h1} בחינם, קישור לוואטסאפ`,
     desc: 'אישור הגעה לאירוע, הכול בחינם: יוצרים קישור, שולחים לאורחים, ורואים מי מגיע, מי עוד לא ענה ומי יושב באיזה שולחן. כולל קוד QR לכניסה.',
     typeDesc: preset => `הכול בחינם. ${preset.intro}`.slice(0, 158).replace(/\s\S*$/, '') + '…',
     h1: '✅ אישורי הגעה וסידור שולחנות',
