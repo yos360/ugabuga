@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { createPortal } from 'react-dom'
 import useModalDialog from '../../hooks/useModalDialog'
+import CrazyLetter, { FiveSeconds } from './CrazyLetter'
 
 // What one card is called. content_type is generic ("prompt" is a command in המלך אמר, a task in
 // מצא מישהו ש..., a sentence opener in BUGA משפטים), so games can name their cards themselves.
@@ -135,8 +136,11 @@ export default function GamePlayer({ content, onClose, title = 'אמת או בו
           {/* m-auto (not items-center) keeps long text reachable by scrolling instead of clipped at the top */}
           <div className="m-auto max-w-5xl text-center">
             {withTeams && <p className="mb-2 text-sm font-bold text-[var(--muted-foreground)] sm:hidden">תור: {teams[activeTeam]?.name}</p>}
+            {slug === 'haot-hameshugaat' && <CrazyLetter />}
             <span className="inline-block wobbly-sm border border-[var(--border)] bg-[var(--postit)] px-3 py-1 text-sm font-bold">{typeWord}</span>
             <p key={current.id} className="buga-fade-in mt-3 text-2xl leading-snug min-[400px]:text-3xl sm:mt-6 sm:text-6xl sm:leading-relaxed">{current.content_text}</p>
+
+            {(slug === 'haot-hameshugaat' || slug === 'kategoria-be5') && <FiveSeconds card={current.id} />}
 
             {isTruthBuga ? (
               <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4">
