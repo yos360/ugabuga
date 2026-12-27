@@ -48,6 +48,8 @@ export async function onRequestPost({ request, env }) {
   try { b = await request.json() } catch { return Response.json({ ok: false }, { status: 400 }) }
   if (b?.rt !== undefined) return retest(b, env, request)
   if (b?.gt !== undefined) return gift(b, env, request)
+  // Free since 27.12.2026 (owner): nobody can pay for an RSVP event or a sign-up sheet any more.
+  if (['rsvp_pro', 'signup_pro'].includes(b.pack)) return json({ ok: false, error: 'free' }, 400)
   const p = PACKS[b.pack]
   if (!p || (b.pack === 'test' && b.k !== 'owner-check')) return Response.json({ ok: false, error: 'pack' }, { status: 400 })
   const meta = typeof b.meta === 'string' ? b.meta : ''

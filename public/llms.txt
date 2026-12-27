@@ -364,7 +364,8 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 ### מתכננים מסיבה
 - [מחשבון מסיבה](https://ugabuga.co.il/calculator)
 - [מחולל הזמנות](https://ugabuga.co.il/invitation)
-- [אישור הגעה אונליין](https://ugabuga.co.il/rsvp)
+- [אישורי הגעה בחינם](https://ugabuga.co.il/rsvp): קישור אחד לוואטסאפ, רשימת מגיעים, אלרגיות וסידור שולחנות, עד 1,000 תשובות לאירוע, בלי הרשמה ובלי תשלום
+- [רשימת הרשמה בחינם](https://ugabuga.co.il/tools/sign-up): משבצות לתורנויות, מתנדבים ופגישות הורים, כל אחד נרשם מהקישור
 - [בוגה מתחתנים — מתכנן חתונה](https://ugabuga.co.il/wedding)
 - [רשימת "מי מביא מה"](https://ugabuga.co.il/tools/bring-list)
 - [מחולל ברכות](https://ugabuga.co.il/greeting)

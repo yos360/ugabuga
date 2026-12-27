@@ -1,6 +1,7 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-27', emoji: '💌', title: 'אישורי הגעה ורשימת הרשמה: מעכשיו הכול בחינם', blurb: 'שולחים קישור בוואטסאפ, רואים מי מגיע ומסדרים שולחנות. עד 1,000 תשובות לאירוע, בלי תשלום ובלי הרשמה.', to: '/rsvp', kind: 'family' },
   { date: '2026-12-27', emoji: '📜', title: 'עבודות בתנ״ך, מוכנות להדפסה', blurb: 'בוחרים סיפור, למשל קין והבל או תיבת נח, ומקבלים שני דפי עבודה, שלטים לדגם ודמויות שעומדות. אפשר גם גרסה שהילד כותב לבד.', to: '/printables/tanakh-projects', kind: 'print' },
   { date: '2026-12-27', emoji: '🎧', title: 'סיפורים להאזנה ברצף, וחוברת סיפורים', blurb: 'בוחרים סיפור אחד, שלושה או חמישה, לוחצים פעם אחת ושוכבים להקשיב. אפשר גם להדפיס חוברת לפי גיל, עם שער על שם הילד.', to: '/stories', kind: 'family' },
   { date: '2026-12-27', emoji: '🎥', title: 'סרט זיכרונות מהתמונות שלכם', blurb: 'בוחרים פתיח, עיצוב ומוזיקה, מוסיפים תמונות, והסרט נבנה לבד בתלת־ממד. עד 10 תמונות בחינם, ב־Full HD ובלי הרשמה.', to: '/tools/memory-movie', kind: 'family' },

@@ -2,7 +2,7 @@
 // of it is free. SITE_PAGES = unique URLs in public/sitemap-full.xml + sitemap-static.xml (tests/pro.test.mjs keeps
 // it honest); PRO_PAGES = the pages that carry a paid extra. Everything on those pages except the extra stays free.
 export const PRO_PAGES = ['/iq-test', '/personality-test', '/tools/collage', '/tools/collage/heart', '/tools/collage/name', '/tools/collage/number', '/tools/collage/photo-in-text',
-  '/courses/claude-website', '/courses/word', '/courses/slides', '/courses/canva', '/courses/python', '/excel', '/tools/sign-up', '/tools/photo-video', '/tools/memory-movie', '/tools/video-maker', '/rsvp', ...['adult-birthday', 'bar-mitzvah', 'bat-mitzvah', 'bbq', 'brit', 'class-party', 'class-reunion', 'class-trip', 'company-event', 'end-of-year-party', 'henna', 'parents-meeting', 'shabbat-dinner', 'teacher-gift', 'wedding'].map(t => `/rsvp/${t}`)]
+  '/courses/claude-website', '/courses/word', '/courses/slides', '/courses/canva', '/courses/python', '/excel', '/tools/photo-video', '/tools/memory-movie', '/tools/video-maker']
 export const SITE_PAGES = 12847
 export const PRO_SHARE = PRO_PAGES.length / SITE_PAGES * 100
 // Shown rounded up to one decimal place so it never undersells the paid part.
