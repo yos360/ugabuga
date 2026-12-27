@@ -33,14 +33,14 @@
   const ANS = 2;
   const LETTERS = ['א', 'ב', 'ג', 'ד'];
   const q = { t0: T(0) };
-  q.sc = [T(0), T(0, 2), T(1)];                    // scale 1 is there at frame 0; the others pop in
-  q.optT = [0, 1, 2, 3].map((i) => T(1, 3) + i * 0.25);
+  q.sc = [T(0), T(0), T(0)];                       // the whole riddle is on screen from frame 0
+  q.optT = [0, 1, 2, 3].map((i) => T(1, 1) + i * 0.25);
   q.c0 = T(2, 2);                                  // clock starts 5.0 s
   q.len = 5;
   q.c1 = q.c0 + q.len;                             // 10.0 s: time is up, nothing is revealed
   q.midi = [0, 1, 2, 3].map((i) => m(['C6', 'E6', 'G6', 'C7'][i]));
   q.ticks = []; for (let s = 1; s <= q.len; s++) q.ticks.push(q.c0 + s);
-  const ev = { lock: q.c1, ask: q.c1 + 0.5, logo: T(6), endLines: [T(6, 1), T(6, 2), T(6, 2.5), T(6, 3)] };
+  const ev = { lock: q.c1, ask: q.c1 + 0.5, logo: T(6), endLines: [T(6, 0.5), T(6, 1), T(6, 1.5), T(6, 2)] };
   const markers = { lock: { t: ev.lock, sync: 'av' }, logo: { t: ev.logo, sync: 'av' } };
 
   const SCORE = { FPS, FORMAT, W, H, SAFE, DURATION, clock, T, BEAT, BAR, S, m, chords, chordAt, ev, markers, q, OPTS, ANS, LETTERS };

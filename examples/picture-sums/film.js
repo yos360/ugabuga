@@ -115,19 +115,17 @@
   // one balance scale; left / right are lists of [kind, count] or '?'
   function scale(cx, by, t, ph, left, right) {
     const bob = Math.round(Math.sin(t * 2.2 + ph) * 1);
-    R(cx - 2, by, 5, 44, P.beam); R(cx - 15, by + 44, 31, 5, P.pan2); R(cx - 15, by + 44, 31, 2, P.pan);
+    R(cx - 2, by, 5, 37, P.beam); R(cx - 15, by + 37, 31, 5, P.pan2); R(cx - 15, by + 37, 31, 2, P.pan);
     R(cx - 92, by - 2, 185, 5, P.beam); R(cx - 92, by - 2, 185, 2, P.beamL);
     for (const sx of [-92, 90]) disc(cx + sx + 1, by, 4, 4, P.gold);
     disc(cx, by, 6, 6, P.gold); disc(cx, by, 3, 3, '#a87b00');
     for (const [side, items] of [[-1, left], [1, right]]) {
-      const pc = cx + side * 86, py = by + 32 + bob * side, hw = 38;
+      const pc = cx + side * 86, py = by + 32 + bob, hw = 38;
       for (const dx of [-hw + 2, hw - 2]) { const sx0 = cx + side * 90 + (side < 0 ? 2 : -2); for (let k = 0; k <= 30; k++) R(sx0 + (pc + dx - sx0) * k / 30, by + 2 + (py - by - 2) * k / 30, 1, 1, P.string); }
       R(pc - hw, py, hw * 2, 3, P.pan); R(pc - hw + 4, py + 3, hw * 2 - 8, 3, P.pan2); R(pc - hw + 9, py + 6, hw * 2 - 18, 2, P.pan2);
       if (items === '?') {
-        const pulseK = 3, qx = pc - 7, qy = py - 26 + Math.round(Math.sin(t * 4) * 1);
+        const pulseK = 3, qx = pc - 7, qy = py - 23 + Math.round(Math.sin(t * 4) * 1);
         qmark(qx, qy, pulseK, '#cf2f56');
-        for (let i = 0; i < hw * 2; i += 4) { R(pc - hw + i, py - 34, 2, 1, '#cf2f56'); R(pc - hw + i, py - 1, 2, 1, '#cf2f56'); }
-        for (let j = 0; j < 34; j += 4) { R(pc - hw, py - 34 + j, 1, 2, '#cf2f56'); R(pc + hw - 1, py - 34 + j, 1, 2, '#cf2f56'); }
         continue;
       }
       const sizes = { apple: 12, pumpkin: 26, berry: 10 };
@@ -136,28 +134,28 @@
       const tot = flat.reduce((s, k) => s + sizes[k], 0) + gap * (flat.length - 1);
       let x = pc - tot / 2;
       flat.forEach((kind, i) => {
-        const w = sizes[kind]; sprite(kind, Math.round(x + w / 2), py - 1 + (kind === 'berry' ? -(i % 2) : 0)); 
+        const w = sizes[kind]; sprite(kind, Math.round(x + w / 2), py - 1 - (Math.floor(t / BEAT) % flat.length === i ? Math.round(hop(t, 4)) : 0)); 
         if (i < flat.length - 1 && gap === 12) { const px = Math.round(x + w + gap / 2); R(px - 2, py - 10, 5, 1, P.beam); R(px, py - 12, 1, 5, P.beam); }
         x += w + gap;
       });
     }
   }
   const SC = [
-    { by: 100, ph: 0, left: [['pumpkin', 1]], right: [['apple', 4]] },
-    { by: 180, ph: 1.3, left: [['apple', 1]], right: [['berry', 3]] },
-    { by: 260, ph: 2.6, left: [['pumpkin', 1], ['apple', 1]], right: '?' },
+    { by: 88, ph: 0, left: [['pumpkin', 1]], right: [['apple', 4]] },
+    { by: 158, ph: 1.3, left: [['apple', 1]], right: [['berry', 3]] },
+    { by: 228, ph: 2.6, left: [['pumpkin', 1], ['apple', 1]], right: '?' },
   ];
   function scene(t) {
     if (!pcv) { pcv = G.makeCanvas(PW, PH); pg = pcv.getContext('2d'); }
-    R(0, 0, PW, PH, P.wall); for (let y = 8; y < 300; y += 12) for (let x = ((y / 12) % 2) * 6 + 4; x < PW; x += 12) R(x, y, 1, 1, P.wall2);
+    R(0, 0, PW, PH, P.wall); for (let y = 8; y < 282; y += 12) for (let x = ((y / 12) % 2) * 6 + 4; x < PW; x += 12) R(x, y, 1, 1, P.wall2);
     // striped awning
     for (let x = 0; x < PW; x += 18) { R(x, 0, 9, 30, '#cf2f56'); R(x + 9, 0, 9, 30, '#fffefa'); }
     for (let x = 0; x < PW; x += 9) { const c = (x / 9) % 2 ? '#fffefa' : '#cf2f56'; R(x, 30, 9, 4, c); R(x + 1, 34, 7, 2, c); R(x + 3, 36, 3, 1, c); }
     R(0, 0, PW, 3, '#a21f40');
     // the counter
-    R(0, 300, PW, PH - 300, P.counter); R(0, 300, PW, 4, P.counterL);
-    for (let y = 316; y < PH; y += 16) R(0, y, PW, 1, P.counter2);
-    for (let x = 20; x < PW; x += 58) for (let y = 316; y < PH; y += 32) R(x + ((y / 16) % 2) * 29, y, 1, 16, P.counter2);
+    R(0, 282, PW, PH - 282, P.counter); R(0, 282, PW, 4, P.counterL);
+    for (let y = 298; y < PH; y += 16) R(0, y, PW, 1, P.counter2);
+    for (let x = 20; x < PW; x += 58) for (let y = 298; y < PH; y += 32) R(x + (((y - 298) / 32) % 2) * 29, y, 1, 16, P.counter2);
     SC.forEach((s, i) => { if (t >= S_T[i] - 0.001) scene1(s, i, t); });
   }
   const S_T = S_Q_SC();
@@ -172,7 +170,7 @@
   const OPT_COL = ['#226bd7', '#cf2f56', '#8a4fd8', '#e08a00'];
   function clockBar(ctx, t, q) {
     const left = clamp((q.c1 - t) / q.len), done = t >= q.c1;
-    const x = 70, y = 1636, w = 940, h = 52;
+    const x = 40, y = 1480, w = 880, h = 52;
     card(ctx, x, y, w, h, { fill: '#fffefa', r: 26, seed: 7, shadow: 6, lw: 4 });
     const fw = Math.max(0, (w - 12) * (done ? 0 : left));
     if (fw > 4) { ctx.save(); ctx.beginPath(); ctx.roundRect(x + 6 + (w - 12 - fw), y + 6, fw, h - 12, 20); ctx.fillStyle = left < 0.34 ? C.red : left < 0.67 ? C.orange : C.green; ctx.fill(); ctx.restore(); }
@@ -182,14 +180,14 @@
   function options(ctx, t, q) {
     for (let i = 0; i < 4; i++) {
       const col = i % 2, row = Math.floor(i / 2); // א top-right, ב top-left, ג bottom-right, ד bottom-left
-      const cx = col === 0 ? 780 : 300, cy = 1340 + row * 160, pp = UI.pop(t, q.optT[i], 0.28, 1.8);
+      const cx = col === 0 ? 705 : 255, cy = 1236 + row * 146, pp = UI.pop(t, q.optT[i], 0.28, 1.8);
       if (pp <= 0) continue;
       ctx.save(); ctx.translate(cx, cy); ctx.scale(pp, pp);
-      card(ctx, -230, -66, 460, 132, { fill: '#ffffff', r: 32, seed: 40 + i, shadow: 9, lw: 4.5 });
-      ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(170 + 4, 5, 44, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = OPT_COL[i]; ctx.beginPath(); ctx.arc(170, 0, 44, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 4; ctx.stroke();
-      he(ctx, S.LETTERS[i], 170, 21, { size: 60, w: 900, color: '#fff' });
-      he(ctx, S.OPTS[i], 100, 18, { size: 54, w: 900, align: 'right', maxW: 290 });
+      card(ctx, -215, -66, 430, 132, { fill: '#ffffff', r: 32, seed: 40 + i, shadow: 9, lw: 4.5 });
+      ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(155 + 4, 5, 44, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = OPT_COL[i]; ctx.beginPath(); ctx.arc(155, 0, 44, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 4; ctx.stroke();
+      he(ctx, S.LETTERS[i], 155, 21, { size: 60, w: 900, color: '#fff' });
+      he(ctx, S.OPTS[i], 90, 18, { size: 54, w: 900, align: 'right', maxW: 290 });
       ctx.restore();
     }
   }
@@ -204,8 +202,7 @@
   // small "=" badges on the beams (balanced)
   function equals(ctx, t) {
     SC.forEach((s, i) => {
-      const p = i === 0 ? 1 : UI.pop(t, S_Q.sc[i] + 0.15, 0.25, 2);
-      if (p <= 0) return;
+      const p = 1 + 0.08 * hop(t, 1);
       ctx.save(); ctx.translate(540, s.by * PX - 52); ctx.scale(p, p);
       ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(3, 4, 30, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = C.red; ctx.beginPath(); ctx.arc(0, 0, 30, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 4; ctx.stroke();
@@ -215,20 +212,27 @@
   }
   const S_Q = globalThis.SCORE.q;
 
+  // Buga presents the riddle, then ducks under the answers and keeps peeking from below
+  function buga(ctx, t, q) {
+    const e = ease.inOutCubic ? ease.inOutCubic(clamp((t - q.optT[0] + 0.4) / 0.4)) : clamp((t - q.optT[0] + 0.4) / 0.4);
+    img(ctx, IMG.buga, 540, lerp(1965, 2110, e) - hop(t, 16), lerp(770, 470, e), { rot: 0.02 * Math.sin(t * Math.PI) });
+  }
+
   function shotQ(ctx, t) {
     const q = S_Q;
     drawScene(ctx, t);
     equals(ctx, t);
     top(ctx, t);
+    buga(ctx, t, q);
     options(ctx, t, q);
-    if (t >= q.c0 - 0.4) clockBar(ctx, t, q);
+    if (t >= q.c0 - 0.4 && t < q.c1) clockBar(ctx, t, q);
     if (t >= q.c1) {
       const pr = Math.max(0.2, UI.pop(t, q.c1, 0.1, 1.6));
-      ctx.save(); ctx.translate(540, 1740); ctx.rotate(-0.03); ctx.scale(pr, pr);
-      card(ctx, -300, -54, 600, 108, { fill: C.red, r: 40, seed: 88, shadow: 10, lw: 5 });
-      he(ctx, 'נגמר הזמן!', 0, 26, { size: 72, w: 900, color: '#fff' });
+      ctx.save(); ctx.translate(480, 1510); ctx.rotate(-0.02); ctx.scale(pr, pr);
+      card(ctx, -290, -46, 580, 92, { fill: C.red, r: 40, seed: 88, shadow: 10, lw: 5 });
+      he(ctx, 'נגמר הזמן!', 0, 23, { size: 64, w: 900, color: '#fff' });
       ctx.restore();
-      popAt(ctx, t, ev.ask, 540, 1850, (c) => pill(c, 0, 0, 'כתבו את האות בתגובות 👇', { size: 52, w: 900, bg: C.yellow, padX: 44, seed: 89, shadow: 7, maxW: 900 }), { rot: -0.02, dur: 0.35 });
+      popAt(ctx, t, ev.ask, 480, 1612, (c) => pill(c, 0, 0, 'כתבו את האות בתגובות 👇', { size: 52, w: 900, bg: C.yellow, padX: 44, seed: 89, shadow: 7, maxW: 900 }), { rot: -0.02, dur: 0.35 });
     }
   }
 
@@ -236,18 +240,20 @@
   function shotEnd(ctx, t) {
     drawScene(ctx, t);
     ctx.fillStyle = 'rgba(20,18,51,0.5)'; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.translate(0, 230);
     const L = ev.endLines, lp = UI.pop(t, ev.logo, 0.5, 2);
     ctx.save(); ctx.translate(540, 470); ctx.scale(lp, lp);
     card(ctx, -470, -330, 940, 1030, { fill: '#fffefa', r: 50, seed: 91, shadow: 14, lw: 5 });
     img(ctx, IMG.logo, 0, -110, 330);
     ctx.restore();
-    const wp = UI.fadeIn(t, ev.logo + 0.2, 0.3);
+    const wp = UI.fadeIn(t, ev.logo + 0.1, 0.2);
     he(ctx, 'עוגה בוגה', 540, 560 + (1 - wp) * 24, { size: 112, w: 900, alpha: wp });
-    he(ctx, 'התשובה מחכה בדף של החידה', 540, 650, { size: 48, w: 800, color: C.ink, alpha: UI.fadeIn(t, L[0], 0.25), maxW: 860 });
+    he(ctx, 'התשובה מחכה בדף החידה', 540, 650, { size: 48, w: 800, color: C.ink, alpha: UI.fadeIn(t, L[0], 0.25), maxW: 860 });
     popAt(ctx, t, L[1], 540, 760, (c) => pill(c, 0, 0, 'ugabuga.co.il/riddles/pumpkin-scales', { size: 36, w: 600, bg: C.blue, fg: '#fff', padX: 34, dir: 'ltr', fam: 'Fredoka', seed: 92, maxW: 880 }));
     he(ctx, 'חידה חדשה כל יום · בחינם', 540, 860, { size: 42, w: 700, color: C.muted, alpha: UI.fadeIn(t, L[2], 0.25), maxW: 860 });
     popAt(ctx, t, L[3], 540, 1010, (c) => { card(c, -400, -92, 800, 184, { fill: C.red, r: 40, seed: 93, shadow: 8, lw: 4.5 }); he(c, 'כמה תותים צריך?', 0, -8, { size: 70, w: 900, color: '#fff' }); he(c, 'כתבו א, ב, ג או ד בתגובות', 0, 62, { size: 52, w: 800, color: '#fff4bb' }); }, { rot: -0.02 });
     confetti(ctx, t, ev.logo, 540, 600, { n: 30, seed: 9, spread: 900 });
+    ctx.restore();
   }
 
   const SLIDE = 0.2;
@@ -257,6 +263,7 @@
       await Studio.loadFont('Heebo', 'fonts/Heebo.ttf', '100 900');
       await Studio.loadFont('Fredoka', 'fonts/Fredoka.ttf', '300 700');
       IMG.logo = (await L('img/mascot.png')) || (await L('img/logo.svg'));
+      IMG.buga = await L('img/buga-class.png');
     },
     draw(ctx, t) {
       if (t < S.S.end[0]) { shotQ(ctx, t); return; }
@@ -269,6 +276,6 @@
       } else shotEnd(ctx, t);
     },
     post: { paper: 0, vignette: 0.14, grain: 0.025 },
-    fadeOut: 0.8,
+    fadeOut: 0,
   });
 })();

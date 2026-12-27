@@ -30,8 +30,6 @@ clock.eachStep(0, 9, 8, (t, b, s) => {
   const seq = [0, 1, 2, 1, 2, 1, 0, 1], nn = c.notes[seq[s % 8] % c.notes.length];
   lead.addMono(I.marimba(note(nn) + 24, { decay: 0.3 }), t, 0.3 + (s % 4 === 0 ? 0.08 : 0));
 });
-// scales pop in
-for (const [i, t] of q.sc.entries()) if (i > 0) { fx.addMono(I.pop(1100 + i * 200, 5 + i), t, 0.3); fx.addMono(I.thud(140, 0.07), t, 0.3); }
 // four answers, rising
 for (let i = 0; i < 4; i++) { keys.addMono(I.marimba(q.midi[i], { decay: 0.5 }), q.optT[i], 0.3, -0.3 + i * 0.2); fx.addMono(I.pop(1500 + i * 150, 10 + i), q.optT[i], 0.14); }
 // the five-second clock
