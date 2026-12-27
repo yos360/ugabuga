@@ -195,13 +195,39 @@ export function suggestCorrection(items, query) {
     if (u.length < 4 || isNum(u) || count.has(u)) return w
     let best = '', n = 0
     for (const [c, k] of count) if (k > n && near(u, c)) { best = c; n = k }
+    // Spelled with a missing or extra yod/vav ("מישחק" → "משחק", "תיאטרון" ↔ "תאטרון"): same letters without them.
+    if (!best) {
+      const sk = skeleton(u)
+      if (sk.length >= 3) for (const [c, k] of count) if (k > n && c !== u && skeleton(c) === sk) { best = c; n = k }
+    }
+    // Words typed with no spaces ("מבנהכדורהארץ" → "מבנה כדור הארץ"): split into words that exist on the site.
+    if (!best && u.length >= 7) best = splitJoined(u, count)
     if (!best) return w
     changed = true
-    return best
+    return best.split(' ').map(refinal).join(' ')
   })
   if (!changed) return ''
   const out = fixed.join(' ')
   return searchItems(items, out).length ? out : ''
+}
+const skeleton = s => s.replace(/[יו]/g, '')
+// Final letter forms back at the end of a word (the index keeps them without: "ימ" → "ים").
+const UNFINALS = { כ: 'ך', מ: 'ם', נ: 'ן', פ: 'ף', צ: 'ץ' }
+const refinal = w => (w ? w.slice(0, -1) + (UNFINALS[w.slice(-1)] || w.slice(-1)) : w)
+// Best split of one long run of letters into 2–3 known words of 3+ letters (the most common words win).
+function splitJoined(u, count) {
+  let best = '', bestScore = 0
+  const known = x => x.length >= 3 && count.has(x)
+  for (let i = 3; i <= u.length - 3; i++) {
+    const a = u.slice(0, i), rest = u.slice(i)
+    if (!known(a)) continue
+    if (known(rest)) { const sc = count.get(a) + count.get(rest); if (sc > bestScore) { best = a + ' ' + rest; bestScore = sc } }
+    for (let j = 3; j <= rest.length - 3; j++) {
+      const b = rest.slice(0, j), c = rest.slice(j)
+      if (known(b) && known(c)) { const sc = (count.get(a) + count.get(b) + count.get(c)) / 2; if (sc > bestScore) { best = a + ' ' + b + ' ' + c; bestScore = sc } }
+    }
+  }
+  return best
 }
 
 // Autocomplete: phrases that really appear on the site (titles, 1–4 words; keywords, single words) that

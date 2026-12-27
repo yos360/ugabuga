@@ -142,3 +142,12 @@ test('search: niqqud synonyms and typo suggestions', async () => {
   assert.ok(fix.includes('צביעה'), 'typo corrected: ' + fix)
   assert.equal(suggestCorrection(items, 'צביעה'), '')
 })
+
+test('search: missing yod and words typed without spaces get a suggestion', async () => {
+  const { searchItems, suggestCorrection } = await import('../src/data/searchIndex.js')
+  const items = STATIC_ITEMS
+  assert.equal(suggestCorrection(items, 'דפי צביעה'), '', 'a correct query is left alone')
+  assert.equal(suggestCorrection(items, 'מישחקים'), 'משחקים', 'extra yod, final letter restored')
+  assert.equal(suggestCorrection(items, 'דפיצביעה'), 'דפי צביעה', 'two words glued together')
+  assert.ok(searchItems(items, suggestCorrection(items, 'לימודצבעים')).length > 0, 'a suggestion always finds something')
+})
