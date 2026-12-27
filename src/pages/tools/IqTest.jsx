@@ -9,6 +9,7 @@ import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import { isLocalHost } from '../../utils/liveActivity'
 import { nextQuestion, replayTest, N_QUESTIONS, scoreTest, iqTitle, randomNick, nickText, clock, TEST_SECONDS, KIND_NAMES, DOMAIN_NAMES, newSeed } from '../../utils/iqTest'
 import { payVisitor } from '../../utils/payVisitor'
+import { fromOrder, orderMeta } from '../../utils/iqOrder'
 
 // The hard IQ test (/iq-test): 25 adaptive questions (since 16.12.2026, like Thinkabara; was 30 fixed), 17 minutes, a score of 60–160 and a leaderboard
 // (owner's request, 1.12.2026: very hard, with scores, so people want to beat whoever came before them).
@@ -24,6 +25,22 @@ const local = () => typeof location !== 'undefined' && isLocalHost(location.host
 const INK = '#0f172a'
 const FILLS = ['#ffffff', '#94a3b8', INK]
 const LAST_KEY = 'ug-iq-last'
+// Owner 27.12.2026: two things for the same price, the score with every mistake explained and one more test with its own
+// score. The paid order's code waits here until the second test is done (functions/api/pay/index.js checks it).
+const RETEST_KEY = 'ug-iq-retest'
+const readRetest = () => { try { const o = localStorage.getItem(RETEST_KEY) || ''; return /^[a-f0-9]{24}$/.test(o) ? o : '' } catch { return '' } }
+const writeRetest = o => { try { if (o) localStorage.setItem(RETEST_KEY, o); else localStorage.removeItem(RETEST_KEY) } catch { /* private mode */ } }
+function Compare({ first, second }) {
+  const pct = (r, k) => Math.round(r.domains[k].got * 100 / r.domains[k].all)
+  const bar = (label, v, show, color) => <div className="flex items-center gap-2 text-sm"><span className="w-24 shrink-0">{label}</span><span className="h-3 flex-1 overflow-hidden rounded-full border border-slate-800 bg-white"><span className="block h-full" style={{ width: `${Math.max(4, v)}%`, background: color }} /></span><b className="w-12 shrink-0 text-left">{show}</b></div>
+  const row = (name, a, b, sa, sb) => <div key={name} className="mt-3"><p className="font-black">{name}</p>{bar('מבחן ראשון', a, sa, '#94a3b8')}{bar('מבחן חוזר', b, sb, '#15803d')}</div>
+  return <div className="mx-auto mt-5 max-w-md rounded-2xl border-2 border-slate-800 bg-white p-4 text-right">
+    <h2 className="text-center text-xl font-black">🔁 המבחן הראשון מול המבחן החוזר</h2>
+    {row('הציון', first.iq - 60, second.iq - 60, first.iq, second.iq)}
+    {Object.keys(DOMAIN_NAMES).filter(k => first.domains[k] && second.domains[k]).map(k => row(DOMAIN_NAMES[k], pct(first, k), pct(second, k), pct(first, k) + '%', pct(second, k) + '%'))}
+    <p className="mt-3 text-sm text-slate-700">בין מבחן למבחן הציון זז בכמה נקודות, לכן שינוי קטן למעלה או למטה הוא רגיל.</p>
+  </div>
+}
 // Owner 20.12.2026: the end screen like Thinkabara's 15-17.12 screen (5 sales): ₪3.90, free range + strongest skill,
 // everything else (all skills, every missed question, tips, certificate, leaderboard) unlocks with the payment.
 const PRICE = '₪3.90'
@@ -159,13 +176,13 @@ function saveCertificate(result, name) {
 const FAQ = [
   { q: 'כמה שאלות יש במבחן וכמה זמן הוא נמשך?', a: '25 שאלות ב־17 דקות. המבחן מתאים את עצמו אליכם: כשעונים נכון השאלה הבאה קשה יותר, וכשטועים היא קלה יותר. יש בו סדרות מספרים, מטריצות צורות, לוגיקה של לוחות, סיבוב צורות בדמיון, הסקה, פעולות סודיות וסדרות אותיות.' },
   { q: 'איך מחושב הציון?', a: 'הציון מחושב כמו במבחנים מותאמים: לא רק כמה תשובות נכונות, אלא גם כמה קשות היו השאלות שפתרתם. הציון נע בין 60 ל־160. בשוויון ציונים מנצח מי שסיים מהר יותר.' },
-  { q: 'כמה זה עולה?', a: 'המבחן עצמו בחינם, וגם הערכה כללית והיכולת החזקה ביותר שלכם. הציון שלכם, כל ארבע היכולות, כל שאלה שטעיתם בה עם התשובה וההסבר, טיפ לשיפור, תעודה אישית וכניסה ללוח השיאים עולים 3.90 ₪ בתשלום חד־פעמי ומאובטח, בלי מנוי.' },
+  { q: 'כמה זה עולה?', a: 'המבחן עצמו בחינם, וגם הערכה כללית והיכולת החזקה ביותר שלכם. הציון שלכם, כל ארבע היכולות, כל שאלה שטעיתם בה עם התשובה וההסבר, טיפ לשיפור, תעודה אישית, כניסה ללוח השיאים ומבחן חוזר עם שאלות חדשות וציון נוסף עולים יחד 3.90 ₪ בתשלום חד־פעמי ומאובטח, בלי מנוי.' },
   { q: 'האם זה מבחן IQ רשמי?', a: 'לא. זה מבחן חשיבה בסגנון מבחני IQ, להנאה ולאתגר. הציון אינו אבחון מקצועי ואינו מחליף מבחן שמעביר פסיכולוג. מבחן IQ רשמי נעשה רק אצל איש מקצוע.' },
   { q: 'איך נכנסים ללוח השיאים?', a: 'בסוף המבחן מקבלים כינוי מוגרל (למשל "ינשוף חכם 42") ולוחצים על "הכניסו אותי ללוח". לא מקלידים שם ולא נשמר שום פרט אישי. יש לוח יומי, לוח שבועי ולוח של כל הזמנים.' },
   { q: 'האם רואים את התשובות הנכונות?', a: 'בחמש הדוגמאות שבעמוד הזה, כן, בחינם. התשובות וההסברים לשאלות של המבחן עצמו נפתחים יחד עם הציון, ב־3.90 ₪: לכל שאלה רואים מה עניתם, מה התשובה הנכונה ומה הכלל שמאחוריה.' },
   { q: 'איך מאתגרים חבר?', a: 'בסוף המבחן לוחצים על "אתגרו חברים בוואטסאפ". החבר מקבל קישור למבחן לאותו אתגר ורואה את הציון שלכם. השאלות מתאימות את עצמן לתשובות של כל משתתף. מבחן אתגר לא נכנס ללוח השיאים.' },
   { q: 'מה נחשב ציון IQ טוב?', a: 'הממוצע הוא 100, ובערך חצי מהאנשים מקבלים בין 90 ל־109. ציון 115 גבוה מהציון של 84% מהאנשים, ול־130 ומעלה מגיעים בערך 2 מכל 100.' },
-  { q: 'אפשר לעשות את המבחן שוב?', a: 'כן, כמה פעמים שרוצים. בכל פעם נוצר מבחן חדש עם שאלות אחרות, ובלוח נשמרת התוצאה הטובה ביותר שלכם.' },
+  { q: 'אפשר לעשות את המבחן שוב?', a: 'כן, כמה פעמים שרוצים. מי ששילם על הציון מקבל גם מבחן חוזר אחד שהציון שלו כבר כלול. בכל פעם נוצר מבחן חדש עם שאלות אחרות, ובלוח נשמרת התוצאה הטובה ביותר שלכם.' },
   { q: 'לאיזה גיל המבחן מתאים?', a: 'המבחן קשה ומיועד בעיקר לנוער ולמבוגרים. ילדים מכיתה ה׳ ומעלה יכולים לנסות, אבל רוב השאלות האחרונות קשות גם למבוגרים.' },
 ]
 
@@ -189,6 +206,9 @@ export default function IqTest() {
   const [ranked, setRanked] = useState(true)
   // Exact score, certificate and leaderboard are UGABUGA Pro (owner 16.12.2026; ₪3.90 since 20.12.2026). The range stays free.
   const [paid, setPaid] = useState(false), [paying, setPaying] = useState(false), [ask, setAsk] = useState(null), [askMsg, setAskMsg] = useState('')
+  // The paid order: 'open' = the second test still waits. first / second = the other test, for the comparison.
+  const [credit, setCredit] = useState(''), [other, setOther] = useState(null), [claiming, setClaiming] = useState(false), [claimMsg, setClaimMsg] = useState('')
+  const isRetest = useRef(false)
   const started = useRef(0)
   const top = useRef(null)
 
@@ -198,9 +218,12 @@ export default function IqTest() {
     let last = null
     try { last = JSON.parse(localStorage.getItem(LAST_KEY) || 'null') } catch { /* none */ }
     fetch(`/api/pay?o=${o}`).then(r => r.json()).then(j => {
-      if (!j?.ok || j.pack !== 'iq' || j.status !== 'paid' || !last?.seed) return
-      const qs = replayTest(last.seed, last.answers)
-      setSeed(last.seed); setRanked(true); setQuestions(qs); setAnswers(last.answers); setResult(last.result); setPhase('done'); setPaid(true)
+      if (!j?.ok || j.pack !== 'iq' || j.status !== 'paid') return
+      // The order keeps the answers, so the page opens on any device; older orders open from this device only.
+      const kept = fromOrder(j.meta) || (last?.seed ? { ...last, questions: replayTest(last.seed, last.answers) } : null)
+      if (!kept) return
+      setSeed(kept.seed); setRanked(true); setQuestions(kept.questions); setAnswers(kept.answers); setResult(kept.result); setPhase('done'); setPaid(true)
+      paidOrder(o, j)
     }).catch(() => {})
   }, [])
   useEffect(() => {
@@ -209,6 +232,27 @@ export default function IqTest() {
     if (/^[a-z0-9]{6,16}$/.test(c)) setChallenge({ seed: c, score: n >= 60 && n <= 160 ? Math.round(n) : null })
   }, [])
 
+  // After a payment: the second test that came with it, or the two results side by side.
+  const paidOrder = (o, j) => {
+    if (j.retest === 'open') { writeRetest(o); setCredit(o) } else if (j.retest && readRetest() === o) { writeRetest(''); setCredit('') }
+    const x = j.first ? fromOrder(j.first) : j.retest?.meta ? fromOrder(j.retest.meta) : null
+    setOther(x ? { result: x.result, second: !j.first, order: j.retest?.order || '' } : null)
+  }
+  useEffect(() => { setCredit(readRetest()) }, [])
+  // The second test is done: open its score with the order that paid for it.
+  const claim = async (o, sd, given, r) => {
+    setClaiming(true); setClaimMsg('')
+    try {
+      const j = await (await fetch('/api/pay', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ rt: o, meta: orderMeta(sd, given, r) }) })).json()
+      if (j.ok) {
+        writeRetest(''); setCredit(''); setPaid(true); setRanked(true)
+        try { history.replaceState(null, '', '/iq-test?paid=' + j.order) } catch { /* the page still shows it */ }
+        const p = await fetch('/api/pay?o=' + j.order).then(x => x.json()).catch(() => null)
+        if (p?.ok) paidOrder(j.order, p)
+      } else if (j.error === 'used' || j.error === 'order') { writeRetest(''); setCredit(''); setClaimMsg('המבחן החוזר כבר נוצל.') } else setClaimMsg('לא הצלחנו לפתוח את הציון. נסו שוב בעוד רגע.')
+    } catch { setClaimMsg('לא הצלחנו לפתוח את הציון. בדקו את החיבור ונסו שוב.') }
+    setClaiming(false)
+  }
   const finish = given => {
     const seconds = Math.max(1, Math.min(TEST_SECONDS, Math.round((Date.now() - started.current) / 1000)))
     // Time up before the end: the questions not reached count as wrong (the paper is rebuilt to its full 25).
@@ -216,7 +260,9 @@ export default function IqTest() {
     const qs = replayTest(seed, given)
     setQuestions(qs); setAnswers(given)
     const r = { ...scoreTest(qs, given), seconds }
-    setResult(r); setPhase('done'); setSaved(null); setPaid(false)
+    setResult(r); setPhase('done'); setSaved(null); setPaid(false); setOther(null); setAsk(null)
+    if (isRetest.current && credit) claim(credit, seed, given, r)
+    isRetest.current = false
     try { localStorage.setItem(LAST_KEY, JSON.stringify({ seed, answers: given, result: r })) } catch { /* private mode */ }
     const old = readStore().best
     if (!old || r.iq > old.iq || (r.iq === old.iq && r.seconds < old.seconds)) { writeStore({ best: { iq: r.iq, seconds: r.seconds } }); setBest({ iq: r.iq, seconds: r.seconds }) }
@@ -239,6 +285,7 @@ export default function IqTest() {
 
   // A paper opened from a friend's link is the same paper the friend got, so it stays off the leaderboard.
   const start = (fromFriend, surface = 'test') => {
+    isRetest.current = surface === 'retest'; setClaimMsg('')
     trackIqEntry('iq_test_start', surface)
     const mine = typeof fromFriend === 'string' ? fromFriend : newSeed()
     setSeed(mine); setRanked(typeof fromFriend !== 'string')
@@ -264,7 +311,7 @@ export default function IqTest() {
   }
 
   const order = async () => {
-    try { const j = await (await fetch('/api/pay', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ vid: payVisitor(), pack: 'iq', meta: JSON.stringify({ iq: result.iq, seed }) }) })).json(); return j?.url ? j : null } catch { return null }
+    try { const j = await (await fetch('/api/pay', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ vid: payVisitor(), pack: 'iq', meta: orderMeta(seed, answers, result) }) })).json(); return j?.url ? j : null } catch { return null }
   }
   const buy = async () => {
     setPaying(true)
@@ -284,7 +331,7 @@ export default function IqTest() {
   }
   useEffect(() => {
     if (!ask?.o || paid) return
-    const t = setInterval(() => fetch(`/api/pay?o=${ask.o}`).then(r => r.json()).then(j => { if (j?.ok && j.status === 'paid') setPaid(true) }).catch(() => {}), 5000)
+    const t = setInterval(() => fetch(`/api/pay?o=${ask.o}`).then(r => r.json()).then(j => { if (j?.ok && j.status === 'paid') { setPaid(true); paidOrder(ask.o, j) } }).catch(() => {}), 5000)
     return () => clearInterval(t)
   }, [ask, paid])
   const q = questions[at]
@@ -310,9 +357,10 @@ export default function IqTest() {
           <li>↩️ אין חזרה אחורה. אפשר לדלג, אבל דילוג הוא טעות</li>
           <li>🏆 עם הציון שלכם (עוגה בוגה פרו) נכנסים ללוח השיאים עם כינוי מוגרל</li>
         </ul>
+        {credit && <button type="button" onClick={() => start(undefined, 'retest')} className="mt-4 w-full rounded-2xl border-2 border-slate-800 bg-green-700 px-4 py-3 text-xl font-black text-white">🔁 המבחן החוזר שלכם מחכה, הציון כבר שולם ←</button>}
         {best && <p className="mt-4 rounded-xl bg-white px-3 py-2 text-center font-black">השיא שלכם: {best.iq} · {clock(best.seconds)}. מוכנים לשבור אותו?</p>}
         <button type="button" onClick={() => start(challenge?.seed, challenge ? 'challenge' : warmupFrom ? warmupFrom + '_warmup' : 'test')} className="mt-5 w-full rounded-2xl border-2 border-slate-800 bg-slate-900 px-6 py-4 text-2xl font-black text-white">מתחילים את המבחן בחינם ←</button>
-        <p className="mt-3 text-center text-slate-800">המבחן בחינם. <b>💵 הציון שלכם עולה 3.90 ₪ בסוף המבחן</b> (תשלום חד־פעמי, בלי מנוי). לא אבחון מקצועי.</p>
+        <p className="mt-3 text-center text-slate-800">המבחן בחינם. <b>💵 בסוף, ב־3.90 ₪ מקבלים שני דברים: הציון עם הסבר על כל טעות, ומבחן חוזר עם ציון נוסף</b> (תשלום חד־פעמי, בלי מנוי). לא אבחון מקצועי.</p>
       </div>
       <div className="mx-auto mt-5 grid max-w-xl gap-3 sm:grid-cols-2">
         <Link to="/iq-test/quest" className="rounded-2xl border-2 border-slate-800 bg-sky-100 p-3 text-center text-slate-900"><b className="block text-lg">✨ מסע ה־IQ של בוגה</b><span className="text-sm">אותן שאלות, כהרפתקה מונפשת ובלי שעון</span></Link>
@@ -356,6 +404,12 @@ export default function IqTest() {
           const strong = ks.sort((a, b) => sc(b) - sc(a))[0]
           return <>
           <p className="text-lg font-black">✅ סיימתם! הציון שלכם מוכן.</p>
+          {claiming && <p role="status" className="mt-2 font-black">פותחים את הציון של המבחן החוזר…</p>}
+          {claimMsg && <p role="alert" className="mt-2 font-bold">{claimMsg}</p>}
+          {credit && !claiming && <div className="mt-3 rounded-2xl border-2 border-green-700 bg-green-50 p-4">
+            <p className="font-black">🔁 המבחן החוזר שלכם כבר שולם.</p>
+            <button type="button" onClick={() => claim(credit, seed, answers, result)} className="mt-2 rounded-xl border-2 border-slate-800 bg-green-700 px-6 py-3 text-xl font-black text-white">לפתוח איתו את הציון הזה</button>
+          </div>}
           <p className="mt-2 select-none text-7xl font-black blur-md" aria-hidden="true">{String(result.iq)[0]}??</p>
           {/* Owner 20.12.2026 (Matrix): the free 20-point range answered the question, so nobody paid. Now a word label
               (average or better only), a locked percentile and how many questions were missed. */}
@@ -364,13 +418,14 @@ export default function IqTest() {
           {(() => { const ks = Object.keys(DOMAIN_NAMES).filter(k => result.domains[k]), miss = ks.reduce((n, k) => n + result.domains[k].all - result.domains[k].got, 0); if (!miss) return null; const w = ks.sort((a, b) => (result.domains[b].all - result.domains[b].got) - (result.domains[a].all - result.domains[a].got))[0]; const wm = result.domains[w].all - result.domains[w].got; return <p className="mt-1">❌ פספסתם <b>{miss}</b> מתוך {result.total} שאלות{wm > 1 ? <>, <b>{wm}</b> מהן ב{DOMAIN_NAMES[w]}</> : null}. התשובות הנכונות וההסברים מחכים לכם.</p> })()}
           {strong && <p className="mt-1 text-lg">💪 היכולת החזקה ביותר שלכם: <b>{DOMAIN_NAMES[strong]}</b></p>}
           <div className="mt-3 rounded-2xl border-2 border-slate-800 bg-white p-4">
-            <p className="font-bold">עניתם על {result.total} שאלות ב־{clock(result.seconds)}. פתחו את הכול ב־<b>{PRICE}</b> בלבד:</p>
+            <p className="font-bold">עניתם על {result.total} שאלות ב־{clock(result.seconds)}. שני דברים ב־<b>{PRICE}</b>:</p>
             <ul className="mx-auto mt-2 inline-block space-y-1 text-right">
               <li>🎯 <b>הציון שלכם</b> ומספר התשובות הנכונות</li>
               <li>📊 כל ארבע יכולות החשיבה, עם ציון לכל אחת</li>
               <li>❌ כל שאלה שטעיתם בה, עם התשובה הנכונה והסבר</li>
               <li>💡 איך לשפר את היכולת החלשה ביותר</li>
               <li>🏅 תעודה עם הציון להדפסה ולשיתוף, וכניסה ללוח השיאים</li>
+              <li>🔁 <b>מבחן חוזר עם שאלות חדשות, וציון נוסף</b></li>
             </ul>
             <p><button type="button" onClick={buy} disabled={paying} className="mt-3 rounded-xl border-2 border-slate-800 bg-orange-500 px-6 py-3 text-xl font-black text-white">{paying ? 'רגע אחד…' : `לראות את הציון שלי · ${PRICE}`}</button></p>
           </div>
@@ -411,9 +466,15 @@ export default function IqTest() {
             {saved.me?.pos === 1 && <p className="mt-2">אתם בראש הלוח. עכשיו כולם רודפים אחריכם.</p>}
           </div>}
 
+        {paid && credit && <div className="mx-auto mt-5 max-w-md rounded-2xl border-2 border-green-700 bg-green-50 p-4">
+          <h2 className="text-xl font-black">🔁 המבחן החוזר שלכם כלול במחיר</h2>
+          <p className="mt-1">עברו קודם על הטעויות למטה, ואז עשו מבחן חדש עם שאלות חדשות. הציון נפתח בסוף, בלי תשלום נוסף.</p>
+          <button type="button" onClick={() => start(undefined, 'retest')} className="mt-3 rounded-xl border-2 border-slate-800 bg-green-700 px-6 py-3 text-xl font-black text-white">מתחילים את המבחן החוזר ←</button>
+        </div>}
+        {paid && other && <Compare first={other.second ? result : other.result} second={other.second ? other.result : result} />}
         <p className="mt-5 flex flex-wrap justify-center gap-2">
           {paid && <a href="#iq-review-h" className="rounded-xl border-2 border-slate-800 bg-amber-300 px-5 py-3 text-lg font-black text-slate-900">📖 איפה טעיתי?</a>}
-          <button type="button" onClick={() => start()} className="rounded-xl border-2 border-slate-800 bg-white px-5 py-3 text-lg font-black">🔁 מבחן חדש</button>
+          {!(paid && credit) && <button type="button" onClick={() => start()} className="rounded-xl border-2 border-slate-800 bg-white px-5 py-3 text-lg font-black">🔁 מבחן חדש</button>}
           {paid && <button type="button" onClick={() => saveCertificate(result, saved?.me ? nickText(nick) : '')} className="rounded-xl border-2 border-slate-800 bg-white px-5 py-3 text-lg font-black">🏅 תעודה להורדה</button>}
           {<a href={share} target="_blank" rel="noopener noreferrer" className="rounded-xl border-2 border-slate-800 bg-green-600 px-5 py-3 text-lg font-black text-white">אתגרו חברים בוואטסאפ</a>}
         </p>

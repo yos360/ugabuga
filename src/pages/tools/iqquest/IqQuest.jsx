@@ -6,6 +6,7 @@ import Breadcrumbs from '../../../components/ui/Breadcrumbs'
 import SeoBody, { faqSchema } from '../../../components/ui/SeoBody'
 import { nextQuestion, scoreTest, newSeed, clock, KIND_NAMES } from '../../../utils/iqTest'
 import { payVisitor } from '../../../utils/payVisitor'
+import { orderMeta } from '../../../utils/iqOrder'
 import { Stem, Option } from '../IqTest'
 import { createQuestScene, WORLD_COLORS } from './questScene'
 import './quest.css'
@@ -68,7 +69,7 @@ export default function IqQuest() {
   const buy = async () => {
     setPaying(true)
     try {
-      const j = await (await fetch('/api/pay', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ vid: payVisitor(), pack: 'iq', meta: JSON.stringify({ iq: result.iq, seed, g: 'quest' }) }) })).json()
+      const j = await (await fetch('/api/pay', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ vid: payVisitor(), pack: 'iq', meta: orderMeta(seed, answers, result, { g: 'quest' }) }) })).json()
       if (j?.url) { location.href = j.url; return }
     } catch { /* below */ }
     setPaying(false); alert('לא הצלחנו לפתוח את דף התשלום. נסו שוב בעוד רגע.')
@@ -115,7 +116,7 @@ export default function IqQuest() {
       <p className="mt-2">25 אתגרים ב־{clock(result.seconds)}.</p>
       <div className="mx-auto mt-3 max-w-md rounded-2xl border-2 border-slate-800 bg-white p-4">
         <p className="text-sm font-black text-amber-700">⭐ עוגה בוגה פרו</p>
-        <ul className="cq-get list-disc ps-5"><li>הציון שלכם</li><li>כמה תשובות נכונות</li><li>תעודה אישית להורדה</li><li>כניסה ללוח השיאים</li></ul>
+        <ul className="cq-get list-disc ps-5"><li>הציון שלכם</li><li>כמה תשובות נכונות</li><li>תעודה אישית להורדה</li><li>כניסה ללוח השיאים</li><li>כל טעות עם התשובה וההסבר</li><li>מבחן חוזר עם שאלות חדשות וציון נוסף</li></ul>
         <button type="button" onClick={buy} disabled={paying} className="cq-go">{paying ? 'פותח תשלום…' : 'לציון שלי · ₪3.90'}</button>
         <p className="mt-2 text-xs text-slate-600">תשלום חד־פעמי ומאובטח, בלי מנוי.</p>
       </div>
