@@ -44,6 +44,11 @@ What the numbers said (views, small numbers, a direction and not a proof):
 So every video this week is a riddle seen in one look, in a rich moving scene, never a card on a plain background. The four moved formats (teacher-pain, bagrut-trick, find-the-mistake,
 who-is-hiding) wait for the check on 2.1.2027. The answer must be on a live page or on the board: look for a riddle that is already on the site, and check it there.
 
+**The strong videos, checked 27.12.2026 (and every Sunday and Wednesday, owner's request):** TikTok: wedding riddle 471, number series with the caveman 394 (6 comments), IQ puzzles with a
+5 second clock 250 to 426, parents against kids 262; "בוגה לייב" cards 68 to 96. YouTube is the opposite: hard math questions 74 to 122, parents against kids 79, IQ puzzles 0 to 8.
+So a puzzle with a clock stays the main kind for TikTok. On YouTube use a title with the question itself ("כמה זה 7 × x + 3 = 122?"), and for picture-puzzle on 29.12 prefer matchsticks if a
+matchstick puzzle with its answer is on a live page of this site: that kind got 856 views in 18 hours on a sister channel.
+
 Pick the most exact page for the video, and check that it answers 200 on the live site.
 
 ## Rules of the experiment
