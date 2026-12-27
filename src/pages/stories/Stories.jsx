@@ -14,6 +14,9 @@ import '../../learn/learn.css'
 import './stories.css'
 import StoryReader from './StoryReader'
 import RecordedReader from './RecordedReader'
+import NightListen from './NightListen'
+import StoryBooklet from './StoryBooklet'
+import { STORY_SECONDS } from '../../data/storyAudio'
 import { splitSentences, loadRecordedIndex, recordedPlaylist } from './storyReading'
 import { useToday, useFavorites, storyOfDay, dailyOrder } from './storyDaily'
 
@@ -40,6 +43,7 @@ function Badges({ s, minutes }) {
   return <div className="st-badges">
     <span className="st-badge age">👶 {ageLabel(s.age)}</span>
     <span className="st-badge time">⏱️ {minutes} דק׳ קריאה</span>
+    {STORY_SECONDS[s.slug] && <span className="st-badge listen">🎧 אפשר להאזין</span>}
     <span className="st-badge theme">{t.emoji} {t.label}</span>
   </div>
 }
@@ -67,7 +71,8 @@ const HUB_FAQ = [
   { q: 'אילו סיפורים מתאימים לפני השינה?', a: 'סיפורים קצרים, רגועים ועם סוף שקט. כל הסיפורים כאן נכתבו במיוחד לרגע שלפני השינה: בלי מתח גדול ובלי דמויות מפחידות, עם קצב שמאט לקראת הסוף ומשפט אחרון של לילה טוב.' },
   { q: 'אפשר שהילד יהיה הגיבור של הסיפור?', a: 'כן. כותבים את שם הילד או הילדה ובוחרים בן או בת — והסיפור משתנה בהתאם, כולל כל הפעלים וכינויי הגוף. בחלק מהסיפורים אפשר לתת שם גם לחבר, לאח או לחיית המחמד. השם נשמר רק בדפדפן שלכם.' },
   { q: 'כמה זמן לוקח לקרוא סיפור?', a: 'כל סיפור הוא בין 350 ל־600 מילים, כלומר כ־4 דקות של הקראה רגועה. ליד כל סיפור מופיע זמן הקריאה המשוער.' },
-  { q: 'אפשר להדפיס את הסיפורים?', a: 'כן. בכל סיפור יש כפתור הדפסה שמכין דף נקי ומסודר, בלי פרסומות ובלי תפריטים — כולל השם שבחרתם. אפשר גם לשמור כ־PDF.' },
+  { q: 'אפשר להאזין לסיפורים?', a: 'כן, לכל הסיפורים יש הקלטה בעברית, בחינם ובלי הרשמה. בעמוד הזה בוחרים סיפור אחד, שלושה או חמישה ברצף, וההקראה נעצרת לבד בסוף. בעמוד של כל סיפור הפסקה שנקראת מוארת, ואפשר לעבור פסקה קדימה או אחורה.' },
+  { q: 'אפשר להדפיס את הסיפורים?', a: 'כן. בכל סיפור יש כפתור הדפסה שמכין דף נקי ומסודר, בלי פרסומות ובלי תפריטים — כולל השם שבחרתם. אפשר גם להדפיס חוברת עם כמה סיפורים לפי גיל, עם שער ושאלות, או לשמור הכול כ־PDF.' },
   { q: 'יש שאלות הבנה לסיפורים?', a: 'כן. בסוף כל סיפור יש שתי שאלות על מה שקרה בו, עם תשובות שנפתחות בלחיצה, ושאלה אחת לשיחה. בהדפסה אפשר להוסיף דף שאלות עם שורות לכתיבה.' },
   { q: 'לאיזה גיל מתאימים הסיפורים?', a: 'יש סיפורים לגילאי 3–5 (קצרים ופשוטים, עם חזרות), לגילאי 5–7 ולגילאי 7–9 (עלילה קצת יותר עשירה). אפשר לסנן לפי גיל ולפי נושא.' },
 ]
@@ -82,16 +87,20 @@ export function StoriesHub() {
   const [favs, toggleFav] = useFavorites()
   const [onlyFav, setOnlyFav] = useState(false)
   // Every night a different story on top, and the library itself in a new order each day.
-  const tonight = day === null ? null : storyOfDay(BEDTIME_STORIES, day)
-  const ordered = day === null ? BEDTIME_STORIES : dailyOrder(BEDTIME_STORIES, day)
+  const tonight = useMemo(() => (day === null ? null : storyOfDay(BEDTIME_STORIES, day)), [day])
+  const ordered = useMemo(() => (day === null ? BEDTIME_STORIES : dailyOrder(BEDTIME_STORIES, day)), [day])
+  const nightOrder = useMemo(() => (tonight ? [tonight, ...ordered.filter(s => s !== tonight)] : ordered), [tonight, ordered])
   const list = ordered.filter(s => (!age || s.age === age) && (!theme || s.theme === theme) && (!onlyFav || favs.includes(s.slug)))
   return <div className="mx-auto max-w-6xl px-4 py-8 buga-fade-in" dir="rtl">
-    <SEO title={`סיפורים לילדים לקריאה אונליין ולפני השינה — ${BEDTIME_STORIES.length} סיפורים בחינם`} description={`${BEDTIME_STORIES.length} סיפורים לילדים לקריאה אונליין בחינם ובלי הרשמה: סיפורים קצרים בעברית לגיל 3–9, לפני השינה או לקריאה עצמית. עם שאלות הבנה, הדפסה, וגם עם שם הילד.`} path="/stories" structuredData={faqSchema(HUB_FAQ)} />
+    <SEO title={`סיפורים לילדים לקריאה אונליין ולפני השינה — ${BEDTIME_STORIES.length} סיפורים בחינם`} description={`${BEDTIME_STORIES.length} סיפורים לילדים לקריאה אונליין בחינם ובלי הרשמה: סיפורים קצרים בעברית לגיל 3–9, לפני השינה או לקריאה עצמית. עם הקלטה להאזנה, שאלות, הדפסה, וגם עם שם הילד.`} path="/stories" structuredData={faqSchema(HUB_FAQ)} />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: HUB.label }]} />
     <header className="text-center">
       <span className="inline-flex rounded-full bg-indigo-100 px-4 py-2 font-bold text-[#1d2233]">{BEDTIME_STORIES.length} סיפורים מקוריים · חינם · בלי הרשמה</span>
       <h1 className="mt-3 text-4xl sm:text-5xl"><span aria-hidden="true">🌙 </span>סיפורים לילדים לקריאה ולפני השינה</h1>
-      <p className="mx-auto mt-2 max-w-2xl text-lg text-[var(--muted-foreground)]">סיפורים קצרים ורגועים לגיל 3–9, על חברות, חיות, משפחה ופחדים קטנים. קוראים כאן באתר או מדפיסים, כ־4 דקות לסיפור, ובסוף כל סיפור יש שלוש שאלות לדבר עליהן.</p>
+      <p className="mx-auto mt-2 max-w-2xl text-lg text-[var(--muted-foreground)]">סיפורים קצרים ורגועים לגיל 3–9, על חברות, חיות, משפחה ופחדים קטנים. קוראים, מקשיבים להקלטה או מדפיסים, כ־4 דקות לסיפור, ובסוף כל סיפור יש שלוש שאלות לדבר עליהן.</p>
+      <nav className="mt-3 flex flex-wrap justify-center gap-2" aria-label="מה עושים כאן">
+        <a className="ln-chip" href="#listen">🎧 להקשיב</a><a className="ln-chip" href="#all">📖 לקרוא</a><a className="ln-chip" href="#booklet">🖨️ להדפיס חוברת</a>
+      </nav>
     </header>
 
     <section className="ln-box st-panel mx-auto mt-6 max-w-3xl space-y-3 text-center" aria-labelledby="hub-name">
@@ -112,7 +121,9 @@ export function StoriesHub() {
       <StoryCard s={tonight} custom={custom} fav={favs.includes(tonight.slug)} onFav={toggleFav} />
     </section>}
 
-    <section className="no-print mt-6 space-y-3" aria-label="סינון סיפורים">
+    <NightListen ordered={nightOrder} />
+
+    <section id="all" className="no-print mt-6 space-y-3" aria-label="סינון סיפורים">
       <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="גיל">
         <Chip on={!age && !onlyFav} onClick={() => { setAge(''); setOnlyFav(false) }}>כל הגילים</Chip>
         {STORY_AGES.map(a => <Chip key={a.id} on={age === a.id} onClick={() => setAge(a.id)}>{a.label}</Chip>)}
@@ -128,6 +139,8 @@ export function StoriesHub() {
     <h2 className="mt-8 mb-4 text-center text-2xl font-black">{list.length === BEDTIME_STORIES.length ? 'כל הסיפורים' : `${list.length} סיפורים`}</h2>
     {list.length ? <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{list.map(s => <StoryCard key={s.slug} s={s} custom={custom} fav={favs.includes(s.slug)} onFav={toggleFav} />)}</div>
       : <p className="text-center">אין עדיין סיפור שמתאים לשני הסינונים יחד. <button type="button" className="underline font-bold" onClick={() => { setAge(''); setTheme(''); setOnlyFav(false) }}>הצגת כל הסיפורים</button></p>}
+
+    <StoryBooklet custom={custom} favs={favs} />
 
     <div className="ln-box mt-10 text-center">
       <h2 className="text-2xl font-black">🪄 רוצים סיפור קצר עם השם ועם חיה שבוחרים?</h2>
@@ -179,6 +192,7 @@ function Story({ story, params }) {
   const [deviceVoice, setDeviceVoice] = useState(false)
   const [nameOpen, setNameOpen] = useState(false) // the name form stays folded until asked for
   const panelRef = useRef(null)
+  const jump = useRef(null) // set by the recording: play from paragraph p
   // Opening the name form puts the cursor in the first name field.
   useEffect(() => { if (nameOpen) panelRef.current?.querySelector('input')?.focus({ preventScroll: true }) }, [nameOpen])
   const r = useMemo(() => renderStory(story, custom), [story, custom])
@@ -293,14 +307,15 @@ function Story({ story, params }) {
 
     <article className="st-night mt-4" aria-labelledby="story-title">
       <h2 id="story-title" className="mb-4 text-center text-3xl font-black">{story.emoji} {r.title}</h2>
-      {playlist && defaultText && <RecordedReader key={story.slug} playlist={playlist} paragraphCount={defaults.body.length} onSentence={setReading} />}
+      {playlist && defaultText && <RecordedReader key={story.slug} playlist={playlist} paragraphCount={defaults.body.length} onSentence={setReading} jump={jump} />}
+      {playlist && defaultText && reading && <p className="st-reader-note no-print">נוגעים בפסקה, וההקראה ממשיכה ממנה.</p>}
       {playlist && !defaultText && <p className="st-reader-note no-print">🎧 ההקלטה המוקלטת זמינה רק עם השמות המקוריים של הסיפור. <button type="button" className="ln-chip" onClick={reset}>↺ חזרה לשמות המקוריים</button></p>}
       {/* Noa's recording is the only voice for the original text; the device voice is offered only for renamed heroes. */}
       {playlist && !defaultText && <div className="st-device-voice no-print">
         <button type="button" className="ln-chip" aria-expanded={deviceVoice} onClick={() => setDeviceVoice(!deviceVoice)}>🔈 קריאה בקול של המכשיר (עם השמות שבחרתם)</button>
         {deviceVoice && <StoryReader key={r.title + r.body.join('\n')} title={r.title} paragraphs={r.body} goodnight={goodnight} onSentence={setReading} />}
       </div>}
-      <div className={`st-text ${big ? 'is-big' : ''}`}>{r.body.map((p, i) => <p key={i} className={reading?.p === i ? (reading.s === -1 ? 'is-reading is-now' : 'is-reading') : undefined}>
+      <div className={`st-text ${big ? 'is-big' : ''}`}>{r.body.map((p, i) => <p key={i} onClick={playlist && defaultText && reading ? () => jump.current?.(i) : undefined} className={reading?.p === i ? (reading.s === -1 ? 'is-reading is-now' : 'is-reading') : undefined}>
         {story.pics?.[i] && <span className={`st-pic ${i % 2 ? 'is-left' : ''}`} aria-hidden="true">{story.pics[i]}</span>}
         {splitSentences(p).map((t, j) => <span key={j} className={reading?.p === i && reading?.s === j ? 'st-now' : undefined}>{j ? ' ' : ''}{t}</span>)}
       </p>)}</div>

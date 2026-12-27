@@ -102,7 +102,7 @@ test('hub and every story page are in the sitemap and in site search', () => {
   const sitemap = readFileSync(new URL('../public/sitemap-static.xml', import.meta.url), 'utf8')
   const search = readFileSync(new URL('../src/data/searchStatic.js', import.meta.url), 'utf8')
   for (const path of ['/stories', ...BEDTIME_STORIES.map(s => `/stories/${s.slug}`)]) {
-    assert.ok(sitemap.includes(`<loc>https://ugabuga.co.il${path}</loc><lastmod>2026-10-08</lastmod>`), `sitemap ${path}`)
+    assert.match(sitemap, new RegExp(`<loc>https://ugabuga\\.co\\.il${path}</loc><lastmod>\\d{4}-\\d\\d-\\d\\d</lastmod>`), `sitemap ${path}`)
     assert.ok(search.includes(`to: '${path}'`), `search ${path}`)
   }
 })

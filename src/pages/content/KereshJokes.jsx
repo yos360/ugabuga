@@ -138,6 +138,7 @@ export function KereshJokes() {
       { label: 'מחולל בדיחות אקראיות', href: '/tools/joke' },
       { label: 'חידות לפי נושא', href: '/riddles/topics' },
       { label: 'שאלות טריוויה עם תשובות', href: '/trivia/with-answers' },
+      { label: 'סיפורים לילדים, גם להאזנה', href: '/stories' },
     ]} /></div>
 
     <p className="no-print mt-6 text-center"><Link to="/jokes/topics" className="font-bold underline">לעוד בדיחות לילדים לפי נושא ←</Link></p>

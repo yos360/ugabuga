@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { playlistLabel } from './storyReading'
 
 // Plays the professional recording ("Noa") paragraph by paragraph and tells the page which
@@ -9,7 +9,10 @@ import { playlistLabel } from './storyReading'
 const GAP_MS = 600
 const wait = ms => new Promise(done => setTimeout(done, ms))
 
-export default function RecordedReader({ playlist, paragraphCount, onSentence }) {
+// Optional: `cta` (text of the play button), `label(item)` (progress line), `onItem(item | null)` (what plays now)
+// and `jump` (a ref that receives a function: play from paragraph p).
+
+export default function RecordedReader({ playlist, paragraphCount, onSentence, onItem, cta = 'האזנה בקול של נועה', label, jump }) {
   const [state, setState] = useState('idle') // idle | playing | paused | done | error
   const [pos, setPos] = useState(0)
   const [slow, setSlow] = useState(false)
@@ -19,6 +22,7 @@ export default function RecordedReader({ playlist, paragraphCount, onSentence })
   const preloader = useRef(null)
   const lock = useRef(null)
   const slowRef = useRef(false)
+  const turn = useRef(null) // the clip whose handlers are on the player; an interrupted one must not clear them
 
   const keepAwake = async on => {
     try {
@@ -47,7 +51,9 @@ export default function RecordedReader({ playlist, paragraphCount, onSentence })
   // Resolves 'ended' | 'paused' | 'error'. resume=true continues the file already loaded.
   const playOne = (i, resume) => new Promise(done => {
     const a = player.current
-    const off = () => { a.onended = a.onerror = a.onpause = null }
+    const mine = {}
+    turn.current = mine
+    const off = () => { if (turn.current === mine) a.onended = a.onerror = a.onpause = null }
     const finish = r => { off(); done(r) }
     a.onended = () => finish('ended')
     a.onerror = () => finish('error')
@@ -58,27 +64,30 @@ export default function RecordedReader({ playlist, paragraphCount, onSentence })
     if (p && p.catch) p.catch(e => finish(e?.name === 'AbortError' ? 'paused' : 'error'))
   })
 
-  const play = async () => {
+  const play = async (fresh = false) => {
     const id = ++run.current
     if (!player.current) { player.current = new Audio(); player.current.preload = 'auto' }
     const a = player.current
-    let resume = state === 'paused' && a.src && a.src.endsWith(playlist[at.current]?.src) && !a.ended
+    let resume = !fresh && state === 'paused' && a.src && a.src.endsWith(playlist[at.current]?.src) && !a.ended
     setState('playing'); keepAwake(true)
     for (let i = at.current; i < playlist.length; i++) {
       if (run.current !== id) return
       at.current = i; setPos(i)
       const item = playlist[i]
       onSentence?.(item.p >= 0 ? { p: item.p, s: -1 } : null)
+      onItem?.(item)
       preload(i + 1)
       const r = await playOne(i, resume)
       resume = false
       if (run.current !== id) return
       if (r === 'paused') { run.current++; setState('paused'); keepAwake(false); return }
-      if (r === 'error') { run.current++; at.current = 0; onSentence?.(null); setState('error'); keepAwake(false); return }
+      if (r === 'error') { run.current++; at.current = 0; onSentence?.(null); onItem?.(null); setState('error'); keepAwake(false); return }
       if (i + 1 < playlist.length) await wait(GAP_MS)
     }
-    at.current = 0; onSentence?.(null); setState('done'); keepAwake(false)
+    at.current = 0; onSentence?.(null); onItem?.(null); setState('done'); keepAwake(false)
   }
+  const go = i => { at.current = Math.max(0, Math.min(playlist.length - 1, i)); play(true) }
+  useImperativeHandle(jump, () => p => go(playlist.findIndex(it => it.p === p)))
   const hold = () => {
     run.current++
     try { player.current?.pause() } catch { /* ignore */ }
@@ -89,7 +98,7 @@ export default function RecordedReader({ playlist, paragraphCount, onSentence })
     at.current = 0; setPos(0)
     const a = player.current
     if (a) { try { a.pause(); a.currentTime = 0 } catch { /* ignore */ } }
-    onSentence?.(null); setState('idle'); keepAwake(false)
+    onSentence?.(null); onItem?.(null); setState('idle'); keepAwake(false)
   }
   const toggleSlow = () => {
     const v = !slowRef.current
@@ -102,15 +111,17 @@ export default function RecordedReader({ playlist, paragraphCount, onSentence })
     <div className="st-reader-main">
       {state === 'playing'
         ? <button type="button" className="ln-btn st-play" onClick={hold}>⏸️ עצירה רגע</button>
-        : <button type="button" className="ln-btn st-play" onClick={play}><span className="st-moon" aria-hidden="true">🎧</span> {state === 'paused' ? 'להמשיך להאזין' : state === 'done' ? 'עוד פעם מההתחלה' : 'האזנה בקול של נועה'}</button>}
+        : <button type="button" className="ln-btn st-play" onClick={() => play()}><span className="st-moon" aria-hidden="true">🎧</span> {state === 'paused' ? 'להמשיך להאזין' : state === 'done' ? 'עוד פעם מההתחלה' : cta}</button>}
+      {active && <button type="button" className="ln-chip" aria-label="פסקה אחורה" disabled={pos === 0} onClick={() => go(pos - 1)}>→ אחורה</button>}
+      {active && <button type="button" className="ln-chip" aria-label="פסקה קדימה" disabled={pos >= playlist.length - 1} onClick={() => go(pos + 1)}>קדימה ←</button>}
       {active && <button type="button" className="ln-chip" onClick={stop}>⏹️ מההתחלה</button>}
       <button type="button" className="ln-chip" aria-pressed={slow} onClick={toggleSlow}>🐢 לאט יותר</button>
     </div>
-    {active && <p className="st-reader-note" role="status" aria-live="polite">{playlistLabel(playlist[pos], paragraphCount)}</p>}
+    {active && <p className="st-reader-note" role="status" aria-live="polite">{label ? label(playlist[pos]) : playlistLabel(playlist[pos], paragraphCount)}</p>}
     {active && <div className="st-float">
       {state === 'playing'
         ? <button type="button" className="ln-btn" onClick={hold}>⏸️ עצירה</button>
-        : <button type="button" className="ln-btn" onClick={play}>▶️ להמשיך</button>}
+        : <button type="button" className="ln-btn" onClick={() => play()}>▶️ להמשיך</button>}
     </div>}
     {state === 'done' && <p className="st-reader-note" role="status">😴 לילה טוב! 💤</p>}
     {state === 'error' && <p className="st-reader-note" role="status">ההקלטה לא נטענה כרגע. נסו שוב בעוד רגע 🙏</p>}

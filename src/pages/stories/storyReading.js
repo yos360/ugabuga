@@ -37,6 +37,13 @@ export function recordedPlaylist(slug, count, paragraphCount) {
   }))
 }
 
+// Several stories in a row (the night player on /stories): one playlist, "good night" only after the last one.
+// Each item also says which story it belongs to. entries: [{ slug, count, paragraphs }]
+export function nightPlaylist(entries) {
+  const lists = entries.map(e => (recordedPlaylist(e.slug, e.count, e.paragraphs) || []).map(it => ({ ...it, slug: e.slug, paragraphs: e.paragraphs }))).filter(l => l.length)
+  return lists.flatMap((l, i) => (i < lists.length - 1 ? l.slice(0, -1) : l))
+}
+
 // "פסקה 3 מתוך 9" for the item being played.
 export function playlistLabel(item, paragraphCount) {
   if (!item) return ''

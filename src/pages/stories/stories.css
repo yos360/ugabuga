@@ -65,3 +65,25 @@ p.st-reader-note.no-print .ln-chip{color:#1d2233;margin-inline-start:6px}
 .st-print-ask{padding:0;margin:14px 0 0;list-style:none;font-size:14pt}
 .st-print-ask li{margin:0 0 22px;break-inside:avoid}
 .st-print-ask i{display:block;height:34px;border-bottom:2px solid #888}
+
+/* several recordings in a row, and the booklet */
+.st-badge.listen{background:#efe6ff;color:#1d2233}
+#listen,#all,#booklet{scroll-margin-top:90px}
+.st-listen .ln-chip{color:#1d2233}
+.st-queue{list-style:decimal;margin:0 0 12px;padding-inline-start:28px;display:grid;gap:4px;font-size:18px}
+.st-queue a{display:inline-flex;gap:8px;align-items:center;min-height:44px;color:#f4f1e6;text-decoration:underline}
+.st-queue .is-now a{color:#ffd23f;font-weight:800}
+.st-cover{text-align:center}
+.st-print .st-cover-pic{font-size:72pt;line-height:1.2;margin:20px 0 0}
+.st-cover-list{list-style:none;padding:0;margin:26px auto 0;display:inline-grid;gap:10px;text-align:right;font-size:16pt}
+.st-print-moral ol{margin:4px 0 0;padding-inline-start:20px;list-style:decimal}
+div.st-print-moral{break-inside:avoid;font-size:12pt}
+@media print{
+  #buga-print-output .st-print.st-cover{padding-top:45mm}
+  #buga-print-output .st-print .st-cover-pic{font-size:72pt;line-height:1.2;margin:0}
+  #buga-print-output .st-cover h2{font-size:30pt}
+  #buga-print-output .st-cover .st-print-sub{font-size:15pt;margin:8px 0}
+  /* a story and its questions on one page */
+  #buga-print-output .st-print.st-in-booklet{padding-top:0;padding-bottom:0}
+  #buga-print-output .st-print.st-in-booklet p{font-size:12pt;line-height:1.42;margin:0 0 4px}
+}

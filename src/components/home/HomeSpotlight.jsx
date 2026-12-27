@@ -71,7 +71,7 @@ export const SPOTLIGHTS = [
   { to: '/secret-friend', icon: '🧙', title: 'גמד וענק אונליין', line: 'כל משתתף מקבל קישור אישי ורק הוא רואה את מי הגריל', cta: 'להגריל' },
   { to: '/classroom/quiz', icon: '📋', title: 'מבחן אמריקאי לכיתה', line: 'בונים מבחן, שולחים קישור ומקבלים את הציונים', cta: 'לבנות מבחן' },
   { to: '/jokes/keresh', icon: '🪵', title: 'בדיחות קרש', line: '100 בדיחות נקיות לילדים, עם בדיחה אקראית', cta: 'לצחוק' },
-  { to: '/stories', icon: '🌙', title: 'סיפורים לפני השינה', line: 'סיפורים קצרים לפי גיל ונושא', cta: 'לסיפור' },
+  { to: '/stories', icon: '🌙', title: 'סיפורים לפני השינה', line: 'לקרוא, להקשיב להקלטה או להדפיס חוברת', cta: 'לסיפור' },
 ]
 const EVERY = 10000 // slower: 4.5s was too fast for the eye (owner, 2026-11-15)
 
