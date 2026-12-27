@@ -381,5 +381,49 @@
   "status": "skipped: account switch asks for a password",
   "experiment": "family-duel",
   "text": "uploads/2026-12-25 (reels-daily): parents vs kids, 3 quick questions, /time-tunnel/12-25; not re-uploaded at 16:23"
+ },
+ {
+  "date": "2026-12-27",
+  "kind": "fb",
+  "group": "הכל לילדים ולהורים",
+  "url": "https://www.facebook.com/groups/alltokids",
+  "status": "pending (already a member as עוגה בוגה; rules: courtesy, no hate; post sent to admins for approval). Only one group today: group limit of 2 actions/day in docs/PAGE-POSTS.md, one used at 12:02 (rejected comment in מטיילים עם ילדים)",
+  "text": "🏁 משהו קצר לערב חופשה: מירוצי תנועה של עוגה בוגה, חידות מונפשות על מהירות וזמן... https://ugabuga.co.il/iq-test/motion"
+ },
+ {
+  "date": "2026-12-27",
+  "kind": "video",
+  "platform": "youtube",
+  "url": "https://youtube.com/shorts/D02X7Lsr64s",
+  "status": "published by the 08:00 local run",
+  "experiment": "picture-sums",
+  "text": "uploads/2026-12-27 (reels-daily): pumpkin-scales picture-sums riddle, /riddles/pumpkin-scales; published by the 08:00 local run, not re-uploaded at 16:23"
+ },
+ {
+  "date": "2026-12-27",
+  "kind": "video",
+  "platform": "tiktok",
+  "url": "https://www.tiktok.com/@hellorwsvm8/video/7723861555531517192",
+  "status": "published by the 08:00 local run",
+  "experiment": "picture-sums",
+  "text": "uploads/2026-12-27 (reels-daily): pumpkin-scales picture-sums riddle, /riddles/pumpkin-scales; published by the 08:00 local run, not re-uploaded at 16:23"
+ },
+ {
+  "date": "2026-12-27",
+  "kind": "video",
+  "platform": "facebook-page",
+  "url": "https://www.facebook.com/profile.php?id=61585005411647&sk=reels_tab",
+  "status": "published by the 08:00 local run",
+  "experiment": "picture-sums",
+  "text": "uploads/2026-12-27 (reels-daily): pumpkin-scales picture-sums riddle, /riddles/pumpkin-scales; published by the 08:00 local run, not re-uploaded at 16:23"
+ },
+ {
+  "date": "2026-12-27",
+  "kind": "video",
+  "platform": "instagram",
+  "url": "",
+  "status": "skipped: account switch asks for a password",
+  "experiment": "picture-sums",
+  "text": "uploads/2026-12-27 (reels-daily): pumpkin-scales picture-sums riddle, /riddles/pumpkin-scales; published by the 08:00 local run, not re-uploaded at 16:23"
  }
 ]
