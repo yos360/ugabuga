@@ -1,6 +1,7 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-27', emoji: '🏰', title: 'ירושלים עם ילדים, גם כשיורד גשם', blurb: 'מסלול ליום או יומיים, שישה מקומות מקורים, מה מזמינים מראש ודף משימות שהילדים ממלאים בדרך.', to: '/travel/jerusalem-with-kids', kind: 'family' },
   { date: '2026-12-27', emoji: '🧠', title: 'משחקי חשיבה לפי גיל', blurb: '18 משחקים בעמוד אחד, מגיל 3 ומעלה. בוחרים גיל או סוג חשיבה, כמו זיכרון, היגיון או תכנון, ומשחקים בלי הרשמה.', to: '/brain-games', kind: 'play' },
   { date: '2026-12-27', emoji: '🎵', title: 'מוזיקה מההתחלה, בשישה צעדים', blurb: 'מהקליד הראשון ועד ״לאליזה״: פסנתר על המסך, שירים שנדלקים, משחק תווים וחוברת להדפסה, לפי הסדר.', to: '/music', kind: 'learn' },
   { date: '2026-12-26', emoji: '✏️', title: 'איך לצייר: מחפשים לפי נושא וגיל', blurb: 'מאה ציורים צעד אחר צעד, ועכשיו מוצאים מהר: כותבים שם, בוחרים נושא או גיל, ומקבלים רק את הציורים שמתאימים.', to: '/how-to-draw', kind: 'print' },

@@ -27,6 +27,7 @@ const LongCarRide = lazy(() => import('./travel/TravelGuides').then(m => ({ defa
 const CarryOnKids = lazy(() => import('./travel/TravelGuides').then(m => ({ default: m.CarryOnKids })))
 const FlyingBaby = lazy(() => import('./travel/TravelGuides').then(m => ({ default: m.FlyingBaby })))
 const CampingKids = lazy(() => import('./travel/TravelGuides').then(m => ({ default: m.CampingKids })))
+const JerusalemKids = lazy(() => import('./travel/TravelGuides').then(m => ({ default: m.JerusalemKids })))
 const CarSickness = lazy(() => import('./travel/TravelGuides').then(m => ({ default: m.CarSickness })))
 const EnglishTravelHub = lazy(() => import('./en/travel/EnglishTravelPage'))
 const EnglishTravelKit = lazy(() => import('./en/travel/EnglishTravelPrintables').then(m => ({ default: m.EnglishTravelKit })))
@@ -772,6 +773,7 @@ export default function App() {
               <Route path="/travel/guides/carry-on-for-kids" element={<CarryOnKids />} />
               <Route path="/travel/guides/flying-with-baby" element={<FlyingBaby />} />
               <Route path="/travel/camping-with-kids" element={<CampingKids />} />
+              <Route path="/travel/jerusalem-with-kids" element={<JerusalemKids />} />
               <Route path="/travel/guides/car-sickness" element={<CarSickness />} />
               <Route path="/travel" element={<TravelHub />} />
               <Route path="/travel/offline" element={<TravelOffline />} />

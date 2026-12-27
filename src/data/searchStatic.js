@@ -44,6 +44,7 @@ const PAGES = [
   { to: '/travel/guides/carry-on-for-kids', title: 'מה לארוז לילד בתיק יד', emoji: '✈️', kind: 'tool' },
   { to: '/travel/guides/flying-with-baby', title: 'טיסה עם תינוק: מה חשוב לדעת', emoji: '✈️', kind: 'tool' },
   { to: '/travel/camping-with-kids', title: 'קמפינג ראשון עם ילדים', emoji: '⛺', kind: 'printable', desc: 'איך בוחרים מקום, רשימת ציוד להדפסה, סדר הערב, משחקים לאוהל ובטיחות.', keys: 'קמפינג עם ילדים קיימפינג פעם ראשונה רשימת ציוד לקמפינג מה לקחת לקמפינג אוהל חניון לילה קמפינג בחורף טיול משפחתי' },
+  { to: '/travel/jerusalem-with-kids', title: 'ירושלים עם ילדים', emoji: '🏰', kind: 'page', desc: 'מסלול ליום או יומיים, מקומות מקורים ליום גשום ודף משימות להדפסה.', keys: 'ירושלים עם ילדים מה עושים בירושלים טיול בירושלים יום גשום מוזיאונים לילדים עיר עתיקה שוק מחנה יהודה כותל אטרקציות לילדים חורף' },
   { to: '/travel/guides/car-sickness', title: 'בחילה בנסיעה אצל ילדים', emoji: '✈️', kind: 'tool' },
 
   { to: '/travel/countdown', title: 'כמה עוד נשאר? טיימר לנסיעה', emoji: '✈️', kind: 'tool' },
