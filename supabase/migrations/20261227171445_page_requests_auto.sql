@@ -1,0 +1,3 @@
+-- Page requests handled by the daily requests task (scripts/requests-inbox.mjs). Safe to run again.
+update public.page_requests set status = 'done', public_title = 'חזקות, סדר פעולות ומשולשים — חוברת לחטיבת הביניים', result_path = '/booklets/powers-order-triangles-grade-7', done_at = coalesce(done_at, now()) where id = 77 and status in ('new', 'planned');
+update public.page_requests set status = 'done', public_title = 'מספרים מרוכבים — הסבר ותרגול בשלוש רמות עם פתרונות', result_path = '/math/grade-12/complex-numbers', done_at = coalesce(done_at, now()) where id = 78 and status in ('new', 'planned');

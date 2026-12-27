@@ -9,7 +9,7 @@ const read = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
 // BOOKLETS=slug,slug limits the run to some booklets while writing them.
 const only = process.env.BOOKLETS ? process.env.BOOKLETS.split(',') : null
 const slugs = readdirSync(new URL('../src/booklets/content/', import.meta.url)).filter(f => f.endsWith('.js')).map(f => f.slice(0, -3)).filter(s => !only || only.includes(s))
-const TYPES = new Set(['read', 'choice', 'truefalse', 'match', 'fill', 'order', 'problems', 'words', 'search', 'open', 'exam', 'explain'])
+const TYPES = new Set(['read', 'choice', 'truefalse', 'match', 'fill', 'order', 'problems', 'words', 'search', 'open', 'exam', 'explain', 'figures', 'proof'])
 const words = t => t.trim().split(/\s+/).length
 const load = async (dir, slug) => (await import(`../src/booklets/${dir}/${slug}.js`)).default
 
@@ -55,8 +55,8 @@ test('subject booklet content fits the layout and its answers are right', async 
     assert.match(b.pages.at(-1), /תעודת סיום/, `${slug}: certificate page`)
     c.sections.forEach((s, i) => {
       assert.ok(TYPES.has(s.type), `${at(i)}: type ${s.type}`)
-      const items = s.items || s.pairs || s.questions || s.prompts || s.words || s.rows
-      assert.ok(Array.isArray(items) && items.length >= (s.type === 'exam' ? 1 : 3), `${at(i)}: at least 3 items`)
+      const items = s.items || s.pairs || s.questions || s.prompts || s.words || s.proofs || s.rows
+      assert.ok(Array.isArray(items) && items.length >= (s.type === 'exam' ? 1 : s.type === 'proof' ? 2 : 3), `${at(i)}: at least 3 items`)
       if (s.type === 'exam') {
         assert.ok(s.questions.length <= 2, `${at(i)}: up to 2 exam questions per page`)
         s.questions.forEach((q, k) => {
@@ -66,6 +66,14 @@ test('subject booklet content fits the layout and its answers are right', async 
           q.parts.forEach(([p, a]) => assert.ok(a && String(a).length <= 90, `${at(i)}: a short key answer for — ${p}`))
         })
       }
+      if (s.type === 'figures') {
+        assert.ok(s.items.length <= 10, `${at(i)}: up to 10 drawings`)
+        s.items.forEach(it => assert.ok(it.q && it.a !== undefined && (it.fig || s.fig), `${at(i)}: question, answer and drawing`))
+      }
+      if (s.type === 'proof') s.proofs.forEach(p => {
+        assert.ok(p.fig && p.given && p.prove && p.rows.length <= 6 && p.rows.some(r => r[2]), `${at(i)}: a drawing, what is given, and something to fill in`)
+        p.rows.forEach(r => assert.ok(r[0] && r[1] && [undefined, 'claim', 'reason', 'both'].includes(r[2]), `${at(i)}: claim and reason`))
+      })
       if (s.type === 'read') {
         assert.ok(words(s.text.join(' ')) <= 200, `${at(i)}: passage of ${words(s.text.join(' '))} words (max 200)`)
         assert.ok(s.questions.length <= 6, `${at(i)}: up to 6 questions`)

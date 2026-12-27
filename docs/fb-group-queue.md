@@ -75,3 +75,6 @@ Titles are written by the builder; never put request texts, emails, names or ids
 ## 2026-12-23
 - דף מקווקו להדפסה — 10 שורות גדולות לכתיבה, או 12, 15 ו־20 שורות, גם עם שני קווים לגובה האות | https://ugabuga.co.il/printables/dashed-lines
 - חיפוש אוצר לחורף לכיתה ז׳ — 8 תחנות עם משוואות, צופן, חידת היגיון ושיר עם מסר נסתר, ודף פתרונות למבוגר | https://ugabuga.co.il/treasure-hunt/winter-grade-7
+
+## 2026-12-27
+- חזקות, סדר פעולות ומשולשים — חוברת של 21 עמודים לכיתות ז׳–ח׳: בסיס שלילי, מספרים מכוונים, שטח משולש במערכת צירים וטענה ונימוק, עם תשובות | https://ugabuga.co.il/booklets/powers-order-triangles-grade-7
