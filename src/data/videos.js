@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'z_jilA49AKM', kind: 'tutorial', title: 'תשבץ יומי בחינם: תשבץ חדש בכל יום', paths: ['/daily-crossword'], category: 'tools', date: '2026-12-27',
+    desc: 'מדריך קצר לתשבץ היומי: לוחצים על הגדרה וכותבים, נעזרים בבדיקה ובגילוי אות, שולחים את הזמן לחברים, בוחרים נושאים שאוהבים ומדפיסים עם פתרון בדף נפרד. חינם ובלי הרשמה.' },
   { id: 'bc6VTCzM5cE', kind: 'tutorial', title: 'חוברת ט״ו בשבט להדפסה, מגן עד כיתה ו׳', paths: ['/holidays/tu-bishvat'], category: 'holidays', date: '2026-12-26',
     desc: 'מדריך קצר לחוברת ט״ו בשבט: בוחרים כיתה, מסמנים דפים, כותבים שם על השער ומדפיסים הכול יחד. ויש גם שיר עם תנועות, שמתנגן בעמוד. חינם ובלי הרשמה.' },
   { id: 'FzPG-_Xqaak', kind: 'tutorial', title: 'דפי עבודה בזמנים באנגלית: Present Simple ועוד', paths: ['/learn/english-grammar/worksheets'], category: 'learning', date: '2026-12-25',
@@ -222,6 +224,7 @@ export const VIDEOS = [
 
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
+  '/daily-crossword': 'התשבץ היומי',
   '/holidays/tu-bishvat': 'חוברת ט״ו בשבט',
   '/learn/english-grammar/worksheets': 'דפי עבודה בזמנים',
   '/tools/hasaot': 'לוח הסעות',
