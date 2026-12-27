@@ -1,10 +1,12 @@
-import { lazy } from 'react'
+import { createElement, lazy } from 'react'
+import { MY_TIME_GAMES } from './myTimeCatalog.js'
 import { BRAIN_GAMES } from './brainRegistry.js'
 
 // Online games zone (/online-games). Each game is our own code and artwork, built on a
 // classic, generic puzzle mechanic (tap-away blocks, sorting, doubling numbers, block
 // placing, sliding cars) — no names, graphics or levels taken from any existing app.
 export const ARCADE = [
+  ...MY_TIME_GAMES.map(game => ({ ...game, component: lazy(() => import('./games/MyTimeGame.jsx').then(({ default: View }) => ({ default: props => createElement(View, { ...props, slug: game.slug, title: game.name }) }))) })),
   {
     slug: 'one-letter-lab',
     mood: 'cozy',

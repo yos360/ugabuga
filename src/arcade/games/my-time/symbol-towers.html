@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f4a4a">
+<meta name="description" content="שחקו במגדלי הסמלים של בוגה, משחק חשיבה מרגיע בחינם וללא פרסומות. התאימו מספרים, אותיות וצורות, חשפו שכבות והתקדמו בין אלפי שלבים פתירים. בלי הרשמה ובלי טיימר.">
+<link rel="canonical" href="https://ugabuga.co.il/online-games/symbol-towers">
+<title>מגדלי הסמלים של בוגה – משחק התאמת אריחים בחינם וללא פרסומות | עוגה בוגה</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"מגדלי הסמלים של בוגה","description":"משחק חשיבה מקורי וחינמי של התאמת אריחים בשכבות, עם מספרים, אותיות עבריות וצורות גאומטריות. התאימו שני אריחים זהים ופנויים, חשפו שכבות ונקו מגדלים שהולכים ונעשים מאתגרים.","url":"https://ugabuga.co.il/online-games/symbol-towers","gamePlatform":"דפדפן אינטרנט","genre":"חשיבה","inLanguage":"he","isAccessibleForFree":true,"playMode":"https://schema.org/SinglePlayer","publisher":{"@type":"Organization","name":"עוגה בוגה"}}</script>
+<style>
+*{box-sizing:border-box}
+:root{font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:#24433a;background:#f3f0e4;color-scheme:light;--cream:#faf6e9;--forest:#173e37;--gold:#f1c96e}
+body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 8% 4%,#e8e5c9,transparent 42%),radial-gradient(ellipse at 96% 90%,#e7dec2,transparent 45%),#f3f0e4}
+button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #f3b64a;outline-offset:3px}
+.shell{max-width:1050px;margin:auto;padding:clamp(10px,2.5vw,24px);padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 9px}
+.brand{display:flex;align-items:center;gap:7px;color:#24473d;font-weight:800;font-size:12px;text-decoration:none}.brand svg{width:31px;height:31px;padding:3px;background:#e0e9d6;border:1px solid #bbcbb6;border-radius:10px}.brand:hover{text-decoration:underline}
+.header-actions{display:flex;gap:6px}.header-actions button{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #c9d0be;background:#fffcf2;color:#27473e;border-radius:10px;min-width:38px;min-height:36px;padding:5px 9px;font-size:12px;font-weight:800;white-space:nowrap}.header-actions svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:0 0 12px}.hero h1{font-family:Georgia,serif;font-size:clamp(25px,4.6vw,48px);letter-spacing:-.048em;line-height:1;margin:0;color:#1c4339;font-weight:normal}.hero p{font-size:clamp(.74rem,1.35vw,.94rem);margin:6px 0 0;color:#557263}.badge{font-size:11px;font-weight:700;background:#e1e8d7;color:#42665a;border:1px solid #c5d2bf;padding:9px 12px;border-radius:100px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 225px;gap:14px;align-items:start}
+.field{background:radial-gradient(ellipse at 50% 15%,#2c5a4e,#173d36 66%);color:#f8efcf;border-radius:25px;padding:clamp(10px,1.5vw,16px);border:1px solid #31594e;box-shadow:inset 0 1px 0 #fff2,0 16px 30px #193e3821}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 2px 9px;align-items:center}.stat{display:flex;align-items:baseline;gap:5px;white-space:nowrap}.stat:nth-child(2){justify-content:center}.stat:nth-child(3){justify-content:center}.stat:nth-child(4){justify-content:flex-end}.stat small{color:#b4c9b6;font-size:9px;text-transform:uppercase;letter-spacing:.08em;font-weight:850}.stat b{font:800 clamp(1rem,2.3vw,1.35rem)/1 system-ui;color:#fff4d4}.stat .gold{color:#f3d18c}
+.progress{height:5px;border-radius:10px;background:#102f2c;margin:0 2px 8px;overflow:hidden}.progress i{height:100%;display:block;background:linear-gradient(90deg,#8acaac,#ffd480);border-radius:10px;transition:width .25s ease}
+.board-wrap{display:flex;justify-content:center;align-items:center;position:relative}
+.board{position:relative;width:100%;max-width:min(76vh,550px);max-width:min(76dvh,550px);aspect-ratio:6/5.15;isolation:isolate;touch-action:manipulation;user-select:none;border:1px solid #b7d1b223;border-radius:16px;background:radial-gradient(ellipse at 50% 45%,#15392f80,transparent 74%),repeating-linear-gradient(45deg,#d8e7be06 0 1px,transparent 1px 12px),#1c453b;overflow:hidden}
+.cell{position:absolute;left:calc(4% + var(--c)*15.6%);top:calc(3% + var(--r)*19.1%);width:14%;height:17.7%;display:grid;place-items:center}
+.cell .base{pointer-events:none;position:absolute;width:100%;height:100%;border:1px solid #bed5b213;border-radius:10%;background:#102e2933}
+.tile{position:absolute;z-index:2;inset:0 1px 4px 1px;border-radius:12%;border:1px solid #f6e2ae;padding:0;background:linear-gradient(145deg,#fffef2,#ede3c6);color:#453e2b;box-shadow:0 4px 0 #9f9271,0 6px 0 #6c6249,0 9px 7px #0b211d8c;transform:translateY(calc(var(--depth)*-1.3px));transition:filter .15s,transform .15s,opacity .14s,box-shadow .15s;display:grid;place-items:center;overflow:visible}
+.tile:after{content:"";pointer-events:none;position:absolute;inset:5%;border:1px solid #d8cdae85;border-radius:10%}
+.tile .mark{display:block;position:relative;z-index:2;font-weight:900;font-size:clamp(19px,4.5vw,42px);line-height:1;letter-spacing:-.05em;transform:translateY(-1px)}
+.tile[data-kind="number"] .mark{color:#b45d3a}.tile[data-kind="letter"] .mark{color:#346961}.tile[data-kind="shape"] .mark{color:#75548e;font-size:clamp(18px,4.1vw,40px)}
+.tile .mini{position:absolute;bottom:7%;left:11%;width:11%;aspect-ratio:1;border-radius:50%;background:currentColor;opacity:.48;pointer-events:none}.tile[data-kind="number"] .mini{color:#b45d3a}.tile[data-kind="letter"] .mini{color:#346961}.tile[data-kind="shape"] .mini{color:#75548e}
+.tile .depth{position:absolute;right:8%;bottom:4%;color:#776d56;font:700 clamp(7px,1.3vw,10px)/1 system-ui;opacity:.88;pointer-events:none}
+.tile[data-free="false"]{filter:saturate(.57) brightness(.78);border-color:#b6af96;box-shadow:0 4px 0 #8e8466,0 6px 0 #665e49,0 8px 5px #0b211d83}
+.tile[data-free="true"]:hover{filter:brightness(1.07);transform:translateY(calc(var(--depth)*-1.3px - 1px))}
+.tile.selected{color:#865700;background:linear-gradient(145deg,#fff7cc,#f2d282);border-color:#fff1b9;box-shadow:0 4px 0 #ba9a52,0 6px 0 #745b36,0 0 0 3px #ffc86b,0 0 17px #ffe1a0a6;transform:translateY(calc(var(--depth)*-1.3px - 2px))}
+.tile.hint{outline:2px dashed #b3f8bb;outline-offset:1px;animation:hint 1s ease-in-out infinite}@keyframes hint{50%{filter:brightness(1.2)}}
+.tile.bump{animation:bump .23s ease-in-out}@keyframes bump{25%,75%{transform:translateX(2px)}50%{transform:translateX(-2px)}}
+.tile.pop{animation:pop .28s ease forwards;z-index:12}@keyframes pop{35%{transform:scale(1.1) translateY(-4px);filter:brightness(1.22)}100%{transform:scale(.35) translateY(-11px);opacity:0}}
+.under{pointer-events:none;position:absolute;inset:0 0 2px 0;border:1px solid #ad9a6a;border-radius:12%;background:#c0af81;transform:translateY(calc((var(--layer))*2px));box-shadow:0 2px 0 #76684b}
+.particle{position:absolute;z-index:15;width:7px;height:7px;pointer-events:none;left:var(--x);top:var(--y);background:var(--color);border-radius:50%;box-shadow:0 0 7px var(--color);animation:spark .5s ease-out forwards}@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.12);opacity:0}}
+.status{margin:8px 2px 6px;min-height:1.2em;color:#d0e5cb;font-size:12px;text-align:center;font-weight:650;line-height:1.2}.status.warn{color:#ffcf99}
+.actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0 2px}.actions button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border-radius:10px;border:1px solid #7fa99a66;background:#315a4d;color:#e5f0d6;font-weight:800;font-size:12px;padding:4px 5px}.actions button:first-child{background:#eac981;border-color:#f6dd9e;color:#3b3727}.actions button:disabled{opacity:.42;cursor:not-allowed}.actions button:hover:not(:disabled){filter:brightness(1.1)}
+.side{display:grid;gap:12px}.card{background:#fffdf3;border:1px solid #dedbc4;border-radius:17px;padding:15px;box-shadow:0 6px 16px #1b3a2708}.card h2{font-weight:800;font-size:13px;letter-spacing:.07em;text-transform:uppercase;margin:0 0 11px;color:#405d4e}.card p{font-size:.82rem;color:#5d7264;line-height:1.5;margin:6px 0}.demo{display:flex;gap:9px;align-items:center;margin:10px 0}.demo .illustrate{width:42px;height:42px;display:grid;place-items:center;background:#efe7ca;border:1px solid #d4c69f;border-radius:9px;color:#75548e;font-weight:900;font-size:23px;box-shadow:0 3px 0 #c9b887;flex:none}.demo p{margin:0}.legend{display:flex;gap:6px;margin-top:9px}.legend span{flex:1;background:#f1ebd8;border-radius:6px;text-align:center;padding:5px 2px;color:#665d49;font-weight:850;font-size:11px}.legend span:nth-child(1){color:#a45438}.legend span:nth-child(2){color:#346961}.legend span:nth-child(3){color:#75548e}.small-note{font-size:11px;color:#7a8772;margin:11px 2px 0;line-height:1.3}
+.win{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;background:#12352ce8;z-index:30;color:#fcf0c3;border-radius:15px;pointer-events:none;opacity:0;transition:opacity .17s}.win.visible{opacity:1}.win strong{font:normal clamp(26px,6vw,48px)/1.1 Georgia,serif}.win small{margin-top:8px;font-size:13px;font-weight:700;color:#c7e7c2}.win .sun{font-size:46px;color:#f6d083;margin-bottom:10px}
+@media(max-width:700px){.shell{padding:9px 9px max(9px,env(safe-area-inset-bottom))}.header{margin-bottom:6px}.hero{margin-bottom:8px}.hero p{margin-top:4px}.badge{display:none}.layout{display:block}.field{border-radius:17px;padding:9px}.board{max-width:min(100%,440px);aspect-ratio:6/5.35}.side{margin-top:12px;grid-template-columns:1fr 1fr}.side .card{padding:12px}.side .card p{font-size:12px}.side .demo .illustrate{width:32px;height:32px;font-size:18px}.small-note{margin-top:9px}.status{font-size:11px}.brand{font-size:11px}.brand svg{width:27px;height:27px}.header-actions button{min-height:33px}.header-actions button svg{width:14px;height:14px}.stat small{font-size:8px}.actions button{min-height:36px}}
+@media(max-width:360px){.shell{padding:6px}.field{padding:7px}.header-actions button{padding:4px 7px}.hero h1{font-size:24px}.hero p{font-size:11px}.board{aspect-ratio:6/5.3}.stats{margin-bottom:6px}.progress{margin-bottom:6px}.tile .mark{font-size:clamp(17px,5.7vw,23px)}.tile[data-kind="shape"] .mark{font-size:clamp(17px,5.5vw,21px)}}
+@media(orientation:landscape) and (max-height:540px){.shell{padding:6px 10px;max-width:860px}.header{margin-bottom:4px}.brand svg{width:25px;height:25px}.header-actions button{min-height:30px}.hero{margin-bottom:6px}.hero h1{font-size:24px}.hero p{font-size:11px}.hero .badge{display:inline-block;padding:4px 8px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:10px}.field{padding:7px}.board{max-width:min(100%,calc((100dvh - 141px)*1.14));aspect-ratio:6/5.25;border-radius:11px}.side{display:grid;grid-template-columns:1fr;gap:6px;margin-top:0}.side .card{padding:8px}.side .card:nth-child(2){display:none}.side .demo{margin:4px 0}.side .card h2{font-size:11px;margin-bottom:4px}.side .card p{font-size:10px}.side .demo .illustrate{width:27px;height:27px;font-size:14px}.status{font-size:10px;margin:5px 0 4px}.actions button{min-height:30px}.stat small{font-size:8px}.stat b{font-size:14px}.stats{margin-bottom:5px}.progress{margin-bottom:5px}.small-note{display:none}.tile .mark{font-size:clamp(17px,5vh,26px)}.tile[data-kind="shape"] .mark{font-size:clamp(17px,5vh,26px)}}
+html.fullscreen,html.fullscreen body{height:100%;overflow:hidden;background:#173d36}html.fullscreen .shell{height:100dvh;margin:auto;background:#173d36;padding:max(7px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));display:flex;flex-direction:column;max-width:750px}html.fullscreen .header{flex:none;margin:0 0 5px}html.fullscreen .brand{color:#e3ead6}html.fullscreen .hero,html.fullscreen .side,html.fullscreen .small-note{display:none}html.fullscreen .layout{display:flex;flex:1;min-height:0;justify-content:center;align-items:stretch}html.fullscreen .field{display:flex;flex-direction:column;justify-content:center;min-height:0;width:100%;height:100%;padding:8px;box-shadow:none;border:none;border-radius:10px}html.fullscreen .board-wrap{flex:none;min-height:0;width:100%}html.fullscreen .board{max-width:min(100%,calc((100dvh - 158px)*1.14));width:100%;flex:none;aspect-ratio:6/5.25}html.fullscreen .stats,html.fullscreen .progress,html.fullscreen .status,html.fullscreen .actions{flex:none}
+@media(orientation:landscape) and (max-height:540px){
+.shell .hero p{display:none}.shell .layout{display:block}.shell .side{display:none}.shell .field{display:grid;grid-template-columns:minmax(0,1fr) 180px;grid-template-rows:auto auto 1fr auto;column-gap:9px;align-items:center}
+.shell .board-wrap{grid-column:1;grid-row:1/5}.shell .board{max-width:min(100%,calc((100dvh - 88px)*1.14))}
+.shell .stats{grid-column:2;grid-row:1;grid-template-columns:1fr;margin:0;gap:8px}.shell .stat{justify-content:space-between!important}.shell .progress{grid-column:2;grid-row:2;margin:10px 0}.shell .status{grid-column:2;grid-row:3;font-size:12px;text-align:left;margin:4px 0;align-self:center}.shell .actions{grid-column:2;grid-row:4;grid-template-columns:1fr;gap:5px;margin:3px 0 0}.shell .actions button{min-height:30px}
+html.fullscreen .shell .field{display:grid;grid-template-columns:minmax(0,1fr) 180px;grid-template-rows:auto auto 1fr auto;height:auto;align-content:center;align-items:center;justify-content:stretch}
+html.fullscreen .shell .layout{align-items:stretch}html.fullscreen .shell .board-wrap{grid-column:1;grid-row:1/5}html.fullscreen .shell .board{max-width:min(100%,calc((100dvh - 74px)*1.14));width:100%}
+}
+
+.stat .record{color:#b9ecc2}
+#share{background:#e2edd5;color:#234c3b;border-color:#8cbaa1}
+#share:disabled{opacity:.55}
+#shareDialog{position:fixed;inset:0;max-height:calc(100dvh - 22px);overflow:auto;width:min(430px,calc(100% - 24px));margin:auto;padding:18px;color:#e8f1dd;background:#234d41;border:1px solid #99c5a69c;box-shadow:0 18px 60px #091f1bcc;border-radius:16px}
+#shareDialog:not([open]){display:none}
+#shareDialog::backdrop{background:#0b241fba}
+#shareDialog h2{font-size:1.1rem;margin:0 0 6px;color:#fff4cf}
+#shareDialog p{font-size:.85rem;margin:6px 0 10px}
+#shareText{width:100%;min-height:104px;resize:vertical;background:#16352e;color:#e7f1dd;border:1px solid #94b99b;padding:11px;border-radius:8px;font:14px/1.4 system-ui}
+.share-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.share-controls button{min-height:43px;border-radius:8px;border:1px solid #adc8ab;font-weight:750;color:#24483c;background:#f3e1aa;padding:8px}
+.share-controls button:last-child{background:#ddebd7}
+@media(max-width:700px){.stats{gap:4px}.stat{flex-direction:column;align-items:center;justify-content:center!important;gap:3px}.stat small{font-size:8px;line-height:1.1}.stat b{font-size:clamp(.94rem,3.7vw,1.2rem)}.actions{gap:5px}.actions button{font-size:11px;padding:5px 3px;gap:3px}}
+@media(orientation:landscape) and (max-height:540px){.shell .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.shell .stat{flex-direction:column;align-items:center;justify-content:center!important;gap:2px}.shell .stat b{font-size:15px}.shell .actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.shell .actions button{font-size:11px;padding:4px 3px}}
+
+/* V5: jewel arcade, bright accessible tiles, clear playing state */
+#sound .silence,#sound[aria-pressed="false"] .waves{display:none}#sound[aria-pressed="false"] .silence{display:block}#share svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+:root{--cream:#fff9ed;--forest:#19284a;--gold:#ffbf47;color:#192842;background:#eef5ff}
+body{background:radial-gradient(ellipse at 9% 0%,#fff1c8 0,transparent 43%),radial-gradient(ellipse at 95% 65%,#b8e7fe 0,transparent 55%),linear-gradient(160deg,#f2f7ff,#e7f0ff 57%,#f3ecff)}
+.brand{color:#263d69}.brand svg{background:#fff0c8;border-color:#efc276}
+.header-actions button{color:#19355a;background:#fff;border-color:#c2d3eb;box-shadow:0 2px 5px #20375014}
+.hero h1{font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;font-weight:900;color:#253960;letter-spacing:-.045em}
+.hero p{color:#455b7d}.badge{background:#d9edff;border-color:#a7cbe5;color:#214d7a}
+.field{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 0%,#304e7b 0,transparent 55%),linear-gradient(145deg,#1b2b53,#253965 52%,#2f2057);border-color:#627ec5;box-shadow:inset 0 1px 0 #ffffff36,0 14px 32px #17325b36;color:#fff}
+.stagebar{display:flex;justify-content:space-between;align-items:center;gap:5px;margin:0 2px 8px;min-height:22px;line-height:1}
+.stage-live{display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.08em;color:#bffaf0;white-space:nowrap}
+.stage-live i{width:7px;height:7px;border-radius:50%;background:#63f7cb;box-shadow:0 0 12px #3cfcc3;animation:alive 2.4s ease-in-out infinite}
+@keyframes alive{50%{opacity:.6;box-shadow:0 0 5px #63f7cb}}
+.combo{font-size:10px;border-radius:99px;padding:6px 9px;background:#395787;color:#dff8ff;white-space:nowrap;font-weight:900;letter-spacing:.055em;border:1px solid #75b5e6}
+.combo.hot{background:linear-gradient(110deg,#ffcd51,#ff833d);color:#33233b;border-color:#ffe095;box-shadow:0 0 13px #ff9e5866}
+.stats{border-radius:10px;background:#101f3c87;padding:7px 8px;box-shadow:inset 0 1px 0 #ffffff14;gap:6px;margin-bottom:7px}
+.stat small{color:#b5cafa;letter-spacing:.05em}.stat b{color:#fff}.stat .gold{color:#ffcc5b}.stat .record{color:#87f7df}
+.progress{height:6px;background:#0b1832;margin-bottom:8px;box-shadow:inset 0 1px 2px #0005}.progress i{background:linear-gradient(90deg,#53f2c9,#80efff,#f5de72,#ffa54b);box-shadow:0 0 9px #6de7ff8c}
+.board{border-color:#77a9ff3c;background:radial-gradient(ellipse at 53% 30%,#5582b451,transparent 75%),repeating-linear-gradient(45deg,#94b9ff0b 0 1px,transparent 1px 14px),linear-gradient(145deg,#233c65,#192b51 62%,#322657);box-shadow:inset 0 1px 10px #0b142a7d}
+.field[data-theme="1"] .board{background:radial-gradient(ellipse at 50% 28%,#38a9ba4d,transparent 74%),repeating-linear-gradient(45deg,#9dfdff0b 0 1px,transparent 1px 14px),linear-gradient(145deg,#135369,#164361 60%,#304b85)}
+.field[data-theme="2"] .board{background:radial-gradient(ellipse at 50% 28%,#8964e959,transparent 74%),repeating-linear-gradient(45deg,#efbaff0b 0 1px,transparent 1px 14px),linear-gradient(145deg,#43376f,#38255b 65%,#543057)}
+.cell .base{border-color:#abc7ff15;background:#111f3c45}
+.tile{--face1:#fff7de;--face2:#ffd67c;--edge:#d69a35;--lip:#a26935;--ink:#9a4b0d;--ring:#ffbf4c;--engrave:#db9b31;background:linear-gradient(150deg,var(--face1) 12%,var(--face2) 100%);border-color:#fff6e5;box-shadow:0 4px 0 var(--edge),0 6px 0 var(--lip),0 9px 7px #0a123e91,inset 0 1px 2px #fffd}
+.tile[data-kind="letter"]{--face1:#e8fff8;--face2:#8ee6da;--edge:#3cb7b2;--lip:#226d80;--ink:#135d70;--ring:#54eacb;--engrave:#2ca69c}
+.tile[data-kind="shape"]{--face1:#f5e9ff;--face2:#c4a6fb;--edge:#8b66cb;--lip:#583f91;--ink:#6232ad;--ring:#d4a1ff;--engrave:#9160c8}
+.tile:after{border-color:var(--engrave);opacity:.32;box-shadow:inset 0 1px 0 #fff7}
+.tile[data-kind] .mark{color:var(--ink);text-shadow:0 1px 0 #fff9}
+.tile[data-kind] .mini{color:var(--ink);opacity:.37}
+.tile .depth{color:var(--ink);opacity:.85}
+.tile[data-free="false"]{filter:saturate(.45) brightness(.73);border-color:#acb9cf;box-shadow:0 4px 0 var(--edge),0 6px 0 var(--lip),0 8px 5px #0b153b9c}
+.tile[data-free="true"]:hover{filter:brightness(1.13)}
+.tile.selected{background:linear-gradient(140deg,var(--face1),var(--face2));border-color:#fff;box-shadow:0 4px 0 var(--edge),0 6px 0 var(--lip),0 0 0 3px #fff,0 0 18px 4px var(--ring);filter:brightness(1.18)}
+.tile.hint{outline:3px dashed #c0ffb9;outline-offset:0;filter:brightness(1.3)}
+.under{border-color:#8b94d3;background:linear-gradient(130deg,#aebbed,#7b8acd);box-shadow:0 2px 0 #4d5d9b}
+.status{color:#ecf7ff;text-shadow:0 1px 0 #13263f;font-weight:750;min-height:1.3em}.status.warn{color:#ffd998}
+.actions button{background:linear-gradient(155deg,#46699c,#31517d);border-color:#6694c5;color:#f1faff;box-shadow:0 2px 0 #132645}
+.actions button:first-child{background:linear-gradient(140deg,#ffe6a1,#ffc14c);color:#342649;border-color:#ffebaa}
+#share{background:linear-gradient(140deg,#b7fff1,#64e1c5);color:#174e50;border-color:#a7ffef}
+.card{background:#fff;border-color:#d2e0f2;box-shadow:0 7px 18px #102b5920}.card h2{color:#3d5782}.card p{color:#435d88}.demo .illustrate{background:#ffdf98;color:#924c16;border-color:#fbc86f;box-shadow:0 3px 0 #d19a4a}.demo:nth-child(3) .illustrate{background:#b9f6e8;color:#18616c;border-color:#8de1cc;box-shadow:0 3px 0 #63bfa9}.demo:nth-child(4) .illustrate{background:#e5c8fc;color:#713abd;border-color:#d6a9ee;box-shadow:0 3px 0 #ac8bd5}
+.legend span{background:#edf4ff}.legend span:nth-child(1){color:#9b4f14}.legend span:nth-child(2){color:#0d6770}.legend span:nth-child(3){color:#7838af}.small-note{color:#536b88}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:31;overflow:hidden;isolation:isolate}
+.fx .particle{height:7px;width:7px;border-radius:2px;animation:spark-jewel .62s cubic-bezier(.13,.48,.27,1) forwards;box-shadow:0 0 7px var(--color)}
+@keyframes spark-jewel{0%{transform:translate(-50%,-50%) scale(.7)}35%{opacity:1}100%{transform:translate(calc(var(--dx) - 50%),calc(var(--dy) - 50%)) rotate(145deg) scale(.15);opacity:0}}
+.burst{position:absolute;top:8%;left:50%;transform:translate(-50%,0);max-width:99%;padding:7px 13px;border:1px solid #b6f3ff;border-radius:12px;background:#102544ee;box-shadow:0 6px 14px #0004,0 0 20px #4bf4e65e;color:#fff5c3;font-weight:900;font-size:clamp(13px,4vw,22px);white-space:nowrap;animation:burst .82s ease-out both}
+.burst.hot{background:linear-gradient(140deg,#ffda66,#ffad4e);color:#4b2851;border-color:#fff4bd;box-shadow:0 6px 13px #0005,0 0 20px #ffb3769c}
+@keyframes burst{0%{transform:translate(-50%,8px) scale(.85);opacity:0}20%{transform:translate(-50%,0) scale(1.03);opacity:1}70%{opacity:1}100%{transform:translate(-50%,-12px) scale(1);opacity:0}}
+.win{background:#172b53f0;color:#fff6cc}.win strong{font-family:inherit;font-weight:900;text-shadow:0 0 25px #ffcc5b8c}.win small{color:#a9fff0}.win .sun{font-size:48px;color:#ffd052;text-shadow:0 0 22px #ffae508c;animation:winburst .8s ease-out both}@keyframes winburst{0%{transform:scale(.6) rotate(-12deg)}60%{transform:scale(1.2) rotate(9deg)}100%{transform:scale(1) rotate(0)}}
+html.fullscreen,html.fullscreen body,html.fullscreen .shell{background:#1d2b50}html.fullscreen .board{max-width:min(100%,calc((100dvh - 193px)*1.14))}
+#shareDialog{background:#243755;border-color:#9fc9ef}
+@media(max-width:700px){.stagebar{margin:0 1px 6px;min-height:21px}.stage-live,.combo{font-size:9px}.combo{padding:5px 8px}.stats{padding:6px 4px}.hero h1{font-size:clamp(24px,5.8vw,40px)}}
+@media(orientation:landscape) and (max-height:540px){.shell .field,html.fullscreen .shell .field{grid-template-rows:auto auto auto 1fr auto}.shell .stagebar{grid-column:2;grid-row:1;margin:0 0 5px}.shell .stage-live{font-size:9px}.shell .combo{font-size:9px;padding:5px 6px}.shell .stats{grid-row:2;padding:6px 4px}.shell .progress{grid-row:3;margin:7px 0}.shell .status{grid-row:4}.shell .actions{grid-row:5}.shell .board-wrap,html.fullscreen .shell .board-wrap{grid-row:1/6}.shell .board{max-width:min(100%,calc((100dvh - 88px)*1.14))}.shell .stats{gap:6px}html.fullscreen .shell .board{max-width:min(100%,calc((100dvh - 74px)*1.14))}}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* עוגה בוגה — התאמה למותג ולכיוון הכתיבה, ללא שינוי במכניקת הלוח. */
+:root{font-family:Arial,system-ui,sans-serif;color:#24303a;background:#dcebe6;--forest:#1f4a4a;--gold:#f6c453}
+body{direction:rtl;background:radial-gradient(ellipse at 7% 1%,#fff0ba 0,transparent 46%),radial-gradient(ellipse at 94% 70%,#d3eee7 0,transparent 53%),linear-gradient(145deg,#f6faf5,#dcebe6 62%,#f5e7fa)}
+.brand{color:#1f4a4a}.brand svg{background:#fff3d7;border-color:#f6c453}
+.header-actions button{color:#1f4a4a;background:#fff;border-color:#b7d9d1}
+.hero h1{font-family:Arial,system-ui,sans-serif;color:#24303a;letter-spacing:0}
+.hero p{color:#405c59}.badge{background:#f6c453;color:#24303a;border-color:#dba743}
+.field{background:radial-gradient(ellipse at 50% 0%,#41756e 0,transparent 56%),linear-gradient(145deg,#1f4a4a,#255b58 55%,#2e2857);border-color:#7db2aa}
+.stage-live,.combo,.stat small,.card h2{letter-spacing:0;text-transform:none}
+.stage-live{font-size:11px}.combo{background:#305e59;color:#e7f5ed;border-color:#83cabe}
+.stats{background:#15363190}.actions button{background:linear-gradient(145deg,#396f69,#244e4c);border-color:#6bb1a7;color:#fff}
+.actions button:first-child{background:linear-gradient(140deg,#ffe9a4,#f6c453);color:#24303a;border-color:#f6c453}
+.card h2{color:#1f4a4a}.card p{color:#425d59}.card{border-color:#c3ddd3}
+.board,.fx{direction:ltr}.tile .mark{font-family:Arial,system-ui,sans-serif;letter-spacing:0;unicode-bidi:isolate}.tile .depth{direction:ltr;unicode-bidi:isolate}
+.win,.burst{direction:rtl}.legend{direction:rtl}.legend span:first-child,.legend span:last-child{direction:ltr}.status,.stat{unicode-bidi:isolate}
+html.fullscreen,html.fullscreen body,html.fullscreen .shell{background:#1f4a4a}
+html.fullscreen .brand{color:#dcebe6}
+#shareDialog{color:#e5f4ee;background:#1f4a4a;border-color:#9acfc0}
+#shareText{direction:rtl;background:#16403a;color:#fff;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:700px){.header-actions button{min-height:36px}.stage-live{font-size:10px}.actions button{min-height:40px}.brand{font-size:12px}}
+@media(orientation:landscape) and (max-height:540px){.shell .status{text-align:right}}
+
+</style>
+</head>
+<body>
+<main class="shell" id="gameShell">
+<header class="header">
+<a class="brand" href="/adults/my-time" target="_top" aria-label="חזרה לאזור הזמן שלי בעוגה בוגה"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" fill="#fff3d7"/><circle cx="256" cy="256" r="181" fill="#ffe3aa"/>
+<g stroke="#362447" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+<path d="M196 213v-43h24v43M244 211v-51h24v51M292 213v-43h24v43" fill="#aa7bee"/>
+<path d="M208 149c-21-10-9-27 0-36 9 9 21 26 0 36ZM256 139c-21-10-9-27 0-36 9 9 21 26 0 36ZM304 149c-21-10-9-27 0-36 9 9 21 26 0 36Z" fill="#ffbf3f" stroke="none"/>
+<rect x="132" y="210" width="248" height="169" rx="34" fill="#ff7691"/>
+<path d="M132 246v-2q0-34 34-34h180q34 0 34 34v2q0 27-23 27-16 0-23-18-5 39-28 39-25 0-29-35-6 18-21 18-19 0-24-22-8 37-30 37-23 0-27-37-7 18-23 18-20 0-20-27Z" fill="#fffdf5"/>
+<path d="M116 384h280M236 334q20 24 40 0" fill="none"/></g>
+<ellipse cx="211" cy="318" rx="8" ry="11" fill="#362447"/><ellipse cx="301" cy="318" rx="8" ry="11" fill="#362447"/>
+<ellipse cx="189" cy="335" rx="15" ry="9" fill="#ee4c79"/><ellipse cx="323" cy="335" rx="15" ry="9" fill="#ee4c79"/>
+<g stroke-width="8" stroke-linecap="round"><path d="m175 232 10 4m116-4 10 4" stroke="#aa7bee"/><path d="m229 232 9-3m110 11 8-3" stroke="#2fbab4"/></g></svg>
+הזמן שלי</a>
+<div class="header-actions"><button id="sound" type="button" aria-pressed="true" aria-label="השתקת הצלילים"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h4l4-4v14l-4-4H3z"/><path class="waves" d="M14 7q3 3 0 6m2-8q5 5 0 10"/><path class="silence" d="m14 7 4 6m0-6-4 6"/></svg><span>צלילים</span></button><button id="full" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5"/></svg><span>מסך מלא</span></button></div>
+</header>
+<section class="hero"><div><h1>מגדלי הסמלים של בוגה</h1><p>התאימו מספרים, אותיות וצורות. בחינם · בלי פרסומות.</p></div><span class="badge">בחינם · בלי פרסומות · בלי טיימר</span></section>
+<div class="layout">
+<section class="field" aria-label="משחק מגדלי הסמלים">
+<div class="stagebar"><span class="stage-live"><i aria-hidden="true"></i><b id="stageState">במשחק · שלב 01</b></span><span id="combo" class="combo" aria-label="רצף ההתאמות הנוכחי">רצף ×0</span></div>
+<div class="stats"><div class="stat"><small>שלב</small><b id="level">01</b></div><div class="stat"><small>זוגות נותרו</small><b id="left">0</b></div><div class="stat"><small>ניקוד</small><b id="score" class="gold">0</b></div><div class="stat"><small>שיא אישי</small><b id="highscore" class="record" aria-label="שיא הניקוד במגדל אחד">0</b></div></div>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<div class="board-wrap"><div class="board" id="board" aria-label="לוח אריחי סמלים בשכבות"></div><div class="fx" id="fx" aria-hidden="true"></div></div>
+<p id="status" class="status" role="status" aria-live="polite">המשחק מתחיל! התאימו שני אריחים זהים ובהירים.</p>
+<div class="actions"><button id="hint" type="button">✦ רמז</button><button id="undo" type="button">↶ ביטול</button><button id="restart" type="button">⟳ שוב</button><button id="share" type="button" aria-label="שיתוף הניקוד שלכם"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 9.5 14 5m-8 5.5 8 4.5"/><circle cx="4" cy="10" r="2.4"/><circle cx="15.5" cy="4.2" r="2.4"/><circle cx="15.5" cy="15.8" r="2.4"/></svg>שיתוף</button></div>
+</section>
+<aside class="side"><section class="card"><h2>איך משחקים?</h2><div class="demo"><span class="illustrate">4</span><p>לחצו על שני אריחים עליונים זהים <b>ובהירים</b> כדי להסיר זוג.</p></div><div class="demo"><span class="illustrate" style="filter:brightness(.8)">א</span><p>אריחים כהים חסומים משני הצדדים. פנו תחילה אחד מהצדדים.</p></div><div class="demo"><span class="illustrate">◆</span><p>נקו את כל השכבות ומגדל חדש ייפתח אוטומטית.</p></div><div class="legend" aria-label="מספר, אות, צורה"><span>123</span><span>אבג</span><span>◆ ● ▲</span></div></section><section class="card"><h2>בנו רצף</h2><p>התאימו זוגות ברצף כדי להגיע למכפיל של עד פי 5 ולהרוויח עוד נקודות. טעות, רמז או ביטול מאפסים את הרצף. לכל מגדל יש פתרון.</p><p><b>השלב הגבוה ביותר:</b> <span id="best">1</span></p><p>השיא האישי הוא הניקוד הגבוה ביותר במגדל אחד. ביטול והתחלה מחדש אינם מוסיפים נקודות; השיא נשמר.</p></section></aside>
+</div>
+<p class="small-note">משחק חשיבה מקורי של עוגה בוגה · בלי פרסומות ובלי הרשמה · ההתקדמות נשמרת במכשיר הזה.</p>
+</main>
+<dialog id="shareDialog" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+<h2 id="shareTitle">שתפו את הניקוד שלכם</h2><p>העתיקו את האתגר ושלחו אותו למישהו באפליקציה שתבחרו.</p>
+<textarea id="shareText" readonly aria-label="הודעת ניקוד וקישור למשחק"></textarea>
+<div class="share-controls"><button id="selectShare" type="button">בחירת הטקסט</button><button id="closeShare" type="button">סגירה</button></div>
+</dialog>
+<script>
+(()=>{
+'use strict';
+const D=document, $=id=>D.getElementById(id), B=$('board'), KEY='ug-symbol-towers-v1', W=6,H=5;
+const symbols=[
+ ['number',['1','2','3','4','5','6','7','8','9']],
+ ['letter',['א','ב','ג','ד','ה','ו','ז','ח','ט','י','כ','ל','מ','נ','ס','ע','פ','צ','ק','ר','ש','ת','ם']],
+ ['shape',['◆','●','▲','■','⬟','★','✚','☾','✿','✕','◉','◈']]
+];
+const SHAPE_NAMES={'◆':'מעוין','●':'עיגול','▲':'משולש','■':'ריבוע','⬟':'מחומש','★':'כוכב','✚':'פלוס','☾':'סהר','✿':'פרח','✕':'איקס','◉':'מטרה','◈':'מעוין כפול'};
+const CAP=9999, reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function clamp(n,lo,hi){return Math.max(lo,Math.min(hi,n))}
+function rng(seed){let s=seed>>>0;return()=>{s+=0x6D2B79F5;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function shuffled(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function isFree(h,i){if(h[i]<=0)return false;const z=i%W;return z===0||h[i-1]<h[i]||z===W-1||h[i+1]<h[i]}
+function openCells(h){return h.flatMap((n,i)=>isFree(h,i)?[i]:[])}
+function initialHeights(level,r){
+ const base=Array(W*H).fill(1), pairs=[];
+ for(let y=0;y<H;y++)for(let x=0;x<W/2;x++)pairs.push([y*W+x,y*W+W-1-x]);
+ if(level===1){for(const i of [0,5,24,29])base[i]=0}
+ const add=[3,5,7,9,10,12][Math.min(5,level-1)], third=[0,0,2,4,6,9][Math.min(5,level-1)];
+ const available=shuffled(pairs.filter(([a,b])=>base[a]&&base[b]),r);
+ // Favor the middle of the tower, while keeping the pattern different each stage.
+ const ranked=available.map(pair=>({pair,weight:(Math.abs(pair[0]%W-2)+Math.abs(Math.floor(pair[0]/W)-2)*.64)*.25+r()*1.4})).sort((a,b)=>a.weight-b.weight).map(v=>v.pair);
+ const selected=ranked.slice(0,add);for(const [a,b]of selected)base[a]=base[b]=2;
+ for(const [a,b] of shuffled(selected,r).slice(0,third))base[a]=base[b]=3;
+ return base;
+}
+function makeDeck(level){
+ const r=rng(Math.imul(level,0x9e3779b1)^0x7fac9a), base=initialHeights(level,r);
+ let schedule=null;
+ for(let attempt=0;attempt<80&&!schedule;attempt++){
+  const heights=base.slice(),result=[];let failed=false;
+  while(heights.some(Boolean)){
+   const free=shuffled(openCells(heights),r);let picked=null;
+   for(let a=0;a<free.length&&!picked;a++)for(let b=a+1;b<free.length;b++){
+    const i=free[a],j=free[b];heights[i]--;heights[j]--;
+    const occupied=heights.filter(Boolean).length;
+    // Two distinct exposed stacks always exist if at least two stacks remain.
+    // Never strand a single remaining stack.
+    if(occupied!==1)picked=[i,j];
+    heights[i]++;heights[j]++;if(picked)break;
+   }
+   if(!picked){failed=true;break}
+   const [i,j]=picked;result.push([[i,heights[i]-1],[j,heights[j]-1]]);heights[i]--;heights[j]--;
+  }
+  if(!failed)schedule=result;
+ }
+ if(!schedule){ // Symmetrical construction is a deterministic rescue, not an unsolvable shuffle.
+  const heights=base.slice();schedule=[];
+  while(heights.some(Boolean)){const i=openCells(heights).find(k=>k%W<W/2);const j=Math.floor(i/W)*W+W-1-i%W;schedule.push([[i,heights[i]-1],[j,heights[j]-1]]);heights[i]--;heights[j]--}
+ }
+ const groups=symbols.map(([kind,list])=>shuffled(list,r).map(glyph=>({kind,glyph}))), catalog=[];
+ for(let k=0;groups.some(g=>g.length);k++)for(let a=0;a<groups.length;a++){const g=groups[(a+k)%groups.length];if(g.length)catalog.push(g.pop())}
+ const stacks=base.map(h=>Array(h));schedule.forEach((pair,id)=>{const s=catalog[id];for(const [cell,z] of pair)stacks[cell][z]={kind:s.kind,glyph:s.glyph,id}});
+ return {stacks,base,schedule,total:schedule.length};
+}
+let stored={};try{stored=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{}
+let level=clamp(Number.isInteger(stored.level)?stored.level:1,1,CAP), deck=makeDeck(level), heights=deck.base.slice(), selected=-1, history=[], moveChains=[], chain=0, score=0, soundOn=stored.sound!==false, locked=false, completed=false, best=clamp(Number.isInteger(stored.best)?stored.best:level,level,CAP), highlight=[], ticket=0;
+function getTile(i){return deck.stacks[i][heights[i]-1]}
+function restore(raw){if(raw.level!==level||!Array.isArray(raw.history)||raw.history.length>=deck.total)return;
+ const h=deck.base.slice(), valid=[];
+ for(const pair of raw.history){if(!Array.isArray(pair)||pair.length!==2)break;const [a,b]=pair;if(!Number.isInteger(a)||!Number.isInteger(b)||a===b||a<0||b<0||a>=W*H||b>=W*H||!isFree(h,a)||!isFree(h,b)||deck.stacks[a][h[a]-1].id!==deck.stacks[b][h[b]-1].id)break;valid.push([a,b]);h[a]--;h[b]--}
+ heights=h;history=valid;moveChains=valid.map((_,i)=>{const n=raw.moveChains?.[i], prior=i?Number(raw.moveChains?.[i-1])||1:0;return Number.isInteger(n)&&n>=1&&n<=Math.min(5,prior+1)?n:1});score=moveChains.reduce((sum,n)=>sum+points(n),0);chain=Number.isInteger(raw.chain)&&raw.chain>=0&&raw.chain<=5&&raw.chain===(moveChains.at(-1)||0)?raw.chain:0;
+}
+function points(n){return 100+25*(n-1)}
+restore(stored);
+let highScore=Math.max(score,best>1?makeDeck(best-1).total*100:0,Number.isInteger(stored.highScore)?clamp(stored.highScore,0,7200):0);
+function save(){highScore=Math.max(highScore,score);try{localStorage.setItem(KEY,JSON.stringify({level:completed?Math.min(CAP,level+1):level,best,history:completed?[]:history,moveChains:completed?[]:moveChains,chain:completed?0:chain,sound:soundOn,highScore}))}catch{}}
+const shareURL='https://ugabuga.co.il/online-games/symbol-towers';
+let sharing=false;
+function closeShare(){const el=$('shareDialog');if(typeof el.close==='function'&&el.open)el.close();else el.removeAttribute('open');$('share').focus({preventScroll:true})}
+function manualShare(text){const el=$('shareDialog');$('shareText').value=text;if(typeof el.showModal==='function'){if(!el.open)el.showModal()}else el.setAttribute('open','');$('shareText').focus();$('shareText').select()}
+$('selectShare').addEventListener('click',()=>{$('shareText').focus();$('shareText').select()});
+$('closeShare').addEventListener('click',closeShare);
+$('shareDialog').addEventListener('close',()=>{$('share').focus({preventScroll:true})});
+$('shareDialog').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeShare()}});
+$('share').addEventListener('click',async()=>{
+ if(sharing)return;sharing=true;$('share').disabled=true;
+ const title='מגדלי הסמלים של בוגה', message='צברתי '+score+' נקודות בשלב '+level+'! השיא שלי: '+highScore+' נקודות. תצליחו לעקוף אותי במגדלי הסמלים של בוגה?';
+ const combined=message+'\n'+shareURL;
+ try{
+  if(typeof navigator.share==='function'){
+   try{await navigator.share({title,text:message,url:shareURL});return}catch(err){if(err&&err.name==='AbortError')return}
+  }
+  if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
+   try{await navigator.clipboard.writeText(combined);announce('הניקוד והקישור למשחק הועתקו.');return}catch{}
+  }
+  manualShare(combined);
+ }finally{sharing=false;$('share').disabled=false}
+});
+let ctx=null, sounds=[], output=null, noise=null;
+function play(type,combo=1){if(!soundOn)return;try{
+ const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+ if(!ctx){ctx=new C();output=ctx.createGain();output.gain.value=.77;const limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-14;limiter.knee.value=12;limiter.ratio.value=6;limiter.attack.value=.003;limiter.release.value=.10;output.connect(limiter).connect(ctx.destination);noise=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.55),ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+ if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+ const t=ctx.currentTime;
+ function track(n,chainNodes){sounds.push(n);n.onended=()=>{sounds=sounds.filter(x=>x!==n);for(const x of [n,...chainNodes])try{x.disconnect()}catch{}}}
+ function burst(at,dur,hz,q,vol){const n=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();n.buffer=noise;f.type='bandpass';f.frequency.value=hz;f.Q.value=q;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol,at+.003);g.gain.exponentialRampToValueAtTime(.0001,at+dur);n.connect(f).connect(g).connect(output);n.start(at,0,dur+.008);track(n,[f,g])}
+ // Inharmonic, steeply damped resonances resemble ceramic or glass impacts, not notes in a melody.
+ function impact(at,dur,hz,vol){const n=ctx.createOscillator(),g=ctx.createGain();n.type='sine';n.frequency.setValueAtTime(hz,at);n.frequency.exponentialRampToValueAtTime(hz*.83,at+dur);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol,at+.002);g.gain.exponentialRampToValueAtTime(.0001,at+dur);n.connect(g).connect(output);n.start(at);n.stop(at+dur+.005);track(n,[g])}
+ if(type==='tap'){burst(t,.05,1250,.7,.14);impact(t,.05,426,.065)}
+ else if(type==='blocked'){burst(t,.10,310,.9,.20);impact(t,.08,100,.10)}
+ else if(type==='wrong'){burst(t,.085,670,.85,.14);impact(t,.05,180,.06);burst(t+.055,.07,400,.75,.09)}
+ else if(type==='undo'){burst(t,.12,1700,.8,.10);impact(t+.02,.08,296,.045)}
+ else if(type==='done'){burst(t,.20,2100,.7,.19);burst(t+.07,.23,4300,.6,.14);impact(t,.18,174,.10);impact(t,.18,773,.035);impact(t+.025,.21,1431,.035);impact(t+.06,.26,2279,.02)}
+ else {const bright=Math.min(5,combo);burst(t,.13,1600+bright*220,.72,.20);impact(t,.14,470,.095);impact(t,.13,1187,.038);impact(t+.012,.17,1943,.025);if(bright>1){burst(t+.05,.16,4200,.85,.055+bright*.008);impact(t+.042,.18,2657,.023)}}
+ }catch{}}
+function updateSound(){const b=$('sound');b.querySelector('span').textContent=soundOn?'צלילים':'מושתק';b.setAttribute('aria-pressed',String(soundOn));b.setAttribute('aria-label',soundOn?'השתקת הצלילים':'הפעלת הצלילים')}
+function announce(s,warning=false){const el=$('status');el.textContent=s;el.classList.toggle('warn',warning)}
+function tileElement(i){return B.querySelector('.tile[data-cell="'+i+'"]')}
+function visibleMatches(){
+ const by=new Map();for(const i of openCells(heights)){const id=getTile(i).id;if(by.has(id))return [by.get(id),i];by.set(id,i)}return [];
+}
+function updateHUD(){const left=deck.total-history.length;$('level').textContent=String(level).padStart(2,'0');$('left').textContent=left;$('score').textContent=score;$('highscore').textContent=highScore;$('best').textContent=best;$('progress').style.width=(history.length/deck.total*100)+'%';$('combo').textContent='רצף ×'+chain;$('combo').classList.toggle('hot',chain>1);$('stageState').textContent=(completed?'הושלם · שלב ':'במשחק · שלב ')+String(level).padStart(2,'0');B.closest('.field').dataset.theme=(level-1)%3;$('undo').disabled=locked||!history.length;$('hint').disabled=locked||!left;$('restart').disabled=locked;}
+function render(focusCell=null){
+ const old=B.querySelector('.win');if(old)old.remove();
+ B.replaceChildren();
+ for(let i=0;i<W*H;i++){const cell=D.createElement('div');cell.className='cell';cell.style.setProperty('--c',i%W);cell.style.setProperty('--r',Math.floor(i/W));const h=heights[i];if(!h){const base=D.createElement('span');base.className='base';cell.append(base)}else{
+  for(let k=0;k<Math.min(2,h-1);k++){const z=D.createElement('span');z.className='under';z.style.setProperty('--layer',k+1);cell.append(z)}
+  const tile=D.createElement('button'),s=getTile(i),free=isFree(heights,i);tile.type='button';tile.className='tile'+(i===selected?' selected':'')+(highlight.includes(i)?' hint':'');tile.dataset.cell=i;tile.dataset.kind=s.kind;tile.dataset.symbol=s.id;tile.dataset.free=String(free);tile.style.setProperty('--depth',h-1);tile.setAttribute('aria-pressed',String(i===selected));tile.setAttribute('aria-label',({number:'מספר',letter:'אות',shape:'צורה'}[s.kind])+' '+(SHAPE_NAMES[s.glyph]||s.glyph)+', '+(h===1?'שכבה אחת':h+' שכבות')+', '+(free?'פנוי':'חסום'));
+  const mark=D.createElement('span');mark.className='mark';mark.textContent=s.glyph;const dot=D.createElement('span');dot.className='mini';dot.setAttribute('aria-hidden','true');tile.append(mark,dot);
+  if(h>1){const depth=D.createElement('span');depth.className='depth';depth.textContent='×'+h;depth.setAttribute('aria-hidden','true');tile.append(depth)}
+  tile.addEventListener('click',()=>choose(i));tile.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-W,ArrowDown:W}[e.key];if(!d)return;e.preventDefault();for(let n=i+d;n>=0&&n<W*H;n+=d){const t=tileElement(n);if(t){t.focus();break}}});cell.append(tile)}
+  B.append(cell)
+ }
+ updateHUD();
+ if(focusCell!==null){const target=tileElement(focusCell)||B.querySelector('.tile[data-free="true"]');if(target)target.focus({preventScroll:true})}
+}
+function spark(i){if(reduced)return;const fx=$('fx'),rect=fx.getBoundingClientRect(),el=tileElement(i);if(!el)return;const a=el.getBoundingClientRect();for(let k=0;k<10;k++){const p=D.createElement('i'),angle=(k/10)*Math.PI*2,dist=25+(k%3)*17;p.className='particle';p.style.setProperty('--x',(a.x+a.width/2-rect.x)+'px');p.style.setProperty('--y',(a.y+a.height/2-rect.y)+'px');p.style.setProperty('--dx',Math.cos(angle)*dist+'px');p.style.setProperty('--dy',Math.sin(angle)*dist+'px');p.style.setProperty('--color',['#6df2d9','#ffd564','#daacff','#fff'][k%4]);fx.append(p);setTimeout(()=>p.remove(),650)}}
+function burstScore(n){if(reduced)return;const fx=$('fx');fx.querySelectorAll('.burst').forEach(e=>e.remove());const e=D.createElement('div');e.className='burst'+(chain>1?' hot':'');e.textContent=(chain>1?'רצף ×'+chain+'  ':'כל הכבוד!  ')+'+'+n;fx.append(e);setTimeout(()=>e.remove(),850)}
+function breakChain(){if(chain){chain=0;save();updateHUD()}}
+function bump(i){const el=tileElement(i);if(!el)return;el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
+function choose(i){if(locked||completed||!heights[i])return;highlight=[];B.querySelectorAll('.hint').forEach(x=>x.classList.remove('hint'));
+ if(!isFree(heights,i)){play('blocked');bump(i);announce('פנו תחילה את אחד הצדדים, שמאל או ימין.',true);return}
+ if(selected===i){selected=-1;play('tap');render(i);announce('בחרו שני אריחים בהירים וזהים.');return}
+ if(selected<0){selected=i;play('tap');render(i);announce('עכשיו מצאו אריח בהיר זהה.');return}
+ const a=selected,b=i;
+ if(getTile(a).id!==getTile(b).id){selected=b;breakChain();play('wrong');render(i);announce('אין התאמה. נסו אריח בהיר נוסף.');return}
+ // Commit the accepted match before any visual animation. If the browser closes
+ // during the pop, storage already contains the pair or the next unlocked level.
+ locked=true;selected=-1;const e1=tileElement(a),e2=tileElement(b);
+ heights[a]--;heights[b]--;history.push([a,b]);chain=Math.min(5,chain+1);moveChains.push(chain);const wonPoints=points(chain);score+=wonPoints;
+ const finished=history.length===deck.total;
+ if(finished){completed=true;best=Math.max(best,Math.min(CAP,level+1))}
+ save();updateHUD();announce((chain>1?'רצף ×'+chain+'! ':'התאמה מצוינת! ')+'+'+wonPoints);
+ if(e1)e1.classList.add('pop');if(e2)e2.classList.add('pop');spark(a);spark(b);burstScore(wonPoints);play('match',chain);
+ const own=++ticket;setTimeout(()=>{if(own!==ticket)return;locked=false;
+ if(finished){completeLevel();return}render(b);announce((chain>1?'רצף ×'+chain+'! ':'התאמה מצוינת! ')+'+'+wonPoints+' · התאימו זוג נוסף.');},reduced?0:270);
+}
+function completeLevel(){
+ completed=locked=true;render();announce('המגדל הושלם! השלב הבא נפתח.');play('done');
+ const win=D.createElement('div');win.className='win';win.innerHTML='<span class="sun">✦</span><strong>המגדל הושלם!</strong><small>נפתח שלב '+String(Math.min(CAP,level+1)).padStart(2,'0')+'…</small>';B.append(win);requestAnimationFrame(()=>win.classList.add('visible'));const own=++ticket;
+ setTimeout(()=>{if(own!==ticket)return;goLevel(Math.min(CAP,level+1));},reduced?220:1000);
+}
+function goLevel(next){
+ ++ticket;level=next;best=Math.max(level,best);deck=makeDeck(level);heights=deck.base.slice();selected=-1;history=[];moveChains=[];chain=0;score=0;highlight=[];locked=completed=false;$('fx').replaceChildren();save();render();announce('שלב '+String(level).padStart(2,'0')+' התחיל! התאימו שני אריחים זהים ובהירים.');
+}
+$('hint').addEventListener('click',()=>{if(locked)return;highlight=visibleMatches();if(!highlight.length){announce('אין זוג פנוי. בטלו מהלך או התחילו מחדש.',true);return}selected=-1;breakChain();play('tap');render();announce('שני האריחים הזוהרים הם זוג תואם.');});
+$('undo').addEventListener('click',()=>{if(locked||!history.length)return;const [a,b]=history.pop();heights[a]++;heights[b]++;score=Math.max(0,score-points(moveChains.pop()||1));chain=0;selected=-1;highlight=[];play('undo');save();render();announce('הזוג האחרון הוחזר.');});
+$('restart').addEventListener('click',()=>{if(locked)return;play('tap');goLevel(level)});
+$('sound').addEventListener('click',()=>{soundOn=!soundOn;if(!soundOn){for(const s of sounds.slice())try{s.stop()}catch{};if(ctx&&ctx.state==='running')ctx.suspend().catch(()=>{})}else play('tap');updateSound();save()});
+function updateFull(){const on=D.documentElement.classList.contains('fullscreen');$('full').setAttribute('aria-pressed',String(on));$('full').querySelector('span').textContent=on?'יציאה ממסך מלא':'מסך מלא'}
+$('full').addEventListener('click',async()=>{if(D.documentElement.classList.contains('fullscreen')){D.documentElement.classList.remove('fullscreen');if(D.fullscreenElement)try{await D.exitFullscreen()}catch{};updateFull();return}D.documentElement.classList.add('fullscreen');updateFull();try{if(D.documentElement.requestFullscreen)await D.documentElement.requestFullscreen()}catch{}});
+D.addEventListener('fullscreenchange',()=>{if(!D.fullscreenElement){D.documentElement.classList.remove('fullscreen');updateFull()}});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'&&D.documentElement.classList.contains('fullscreen')){$('full').click()}});
+updateSound();render();save();announce(history.length?'טוב שחזרתם! ממשיכים בשלב '+String(level).padStart(2,'0')+'.':'שלב '+String(level).padStart(2,'0')+' התחיל! התאימו שני אריחים זהים ובהירים.');
+})();
+</script>
+</body>
+</html>

@@ -545,3 +545,9 @@ button.bs2-cell{cursor:default}
 .wm-meadow{width:calc(100% - 16px);overflow:hidden}
 .wm-speed{display:flex;justify-content:center;flex:none;margin:0 0 6px}
 .wm-timebar{align-self:stretch;width:auto;max-width:640px;margin-inline:auto;width:calc(100% - 32px)}
+
+/* Immersive first-party games already provide full controls inside their own frame. */
+.arc-stage--immersive{padding:0;background:#1f4a4a;overscroll-behavior:none}
+.arc-stage--immersive .arc-immersive-frame{height:100%;min-height:0;width:100%;border:0}
+html:has(.arc-stage--immersive) .buga-ad:not(.buga-ad-top){display:none!important}
+html:has(.arc-stage--immersive) .buga-ad-top{visibility:hidden!important}

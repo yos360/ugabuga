@@ -16,6 +16,7 @@ import './arcade.css'
 // stage shows the daily result card when it ends.
 export default function ArcadeStage({ game, onClose, daily, lang = 'he' }) {
   const en = lang === 'en'
+  const standalone = game.standalone === true
   const dialogRef = useRef(null)
   useGameDialog(dialogRef)
   const [report, setReport] = useState(null)
@@ -55,12 +56,13 @@ export default function ArcadeStage({ game, onClose, daily, lang = 'he' }) {
 
   // Music: starts with the stage, follows the mute button, pauses in a hidden tab.
   useEffect(() => {
+    if (standalone) return undefined
     const m = createMusic(game.mood)
     music.current = m
     const onVis = () => { if (document.hidden) m.stop(); else if (musicPref()) m.start() }
     document.addEventListener('visibilitychange', onVis)
     return () => { document.removeEventListener('visibilitychange', onVis); m.stop(true); music.current = null }
-  }, [game.mood])
+  }, [game.mood, standalone])
   useEffect(() => {
     if (musicOn) music.current?.start()
     else music.current?.stop()
@@ -68,9 +70,9 @@ export default function ArcadeStage({ game, onClose, daily, lang = 'he' }) {
   const toggleMusic = () => setMusicOn(on => { saveMusicPref(!on); return !on })
 
   return createPortal(
-    <div ref={dialogRef} tabIndex={-1} className="arc-stage" role="dialog" aria-modal="true" aria-label={game.name} dir={en ? 'ltr' : 'rtl'} style={{ '--game-color': game.color }}
+    <div ref={dialogRef} tabIndex={-1} className={standalone ? "arc-stage arc-stage--immersive" : "arc-stage"} role="dialog" aria-modal="true" aria-label={game.name} dir={en ? 'ltr' : 'rtl'} style={{ '--game-color': game.color }}
       onPointerDownCapture={() => { if (musicOn) music.current?.resume() }}>
-      <header className="arc-top">
+      {!standalone && <header className="arc-top">
         <button type="button" className="arc-icon-btn" onClick={onClose} aria-label={en ? 'Leave the game' : 'יציאה מהמשחק'}>✕</button>
         <h2 className="arc-title"><span aria-hidden="true">{game.emoji}</span> {game.name}</h2>
         <div className="arc-top-actions">
@@ -81,7 +83,7 @@ export default function ArcadeStage({ game, onClose, daily, lang = 'he' }) {
           </button>
           {canFs && <button type="button" className="arc-icon-btn" onClick={() => (isFs ? exitFullscreen() : enterFullscreen())} aria-label={isFs ? (en ? 'Exit full screen' : 'יציאה ממסך מלא') : (en ? 'Full screen' : 'מסך מלא')} title={isFs ? (en ? 'Exit full screen' : 'יציאה ממסך מלא') : (en ? 'Full screen' : 'מסך מלא')}>{isFs ? '🗗' : '⛶'}</button>}
         </div>
-      </header>
+      </header>}
       <div className="arc-body">
         <Suspense fallback={<p className="arc-loading">{en ? 'Loading the game… 🎈' : 'טוענים את המשחק… 🎈'}</p>}>
           <Game key={run} lang={lang} daily={dailyProp || undefined} onReport={setReport} onShare={text => shareOnWhatsApp(shareGameText(game, { text }, lang))} />
