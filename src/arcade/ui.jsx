@@ -31,6 +31,7 @@ export function EndCard({ title, text, stars, primary, onPrimary, secondary, onS
   const isRecord = record ?? RECORD_TEXT.test(text || '')
   const party = (win ?? (stars > 0 || WIN_TITLE.test(title))) || isRecord
   useEffect(() => {
+    import('../rate-us.js').catch(() => {})
     const timers = []
     const later = (ms, fn) => timers.push(setTimeout(fn, ms))
     if (party) { sfx('win'); buzz([25, 40, 25]) } else { sfx('lose'); buzz(60) }
@@ -50,6 +51,8 @@ export function EndCard({ title, text, stars, primary, onPrimary, secondary, onS
           <button type="button" className="arc-btn arc-btn-main" onClick={onPrimary} autoFocus>{primary}</button>
           {secondary && <button type="button" className="arc-btn" onClick={onSecondary}>{secondary}</button>}
         </div>
+        {/* "Was it fun?": only after a finished game, once a week at most (rate-us.js). */}
+        <rate-us kind="game" ask="1" style={{ marginTop: 12 }} />
       </div>
     </div>
   )

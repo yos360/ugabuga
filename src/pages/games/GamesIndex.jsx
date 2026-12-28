@@ -48,6 +48,7 @@ const HUB_DIRECTORY = [
   { label: 'לפי מצב ומטרה', items: Object.entries(CATEGORIES).map(([slug, c]) => ({ href: `/games/${slug}`, label: c.title.split(' — ')[0] })) },
 ]
 
+const QUICK = [['memory', '🧠', 'משחק זיכרון'], ['ball-sort', '🧪', 'מיון כדורים'], ['snake', '🐍', 'נחש'], ['block-puzzle', '🧩', 'בלוקים'], ['find-differences', '🔍', 'מצאו הבדלים'], ['merge-2048', '🔢', '2048']]
 export default function GamesIndex() {
   const { games, loading, error } = useGames()
   const [searchParams, setSearchParams] = useSearchParams()
@@ -155,10 +156,14 @@ export default function GamesIndex() {
           </Link>
         )
       })()}
+      {/* All four AIs, 29.12.2026: a child who opens this page wants a game to press now, alone, with a picture. */}
       {!isGameOfDay && (
-        <Link to="/online-games" className="mx-auto mb-6 flex max-w-2xl items-center justify-center gap-3 rounded-2xl border-[2.5px] border-[#1d2233] bg-[#ffd23f] px-5 py-3 text-center text-lg font-black text-[#1d2233] shadow-[4px_4px_0_#1d2233] transition-transform hover:-translate-y-0.5">
-          <span aria-hidden="true">🕹️</span> חדש! משחקי אונליין על כל המסך — סוליטר, סודוקו, שולה מוקשים, נחש, 2048 ועוד <span aria-hidden="true">←</span>
-        </Link>
+        <section className="mx-auto mb-6 max-w-3xl" aria-label="משחקים שאפשר לשחק עכשיו לבד">
+          <ul className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+            {QUICK.map(([slug, emoji, name]) => <li key={slug}><Link to={`/online-games/${slug}#play`} className="flex h-full min-h-[96px] flex-col items-center justify-center gap-1 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-2 text-center font-bold text-[var(--ink)] hover:bg-[var(--postit)]"><span className="text-4xl" aria-hidden="true">{emoji}</span>{name}</Link></li>)}
+          </ul>
+          <p className="m-0 mt-2 text-center"><Link to="/online-games" className="inline-flex min-h-[44px] items-center font-bold underline">לכל משחקי האונליין, לבד על המסך ←</Link></p>
+        </section>
       )}
 
       <form className="mx-auto mb-8 flex max-w-2xl flex-col items-stretch gap-3 sm:flex-row" onSubmit={e => e.preventDefault()}>

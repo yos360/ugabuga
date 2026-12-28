@@ -1,5 +1,8 @@
 // Phones: a long opening paragraph between the title and the thing itself shows two lines and the word "עוד"; a tap opens it.
 // The text stays in the page (for readers, screen readers and Google). Pages people come to read are left alone (READING_PAGE in Layout).
+// The floating buttons (share, chat) wait until the visitor has scrolled: they covered the first screen (phone-top.css).
+const scrolled = () => document.documentElement.toggleAttribute('data-scrolled', window.scrollY > 500)
+window.addEventListener('scroll', scrolled, { passive: true }); scrolled()
 const THING = 'button, input, select, textarea, canvas, video, iframe, table, form, ul, ol, svg[role], [data-print-main]'
 const inside = 'article, li, [role="tabpanel"], .prose, form, dialog, button, a'
 export function shortenIntro(main) {

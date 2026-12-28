@@ -13,6 +13,7 @@ export const dayStart = (now = Date.now()) => {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(now).map(x => [x.type, +x.value]))
   return Math.floor(now / 1000) - p.hour * 3600 - p.minute * 60 - p.second
 }
+import { rated } from './rate.js'
 // Our own pop-ups and banners by their code, in words. The old corner card of the IQ test was "iq-nudge".
 export { adName }
 // { seen: people who saw a pop-up, list: [[name, clicks]] } from the rows of dash_ads: [code, times, people].
@@ -71,7 +72,7 @@ export async function onRequestGet(ctx) {
   if (new URL(request.url).searchParams.has('top')) return Response.json(await cached(ctx, 'top14', 21600, () => rpc(env, 'dash_top', { p_days: 14 })).catch(() => []), { headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } })
   const t0 = dayStart(), from = new Date(t0 * 1000).toISOString(), PAID = "FROM ug_orders WHERE status = 'paid' AND pack != 'test' AND sum != '0'" // '0' = a gift from the board (board-gift.js)
   const safe = p => p.catch(() => null)
-  const [today, live, records, yesterday, all, last, sum, wait, sources, prev, steps, bought, peak, adsNow, adsPrev, peakBest] = await Promise.all([
+  const [today, live, records, yesterday, all, last, sum, wait, sources, prev, steps, bought, peak, adsNow, adsPrev, peakBest, say] = await Promise.all([
     safe(cached(ctx, `today-${t0}`, 30, () => rpc(env, 'dash_today', { p_from: from }))),
     safe(cached(ctx, 'live', 9, () => rpc(env, 'dash_live'))),
     safe(cached(ctx, `records2-${t0}`, 86400, () => rpc(env, 'dash_records', { p_before: from }))),
@@ -91,9 +92,10 @@ export async function onRequestGet(ctx) {
     safe(cached(ctx, `ads-${t0}`, 60, () => rpc(env, 'dash_ads', { p_from: from, p_to: new Date().toISOString() }))),
     safe(cached(ctx, `ads-prev-${t0}`, 300, () => rpc(env, 'dash_ads', { p_from: new Date(dayStart((t0 - 3600) * 1000) * 1000).toISOString(), p_to: new Date(Math.min(t0, Math.floor(Date.now() / 1000) - 86400) * 1000).toISOString() }))),
     safe(cached(ctx, `peak-best-${t0}`, 86400, () => rpc(env, 'dash_peak', { p_from: '2020-01-01T00:00:00Z', p_to: from }))),
+    safe(cached(ctx, `say-${t0}`, 30, () => rated(env.DB, t0))), // what visitors said about our pages (rate.js)
   ])
   const log = steps?.results || [], movie = funnel(log, { paid: bought?.n || 0, name: v => { const w = visitorName(v); return w && `${w.emoji} ${w.name}` }, notes: log.filter(r => r.note).reverse().map(r => ({ t: r.ts, x: r.note, country: r.country })) })
-  return Response.json({ ads: ads(adsNow), adsPrev: ads(adsPrev), prev, movie, today, records, yesterday, now: live?.now ?? null, peak: { today: peak, best: peakBest }, board: wait ?? null, sources: sources ?? null,
+  return Response.json({ say, ads: ads(adsNow), adsPrev: ads(adsPrev), prev, movie, today, records, yesterday, now: live?.now ?? null, peak: { today: peak, best: peakBest }, board: wait ?? null, sources: sources ?? null,
     people: people(live?.rows || [], live?.secs || {}),
     sale: all ? { ring: all.n, paid: all.n, last: last ? { t: last.paid_ts, sum: '₪' + last.sum, name: PRO_ITEMS.find(x => x.id === last.pack)?.name || last.pack } : null, c: sum?.c || 0, total: sum?.total || 0 } : null }, { headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } })
 }

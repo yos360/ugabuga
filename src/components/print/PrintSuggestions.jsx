@@ -6,6 +6,7 @@ import { trackPrintEvent } from '../../utils/printEvents'
 import { seasonPrintOffer } from '../../data/seasonPrintOffer'
 import { gradeLinks, GRADES, myGrade, saveGrade } from '../../utils/myBuga'
 import { logInviteCta } from '../../utils/liveActivity'
+import '../../rate-us.js'
 import './print-suggest.css'
 
 // "Already printing? Maybe also…" — two small links shown after the print dialog opened or a PDF was
@@ -60,6 +61,7 @@ export default function PrintSuggestions({ detail, onFinish }) {
       {(!who || (who === 'class' && !grade)) && <div className="buga-suggest-who" role="group" aria-label={who ? 'באיזו כיתה?' : 'למי הדפסתם?'}><b>{who ? 'באיזו כיתה?' : 'למי הדפסתם?'}</b>
         {who ? ['1', '2', '3', '4', '5', '6'].map(g => <button key={g} type="button" aria-label={GRADES[g]} onClick={() => pickGrade(g)}>{GRADES[g].replace('כיתה ', '')}</button>)
           : [['gan', 'גן'], ['class', 'כיתה'], ['home', 'בית']].map(([k, t]) => <button key={k} type="button" onClick={() => pickWho(k)}>{t}</button>)}</div>}
+      {who && <rate-us kind="page" ask="1" path={detail.path} />}
       <button type="button" className="buga-suggest-no" onClick={() => close('dismissed')}>לא תודה</button>
     </div>
   </div>

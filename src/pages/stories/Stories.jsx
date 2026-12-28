@@ -103,6 +103,12 @@ export function StoriesHub() {
       </nav>
     </header>
 
+    {tonight && <section className="st-tonight mx-auto mt-6 max-w-3xl" aria-labelledby="st-tonight-title">
+      <h2 id="st-tonight-title" className="text-center text-2xl font-black"><span aria-hidden="true">🌙 </span>הסיפור של הלילה</h2>
+      <p className="m-0 mb-3 text-center text-[var(--muted-foreground)]">כל ערב מחכה כאן סיפור אחר. מחר — סיפור חדש.</p>
+      <StoryCard s={tonight} custom={custom} fav={favs.includes(tonight.slug)} onFav={toggleFav} />
+    </section>}
+
     <section className="ln-box st-panel mx-auto mt-6 max-w-3xl space-y-3 text-center" aria-labelledby="hub-name">
       <h2 id="hub-name" className="text-2xl font-black">✨ סיפור אישי עם שם הילד</h2>
       <p className="m-0">כתבו את השם ובחרו בן או בת — וכל הסיפורים יסופרו עם הילד שלכם בתפקיד הראשי.</p>
@@ -114,12 +120,6 @@ export function StoriesHub() {
       </div>
       <small className="block text-[var(--muted-foreground)]">השם נשמר רק בדפדפן שלכם ולא נשלח לשום מקום.</small>
     </section>
-
-    {tonight && <section className="st-tonight mx-auto mt-6 max-w-3xl" aria-labelledby="st-tonight-title">
-      <h2 id="st-tonight-title" className="text-center text-2xl font-black"><span aria-hidden="true">🌙 </span>הסיפור של הלילה</h2>
-      <p className="m-0 mb-3 text-center text-[var(--muted-foreground)]">כל ערב מחכה כאן סיפור אחר. מחר — סיפור חדש.</p>
-      <StoryCard s={tonight} custom={custom} fav={favs.includes(tonight.slug)} onFav={toggleFav} />
-    </section>}
 
     <NightListen ordered={nightOrder} />
 

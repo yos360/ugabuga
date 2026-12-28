@@ -18,12 +18,17 @@
   .site-crumbs-back a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-inline-start: -10px; font-size: 20px; font-weight: 700; color: var(--ink); }
   .site-crumbs .order-last button { border: 0; background: var(--background, transparent); padding-inline: 8px; min-height: 40px; }
   .site-crumbs [data-download-count] { display: none; }
-  .site-crumbs > a[data-back-link] { min-height: 36px; margin-top: 0; border-width: 1px; font-size: 14px; }
+  .site-crumbs > a[data-back-link] { display: none; } /* the trail above it already starts with a way back */
   #site-content[data-tight] nav[data-crumbs] ~ header { margin-bottom: 12px !important; padding-top: 0 !important; }
 
   #site-content[data-tight] p[data-short] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; position: relative; cursor: pointer; }
   #site-content[data-tight] p[data-short]::after { content: 'עוד'; position: absolute; inset-inline-end: 0; bottom: 0; padding-inline-start: 34px; font-weight: 800; color: #226bd7; background: linear-gradient(to left, transparent, var(--short-bg, #fff) 28px); }
   [data-theme="dark"] #site-content p[data-short]::after { color: #9cc4ff; }
+
+  /* Floating buttons (all four AIs and the owner, 29.12.2026): nothing floats over the first screen; after that the share button is a small quiet circle. */
+  html:not([data-scrolled]) :is(.wa-fab, .site-chat-launcher) { transform: translateY(calc(100% + 24px)); opacity: 0; pointer-events: none; }
+  .wa-fab { background: var(--card) !important; color: #128c4b !important; border: 1px solid var(--border) !important; box-shadow: 0 2px 8px #1d223326 !important; }
+  .wa-fab-fb { display: none !important; }
 
   /* online games: the play button before the explanation */
   .arc-play-hero { padding: 14px !important; gap: 10px !important; }
