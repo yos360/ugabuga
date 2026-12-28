@@ -8,3 +8,14 @@ free and are the founders, after that it costs money. Free from start to end.
 4. `node render.mjs <film> stills`, look, then `MUSIC=<mp3> node render.mjs <film>` → /tmp/<film>.mp4, under 3.8 MB for the upload tool. Music: our own records (Thinkabara, public/audio/good-life).
 5. Label it as AI-generated on each site. Link: /suppliers/join.
 Order: cakes, play room (clip p8zffWaehw is ready), balloons, inflatables, magician's table, sweet table, photographer's camera, face paint, DJ, crafts table, petting corner.
+
+## Publishing (owner approved, 28.12.2026 19:24: "upload it"; every day, 18:57)
+One film a day, Sunday to Friday (Friday before 14:00, nothing on Saturday), on עוגה בוגה's TikTok and Instagram. Never a film that already ran.
+- Mute the tab first (script in CLAUDE.md, "העלאות בשקט"). Chrome: MONTAGEMASTER only, own new tabs, closed at the end.
+- **TikTok:** https://publish.buffer.com/channels/6af4399162b70b94b0f2bea1/schedule (channel hellorwsvm8) > New Post > file > caption, up to 5 hashtags > AI-Generated ON, Your brand ON > "Next Available" menu > Now > button. Check in the Sent tab.
+- **Instagram:** account ugabuga.co.il (home page > "החלפה" when another account is open) > create > file > crop "מקור" > next > next > caption > AI label ON > "שיתוף ב" the personal Facebook profile OFF (a box opens: "לא לשתף את סרטון Reels הזה"). Take a screenshot before sharing: a white switch is ON, a dark one is OFF. At the end switch back to thinkabara.
+- Clips: three per film. The clips are not in the repo; make them new, only when the button in Magnific says it costs no credits. If it asks for credits, stop and write it in the report.
+
+| date | film | where |
+|---|---|---|
+| 28.12 | cakes | TikTok 19:31, Instagram 19:33 |
