@@ -229,6 +229,7 @@ export const MENU_DOMAINS = [
           { to: '/tools/nakdan', label: 'נקדן אוטומטי', icon: '🪄' },
           { to: '/tools/nikud-keyboard', label: 'מקלדת ניקוד', icon: '🔡' },
           { to: '/learn/reading', label: 'הבנת הנקרא', icon: '📖' },
+          { to: '/books', label: 'ספרים עם דפי עבודה', icon: '📚' },
           { to: '/learn/reading/nine-levels', label: 'סיפור אחד בתשע רמות', icon: '🪜' },
           { to: '/news', label: 'חדשות לילדים — סיפור אמיתי כל יום', icon: '🗞️' },
           { to: '/unseen', label: 'אנסין — אנגלית ועברית', icon: '📝' },
@@ -514,7 +515,6 @@ export const MENU_DOMAINS = [
         title: 'לפני השינה', icon: '🌙',
         items: [
           { to: '/stories', label: 'סיפורים לפני השינה', icon: '📚' },
-          { to: '/books', label: 'ספרייה: ספרים לקריאה חינם', icon: '📖' },
           { to: '/family/bedtime-story', label: 'סיפור עם השם של הילד', icon: '🌙' },
         ],
       },

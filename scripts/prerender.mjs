@@ -129,6 +129,7 @@ try {
       // Time-tunnel date pages load their facts from a lazy month chunk; snapshot only once they're in.
       if (/^\/time-tunnel\/\d\d-\d\d$/.test(path)) await page.locator('.tt-facts-body').waitFor({ state: 'attached' })
       // Dictionary letter pages load the word list from a lazy chunk.
+      if (/^\/books\/./.test(path)) await page.locator('.bk-text p').first().waitFor({ state: 'attached' })
       if (/^\/dictionary\/english\/[a-z]$/.test(path)) await page.locator('ul.dc-list').waitFor({ state: 'attached' })
       // Unseen test pages load the test's text from a lazy chunk.
       if (/^\/news\/(?!topic\/)/.test(path)) await page.locator('.nw-text').waitFor({ state: 'attached' })

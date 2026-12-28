@@ -9,10 +9,12 @@ import { splitSentences, VOICES } from './storyReading'
 const pause = ms => new Promise(done => setTimeout(done, ms))
 
 // paragraphs: string[]; onSentence({ p, s } | null) tells the page which sentence to highlight.
-export default function StoryReader({ title, paragraphs, goodnight, onSentence }) {
+// The library (/books) reads chapters with it too: its own words, its own way to cut the text, and the next chapter by itself.
+const BEDTIME = { icon: '🌙', play: 'הקריאו לי את הסיפור', done: '😴 לילה טוב! 💤', name: 'הקראת הסיפור' }
+export default function StoryReader({ title, paragraphs, goodnight, onSentence, split = splitSentences, words = BEDTIME, first = 'cute', auto = false, onDone }) {
   const [support, setSupport] = useState('unknown') // unknown | yes | no
   const [state, setState] = useState('idle') // idle | playing | paused | done
-  const [voice, setVoice] = useState('cute')
+  const [voice, setVoice] = useState(first)
   const [slow, setSlow] = useState(false)
   const run = useRef(0) // bumps on every start/stop, so a stale loop quits
   const at = useRef(0) // next sentence to read (for resume)
@@ -30,7 +32,7 @@ export default function StoryReader({ title, paragraphs, goodnight, onSentence }
 
   const queue = [
     { p: -1, s: 0, text: title + '.' },
-    ...paragraphs.flatMap((t, p) => splitSentences(t).map((text, s) => ({ p, s, text }))),
+    ...paragraphs.flatMap((t, p) => split(t).map((text, s) => ({ p, s, text }))),
     { p: -2, s: 0, text: goodnight },
   ]
 
@@ -69,8 +71,10 @@ export default function StoryReader({ title, paragraphs, goodnight, onSentence }
       const next = queue[i + 1]
       await pause(next && next.p !== item.p ? 700 : 250)
     }
-    at.current = 0; onSentence?.(null); setState('done'); keepAwake(false)
+    at.current = 0; onSentence?.(null); setState('done'); keepAwake(false); onDone?.()
   }
+  // The chapter before this one was read to its end and the listener asked to go on.
+  useEffect(() => { if (auto && support === 'yes') play() }, [support]) // eslint-disable-line react-hooks/exhaustive-deps
   const hold = () => { run.current++; window.speechSynthesis.cancel(); setState('paused'); keepAwake(false) }
   const stop = () => { run.current++; at.current = 0; window.speechSynthesis.cancel(); onSentence?.(null); setState('idle'); keepAwake(false) }
   const change = fn => { if (state === 'playing') hold(); fn() }
@@ -78,11 +82,11 @@ export default function StoryReader({ title, paragraphs, goodnight, onSentence }
   if (support === 'unknown') return null
   if (support === 'no') return <p className="st-reader-note no-print">🔇 במכשיר הזה לא נמצא קול בעברית להקראה. בכרום, באנדרואיד ובאייפון בדרך כלל יש — או שתקריאו אתם, זה הכי נעים 💛</p>
 
-  return <section className="st-reader no-print" aria-label="הקראת הסיפור">
+  return <section className="st-reader no-print" aria-label={words.name}>
     <div className="st-reader-main">
       {state === 'playing'
         ? <button type="button" className="ln-btn st-play" onClick={hold}>⏸️ עצירה רגע</button>
-        : <button type="button" className="ln-btn st-play" onClick={play}><span className="st-moon" aria-hidden="true">🌙</span> {state === 'paused' ? 'להמשיך להקריא' : state === 'done' ? 'עוד פעם מההתחלה' : 'הקריאו לי את הסיפור'}</button>}
+        : <button type="button" className="ln-btn st-play" onClick={play}><span className="st-moon" aria-hidden="true">{words.icon}</span> {state === 'paused' ? 'להמשיך להקריא' : state === 'done' ? 'עוד פעם מההתחלה' : words.play}</button>}
       {(state === 'playing' || state === 'paused') && <button type="button" className="ln-chip" onClick={stop}>⏹️ מההתחלה</button>}
     </div>
     <div className="st-reader-opts" role="group" aria-label="בחירת קול">
@@ -94,7 +98,7 @@ export default function StoryReader({ title, paragraphs, goodnight, onSentence }
         ? <button type="button" className="ln-btn" onClick={hold}>⏸️ עצירה</button>
         : <button type="button" className="ln-btn" onClick={play}>▶️ להמשיך</button>}
     </div>}
-    {state === 'done' && <p className="st-reader-note" role="status">😴 לילה טוב! 💤</p>}
+    {state === 'done' && <p className="st-reader-note" role="status">{words.done}</p>}
     <small className="st-reader-small">ההקראה משתמשת בקול של המכשיר, ולכן היא נשמעת קצת אחרת בכל טלפון ומחשב.</small>
   </section>
 }

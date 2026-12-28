@@ -21,6 +21,7 @@ let knownPromise = null
 // that list with no prerendered snapshot is a made-up URL → real 404.
 const CLOSED_FAMILIES = [
   /^\/news\/[^/]+$/,
+  /^\/books\/[^/]+$/,
   /^\/online-games\/[^/]+$/,
   /^\/math\/.+$/,
   /^\/shabbat-activities\/[^/]+$/,
