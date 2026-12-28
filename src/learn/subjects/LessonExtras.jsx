@@ -13,6 +13,10 @@ export function Rich({ text }) {
   return text.split(/⁦([^⁩]*)⁩/).map((part, i) => i % 2 ? <code key={i} dir="ltr" className="sj-code">{part}</code> : part)
 }
 
+// An optional diagram under a lesson section or on a concept page: an SVG string built by our own code only
+// (src/learn/subjects/geometryFigures.js), never user input.
+export const Fig = ({ svg }) => svg ? <div className="sj-fig" dangerouslySetInnerHTML={{ __html: svg }} /> : null
+
 const ReadingExercise = lazy(() => import('../LearnPages').then(m => ({ default: m.ReadingExercise })))
 const READING_FILES = import.meta.glob('./readings/*.js')
 
@@ -101,7 +105,7 @@ export function InteractiveLesson({ t, quiz, onClose }) {
     </div>
     {!done ? <div key={k} className="buga-fade-in mt-4">
       <h2 className="text-2xl font-black">{step.s.h}</h2>
-      <div className="mt-2 space-y-2 text-lg leading-relaxed">{step.s.p.map((p, j) => <p key={j}><Rich text={p} /></p>)}</div>
+      <div className="mt-2 space-y-2 text-lg leading-relaxed">{step.s.p.map((p, j) => <p key={j}><Rich text={p} /></p>)}<Fig svg={step.s.fig} /></div>
       <div className="mt-5 rounded-2xl bg-white p-4">
         <p className="font-black">🤔 בודקים: {step.q.q}</p>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">{step.q.options.map((o, j) => <button key={j} type="button" onClick={() => answer(j)} disabled={pick != null}

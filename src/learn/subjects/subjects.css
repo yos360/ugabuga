@@ -10,6 +10,8 @@
 .sj-article section{margin-top:22px}
 .sj-article h2{font-size:26px;font-weight:900;margin-bottom:8px}
 .sj-article p{font-size:18px;line-height:1.75;margin-bottom:10px}
+.sj-fig{display:flex;justify-content:center;margin:14px 0}
+.sj-fig svg{width:min(100%,380px);height:auto}
 .sj-facts{margin-top:26px;border:2px solid var(--border,#1d2233);border-radius:20px;background:#e8f4ff;padding:16px 18px;color:#1d2233}
 .sj-facts h2{font-size:22px;font-weight:900;margin-bottom:6px}
 .sj-facts li{font-size:17px;line-height:1.6;padding-inline-start:4px;list-style:disc;margin-inline-start:20px}

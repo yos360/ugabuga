@@ -8,7 +8,7 @@ import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import PrintPreview from '../../components/ui/PrintPreview'
 import NotFound from '../../pages/NotFound'
 import { SUBJECTS, SUBJECT_BY_KEY, GRADE_LETTERS, examQuestions, gradeRange, gradeSlug, loadConcepts, loadTopics, placeQuiz, topicsForGrade } from './subjects'
-import { ConceptMatch, InteractiveLesson, Rich, SubjectReadings, readingsFor, useReadings } from './LessonExtras'
+import { ConceptMatch, Fig, InteractiveLesson, Rich, SubjectReadings, readingsFor, useReadings } from './LessonExtras'
 import PlannerBanner from '../../components/ui/PlannerBanner'
 import { PLANNER_SUBJECTS } from '../../data/planner/schema'
 import '../learn.css'
@@ -171,7 +171,7 @@ function TopicPage({ subjectKey, slug }) {
       <a href="#quiz" className="ln-chip">✅ חידון</a>
     </nav>
     <article className="sj-article">{t.sections.map((x, i) => <section key={i} id={`s${i + 1}`}>
-      <h2>{x.h}</h2>{x.p.map((p, j) => <p key={j}><Rich text={p} /></p>)}
+      <h2>{x.h}</h2>{x.p.map((p, j) => <p key={j}><Rich text={p} /></p>)}<Fig svg={x.fig} />
     </section>)}</article>
     <aside className="sj-facts" aria-labelledby="facts-h"><h2 id="facts-h">📌 חשוב לזכור</h2><ul>{t.facts.map((f, i) => <li key={i}>{f}</li>)}</ul></aside>
     <h2 id="quiz" className="mt-10 mb-3 text-3xl font-black">✅ חידון: {t.title}</h2>
@@ -435,6 +435,7 @@ export function ConceptPage({ subjectKey }) {
     <h1 className="text-4xl sm:text-5xl text-center mb-4">{c.title || `מה זה ${c.term}?`}</h1>
     <p className="sj-intro"><Rich text={c.short} /></p>
     {c.tool && <p className="mt-3 text-center"><Link to={c.tool.href} className="ln-box inline-block font-bold underline">{c.tool.label}</Link></p>}
+    {c.fig && <Fig svg={c.fig} />}
     <article className="sj-article">{c.body.map((p, i) => <p key={i}><Rich text={p} /></p>)}</article>
     <aside className="sj-facts" aria-labelledby="ex-h"><h2 id="ex-h">🔎 דוגמאות</h2><ul>{c.examples.map((e, i) => <li key={i}><Rich text={e} /></li>)}</ul></aside>
     {c.remember && <p className="ln-box mt-4"><b>💡 איך זוכרים?</b> {c.remember}</p>}
