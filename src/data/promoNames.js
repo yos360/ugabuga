@@ -6,7 +6,7 @@ import { OWN_BANNERS } from './ownBanners.js'
 import { RSVP_SPONSORS, SPONSORS } from './sponsors.js'
 
 const NAMES = new Map([
-  ['pop-show', '💬 ראו פופ־אפ'], ['iq-nudge', '💬 פופ־אפ: מבחן IQ'], ['iq-nudge-print', '💬 פופ־אפ: מבחן IQ'], ['home-iq', '📣 באנר בדף הבית: מבחן IQ'],
+  ['pop-show', '💬 פופ־אפ קטן בפינה'], ['iq-nudge', '💬 פופ־אפ: מבחן IQ'], ['iq-nudge-print', '💬 פופ־אפ: מבחן IQ'], ['home-iq', '📣 באנר בדף הבית: מבחן IQ'],
   ['home-games', '📣 באנר בדף הבית: משחקים בלי פרסומות'], ['rsvp-slot', '📣 המקום הפנוי לספק באישורי הגעה'], ['rsvp-iq', '📣 מבחן IQ באישורי הגעה'], ['club-wink', '☕ הקריצה למועדון החיים הטובים'],
   ...SPONSORS.map(s => [s.id, `📣 מפרסם: ${s.name}`]), ...RSVP_SPONSORS.map(s => [s.id, `📣 ספק באישורי הגעה: ${s.name}`]),
   ...AFFILIATE_TOPICS.map(t => ['ali-' + t.id, `🛒 מוצרים מעלי אקספרס: ${t.title.replace(/^[^א-ת]+/, '')}`]),

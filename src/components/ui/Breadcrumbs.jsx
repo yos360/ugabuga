@@ -43,8 +43,10 @@ export default function Breadcrumbs({ items: rawItems, back, lang = 'he' }) {
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       </Helmet>
-      <nav className="text-sm text-[var(--muted-foreground)] mb-4 no-print" aria-label={lang === 'en' ? 'Breadcrumbs' : 'פירורי לחם'}>
+      <nav data-crumbs className="site-crumbs text-sm text-[var(--muted-foreground)] mb-4 no-print" aria-label={lang === 'en' ? 'Breadcrumbs' : 'פירורי לחם'}>
         <ol className="flex flex-wrap gap-1 items-center">
+          {/* Phones: one thin line. The way back is its first item (the big pill of ReturnNavigation is hidden there). */}
+          {returnEntry?.index > 0 && <li className="site-crumbs-back sm:hidden"><BackLink keep to="/" lang={lang} aria-label={lang === 'en' ? 'Back to previous page' : 'חזרה לעמוד הקודם'} data-back-link><span aria-hidden="true">{lang === 'en' ? '←' : '→'}</span></BackLink></li>}
           {lang !== 'en' && <li className="order-last ms-auto"><SaveButton title={items.slice(1).slice(-3).map(item => item.label).join(' · ') || items.at(-1)?.label} /></li>}
           {shown.map((item, i) => (
             <li key={i} className="flex items-center gap-1">

@@ -3,6 +3,7 @@ import { CALENDAR_HOST, calendarPath } from '../../utils/holidayCalendar'
 import { logInviteCta } from '../../utils/liveActivity'
 import CornerCard from '../ui/CornerCard'
 import { markPop, popSeenToday } from '../../utils/onePop'
+import { solemn } from '../../utils/solemn'
 
 // The corner card of every holiday page (owner 22.12.2026): offers the holiday reminders calendar a few seconds after
 // the visitor arrives. Once per visit, and never again after it was added; then the usual corner cards take the place.
@@ -20,7 +21,7 @@ export default function HolidayCalendarPop({ pathname }) {
     let t
     const tryOpen = () => {
       if (document.hidden || document.querySelector('.buga-suggest')) { t = setTimeout(tryOpen, 4000); return }
-      if (popSeenToday()) return
+      if (popSeenToday() || solemn(window.location.pathname)) return
       mark(() => sessionStorage); markPop(); setOpen(true)
     }
     t = setTimeout(tryOpen, 6000)

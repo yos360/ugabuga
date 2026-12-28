@@ -2,6 +2,7 @@
 // (owner, the same evening: "or it will drive them crazy"), and another one every time. Things that cost money and things that are
 // simply fun are mixed (owner, 28.12.2026: calendar, daily challenge, anything that makes people do more here). Free things first, short words, no claims about results. Every page named here exists. A new tool gets one line; clicks are counted by id.
 import { NO_SPONSOR, matchesPlacement } from './sponsors.js'
+import { solemn } from '../utils/solemn.js'
 
 export const CORNER_CARDS = [
   { id: 'iq', icon: '🧠', title: 'חושבים שאתם חכמים?', text: 'בואו נראה אתכם מנצחים את מבחן ה־IQ שלנו. המבחן בחינם!', cta: 'למבחן ←', to: '/iq-test' },
@@ -46,8 +47,16 @@ export const CORNER_CARDS = [
   { id: 'eretz-ir', icon: '🌍', title: 'ארץ עיר, ישר במסך', text: 'בוחרים אות ומתחילים. יש גם דוגמאות למי שנתקע.', cta: 'לשחק ←', to: '/tools/eretz-ir' },
 ]
 // Never over a game, a test, a form of an event or a workspace, and nowhere that promises "no ads".
+// The same subject under another address: a page about Shabbat is no place for "when does Shabbat begin?".
+const TOPIC = {
+  calendar: /calendar|school-year/, 'phone-calendar': /calendar|holidays/, greeting: /greeting|wishes|blessing/, crosswords: /crossword/, crossword: /crossword/, riddle: /riddle/, numbers: /color-by-number/, coloring: /coloring/, 'name-coloring': /name-coloring/,
+  bedtime: /stories|bedtime/, evening: /routine/, morning: /routine/, 'morning-chart': /routine/, shabbat: /shabbat|parasha/, parasha: /parasha/, collage: /collage/, invitation: /invitation/, bingo: /bingo/, draw: /draw/, differences: /differences/,
+  suppliers: /suppliers/, 'supplier-join': /suppliers/, 'family-names': /family-names/, famous: /birthday-famous|born/, allergy: /allerg/, 'name-labels': /labels|name-tags/, typing: /typing/, memory: /memory/, matchsticks: /matchstick/, 'eretz-ir': /eretz-ir/, courses: /course|excel|canva/,
+  'day-gananet': /gananet|teacher/, 'day-tubishvat': /tu-?bishvat/, 'day-family': /family-day/, 'day-purim': /purim|costume/, 'day-hebrew': /hebrew-language-day/, iq: /iq-test/, personality: /personality/, wall: /thank-you/,
+}
+const about = (c, path) => matchesPlacement(c.to, path) || Boolean(TOPIC[c.id]?.test(path))
 const QUIET = [...NO_SPONSOR, '/iq-test', '/personality-test', '/rsvp', '/classroom', '/brain-games', '/board', '/pay', '/daily-crossword', '/tools/memory-movie', '/tools/video-maker', '/tools/photo-video', '/tools/collage', '/courses', '/typing', '/tools/reaction-test', '/tools/number-memory-test', '/tools/eretz-ir', '/secret-friend', '/thank-you-wall', '/tools/bring-list', '/party-album', '/duel', '/live']
-export const cornerQuiet = path => QUIET.some(p => matchesPlacement(p, path))
+export const cornerQuiet = path => solemn(path) || QUIET.some(p => matchesPlacement(p, path))
 
 // Cards of the hour and of the week (owner, 28.12.2026: bedtime in the evening, the morning routine in the morning, Shabbat from Wednesday, and a day
 // that has something special gets shown more). Israel time. `hours` [from, to), `days` 0 = Sunday, `from`/`until` = dates, the last one included.
@@ -71,7 +80,7 @@ export function timelyCards(now = Date.now()) {
 }
 // The card of this visitor: a card of the hour in 6 of 10 cases when there is one, otherwise the next of the list. [card, its place or null]
 export function pickCorner(path, i, isHidden = () => false, now = Date.now(), random = Math.random) {
-  const timely = timelyCards(now).filter(c => !matchesPlacement(c.to, path) && !isHidden(c.id))
+  const timely = timelyCards(now).filter(c => !about(c, path) && !isHidden(c.id))
   if (timely.length && random() < 0.6) return [timely[Math.floor(random() * timely.length)], null]
   return nextCorner(path, i, isHidden, now)
 }
@@ -80,7 +89,7 @@ export function pickCorner(path, i, isHidden = () => false, now = Date.now(), ra
 export function nextCorner(path, i, isHidden = () => false, now = Date.now()) {
   for (let k = 0; k < CORNER_CARDS.length; k++) {
     const at = (i + k) % CORNER_CARDS.length, c = CORNER_CARDS[at]
-    if (c.until && now > Date.parse(c.until) || matchesPlacement(c.to, path) || isHidden(c.id)) continue
+    if (c.until && now > Date.parse(c.until) || about(c, path) || isHidden(c.id)) continue
     return [c, at]
   }
   return null

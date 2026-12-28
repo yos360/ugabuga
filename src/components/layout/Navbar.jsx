@@ -139,7 +139,7 @@ export default function Navbar() {
           aria-label={mobileOpen ? 'סגירת תפריט' : 'פתיחת תפריט'} onClick={() => { if (!mobileOpen) setMobileSection(active); setMobileOpen(o => !o) }}>{mobileOpen ? <X size={25} /> : <Menu size={25} />}</button>
       </div>
 
-      <div className="site-mobile-language"><Link to="/favorites">❤️ המועדפים שלי</Link> · <EnglishLanguageLink placement="mobile-nav">English <span aria-hidden="true">↗</span></EnglishLanguageLink></div>
+      {pathname === '/' && <div className="site-mobile-language"><Link to="/favorites">❤️ המועדפים שלי</Link><EnglishLanguageLink placement="mobile-nav">English <span aria-hidden="true">↗</span></EnglishLanguageLink></div>}
 
       <nav className="site-domains" aria-label="ניווט ראשי">
         <ul>
@@ -174,6 +174,8 @@ export default function Navbar() {
           </ul>
           <div className="site-mobile-main-links">
             <Link to="/" onClick={closeMobile}>דף הבית</Link>
+            <Link to="/favorites" onClick={closeMobile}>❤️ המועדפים שלי</Link>
+            <EnglishLanguageLink placement="mobile-menu">English</EnglishLanguageLink>
             <Link to={SITE_MAP_LINK.to} onClick={closeMobile}>{SITE_MAP_LINK.label}</Link>
             <Link to="/blog" onClick={closeMobile}>הבלוג</Link>
             <Link to="/about" onClick={closeMobile}>אודות</Link>

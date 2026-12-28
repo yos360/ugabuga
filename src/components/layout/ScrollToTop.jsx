@@ -9,7 +9,7 @@ export default function ScrollToTop() {
   const [show, setShow] = useState(false)
   const current = useRef(location)
 
-  // New page → top. Back/forward → the spot the visitor left, retried while the page (lazy
+  // New page → top (phones: the page's own title, utils/startAtTitle.js). Back/forward → the spot the visitor left, retried while the page (lazy
   // chunks, data) is still growing tall enough; any touch or wheel by the visitor stops it.
   useEffect(() => {
     const prev = current.current
@@ -19,8 +19,13 @@ export default function ScrollToTop() {
     try { window.history.scrollRestoration = 'manual' } catch { /* old browser */ }
     const y = navType === 'POP' ? savedScroll(location.key) : undefined
     if (y == null) {
-      if (prev.pathname !== location.pathname) window.scrollTo(0, 0)
-      return
+      if (prev.pathname === location.pathname) return
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+      if (location.hash || location.pathname === '/') return
+      // Phones: the page starts at its own title. A separate small file, so the first load stays light.
+      let stop, live = true
+      import('../../utils/startAtTitle').then(m => { if (live) stop = m.startAtTitle() }).catch(() => {})
+      return () => { live = false; stop?.() }
     }
     let tries = 0, stopped = false
     const stop = () => { stopped = true }

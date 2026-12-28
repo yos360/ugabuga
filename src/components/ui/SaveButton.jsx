@@ -13,6 +13,6 @@ export default function SaveButton({ title }) {
   return <button type="button" onClick={() => setSaved(toggleSaved({ path: pathname, title: label, desc: document.title }))} aria-pressed={saved}
     className="inline-flex min-h-[32px] items-center gap-1 rounded-full border-2 border-[var(--border)] bg-[var(--card)] px-3 text-sm font-bold text-[var(--ink)] hover:border-rose-300"
     aria-label={saved ? 'הסרה מהמועדפים' : 'שמירה במועדפים'}>
-    <span aria-hidden="true">{saved ? '❤️' : '🤍'}</span>{saved ? 'במועדפים' : 'למועדפים'}
+    <span aria-hidden="true">{saved ? '❤️' : '🤍'}</span><span className="max-sm:hidden">{saved ? 'במועדפים' : 'למועדפים'}</span>
   </button>
 }

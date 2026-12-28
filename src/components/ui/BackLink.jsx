@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useBackNavigation } from '../layout/NavigationHistory'
 
-export default function BackLink({ to = '/', children, lang = 'he', onClick, ...props }) {
+export default function BackLink({ to = '/', children, lang = 'he', onClick, keep = false, ...props }) {
   const entry = useBackNavigation()
   const navigate = useNavigate()
   const canGoBack = entry?.index > 0
@@ -12,5 +12,5 @@ export default function BackLink({ to = '/', children, lang = 'he', onClick, ...
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || props.target === '_blank' || !canGoBack) return
     event.preventDefault()
     navigate(-(source ? entry.index - source.index : 1))
-  }}>{canGoBack && source?.pathname !== to ? label : (children || label)}</Link>
+  }}>{!keep && canGoBack && source?.pathname !== to ? label : (children || label)}</Link>
 }

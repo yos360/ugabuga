@@ -1,0 +1,42 @@
+/* Phones: the thing itself comes first (owner, 28.12.2026). One thin header, one thin line under it, no big gaps, and a long first
+   paragraph shows two lines until it is tapped (utils/shortIntro.js adds the word "עוד"). Desktop and print are untouched. */
+@media screen and (max-width: 640px) {
+  body:has(#site-content nav[data-crumbs]) .site-header-inner { min-height: 60px; padding-block: 2px; }
+  body:has(#site-content nav[data-crumbs]) .site-brand-slogan { display: none; }
+  body:has(#site-content nav[data-crumbs]) .site-header .site-header-inner .site-brand { width: 150px; max-height: 54px; }
+  #site-content:has(nav[data-crumbs]) .return-nav { display: none; }
+  .return-nav { padding-top: 6px !important; }
+  .return-nav a { min-height: 36px !important; padding-block: 4px !important; }
+  /* the page's own box: its top padding was made for wide screens */
+  #site-content :has(> nav[data-crumbs]), #site-content .mm-page:has(nav[data-crumbs]) { padding-top: 4px !important; margin-top: 0 !important; }
+  .site-crumbs { margin-bottom: 6px !important; }
+  .site-crumbs ol { flex-wrap: nowrap; }
+  .site-crumbs li { white-space: nowrap; flex: 0 0 auto; }
+  .site-crumbs li:not(.site-crumbs-back):not(.order-last):last-child { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+  .site-crumbs li:not(.site-crumbs-back):not(.order-last):last-child > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+  .site-crumbs ol { overflow: hidden; }
+  .site-crumbs-back a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-inline-start: -10px; font-size: 20px; font-weight: 700; color: var(--ink); }
+  .site-crumbs .order-last button { border: 0; background: var(--background, transparent); padding-inline: 8px; min-height: 40px; }
+  .site-crumbs [data-download-count] { display: none; }
+  .site-crumbs > a[data-back-link] { min-height: 36px; margin-top: 0; border-width: 1px; font-size: 14px; }
+  #site-content[data-tight] nav[data-crumbs] ~ header { margin-bottom: 12px !important; padding-top: 0 !important; }
+
+  #site-content[data-tight] p[data-short] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; position: relative; cursor: pointer; }
+  #site-content[data-tight] p[data-short]::after { content: 'עוד'; position: absolute; inset-inline-end: 0; bottom: 0; padding-inline-start: 34px; font-weight: 800; color: #226bd7; background: linear-gradient(to left, transparent, var(--short-bg, #fff) 28px); }
+  [data-theme="dark"] #site-content p[data-short]::after { color: #9cc4ff; }
+
+  /* online games: the play button before the explanation */
+  .arc-play-hero { padding: 14px !important; gap: 10px !important; }
+  .arc-hero { margin-bottom: 10px !important; }
+  .arc-play-hero .arc-play-art { width: 84px !important; height: 84px !important; font-size: 46px !important; }
+  .arc-play-hero > div:last-child { display: flex; flex-direction: column; align-items: center; }
+  .arc-play-hero > div:last-child > .arc-play-btn { order: -1; margin-bottom: 12px; }
+}
+
+/* Phones: a small quiet print button instead of the wide red one (owner, 28.12.2026: "it really stands out, it is in the way").
+   Above the back-to-top arrow; slips away while the page scrolls down, like the share button. */
+.mobile-print-bar { position: fixed; z-index: 44; right: 16px; bottom: calc(70px + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--border); background: var(--card); font-size: 19px; box-shadow: 0 2px 8px #1d223326; transition: transform .25s ease, opacity .25s ease; }
+.mobile-print-bar.is-tucked { transform: translateX(calc(100% + 20px)); opacity: 0; pointer-events: none; }
+body:has(dialog[open], .cookie-banner, .st-float, [data-bottom-bar]) .mobile-print-bar { display: none; }
+@media (min-width: 641px) { .mobile-print-bar { display: none; } }
+@media (prefers-reduced-motion: reduce) { .mobile-print-bar { transition: none; } }

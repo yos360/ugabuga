@@ -12,6 +12,8 @@ test('numbers page: Israel day start and Hebrew actions', () => {
 test('numbers page: actions are grouped by person, without the visitor code', () => {
   const r = (v, at, x) => ({ v, at, category: 'page', action: 'open', path: '/games', source: 'internal', device: 'mobile', country: 'IL', ...x })
   const out = people([r('aaaaaa', '2026-12-24T11:03:00Z'), r('bbbbbb', '2026-12-24T11:02:00Z', { path: '/admin' }), r('aaaaaa', '2026-12-24T11:01:00Z', { source: 'google' })])
+  assert.equal(people([r('aaaaaa', '2026-12-24T11:03:00Z')], { aaaaaa: 95 })[0].secs, 95)
+  assert.equal(out[0].secs, 0)
   assert.equal(out.length, 2); assert.equal(out[0].steps.length, 2); assert.equal(out[0].from, 'גוגל'); assert.equal(out[0].country, 'IL'); assert.equal(out[1].steps[0].p, null)
   assert.ok(!JSON.stringify(out).includes('aaaaaa'))
 })

@@ -19,7 +19,7 @@ export { adName }
 export const ads = rows => rows && ({ seen: rows.find(r => r[0] === 'pop-show')?.[2] || 0, list: rows.filter(r => r[0] !== 'pop-show').map(r => [adName(r[0]), r[1]]).sort((a, b) => b[1] - a[1]) })
 export function actionText(r) {
   const cat = String(r.category || '')
-  if (cat === 'sponsor:pop-show') return ['💬 ראו', 'פופ־אפ']
+  if (cat === 'sponsor:pop-show') return ['💬 הוצג להם', 'פופ־אפ']
   if (cat.startsWith('sponsor:')) return ['לחצו על', adName(cat.slice(8))]
   let last = ''
   try { last = decodeURIComponent(String(r.path || '').split('/').filter(Boolean).at(-1) || '') } catch { /* odd address */ }
@@ -28,7 +28,8 @@ export function actionText(r) {
 }
 const SOURCES = { google: 'גוגל', bing: 'בינג', facebook: 'פייסבוק', instagram: 'אינסטגרם', whatsapp: 'וואטסאפ', tiktok: 'טיקטוק', youtube: 'יוטיוב', email: 'מייל', qr: 'סריקת QR', classroom: 'גוגל קלאסרום', direct: 'כניסה ישירה' }
 // The last people on the site, newest first, each with what they did. The daily random code becomes a made-up animal name.
-export function people(rows, max = 8, steps = 15) {
+// `secs`: how many seconds each visitor was on the site (owner, 29.12.2026).
+export function people(rows, secs = {}, max = 8, steps = 15) {
   const by = new Map()
   for (const r of rows) {
     if (!by.has(r.v)) { if (by.size >= max) continue; by.set(r.v, []) }
@@ -37,7 +38,7 @@ export function people(rows, max = 8, steps = 15) {
   return [...by].map(([v, list]) => {
     const who = visitorName(v), first = list.at(-1), from = [...list].reverse().find(r => SOURCES[r.source])
     return { who: who ? `${who.emoji} ${who.name}` : '🙂 מבקר', country: list.find(r => r.country)?.country || null, device: first.device || null, from: from ? SOURCES[from.source] : null,
-      last: Math.floor(Date.parse(list[0].at) / 1000), n: list.length, steps: list.slice(0, steps).map(r => ({ t: Math.floor(Date.parse(r.at) / 1000), a: actionText(r), p: /^\/(?!api|admin)/.test(r.path || '') ? r.path : null })) }
+      last: Math.floor(Date.parse(list[0].at) / 1000), secs: Number(secs[v]) || 0, n: list.length, steps: list.slice(0, steps).map(r => ({ t: Math.floor(Date.parse(r.at) / 1000), a: actionText(r), p: /^\/(?!api|admin)/.test(r.path || '') ? r.path : null })) }
   })
 }
 async function rpc(env, fn, body = {}) {
@@ -93,6 +94,6 @@ export async function onRequestGet(ctx) {
   ])
   const log = steps?.results || [], movie = funnel(log, { paid: bought?.n || 0, name: v => { const w = visitorName(v); return w && `${w.emoji} ${w.name}` }, notes: log.filter(r => r.note).reverse().map(r => ({ t: r.ts, x: r.note, country: r.country })) })
   return Response.json({ ads: ads(adsNow), adsPrev: ads(adsPrev), prev, movie, today, records, yesterday, now: live?.now ?? null, peak: { today: peak, best: peakBest }, board: wait ?? null, sources: sources ?? null,
-    people: people(live?.rows || []),
+    people: people(live?.rows || [], live?.secs || {}),
     sale: all ? { ring: all.n, paid: all.n, last: last ? { t: last.paid_ts, sum: '₪' + last.sum, name: PRO_ITEMS.find(x => x.id === last.pack)?.name || last.pack } : null, c: sum?.c || 0, total: sum?.total || 0 } : null }, { headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } })
 }

@@ -89,6 +89,11 @@ function usePageTitles() {
     return () => { live = false }
   }, [])
 }
+// Cards and pop-ups: only shown, or really clicked (owner, 28.12.2026: "the same visitor got 3 pop-ups?" was one shown and two clicks).
+function actionWord(action, category) {
+  const c = String(category || '')
+  return c === 'sponsor:pop-show' ? 'הוצג להם' : c.startsWith('sponsor:') ? 'לחצו על' : ACTION_LABELS[action] || action
+}
 function pageName(row) {
   // A click on one of our own cards or on a banner: say which one, never its code (owner asked what "sponsor:iq-nudge" is, 23.12.2026).
   if (String(row.category || '').startsWith('sponsor:')) return `📣 ${sponsorName(row.category.slice(8))}`
@@ -294,7 +299,7 @@ function ByVisitor({ data }) {
         <ol className="mt-2 space-y-1 border-r-4 pr-3" style={{ borderColor: visitorColor(r.v) }}>
           {(r.steps || []).map((st, i) => <li key={i} className="flex flex-wrap gap-x-2">
             <span className="shrink-0 text-slate-500">{fmtClock(st.at)}</span>
-            <b>{ACTION_LABELS[st.a] || st.a}</b>
+            <b>{actionWord(st.a, st.c)}</b>
             <span>{pageName({ path: st.p, category: st.c })}</span>
           </li>)}
           {r.events > (r.steps || []).length && <li className="text-slate-500">…ועוד {r.events - r.steps.length} פעולות</li>}
@@ -504,7 +509,7 @@ function MiniWidget({ data, updated, onRefresh, onClose, records, returns, sale,
       <div className="grid grid-cols-3 gap-1.5">{statItems(data).slice(0, 9).map(([v, , short, tone], i) => <MiniStat key={short} value={v} short={short} tone={tone} now={now[i]} record={records?.[RECORD_KEYS[i]]} isTime={RECORD_KEYS[i] === 'avg_time'} />)}</div>
       {ret && <p className="mt-1.5 rounded-xl bg-emerald-50 px-2 py-1.5 text-sm">🔁 חזרו לאתר (ביקרו כבר ביום אחר): <b>{ret.back}</b> מתוך {ret.total} · <b>{ret.pct}%</b></p>}
       <p className="mt-2 mb-1 text-xs font-bold text-slate-600">פעולות אחרונות</p>
-      <ul className="space-y-0.5 text-[12px] leading-snug">{(data.recent || []).filter(r => r.action !== 'time').slice(0, 6).map((r, i) => <li key={i} className="truncate"><span className="text-slate-500">{fmtClock(r.at)}</span> · {String(r.category || '').startsWith('sponsor:') ? 'לחצו על' : ACTION_LABELS[r.action] || r.action} · <b>{pageName(r)}</b>{r.source === 'qr' ? ' 📱QR' : r.source === 'whatsapp' ? ' 💬' : ''}</li>)}</ul>
+      <ul className="space-y-0.5 text-[12px] leading-snug">{(data.recent || []).filter(r => r.action !== 'time').slice(0, 6).map((r, i) => <li key={i} className="truncate"><span className="text-slate-500">{fmtClock(r.at)}</span> · {actionWord(r.action, r.category)} · <b>{pageName(r)}</b>{r.source === 'qr' ? ' 📱QR' : r.source === 'whatsapp' ? ' 💬' : ''}</li>)}</ul>
     </>}
     <div className="mt-2 flex gap-2">
       <button onClick={onRefresh} className="rounded-lg border border-slate-200 px-2 py-1 text-xs font-bold">🔄 רענון</button>
@@ -707,7 +712,7 @@ export default function OwnerActivityReport() {
             <tbody>{(data.recent || []).slice(0, 50).map((row, i) => <tr key={i} className="border-b">
               <td className="p-2"><VisitorTag v={row.visitor} /></td>
               <td className="p-2">{label(row.category, row.action)}</td>
-              <td className="p-2">{row.action === 'time' ? `⏱️ שהו ${fmtTime(row.seconds)}` : ACTION_LABELS[row.action] || row.action}{row.pages > 1 && ` · ${row.pages} דפים`}</td>
+              <td className="p-2">{row.action === 'time' ? `⏱️ שהו ${fmtTime(row.seconds)}` : actionWord(row.action, row.category)}{row.pages > 1 && ` · ${row.pages} דפים`}</td>
               <td className="p-2"><b>{activityTargetName(row, rsvpTitles)}</b><PathLink path={row.path} className="text-slate-600" /></td>
               <td className="p-2 text-slate-600">{DEVICE_LABELS[row.device] || '—'}</td>
               <td className="p-2 text-slate-600">{SOURCE_LABELS[row.source] || '—'}</td>
@@ -725,7 +730,7 @@ export default function OwnerActivityReport() {
 // Collapsed-section previews: the 3 latest matching events / arrivals / visitors.
 function EventLine({ row, rsvpTitles }) {
   return <><span className="shrink-0 text-slate-500">{fmtClock(row.at)}</span><VisitorTag v={row.visitor} />
-    <b>{row.action === 'time' ? `⏱️ שהו ${fmtTime(row.seconds)}` : ACTION_LABELS[row.action] || row.action}{row.pages > 1 && ` · ${row.pages} דפים`}</b>
+    <b>{row.action === 'time' ? `⏱️ שהו ${fmtTime(row.seconds)}` : actionWord(row.action, row.category)}{row.pages > 1 && ` · ${row.pages} דפים`}</b>
     <span>{activityTargetName(row, rsvpTitles)}</span></>
 }
 // ── what visitors created with the personal tools (owner_creations, masked, kept 90 days) ──

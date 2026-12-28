@@ -9,7 +9,9 @@ const RSVP_OFFER = /(birthday|greeting|yom-huledet|party|mitzv|wedding|henna|\/b
 const RSVP_OFFER_SKIP = /^\/(?:rsvp|r|kids|en|admin|embed|play|live|birthday-invitation|invitation|party-album)(?:\/|$)/
 // The corner pop-up (ui/CornerCard, texts in data/cornerCards.js) is offered on every page except these: the test itself, the kids zone,
 // English, admin, embeds, live games, the classroom board and RSVP pages (they have their own offer).
-const CORNER_SKIP = /^\/(?:iq-test|kids|en|admin|embed|play|live|classroom|rsvp|r)(?:\/|$)/
+const CORNER_SKIP = /^\/(?:iq-test|kids|en|admin|embed|play|live|classroom|rsvp|r|hw|q|l|hr|t|g|w|duel)(?:\/|$)|^\/hanukkiah\/./
+// Pages people come to read: their first paragraph is the thing itself, so it is never shortened on phones (see phone-top.css).
+const READING_PAGE = /^\/(?:blog|news|guides|ideas|parasha|blessings|holidays\/blessings|about|contact|privacy|terms|accessibility|refunds|faq|courses|admin|account|jokes|riddles|unseen|board|suppliers)(?:\/|$)|^\/(?:stories|books)\/./
 const CornerCard = lazy(() => import('../ui/CornerCard'))
 // Every holiday page offers the holiday reminders calendar in that corner first (owner 22.12.2026).
 const HOLIDAY_PAGE = /holiday|hanuk|dreidel|tu-?bishvat|purim|pesach|passover|haatzmaut|lag-?baomer|shavuot|rosh-?hashana|yom-?kippur|sukkot|sigd/
@@ -21,6 +23,7 @@ const ChannelBar = lazy(() => import('../ui/ChannelBar'))
 const WelcomeBack = lazy(() => import('../ui/WelcomeBack'))
 // Lazy: shown only after mount, and its product table (~23 KB) kept the entry over budget.
 const AffiliatePicks = lazy(() => import('../ui/AffiliatePicks'))
+import './phone-top.css'
 import { useLocation } from 'react-router-dom'
 import Navbar from './Navbar'
 import ReturnNavigation from './ReturnNavigation'
@@ -95,6 +98,19 @@ export default function Layout({ children }) {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
+  // Phones: long opening paragraphs give way to the thing itself; pages load in parts, so look again a few times.
+  useEffect(() => {
+    const main = document.getElementById('site-content'); if (!main || window.__PRERENDER__) return undefined
+    if (!window.matchMedia?.('(max-width: 640px)').matches) return undefined
+    let timers = [], open, live = true
+    import('../../utils/shortIntro').then(m => {
+      if (!live) return
+      open = m.openIntro
+      timers = [0, 150, 500, 1200, 2500].map(t => setTimeout(() => m.shortenIntro(document.getElementById('site-content')), t))
+      document.addEventListener('click', open)
+    }).catch(() => {})
+    return () => { live = false; timers.forEach(clearTimeout); if (open) document.removeEventListener('click', open) }
+  }, [pathname])
   // A live game is a focused, full-screen experience on phones and projectors.
   // Keep the site navigation, newsletter and footer outside the host/player session.
   if (['/en/travel/play','/en/travel/offline'].includes(pathname)) return <main id="site-content" tabIndex={-1}>{children}</main>
@@ -122,7 +138,7 @@ export default function Layout({ children }) {
       {mounted && <Suspense fallback={null}><NoVoiceNotice /></Suspense>}
       {mounted && !presenting && <Suspense fallback={null}><MobilePrintBar /></Suspense>}
       {mounted && !presenting && (pathname === '/' || chatWanted) && <Suspense fallback={null}><SiteChatWidget /></Suspense>}
-      <main id="site-content" tabIndex={-1} className="min-h-screen">{!presenting && <ReturnNavigation />}{mounted ? <KidsLockGate>{children}</KidsLockGate> : children}{mounted && !presenting && COLLAGE_PROMO_PATHS.test(pathname) && <Suspense fallback={null}><CollageSpotlight compact place={pathname.split('/')[1]} /></Suspense>}</main>
+      <main id="site-content" tabIndex={-1} data-tight={READING_PAGE.test(pathname) ? undefined : ''} className="min-h-screen">{!presenting && <ReturnNavigation />}{mounted ? <KidsLockGate>{children}</KidsLockGate> : children}{mounted && !presenting && COLLAGE_PROMO_PATHS.test(pathname) && <Suspense fallback={null}><CollageSpotlight compact place={pathname.split('/')[1]} /></Suspense>}</main>
       {!presenting && pathname !== '/' && <Suspense fallback={null}><ToolVideos key={pathname} pathname={pathname} /></Suspense>}
       {mounted && !presenting && feedbackEligible(pathname) && <Suspense fallback={null}><PageFeedback key={pathname} pathname={pathname} /></Suspense>}
       {mounted && !presenting && isUgcPath(pathname) && <ReportContent />}

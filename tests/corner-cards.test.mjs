@@ -33,7 +33,7 @@ test('no pop-up in games, tests, event forms and pages without ads', () => {
   for (const p of ['/', '/printables/coloring', '/learn/reading/grade-3', '/unseen/english/grade-7']) assert.ok(!cornerQuiet(p), p)
 })
 test('the numbers page says what was seen and pressed in words', () => {
-  assert.deepEqual(actionText({ category: 'sponsor:pop-show', action: 'use' }), ['💬 ראו', 'פופ־אפ'])
+  assert.deepEqual(actionText({ category: 'sponsor:pop-show', action: 'use' }), ['💬 הוצג להם', 'פופ־אפ'])
   assert.match(adName('pop-rsvp'), /פופ־אפ: יש אירוע/)
   assert.deepEqual(ads([['pop-show', 9, 7], ['pop-iq', 2, 2]]), { seen: 7, list: [[adName('pop-iq'), 2]] })
   assert.equal(ads(null), null)
@@ -51,4 +51,12 @@ test('the hour, the week and special days bring their own cards, in Israel time'
 })
 test('one pop-up a day for each visitor', () => {
   for (const f of ['ui/CornerCard', 'holidays/HolidayCalendarPop']) assert.match(fs.readFileSync(new URL(`../src/components/${f}.jsx`, import.meta.url), 'utf8'), /popSeenToday\(\)[\s\S]*markPop\(\)/, f)
+})
+
+test('nothing pops up over a prayer, a day of mourning or a story, and never a card about the page itself', () => {
+  for (const p of ['/blessings', '/blessings/birkat-hamazon', '/holidays/blessings/yom-hazikaron', '/holidays/yom-hazikaron', '/holidays/yom-kippur', '/stories/some-story', '/books/peretz', '/family/bedtime-story', '/contact']) assert.ok(cornerQuiet(p), p)
+  for (const p of ['/stories', '/books', '/parasha', '/shabbat-times/tel-aviv', '/holidays/purim']) assert.ok(!cornerQuiet(p), p)
+  const wed = Date.parse('2026-12-30T10:00:00+02:00'), got = path => { const out = new Set(); for (let r = 0; r < 1; r += 0.05) for (let i = 0; i < CORNER_CARDS.length; i++) for (const q of [0.1, 0.9]) { let k = 0; const c = pickCorner(path, i, undefined, wed, () => (k++ ? r : q)); if (c) out.add(c[0].id) } return out }
+  assert.ok(got('/').has('parasha')); assert.ok(got('/').has('shabbat'))
+  for (const [path, id] of [['/parasha', 'parasha'], ['/parasha/vayigash', 'parasha'], ['/parasha/vayigash', 'shabbat'], ['/shabbat-times/tel-aviv', 'shabbat'], ['/shabbat-activities/x', 'shabbat'], ['/adults/crosswords/1', 'crossword'], ['/tools/riddles', 'riddle'], ['/printables/calendar-2028', 'calendar'], ['/how-to-draw/cat', 'draw'], ['/suppliers/category/cakes', 'suppliers']]) assert.ok(!got(path).has(id), `${id} on ${path}`)
 })
