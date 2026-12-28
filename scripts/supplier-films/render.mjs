@@ -6,7 +6,7 @@ const srv = http.createServer((r, o) => { const n = path.basename(r.url.split('?
 const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' }), p = await b.newPage({ viewport: { width: 1080, height: 1920 } })
 await p.goto(`http://127.0.0.1:${srv.address().port}/film.html?s=${s}`); await p.waitForFunction('window.READY')
 const shot = t => p.evaluate(t => at(t), t).then(() => p.screenshot({ omitBackground: true, type: 'png' }))
-const vf = f.clips.map((c, i) => `[${i}:v]fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,trim=${c.start || 0}:${(c.start || 0) + c.dur},setpts=PTS-STARTPTS[v${i}]`).join(';') + ';' + f.clips.map((_, i) => `[v${i}]`).join('') + `concat=n=${f.clips.length}:v=1,tpad=stop_mode=clone:stop_duration=${f.length}[bg]`
+const vf = f.clips.map((c, i) => `[${i}:v]fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,${f.look ? f.look + ',' : ''}trim=${c.start || 0}:${(c.start || 0) + c.dur},setpts=PTS-STARTPTS[v${i}]`).join(';') + ';' + f.clips.map((_, i) => `[v${i}]`).join('') + `concat=n=${f.clips.length}:v=1,tpad=stop_mode=clone:stop_duration=${f.length}[bg]`
 const inputs = f.clips.flatMap(c => ['-i', `${clips}/${c.file}.mp4`])
 if (mode === 'stills') for (const sc of f.scenes) { const t = (sc.from + sc.to) / 2, png = `/tmp/o.png`; fs.writeFileSync(png, await shot(t)); execFileSync('ffmpeg', ['-v', 'error', '-y', ...inputs, '-i', png, '-filter_complex', `${vf};[bg]trim=${t}:${t + .1},setpts=PTS-STARTPTS[x];[x][${f.clips.length}:v]overlay=format=gbrp,format=rgb24[o]`, '-map', '[o]', '-frames:v', '1', `/tmp/${s}-${t.toFixed(1)}.png`]) }
 else {

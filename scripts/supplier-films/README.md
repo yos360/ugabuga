@@ -6,6 +6,7 @@ free and are the founders, after that it costs money. Free from start to end.
 3. The shell cannot reach Magnific's files. In the tab: fetch the clip (address from `creations_get`), re-encode to AV1 1.2 Mbit in an IVF file with VideoEncoder, and read the base64 in pieces of 48,000 characters
    (`<main>` + get_page_text, 20 pairs in one browser_batch; the result is saved to a file). Join in Python, then ffmpeg to `$CLIPS/<name>.mp4`.
 4. `node render.mjs <film> stills`, look, then `MUSIC=<mp3> node render.mjs <film>` → /tmp/<film>.mp4, under 3.8 MB for the upload tool. Music: our own records (Thinkabara, public/audio/good-life).
+   Dull, gray clips: add `"look": "eq=gamma=1.22:contrast=1.06:saturation=1.38"` to the film in films.json.
 5. Label it as AI-generated on each site. Link: /suppliers/join.
 Order: cakes, play room (clip p8zffWaehw is ready), balloons, inflatables, magician's table, sweet table, photographer's camera, face paint, DJ, crafts table, petting corner.
 
@@ -19,3 +20,4 @@ One film a day, Sunday to Friday (Friday before 14:00, nothing on Saturday), on 
 | date | film | where |
 |---|---|---|
 | 28.12 | cakes | TikTok 19:31, Instagram 19:33 |
+| 29.12 | gymboree: READY, `suppliers/gymboree.mp4` on the `reels-daily` branch, shown to the owner on 28.12. Do not make it again; publish this file | (fill in) |
