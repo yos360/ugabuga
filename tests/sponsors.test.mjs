@@ -61,3 +61,15 @@ test('sponsor clicks go to the owner log under a valid category, read by an owne
   assert.match(sql, /revoke all on function public\.owner_sponsor_clicks\(timestamptz, timestamptz\) from public, anon, authenticated/)
   assert.match(sql, /action = 'use' and category like 'sponsor:%'/)
 })
+
+test('"new on UGABUGA" cards take turns: IQ, movie, another tool, and every third card is the advertiser', async () => {
+  const { OWN_BANNERS, bannerOfTurn, pickCard } = await import('../src/data/ownBanners.js')
+  const seq = Array.from({ length: 90 }, (_, i) => bannerOfTurn(i)?.id || 'ad')
+  assert.equal(seq.filter(x => x === 'ad').length, 30)
+  for (const b of OWN_BANNERS) { assert.ok(seq.includes(b.id), b.id); assert.match(b.to, /^\//); assert.match(b.text, /בחינם/) }
+  assert.deepEqual(seq.slice(0, 5), ['new-iq', 'new-movie', 'ad', 'new-ocean', 'new-iq'])
+  assert.notEqual(pickCard('/iq-test', 0).own.id, 'new-iq')
+  assert.equal(pickCard('/speech', 0, id => id === 'new-iq').own.id, 'new-movie')
+  assert.ok(pickCard('/speech', 2).sponsor)
+  for (const p of ['/kids', '/online-games', '/adults/my-time', '/r/abc', '/en']) assert.equal(pickCard(p, 0), null, p)
+})

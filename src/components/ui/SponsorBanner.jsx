@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { sponsorForPath, SPONSOR_LABEL } from '../../data/sponsors'
+import { pickCard } from '../../data/ownBanners'
 import { logSponsorClick } from '../../utils/liveActivity'
 
 // A small, clearly marked sponsored card ("פרסומת") for topic pages. Place it once per page,
@@ -26,7 +27,57 @@ function trackClick(sponsor) {
   try { logSponsorClick(sponsor.id) } catch { /* ignore */ }
 }
 
+const TURN_KEY = 'buga-card-turn'
+// Each page view is the next turn, kept on this device, so the same person sees another tool every time.
+function nextTurn() {
+  try {
+    const n = Number(localStorage.getItem(TURN_KEY))
+    const turn = localStorage.getItem(TURN_KEY) !== null && Number.isInteger(n) && n >= 0 ? n : 0
+    localStorage.setItem(TURN_KEY, String((turn + 1) % 90))
+    return turn
+  } catch { return Math.floor(Math.random() * 90) }
+}
+
+function Advertise() {
+  return <p className="m-0 mt-2 text-center text-sm sm:text-base">
+    <Link to="/advertise" className="font-bold text-[var(--ink)] underline decoration-dashed underline-offset-4">📣 עסקים שמעוניינים לפרסם בעוגה בוגה — דברו איתנו ←</Link>
+  </p>
+}
+
+function OwnCard({ card, onClose, className }) {
+  const click = () => trackClick({ id: card.id, url: card.to })
+  return <div className={`sponsor-banner no-print buga-ad mx-auto my-10 w-full max-w-3xl ${className}`} dir="rtl">
+    <aside aria-label={`חדש בעוגה בוגה: ${card.title}`} data-sponsor={card.id} className="relative border-2 border-slate-800 px-4 pb-4 pt-3 text-slate-900 wobbly sketch-shadow" style={{ background: card.bg }}>
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <span className="rounded-full bg-slate-900 px-3 py-1 text-sm font-black text-amber-300">✨ חדש בעוגה בוגה</span>
+        <button type="button" onClick={onClose} aria-label="סגירה" className="-m-2 flex h-11 w-11 items-center justify-center rounded-full text-xl leading-none text-slate-700 hover:bg-white/60">×</button>
+      </div>
+      <div className="flex items-center gap-3 sm:gap-6">
+        <span className="relative shrink-0" aria-hidden="true">
+          <img src="/sponsors/buga-new.webp" width="268" height="300" alt="" loading="lazy" decoding="async" className="block h-auto w-[84px] sm:w-[118px]" />
+          <span className="absolute -bottom-1 -left-2 grid h-11 w-11 place-items-center rounded-full border-2 border-slate-800 bg-white text-2xl">{card.icon}</span>
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="m-0 text-2xl font-black leading-tight sm:text-3xl">{card.title}</p>
+          <p className="m-0 mt-1 text-base leading-relaxed">{card.text}</p>
+          <Link to={card.to} onClick={click} className="mt-3 inline-flex min-h-[44px] items-center rounded-xl border-2 border-slate-800 bg-orange-500 px-5 py-2 text-lg font-black text-slate-950 hover:bg-orange-400">{card.cta}</Link>
+        </div>
+      </div>
+    </aside>
+    <Advertise />
+  </div>
+}
+
 export default function SponsorBanner({ className = '' }) {
+  const { pathname } = useLocation()
+  const [pick, setPick] = useState(null)
+  useEffect(() => { setPick({ path: pathname, card: pickCard(pathname, nextTurn(), isHidden) }) }, [pathname])
+  if (!pick?.card || pick.path !== pathname) return null
+  if (pick.card.own) return <OwnCard card={pick.card.own} className={className} onClose={() => { hide(pick.card.own.id); setPick(null) }} />
+  return <SponsorCard className={className} />
+}
+
+function SponsorCard({ className }) {
   const { pathname } = useLocation()
   const sponsor = /^\/kids(\/|$)/.test(pathname) ? null : sponsorForPath(pathname)
   const [closedId, setClosedId] = useState(null)
@@ -60,9 +111,7 @@ export default function SponsorBanner({ className = '' }) {
           </div>
         </div>
       </aside>
-      <p className="m-0 mt-2 text-center text-sm sm:text-base">
-        <Link to="/advertise" className="font-bold text-[var(--ink)] underline decoration-dashed underline-offset-4">📣 עסקים שמעוניינים לפרסם בעוגה בוגה — דברו איתנו ←</Link>
-      </p>
+      <Advertise />
     </div>
   )
 }
