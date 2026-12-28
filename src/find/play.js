@@ -15,7 +15,7 @@ export function mount(root, { hero, t, url, tz, rtl = false, share, track = () =
     <div class="fd-pic no-print" role="group" aria-label="${t.alt}"></div>
     <p class="fd-msg no-print" role="status"></p>
     <ul class="fd-list no-print" aria-label="${t.listLabel}"></ul>
-    <div class="fd-acts no-print"><button type="button" class="fd-b fd-main" data-a="print">${t.print}</button><button type="button" class="fd-b" data-a="color">${t.printColor}</button><button type="button" class="fd-b" data-a="share">${t.share}</button><button type="button" class="fd-b" data-a="show">${t.show}</button></div>
+    <div class="fd-acts no-print"><button type="button" class="fd-b fd-main" data-a="print">${t.print}</button><button type="button" class="fd-b" data-a="color">${t.printColor}</button><button type="button" class="fd-b" data-a="share">${t.share}</button><button type="button" class="fd-b" data-a="show">${t.show}</button>${t.printKey ? `<button type="button" class="fd-b" data-a="key">${t.printKey}</button>` : ''}</div>
     <div class="fd-sheet"></div>`
   const $ = q => root.querySelector(q), msg = s => { $('.fd-msg').textContent = s }
   const clock = () => { const s = start ? Math.floor((Date.now() - start) / 1000) : 0; $('.fd-clock').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); return s }
@@ -40,20 +40,20 @@ export function mount(root, { hero, t, url, tz, rtl = false, share, track = () =
     } else if (o) { found.add(o.k); ring(o, '#11806b'); list(); msg(found.size === 8 ? t.all : t.got.replace('{x}', t.things[o.k]).replace('{n}', 8 - found.size)) }
     else msg(t.miss[Math.floor(Math.random() * t.miss.length)])
   })
-  function fill(color) {
-    const p = scene(day, hero, color)
-    $('.fd-sheet').innerHTML = `<div class="fd-h"><span>${small(heroSvg(hero, color), '-42 -124 84 132')}</span><div><h2>${t.sheetTitle}</h2><p>${t.sheetSub}</p></div><p class="fd-name">${t.name}</p></div>
-      <svg class="fd-big" viewBox="0 0 ${W} ${H}">${p.svg}</svg><ul>${p.things.map(o => `<li>${icon(o.k, color)}${t.things[o.k]}</li>`).join('')}</ul><p class="fd-foot">${t.day.replace('{n}', day)} · ${t.places[p.place]} · ${url.replace('https://', '')}</p>`
+  function fill(color, key) {
+    const p = scene(day, hero, color), at = (o, w) => `<circle cx="${o.x}" cy="${o.y}" r="${o.r}" fill="none" stroke="#fff" stroke-width="${w + 7}"/><circle cx="${o.x}" cy="${o.y}" r="${o.r}" fill="none" stroke="#c4122f" stroke-width="${w}"/>`
+    $('.fd-sheet').innerHTML = `<div class="fd-h"><span>${small(heroSvg(hero, color), '-42 -124 84 132')}</span><div><h2>${t.sheetTitle}${key ? ' · ' + t.keyTitle : ''}</h2><p>${key ? t.keySub : t.sheetSub}</p></div>${key ? '' : `<p class="fd-name">${t.name}</p>`}</div>
+      <svg class="fd-big" viewBox="0 0 ${W} ${H}">${p.svg}${key ? at(p.hero, 10) + p.things.map(o => at(o, 5)).join('') : ''}</svg><ul>${p.things.map(o => `<li>${icon(o.k, color)}${t.things[o.k]}</li>`).join('')}</ul><p class="fd-foot">${t.day.replace('{n}', day)} · ${t.places[p.place]} · ${url.replace('https://', '')}</p>`
     document.documentElement.classList.add('fd-printing')
     addEventListener('afterprint', () => document.documentElement.classList.remove('fd-printing'), { once: true })
   }
   // Every way of printing this page (its own buttons, the site's print button, Ctrl+P) gives the sheet
   addEventListener('beforeprint', () => { if (root.isConnected && $('.fd-sheet') && !document.documentElement.classList.contains('fd-printing')) fill(false) })
-  function print(color) { track(color ? 'find-print-color' : 'find-print'); fill(color); window.print() }
+  function print(color, key) { track(key ? 'find-print-key' : color ? 'find-print-color' : 'find-print'); fill(color, key); window.print() }
   root.addEventListener('click', e => {
     const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return
     if (a === 'prev') open(day - 1); if (a === 'next') open(day + 1)
-    if (a === 'print') print(false); if (a === 'color') print(true)
+    if (a === 'print') print(false); if (a === 'color') print(true); if (a === 'key') print(false, true)
     if (a === 'show') { over = true; clearInterval(timer); ring(sc.hero, '#d9364f'); sc.things.forEach(o => { if (!found.has(o.k)) ring(o, '#11806b') }); msg(t.shown); track('find-show') }
     if (a === 'share') { track('find-share'); share(t.shareText.replace('{n}', day), `${url}?d=${day}`, e.target.closest('button')) }
   })
