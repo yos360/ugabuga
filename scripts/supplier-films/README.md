@@ -7,6 +7,7 @@ free and are the founders, after that it costs money. Free from start to end.
    (`<main>` + get_page_text, 20 pairs in one browser_batch; the result is saved to a file). Join in Python, then ffmpeg to `$CLIPS/<name>.mp4`.
 4. `node render.mjs <film> stills`, look, then `MUSIC=<mp3> node render.mjs <film>` → /tmp/<film>.mp4, under 3.8 MB for the upload tool. Music: our own records (Thinkabara, public/audio/good-life).
    Dull, gray clips: add `"look": "eq=gamma=1.22:contrast=1.06:saturation=1.38"` to the film in films.json.
+   **End card (owner, 28.12.2026 20:22): in Hebrew, `"search": "עוגה בוגה ספקים"` ("חפשו בגוגל: עוגה בוגה ספקים"), no English address.** Checked 28.12: our site is the first result. Write the same line in the captions too; the address may stay there after it.
 5. Label it as AI-generated on each site. Link: /suppliers/join.
 Order: cakes, play room (clip p8zffWaehw is ready), balloons, inflatables, magician's table, sweet table, photographer's camera, face paint, DJ, crafts table, petting corner.
 
