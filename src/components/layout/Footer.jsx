@@ -25,16 +25,6 @@ function ColumnLinks({ links }) {
   return <ul className="mt-2 text-lg">{links.map(([to, label]) => <FooterLink key={to} to={to}>{label}</FooterLink>)}</ul>
 }
 
-// The kids zone promises a child browsing alone no outside links: no WhatsApp,
-// no supplier sign-up, no mailto — just a quiet sign-off.
-function KidsFooter() {
-  return (
-    <footer className="site-footer mt-16 border-t border-[var(--border)] no-print">
-      <p className="mx-auto max-w-6xl px-4 py-8 text-center text-base text-[var(--muted-foreground)]">עוגה בוגה 🎂 משחקים ופעילויות בעברית</p>
-    </footer>
-  )
-}
-
 // "רוצים אתר כזה?" (owner, 28.12.2026): a nice strip at the top of the footer. The message says where it came from. Not in the kids zone.
 const BUILT = {
   he: ['עוגה בוגה נבנה באהבה, דף אחרי דף', 'חולמים על אתר משלכם, לעסק או לרעיון? נשמח לבנות גם לכם.', 'בואו נדבר בוואטסאפ', 'היי, הגעתי מהאתר עוגה בוגה ואשמח לשמוע על בניית אתר 🙂'],
@@ -47,6 +37,16 @@ function BuiltWithLove({ en }) {
       <p className="min-w-[240px] flex-1"><strong>💛 {title}</strong><br />{text}</p>
       <a href={`https://wa.me/972507772930?text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center rounded-full bg-emerald-700 px-5 py-2 font-bold text-white hover:bg-emerald-800">💬 {go}</a>
     </div>
+  )
+}
+
+// The kids zone promises a child browsing alone no outside links: no WhatsApp,
+// no supplier sign-up, no mailto — just a quiet sign-off.
+function KidsFooter() {
+  return (
+    <footer className="site-footer mt-16 border-t border-[var(--border)] no-print">
+      <p className="mx-auto max-w-6xl px-4 py-8 text-center text-base text-[var(--muted-foreground)]">עוגה בוגה 🎂 משחקים ופעילויות בעברית</p>
+    </footer>
   )
 }
 
