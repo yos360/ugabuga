@@ -8,6 +8,7 @@ export const CORNER_CARDS = [
   { id: 'calendar', icon: '📅', title: 'לוח 2027 כבר מוכן', text: 'עם חגי ישראל. מדפיסים שנה שלמה או חודש בעמוד, בחינם.', cta: 'להדפסת הלוח ←', to: '/printables/calendar-2027', until: '2027-02-01' },
   { id: 'movie', icon: '🎥', title: 'התמונות שלכם הופכות לסרט', text: 'בוחרים תמונות, עיצוב ומוזיקה. עד 10 תמונות בחינם.', cta: 'להכין סרט ←', to: '/tools/memory-movie' },
   { id: 'memory', icon: '🧠', title: 'כמה אתם זוכרים?', text: 'אתגר זיכרון חדש בכל יום, אותו אתגר לכולם. בחינם.', cta: 'לאתגר היומי ←', to: '/tools/number-memory-test' },
+  { id: 'club', icon: '☕', title: 'מכירים מישהו בן 60 פלוס?', text: 'ב״החיים הטובים״ יש תקליטים, קלפים וחידה לכל בוקר. באותיות גדולות, בחינם.', cta: 'להציץ ←', to: '/60-plus' },
   { id: 'matchsticks', icon: '🔥', title: 'מזיזים גפרור אחד. רק אחד.', text: 'חידת גפרורים שנראית קלה, עד שמנסים. בחינם.', cta: 'לנסות ←', to: '/online-games/matchsticks' },
   { id: 'crossword', icon: '✏️', title: 'התשבץ של היום מחכה', text: 'תשבץ חדש כל יום, בדיוק להפסקת קפה. בחינם.', cta: 'לתשבץ ←', to: '/daily-crossword' },
   { id: 'personality', icon: '🧩', title: 'מי אתם באמת?', text: 'עונים על שאלות קצרות ומגלים את חמש התכונות שלכם, בחינם.', cta: 'להתחיל ←', to: '/personality-test' },

@@ -34,7 +34,7 @@ import PrintFollowUp from '../print/PrintFollowUp'
 // Lazy: shown only after mount, and the entry sits at its 150 KB budget.
 const WhatsAppShare = lazy(() => import('./WhatsAppShare'))
 const NoVoiceNotice = lazy(() => import('./NoVoiceNotice'))
-import MobilePrintBar from './MobilePrintBar'
+const MobilePrintBar = lazy(() => import('./MobilePrintBar'))
 import PrintPreviewFigure from './PrintPreviewFigure'
 const SiteChatWidget = lazy(() => import('../chat/SiteChatWidget'))
 
@@ -119,7 +119,7 @@ export default function Layout({ children }) {
       {/* /kids is for a child browsing alone: no share button there. */}
       {mounted && !presenting && pathname !== '/' && !/^\/kids\/?$/.test(pathname) && <Suspense fallback={null}><WhatsAppShare /></Suspense>}
       {mounted && <Suspense fallback={null}><NoVoiceNotice /></Suspense>}
-      {mounted && !presenting && <MobilePrintBar />}
+      {mounted && !presenting && <Suspense fallback={null}><MobilePrintBar /></Suspense>}
       {mounted && !presenting && (pathname === '/' || chatWanted) && <Suspense fallback={null}><SiteChatWidget /></Suspense>}
       <main id="site-content" tabIndex={-1} className="min-h-screen">{!presenting && <ReturnNavigation />}{mounted ? <KidsLockGate>{children}</KidsLockGate> : children}{mounted && !presenting && COLLAGE_PROMO_PATHS.test(pathname) && <Suspense fallback={null}><CollageSpotlight compact place={pathname.split('/')[1]} /></Suspense>}</main>
       {!presenting && pathname !== '/' && <Suspense fallback={null}><ToolVideos key={pathname} pathname={pathname} /></Suspense>}

@@ -157,3 +157,10 @@ a.site-mega-heading:hover { background: #f2f4fc; }
   .site-header-inner:has(.site-mobile-kids-pill) .site-brand { width: min(220px, calc(100vw - 200px)); }
   .site-header-inner:has(.site-mobile-kids-pill) .site-brand-slogan { font-size: 10px; }
 }
+/* Laptops: the buttons on the right used to slide under the logo between 1000 and 1420 px. */
+@media (min-width: 901px) and (max-width: 1420px) {
+  .site-header-inner { gap: 12px; padding-inline: 14px; }
+  .site-header-side { gap: 6px; }
+  .site-kids-pill, .site-feature-pill { padding: 8px 10px; font-size: 14px; gap: 4px; }
+}
+@media (min-width: 901px) and (max-width: 1180px) { .site-feature-request { display: none; } }

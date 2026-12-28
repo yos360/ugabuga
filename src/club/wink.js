@@ -1,0 +1,4 @@
+// Pages grown-ups come for: each shows a small link to the club under its content (owner, 28.12.2026: "anyone who looks at something for adults,
+// say a crossword, gets a wink about the club"). Never on the club itself, on /adults (it has its own card) or on children's pages.
+const PAGES = /^\/(adults\/.+|daily-crossword|riddles\/(adults|detective|job-interview)|sudoku\/print|logic-puzzles|time-tunnel|family-names|recipes\/shabbat|cakes|courses\/piano|questions\/family-evening|winter\/evening-games|greetings\/(age-[5-9]0|retirement)|printables\/(coloring\/mandala-adults|roots-project)|card-games\/(rami|yaniv|solitaire)|board-games\/(backgammon|chess)|online-games\/(solitaire|spider-solitaire|freecell|hearts|gin-rummy|crazy-eights|sudoku|kakuro|minesweeper))\/?$/
+export const winksAt = path => PAGES.test(path)

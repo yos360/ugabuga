@@ -1,0 +1,62 @@
+/* The club for adults 60 plus: large type, few colours, big targets. */
+.club{--ink:#2c2a26;--sea:#0f5560;--sun:#b4521c;--line:#c9b48c;max-width:1140px;margin:16px auto 40px;padding:clamp(12px,2.4vw,30px);background:#fdf6e6;border:1px solid var(--line);border-radius:18px;color:var(--ink);font-size:21px;line-height:1.5}
+.club[data-size="1"]{zoom:1.12}.club[data-size="2"]{zoom:1.25}.club[data-size="3"]{zoom:1.4}
+.club h1{font-size:clamp(40px,6vw,64px);line-height:1.1;font-weight:900;color:var(--sun);margin:0}
+.club h2{font-size:clamp(27px,3vw,35px);line-height:1.2;font-weight:900;margin:0}
+.club h3,.club h4{font-size:22px;line-height:1.3;font-weight:800;margin:0;color:var(--sun)}
+.club :is(a,button,summary,input):focus-visible,.club-wink a:focus-visible{outline:4px solid #0ea5e9;outline-offset:3px}
+.club-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding-bottom:10px;margin-bottom:14px;border-bottom:2px solid var(--line);font-size:18px;font-weight:700}
+.club-bar a{color:var(--sea);text-decoration:underline;min-height:48px;display:inline-flex;align-items:center}
+.club-bar div{display:flex;align-items:center;gap:8px}
+.club-bar button{min-width:56px;min-height:48px;border:2px solid var(--sea);border-radius:10px;background:#fff;color:var(--sea);font-size:21px;font-weight:800;cursor:pointer}
+.club-bar button:last-child{background:var(--sea);color:#fff}.club-bar button:disabled{opacity:.4;cursor:default}
+.club-hello{text-align:center;padding:4px 0 18px}.club-hello p{max-width:46rem;margin:6px auto 0}.club-hello .for{font-weight:800;color:var(--sea);margin-top:2px}
+.club .strong,.club .soft{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 20px;border:2px solid var(--sea);border-radius:12px;font-size:20px;font-weight:800;text-decoration:none;cursor:pointer;touch-action:manipulation}
+.club .strong{background:var(--sea);color:#fff}.club .soft{background:#fff;color:var(--sea)}
+.club-coffee{background:#fff;border:2px solid var(--line);border-radius:16px;padding:clamp(14px,2vw,24px)}
+.club-coffee h2 small{font-size:20px;font-weight:600;color:#5b5446;display:inline-block}
+.cups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.cups article{display:flex;flex-direction:column;gap:8px;background:#f8ecd2;border-radius:14px;padding:16px}
+.cups .big{font-size:24px;line-height:1.35;font-weight:600}.cups .answer{font-size:24px;font-weight:800;color:var(--sea)}.cups .answer:empty{display:none}
+.cups .row{margin-top:auto;padding-top:4px}
+.club-disc{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--sea);color:#fff}
+.club-disc p{flex:1 1 220px}.club-disc p>*{display:block}.club-disc .strong{background:#ffd98a;border-color:#ffd98a;color:#2c2a26;min-width:132px}
+.club-disc a{color:#fff;font-weight:700;text-decoration:underline;min-height:48px;display:inline-flex;align-items:center}
+.club .disc{width:66px;aspect-ratio:1;flex:none;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#191715 0 2px,#38332e 2px 3px);animation:club-turn 3s linear infinite paused}
+.club .disc i{width:36%;aspect-ratio:1;border-radius:50%;background:linear-gradient(90deg,#d9752c 50%,#ffd98a 50%)}
+.club .disc.on,.deck.on .disc{animation-play-state:running}@keyframes club-turn{to{transform:rotate(360deg)}}
+.club-rooms{padding:24px 0 8px}.club-rooms .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.club .room{background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden}.club .room.open{grid-column:1/-1;border-color:var(--sea)}
+.room h3 button{display:flex;align-items:center;gap:16px;width:100%;min-height:96px;padding:12px 18px;text-align:right;background:none;border:0;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.room h3 button:hover,.room.open h3 button{background:#f8ecd2}.room .ic{font-size:46px;line-height:1}.room b{display:block;font-size:26px;line-height:1.2}.room em{display:block;font-style:normal;font-size:20px;font-weight:500}
+.room .pm{margin-right:auto;font-size:34px;font-weight:800;color:var(--sea)}
+.room .inside{padding:16px;display:grid;gap:18px}.room .inside[hidden]{display:none}
+.room ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.room li a{display:flex;align-items:center;height:100%;min-height:56px;padding:9px 14px;border:2px solid var(--line);border-radius:12px;background:#fdf6e6;color:var(--sea);font-weight:800;line-height:1.25;text-decoration:none}.room li a:hover{background:#fff;border-color:var(--sea)}
+.club-foot{margin-top:16px;padding-top:12px;border-top:2px solid var(--line)}.club-foot :is(summary,a){min-height:48px;display:flex;align-items:center;color:var(--sea);font-weight:800;cursor:pointer;text-decoration:underline}.club-foot details p{max-width:48rem;margin-bottom:10px}
+.club .player{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+.deck-card,.shelf{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px}
+.deck{position:relative;aspect-ratio:1.45;border-radius:14px;background:linear-gradient(135deg,#a4663a,#6f3f27);box-shadow:inset 0 0 0 8px #e7d3a8}
+.deck .plate{position:absolute;right:10%;top:9%;height:82%;aspect-ratio:1;border-radius:50%;background:#2f2a25}
+.club .deck .big-disc{position:absolute;right:11.4%;top:11%;width:auto;height:78%}
+.deck .arm{position:absolute;left:13%;top:12%;width:9px;height:66%;border-radius:6px;background:linear-gradient(90deg,#8d8779,#fff 50%,#8d8779);transform-origin:50% 5%;transition:transform .6s}
+.deck .arm:after{content:'';position:absolute;bottom:-6px;left:-5px;width:19px;height:26px;border-radius:4px;background:#2c2a26}.deck.on .arm{transform:rotate(-24deg)}
+.club .now{text-align:center;padding:12px 0}.now>*{display:block}.now b{font-size:26px;line-height:1.25}
+.club .keys{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;margin-bottom:10px}.club .keys button{padding:10px 6px}
+.deck-card label{display:block;font-weight:700;font-size:19px;margin-top:8px}.deck-card input[type=range]{width:100%;height:40px;accent-color:var(--sea);display:block;cursor:pointer}
+.deck-card .time{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}.deck-card .check{display:flex;gap:12px;align-items:center;min-height:52px}.check input{width:26px;height:26px;accent-color:var(--sea)}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.kinds button{min-height:50px;padding:0 16px;border:2px solid var(--line);border-radius:12px;background:#fdf6e6;font-size:19px;font-weight:700;cursor:pointer}.kinds button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.shelf ol{list-style:none;margin:0;padding:4px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px;max-height:640px;overflow:auto}
+.shelf li button{width:100%;height:100%;min-height:64px;padding:8px 14px;text-align:right;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer}.shelf li b{display:block;font-size:20px;line-height:1.25}.shelf li em{font-style:normal;font-size:17px}
+.shelf li button:hover{background:#f8ecd2}.shelf li button[aria-current=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.club .note{margin-top:14px;font-size:18px}
+.street{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.street article{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.street ol,.street-sheet ol{list-style:decimal;padding-right:1.4em;display:grid;gap:4px}.street .calm{background:#f8ecd2;border-radius:12px;padding:10px 14px}.street .soft{margin-top:auto}
+.street-sheet{font-size:17pt;line-height:1.5;gap:12px}.street-sheet h2{font-size:32pt;font-weight:900}.street-sheet .line{border-bottom:1px solid #999;height:34px}
+.club-wink{max-width:760px;margin:28px auto;padding:0 16px}
+.club-wink a{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 18px;border:2px solid #c9b48c;border-radius:16px;background:#fdf6e6;color:#2c2a26;text-decoration:none}.club-wink a:hover{background:#f8ecd2}
+.club-wink .cup{font-size:34px;line-height:1}.club-wink .t{flex:1 1 220px}.club-wink b{display:block;font-size:22px;line-height:1.25;color:#b4521c}.club-wink small{display:block;font-size:17px;line-height:1.45}
+.club-wink .go{background:#0f5560;color:#fff;font-weight:800;font-size:18px;border-radius:12px;padding:12px 18px}
+@media(max-width:900px){.cups,.club .player{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.club{font-size:20px;border-inline:0;border-radius:0;margin-top:0}.club-rooms .grid,.street{grid-template-columns:minmax(0,1fr);gap:10px}.room h3 button{min-height:80px;gap:12px;padding:8px 12px}.room .ic{font-size:38px}.club-bar span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.room ul{grid-template-columns:repeat(auto-fill,minmax(min(100%,142px),1fr))}.shelf ol{max-height:520px}}
+@media(prefers-reduced-motion:reduce){.club .disc{animation:none}.deck .arm{transition:none}}

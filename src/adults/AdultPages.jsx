@@ -58,6 +58,7 @@ export function AdultsHub() {
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'פנאי למבוגרים' }]} />
     <h1 className="text-center text-5xl font-black">☕ פנאי למבוגרים</h1>
     <p className="adult-lead">תשבצים, צביעה וחידות להדפסה — וגם רעיונות לזמן טוב עם הנכדים. הכול בחינם, באותיות גדולות.</p>
+    <p><Link to="/60-plus" className="adult-card"><span aria-hidden="true">☕</span><b>החיים הטובים: המועדון למבוגרים 60 פלוס</b><small>חידה ושאלה לקפה של הבוקר, קלפים, נגן תקליטים בסגנונות של פעם ומשחקי השכונה.</small></Link></p>
     <ul className="adult-cards">{CARDS.map(c => <li key={c.to}><Link to={c.to} className="adult-card"><span aria-hidden="true">{c.emoji}</span><b>{c.title}</b><small>{c.text}</small></Link></li>)}</ul>
     <div className="mt-12"><SeoBody paragraphs={['האזור הזה נבנה במיוחד למבוגרים: אותיות גדולות, כפתורים גדולים ודפים שמודפסים ברור. תמצאו כאן תשבצים מלאים בסגנון העיתון עם הגדרות בעברית, מנדלות לצביעה בכמה רמות פירוט, סודוקו ותפזורות להדפסה.', 'לסבים ולסבתות יש פינה משלהם: פעילויות ומשחקים לעשות עם הנכדים — בבית, בחוץ וגם מרחוק בשיחת וידאו — וחוברת ״סיפור חיים״ שבה הנכדים מראיינים אתכם ושומרים את הזיכרונות.']} faq={HUB_FAQ} related={[{ label: 'סודוקו להדפסה', href: '/sudoku/print' }, { label: 'דפי צביעה', href: '/printables/coloring' }, { label: 'עבודת שורשים', href: '/printables/roots-project' }]} /></div>
   </Page>
