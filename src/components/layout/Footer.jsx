@@ -35,12 +35,28 @@ function KidsFooter() {
   )
 }
 
+// "רוצים אתר כזה?" (owner, 28.12.2026): a nice strip at the top of the footer. The message says where it came from. Not in the kids zone.
+const BUILT = {
+  he: ['עוגה בוגה נבנה באהבה, דף אחרי דף', 'חולמים על אתר משלכם, לעסק או לרעיון? נשמח לבנות גם לכם.', 'בואו נדבר בוואטסאפ', 'היי, הגעתי מהאתר עוגה בוגה ואשמח לשמוע על בניית אתר 🙂'],
+  en: ['Uga Buga was built with love, page by page', 'Dreaming of a website for your business or idea? We would love to build it.', 'Chat with us on WhatsApp', 'Hi, I came from the Uga Buga website and would like to hear about building a website 🙂'],
+}
+function BuiltWithLove({ en }) {
+  const [title, text, go, msg] = en ? BUILT.en : BUILT.he
+  return (
+    <div dir={en ? 'ltr' : 'rtl'} className="buga-ad mb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-2xl border border-[var(--border)] bg-amber-100/60 px-5 py-4 text-lg dark:bg-amber-400/10">
+      <p className="min-w-[240px] flex-1"><strong>💛 {title}</strong><br />{text}</p>
+      <a href={`https://wa.me/972507772930?text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center rounded-full bg-emerald-700 px-5 py-2 font-bold text-white hover:bg-emerald-800">💬 {go}</a>
+    </div>
+  )
+}
+
 export default function Footer() {
   const { pathname } = useLocation()
   if (/^\/kids\/?$/.test(pathname)) return <KidsFooter />
   return (
     <footer className="site-footer mt-16 border-t border-[var(--border)] no-print">
       <div className="mx-auto max-w-6xl px-4 py-10">
+        {!/^\/admin(\/|$)/.test(pathname) && <BuiltWithLove en={/^\/en(\/|$)/.test(pathname)} />}
         {!/^\/(admin|en|mail-preferences)(\/|$)/.test(pathname) && !/^\/shabbat-times\/[^/]+\/?$/.test(pathname) && <Suspense fallback={null}><MailSignup key={pathname} allowShabbat={/^\/(holidays|shabbat-times|shabbat-activities|shabbat-parents)(\/|$)/.test(pathname)} /></Suspense>}
         {/* Mobile: collapsed accordions to keep the footer short */}
         <div className="sm:hidden">
