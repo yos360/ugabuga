@@ -179,7 +179,7 @@ export const BACKGAMMON_LESSONS = [
 export function BackgammonLearn({ onPlay }) {
   return <LessonRunner lessons={BACKGAMMON_LESSONS} onPlay={onPlay} apply={(s, m) => applySingle(s, m).state}
     render={(s, onMove, disabled) => <>
-      <div className="bgm-top"><Dice dice={s.dice} left={s.left} lang={lang} /></div>
+      <div className="bgm-top"><Dice dice={s.dice} left={s.left} /></div>
       <Board s={s} moves={disabled ? [] : allowedMoves(s)} onMove={onMove} />
     </>} />
 }

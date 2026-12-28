@@ -11,9 +11,20 @@
       {
         "allowConstantExport": true
       }
-    ]
+    ],
+    "no-undef": "error"
   },
   "ignorePatterns": [
     ".claude/**"
-  ]
+  ],
+  "env": {
+    "browser": true,
+    "node": true,
+    "es2024": true,
+    "worker": true
+  },
+  "globals": {
+    "HTMLRewriter": "readonly",
+    "Deno": "readonly"
+  }
 }

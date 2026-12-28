@@ -281,7 +281,7 @@ export function logInviteCta(context, toolPath) {
   const category = `invite-cta:${clean}`, key = `${category}:${path}`
   if (Date.now() - (logged.get(key) || 0) < 3000) return
   logged.set(key, Date.now())
-  if (clicked) markHuman()
+  markHuman()
   visitorPromise ||= browserKey().catch(() => null)
   void visitorPromise.then(visitor => {
     dbQueue.push({ p_category: category, p_action: 'use', p_path: path, p_device: deviceType(), p_source: trafficSource(), p_visitor: visitor, p_seconds: null })
@@ -296,7 +296,7 @@ export function logRsvpStep(step, bucket = null) {
   if (!category || excluded('/rsvp')) return
   if (Date.now() - (logged.get(category) || 0) < 3000) return
   logged.set(category, Date.now())
-  if (clicked) markHuman()
+  markHuman()
   visitorPromise ||= browserKey().catch(() => null)
   void visitorPromise.then(visitor => {
     dbQueue.push({ p_category: category, p_action: 'use', p_path: '/rsvp', p_device: deviceType(), p_source: trafficSource(), p_visitor: visitor, p_seconds: null })

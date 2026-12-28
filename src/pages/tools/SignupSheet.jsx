@@ -242,7 +242,7 @@ export default function SignupSheet() {
     try {
       const c = await ensureCreated()
       const fresh = groupSlots((await partyDb.get(c)).items)
-      if (fresh.reduce((n, s) => n + s.taken.length, 0) >= limit) throw Object.assign(new Error('sheet_full'), { code: 'sheet_full' })
+      if (fresh.reduce((n, s) => n + s.taken.length, 0) >= SIGNUP_PLACES_MAX) throw Object.assign(new Error('sheet_full'), { code: 'sheet_full' })
       const free = (fresh.find(s => s.id === slot.id)?.places || []).filter(p => !p.takenBy)
       if (!free.length) throw Object.assign(new Error('full'), { code: 'full' })
       let row = null, lastErr = null
