@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { cornerQuiet, nextCorner } from '../../data/cornerCards'
+import { cornerQuiet, firstCorner, nextCorner } from '../../data/cornerCards'
 import { logCornerShow, logSponsorClick } from '../../utils/liveActivity'
 
 // The small corner pop-up (owner, 28.12.2026, like Thinkabara's): another card every time, at most one on a page and two in a visit.
@@ -10,6 +10,7 @@ const PLACE = 'buga-corner-i', VISIT = 'buga-corner-n', AWAY = 14 * 864e5, STAY 
 const read = (store, key) => { try { return Number(store().getItem(key)) || 0 } catch { return 99 } }
 const write = (store, key, v) => { try { store().setItem(key, String(v)) } catch { /* private mode */ } }
 const local = () => localStorage, visit = () => sessionStorage
+const place = () => { try { const v = localStorage.getItem(PLACE); return v === null ? firstCorner() : Number(v) || 0 } catch { return firstCorner() } }
 const hidden = id => { try { return Number(localStorage.getItem(`buga-corner-hide:${id}`) || 0) > Date.now() } catch { return true } }
 
 export default function CornerCard({ pathname }) {
@@ -21,7 +22,7 @@ export default function CornerCard({ pathname }) {
       if (done || read(visit, VISIT) >= 2) return
       // One box at a time, never in a hidden tab, in full screen or during a game.
       if (document.hidden || document.fullscreenElement || document.documentElement.classList.contains('game-on') || document.querySelector('.buga-suggest, [role=dialog], [role=alertdialog]')) { clearTimeout(t); t = setTimeout(show, 4000); return }
-      const next = nextCorner(pathname, read(local, PLACE), hidden)
+      const next = nextCorner(pathname, place(), hidden)
       if (!next) return
       done = true; clearTimeout(t)
       write(local, PLACE, next[1] + 1); write(visit, VISIT, read(visit, VISIT) + 1)

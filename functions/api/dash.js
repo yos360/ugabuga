@@ -5,8 +5,7 @@ import { ACTIVITY_LABELS, ACTION_LABELS } from '../../src/utils/liveActivity.js'
 import { visitorName } from '../../src/utils/visitorNames.js'
 import { PRO_ITEMS } from '../../src/data/proItems.js'
 import { funnel } from '../_movie-funnel.js'
-import { CORNER_CARDS } from '../../src/data/cornerCards.js'
-import { OWN_BANNERS } from '../../src/data/ownBanners.js'
+import { promoName as adName } from '../../src/data/promoNames.js'
 const HASH = '04d4f42f99170781bc155e154bfc0f992733e55e152f1d1eb4a850c41ae565c6'
 const TZ = 'Asia/Jerusalem'
 const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('')
@@ -15,8 +14,7 @@ export const dayStart = (now = Date.now()) => {
   return Math.floor(now / 1000) - p.hour * 3600 - p.minute * 60 - p.second
 }
 // Our own pop-ups and banners by their code, in words. The old corner card of the IQ test was "iq-nudge".
-const ADS = { 'iq-nudge': '💬 פופ־אפ: מבחן IQ', 'iq-nudge-print': '💬 פופ־אפ: מבחן IQ', 'home-iq': '📣 באנר בדף הבית: מבחן IQ', ...Object.fromEntries(CORNER_CARDS.map(c => ['pop-' + c.id, `💬 פופ־אפ: ${c.title}`])), ...Object.fromEntries(OWN_BANNERS.map(b => [b.id, `📣 באנר: ${b.title}`])) }
-export const adName = id => ADS[id] || '📣 ' + id
+export { adName }
 // { seen: people who saw a pop-up, list: [[name, clicks]] } from the rows of dash_ads: [code, times, people].
 export const ads = rows => rows && ({ seen: rows.find(r => r[0] === 'pop-show')?.[2] || 0, list: rows.filter(r => r[0] !== 'pop-show').map(r => [adName(r[0]), r[1]]).sort((a, b) => b[1] - a[1]) })
 export function actionText(r) {

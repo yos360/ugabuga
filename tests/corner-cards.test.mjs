@@ -1,7 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { CORNER_CARDS, cornerQuiet, nextCorner } from '../src/data/cornerCards.js'
+import { AFFILIATE_TOPICS } from '../src/data/affiliate.js'
+import { RSVP_SPONSORS, SPONSORS } from '../src/data/sponsors.js'
+import { CORNER_CARDS, cornerQuiet, firstCorner, nextCorner } from '../src/data/cornerCards.js'
 import { actionText, adName, ads } from '../functions/api/dash.js'
 
 test('every corner card leads to a real page and has its own id', () => {
@@ -11,15 +13,23 @@ test('every corner card leads to a real page and has its own id', () => {
 })
 test('another card each time, never one about the page itself or a closed one', () => {
   const seen = []; let i = 0
-  for (let k = 0; k < CORNER_CARDS.length; k++) { const [c, at] = nextCorner('/printables/coloring', i, undefined, Date.parse('2026-12-28')); seen.push(c.id); i = at + 1 }
+  for (let k = 0; k < CORNER_CARDS.length; k++) { const [c, at] = nextCorner('/', i, undefined, Date.parse('2026-12-28')); seen.push(c.id); i = at + 1 }
   assert.equal(new Set(seen).size, CORNER_CARDS.length)
-  assert.notEqual(nextCorner('/printables/calendar-2027', 1)[0].id, 'calendar')
+  assert.notEqual(nextCorner('/printables/calendar-2027', CORNER_CARDS.findIndex(c => c.id === 'calendar'))[0].id, 'calendar')
   assert.notEqual(nextCorner('/', 0, id => id === 'iq')[0].id, 'iq')
   assert.equal(nextCorner('/', 0, () => true), null)
-  assert.notEqual(nextCorner('/', 1, undefined, Date.parse('2027-03-01'))[0].id, 'calendar')
+  assert.notEqual(nextCorner('/', CORNER_CARDS.findIndex(c => c.id === 'calendar'), undefined, Date.parse('2027-03-01'))[0].id, 'calendar')
+})
+test('a new visitor starts anywhere in the list, so every card is seen', () => {
+  assert.equal(firstCorner(() => 0), 0); assert.equal(firstCorner(() => 0.9999), CORNER_CARDS.length - 1)
+})
+test('the owner never sees a raw code', () => {
+  const ids = [...AFFILIATE_TOPICS.map(t => 'ali-' + t.id), ...SPONSORS.map(s => s.id), ...RSVP_SPONSORS.map(s => s.id), 'collage-promo-home', 'rsvp-slot', 'rsvp-iq', 'club-wink', 'something-new']
+  for (const id of ids) { assert.match(adName(id), /[א-ת]/, id); assert.ok(!adName(id).includes(id), id) }
+  assert.match(adName('ali-school'), /עלי אקספרס: לבית הספר/)
 })
 test('no pop-up in games, tests, event forms and pages without ads', () => {
-  for (const p of ['/online-games', '/online-games/matchsticks', '/adults/my-time', '/kids', '/iq-test', '/rsvp/wedding', '/admin/board', '/tools/memory-movie']) assert.ok(cornerQuiet(p), p)
+  for (const p of ['/online-games', '/online-games/matchsticks', '/adults/my-time', '/kids', '/iq-test', '/rsvp/wedding', '/admin/board', '/tools/memory-movie', '/typing/test']) assert.ok(cornerQuiet(p), p)
   for (const p of ['/', '/printables/coloring', '/learn/reading/grade-3', '/unseen/english/grade-7']) assert.ok(!cornerQuiet(p), p)
 })
 test('the numbers page says what was seen and pressed in words', () => {
