@@ -15,7 +15,7 @@ import '../../arcade/arcade.css'
 import CourtArt from '../../arcade/games/solitaire/CourtArt'
 import '../../arcade/games/solitaire/landing.css'
 
-const MatchstickSheet = lazy(() => import('../../arcade/MatchstickSheet'))
+const MatchstickCorner = lazy(() => import('../../arcade/MatchstickCorner'))
 const FindBugaDaily = lazy(() => import('../../components/FindBugaDaily'))
 // /online-games/:slug — the page explains the game (for parents and for Google);
 // "play" opens the full-screen stage on top (#play in the URL, so Back closes it).
@@ -86,8 +86,9 @@ export default function OnlineGamePage() {
           </div>
         </div>
       </section>
-      {game.quick && <QuickAnswer {...game.quick} />}
-      {slug === 'matchsticks' && <Suspense fallback={<div style={{ minHeight: 80 }} />}><MatchstickSheet /></Suspense>}
+      {slug === 'matchsticks'
+        ? <Suspense fallback={<div style={{ minHeight: 480 }}><QuickAnswer {...game.quick} /></div>}><MatchstickCorner onPlay={open}><QuickAnswer {...game.quick} /></MatchstickCorner></Suspense>
+        : game.quick && <QuickAnswer {...game.quick} />}
       <div className="arc-info">
         <section className="arc-box">
           <h2>איך משחקים?</h2>
