@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'gwMuGIz70Jo', kind: 'tutorial', title: 'עבודה בתנ״ך להדפסה: 12 סיפורים עם דגם', paths: ['/printables/tanakh-projects'], category: 'learning', date: '2026-12-28',
+    desc: 'מדריך קצר לעבודות בתנ״ך: בוחרים סיפור, עבודה מוכנה או גרסה שהילד כותב לבד, מוסיפים שם וכיתה, בונים דגם עם השלטים והדמויות ומדפיסים ארבעה דפים. חינם ובלי הרשמה.' },
   { id: 'z_jilA49AKM', kind: 'tutorial', title: 'תשבץ יומי בחינם: תשבץ חדש בכל יום', paths: ['/daily-crossword'], category: 'tools', date: '2026-12-27',
     desc: 'מדריך קצר לתשבץ היומי: לוחצים על הגדרה וכותבים, נעזרים בבדיקה ובגילוי אות, שולחים את הזמן לחברים, בוחרים נושאים שאוהבים ומדפיסים עם פתרון בדף נפרד. חינם ובלי הרשמה.' },
   { id: 'bc6VTCzM5cE', kind: 'tutorial', title: 'חוברת ט״ו בשבט להדפסה, מגן עד כיתה ו׳', paths: ['/holidays/tu-bishvat'], category: 'holidays', date: '2026-12-26',
@@ -224,6 +226,7 @@ export const VIDEOS = [
 
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
+  '/printables/tanakh-projects': 'עבודות בתנ״ך',
   '/daily-crossword': 'התשבץ היומי',
   '/holidays/tu-bishvat': 'חוברת ט״ו בשבט',
   '/learn/english-grammar/worksheets': 'דפי עבודה בזמנים',
