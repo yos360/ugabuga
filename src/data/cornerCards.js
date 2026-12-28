@@ -7,15 +7,18 @@ export const CORNER_CARDS = [
   { id: 'iq', icon: '🧠', title: 'חושבים שאתם חכמים?', text: 'בואו נראה אתכם מנצחים את מבחן ה־IQ שלנו. המבחן בחינם!', cta: 'למבחן ←', to: '/iq-test' },
   { id: 'calendar', icon: '📅', title: 'לוח 2027 כבר מוכן', text: 'עם חגי ישראל. מדפיסים שנה שלמה או חודש בעמוד, בחינם.', cta: 'להדפסת הלוח ←', to: '/printables/calendar-2027', until: '2027-02-01' },
   { id: 'movie', icon: '🎥', title: 'התמונות שלכם הופכות לסרט', text: 'בוחרים תמונות, עיצוב ומוזיקה. עד 10 תמונות בחינם.', cta: 'להכין סרט ←', to: '/tools/memory-movie' },
+  { id: 'gamad', icon: '🧙', title: 'משחקים גמד וענק?', text: 'כותבים שמות, וכל אחד מקבל קישור סודי עם השם שהגריל. בחינם.', cta: 'להגרלה ←', to: '/secret-friend' },
   { id: 'memory', icon: '🧠', title: 'כמה אתם זוכרים?', text: 'אתגר זיכרון חדש בכל יום, אותו אתגר לכולם. בחינם.', cta: 'לאתגר היומי ←', to: '/tools/number-memory-test' },
   { id: 'club', icon: '☕', title: 'מכירים מישהו בן 60 פלוס?', text: 'ב״החיים הטובים״ יש תקליטים, קלפים וחידה לכל בוקר. באותיות גדולות, בחינם.', cta: 'להציץ ←', to: '/60-plus' },
   { id: 'matchsticks', icon: '🔥', title: 'מזיזים גפרור אחד. רק אחד.', text: 'חידת גפרורים שנראית קלה, עד שמנסים. בחינם.', cta: 'לנסות ←', to: '/online-games/matchsticks' },
   { id: 'crossword', icon: '✏️', title: 'התשבץ של היום מחכה', text: 'תשבץ חדש כל יום, בדיוק להפסקת קפה. בחינם.', cta: 'לתשבץ ←', to: '/daily-crossword' },
   { id: 'personality', icon: '🧩', title: 'מי אתם באמת?', text: 'עונים על שאלות קצרות ומגלים את חמש התכונות שלכם, בחינם.', cta: 'להתחיל ←', to: '/personality-test' },
+  { id: 'numbers', icon: '🖌️', title: 'צביעה לפי מספרים', text: 'צובעים לפי המספר, והציור מתגלה לאט לאט. מדפיסים בחינם.', cta: 'לבחור ציור ←', to: '/printables/color-by-number' },
   { id: 'find-buga', icon: '🔎', title: 'איפה בוגה מתחבא היום?', text: 'תמונה חדשה בכל יום, ובוגה מסתתר בתוך הקהל. בחינם.', cta: 'לחפש אותו ←', to: '/online-games/find-buga' },
   { id: 'collage', icon: '🖼️', title: 'קולאז׳ בצורת לב, שם או מספר', text: 'מתנה מהתמונות שלכם. מעצבים ומורידים למסך בחינם.', cta: 'לעצב ←', to: '/tools/collage' },
   { id: 'riddle', icon: '❓', title: 'חידה אחת ליום', text: 'קצרה, חכמה ובחינם. תפתרו לפני כולם?', cta: 'לחידת היום ←', to: '/riddles/daily' },
   { id: 'courses', icon: '🎓', title: 'אקסל, וורד או קנבה?', text: 'לומדים בעברית, צעד אחרי צעד. השיעור הראשון בחינם.', cta: 'לשיעור הראשון ←', to: '/courses' },
+  { id: 'crosswords', icon: '📰', title: 'תשבצים להדפסה, כמו בעיתון', text: 'משבצות גדולות, הגדרות בעברית ודף פתרון. בחינם.', cta: 'לתשבצים ←', to: '/adults/crosswords' },
   { id: 'typing', icon: '⌨️', title: 'כמה מהר אתם מקלידים?', text: 'דקה אחת, טקסט אחד לכולם. אתגר חדש בכל יום.', cta: 'לאתגר היומי ←', to: '/typing/test' },
   { id: 'rsvp', icon: '💌', title: 'יש אירוע בדרך?', text: 'אישורי הגעה וסידור שולחנות, הכול בחינם ובלי הרשמה.', cta: 'לפתוח אירוע ←', to: '/rsvp' },
   { id: 'coloring', icon: '🎨', title: 'דף צביעה ברגע', text: 'בוחרים ציור, מדפיסים וצובעים. הכול בחינם.', cta: 'לדפי הצביעה ←', to: '/printables/coloring' },
@@ -27,7 +30,7 @@ export const CORNER_CARDS = [
   { id: 'eretz-ir', icon: '🌍', title: 'ארץ עיר, ישר במסך', text: 'בוחרים אות ומתחילים. יש גם דוגמאות למי שנתקע.', cta: 'לשחק ←', to: '/tools/eretz-ir' },
 ]
 // Never over a game, a test, a form of an event or a workspace, and nowhere that promises "no ads".
-const QUIET = [...NO_SPONSOR, '/iq-test', '/personality-test', '/rsvp', '/classroom', '/brain-games', '/board', '/pay', '/daily-crossword', '/tools/memory-movie', '/tools/video-maker', '/tools/photo-video', '/tools/collage', '/courses', '/typing', '/tools/reaction-test', '/tools/number-memory-test', '/tools/eretz-ir']
+const QUIET = [...NO_SPONSOR, '/iq-test', '/personality-test', '/rsvp', '/classroom', '/brain-games', '/board', '/pay', '/daily-crossword', '/tools/memory-movie', '/tools/video-maker', '/tools/photo-video', '/tools/collage', '/courses', '/typing', '/tools/reaction-test', '/tools/number-memory-test', '/tools/eretz-ir', '/secret-friend']
 export const cornerQuiet = path => QUIET.some(p => matchesPlacement(p, path))
 
 // The next card after place `i` that fits this page: [card, its place] or null.
