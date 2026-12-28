@@ -26,5 +26,15 @@
   "globals": {
     "HTMLRewriter": "readonly",
     "Deno": "readonly"
-  }
+  },
+  "overrides": [
+    {
+      "files": [
+        "scripts/**"
+      ],
+      "rules": {
+        "no-undef": "off"
+      }
+    }
+  ]
 }
