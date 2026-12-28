@@ -1,5 +1,6 @@
-import ClassroomOffer from './ClassroomOffer'
 import { lazy, Suspense, useEffect, useState } from 'react'
+// Lazy: shown only after a share to Classroom, and the entry sits at its 150 KB budget.
+const ClassroomOffer = lazy(() => import('./ClassroomOffer'))
 const SponsorBanner = lazy(() => import('../ui/SponsorBanner'))
 const RequestBanner = lazy(() => import('../ui/RequestBanner'))
 const RsvpOffer = lazy(() => import('../ui/RsvpOffer'))
@@ -115,7 +116,7 @@ export default function Layout({ children }) {
       {mounted && !presenting && <Suspense fallback={null}><WelcomeBack /></Suspense>}
       {mounted && <Suspense fallback={null}><PrintQrFallback /></Suspense>}
       {mounted && <PrintFollowUp />}
-      {mounted && !presenting && <ClassroomOffer />}
+      {mounted && !presenting && <Suspense fallback={null}><ClassroomOffer /></Suspense>}
       {/* /kids is for a child browsing alone: no share button there. */}
       {mounted && !presenting && pathname !== '/' && !/^\/kids\/?$/.test(pathname) && <Suspense fallback={null}><WhatsAppShare /></Suspense>}
       {mounted && <Suspense fallback={null}><NoVoiceNotice /></Suspense>}
