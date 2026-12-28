@@ -23,6 +23,7 @@ unless this file says otherwise. Tutorials and unseen videos on YouTube are not 
 He said: our Instagram always looks the same, make one of suppliers and one of the new riddles, matchsticks, try the letters, see what works; and nothing works on our YouTube, so try matchsticks there.
 **YouTube: only the matchstick film of the date** from `scripts/matchsticks/` (README there; the 08:00 run renders it, about 1 minute). The day's video from the table goes to TikTok and Facebook, not to YouTube.
 Title with the sum itself ("חידת גפרורים: 6 - 3 = 5? הזיזו גפרור אחד בלבד"), first line of the description https://ugabuga.co.il/online-games/matchsticks, not made for kids, tags up to 490 characters.
+**Two on YouTube every day (owner, 28.12.2026: "more"):** the 08:00 run renders two different matchstick films, uploads the film of the date, and schedules the second one in YouTube for 8 hours later. Never two at the same hour, nothing old. No Saturday films; the last one on Friday before 14:00.
 **Instagram: one reel a day, a different kind each time:**
 | date | reel |
 |---|---|
