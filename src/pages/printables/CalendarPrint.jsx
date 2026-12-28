@@ -350,7 +350,7 @@ export default function CalendarPrint({ preset }) {
   return (
     <PrintableShell
       path={p.path} seoTitle={p.seoTitle} description={p.description} emoji={p.emoji} h1={p.h1} sub={p.sub}
-      siblings={SIBLINGS} crumbs={[{ label: 'לבית ולארגון', href: '/printables?topic=home' }]}
+      siblings={SIBLINGS} crumbs={[{ label: 'דפים לבית ולארגון', href: '/printables?topic=home' }]}
       controls={<>
         <button type="button" onClick={() => document.querySelector('[data-print-main]')?.click()} className="mx-auto block min-h-[56px] w-full max-w-md rounded-xl bg-red-500 px-6 py-3 text-xl font-bold text-white">🖨️ להדפיס את הלוח עכשיו</button>
         <Choice label="כמה דפים?" value={view} onChange={setView} options={[['month', '🗓️ דף לכל חודש'], ['year', '📄 כל השנה בדף אחד']]} />
