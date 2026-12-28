@@ -103,6 +103,7 @@ export default function SupplierAccount() {
       <p className="mx-auto mt-2 max-w-2xl text-xl font-bold">{offer ? 'כרטיס בסיסי ב־10 ₪ או פרימיום ב־50 ₪ לחודש' : 'פותחים כרטיס ספק בחינם'}</p>
       <p className="mx-auto mt-1 max-w-2xl text-[var(--muted-foreground)]">{offer ? 'תקופת ניסיון לפי הזכאות, בלי כרטיס אשראי ובלי חיוב אוטומטי.' : 'בלי כרטיס אשראי ובלי חיוב אוטומטי. עמוד פרימיום ייפתח בקרוב.'}</p>
     </header>
+    {!user && <FoundingOffer cta={false} className="mx-auto mb-6 max-w-3xl" />}
     <div className="mx-auto max-w-4xl"><TrafficProof forSuppliers={false} /></div>
 
     {user === undefined ? <p className="py-10 text-center">רגע…</p>

@@ -1,5 +1,5 @@
-// The corner pop-up of every page (owner, 28.12.2026: "with 1,000 visits a day we can push things"). A different card each time, at most two in a
-// visit. Things that cost money and things that are
+// The corner pop-up of every page (owner, 28.12.2026: "with 1,000 visits a day we can push things"). One card a day for each visitor, no more
+// (owner, the same evening: "or it will drive them crazy"), and another one every time. Things that cost money and things that are
 // simply fun are mixed (owner, 28.12.2026: calendar, daily challenge, anything that makes people do more here). Free things first, short words, no claims about results. Every page named here exists. A new tool gets one line; clicks are counted by id.
 import { NO_SPONSOR, matchesPlacement } from './sponsors.js'
 
@@ -22,6 +22,7 @@ export const CORNER_CARDS = [
   { id: 'name-coloring', icon: '🖍️', title: 'השם שלכם כדף צביעה', text: 'מוצאים את השם, מדפיסים וצובעים. בחינם.', cta: 'לבחור שם ←', to: '/printables/name-coloring' },
   { id: 'riddle', icon: '❓', title: 'חידה אחת ליום', text: 'קצרה, חכמה ובחינם. תפתרו לפני כולם?', cta: 'לחידת היום ←', to: '/riddles/daily' },
   { id: 'duel', icon: '🤺', title: 'מי יותר טוב, אתם או החברים?', text: 'משחקים, שולחים קישור, ורואים מי ניצח. בחינם.', cta: 'לדו־קרב ←', to: '/duel' },
+  { id: 'phone-calendar', icon: '🗓️', title: 'החופשות, ישר ביומן בטלפון', text: 'מוסיפים פעם אחת, וכל חופשות בית הספר מופיעות ביומן שלכם. בחינם.', cta: 'להוסיף ליומן ←', to: '/school-holidays' },
   { id: 'courses', icon: '🎓', title: 'אקסל, וורד או קנבה?', text: 'לומדים בעברית, צעד אחרי צעד. השיעור הראשון בחינם.', cta: 'לשיעור הראשון ←', to: '/courses' },
   { id: 'crosswords', icon: '📰', title: 'תשבצים להדפסה, כמו בעיתון', text: 'משבצות גדולות, הגדרות בעברית ודף פתרון. בחינם.', cta: 'לתשבצים ←', to: '/adults/crosswords' },
   { id: 'bring', icon: '🧺', title: 'מי מביא מה?', text: 'רשימה אחת לכל ההורים. כל אחד תופס פריט בקישור, בחינם.', cta: 'לפתוח רשימה ←', to: '/tools/bring-list' },
@@ -40,12 +41,40 @@ export const CORNER_CARDS = [
   { id: 'differences', icon: '🔍', title: 'מצאו את ההבדלים', text: 'חיות, חלל, חגים ועוד. בלי שעון ובלי לחץ, בחינם.', cta: 'לשחק ←', to: '/online-games/find-differences' },
   { id: 'album', icon: '📸', title: 'כל התמונות מהמסיבה, במקום אחד', text: 'האורחים מעלים תמונות מהטלפון לאלבום משותף.', cta: 'לפתוח אלבום ←', to: '/party-album' },
   { id: 'supplier-join', icon: '🏅', title: 'יש לכם עסק לימי הולדת?', text: '50 העסקים הראשונים נכנסים ללוח שלנו בחינם, כמייסדים.', cta: 'להצטרף ←', to: '/suppliers/join' },
+  { id: 'allergy', icon: '🥜', title: 'בגן לא אוכלים בוטנים?', text: 'שלטים ומדבקות לאלרגיות, עם השם של הילד. מדפיסים בחינם.', cta: 'לשלטים ←', to: '/printables/allergy-signs' },
   { id: 'draw', icon: '✍️', title: 'גם אתם יודעים לצייר', text: 'ציורים צעד אחר צעד, מפילים ועד חלליות. בחינם.', cta: 'לבחור ציור ←', to: '/how-to-draw' },
   { id: 'eretz-ir', icon: '🌍', title: 'ארץ עיר, ישר במסך', text: 'בוחרים אות ומתחילים. יש גם דוגמאות למי שנתקע.', cta: 'לשחק ←', to: '/tools/eretz-ir' },
 ]
 // Never over a game, a test, a form of an event or a workspace, and nowhere that promises "no ads".
 const QUIET = [...NO_SPONSOR, '/iq-test', '/personality-test', '/rsvp', '/classroom', '/brain-games', '/board', '/pay', '/daily-crossword', '/tools/memory-movie', '/tools/video-maker', '/tools/photo-video', '/tools/collage', '/courses', '/typing', '/tools/reaction-test', '/tools/number-memory-test', '/tools/eretz-ir', '/secret-friend', '/thank-you-wall', '/tools/bring-list', '/party-album', '/duel', '/live']
 export const cornerQuiet = path => QUIET.some(p => matchesPlacement(p, path))
+
+// Cards of the hour and of the week (owner, 28.12.2026: bedtime in the evening, the morning routine in the morning, Shabbat from Wednesday, and a day
+// that has something special gets shown more). Israel time. `hours` [from, to), `days` 0 = Sunday, `from`/`until` = dates, the last one included.
+export const TIMELY_CARDS = [
+  { id: 'bedtime', icon: '🌙', title: 'סיפור לפני השינה?', text: 'סיפורים קצרים בעברית, לקרוא יחד או להאזין. בחינם.', cta: 'לבחור סיפור ←', to: '/stories', hours: [17, 24] },
+  { id: 'evening', icon: '🛁', title: 'ערב רגוע, צעד אחרי צעד', text: 'לוח עם תמונות: מקלחת, שיניים, סיפור. בוחרים, מסדרים ומדפיסים.', cta: 'להכין לוח ←', to: '/printables/routine-chart', hours: [17, 24] },
+  { id: 'morning', icon: '☀️', title: 'יוצאים מהבית בזמן', text: 'שגרת בוקר עם טיימר: משימה אחרי משימה, בלי לצעוק.', cta: 'להתחיל ←', to: '/family/morning-routine', hours: [6, 9] },
+  { id: 'morning-chart', icon: '⏰', title: 'לוח בוקר לילדים', text: 'בוחרים משימות עם תמונות, מסדרים ומדפיסים. בחינם.', cta: 'להכין לוח ←', to: '/printables/routine-chart', hours: [6, 12] },
+  { id: 'shabbat', icon: '🕯️', title: 'מתי נכנסת השבת?', text: 'זמני הדלקת נרות והבדלה בעיר שלכם, גם להדפסה.', cta: 'לזמני השבת ←', to: '/shabbat-times', days: [3, 4, 5], hours: [0, 16] },
+  { id: 'parasha', icon: '📜', title: 'פרשת השבוע לילדים', text: 'סיכום קצר, שאלות לשולחן שבת ודפים להדפסה.', cta: 'לפרשה ←', to: '/parasha', days: [3, 4, 5], hours: [0, 16] },
+  { id: 'day-hebrew', icon: '🔤', title: 'יום השפה העברית ב־31.12', text: 'פעילויות מוכנות לכיתה ולבית, בחינם.', cta: 'לפעילויות ←', to: '/holidays/hebrew-language-day', from: '2026-12-28', until: '2026-12-31' },
+  { id: 'day-gananet', icon: '🌷', title: 'יום הגננת מתקרב', text: 'רעיונות למתנה ולכרטיס תודה, גם ברגע האחרון.', cta: 'לרעיונות ←', to: '/gifts/gananet', from: '2027-01-03', until: '2027-01-11' },
+  { id: 'day-tubishvat', icon: '🌳', title: 'ט״ו בשבט מגיע', text: 'משחקים, דפי עבודה והגדה לסדר, בחינם.', cta: 'לט״ו בשבט ←', to: '/holidays/tu-bishvat', from: '2027-01-12', until: '2027-01-24' },
+  { id: 'day-family', icon: '👨‍👩‍👧', title: 'יום המשפחה בפתח', text: 'פעילויות, עץ משפחה ומתנות קטנות.', cta: 'ליום המשפחה ←', to: '/holidays/family-day', from: '2027-01-31', until: '2027-02-07' },
+  { id: 'day-purim', icon: '🎭', title: 'למה מתחפשים השנה?', text: 'רעיונות לתחפושות לפורים, גם מדברים שיש בבית.', cta: 'לתחפושות ←', to: '/holidays/purim/costumes', from: '2027-03-01', until: '2027-03-23' },
+]
+const clock = now => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jerusalem', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23', weekday: 'short' }).formatToParts(now).map(x => [x.type, x.value])); return { date: `${p.year}-${p.month}-${p.day}`, hour: Number(p.hour), day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday) } }
+export function timelyCards(now = Date.now()) {
+  const t = clock(now)
+  return TIMELY_CARDS.filter(c => (!c.hours || t.hour >= c.hours[0] && t.hour < c.hours[1]) && (!c.days || c.days.includes(t.day)) && (!c.from || t.date >= c.from && t.date <= c.until))
+}
+// The card of this visitor: a card of the hour in 6 of 10 cases when there is one, otherwise the next of the list. [card, its place or null]
+export function pickCorner(path, i, isHidden = () => false, now = Date.now(), random = Math.random) {
+  const timely = timelyCards(now).filter(c => !matchesPlacement(c.to, path) && !isHidden(c.id))
+  if (timely.length && random() < 0.6) return [timely[Math.floor(random() * timely.length)], null]
+  return nextCorner(path, i, isHidden, now)
+}
 
 // The next card after place `i` that fits this page: [card, its place] or null.
 export function nextCorner(path, i, isHidden = () => false, now = Date.now()) {

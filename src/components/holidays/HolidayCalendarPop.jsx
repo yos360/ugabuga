@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { CALENDAR_HOST, calendarPath } from '../../utils/holidayCalendar'
 import { logInviteCta } from '../../utils/liveActivity'
 import CornerCard from '../ui/CornerCard'
+import { markPop, popSeenToday } from '../../utils/onePop'
 
 // The corner card of every holiday page (owner 22.12.2026): offers the holiday reminders calendar a few seconds after
 // the visitor arrives. Once per visit, and never again after it was added; then the usual corner cards take the place.
@@ -9,7 +10,7 @@ import CornerCard from '../ui/CornerCard'
 const DONE = 'buga-holiday-calendar'
 const NAMES = [[/hanuk|dreidel/, 'חנוכה'], [/tu-?bishvat/, 'ט״ו בשבט'], [/purim/, 'פורים'], [/pesach|passover/, 'פסח'], [/haatzmaut/, 'יום העצמאות'], [/lag-?baomer/, 'ל״ג בעומר'],
   [/shavuot/, 'שבועות'], [/rosh-?hashana/, 'ראש השנה'], [/yom-?kippur/, 'יום כיפור'], [/sukkot/, 'סוכות'], [/sigd/, 'חג הסיגד']]
-const offered = () => { try { return !!(localStorage.getItem(DONE) || sessionStorage.getItem(DONE)) } catch { return true } }
+const offered = () => { try { return popSeenToday() || !!(localStorage.getItem(DONE) || sessionStorage.getItem(DONE)) } catch { return true } }
 const mark = store => { try { store().setItem(DONE, '1') } catch { /* private mode */ } }
 
 export default function HolidayCalendarPop({ pathname }) {
@@ -19,7 +20,8 @@ export default function HolidayCalendarPop({ pathname }) {
     let t
     const tryOpen = () => {
       if (document.hidden || document.querySelector('.buga-suggest')) { t = setTimeout(tryOpen, 4000); return }
-      mark(() => sessionStorage); setOpen(true)
+      if (popSeenToday()) return
+      mark(() => sessionStorage); markPop(); setOpen(true)
     }
     t = setTimeout(tryOpen, 6000)
     return () => clearTimeout(t)

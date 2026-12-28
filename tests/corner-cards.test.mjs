@@ -3,13 +3,13 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { AFFILIATE_TOPICS } from '../src/data/affiliate.js'
 import { RSVP_SPONSORS, SPONSORS } from '../src/data/sponsors.js'
-import { CORNER_CARDS, cornerQuiet, firstCorner, nextCorner } from '../src/data/cornerCards.js'
+import { CORNER_CARDS, TIMELY_CARDS, cornerQuiet, firstCorner, nextCorner, pickCorner, timelyCards } from '../src/data/cornerCards.js'
 import { actionText, adName, ads } from '../functions/api/dash.js'
 
 test('every corner card leads to a real page and has its own id', () => {
   const app = fs.readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8'), map = fs.readFileSync(new URL('../public/sitemap-static.xml', import.meta.url), 'utf8')
-  assert.equal(new Set(CORNER_CARDS.map(c => c.id)).size, CORNER_CARDS.length)
-  for (const c of CORNER_CARDS) assert.ok(app.includes(`path="${c.to}"`) || map.includes(`ugabuga.co.il${c.to}<`), c.to)
+  assert.equal(new Set([...CORNER_CARDS, ...TIMELY_CARDS].map(c => c.id)).size, CORNER_CARDS.length + TIMELY_CARDS.length)
+  for (const c of [...CORNER_CARDS, ...TIMELY_CARDS]) assert.ok(app.includes(`path="${c.to}"`) || map.includes(`ugabuga.co.il${c.to}<`), c.to)
 })
 test('another card each time, never one about the page itself or a closed one', () => {
   const seen = []; let i = 0
@@ -37,4 +37,18 @@ test('the numbers page says what was seen and pressed in words', () => {
   assert.match(adName('pop-rsvp'), /פופ־אפ: יש אירוע/)
   assert.deepEqual(ads([['pop-show', 9, 7], ['pop-iq', 2, 2]]), { seen: 7, list: [[adName('pop-iq'), 2]] })
   assert.equal(ads(null), null)
+})
+test('the hour, the week and special days bring their own cards, in Israel time', () => {
+  const at = iso => timelyCards(Date.parse(iso)).map(c => c.id)
+  assert.deepEqual(at('2027-02-16T19:00:00+02:00'), ['bedtime', 'evening'])
+  assert.deepEqual(at('2027-02-16T07:00:00+02:00'), ['morning', 'morning-chart'])
+  assert.deepEqual(at('2027-02-17T13:00:00+02:00'), ['shabbat', 'parasha'])
+  assert.deepEqual(at('2027-02-19T17:30:00+02:00'), ['bedtime', 'evening'])
+  assert.deepEqual(at('2027-02-16T13:00:00+02:00'), [])
+  assert.ok(at('2026-12-31T13:00:00+02:00').includes('day-hebrew')); assert.ok(!at('2027-01-01T13:00:00+02:00').includes('day-hebrew'))
+  const wed = Date.parse('2027-02-17T13:00:00+02:00')
+  assert.equal(pickCorner('/', 0, undefined, wed, () => 0)[0].id, 'shabbat'); assert.equal(pickCorner('/', 0, undefined, wed, () => 0.9)[0].id, 'iq')
+})
+test('one pop-up a day for each visitor', () => {
+  for (const f of ['ui/CornerCard', 'holidays/HolidayCalendarPop']) assert.match(fs.readFileSync(new URL(`../src/components/${f}.jsx`, import.meta.url), 'utf8'), /popSeenToday\(\)[\s\S]*markPop\(\)/, f)
 })
