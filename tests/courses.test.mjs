@@ -16,6 +16,8 @@ for (const meta of own) {
   test(`course ${meta.slug}: lessons are complete, unique and in the sitemap`, async () => {
     const c = (await LOAD[meta.slug]()).default
     assert.equal(c.slug, meta.slug)
+    assert.equal(c.lessons.length, meta.lessons, 'lesson count shown on /courses')
+    assert.equal(Boolean(c.price), Boolean(meta.price), 'free or paid shown on /courses')
     assert.ok(c.seoTitle.length <= 70 && c.description && c.faq.length && c.about.length)
     assert.ok(sitemap.includes(`https://ugabuga.co.il/courses/${c.slug}<`), 'course home in sitemap')
     const slugs = new Set()
@@ -35,3 +37,11 @@ for (const meta of own) {
     }
   })
 }
+
+test('the counts written in the /courses FAQ fit the catalog', () => {
+  const page = readFileSync(new URL('../src/courses/CoursePages.jsx', import.meta.url), 'utf8')
+  const free = COURSES.filter(c => !c.price).length
+  assert.ok(page.includes(`${free} מתוך ${COURSES.length} הקורסים`))
+  assert.equal(COURSES.length - free, 6)
+  assert.ok(COURSES.every(c => c.lessons > 0 && c.topics.length))
+})

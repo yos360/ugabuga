@@ -154,7 +154,7 @@ export function TypingCourse() {
         'טיפים: דיוק לפני מהירות. עדיף להקליד לאט ונכון מאשר מהר עם טעויות — המהירות תגיע מעצמה. שבו זקוף, עם מרפקים צמודים לגוף, ואל תסתכלו על הידיים. עשר דקות ביום עדיפות על שעה פעם בשבוע. כשתרגישו בטוחים, נסו את מבחן המהירות או את משחק ההקלדה.',
       ]}
       faq={faq}
-      related={[{ label: 'מבחן מהירות הקלדה', href: '/typing/test' }, { label: 'הקלדה עיוורת באנגלית', href: '/typing/english' }, { label: 'משחק הקלדה לילדים', href: '/typing/game' }, { label: 'הכתבה אונליין', href: '/learn/dictation' }]}
+      related={[{ label: 'קורסים בחינם בעברית', href: '/courses' }, { label: 'מבחן מהירות הקלדה', href: '/typing/test' }, { label: 'הקלדה עיוורת באנגלית', href: '/typing/english' }, { label: 'משחק הקלדה לילדים', href: '/typing/game' }, { label: 'הכתבה אונליין', href: '/learn/dictation' }]}
     /></div>
   </Page>
 }

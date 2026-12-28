@@ -169,21 +169,43 @@ function LessonList({ course, done, current, open = true }) {
 }
 
 // ── /courses ───────────────────────────────
+// The first answer says 14 of 20 and six paid courses: tests/courses.test.mjs fails when the catalog no longer fits it.
 const HUB_FAQ = [
-  { q: 'הקורסים באמת בחינם?', a: 'כמעט כולם. כל הקורסים לילדים ולמשפחה חינמיים, בלי הרשמה ובלי כרטיס אשראי. הקורסים המקצועיים למבוגרים (אקסל, וורד, מצגות, קנבה ופייתון, 19.90 ₪ כל אחד, ובניית אתר עם Claude) הם בתשלום חד־פעמי, והשיעור הראשון בכל אחד פתוח לכולם.' },
+  { q: 'הקורסים באמת בחינם?', a: 'רובם. 14 מתוך 20 הקורסים חינמיים לגמרי, בלי הרשמה ובלי כרטיס אשראי. שישה קורסים (אקסל, וורד, מצגות, קנבה ופייתון, 19.90 ₪ כל אחד, ובניית אתר עם Claude, 299 ₪) הם בתשלום חד־פעמי, והשיעור הראשון בכל אחד פתוח לכולם.' },
   { q: 'צריך להירשם כדי לשמור התקדמות?', a: 'לא. ההתקדמות נשמרת בדפדפן שבו למדתם, ושיעור שעברתם מסומן ב־✅.' },
-  { q: 'למי מתאימים הקורסים?', a: 'לילדים מכיתה ד׳ ומעלה, להורים ולמבוגרים שמתחילים מאפס. כל קורס כתוב בעברית פשוטה, עם שיעורים קצרים של 5 עד 10 דקות.' },
+  { q: 'למי מתאימים הקורסים?', a: 'לילדים, להורים, למורים ולמבוגרים שמתחילים מאפס. אנגלית מתאימה מגיל 5 יחד עם ההורים, שחמט מגיל 6, סקראץ׳ ובטיחות ברשת מכיתה ב׳, ורוב קורסי המחשב מכיתה ד׳ או ה׳. ליד כל קורס כתוב למי הוא מיועד.' },
+  { q: 'יש קורס אקסל או וורד בחינם?', a: 'השיעור הראשון בכל אחד מהם פתוח בחינם, עם התרגול. הקורס המלא עולה 19.90 ₪ בתשלום אחד: 10 שיעורים באקסל, 9 בוורד. קורס גוגל לתלמידים חינם כולו, ולומדים בו גם Docs למסמכים וגם Sheets לטבלאות.' },
+  { q: 'מקבלים תעודה בסוף?', a: 'לא. אלה קורסים ללימוד עצמי, בלי תעודה רשמית. בסוף שיעור יש תרגול או חידון קצר, כדי לדעת שהבנתם.' },
+]
+const FREE_COURSES = COURSES.filter(c => !c.price), PAID_COURSES = COURSES.filter(c => c.price)
+const HUB_FILTERS = [
+  ['all', 'הכול', () => true],
+  ['free', 'בחינם', c => !c.price],
+  ['computers', 'מחשבים', c => c.topics.includes('computers')],
+  ['kids', 'לילדים ולנוער', c => c.topics.includes('kids')],
+  ['family', 'להורים ולמורים', c => c.topics.includes('family')],
+  ['adults', 'למבוגרים', c => c.topics.includes('adults')],
 ]
 export function CoursesHub() {
+  const [filter, setFilter] = useState('all')
+  const list = COURSES.filter(HUB_FILTERS.find(([id]) => id === filter)[2])
   return <Page>
-    <SEO title="קורסים בעברית — וורד, אקסל, הקלדה ועוד" description="קורסים בעברית לילדים, הורים ומבוגרים: וורד למתחילים, אקסל עם גיליון חי, הקלדה עיוורת ועוד, ורובם בחינם. שיעורים קצרים, תרגול וחידון, בלי הרשמה." path={COURSES_BASE} structuredData={faqSchema(HUB_FAQ)} />
+    <SEO title={`קורסים בחינם בעברית: ${FREE_COURSES.length} קורסים אונליין בלי הרשמה`} description={`${FREE_COURSES.length} קורסים אונליין בחינם בעברית, לילדים, להורים ולמבוגרים: גוגל, סקראץ׳, הקלדה עיוורת, אנגלית, שחמט ועוד. באקסל ובוורד השיעור הראשון חינם. בלי הרשמה.`} path={COURSES_BASE} structuredData={faqSchema(HUB_FAQ)} />
     <Breadcrumbs items={crumbs({ label: 'קורסים' })} />
-    <h1 className="text-4xl sm:text-5xl text-center mb-2"><span aria-hidden="true">🎓 </span>קורסים</h1>
-    <p className="text-center text-lg mb-6">שיעורים קצרים בעברית, עם תרגול וחידון. רוב הקורסים חינם, בלי הרשמה.</p>
-    <div className="cr-grid">{COURSES.map(c => <Link key={c.slug} to={hrefOf(c)} className="cr-card">
-      <span aria-hidden="true" className="cr-ic">{c.emoji}</span><b>{c.title}</b><span>{c.short}</span><small>{c.who}</small>{c.price && <small className="cr-badge">{c.price} ₪ · שיעור ראשון חינם</small>}
+    <h1 className="text-4xl sm:text-5xl text-center mb-2"><span aria-hidden="true">🎓 </span>קורסים אונליין בעברית</h1>
+    <p className="text-center text-lg mb-2">{FREE_COURSES.length} קורסים חינם מההתחלה ועד הסוף, בלי הרשמה ובלי כרטיס אשראי: גוגל, הקלדה עיוורת, סקראץ׳, אנגלית, שחמט, פסנתר ועוד.</p>
+    <p className="text-center mb-6">באקסל, וורד, מצגות, קנבה ופייתון השיעור הראשון חינם, וכל קורס מלא עולה 19.90 ₪ פעם אחת.</p>
+    <div className="cr-filter" role="group" aria-label="סינון קורסים">{HUB_FILTERS.map(([id, label, fits]) =>
+      <button key={id} type="button" className="cr-opt" aria-pressed={filter === id} onClick={() => setFilter(id)}>{label} ({COURSES.filter(fits).length})</button>)}</div>
+    <div className="cr-grid">{list.map(c => <Link key={c.slug} to={hrefOf(c)} className="cr-card">
+      <span aria-hidden="true" className="cr-ic">{c.emoji}</span><b>{c.title}</b><span>{c.short}</span><small>{c.who}</small><small className="cr-badge">{c.lessons} שיעורים · {c.price ? `${c.price} ₪, שיעור ראשון חינם` : 'חינם'}</small>
     </Link>)}</div>
-    <div className="mt-12"><SeoBody paragraphs={['כל קורס בנוי משיעורים קצרים: הסבר פשוט, תרגול שעושים במחשב, וחידון קצר שבודק שהבנתם. אפשר ללמוד לפי הסדר, או לקפוץ ישר לשיעור שצריך.']} faq={HUB_FAQ} related={[{ label: 'בינה מלאכותית', href: '/learn/ai' }, { label: 'תכנות לילדים', href: '/learn/coding' }, { label: 'מחשבים', href: '/learn/computers' }]} /></div>
+    <h2 className="text-2xl font-bold mt-12 mb-3">מה חינם ומה בתשלום</h2>
+    <table className="cr-table">
+      <thead><tr><th scope="col">קורס</th><th scope="col">שיעורים</th><th scope="col">מחיר</th></tr></thead>
+      <tbody>{[...FREE_COURSES, ...PAID_COURSES].map(c => <tr key={c.slug}><th scope="row"><Link to={hrefOf(c)}>{c.title}</Link></th><td>{c.lessons}</td><td>{c.price ? `${c.price} ₪, הראשון חינם` : 'חינם'}</td></tr>)}</tbody>
+    </table>
+    <div className="mt-12"><SeoBody paragraphs={['כל קורס בנוי משיעורים קצרים, רובם של 5 עד 15 דקות: הסבר פשוט ותרגול שעושים לבד, וברוב הקורסים גם חידון קצר. אפשר ללמוד לפי הסדר, או לקפוץ ישר לשיעור שצריך. רשימת כל השיעורים פתוחה בעמוד של כל קורס.']} faq={HUB_FAQ} related={[{ label: 'בינה מלאכותית', href: '/learn/ai' }, { label: 'תכנות לילדים', href: '/learn/coding' }, { label: 'מחשבים', href: '/learn/computers' }]} /></div>
   </Page>
 }
 

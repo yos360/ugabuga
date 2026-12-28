@@ -287,7 +287,7 @@ export const MENU_DOMAINS = [
           { to: '/tools/reaction-test', label: 'מבחן זמן תגובה', icon: '⚡' },
           { to: '/tools/cps-test', label: 'מבחן קליקים (CPS)', icon: '🖱️' },
           { to: '/excel', label: 'קורס אקסל', icon: '📗' },
-          { to: '/courses', label: 'כל הקורסים החינמיים', icon: '🎓' },
+          { to: '/courses', label: 'כל הקורסים בעברית', icon: '🎓' },
           { to: '/printables/tanakh-projects', label: 'עבודות בתנ״ך', icon: '📜' },
           { to: '/printables/roots-project', label: 'עבודת שורשים', icon: '🌳' },
         ],

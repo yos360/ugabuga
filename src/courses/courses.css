@@ -52,3 +52,12 @@
 .cr-badge{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:999px;background:#fff3c4;border:1px solid #f0b429;color:#14162d!important;font-weight:700}
 .cr-locked{font-weight:800}
 .cr-stage{grid-column:1/-1;margin:14px 0 0;font-size:19px;font-weight:900}
+
+/* hub: filter buttons and the free / paid table */
+.cr-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 20px; }
+.cr-filter .cr-opt { color: #14162d; }
+.cr-filter .cr-opt[aria-pressed="true"] { border-color: #14162d; background: #7dd87a; }
+.cr-table { width: 100%; border-collapse: collapse; text-align: right; }
+.cr-table th, .cr-table td { padding: 10px 8px; border-bottom: 1px solid #e8e2d4; }
+.cr-table tbody th { font-weight: 700; }
+.cr-table a { text-decoration: underline; }

@@ -154,7 +154,7 @@ export function ExcelCourse() {
         'הגיליון באתר עובד כמו אקסל בעברית: עמודה A מימין, Enter יורד שורה, Tab עובר עמודה, F2 עורך תא, Ctrl+B מדגיש, Ctrl+D ממלא למטה ו-Ctrl+Z מבטל. בזמן הקלדת נוסחה אפשר ללחוץ על תא או לגרור על טווח, והכתובת נכנסת לנוסחה לבד.',
       ]}
       faq={FAQ}
-      related={[{ label: 'הקלדה עיוורת', href: '/typing' }, { label: 'בינה מלאכותית', href: '/learn/ai' }, { label: 'מבחן מהירות הקלדה', href: '/typing/test' }]}
+      related={[{ label: 'קורסים בחינם בעברית', href: '/courses' }, { label: 'הקלדה עיוורת', href: '/typing' }, { label: 'בינה מלאכותית', href: '/learn/ai' }, { label: 'מבחן מהירות הקלדה', href: '/typing/test' }]}
     /></div>
   </Page>
 }

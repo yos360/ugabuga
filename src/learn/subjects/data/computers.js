@@ -345,7 +345,7 @@ export const TOPICS = [
       { q: 'מה הקיצורים השימושיים במקלדת?', a: 'Ctrl+C מעתיק, Ctrl+V מדביק, Ctrl+X גוזר, Ctrl+Z מבטל, Ctrl+S שומר ו־Ctrl+F מחפש. במחשבים מסוג אחד משתמשים במקש Command במקום Ctrl.' }
     ],
     related: ['what-is-a-computer', 'inside-the-computer', 'smartphones'],
-    more: [{ to: '/typing', emoji: '⌨️', title: 'הקלדה עיוורת', desc: 'תרגול הקלדה בעברית ובאנגלית בלי להסתכל על המקלדת.' }]
+    more: [{ to: '/typing', emoji: '⌨️', title: 'הקלדה עיוורת', desc: 'תרגול הקלדה בעברית ובאנגלית בלי להסתכל על המקלדת.' }, { to: '/courses', emoji: '🎓', title: 'קורסים אונליין בעברית', desc: 'גוגל, סקראץ׳, בטיחות ברשת ועוד, בחינם ובלי הרשמה.' }]
   },
   {
     slug: 'hardware-and-software',
