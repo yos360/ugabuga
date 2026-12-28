@@ -1,7 +1,7 @@
 # Supplier films for Instagram and TikTok (owner, 28.12.2026)
 He said: every day a film that invites businesses to join as suppliers, "real, high-quality, beautiful": a cake, a play room and so on, made with Unlimited; the first 50 join
 free and are the founders, after that it costs money. Free from start to end.
-1. Read the places left on https://ugabuga.co.il/advertise ("נשארו N מתוך 50 מקומות") and write that number in `films.json`. **Never "last places" while many are left.** Visits: the number on the supplier page.
+1. **No number of places left (owner, 28.12.2026 19:24): write "מהרו להירשם לפני שנגמר".** Do not claim that few places are left while many are. Visits: the number on the supplier page.
 2. Magnific website, project "Personal project" (never a client's project), Video, Kling 2.5, 720, 5 s, 9:16, "∞ ON", the button must say credit-free. Three clips per film, no faces, no text, no logo.
 3. The shell cannot reach Magnific's files. In the tab: fetch the clip (address from `creations_get`), re-encode to AV1 1.2 Mbit in an IVF file with VideoEncoder, and read the base64 in pieces of 48,000 characters
    (`<main>` + get_page_text, 20 pairs in one browser_batch; the result is saved to a file). Join in Python, then ffmpeg to `$CLIPS/<name>.mp4`.
