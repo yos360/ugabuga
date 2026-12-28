@@ -16,6 +16,7 @@ import PlannerTeachers from '../components/owner/PlannerTeachers'
 import HomeExperiment, { KIND_EXPERIMENT, HOME_KINDS, KIND_LABEL } from '../components/owner/HomeExperiment'
 import SocialShares from '../components/owner/SocialShares'
 import SponsorClicks, { sponsorName } from '../components/owner/SponsorClicks'
+import StayReport from '../components/owner/StayReport'
 import { SupplierExperiment, PollSummary } from '../components/owner/SupplierExperiment'
 import ExpertViews from '../components/owner/ExpertViews'
 import Payments, { SaleLine, usePayments, useSales } from '../components/owner/Payments'
@@ -693,6 +694,7 @@ export default function OwnerActivityReport() {
           { id: 'experts', title: '🎓 המומחים של עוגה בוגה', preview: [<span key='e'>כמה נכנסו לדף המומחים ולכל מאמר של מומחה</span>], render: () => <ExpertViews from={from} to={to} tick={tick} /> },
           { id: 'polls', title: '🗳️ מה אתם אומרים? (הסקר היומי)', preview: [<span key='p'>כמה הצביעו בשאלה היומית בדף הבית ומה ענו</span>], render: () => <PollSummary from={from} to={to} tick={tick} /> },
           { id: 'sponsors', title: '📣 לחיצות על באנרים', preview: [<span key="b">כמה לחצו על באנר הפרסומת (למשל אאורקה) בתקופה שנבחרה</span>], render: () => <SponsorClicks from={from} to={to} tick={tick} pageName={pageName} /> },
+          { id: 'stay', title: '🚪 נשארים או בורחים?', preview: [<span key="y">האם הבאנרים והפופ־אפים מבריחים אנשים: אותן שעות ב־14 הימים האחרונים</span>], render: () => <StayReport tick={tick} /> },
           { id: 'classroom', title: '🎓 גוגל קלאסרום', preview: [<span key="c">כמה שיתפו דפים לקלאסרום וכמה נכנסו משם</span>], render: () => <ClassroomShares tick={tick} /> },
           { id: 'calendar', title: '📅 תזכורות ומנויים ביומן', preview: [<span key="c">חגים, שבת, דף שבועי, חופשות ויום הולדת: כמה הוסיפו ליומן ומאיפה</span>], render: () => <CalendarReminders tick={tick} /> },
           { id: 'rsvp-steps', title: '✅ מסלול אישורי הגעה: מביקור ועד „אני רוצה את החבילה”', preview: [<span key="r">כמה מבקרים בכל שלב, 30 ימים אחרונים</span>], render: () => <RsvpSteps tick={tick} /> },
