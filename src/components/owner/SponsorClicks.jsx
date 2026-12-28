@@ -9,7 +9,7 @@ import { promoName } from '../../data/promoNames'
 // A click = someone pressed the banner's link (it opens the advertiser's site in a new tab).
 // The owner's own browser is never counted.
 // The RSVP supplier cards and their empty "advertise here" slot are counted like any banner.
-const SPONSORS = [...SITE_SPONSORS, ...CORNER_CARDS.map(c => ({ id: `pop-${c.id}`, active: true })), ...OWN_BANNERS.map(b => ({ id: b.id, active: true })), ...RSVP_SPONSORS, { id: 'home-iq', active: true }, { id: 'club-wink', active: true }]
+const SPONSORS = [...SITE_SPONSORS, ...CORNER_CARDS.map(c => ({ id: `pop-${c.id}`, active: true })), ...OWN_BANNERS.map(b => ({ id: b.id, active: true })), ...RSVP_SPONSORS, { id: 'home-iq', active: true }, { id: 'home-games', active: true }, { id: 'club-wink', active: true }]
 export const sponsorName = promoName
 
 export default function SponsorClicks({ from, to, tick = 0, pageName }) {
