@@ -24,7 +24,7 @@ export default function PrintSuggestions({ detail, onFinish }) {
   const close = (reason, target) => {
     if (done.current) return
     done.current = true
-    if (target === '/iq-test') try { localStorage.setItem('buga-iq-nudge', String(Date.now())) } catch { /* ignore */ }
+    if (target === '/iq-test') try { localStorage.setItem('buga-corner-hide:iq', String(Date.now() + 14 * 864e5)) } catch { /* ignore */ }
     if (reason === 'clicked') trackPrintEvent('print_recommendation_clicked', { source_path: detail.path, target_path: target })
     else trackPrintEvent('print_recommendation_dismissed', { source_path: detail.path })
     if (!host) try { dialog.current?.hidePopover() } catch { /* unmounted by onFinish */ }

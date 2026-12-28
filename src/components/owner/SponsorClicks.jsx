@@ -2,15 +2,16 @@ import { useEffect, useState } from 'react'
 import { ownerSupabase } from '../../utils/ownerAuth'
 import { SPONSORS as SITE_SPONSORS, RSVP_SPONSORS } from '../../data/sponsors'
 import { OWN_BANNERS } from '../../data/ownBanners'
+import { CORNER_CARDS } from '../../data/cornerCards'
 
 // Clicks on sponsored banners (owner_sponsor_clicks), for the report's selected period.
 // A click = someone pressed the banner's link (it opens the advertiser's site in a new tab).
 // The owner's own browser is never counted.
 // The RSVP supplier cards and their empty "advertise here" slot are counted like any banner.
-const SPONSORS = [...SITE_SPONSORS, ...OWN_BANNERS.map(b => ({ id: b.id, name: `חדש בעוגה בוגה: ${b.title}`, active: true })), ...RSVP_SPONSORS.map(s => ({ ...s, name: `${s.name} (באישורי הגעה)` })), { id: 'rsvp-slot', name: 'המקום הפנוי לספק באישורי הגעה', active: RSVP_SPONSORS.some(s => s.active) }, { id: 'rsvp-iq', name: 'שורת מבחן ה־IQ באישורי הגעה', active: RSVP_SPONSORS.some(s => s.active) },
+const SPONSORS = [...SITE_SPONSORS, ...CORNER_CARDS.map(c => ({ id: `pop-${c.id}`, name: `פופ־אפ: ${c.title}`, active: true })), ...OWN_BANNERS.map(b => ({ id: b.id, name: `חדש בעוגה בוגה: ${b.title}`, active: true })), ...RSVP_SPONSORS.map(s => ({ ...s, name: `${s.name} (באישורי הגעה)` })), { id: 'rsvp-slot', name: 'המקום הפנוי לספק באישורי הגעה', active: RSVP_SPONSORS.some(s => s.active) }, { id: 'rsvp-iq', name: 'שורת מבחן ה־IQ באישורי הגעה', active: RSVP_SPONSORS.some(s => s.active) },
   { id: 'home-iq', name: 'באנר מבחן ה־IQ בדף הראשי', active: true }, { id: 'iq-nudge', name: 'חלונית מבחן ה־IQ בדפי חשיבה', active: true }, { id: 'iq-nudge-print', name: 'חלונית מבחן ה־IQ אחרי הדפסה', active: true }]
 const ALI_TOPICS = { travel: 'נסיעות', party: 'מסיבה', crafts: 'יצירה', speech: 'קלינאות', teacher: 'גננת ומורה', hanukkah: 'חנוכה' }
-export const sponsorName = id => SPONSORS.find(s => s.id === id)?.name || (String(id).startsWith('ali-') ? `עלי אקספרס · ${ALI_TOPICS[id.slice(4)] || id.slice(4)}` : String(id).startsWith('collage-promo-') ? 'הקופסה של יוצר הקולאז׳' : id)
+export const sponsorName = id => id === 'pop-show' ? 'ראו פופ־אפ' : SPONSORS.find(s => s.id === id)?.name || (String(id).startsWith('ali-') ? `עלי אקספרס · ${ALI_TOPICS[id.slice(4)] || id.slice(4)}` : String(id).startsWith('collage-promo-') ? 'הקופסה של יוצר הקולאז׳' : id)
 
 export default function SponsorClicks({ from, to, tick = 0, pageName }) {
   const [rows, setRows] = useState(null), [error, setError] = useState('')
