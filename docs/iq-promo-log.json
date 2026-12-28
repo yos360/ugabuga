@@ -452,5 +452,41 @@
   "status": "published 23:00, extra at the owner's request",
   "experiment": "suppliers",
   "text": "scripts/matchsticks film suppliers"
+ },
+ {
+  "date": "2026-12-28",
+  "kind": "video",
+  "platform": "youtube",
+  "url": "https://youtube.com/shorts/mhw_-2XwkUM",
+  "status": "published by the 08:00 local run",
+  "experiment": "matchsticks",
+  "text": "6-3=5, scripts/matchsticks film 2026-12-28"
+ },
+ {
+  "date": "2026-12-28",
+  "kind": "video",
+  "platform": "tiktok",
+  "url": "https://www.tiktok.com/@hellorwsvm8/video/7724232790127987986",
+  "status": "published by the 08:00 local run",
+  "experiment": "letter-sequence",
+  "text": "uploads/2026-12-28 (reels-daily): board puzzle 4, letter-sequence, /board?z=4; answers marked 1 to 4"
+ },
+ {
+  "date": "2026-12-28",
+  "kind": "video",
+  "platform": "facebook-page",
+  "url": "https://www.facebook.com/reel/4636568379952916",
+  "status": "published by the 08:00 local run",
+  "experiment": "letter-sequence",
+  "text": "uploads/2026-12-28 (reels-daily): board puzzle 4, letter-sequence, /board?z=4; answers marked 1 to 4"
+ },
+ {
+  "date": "2026-12-28",
+  "kind": "video",
+  "platform": "instagram",
+  "url": "https://www.instagram.com/ugabuga.co.il/reels/",
+  "status": "published by the 08:00 local run",
+  "experiment": "letter-sequence",
+  "text": "uploads/2026-12-28 (reels-daily): board puzzle 4, letter-sequence, /board?z=4; answers marked 1 to 4"
  }
 ]

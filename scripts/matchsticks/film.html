@@ -87,9 +87,9 @@ if(sup)C.tiles.forEach(([e,n],i)=>{const last=i==5,k=2-i%3,X=W/2+(k-1)*318,Y=590
    digit(C.digits[0],-330,top);digit(C.digits[1],-20,top);digit(C.digits[2],330,top);
    x.lineCap='round';x.strokeStyle='#fff';x.lineWidth=18;x.beginPath();x.moveTo(-218,mid);x.lineTo(-142,mid);if(C.op=='+'){x.moveTo(-180,mid-38);x.lineTo(-180,mid+38)}x.moveTo(132,mid-20);x.lineTo(208,mid-20);x.moveTo(132,mid+20);x.lineTo(208,mid+20);x.stroke();
    txt(C.signs,0,166,36,'#dfe5ff',{st:0,w:600})});
-  [-330,-20,330].forEach((dx,i)=>at(W/2+dx+(i==1?46:0),930,pop(t,1.4+i*.4)*(t>T0&&t<T1?1+.05*Math.sin(t*6+i*2):1),()=>{x.fillStyle='#0d0f2e';x.beginPath();x.arc(2,8,62,0,7);x.fill();x.fillStyle=C.oc[i];x.strokeStyle='#0d0f2e';x.lineWidth=8;x.beginPath();x.arc(0,0,60,0,7);x.fill();x.stroke();txt(C.letters[i],0,5,78,'#fff',{st:12})}));
-  for(let i=0;i<3;i++){const dx=[-330,-20,330][i]+(i==1?46:0),a=cl((t-1.4-i*.4)/.3);if(a>0){x.globalAlpha=a;x.fillStyle='#fff';x.beginPath();x.moveTo(W/2+dx,848);x.lineTo(W/2+dx-16,868);x.lineTo(W/2+dx+16,868);x.fill();x.globalAlpha=1}}
-  at(W/2,1065,pop(t,2.7),()=>txt(C.q,0,0,76,'#fff',{max:940}));
+  [-330,-20,330].forEach((dx,i)=>at(W/2+dx+(i==1?46:0),930,pop(t,.2+i*.25)*(t>T0&&t<T1?1+.05*Math.sin(t*6+i*2):1),()=>{x.fillStyle='#0d0f2e';x.beginPath();x.arc(2,8,62,0,7);x.fill();x.fillStyle=C.oc[i];x.strokeStyle='#0d0f2e';x.lineWidth=8;x.beginPath();x.arc(0,0,60,0,7);x.fill();x.stroke();txt(C.letters[i],0,5,78,'#fff',{st:12})}));
+  for(let i=0;i<3;i++){const dx=[-330,-20,330][i]+(i==1?46:0),a=cl((t-.2-i*.25)/.3);if(a>0){x.globalAlpha=a;x.fillStyle='#fff';x.beginPath();x.moveTo(W/2+dx,848);x.lineTo(W/2+dx-16,868);x.lineTo(W/2+dx+16,868);x.fill();x.globalAlpha=1}}
+  at(W/2,1065,pop(t,1.1),()=>txt(C.q,0,0,76,'#fff',{max:940}));
   if(t>T0-.4&&t<T1){const L=cl((T1-t)/5),s=Math.max(1,Math.ceil(T1-Math.max(t,T0)));at(C.clk[0],C.clk[1],pop(t,T0-.4)*(1+.08*(1-cl(tick/.25))),()=>{x.fillStyle='#0d0f2e';x.beginPath();x.arc(0,0,104,0,7);x.fill();x.lineWidth=20;x.strokeStyle='#ffffff55';x.beginPath();x.arc(0,0,84,0,7);x.stroke();x.strokeStyle=s<=2?'#ff5a5a':'#5ce08a';x.beginPath();x.arc(0,0,84,-Math.PI/2,-Math.PI/2+Math.PI*2*L);x.stroke();txt(String(s),0,6,108,'#fff',{st:0})})}
 }
   if(t>=(sup?8:T1))at(W/2,1215,pop(t,sup?8:T1),()=>{box(-430,-66,860,132,'#ff5a5a');txt(C.ask,0,4,68,'#fff',{st:0,max:800})});
