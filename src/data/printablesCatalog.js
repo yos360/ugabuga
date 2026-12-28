@@ -32,6 +32,7 @@ const SHEET_EXTRA = {
   'number-strip': { type: 'organizer', grades: range(0, 2), pop: 5 },
   'letter-flashcards': { type: 'worksheet', grades: range(0, 1), pop: 6 },
   'word-cards': { type: 'worksheet', grades: range(0, 1), pop: 5 },
+  'vowel-reading-cards': { type: 'worksheet', grades: range(1, 2), pop: 5 },
   'sensory-communication-cards': { type: 'organizer', grades: range(0, 2), pop: 5 },
   'word-tracing': { type: 'worksheet', grades: range(0, 1), pop: 5 },
   'match-word': { type: 'worksheet', grades: range(0, 2), pop: 4 },

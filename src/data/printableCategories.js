@@ -53,6 +53,7 @@ export const categories = [
   { slug: 'sensory-communication-cards', href: '/printables/sensory-communication-cards', emoji: '🧩', title: 'כרטיסיות ויסות, תקשורת וסדר יום', count: 'חדש', desc: 'כרטיסי הרגעה, חושים, לוח תקשורת ורגשות, סדר יום, בקשת עזרה והליכת חיות — לגן ולחינוך המיוחד', special: true },
   { slug: 'letter-flashcards', href: '/printables/letter-flashcards', emoji: '🃏', title: 'כרטיסיות אותיות', count: 'חדש', desc: 'א׳–ת׳ ו־A–Z עם תמונה ומילה, 8 כרטיסיות בדף לגזירה', special: true },
   { slug: 'word-cards', href: '/printables/word-cards', emoji: '🗂️', title: 'כרטיסי מילים ראשונות', count: 80, desc: 'מילה ותמונה ב־10 נושאים, משחק התאמה ודף עבודה — עם ניקוד או בלי', special: true },
+  { slug: 'vowel-reading-cards', href: '/printables/vowel-reading-cards', emoji: '📖', title: 'כרטיסיות קריאה לפי תנועות', count: 96, desc: 'מילים מנוקדות בשש חפיסות: קמץ ופתח, שווא, חיריק, חולם ועוד', special: true },
   { slug: 'letters', href: '/letters', emoji: '🔤', title: 'לימוד אותיות בעברית', count: 22, desc: 'עמוד לכל אות: איך כותבים, מילים, משחק ודף תרגול', special: true },
   { slug: 'fine-motor', emoji: '✏️', title: 'מוטוריקה עדינה – מחולל', count: 'חדש', desc: 'מבוכים, עקיבה אחרי קווים והמשך דפוסים – דף חדש בכל לחיצה, לפי גיל ונושא', special: true },
   { slug: 'opposites', href: '/words/opposites', emoji: '🔄', title: 'הפכים – משחקים ודפי עבודה', count: 'חדש', desc: 'גדול–קטן, חם–קר: משחקים על המסך ודף עבודה חדש בכל לחיצה, לגן ולבית הספר', special: true },

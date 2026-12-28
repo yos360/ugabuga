@@ -1,6 +1,7 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-28', emoji: '📖', title: 'כרטיסיות קריאה לפי תנועות', blurb: 'חפיסה לכל תנועה: קמץ ופתח, שווא, חיריק, חולם ועוד. 16 מילים גדולות בכל חפיסה, רק עם סימנים שהילד כבר למד.', to: '/printables/vowel-reading-cards', kind: 'print' },
   { date: '2026-12-28', emoji: '💐', title: 'מתי יום המשפחה ויום הגננת?', blurb: 'הימים המיוחדים בגן ובבית הספר שאין בהם חופש, עם התאריך השנה, כמה ימים נשארו ורעיונות לכל יום. אפשר לשלוח לקבוצת ההורים.', to: '/school-holidays/special-days', kind: 'family' },
   { date: '2026-12-28', emoji: '🎯', title: 'מחוננים שלב ב׳: מה עושים אחרי המכתב', blurb: 'הילד הופנה, או דווקא לא? עדכננו את המועדים לשנה הזאת, איך הורים מגישים בקשה בעצמם, ומה באמת נבדק בכל שלב.', to: '/learn/gifted-test/stage-b', kind: 'learn' },
   { date: '2026-12-28', emoji: '📐', title: 'גאומטריה, הפעם עם הסיבה', blurb: '15 שיעורים לכיתות ד׳–ט׳, מזוויות ועד פיתגורס: רואים בשרטוט למה הנוסחה נכונה, פותרים חידון ומדפיסים. ויש עמוד לכל צורה ומושג.', to: '/learn/geometry', kind: 'learn' },
