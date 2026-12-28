@@ -254,14 +254,16 @@ export function sponsorCategory(id) {
   const clean = String(id || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 50)
   return clean ? `sponsor:${clean}` : null
 }
-export function logSponsorClick(id, pathname = location.pathname) {
+// The corner pop-up was seen (ui/CornerCard). Sent only for real people: it waits for a human sign like every page view, and is never a click.
+export const logCornerShow = (pathname = location.pathname) => logSponsorClick('pop-show', pathname, false)
+export function logSponsorClick(id, pathname = location.pathname, clicked = true) {
   const category = sponsorCategory(id)
   if (!category || excluded(pathname)) return
   const path = cleanPath(pathname), key = `${category}:${path}`
   if (Date.now() - (logged.get(key) || 0) < 3000) return
   logged.set(key, Date.now())
   // A click is itself a human sign; rpc() uses keepalive, so the request survives the new tab opening.
-  markHuman()
+  if (clicked) markHuman()
   visitorPromise ||= browserKey().catch(() => null)
   void visitorPromise.then(visitor => {
     dbQueue.push({ p_category: category, p_action: 'use', p_path: path, p_device: deviceType(), p_source: trafficSource(), p_visitor: visitor, p_seconds: null })
@@ -279,7 +281,7 @@ export function logInviteCta(context, toolPath) {
   const category = `invite-cta:${clean}`, key = `${category}:${path}`
   if (Date.now() - (logged.get(key) || 0) < 3000) return
   logged.set(key, Date.now())
-  markHuman()
+  if (clicked) markHuman()
   visitorPromise ||= browserKey().catch(() => null)
   void visitorPromise.then(visitor => {
     dbQueue.push({ p_category: category, p_action: 'use', p_path: path, p_device: deviceType(), p_source: trafficSource(), p_visitor: visitor, p_seconds: null })
@@ -294,7 +296,7 @@ export function logRsvpStep(step, bucket = null) {
   if (!category || excluded('/rsvp')) return
   if (Date.now() - (logged.get(category) || 0) < 3000) return
   logged.set(category, Date.now())
-  markHuman()
+  if (clicked) markHuman()
   visitorPromise ||= browserKey().catch(() => null)
   void visitorPromise.then(visitor => {
     dbQueue.push({ p_category: category, p_action: 'use', p_path: '/rsvp', p_device: deviceType(), p_source: trafficSource(), p_visitor: visitor, p_seconds: null })

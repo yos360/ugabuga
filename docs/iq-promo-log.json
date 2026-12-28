@@ -488,5 +488,30 @@
   "status": "published by the 08:00 local run",
   "experiment": "letter-sequence",
   "text": "uploads/2026-12-28 (reels-daily): board puzzle 4, letter-sequence, /board?z=4; answers marked 1 to 4"
+ },
+ {
+  "date": "2026-12-28",
+  "kind": "fb",
+  "group": "סבתות וסבים נכדים ונכדות - יוצרים יחדיו בזמן איכות",
+  "url": "https://www.facebook.com/groups/854886967961978/posts/30233266606363958/",
+  "status": "published (joined as עוגה בוגה, no rules listed)",
+  "text": "🧩 רעיון לזמן איכות עם הנכדים בחופשה: מסע ה-IQ של בוגה — הרפתקה מונפשת בעברית, עם חידות היגיון שפותרים ביחד, שלב אחרי שלב. סבתא קוראת, הנכדים מנחשים, וכולם מתווכחים מה התשובה 😄 בחינם ובלי הרשמה 👇 https://ugabuga.co.il/iq-test/quest ספרו לנו בתגובות מי פתר ראשון — אתם או הנכדים?"
+ },
+ {
+  "date": "2026-12-28",
+  "kind": "fb",
+  "group": "לנצח את המשחק - למידה חוויתית",
+  "url": "https://www.facebook.com/groups/gamesandlearning",
+  "status": "pending (join request as עוגה בוגה waits for admin approval; members can post only after approval; rules: links OK with a personal note or a question, paid products need admin approval) — nothing posted yet",
+  "text": ""
+ },
+ {
+  "date": "2026-12-28",
+  "kind": "video",
+  "platform": "all",
+  "url": "",
+  "status": "nothing to do: every network already has ✓ for today in TOPICS.md (reels-daily) by the 08:00 run",
+  "experiment": "letter-sequence",
+  "text": ""
  }
 ]

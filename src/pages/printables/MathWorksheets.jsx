@@ -296,7 +296,7 @@ export default function MathWorksheets({ preset: fixedPreset }) {
           'טיפ להורים: דף אחד ביום, 10 דקות, עדיף על חמישה דפים בסוף השבוע. אם הילד מתקשה, חזרו לתחום קטן יותר או לתרגילים עם ציורים.',
         ]}
         faq={faq}
-        related={c ? nearby(EXTRA_LINKS, (_, i) => i === Math.max(0, MATH_PAGE_SLUGS.indexOf(preset)) % EXTRA_LINKS.length, 3) : [{ label: 'לימוד אותיות בעברית', href: '/letters' }, { label: 'מספרים למעבר בעיפרון', href: '/printables/numbers' }, { label: 'הכנה לכיתה א׳', href: '/classroom/first-grade' }]}
+        related={c ? nearby(EXTRA_LINKS, (_, i) => i === Math.max(0, MATH_PAGE_SLUGS.indexOf(preset)) % EXTRA_LINKS.length, 3) : [{ label: 'לימוד אותיות בעברית', href: '/letters' }, { label: 'מספרים למעבר בעיפרון', href: '/printables/numbers' }, { label: 'חידות גפרורים להדפסה, חשבון בצורת משחק', href: '/online-games/matchsticks' }, { label: 'הכנה לכיתה א׳', href: '/classroom/first-grade' }]}
       />
 
       {print && <PrintPreview copies={false} title={sheetTitle} onClose={() => setPrint(false)} onRefresh={() => setSeed(newSeed())}>{printPages}</PrintPreview>}

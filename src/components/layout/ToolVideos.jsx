@@ -1,3 +1,4 @@
+import ClubWink from '../../club/ClubWink'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import VideoFacade from '../ui/VideoFacade'
@@ -6,7 +7,7 @@ import { videosForPath, videoSchema } from '../../data/videos'
 // "How it works" video(s) under a tool page (src/data/videos.js decides which pages). Lazy-loaded by
 // Layout only when the page has a video; prerendering waits for it, so the VideoObject data below
 // is part of the page's static HTML.
-export default function ToolVideos({ pathname }) {
+function Videos({ pathname }) {
   const videos = videosForPath(pathname)
   if (!videos.length) return null
   const allShort = videos.every(v => v.kind === 'short')
@@ -30,3 +31,6 @@ export default function ToolVideos({ pathname }) {
     </section>
   )
 }
+
+// The link to the club for adults 60 plus sits here, right under the content, so it costs nothing in the main bundle.
+export default function ToolVideos(props) { return <><ClubWink pathname={props.pathname} /><Videos {...props} /></> }

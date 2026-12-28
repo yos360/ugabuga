@@ -1,0 +1,54 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { AFFILIATE_TOPICS } from '../src/data/affiliate.js'
+import { RSVP_SPONSORS, SPONSORS } from '../src/data/sponsors.js'
+import { CORNER_CARDS, TIMELY_CARDS, cornerQuiet, firstCorner, nextCorner, pickCorner, timelyCards } from '../src/data/cornerCards.js'
+import { actionText, adName, ads } from '../functions/api/dash.js'
+
+test('every corner card leads to a real page and has its own id', () => {
+  const app = fs.readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8'), map = fs.readFileSync(new URL('../public/sitemap-static.xml', import.meta.url), 'utf8')
+  assert.equal(new Set([...CORNER_CARDS, ...TIMELY_CARDS].map(c => c.id)).size, CORNER_CARDS.length + TIMELY_CARDS.length)
+  for (const c of [...CORNER_CARDS, ...TIMELY_CARDS]) assert.ok(app.includes(`path="${c.to}"`) || map.includes(`ugabuga.co.il${c.to}<`), c.to)
+})
+test('another card each time, never one about the page itself or a closed one', () => {
+  const seen = []; let i = 0
+  for (let k = 0; k < CORNER_CARDS.length; k++) { const [c, at] = nextCorner('/', i, undefined, Date.parse('2026-12-28')); seen.push(c.id); i = at + 1 }
+  assert.equal(new Set(seen).size, CORNER_CARDS.length)
+  assert.notEqual(nextCorner('/printables/calendar-2027', CORNER_CARDS.findIndex(c => c.id === 'calendar'))[0].id, 'calendar')
+  assert.notEqual(nextCorner('/', 0, id => id === 'iq')[0].id, 'iq')
+  assert.equal(nextCorner('/', 0, () => true), null)
+  assert.notEqual(nextCorner('/', CORNER_CARDS.findIndex(c => c.id === 'calendar'), undefined, Date.parse('2027-03-01'))[0].id, 'calendar')
+})
+test('a new visitor starts anywhere in the list, so every card is seen', () => {
+  assert.equal(firstCorner(() => 0), 0); assert.equal(firstCorner(() => 0.9999), CORNER_CARDS.length - 1)
+})
+test('the owner never sees a raw code', () => {
+  const ids = [...AFFILIATE_TOPICS.map(t => 'ali-' + t.id), ...SPONSORS.map(s => s.id), ...RSVP_SPONSORS.map(s => s.id), 'collage-promo-home', 'rsvp-slot', 'rsvp-iq', 'club-wink', 'something-new']
+  for (const id of ids) { assert.match(adName(id), /[א-ת]/, id); assert.ok(!adName(id).includes(id), id) }
+  assert.match(adName('ali-school'), /עלי אקספרס: לבית הספר/)
+})
+test('no pop-up in games, tests, event forms and pages without ads', () => {
+  for (const p of ['/online-games', '/online-games/matchsticks', '/adults/my-time', '/kids', '/iq-test', '/rsvp/wedding', '/admin/board', '/tools/memory-movie', '/typing/test']) assert.ok(cornerQuiet(p), p)
+  for (const p of ['/', '/printables/coloring', '/learn/reading/grade-3', '/unseen/english/grade-7']) assert.ok(!cornerQuiet(p), p)
+})
+test('the numbers page says what was seen and pressed in words', () => {
+  assert.deepEqual(actionText({ category: 'sponsor:pop-show', action: 'use' }), ['💬 ראו', 'פופ־אפ'])
+  assert.match(adName('pop-rsvp'), /פופ־אפ: יש אירוע/)
+  assert.deepEqual(ads([['pop-show', 9, 7], ['pop-iq', 2, 2]]), { seen: 7, list: [[adName('pop-iq'), 2]] })
+  assert.equal(ads(null), null)
+})
+test('the hour, the week and special days bring their own cards, in Israel time', () => {
+  const at = iso => timelyCards(Date.parse(iso)).map(c => c.id)
+  assert.deepEqual(at('2027-02-16T19:00:00+02:00'), ['bedtime', 'evening'])
+  assert.deepEqual(at('2027-02-16T07:00:00+02:00'), ['morning', 'morning-chart'])
+  assert.deepEqual(at('2027-02-17T13:00:00+02:00'), ['shabbat', 'parasha'])
+  assert.deepEqual(at('2027-02-19T17:30:00+02:00'), ['bedtime', 'evening'])
+  assert.deepEqual(at('2027-02-16T13:00:00+02:00'), [])
+  assert.ok(at('2026-12-31T13:00:00+02:00').includes('day-hebrew')); assert.ok(!at('2027-01-01T13:00:00+02:00').includes('day-hebrew'))
+  const wed = Date.parse('2027-02-17T13:00:00+02:00')
+  assert.equal(pickCorner('/', 0, undefined, wed, () => 0)[0].id, 'shabbat'); assert.equal(pickCorner('/', 0, undefined, wed, () => 0.9)[0].id, 'iq')
+})
+test('one pop-up a day for each visitor', () => {
+  for (const f of ['ui/CornerCard', 'holidays/HolidayCalendarPop']) assert.match(fs.readFileSync(new URL(`../src/components/${f}.jsx`, import.meta.url), 'utf8'), /popSeenToday\(\)[\s\S]*markPop\(\)/, f)
+})

@@ -374,6 +374,7 @@ const MemoryLetters = lazy(() => import('./pages/games/MemoryThemed').then(m => 
 const MemoryEnglish = lazy(() => import('./pages/games/MemoryThemed').then(m => ({ default: m.MemoryEnglish })))
 const MyTime = lazy(() => import('./pages/arcade/MyTime'))
 const MemorySeniors = lazy(() => import('./pages/games/MemoryThemed').then(m => ({ default: m.MemorySeniors })))
+const Club = lazy(() => import('./club/Club'))
 const AdultsHub = lazy(() => import('./adults/AdultPages').then(m => ({ default: m.AdultsHub })))
 const CrosswordList = lazy(() => import('./adults/AdultPages').then(m => ({ default: m.CrosswordList })))
 const CrosswordPage = lazy(() => import('./adults/AdultPages').then(m => ({ default: m.CrosswordPage })))
@@ -1291,6 +1292,9 @@ export default function App() {
               <Route path="/learn/history/concepts/:term" element={<ConceptPage key="history-ct" subjectKey="history" />} />
               <Route path="/learn/history/:slug/exam" element={<SubjectExam key="history-e" subjectKey="history" />} />
               <Route path="/learn/history/:slug" element={<SubjectTopic key="history" subjectKey="history" />} />
+              <Route path="/60-plus" element={<Club />} />
+              <Route path="/60-plus/records" element={<Club page="records" />} />
+              <Route path="/60-plus/street-games" element={<Club page="street" />} />
               <Route path="/adults" element={<AdultsHub />} />
               <Route path="/adults/crosswords" element={<CrosswordList />} />
               <Route path="/adults/crosswords/:id" element={<CrosswordPage />} />

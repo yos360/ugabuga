@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Suspense, lazy, useState } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
@@ -9,6 +9,8 @@ import { BRAIN_GAMES } from '../../arcade/brainRegistry.js'
 import { ARCADE } from '../../arcade/registry.js'
 import '../../arcade/arcade.css'
 
+// Lazy: keeps the main entry under its size limit (tests/entry-budget.mjs).
+const MatchstickDigits = lazy(() => import('../../arcade/MatchstickDigits.jsx'))
 const minAge = game => parseInt(game.ages, 10)
 // Filters of the hub: the age written on each game, and one main kind of thinking per game.
 const AGES = [['all', 'כל הגילאים'], ['5', 'גיל 3 עד 5'], ['6', 'גיל 6 ו־7'], ['8', 'מגיל 8']]
@@ -47,6 +49,7 @@ export default function BrainGamesPage({ topic = 'home' }) {
     {home ? <GameFinder games={games} /> : <div className="arc-grid">{games.map(game => <GameCard key={game.slug} game={game} />)}</div>}
     {home && <QuickAnswer q="איזה משחק חשיבה מתאים לאיזה גיל?" a="מתחילים במשחק שהגיל שלו מתאים, ועולים ברמה לפי מה שהילד נהנה ממנו. הגיל הוא המלצה, לא גבול." rows={[3, 4, 5, 6, 8].map(n => [`מגיל ${n}`, from(n)])} updated="2026-12-27" />}
     {content.sections.map(([title, text]) => <section className="arc-box" key={title} style={{ maxWidth: 880, margin: '24px auto', lineHeight: 1.85 }}><h2>{title}</h2><p>{text}</p></section>)}
+    {topic === 'matchsticks' && <Suspense fallback={<div style={{ minHeight: 700 }} />}><MatchstickDigits example /></Suspense>}
     <section className="arc-box arc-faq" style={{ maxWidth: 880, margin: '24px auto' }}><h2>שאלות נפוצות</h2>{content.faq.map(({ q, a }) => <div key={q}><h3>{q}</h3><p>{a}</p></div>)}</section>
     <nav className="arc-related" aria-label="מדריכי חשיבה נוספים">{Object.entries(BRAIN_PAGES).filter(([key]) => key !== topic).map(([key, page]) => <Link key={key} to={page.path}>{page.title}</Link>)}<Link to="/online-games">כל משחקי האונליין</Link></nav>
   </article>

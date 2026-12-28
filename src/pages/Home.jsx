@@ -297,6 +297,12 @@ export default function Home() {
       <div className="hp-chips"><PrintStrip /><ShoppingChip /><BringChip /><ElectionChip /></div>
       <a href={CHANNEL_GO} target="_blank" rel="noopener" className="mx-auto mt-4 flex min-h-[48px] w-fit items-center gap-2 rounded-full bg-[#25d366] px-5 font-bold text-white shadow-sm hover:bg-[#1ebe5b]">📲 דף חדש כל יום בוואטסאפ</a>
     </section>
+    {/* Owner, 28.12.2026: the free games without ads get a place of their own here. */}
+    <Link to="/adults/my-time" className="travel-spotlight games-spotlight" onClick={() => { try { logSponsorClick('home-games') } catch { /* ignore */ } }} aria-label="משחקים בחינם, בלי פרסומות במשחק">
+      <span className="travel-plane" aria-hidden="true">🎮</span>
+      <span className="travel-copy"><b>משחקים בחינם, בלי פרסומות באמצע</b><small>סוליטר, סודוקו, 2048 ומשחקי חשיבה. נפתח מיד, בלי הורדה ובלי הרשמה</small></span>
+      <span className="travel-cta">לשחק ←</span>
+    </Link>
     <NearViewport minHeight={300}><NewsToday /></NearViewport>
     <NearViewport minHeight={300}><ShapesDaily /></NearViewport>
     {BIRTHDAY_HOME_TRIAL ? <BirthdayHomeTrial /> : <RainBanner />}

@@ -540,6 +540,7 @@ export const MENU_DOMAINS = [
         title: 'פנאי למבוגרים', icon: '☕', to: '/adults',
         items: [
           { to: '/adults', label: 'פנאי למבוגרים — הכול בגדול', icon: '☕' },
+          { to: '/60-plus', label: 'החיים הטובים, 60 פלוס', icon: '☕' },
           { to: '/adults/my-time', label: 'הזמן שלי — משחקים מרגיעים', icon: '☕' },
           { to: '/daily-crossword', label: 'התשבץ היומי', icon: '✏️' },
           { to: '/adults/crosswords', label: 'תשחצים להדפסה', icon: '✏️' },

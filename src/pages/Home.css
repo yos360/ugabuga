@@ -182,3 +182,4 @@
 
 .hp-yossi{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;padding:18px;border:2px solid var(--border);border-radius:22px;background:#fff;text-align:center;font-size:1.08rem}
 .hp-yossi p{margin:0;flex:1 1 320px}.hp-yossi a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:14px;border:2px solid var(--ink);font-weight:800}
+.games-spotlight{margin-top:18px;border-color:#14532d;background:linear-gradient(115deg,#f0fdf4 0%,#bbf7d0 55%,#86efac 100%);box-shadow:4px 4px 0 #14532d;color:#052e16!important}

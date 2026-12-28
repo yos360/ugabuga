@@ -5,6 +5,7 @@ import { ACTIVITY_LABELS, ACTION_LABELS } from '../../src/utils/liveActivity.js'
 import { visitorName } from '../../src/utils/visitorNames.js'
 import { PRO_ITEMS } from '../../src/data/proItems.js'
 import { funnel } from '../_movie-funnel.js'
+import { promoName as adName } from '../../src/data/promoNames.js'
 const HASH = '04d4f42f99170781bc155e154bfc0f992733e55e152f1d1eb4a850c41ae565c6'
 const TZ = 'Asia/Jerusalem'
 const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('')
@@ -12,9 +13,14 @@ export const dayStart = (now = Date.now()) => {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(now).map(x => [x.type, +x.value]))
   return Math.floor(now / 1000) - p.hour * 3600 - p.minute * 60 - p.second
 }
+// Our own pop-ups and banners by their code, in words. The old corner card of the IQ test was "iq-nudge".
+export { adName }
+// { seen: people who saw a pop-up, list: [[name, clicks]] } from the rows of dash_ads: [code, times, people].
+export const ads = rows => rows && ({ seen: rows.find(r => r[0] === 'pop-show')?.[2] || 0, list: rows.filter(r => r[0] !== 'pop-show').map(r => [adName(r[0]), r[1]]).sort((a, b) => b[1] - a[1]) })
 export function actionText(r) {
   const cat = String(r.category || '')
-  if (cat.startsWith('sponsor:')) return ['לחצו על', '📣 ' + cat.slice(8)]
+  if (cat === 'sponsor:pop-show') return ['💬 ראו', 'פופ־אפ']
+  if (cat.startsWith('sponsor:')) return ['לחצו על', adName(cat.slice(8))]
   let last = ''
   try { last = decodeURIComponent(String(r.path || '').split('/').filter(Boolean).at(-1) || '') } catch { /* odd address */ }
   const base = ACTIVITY_LABELS[cat] || cat || 'עמוד'
@@ -64,7 +70,7 @@ export async function onRequestGet(ctx) {
   if (new URL(request.url).searchParams.has('top')) return Response.json(await cached(ctx, 'top14', 21600, () => rpc(env, 'dash_top', { p_days: 14 })).catch(() => []), { headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } })
   const t0 = dayStart(), from = new Date(t0 * 1000).toISOString(), PAID = "FROM ug_orders WHERE status = 'paid' AND pack != 'test' AND sum != '0'" // '0' = a gift from the board (board-gift.js)
   const safe = p => p.catch(() => null)
-  const [today, live, records, yesterday, all, last, sum, wait, sources, prev, steps, bought, peak, peakBest] = await Promise.all([
+  const [today, live, records, yesterday, all, last, sum, wait, sources, prev, steps, bought, peak, adsNow, adsPrev, peakBest] = await Promise.all([
     safe(cached(ctx, `today-${t0}`, 30, () => rpc(env, 'dash_today', { p_from: from }))),
     safe(cached(ctx, 'live', 9, () => rpc(env, 'dash_live'))),
     safe(cached(ctx, `records2-${t0}`, 86400, () => rpc(env, 'dash_records', { p_before: from }))),
@@ -80,10 +86,13 @@ export async function onRequestGet(ctx) {
     safe(env.DB.prepare(`SELECT COUNT(*) n ${PAID} AND pack LIKE 'movie%' AND paid_ts >= ?`).bind(t0).first()),
     // The most people at once: today, and the record of all the days before (owner, 27.12.2026).
     safe(cached(ctx, `peak-${t0}`, 60, () => rpc(env, 'dash_peak', { p_from: from, p_to: new Date().toISOString() }))),
+    // Our own pop-ups and banners: today, and yesterday until this very time (owner, 28.12.2026).
+    safe(cached(ctx, `ads-${t0}`, 60, () => rpc(env, 'dash_ads', { p_from: from, p_to: new Date().toISOString() }))),
+    safe(cached(ctx, `ads-prev-${t0}`, 300, () => rpc(env, 'dash_ads', { p_from: new Date(dayStart((t0 - 3600) * 1000) * 1000).toISOString(), p_to: new Date(Math.min(t0, Math.floor(Date.now() / 1000) - 86400) * 1000).toISOString() }))),
     safe(cached(ctx, `peak-best-${t0}`, 86400, () => rpc(env, 'dash_peak', { p_from: '2020-01-01T00:00:00Z', p_to: from }))),
   ])
   const log = steps?.results || [], movie = funnel(log, { paid: bought?.n || 0, name: v => { const w = visitorName(v); return w && `${w.emoji} ${w.name}` }, notes: log.filter(r => r.note).reverse().map(r => ({ t: r.ts, x: r.note, country: r.country })) })
-  return Response.json({ prev, movie, today, records, yesterday, now: live?.now ?? null, peak: { today: peak, best: peakBest }, board: wait ?? null, sources: sources ?? null,
+  return Response.json({ ads: ads(adsNow), adsPrev: ads(adsPrev), prev, movie, today, records, yesterday, now: live?.now ?? null, peak: { today: peak, best: peakBest }, board: wait ?? null, sources: sources ?? null,
     people: people(live?.rows || []),
     sale: all ? { ring: all.n, paid: all.n, last: last ? { t: last.paid_ts, sum: '₪' + last.sum, name: PRO_ITEMS.find(x => x.id === last.pack)?.name || last.pack } : null, c: sum?.c || 0, total: sum?.total || 0 } : null }, { headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } })
 }

@@ -31,7 +31,8 @@ const CARDS = [
   { to: '/printables/coloring/mandala-adults', emoji: '🎨', title: 'צביעה למבוגרים', text: 'מנדלות מצוירות בקווים דקים — עץ החיים, לוטוס ועוד.' },
   { to: '/printables/color-by-number', emoji: '🖌️', title: 'צביעה לפי מספרים', text: 'צובעים לפי המקרא ומגלים את הציור.' },
   { to: '/iq-test', emoji: '💡', title: 'מבחן IQ בעברית', text: '25 שאלות חשיבה, חמש דוגמאות פתורות וטבלה שמסבירה כל ציון.' },
-  { to: '/brain-games', emoji: '🧠', title: 'משחקי חשיבה', text: 'גפרורים, חציית הנהר, אורות כבויים — לאתגר את הראש.' },
+  { to: '/online-games/matchsticks', emoji: '🔥', title: 'חידות גפרורים', text: 'מזיזים גפרור אחד והתרגיל יוצא נכון. על המסך או בדף מודפס עם תשובות.' },
+  { to: '/brain-games', emoji: '🧠', title: 'משחקי חשיבה', text: 'חציית הנהר, כדי מים, אורות כבויים — לאתגר את הראש.' },
   { to: '/adults/grandparents', emoji: '👵', title: 'סבא וסבתא עם הנכדים', text: 'פעילויות ומשחקים לעשות יחד — בבית, בחוץ וגם מרחוק.' },
   { to: '/adults/grandparents/interview', emoji: '📖', title: 'ראיון סיפור חיים', text: 'חוברת שאלות להדפסה: הנכדים מראיינים את סבא וסבתא.' },
   { to: '/trivia/with-answers', emoji: '❓', title: 'טריוויה עם תשובות', text: 'שאלות טריוויה לערב משפחתי או למועדון.' },
@@ -57,6 +58,7 @@ export function AdultsHub() {
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'פנאי למבוגרים' }]} />
     <h1 className="text-center text-5xl font-black">☕ פנאי למבוגרים</h1>
     <p className="adult-lead">תשבצים, צביעה וחידות להדפסה — וגם רעיונות לזמן טוב עם הנכדים. הכול בחינם, באותיות גדולות.</p>
+    <p><Link to="/60-plus" className="adult-card"><span aria-hidden="true">☕</span><b>החיים הטובים: המועדון למבוגרים 60 פלוס</b><small>חידה ושאלה לקפה של הבוקר, קלפים, נגן תקליטים בסגנונות של פעם ומשחקי השכונה.</small></Link></p>
     <ul className="adult-cards">{CARDS.map(c => <li key={c.to}><Link to={c.to} className="adult-card"><span aria-hidden="true">{c.emoji}</span><b>{c.title}</b><small>{c.text}</small></Link></li>)}</ul>
     <div className="mt-12"><SeoBody paragraphs={['האזור הזה נבנה במיוחד למבוגרים: אותיות גדולות, כפתורים גדולים ודפים שמודפסים ברור. תמצאו כאן תשבצים מלאים בסגנון העיתון עם הגדרות בעברית, מנדלות לצביעה בכמה רמות פירוט, סודוקו ותפזורות להדפסה.', 'לסבים ולסבתות יש פינה משלהם: פעילויות ומשחקים לעשות עם הנכדים — בבית, בחוץ וגם מרחוק בשיחת וידאו — וחוברת ״סיפור חיים״ שבה הנכדים מראיינים אתכם ושומרים את הזיכרונות.']} faq={HUB_FAQ} related={[{ label: 'סודוקו להדפסה', href: '/sudoku/print' }, { label: 'דפי צביעה', href: '/printables/coloring' }, { label: 'עבודת שורשים', href: '/printables/roots-project' }]} /></div>
   </Page>

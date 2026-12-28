@@ -14,7 +14,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: cloudflare-pages-production
+  # A push without [deploy] gets a group of its own: in the shared group it cancelled a waiting [deploy] run and then skipped itself (28.12.2026).
+  group: ${{ (github.event_name != 'push' || contains(github.event.head_commit.message, '[deploy]')) && 'cloudflare-pages-production' || github.run_id }}
   # Let a running deploy finish; only the newest waiting push runs after it.
   cancel-in-progress: false
 

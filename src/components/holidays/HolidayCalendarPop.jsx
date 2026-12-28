@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react'
 import { CALENDAR_HOST, calendarPath } from '../../utils/holidayCalendar'
 import { logInviteCta } from '../../utils/liveActivity'
-import IqNudge from '../ui/IqNudge'
+import CornerCard from '../ui/CornerCard'
+import { markPop, popSeenToday } from '../../utils/onePop'
 
 // The corner card of every holiday page (owner 22.12.2026): offers the holiday reminders calendar a few seconds after
-// the visitor arrives. Once per visit, and never again after it was added; then the IQ card takes the corner as usual.
+// the visitor arrives. Once per visit, and never again after it was added; then the usual corner cards take the place.
 // Clicks are counted as invite-cta:calendar-week-<app>-pop on the page they came from.
 const DONE = 'buga-holiday-calendar'
 const NAMES = [[/hanuk|dreidel/, 'חנוכה'], [/tu-?bishvat/, 'ט״ו בשבט'], [/purim/, 'פורים'], [/pesach|passover/, 'פסח'], [/haatzmaut/, 'יום העצמאות'], [/lag-?baomer/, 'ל״ג בעומר'],
   [/shavuot/, 'שבועות'], [/rosh-?hashana/, 'ראש השנה'], [/yom-?kippur/, 'יום כיפור'], [/sukkot/, 'סוכות'], [/sigd/, 'חג הסיגד']]
-const offered = () => { try { return !!(localStorage.getItem(DONE) || sessionStorage.getItem(DONE)) } catch { return true } }
+const offered = () => { try { return popSeenToday() || !!(localStorage.getItem(DONE) || sessionStorage.getItem(DONE)) } catch { return true } }
 const mark = store => { try { store().setItem(DONE, '1') } catch { /* private mode */ } }
 
 export default function HolidayCalendarPop({ pathname }) {
@@ -19,12 +20,13 @@ export default function HolidayCalendarPop({ pathname }) {
     let t
     const tryOpen = () => {
       if (document.hidden || document.querySelector('.buga-suggest')) { t = setTimeout(tryOpen, 4000); return }
-      mark(() => sessionStorage); setOpen(true)
+      if (popSeenToday()) return
+      mark(() => sessionStorage); markPop(); setOpen(true)
     }
     t = setTimeout(tryOpen, 6000)
     return () => clearTimeout(t)
   }, [skip])
-  if (skip) return <IqNudge />
+  if (skip) return <CornerCard pathname={pathname} />
   if (!open) return null
   const name = NAMES.find(([re]) => re.test(pathname))?.[1]
   const webcal = `webcal://${CALENDAR_HOST}${calendarPath('week')}`

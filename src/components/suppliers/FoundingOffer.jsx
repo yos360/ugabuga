@@ -30,11 +30,11 @@ export default function FoundingOffer({ cta = true, isFounder = false, className
     <h2 id="founding-h" className="font-display text-2xl font-bold sm:text-3xl">🏅 {isFounder ? 'אתם ספק מייסד!' : `${FOUNDING.limit} הספקים הראשונים = ספקים מייסדים`}</h2>
     <p className="mt-1 text-lg">
       {isFounder ? 'תג ספק מייסד נשמר לכם. הכרטיס הבסיסי שלכם נשאר בחינם.'
-        : 'הצטרפו ללוח וקבלו תג ספק מייסד. פתיחת הכרטיס לא מחייבת שדרוג.'}
+        : '50 העסקים הראשונים מצטרפים בחינם, והכרטיס הבסיסי שלהם נשאר בחינם. אחרי שהמקומות יתמלאו, ההצטרפות תהיה בתשלום.'}
     </p>
     {left != null && !isFounder && <p className="mt-2 inline-block rounded-full bg-white px-3 py-1 font-bold text-amber-800">נשארו {left} מתוך {FOUNDING.limit} מקומות</p>}
     <ul className="mt-3 space-y-1 text-[17px]">{PERKS.map(t => <li key={t} className="flex gap-2"><span aria-hidden="true" className="font-black text-amber-600">✓</span><span>{t}</span></li>)}</ul>
-    <p className="mt-2 text-sm text-slate-600">בלי התחייבות ובלי כרטיס אשראי. ההצטרפות היום בחינם, ותמיד אפשר להישאר בכרטיס החינמי.</p>
+    <p className="mt-2 text-sm text-slate-600">בלי התחייבות ובלי כרטיס אשראי. מי שמצטרף עכשיו נשאר בכרטיס החינמי.</p>
     {cta && !isFounder && <Link to="/suppliers/me" className="mt-4 inline-block rounded-2xl bg-[var(--ink)] px-5 py-3 text-lg font-bold text-white">לשריין מקום כספק מייסד ←</Link>}
   </section>
 }
