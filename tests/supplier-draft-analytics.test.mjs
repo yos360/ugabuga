@@ -50,3 +50,39 @@ test('ordinary pages and ordinary supplier signup keep the existing consent and 
     }
   }
 })
+
+test('supplier auth callback query and hash stay intact, but never enter analytics or UTM storage', () => {
+  const cases = [
+    '/suppliers/me#access_token=SYNTHETIC&refresh_token=SYNTHETIC&expires_in=3600&token_type=bearer',
+    '/suppliers/me?code=SYNTHETIC&state=SYNTHETIC&utm_source=SYNTHETIC&utm_medium=SYNTHETIC&utm_content=SYNTHETIC',
+    '/suppliers/join/?token_hash=SYNTHETIC&type=email',
+    '/suppliers/me//?code=SYNTHETIC',
+    '/SUPPLIERS/ME?%63ode=SYNTHETIC#provider_token=SYNTHETIC',
+    '/%73uppliers/%6de#%61ccess_token=SYNTHETIC',
+    '/suppliers/me#error=access_denied&error_description=SYNTHETIC',
+    '/suppliers/join?error_code=SYNTHETIC',
+    '/suppliers/me?state=SYNTHETIC',
+    '/suppliers/me#?id_token=SYNTHETIC',
+  ]
+  for (const path of cases) {
+    for (const consented of [false,true]) {
+      const original = new URL(path, 'https://ugabuga.co.il')
+      const { ctx, sources, callbacks, session } = analyticsAt(path, consented)
+      callbacks.get('buga:consent')?.({ detail: 'yes' })
+      assert.equal(sources.length, 0)
+      assert.equal(ctx['ga-disable-G-5XK1W5R504'], true)
+      assert.doesNotMatch(JSON.stringify(ctx.dataLayer), /SYNTHETIC|access_token|token_hash|page_location/)
+      assert.equal(session.size, 0)
+      assert.equal(ctx.location.search, original.search, 'auth query still available to Supabase')
+      assert.equal(ctx.location.hash, original.hash, 'auth hash still available to Supabase')
+    }
+  }
+})
+
+test('ordinary supplier UTM query and ordinary hash retain the existing analytics path', () => {
+  const { ctx, sources, session } = analyticsAt('/suppliers/me?utm_source=email#help', true)
+  assert.equal(sources.length, 1)
+  assert.match(JSON.stringify(ctx.dataLayer), /page_location/)
+  assert.equal(ctx.location.hash, '#help')
+  assert.equal(session.get('buga-landing-utm'), 'email')
+})

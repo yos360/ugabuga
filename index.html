@@ -95,17 +95,29 @@
       // Campaign tags (?utm_source=qr from a printed page…) count once, for the landing, and are
       // then removed from the address bar — otherwise a link copied or shared afterwards carries
       // them on and every friend who opens it is counted as another QR scan.
-      // Invitation fragments contain public business names. Never queue them in GA or load GA
-      // during a visit opened from a supplier draft link (including an already-consented browser).
+      // Supplier invitations can carry business names; Auth return links can contain credentials.
+      // Never queue either URL in GA or load GA on that document, even after consent. Leave the
+      // Auth query and fragment intact for the client's own callback handler.
       var supplierPath = location.pathname;
       try { supplierPath = decodeURIComponent(supplierPath); } catch (e) {}
-      var supplierDraftLanding = /^\/(?:en\/)?suppliers\/(?:me|join)\/?$/i.test(supplierPath) && location.hash.indexOf('#supplier-draft=') === 0;
-      var landing = supplierDraftLanding ? location.origin + location.pathname + location.search : location.href;
-      if (supplierDraftLanding) window['ga-disable-G-5XK1W5R504'] = true;
-      else gtag('config', 'G-5XK1W5R504', { page_location: landing });
+      var supplierAccountLanding = /^\/(?:en\/)?suppliers\/(?:me|join)\/*$/i.test(supplierPath);
+      var supplierDraftLanding = supplierAccountLanding && location.hash.indexOf('#supplier-draft=') === 0;
+      var supplierAuthCallback = false;
+      if (supplierAccountLanding) {
+        // Supabase currently uses the implicit flow; also protect a possible PKCE or token-hash
+        // callback. URLSearchParams decodes percent-encoded field names. Include OAuth errors/state.
+        var authName = /^(?:access_token|refresh_token|provider_token|provider_refresh_token|code|token|token_hash|id_token|state|error|error_code|error_description)$/i;
+        var authQuery = new URLSearchParams(location.search);
+        var authHash = new URLSearchParams(location.hash.slice(1).replace(/^\?/, ''));
+        authQuery.forEach(function (_, k) { if (authName.test(k)) supplierAuthCallback = true; });
+        authHash.forEach(function (_, k) { if (authName.test(k)) supplierAuthCallback = true; });
+      }
+      var supplierPrivateLanding = supplierDraftLanding || supplierAuthCallback;
+      if (supplierPrivateLanding) window['ga-disable-G-5XK1W5R504'] = true;
+      else gtag('config', 'G-5XK1W5R504', { page_location: location.href });
       try {
         var q = new URLSearchParams(location.search), utm = q.get('utm_source');
-        if (utm) {
+        if (!supplierAuthCallback && utm) {
           sessionStorage.setItem('buga-landing-utm', utm);
           var medium = q.get('utm_medium'); if (medium) sessionStorage.setItem('buga-landing-medium', medium);
           var content = q.get('utm_content'); if (content) sessionStorage.setItem('buga-landing-content', content);
@@ -115,7 +127,7 @@
         }
       } catch (e) {}
       (function () {
-        if (supplierDraftLanding) return;
+        if (supplierPrivateLanding) return;
         function load() { var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-5XK1W5R504'; document.head.appendChild(s); }
         function idle() { if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 3000 }); else setTimeout(load, 1500); }
         // Google's script loads only after the visitor agrees (16.12.2026 audit): no pings to Google before consent.
