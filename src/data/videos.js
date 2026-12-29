@@ -13,6 +13,8 @@ export const VIDEO_CATEGORIES = [
 ]
 
 export const VIDEOS = [
+  { id: 'rx24klII0WI', kind: 'tutorial', title: 'כרטיסיות קריאה עם ניקוד לכיתה א׳, להדפסה', paths: ['/printables/vowel-reading-cards'], category: 'learning', date: '2026-12-29',
+    desc: 'מדריך קצר לכרטיסיות קריאה לפי תנועות: בוחרים תנועה, מדפיסים שני דפים, גוזרים וקוראים שמונה כרטיסיות בכל פעם. ויש גם שלושה משחקים עם אותן כרטיסיות. חינם ובלי הרשמה.' },
   { id: 'gwMuGIz70Jo', kind: 'tutorial', title: 'עבודה בתנ״ך להדפסה: 12 סיפורים עם דגם', paths: ['/printables/tanakh-projects'], category: 'learning', date: '2026-12-28',
     desc: 'מדריך קצר לעבודות בתנ״ך: בוחרים סיפור, עבודה מוכנה או גרסה שהילד כותב לבד, מוסיפים שם וכיתה, בונים דגם עם השלטים והדמויות ומדפיסים ארבעה דפים. חינם ובלי הרשמה.' },
   { id: 'z_jilA49AKM', kind: 'tutorial', title: 'תשבץ יומי בחינם: תשבץ חדש בכל יום', paths: ['/daily-crossword'], category: 'tools', date: '2026-12-27',
@@ -226,6 +228,7 @@ export const VIDEOS = [
 
 // Link text for the tool pages on the /videos cards.
 export const VIDEO_PAGE_LABELS = {
+  '/printables/vowel-reading-cards': 'כרטיסיות קריאה',
   '/printables/tanakh-projects': 'עבודות בתנ״ך',
   '/daily-crossword': 'התשבץ היומי',
   '/holidays/tu-bishvat': 'חוברת ט״ו בשבט',
