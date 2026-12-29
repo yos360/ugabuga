@@ -5,6 +5,7 @@ import { CoverAdjust } from './CoverImage'
 import { coverStyle } from '../../utils/coverImage'
 import SupplierLanding from './SupplierLanding'
 import { uploadImage } from '../../utils/suppliersDb'
+import { canSaveSupplierEditor } from '../../utils/supplierInviteDraft'
 import { SUPPLIER_CATEGORIES, SUPPLIER_AREAS, TEMPLATES } from '../../data/supplierOptions'
 
 const EMPTY = { name: '', tagline: '', about: '', category: '', area: '', tags: [], logo_url: '', cover_url: '', whatsapp: '', phone: '', instagram: '', facebook: '', tiktok: '', youtube: '', website: '', gallery: [], videos: [], services: [], template: 1, page_accent: '' }
@@ -88,23 +89,25 @@ function ListEdit({ items, onChange, fields, addLabel, max }) {
   </div>
 }
 
-export default function SupplierEditor({ initial, mode = 'supplier', onSave, saveLabel = 'שמירה', canSave = true }) {
+export default function SupplierEditor({ initial, mode = 'supplier', onSave, saveLabel = 'שמירה', canSave = true, requiresDraftConsent = false }) {
   const owner = mode === 'owner'
   const [f, setF] = useState(() => ({ ...EMPTY, ...(initial || {}), tags: initial?.tags || [] }))
   const [tagDraft, setTagDraft] = useState('')
   const [busy, setBusy] = useState(false), [msg, setMsg] = useState(null), [preview, setPreview] = useState(false)
-  const set = (k, v) => setF(x => ({ ...x, [k]: v }))
+  const [consentAccepted, setConsentAccepted] = useState(false)
+  const maySave = canSaveSupplierEditor({ canSave, busy, requiresDraftConsent, consentAccepted })
+  const set = (k, v) => { setF(x => ({ ...x, [k]: v })); if (requiresDraftConsent) setConsentAccepted(false) }
   const isPage = (owner ? f.plan : initial?.plan) === 'page'
   const digits = v => (v || '').replace(/\D/g, '')
   const [otherPhone, setOtherPhone] = useState(() => !!digits(initial?.phone) && digits(initial?.phone) !== digits(initial?.whatsapp))
   const addTag = () => { const t = tagDraft.trim(); if (t && f.tags.length < 6 && !f.tags.includes(t)) set('tags', [...f.tags, t]); setTagDraft('') }
 
   const submit = async e => {
-    e.preventDefault(); if (!canSave || busy) return; setBusy(true); setMsg(null)
+    e.preventDefault(); if (!maySave) return; setBusy(true); setMsg(null)
     const p = { ...f, gallery: f.gallery.filter(g => g.url), videos: f.videos.filter(v => v.url), services: f.services.filter(s => s.title?.trim()) }
     if (!otherPhone || !digits(p.phone)) p.phone = p.whatsapp
     for (const k of ['instagram', 'facebook', 'tiktok', 'youtube', 'website']) p[k] = socialUrl(k, p[k])
-    try { const saved = await onSave(p); if (saved) setF(x => ({ ...x, ...saved })); setMsg({ ok: true, text: '✓ נשמר' }) }
+    try { const saved = await onSave(p, { draftConsentAccepted: requiresDraftConsent && consentAccepted }); if (saved) setF(x => ({ ...x, ...saved })); setMsg({ ok: true, text: '✓ נשמר' }) }
     catch (x) { setMsg({ ok: false, text: x.message }) } finally { setBusy(false) }
   }
 
@@ -148,7 +151,7 @@ export default function SupplierEditor({ initial, mode = 'supplier', onSave, sav
       <Box title="📞 יצירת קשר">
         <Field label="מספר טלפון" hint="(לוואטסאפ ולחיוג)"><input value={f.whatsapp || ''} onChange={e => set('whatsapp', e.target.value)} inputMode="tel" placeholder="050-1234567" dir="ltr" className={input} /></Field>
         <label className="flex cursor-pointer items-center gap-2 font-bold">
-          <input type="checkbox" checked={otherPhone} onChange={e => { setOtherPhone(e.target.checked); if (!e.target.checked) set('phone', '') }} className="h-5 w-5 accent-slate-800" />
+          <input type="checkbox" checked={otherPhone} onChange={e => { setOtherPhone(e.target.checked); if (requiresDraftConsent) setConsentAccepted(false); if (!e.target.checked) set('phone', '') }} className="h-5 w-5 accent-slate-800" />
           מספר אחר לחיוג
         </label>
         {otherPhone && <Field label="טלפון לחיוג"><input value={f.phone || ''} onChange={e => set('phone', e.target.value)} inputMode="tel" placeholder="050-1234567" dir="ltr" className={input} /></Field>}
@@ -187,8 +190,12 @@ export default function SupplierEditor({ initial, mode = 'supplier', onSave, sav
         {isPage && <button type="button" onClick={() => setPreview(true)} className="w-full rounded-2xl border-2 border-slate-800 bg-white py-3 font-bold">👀 תצוגה מקדימה של הדף</button>}
       </Box>}
 
+      {requiresDraftConsent && <label className="flex items-start gap-3 rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-4 font-bold">
+        <input type="checkbox" checked={consentAccepted} onChange={e => setConsentAccepted(e.target.checked)} disabled={busy} className="mt-1 size-5 shrink-0" />
+        אני נציג/ה מורשה של העסק, בדקתי את הפרטים ואני מבקש/ת לשלוח את הכרטיס לבדיקה. הכרטיס יפורסם רק אחרי אישור צוות עוגה בוגה.
+      </label>}
       <div className="flex flex-wrap items-center gap-3">
-        <button disabled={busy || !canSave} className="min-h-[52px] flex-1 rounded-2xl bg-[var(--ink)] px-6 text-lg font-bold text-white disabled:opacity-60 sm:flex-none">{busy ? 'שומרים…' : saveLabel}</button>
+        <button disabled={!maySave} className="min-h-[52px] flex-1 rounded-2xl bg-[var(--ink)] px-6 text-lg font-bold text-white disabled:opacity-60 sm:flex-none">{busy ? 'שומרים…' : saveLabel}</button>
         {msg && <span role="status" className={`font-bold ${msg.ok ? 'text-emerald-700' : 'text-rose-700'}`}>{msg.text}</span>}
       </div>
     </div>

@@ -4,7 +4,8 @@ import SEO from '../../components/ui/SEO'
 import SupplierEditor from '../../components/suppliers/SupplierEditor'
 import { Logo } from '../../components/suppliers/SupplierBits'
 import { suppliersDb } from '../../utils/suppliersDb'
-import { categoryLabel } from '../../data/supplierOptions'
+import { categoryLabel, SUPPLIER_CATEGORIES, SUPPLIER_AREAS } from '../../data/supplierOptions'
+import { supplierDraftFragment } from '../../utils/supplierInviteDraft'
 import { categoryPageBySlug } from '../../data/supplierCategoryPages'
 import TrafficProof from '../../components/suppliers/TrafficProof'
 import { AdminSocialQueue } from '../../components/suppliers/SupplierSocialQueue'
@@ -47,6 +48,39 @@ function InviteBox({offer}) {
       <button type="button" onClick={() => navigator.clipboard?.writeText(JOIN_URL)} className="rounded-xl border-2 border-slate-200 bg-white px-4 py-2 font-bold">🔗 העתקת הלינק בלבד</button>
       <button type="button" onClick={() => setText(defaultText)} className="px-2 text-sm text-slate-500 underline">איפוס הטקסט</button>
     </div>
+  </details>
+}
+
+// Convenience-only: no DB operation, contact lookup, account or supplier creation.
+function DraftInviteBox() {
+  const [fields, setFields] = useState({ name: '', category: '', area: '' })
+  const [copyState, setCopyState] = useState('')
+  const set = (key, value) => { setFields(prev => ({ ...prev, [key]: value })); setCopyState('') }
+  const fragment = supplierDraftFragment(fields)
+  const link = fragment ? JOIN_URL + fragment : ''
+  const message = link ? `היי! 🎈 הכנו לך טיוטת כרטיס ספק בעוגה בוגה עם שם העסק, תחום הפעילות והאזור. שום דבר לא פורסם. אפשר לפתוח, לבדוק, לערוך ולאשר אם רוצים להצטרף: ${link}` : ''
+  const copy = async value => {
+    if (!value) return
+    try { await navigator.clipboard.writeText(value); setCopyState('✓ הועתק') }
+    catch { setCopyState('לא הצלחנו להעתיק אוטומטית, אפשר לסמן ולהעתיק מהשדה.') }
+  }
+  return <details className="mb-6 rounded-3xl border-2 border-emerald-200 bg-white p-4">
+    <summary className="cursor-pointer text-lg font-black">✨ הכנת הזמנת טיוטה לספק</summary>
+    <p className="mt-3 text-sm">מכניסים פרטים עסקיים ציבוריים בלבד, ללא טלפון, מייל, תמונות או מידע פרטי. לא נוצר כרטיס ולא משוריין מקום. הקישור ניתן להעברה ולכן אינו חד־פעמי או מאובטח; שולחים רק באופן אישי לספק הרלוונטי.</p>
+    <div className="mt-3 grid gap-3 sm:grid-cols-3">
+      <label className="block font-bold">שם העסק<input type="text" value={fields.name} onChange={e => set('name', e.target.value)} maxLength={60} className="mt-1 w-full rounded-xl border-2 border-slate-200 bg-white p-2" /></label>
+      <label className="block font-bold">תחום<select value={fields.category} onChange={e => set('category', e.target.value)} className="mt-1 w-full rounded-xl border-2 border-slate-200 bg-white p-2"><option value="">בחרו…</option>{SUPPLIER_CATEGORIES.map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></label>
+      <label className="block font-bold">אזור<select value={fields.area} onChange={e => set('area', e.target.value)} className="mt-1 w-full rounded-xl border-2 border-slate-200 bg-white p-2"><option value="">בחרו…</option>{SUPPLIER_AREAS.map(area => <option key={area} value={area}>{area}</option>)}</select></label>
+    </div>
+    {link ? <div className="mt-3 space-y-2">
+      <label className="block text-sm font-bold">הקישור שנוצר<input aria-label="קישור טיוטה" readOnly dir="ltr" value={link} className="mt-1 w-full rounded-xl border-2 border-slate-200 p-2" /></label>
+      <label className="block text-sm font-bold">הודעה אישית להעתקה<textarea readOnly value={message} rows={4} className="mt-1 w-full rounded-xl border-2 border-slate-200 p-2" /></label>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" onClick={() => copy(link)} className="rounded-xl bg-[var(--ink)] px-4 py-2 font-bold text-white">העתקת קישור טיוטה</button>
+        <button type="button" onClick={() => copy(message)} className="rounded-xl border-2 border-slate-800 px-4 py-2 font-bold">העתקת ההודעה</button>
+      </div>
+    </div> : <p className="mt-2 text-sm text-slate-600">כדי ליצור קישור נדרש שם עסק תקין ותחום ואזור מתוך הרשימות.</p>}
+    <p role="status" className="mt-2 text-sm">{copyState}</p>
   </details>
 }
 
@@ -121,6 +155,7 @@ export default function AdminSuppliers() {
       <div className="flex gap-2"><a href="/admin/activity" className="rounded-xl border-2 border-slate-200 bg-white px-4 py-2 font-bold">📊 דוח פעילות</a>
         <button onClick={() => setEditing({})} className="rounded-xl bg-[var(--ink)] px-4 py-2 font-bold text-white">＋ ספק חדש</button></div>
     </div>
+    <DraftInviteBox />
     {offer!==undefined && <InviteBox key={offer?.basic_version||'legacy'} offer={offer} />}
     <TrafficProof forSuppliers={false} />
     <SearchReport />
