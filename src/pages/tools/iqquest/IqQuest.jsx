@@ -9,6 +9,7 @@ import { payVisitor } from '../../../utils/payVisitor'
 import { orderMeta } from '../../../utils/iqOrder'
 import { logMovie as logStep } from '../../../tools/memorymovie/log'
 import IqTiers from '../../../components/ui/IqTiers'
+import IqReveal from '../../../components/ui/IqReveal'
 import { areasOf, freeRange } from '../../../utils/iqReport'
 import { Stem, Option } from '../IqTest'
 import { createQuestScene, WORLD_COLORS } from './questScene'
@@ -61,7 +62,7 @@ export default function IqQuest() {
     if (sc.current) { sc.current.hop(); sc.current.gem(Math.floor(k / PER)) }
     if (a.length >= N) {
       const r = { ...scoreTest(qs, a), seconds: Math.round((Date.now() - t0.current) / 1000) }
-      setResult(r); setPhase('done'); sc.current && sc.current.finale()
+      setResult(r); setPhase('reveal'); sc.current && sc.current.finale()
       try { localStorage.setItem(LAST_KEY, JSON.stringify({ seed, answers: a, result: r })) } catch { /* private mode */ }
       logStep('iq-done', { c: 'quest' })
       try { window.gtag?.('event', 'iq_quest_done') } catch { /* ignore */ }
@@ -112,6 +113,8 @@ export default function IqQuest() {
       </div>
       {banner != null && <div className="cq-banner" style={{ '--c': hex(WORLD_COLORS[banner].gem) }}><small>עולם {banner + 1} מתוך 5</small><b>{WORLDS[banner].name}</b><span>{WORLDS[banner].line}</span></div>}
     </div>
+  } else if (phase === 'reveal') {
+    ui = <div className="cq-play"><IqReveal onDone={() => setPhase('done')} /></div>
   } else {
     const strong = areasOf(qs, answers)[0]
     ui = <div className="cq-play"><div className="cq-card cq-done text-slate-900">

@@ -13,19 +13,20 @@ const run = async ({ request, env }) => {
   } catch { return new Response('bad', { status: 400 }) }
   const o = String(f.order || f.o || '')
   if (!tokenOk(o)) return new Response('no order', { status: 400 })
-  const r = await env.DB.prepare('SELECT sum, status, pack, meta FROM ug_orders WHERE token = ?').bind(o).first()
+  const r = await env.DB.prepare('SELECT sum, status, pack, meta, email FROM ug_orders WHERE token = ?').bind(o).first()
   if (!r) return new Response('unknown', { status: 404 })
   if (r.status === 'paid') return new Response('ok')
   const now = Math.floor(Date.now() / 1000), asn = Number(request.cf?.asn) || 0
   const good = String(f.Response) === '000' && Number(f.sum) === Number(r.sum) && String(f.currency || '1') === '1'
   if (!good) { await env.DB.prepare("UPDATE ug_orders SET status = ?, asn = ?, tz_code = ? WHERE token = ? AND status != 'paid'").bind(String(f.Response) === '000' ? 'check' : 'failed', asn, String(f.Response || '').slice(0, 8), o).run(); return new Response('ok') }
   const email = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(String(f.email || '')) ? String(f.email).trim().toLowerCase().slice(0, 120) : ''
-  await env.DB.prepare("UPDATE ug_orders SET status = 'paid', paid_ts = ?, tz_index = ?, tz_code = ?, asn = ?, email = ? WHERE token = ? AND status != 'paid'").bind(now, String(f.index || '').slice(0, 20), String(f.ConfirmationCode || '').slice(0, 20), asn, email, o).run()
+  const to = r.pack === 'brain' && r.email ? r.email : email // the address typed before paying wins
+  await env.DB.prepare("UPDATE ug_orders SET status = 'paid', paid_ts = ?, tz_index = ?, tz_code = ?, asn = ?, email = ? WHERE token = ? AND status != 'paid'").bind(now, String(f.index || '').slice(0, 20), String(f.ConfirmationCode || '').slice(0, 20), asn, to, o).run()
   // A course buyer gets the personal access link by email too, so access survives a new browser or phone.
   const courseSlug = slugForPack(r.pack)
   if (courseSlug && email) await sendAccess(env, email, courseSlug, o, u.origin)
   // "שכל חד": the personal link by email, so the thirty days survive a new phone.
-  if (r.pack === 'brain' && email) await sendBrain(env, email, o, u.origin)
+  if (r.pack === 'brain' && to) await sendBrain(env, to, o, u.origin)
   // RSVP Pro: the answer limit lives in Supabase, so the paid event is marked there too.
   if (r.pack === 'rsvp_pro') await rsvpProSync(env, r.meta)
   return new Response('ok')

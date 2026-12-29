@@ -79,7 +79,7 @@ export const TIMELY_CARDS = [
 // The only pop-up for now (ONLY_BRAIN in utils/onePop.js). ✕ hides one text for two weeks, so there are four.
 export const BRAIN_CARDS = [
   { id: 'brain', icon: '🧠', title: 'אפשר לזכור שמונה מילים?', text: 'ניסוי של שתי דקות, וטריק אחד שמשנה את התוצאה. היום הראשון בחינם.', cta: 'לנסות ←', to: '/brain-training' },
-  { id: 'brain-bell', icon: '🔔', title: 'מי לקח את הפעמון?', text: 'תעלומה בשלושים פרקים. פותר אותה רק מי שזוכר. הפרק הראשון בחינם.', cta: 'לפרק הראשון ←', to: '/brain-training' },
+  { id: 'brain-bell', icon: '🔔', title: 'סיפור בלשי שמאמן את הזיכרון: מי גנב את הפעמון?', text: 'כל יום פרק של דקה, שלוש שאלות ורמז. הפרק הראשון בחינם.', cta: 'לפרק הראשון ←', to: '/brain-training' },
   { id: 'brain-lights', icon: '💡', title: 'תשעה אורות. באיזה סדר הם נדלקו?', text: 'חמישה משחקי מוח קצרים, וכל שלב קצת יותר קשה. מתחילים בחינם.', cta: 'לשחק ←', to: '/brain-training' },
   { id: 'brain-names', icon: '🙈', title: 'שכחתם שוב איפה המפתחות?', text: 'טריק קטן לזיכרון בכל יום, ועשר דקות של אימון. היום הראשון בחינם.', cta: 'לטריק הראשון ←', to: '/brain-training' },
 ]

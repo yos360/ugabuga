@@ -6,6 +6,10 @@ export const IQ_TIERS = {
   iqb: { sum: '3.90', name: 'ציון IQ משוער', list: ['הציון המשוער המלא שלכם, במספר אחד', 'כניסה ללוח השיאים'] },
   iqr: { sum: '9.90', name: 'ציון ודוח מורחב', list: ['הציון המשוער המלא, וכניסה ללוח השיאים', 'ניתוח של חמישה תחומי חשיבה', 'הסבר לכל שאלה, עם התשובה הנכונה', 'המלצות אישיות לשיפור, מהתחום החלש לחזק', 'תעודה אישית להורדה'] },
 }
+// After a paid score (owner, 29.12.2026): the report costs only the difference, and the brain training has a price for IQ customers. The
+// server checks the paid order first (functions/api/pay/index.js).
+export const IQ_UPGRADE = (Number(IQ_TIERS.iqr.sum) - Number(IQ_TIERS.iqb.sum)).toFixed(2)
+export const BRAIN_FULL = '30', BRAIN_IQ = '18', BRAIN_KEY = 'ug-room-iq'
 export const hasReport = pack => pack !== 'iqb'
 export const IQ_PACK_RE = /^iq([br2]|10)?$/
 export const freeRange = iq => { const low = Math.max(60, Math.min(140, Math.floor((iq - 10) / 5) * 5)); return [low, low + 20] }

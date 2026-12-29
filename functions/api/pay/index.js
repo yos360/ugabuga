@@ -1,6 +1,7 @@
 // POST /api/pay { pack, meta } → creates an order and returns { url } (our checkout page with Tranzila's form inside).
 // GET  /api/pay?o=<token> → { status, pack, meta } — the product page unlocks only when status is 'paid'.
 // The card is typed in Tranzila's frame only; the site never sees it. Tranzila then calls /api/pay/notify.
+import { BRAIN_IQ, IQ_UPGRADE } from '../../../src/utils/iqReport.js'
 import { PACKS, TERMINAL, tokenOk } from './_packs.js'
 const token = () => [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, '0')).join('')
 async function hash(text) {
@@ -43,6 +44,16 @@ async function retest(b, env, request) {
     .bind(t, now, JSON.stringify({ ...m, rt: b.rt }), request.cf?.country || '', now).run()
   return r.meta?.changes > 0 ? json({ ok: true, order: t }) : json({ ok: false, error: 'used', order: t }, 409)
 }
+// Two prices that need a paid IQ order behind them: the report for the difference (the same test), and the brain training for IQ customers.
+const seedOf = m => { try { return String(JSON.parse(m).seed || '') } catch { return '' } }
+async function priceFor(env, b, meta, sum) {
+  const o = b.pack === 'iqr' ? b.iqb : b.pack === 'brain' ? b.iqo : ''
+  if (typeof o !== 'string' || !tokenOk(o)) return sum
+  const r = await env.DB.prepare("SELECT pack, meta FROM ug_orders WHERE token = ? AND status = 'paid' AND pack IN ('iq', 'iq2', 'iq10', 'iqb', 'iqr')").bind(o).first()
+  if (!r) return sum
+  if (b.pack === 'brain') return BRAIN_IQ
+  return r.pack === 'iqb' && seedOf(meta) && seedOf(r.meta) === seedOf(meta) ? IQ_UPGRADE : sum
+}
 export async function onRequestPost({ request, env }) {
   let b = {}
   try { b = await request.json() } catch { return Response.json({ ok: false }, { status: 400 }) }
@@ -50,10 +61,14 @@ export async function onRequestPost({ request, env }) {
   if (b?.gt !== undefined) return gift(b, env, request)
   // Free since 27.12.2026 (owner): nobody can pay for an RSVP event or a sign-up sheet any more.
   if (['rsvp_pro', 'signup_pro'].includes(b.pack)) return json({ ok: false, error: 'free' }, 400)
-  const p = PACKS[b.pack]
+  let p = PACKS[b.pack]
   if (!p || (b.pack === 'test' && b.k !== 'owner-check')) return Response.json({ ok: false, error: 'pack' }, { status: 400 })
   const meta = typeof b.meta === 'string' ? b.meta : ''
   if (!p.meta(meta)) return Response.json({ ok: false, error: 'meta' }, { status: 400 })
+  // The brain training lasts 30 days, so its personal link goes to an email that the buyer types before paying (owner, 29.12.2026).
+  const email = b.pack === 'brain' ? String(b.email || '').trim().toLowerCase().slice(0, 120) : ''
+  if (b.pack === 'brain' && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return json({ ok: false, error: 'email' }, 400)
+  p = { ...p, sum: await priceFor(env, b, meta, p.sum) }
   const now = Math.floor(Date.now() / 1000), t = token()
   const v = await hash(`ug|${request.headers.get('cf-connecting-ip') || ''}`)
   const many = await env.DB.prepare('SELECT COUNT(*) n FROM ug_orders WHERE v = ? AND ts > ?').bind(v, now - 3600).first()
@@ -61,6 +76,7 @@ export async function onRequestPost({ request, env }) {
   // tv = the visitor code the owner report shows (first 6 of the browser's daily id), so a payment has a visitor name.
   const tv = /^[0-9a-f]{6}$/.test(String(b.vid || '')) ? b.vid : ''
   await env.DB.prepare('INSERT INTO ug_orders (token, ts, pack, sum, meta, v, country, tv) VALUES (?, ?, ?, ?, ?, ?, ?, ?)').bind(t, now, b.pack, p.sum, meta, v, request.cf?.country || '', tv).run()
+  if (email) await env.DB.prepare('UPDATE ug_orders SET email = ? WHERE token = ?').bind(email, t).run()
   return Response.json({ ok: true, order: t, url: `${new URL(request.url).origin}/api/pay/go?o=${t}` })
 }
 export function payUrl(origin, t, p) {

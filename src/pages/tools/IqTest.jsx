@@ -12,7 +12,8 @@ import { payVisitor } from '../../utils/payVisitor'
 import { fromOrder, orderMeta } from '../../utils/iqOrder'
 import { logMovie as logStep } from '../../tools/memorymovie/log'
 import IqTiers from '../../components/ui/IqTiers'
-import { IQ_TIERS, IQ_PACK_RE, areasOf, freeRange, hasReport } from '../../utils/iqReport'
+import IqReveal from '../../components/ui/IqReveal'
+import { IQ_TIERS, IQ_PACK_RE, areasOf, freeRange, hasReport, IQ_UPGRADE, BRAIN_FULL, BRAIN_IQ, BRAIN_KEY } from '../../utils/iqReport'
 
 // The hard IQ test (/iq-test): 25 adaptive questions (since 16.12.2026, like Thinkabara; was 30 fixed), 17 minutes, a score of 60–160 and a leaderboard
 // (owner's request, 1.12.2026: very hard, with scores, so people want to beat whoever came before them).
@@ -46,6 +47,28 @@ function Compare({ first, second }) {
 }
 const GIFT_KEY = 'ug-iq-gift'
 const lo = iq => freeRange(iq)[0]
+// After a paid score: the brain training, with its real price and the price for IQ customers side by side (owner, 29.12.2026).
+function BrainOffer({ order }) {
+  const [busy, setBusy] = useState(false), [bad, setBad] = useState(false)
+  const [mail, setMail] = useState('')
+  const buy = async e => {
+    e.preventDefault(); setBusy(true); setBad(false); logStep('iq-pay', { c: 'brain' })
+    try { const j = await (await fetch('/api/pay', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ vid: payVisitor(), pack: 'brain', meta: '', iqo: order, email: mail }) })).json(); if (j?.url) { location.href = j.url; return } } catch { /* below */ }
+    setBad(true); setBusy(false)
+  }
+  return <div className="mx-auto mt-5 max-w-md rounded-2xl border-2 border-slate-800 bg-white p-4">
+    <h2 className="text-2xl font-black">🧠 ועכשיו מאמנים אותו</h2>
+    <p className="mt-1"><b>שכל חד</b>: טריק לזיכרון, חמישה משחקים קצרים ופרק בתעלומה, עשר דקות ביום במשך 30 יום.</p>
+    <p className="mt-3 text-lg">המחיר הרגיל <s>{BRAIN_FULL} ₪</s></p>
+    <p className="text-4xl font-black">{BRAIN_IQ} ₪</p>
+    <p className="font-bold">בשבילכם, כי עשיתם את מבחן ה־IQ</p>
+    <form onSubmit={buy}><label className="mt-3 block font-bold">המייל שלכם, לקישור האישי<input type="email" required maxLength={120} autoComplete="email" dir="ltr" value={mail} onChange={e => setMail(e.target.value)} className="mt-1 w-full rounded-xl border-2 border-slate-800 bg-white px-3 py-3 text-lg text-slate-900" /></label>
+    <button type="submit" disabled={busy} className="mt-3 w-full rounded-xl border-2 border-slate-800 bg-orange-700 px-5 py-3 text-xl font-black text-white">{busy ? 'פותח תשלום…' : 'לפתוח את כל 30 הימים'}</button></form>
+    {bad && <p role="alert" className="mt-2 font-bold">לא הצלחנו לפתוח את דף התשלום. נסו שוב בעוד רגע.</p>}
+    <p className="mt-2"><a href="/brain/" className="underline">קודם לנסות את היום הראשון, בחינם</a></p>
+    <p className="mt-1 text-xs text-slate-600">תשלום אחד, בלי מנוי.</p>
+  </div>
+}
 // After buying the exact score: the personality test (owner 16.12.2026).
 function PersonalityOffer() {
   return <div className="mt-5 rounded-2xl border-2 border-slate-800 bg-white p-4">
@@ -241,7 +264,10 @@ export default function IqTest() {
   }, [])
 
   // After a payment: the second test that came with it, or the two results side by side.
+  const [paidWith, setPaidWith] = useState('')
   const paidOrder = (o, j) => {
+    setPaidWith(o)
+    try { localStorage.setItem(BRAIN_KEY, o) } catch { /* the full price shows */ }
     setPack(j.pack)
     setMine(j.gift ? { link: `${location.origin}/iq-test?gift=${j.gift}`, used: j.used } : null)
     if (j.retest === 'open') { writeRetest(o); setCredit(o) } else if (j.retest && readRetest() === o) { writeRetest(''); setCredit('') }
@@ -271,7 +297,7 @@ export default function IqTest() {
     const qs = replayTest(seed, given)
     setQuestions(qs); setAnswers(given)
     const r = { ...scoreTest(qs, given), seconds }
-    setResult(r); setPhase('done'); setSaved(null); setPaid(false); setOther(null); setAsk(null)
+    setResult(r); setPhase('reveal'); setSaved(null); setPaid(false); setPaidWith(''); setOther(null); setAsk(null)
     if (isRetest.current && credit) claim(credit, seed, given, r)
     else if (gift) claim(gift.g, seed, given, r, 'gt')
     isRetest.current = false
@@ -324,7 +350,7 @@ export default function IqTest() {
   }
 
   const order = async pack => {
-    try { const j = await (await fetch('/api/pay', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ vid: payVisitor(), pack, meta: orderMeta(seed, answers, result) }) })).json(); return j?.url ? j : null } catch { return null }
+    try { const j = await (await fetch('/api/pay', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ vid: payVisitor(), pack, meta: orderMeta(seed, answers, result), ...(paidWith ? { iqb: paidWith } : {}) }) })).json(); return j?.url ? j : null } catch { return null }
   }
   const buy = async pack => {
     setPaying(true)
@@ -409,6 +435,8 @@ export default function IqTest() {
       <p className="mt-5 text-center"><button type="button" onClick={() => answer(null)} className="rounded-xl border-2 border-slate-400 px-4 py-2 font-bold">דלגו על השאלה</button></p>
     </div>}
 
+    {phase === 'reveal' && result && <IqReveal onDone={() => setPhase('done')} />}
+
     {phase === 'done' && result && <>
       <h1 className="mb-4 text-center text-3xl font-black">התוצאה שלכם</h1>
       <div className="mx-auto max-w-xl rounded-3xl border-2 border-slate-800 bg-[var(--postit)] p-5 text-center text-slate-900 sketch-shadow">
@@ -460,8 +488,8 @@ export default function IqTest() {
         {paid && !full && <div className="mx-auto mt-5 max-w-md rounded-2xl border-2 border-slate-800 bg-white p-4 text-right">
           <h2 className="text-xl font-black">📄 להוסיף את הדוח המורחב</h2>
           <ul className="mt-2 space-y-1">{IQ_TIERS.iqr.list.slice(1).map(x => <li key={x}>✓ {x}</li>)}</ul>
-          <button type="button" onClick={() => buy('iqr')} disabled={paying} className="mt-3 w-full rounded-xl border-2 border-slate-800 bg-orange-700 px-5 py-3 text-lg font-black text-white">{paying ? 'פותח תשלום…' : `לדוח המורחב · ${IQ_TIERS.iqr.sum} ₪`}</button>
-          <p className="mt-1 text-xs text-slate-600">תשלום חד־פעמי נוסף, בלי מנוי.</p>
+          <button type="button" onClick={() => buy('iqr')} disabled={paying} className="mt-3 w-full rounded-xl border-2 border-slate-800 bg-orange-700 px-5 py-3 text-lg font-black text-white">{paying ? 'פותח תשלום…' : `להשלים לדוח · ${IQ_UPGRADE} ₪`}</button>
+          <p className="mt-1 text-xs text-slate-600">על הציון כבר שילמתם, אז משלימים רק את ההפרש. תשלום אחד, בלי מנוי.</p>
         </div>}
 
         {!paid ? null : !ranked ? <div className="mt-5 rounded-2xl border-2 border-slate-800 bg-white p-4 font-bold">
@@ -502,6 +530,7 @@ export default function IqTest() {
           {full && <button type="button" onClick={() => saveCertificate(result, saved?.me ? nickText(nick) : '')} className="rounded-xl border-2 border-slate-800 bg-white px-5 py-3 text-lg font-black">🏅 תעודה להורדה</button>}
           {<a href={share} target="_blank" rel="noopener noreferrer" className="rounded-xl border-2 border-slate-800 bg-green-600 px-5 py-3 text-lg font-black text-white">אתגרו חברים בוואטסאפ</a>}
         </p>
+        {paid && <BrainOffer order={paidWith} />}
         {paid && <PersonalityOffer />}
         <p className="mt-3 text-sm text-slate-700">מבחן חשיבה להנאה ולאתגר. הציון הוא אומדן, לא אבחון מקצועי.</p>
       </div>

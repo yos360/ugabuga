@@ -14,7 +14,7 @@ test('this public repo holds only day 1 and the beginnings', () => {
   const f = JSON.parse(fs.readFileSync(new URL('../public/brain/free.json', import.meta.url), 'utf8')), n = k => f.tx[k].blocks.length
   assert.ok(n('trick-1') > 2 && n('case-1') >= 4); for (let i = 2; i <= 30; i++) { assert.equal(n(`trick-${i}`), 1); assert.ok(n(`case-${i}`) <= 3); assert.ok(!f.tx[`case-${i}`].qs) }
   for (const b of f.lib) assert.ok(b.id === 'bayit-male-tmunot' || n(b.id) <= 2, b.id)
-  const h = fs.readFileSync(new URL('../public/brain/index.html', import.meta.url), 'utf8'); assert.ok(h.includes(`<strong>${PACKS.brain.sum} ₪</strong>`)); assert.ok(h.includes('name="ugabuga-standalone" content="brain"'))
+  const h = fs.readFileSync(new URL('../public/brain/index.html', import.meta.url), 'utf8'); assert.ok(h.includes(`<strong id="pr">${PACKS.brain.sum} ₪</strong>`)); assert.ok(h.includes('name="ugabuga-standalone" content="brain"'))
 })
 test('with the other cards back, the brain card comes on grown-ups’ pages only', () => {
   assert.equal(pickCorner('/tools/resume', 0, undefined, Date.now(), () => 0, false)[0].id, 'brain')
