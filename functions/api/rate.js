@@ -17,12 +17,15 @@ export async function onRequestPost({ request, env }) {
   try { await put() } catch { try { await env.DB.prepare(RATED).run(); await put() } catch { return none() } }
   return none()
 }
-// For the numbers page: today's taps, the last 30 days, and the last lines people wrote.
-export async function rated(db, t0) {
+// For the numbers page: today's taps, the last 30 days, the last lines people wrote, and what exactly they liked (owner, 29.12.2026: "so that we know
+// what they were excited about"): one line for each page. `name(path)` gives the page a name.
+const ASKED = { game: ['היה להם כיף במשחק', 'לא היה כיף במשחק'], story: ['אהבו את הסיפור', 'לא אהבו את הסיפור'], movie: ['אהבו את הסרט שלהם', 'לא אהבו את הסרט שלהם'], page: ['הדף עזר להם', 'הדף לא עזר'] }
+export async function rated(db, t0, name = p => p) {
   const month = t0 - 30 * 86400
-  const [n, notes] = await db.batch([
+  const [n, notes, pages] = await db.batch([
     db.prepare('SELECT COUNT(CASE WHEN vote = \'yes\' AND ts >= ?1 THEN 1 END) yes, COUNT(CASE WHEN vote = \'no\' AND ts >= ?1 THEN 1 END) no, COUNT(CASE WHEN vote = \'yes\' THEN 1 END) yes30, COUNT(*) all30 FROM rated WHERE ts >= ?2').bind(t0, month),
     db.prepare('SELECT ts t, path p, vote v, note x, ok, country FROM rated WHERE note IS NOT NULL AND ts >= ? ORDER BY ts DESC LIMIT 30').bind(month),
+    db.prepare('SELECT MAX(ts) t, path p, vote v, kind k, COUNT(*) n FROM rated WHERE note IS NULL AND ts >= ? GROUP BY path, vote, kind ORDER BY n DESC, t DESC LIMIT 15').bind(month),
   ])
-  return { ...n.results[0], notes: notes.results }
+  return { ...n.results[0], notes: [...notes.results, ...await Promise.all(pages.results.map(async r => ({ t: r.t, p: r.p, v: r.v, x: `${(ASKED[r.k] || ASKED.page)[r.v === 'yes' ? 0 : 1]}: ${await name(r.p)}${r.n > 1 ? ` (${r.n} לחיצות)` : ''}` })))] }
 }
