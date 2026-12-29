@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { INVITE_DRAFT_KEY, INVITE_DRAFT_TTL, supplierDraftFragment, parseSupplierDraft, validatedSupplierDraft, captureSupplierDraft, clearSupplierDraft, readSupplierDraft, canSaveSupplierEditor } from '../src/utils/supplierInviteDraft.js'
+import { INVITE_DRAFT_KEY, INVITE_DRAFT_TTL, supplierDraftFragment, parseSupplierDraft, validatedSupplierDraft, captureSupplierDraft, clearSupplierDraft, readSupplierDraft, canSaveSupplierEditor, stageSupplierDraft, pauseSupplierAnalytics } from '../src/utils/supplierInviteDraft.js'
 
 const sample = { name: 'סטודיו עוגות & קסמים', category: 'cakes', area: 'מרכז' }
 function memoryStorage() {
@@ -63,4 +63,31 @@ test('saving invited card requires new explicit consent, readiness, and no in-fl
   assert.equal(canSaveSupplierEditor({canSave:false,busy:false,requiresDraftConsent:true,consentAccepted:true}),false)
   assert.equal(canSaveSupplierEditor({canSave:true,busy:true,requiresDraftConsent:true,consentAccepted:true}),false)
   assert.equal(canSaveSupplierEditor({canSave:true,busy:false,requiresDraftConsent:false,consentAccepted:false}),true)
+})
+
+test('a same-document invitation is staged without replacing the existing cached draft', () => {
+  const storage = memoryStorage(), now=Date.now()
+  const original = captureSupplierDraft({hash:supplierDraftFragment(sample), storage, now})
+  const next = {...sample,name:'טיוטת עסק חדשה'}
+  let cleaned=0
+  assert.deepEqual(stageSupplierDraft({hash:supplierDraftFragment(next), cleanFragment:()=>cleaned++}),next)
+  assert.equal(cleaned,1)
+  assert.deepEqual(readSupplierDraft(storage,now),original)
+  assert.equal(stageSupplierDraft({hash:'#access_token=SYNTHETIC',cleanFragment:()=>cleaned++}),null)
+  assert.equal(cleaned,1,'auth fragment is never scrubbed by invitation handler')
+  assert.equal(stageSupplierDraft({hash:'#supplier-draft=1&name=nope',cleanFragment:()=>cleaned++}),null)
+  assert.equal(cleaned,2)
+  assert.deepEqual(readSupplierDraft(storage,now),original,'invalid invitation cannot silently replace saved data')
+})
+
+test('SPA supplier account pauses GA and restores the original opt-out state on exit', () => {
+  const flag='ga-disable-G-5XK1W5R504'
+  for(const previous of [undefined,false,true]) {
+    const browser=previous===undefined?{}:{[flag]:previous}
+    const resume=pauseSupplierAnalytics(browser)
+    assert.equal(browser[flag],true)
+    resume()
+    assert.equal(browser[flag],previous)
+    if(previous===undefined)assert.equal(Object.hasOwn(browser,flag),false)
+  }
 })

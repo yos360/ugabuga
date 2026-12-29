@@ -558,5 +558,22 @@
   "status": "published by the 08:00 local run",
   "experiment": "picture-puzzle",
   "text": "8-2=9, scripts/matchsticks film 2026-12-29-2"
+ },
+ {
+  "date": "2026-12-29",
+  "kind": "fb",
+  "group": "",
+  "url": "",
+  "status": "skipped: MONTAGEMASTER (e97a8d49) not connected to Chrome at 16:23; only 'Browser 1' and 'Browser 2' were, and the owner allows only MONTAGEMASTER — no group posts today",
+  "text": ""
+ },
+ {
+  "date": "2026-12-29",
+  "kind": "video",
+  "platform": "all",
+  "url": "",
+  "status": "nothing to do: every network already ✓ for today in TOPICS.md by the 08:00 run (note there: 16:23 run uploads nothing again)",
+  "experiment": "picture-puzzle",
+  "text": ""
  }
 ]

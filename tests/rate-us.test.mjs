@@ -20,7 +20,7 @@ test('one tap makes one row, the line joins it once, and nothing personal is kep
   await post(env, { c: 'ab12cd34ef56ab79', p: '/math/a', k: 'page', v: 'no' })
   await post(env, { c: 'ab12cd34ef56ab70', p: '/math/a', k: 'page', v: 'no' }, 'Googlebot')
   await post(env, { c: 'bad', p: '/math/a', v: 'no' }); await post(env, { c: 'ab12cd34ef56ab71', p: '/math/a', v: 'maybe' })
-  const x = await rated(env.DB, Math.floor(Date.now() / 1000) - 3600)
+  const x = await rated(env.DB, Math.floor(Date.now() / 1000) - 3600, undefined, 'tk')
   assert.deepEqual([x.yes, x.no, x.yes30, x.all30, x.notes.length], [1, 1, 1, 2, 2])
   assert.equal(x.notes[1].x, 'הדף לא עזר: /math/a')
   assert.equal(x.notes[0].x, 'כיף! [email] [number]'); assert.equal(x.notes[0].ok, 1)
@@ -29,4 +29,12 @@ test('one tap makes one row, the line joins it once, and nothing personal is kep
 test('asked only after something was finished, once a week, and never as a pop-up of its own', () => {
   const el = fs.readFileSync(new URL('../src/rate-us.js', import.meta.url), 'utf8')
   assert.match(el, /WEEK = 7 \* 864e5/); assert.doesNotMatch(el, /★|position:fixed/)
+})
+
+test('each site sees its own answers, and one tap says why', async () => {
+  const env = { DB: d1() }, t0 = Math.floor(Date.now() / 1000) - 3600, to = (host, c, v, t) => onRequestPost({ env, request: new Request(`https://${host}/api/rate`, { method: 'POST', headers: { 'user-agent': 'Mozilla/5.0 (iPhone)' }, body: JSON.stringify({ c, p: '/a', k: 'page', v, t }) }) })
+  await to('ugabuga.co.il', 'ab12cd34ef56ab01', 'yes'); await to('thinkabara.com', 'ab12cd34ef56ab02', 'no', '#print')
+  const u = await rated(env.DB, t0, undefined, 'ug'), k = await rated(env.DB, t0, undefined, 'tk')
+  assert.deepEqual([u.yes, u.no, u.notes.length, k.yes, k.no, k.notes.length], [1, 0, 1, 0, 1, 1])
+  assert.equal(k.notes[0].x, 'לא הצליחו להדפיס או לשמור: /a')
 })

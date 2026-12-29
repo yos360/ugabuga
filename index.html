@@ -95,13 +95,13 @@
       // Campaign tags (?utm_source=qr from a printed page…) count once, for the landing, and are
       // then removed from the address bar — otherwise a link copied or shared afterwards carries
       // them on and every friend who opens it is counted as another QR scan.
-      // Supplier invitations can carry business names; Auth return links can contain credentials.
-      // Never queue either URL in GA or load GA on that document, even after consent. Leave the
-      // Auth query and fragment intact for the client's own callback handler.
+      // Supplier account documents may receive a new private draft fragment by same-document
+      // navigation, after sign-in. Never load GA on these two account routes, even after consent.
+      // Other pages still use ordinary GA, and account activity uses the existing pathname-only
+      // site counter. Leave Auth query/fragment intact for the client's callback handler.
       var supplierPath = location.pathname;
       try { supplierPath = decodeURIComponent(supplierPath); } catch (e) {}
       var supplierAccountLanding = /^\/(?:en\/)?suppliers\/(?:me|join)\/*$/i.test(supplierPath);
-      var supplierDraftLanding = supplierAccountLanding && location.hash.indexOf('#supplier-draft=') === 0;
       var supplierAuthCallback = supplierAccountLanding && (function () {
         // Supabase currently uses the implicit flow; also protect a possible PKCE or token-hash
         // callback. URLSearchParams decodes percent-encoded field names. Include OAuth errors/state.
@@ -114,7 +114,7 @@
         authHash.forEach(function (_, k) { if (authName.test(k)) found = true; });
         return found;
       })();
-      var supplierPrivateLanding = supplierDraftLanding || supplierAuthCallback;
+      var supplierPrivateLanding = supplierAccountLanding;
       if (supplierPrivateLanding) window['ga-disable-G-5XK1W5R504'] = true;
       else gtag('config', 'G-5XK1W5R504', { page_location: location.href });
       if (!supplierAuthCallback) try {

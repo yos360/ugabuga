@@ -27,6 +27,8 @@ export const PACKS = {
   movie30: { sum: '10', name: 'סרט מתמונות, עד 30 תמונות', page: '/tools/memory-movie', meta: s => s === '' },
   movie100: { sum: '30', name: 'סרט מתמונות, עד 100 תמונות', page: '/tools/memory-movie', meta: s => s === '' },
   movie200: { sum: '50', name: 'סרט מתמונות, עד 200 תמונות', page: '/tools/memory-movie', meta: s => s === '' },
+  // Owner 29.12.2026: "שכל חד", the brain room at /brain/, 30 days with one payment (functions/api/brain.js).
+  brain: { sum: '30', name: 'שכל חד: אימון מוח ל-30 יום', page: '/brain/', meta: s => s === '' },
   test: { sum: '1', name: 'תשלום בדיקה', page: '/', meta: () => true },
 }
 export const tokenOk = t => /^[a-f0-9]{24}$/.test(String(t || ''))

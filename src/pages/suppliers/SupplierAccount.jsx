@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
 import SupplierEditor from '../../components/suppliers/SupplierEditor'
@@ -7,7 +7,7 @@ import { suppliersDb, supplierAuth, currentSupplierUser, signInWithGoogle, googl
 import TrafficProof from '../../components/suppliers/TrafficProof'
 import FoundingOffer from '../../components/suppliers/FoundingOffer'
 import { categoryLabel } from '../../data/supplierOptions'
-import { captureSupplierDraft, clearSupplierDraft, draftStorage } from '../../utils/supplierInviteDraft'
+import { captureSupplierDraft, clearSupplierDraft, draftStorage, stageSupplierDraft, supplierDraftFragment, pauseSupplierAnalytics } from '../../utils/supplierInviteDraft'
 import { SupplierSocialQueue } from '../../components/suppliers/SupplierSocialQueue'
 import { SupplierContentEditor } from '../../components/suppliers/SupplierPageContent'
 import PremiumSupplierStats, { TrialSummary } from '../../components/suppliers/PremiumSupplierStats'
@@ -81,12 +81,30 @@ export default function SupplierAccount() {
   const [user, setUser] = useState(undefined)
   const [cards, setCards] = useState(null)
   const [invite, setInvite] = useState(undefined)
+  const [incomingDraft, setIncomingDraft] = useState(null), [draftEpoch, setDraftEpoch] = useState(0)
   const inviteCaptured = useRef(false)
-  const dismissInvite = () => { clearSupplierDraft(draftStorage()); setInvite(null) }
+  // On an SPA visit from a non-account page the existing GA client may already be loaded.
+  // Suppress it for this mounted account screen before handling any incoming invitation fragment.
+  useLayoutEffect(() => pauseSupplierAnalytics(window), [])
+  const dismissInvite = () => { clearSupplierDraft(draftStorage()); setInvite(null); setIncomingDraft(null) }
   useEffect(() => {
-    if (inviteCaptured.current) return
-    inviteCaptured.current = true
-    setInvite(captureSupplierDraft({ hash: window.location.hash, storage: draftStorage(), cleanFragment: () => window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search) }))
+    const cleanFragment = () => window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search)
+    if (!inviteCaptured.current) {
+      inviteCaptured.current = true
+      setInvite(captureSupplierDraft({ hash: window.location.hash, storage: draftStorage(), cleanFragment }))
+    }
+    const onIncoming = () => {
+      const fresh = stageSupplierDraft({ hash: window.location.hash, cleanFragment })
+      // A same-document navigation may arrive while a form has unsaved edits. The old
+      // draft (including browser cache) and editor consent remain intact until explicit choice.
+      if (fresh) setIncomingDraft(fresh)
+    }
+    window.addEventListener('hashchange', onIncoming)
+    window.addEventListener('popstate', onIncoming)
+    return () => {
+      window.removeEventListener('hashchange', onIncoming)
+      window.removeEventListener('popstate', onIncoming)
+    }
   }, [])
   const [err, setErr] = useState('')
   const [requested, setRequested] = useState(false)
@@ -103,7 +121,16 @@ export default function SupplierAccount() {
 
   const card = cards?.[0]
   // Drafts never replace or edit an existing supplier card.
-  useEffect(() => { if (card && invite) dismissInvite() }, [card, invite])
+  useEffect(() => { if (card && (invite || incomingDraft)) dismissInvite() }, [card, invite, incomingDraft])
+  const acceptIncoming = () => {
+    if (!incomingDraft || card || (user && cards === null)) return
+    const fresh = captureSupplierDraft({ hash: supplierDraftFragment(incomingDraft), storage: draftStorage() })
+    setIncomingDraft(null)
+    if (!fresh) return
+    setInvite(fresh)
+    setDraftEpoch(n => n + 1) // remount even when opening the same invitation again: new consent required
+    setBasicAccepted(false)
+  }
   const trial = card?.premium_trial
   const basic = card?.basic_access
   const publicCard = !!card && (basic?.is_public ?? card.status === 'approved')
@@ -126,6 +153,16 @@ export default function SupplierAccount() {
       <p className="mx-auto mt-2 max-w-2xl text-xl font-bold">{offer ? 'כרטיס בסיסי ב־10 ₪ או פרימיום ב־50 ₪ לחודש' : 'פותחים כרטיס ספק בחינם'}</p>
       <p className="mx-auto mt-1 max-w-2xl text-[var(--muted-foreground)]">{offer ? 'תקופת ניסיון לפי הזכאות, בלי כרטיס אשראי ובלי חיוב אוטומטי.' : 'בלי כרטיס אשראי ובלי חיוב אוטומטי. עמוד פרימיום ייפתח בקרוב.'}</p>
     </header>
+    {incomingDraft && !card && user !== undefined && (!user || cards !== null) && <section className="mx-auto my-5 max-w-2xl rounded-3xl border-2 border-amber-300 bg-amber-50 p-5" dir="rtl">
+      <h2 className="text-2xl font-black">נפתח קישור לטיוטה חדשה</h2>
+      <p className="mt-2 text-xl font-bold">{incomingDraft.name}</p>
+      <p className="mt-1 text-slate-700">{categoryLabel(incomingDraft.category)} · {incomingDraft.area}</p>
+      <p className="mt-3">לא שינינו את הטופס הנוכחי. רק אם תבחרו לפתוח את הטיוטה, הפרטים שמילאתם וההסכמה בטופס הנוכחי יוחלפו.</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button type="button" onClick={acceptIncoming} className="min-h-11 rounded-xl bg-[var(--ink)] px-4 font-bold text-white">פתיחת הטיוטה החדשה</button>
+        <button type="button" onClick={() => setIncomingDraft(null)} className="min-h-11 rounded-xl border-2 border-slate-800 bg-white px-4 font-bold">המשך בטופס הנוכחי</button>
+      </div>
+    </section>}
     {!user && <FoundingOffer cta={false} className="mx-auto mb-6 max-w-3xl" />}
     <div className="mx-auto max-w-4xl"><TrafficProof forSuppliers={false} /></div>
 
@@ -190,7 +227,7 @@ export default function SupplierAccount() {
           {!card && offer===undefined && <p className="font-bold text-slate-600">טוענים את תנאי המסלולים…</p>}
           {!card && offer && <div className="rounded-2xl border bg-white p-4"><BasicPrice offer={offer}/><p className="text-sm">קיבלתם מאיתנו הבטחה קודמת לכרטיס חינם? פנו אלינו ונכבד אותה.</p><label className="mt-3 flex items-start gap-2 font-bold"><input type="checkbox" checked={basicAccepted} onChange={e=>setBasicAccepted(e.target.checked)} className="mt-1 size-5 shrink-0"/>אני מאשר/ת: בסיסי 10 ₪ לחודש, חודש חינם רק אם נשאר מקום מתוך 50 ספקים חדשים. פרימיום בנפרד: 30 יום חינם ואז 50 ₪ לחודש בבחירה. אין חיוב אוטומטי, ואם לא ממשיכים בתשלום הדף יוסתר כשנגמרת הזכאות.</label></div>}
           {card?.has_live_snapshot && <p className="rounded-xl bg-slate-50 p-3 text-sm">השינויים נשמרים לבדיקה ולא מחליפים את הגרסה המאושרת שמוצגת לציבור עד אישור. תוקף המסלול אינו משתנה.</p>}
-          <SupplierEditor key={card?.id || (invite ? 'draft-'+user.id : 'new-'+user.id)} initial={card || invite || googleFill(user) || undefined} requiresDraftConsent={!!invite && !card} canSave={!!card || offer===null || (!!offer&&basicAccepted)} saveLabel={card ? 'שמירת שינויים' : 'שמירת כרטיס ספק לבדיקה'}
+          <SupplierEditor key={card?.id || (invite ? 'draft-'+user.id+'-'+draftEpoch : 'new-'+user.id)} initial={card || invite || googleFill(user) || undefined} requiresDraftConsent={!!invite && !card} canSave={!!card || offer===null || (!!offer&&basicAccepted)} saveLabel={card ? 'שמירת שינויים' : 'שמירת כרטיס ספק לבדיקה'}
             onSave={async (p, consent) => { if (!card && invite && !consent?.draftConsentAccepted) throw new Error('יש לאשר את טיוטת העסק לפני השמירה.'); if(!card && offer && !basicAccepted) throw new Error('יש לאשר את תנאי המסלול לפני השמירה.'); const saved = await suppliersDb.save(card ? { ...p, id: card.id } : {...p,...(offer&&basicAccepted?{basic_terms_version:'supplier-launch-v2'}:{})}); if (!card && invite) clearSupplierDraft(draftStorage()); const rows = await load(); return rows?.find(row => row.id === saved?.id) || saved }} />
         </>}
       </div>}

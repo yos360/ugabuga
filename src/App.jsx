@@ -646,6 +646,7 @@ const HasaotPage = lazy(() => import('./pages/tools/HasaotPage'))
 const HasaotWeek = lazy(() => import('./pages/tools/HasaotPage').then(m => ({ default: m.HasaotWeek })))
 const GoogleReviewQr = lazy(() => import('./pages/tools/GoogleReviewQr'))
 const VideoStudioPage = lazy(() => import('./pages/tools/VideoStudioPage'))
+const BrainTraining = lazy(() => import('./pages/brain/BrainTraining'))
 const MemoryMovie = lazy(() => import('./pages/tools/MemoryMovie'))
 const PhotoVideo = lazy(() => import('./pages/tools/PhotoVideo'))
 const Rsvp = lazy(() => import('./pages/tools/group/Rsvp'))
@@ -1904,6 +1905,7 @@ export default function App() {
               <Route path="/tools/hasaot/week" element={<HasaotWeek />} />
               <Route path="/tools/google-review-qr" element={<GoogleReviewQr />} />
               <Route path="/tools/video-maker" element={<VideoStudioPage />} />
+              <Route path="/brain-training" element={<BrainTraining />} />
               <Route path="/tools/memory-movie" element={<MemoryMovie />} />
               <Route path="/tools/photo-video" element={<PhotoVideo />} />
               <Route path="/hr/:code" element={<SignupSheet />} />

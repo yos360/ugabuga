@@ -76,7 +76,7 @@ export async function onRequestGet(ctx) {
   // ?top=1: pages of the last 14 days (path, visitors, prints, shares), computed at most every 6 hours.
   if (new URL(request.url).searchParams.has('top')) return Response.json(await cached(ctx, 'top14', 21600, () => rpc(env, 'dash_top', { p_days: 14 })).catch(() => []), { headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } })
   // ?say=1: what visitors liked, with the titles of the pages. A request of its own, because every title is one more lookup.
-  if (new URL(request.url).searchParams.has('say')) { const a = dayStart(); return Response.json(await cached(ctx, `say-names-${a}`, 60, () => rated(env.DB, a, titleOf(env))).catch(() => null), { headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } }) }
+  if (new URL(request.url).searchParams.has('say')) { const a = dayStart(); return Response.json(await cached(ctx, `say-names3-${a}`, 60, () => rated(env.DB, a, titleOf(env), 'ug')).catch(() => null), { headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } }) }
   const t0 = dayStart(), from = new Date(t0 * 1000).toISOString(), PAID = "FROM ug_orders WHERE status = 'paid' AND pack != 'test' AND sum != '0'" // '0' = a gift from the board (board-gift.js)
   const safe = p => p.catch(() => null)
   const [today, live, records, yesterday, all, last, sum, wait, sources, prev, steps, bought, peak, adsNow, adsPrev, peakBest, say] = await Promise.all([
@@ -99,7 +99,7 @@ export async function onRequestGet(ctx) {
     safe(cached(ctx, `ads-${t0}`, 60, () => rpc(env, 'dash_ads', { p_from: from, p_to: new Date().toISOString() }))),
     safe(cached(ctx, `ads-prev-${t0}`, 300, () => rpc(env, 'dash_ads', { p_from: new Date(dayStart((t0 - 3600) * 1000) * 1000).toISOString(), p_to: new Date(Math.min(t0, Math.floor(Date.now() / 1000) - 86400) * 1000).toISOString() }))),
     safe(cached(ctx, `peak-best-${t0}`, 86400, () => rpc(env, 'dash_peak', { p_from: '2020-01-01T00:00:00Z', p_to: from }))),
-    safe(cached(ctx, `say2-${t0}`, 30, () => rated(env.DB, t0))), // what visitors said about our pages (rate.js)
+    safe(cached(ctx, `say3-${t0}`, 30, () => rated(env.DB, t0, undefined, 'ug'))), // what visitors said about our pages (rate.js)
   ])
   const log = steps?.results || [], movie = funnel(log, { paid: bought?.n || 0, name: v => { const w = visitorName(v); return w && `${w.emoji} ${w.name}` }, notes: log.filter(r => r.note).reverse().map(r => ({ t: r.ts, x: r.note, country: r.country })) })
   return Response.json({ say, ads: ads(adsNow), adsPrev: ads(adsPrev), prev, movie, today, records, yesterday, now: live?.now ?? null, peak: { today: peak, best: peakBest }, board: wait ?? null, sources: sources ?? null,

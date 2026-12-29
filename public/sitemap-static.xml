@@ -448,7 +448,7 @@
   <url><loc>https://ugabuga.co.il/tools/trivia-quiz</loc><priority>0.9</priority></url>
   <url><loc>https://ugabuga.co.il/tools/truth-or-buga</loc><priority>0.9</priority></url>
   <url><loc>https://ugabuga.co.il/tools/buga-town</loc><priority>0.9</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms</loc><priority>0.9</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
   <url><loc>https://ugabuga.co.il/tools/secret-codes</loc><lastmod>2026-11-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/tools/bingo-maker</loc><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/tools/emoji-studio</loc><priority>0.8</priority></url>
@@ -1814,56 +1814,56 @@
   <url><loc>https://ugabuga.co.il/faq/printables</loc><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/faq/gifts</loc><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/faq/party-food</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/lost-cake</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/school-lab</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/detective-case</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/football-locker-room</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/gaming-server</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/space-station</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/music-studio</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/movie-premiere</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/science-lab-safe</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/adult-party-mystery</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/math-vault</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/library-mystery</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/travel-map</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/team-challenge</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/hanukkah-oil-jar</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/purim-megillah-mixup</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/pesach-afikoman-heist</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/rosh-hashana-shofar</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/sukkot-sukkah-storm</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/tu-bishvat-seeds</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/independence-day-flag</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/pirate-treasure</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/dinosaur-egg</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/magic-toy-shop</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/candy-factory</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/jungle-safari</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/superhero-hq</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/rainbow-unicorn</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/english-secret-agent</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/geometry-temple</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/israel-map-quest</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/time-machine</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/ocean-submarine</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/museum-heist</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/math-olympics</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/haunted-house-comedy</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/cyber-hacker</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/egypt-tomb</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/comedy-bank-heist</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/office-team-building</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/lost-wedding-ring</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/escape-the-classroom-exam</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/topic/kids-4-6</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/topic/kids-7-9</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/topic/kids-10-12</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/topic/teens</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/topic/adults</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/topic/classroom</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/topic/holidays</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/escape-rooms/topic/birthday</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/lost-cake</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/school-lab</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/detective-case</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/football-locker-room</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/gaming-server</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/space-station</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/music-studio</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/movie-premiere</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/science-lab-safe</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/adult-party-mystery</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/math-vault</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/library-mystery</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/travel-map</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/team-challenge</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/hanukkah-oil-jar</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/purim-megillah-mixup</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/pesach-afikoman-heist</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/rosh-hashana-shofar</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/sukkot-sukkah-storm</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/tu-bishvat-seeds</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/independence-day-flag</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/pirate-treasure</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/dinosaur-egg</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/magic-toy-shop</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/candy-factory</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/jungle-safari</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/superhero-hq</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/rainbow-unicorn</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/english-secret-agent</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/geometry-temple</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/israel-map-quest</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/time-machine</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/ocean-submarine</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/museum-heist</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/math-olympics</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/haunted-house-comedy</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/cyber-hacker</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/egypt-tomb</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/comedy-bank-heist</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/office-team-building</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/lost-wedding-ring</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/escape-the-classroom-exam</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/topic/kids-4-6</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/topic/kids-7-9</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/topic/kids-10-12</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/topic/teens</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/topic/adults</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/topic/classroom</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/topic/holidays</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/escape-rooms/topic/birthday</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/tools/dice/backgammon</loc><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/tools/dice/monopoly</loc><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/tools/dice/polyhedral</loc><priority>0.7</priority></url>
@@ -13292,6 +13292,7 @@
   <url><loc>https://ugabuga.co.il/tools/hasaot/school</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/tools/hasaot/hugim</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/tools/google-review-qr</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ugabuga.co.il/brain-training</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/tools/memory-movie</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/tools/photo-video</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/courses/claude-website</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>

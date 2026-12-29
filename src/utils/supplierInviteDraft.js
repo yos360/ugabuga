@@ -66,3 +66,21 @@ export function draftStorage() {
 export function canSaveSupplierEditor({ canSave, busy, requiresDraftConsent, consentAccepted }) {
   return Boolean(canSave && !busy && (!requiresDraftConsent || consentAccepted))
 }
+
+// A fresh invitation opened in an already-mounted supplier account is only staged.
+// Never mutate the saved draft or consent until the recipient explicitly accepts the replacement.
+export function stageSupplierDraft({ hash, cleanFragment }) {
+  if (!isDraftFragment(hash)) return null
+  const draft = parseSupplierDraft(hash)
+  try { cleanFragment?.() } catch { /* invalid or valid fragment remains visible, not persisted */ }
+  return draft
+}
+
+export function pauseSupplierAnalytics(browser) {
+  const flag = 'ga-disable-G-5XK1W5R504', previous = browser[flag]
+  browser[flag] = true
+  return () => {
+    if (previous === undefined) delete browser[flag]
+    else browser[flag] = previous
+  }
+}

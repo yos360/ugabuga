@@ -3,6 +3,7 @@
 import { tokenOk } from './_packs.js'
 import { sendAccess, slugForPack } from '../course/_access.js'
 import { rsvpProSync } from '../pro.js'
+import { sendBrain } from '../brain.js'
 const run = async ({ request, env }) => {
   const u = new URL(request.url), f = Object.fromEntries(u.searchParams)
   try {
@@ -23,6 +24,8 @@ const run = async ({ request, env }) => {
   // A course buyer gets the personal access link by email too, so access survives a new browser or phone.
   const courseSlug = slugForPack(r.pack)
   if (courseSlug && email) await sendAccess(env, email, courseSlug, o, u.origin)
+  // "שכל חד": the personal link by email, so the thirty days survive a new phone.
+  if (r.pack === 'brain' && email) await sendBrain(env, email, o, u.origin)
   // RSVP Pro: the answer limit lives in Supabase, so the paid event is marked there too.
   if (r.pack === 'rsvp_pro') await rsvpProSync(env, r.meta)
   return new Response('ok')

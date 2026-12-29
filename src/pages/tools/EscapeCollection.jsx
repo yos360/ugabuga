@@ -1,9 +1,14 @@
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
 import { faqSchema } from '../../components/ui/SeoBody'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import WobblyCard from '../../components/ui/WobblyCard'
-import Badge from '../../components/ui/Badge'
+import PrintPreview from '../../components/ui/PrintPreview'
+import RoomCard from '../../components/escape/RoomCard'
+import EscapePrintKit from '../../components/escape/EscapePrintKit'
+import { easyKit } from '../../utils/escapeKit'
+import { ESCAPE_LEVELS } from '../../data/escapeAdventure'
 import { ESCAPE_ROOMS } from '../../data/escapeRoomsExpanded'
 import { ESCAPE_COLLECTIONS, ESCAPE_TOPIC_GUIDES } from '../../data/escapeCollections'
 import { ESCAPE_ROOM_GUIDES } from '../../data/escapeRoomGuides'
@@ -11,6 +16,7 @@ import NotFound from '../NotFound'
 
 export default function EscapeCollection() {
   const { slug } = useParams()
+  const [printing, setPrinting] = useState(null)
   const c = ESCAPE_COLLECTIONS[slug]
   if (!c) return <NotFound />
   const g = ESCAPE_TOPIC_GUIDES[slug] || {}
@@ -28,27 +34,12 @@ export default function EscapeCollection() {
       <SEO title={c.title} description={c.description} path={'/tools/escape-rooms/topic/' + slug} structuredData={[listSchema, faqSchema(g.faq)].filter(Boolean)} />
       <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'חדרי בריחה', href: '/tools/escape-rooms' }, { label: c.title }]} />
       <header className="text-center mb-8">
-        <div className="text-6xl mb-2">{c.emoji}</div>
-        <h1 className="text-4xl md:text-5xl font-hand font-bold mb-3">{c.title}</h1>
+        <h1 className="text-4xl md:text-5xl font-hand font-bold mb-3">{c.emoji} {c.title}</h1>
         <p className="text-lg max-w-3xl mx-auto">{c.intro}</p>
         <p className="mt-2 text-[var(--muted-foreground)]">{rooms.length} חדרים · לשחק באתר או להדפיס · חינם</p>
       </header>
-      {g.more?.length > 0 && <div className="max-w-3xl mx-auto mb-10 space-y-3 leading-relaxed text-[var(--foreground)]/85">{g.more.map((p) => <p key={p}>{p}</p>)}</div>}
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {rooms.map((r) => (
-          <Link key={r.id} to={'/tools/escape-rooms/' + r.id} className="block">
-            <WobblyCard hover padding="p-5" className="h-full">
-              <div className="text-4xl mb-2">{r.emoji}</div>
-              <h2 className="font-hand font-bold text-2xl mb-1">{r.title}</h2>
-              <p className="mb-3"><span className="font-bold">{g.fitLabel || 'למה הוא מתאים'}:</span> <span className="text-[var(--muted-foreground)]">{fitOf(r)}</span></p>
-              <div className="flex flex-wrap gap-2">
-                <Badge>{r.audience}</Badge>
-                {r.difficulty && <Badge color="yellow">{r.difficulty}</Badge>}
-                {r.duration && <Badge color="blue">{r.duration}</Badge>}
-              </div>
-            </WobblyCard>
-          </Link>
-        ))}
+        {rooms.map((r) => <RoomCard key={r.id} room={r} label={g.fitLabel || 'למה הוא מתאים'} text={fitOf(r)} onPrint={setPrinting} />)}
       </div>
       {g.choose?.length > 0 && (
         <section className="mt-10 max-w-3xl">
@@ -58,6 +49,7 @@ export default function EscapeCollection() {
           ))}</ul>
         </section>
       )}
+      {g.more?.length > 0 && <div className="max-w-3xl mt-10 space-y-3 leading-relaxed text-[var(--foreground)]/85">{g.more.map((p) => <p key={p}>{p}</p>)}</div>}
       <WobblyCard hover={false} padding="p-6" className="mt-10 bg-[var(--postit)]">
         <h2 className="text-2xl font-hand font-bold mb-3">טיפים להפעלה</h2>
         <ul className="list-disc pr-5 space-y-1 text-lg">{c.tips.map((t) => <li key={t}>{t}</li>)}</ul>
@@ -75,6 +67,11 @@ export default function EscapeCollection() {
           {Object.entries(ESCAPE_COLLECTIONS).filter(([k]) => k !== slug).map(([k, x]) => <Link key={k} to={'/tools/escape-rooms/topic/' + k} className="wobbly-sm border-2 border-[var(--border)] bg-white px-3 py-2 font-bold">{x.emoji} {x.title}</Link>)}
         </div>
       </section>
+      {printing && (
+        <PrintPreview title={`קיט הפעלה: ${printing.title}`} onClose={() => setPrinting(null)}>
+          <EscapePrintKit room={easyKit(printing)} base={printing} levelLabel={ESCAPE_LEVELS[0].label} />
+        </PrintPreview>
+      )}
     </div>
   )
 }
