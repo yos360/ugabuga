@@ -35,6 +35,17 @@
       "rules": {
         "no-undef": "off"
       }
+    },
+    {
+      "files": [
+        "public/brain/room.js"
+      ],
+      "globals": {
+        "BRAIN": "readonly",
+        "COVER": "readonly",
+        "COVERS": "readonly",
+        "FIG": "readonly"
+      }
     }
   ]
 }
