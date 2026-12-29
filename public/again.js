@@ -2,7 +2,7 @@
 // It gets a bright ring, turning arrows and a small line under its words. Same file on Thinkabara and UGABUGA; a change on one side is
 // copied to the other. Only attributes and CSS are used, so React and the page's own text are not touched. Leave one out: data-no-again.
 (function () {
-  if (window.tkAgain) return; window.tkAgain = 1
+  if (window.tkAgain || window.__PRERENDER__) return; window.tkAgain = 1
   var he = document.documentElement.lang.slice(0, 2) === 'he', NOTE = he ? 'בכל לחיצה משהו חדש' : 'A fresh one every time'
   var RE = he
     ? /(מבוך|מבוכים|תשבץ|תפזורת|דף|דפים|תרגילים|תרגיל|סודוקו|חידה|חידות|חידון|מבחן|בוחן|שאלות|שאלה|סיפור|ציור|לוחות|מילה|מילים|משפט|משפטים|פלטה|שמות|כינוי|כינויים|סדרה|צופן|פאזל|ברכה|תפריט|רעיון|רעיונות|משימה|אות|חיה|מדינה|אתגר|זוג|זוגות|נושא|חפץ|שבוע|שובר לשון|קוד|מספרים|קלפים).{0,14}(חדש|חדשה|חדשים|חדשות|אחר|אחרת|אחרים|אחרות)(?![א-ת])|(מערבבים|ערבוב|ערבבו|מגרילים|הגרילו|להגריל)/

@@ -2,7 +2,7 @@
 // a change on one side is copied to the other. For a grid of cards that ends with a hole we first look for a column count that
 // divides the cards evenly; when there is none (7, 11, 13 cards) the last row's cards grow and fill it. Skip one: data-uneven.
 (function () {
-  if (window.evenRows) return
+  if (window.evenRows || window.__PRERENDER__) return
   var CARD = /card|tile|item|box|link|btn|chip/i, NO = '[data-uneven],[role=grid],[role=table],table,.board,.pad,canvas,svg,.no-even,[contenteditable]'
   function gcd(a, b) { return b ? gcd(b, a % b) : a }
   function shown(e) { return e.nodeType === 1 && getComputedStyle(e).display !== 'none' && !/^(SCRIPT|STYLE|TEMPLATE)$/.test(e.tagName) && getComputedStyle(e).position !== 'absolute' }
