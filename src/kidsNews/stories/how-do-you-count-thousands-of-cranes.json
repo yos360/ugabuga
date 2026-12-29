@@ -1,0 +1,101 @@
+{
+ "slug": "how-do-you-count-thousands-of-cranes",
+ "date": "2026-12-29",
+ "topic": "animals",
+ "emoji": "🐦",
+ "index": true,
+ "title": "איך סופרים אלפי עגורים?",
+ "description": "בדצמבר 2026 ספרו בפעם הראשונה את העגורים בכל הארץ, ומצאו יותר מ-30 אלף. איך סופרים ציפורים שכל הזמן עפות ממקום למקום?",
+ "quick": "סופרים אותם במקומות שבהם הם ישנים: בערב, כשהלהקות מגיעות ללינה, או בבוקר, כשהן יוצאות לחפש אוכל.",
+ "easy": [
+  "בדצמבר 2026 ספרו עגורים בכל הארץ. זאת הייתה הספירה הארצית הראשונה! כמה מצאו? יותר מ-30 אלף עגורים.",
+  "עגור הוא ציפור גדולה עם רגליים ארוכות. ביום העגורים מתפזרים בשדות ומחפשים זרעים ושורשים. קשה לספור אותם ככה.",
+  "אבל בערב הם חוזרים לישון יחד. לכן סופרים אותם במקום הלינה: בערב כשהם מגיעים, או בבוקר כשהם יוצאים.",
+  "רוב העגורים היו בעמק החולה, בצפון הארץ. הספירה תעזור לשמור על העגורים, וגם לעזור לחקלאים לשמור על השדות."
+ ],
+ "full": [
+  "איך סופרים ציפורים שלא עומדות במקום? בדצמבר 2026 ערכה רשות הטבע והגנים ספירה ארצית של עגורים, הראשונה מסוגה בישראל. התוצאה: בערך 30,207 עגורים.",
+  "ביום העגורים מתפזרים בשדות ומחפשים זרעים, שורשים ופקעות. בלילה הם מתאספים לישון יחד. לכן ספרו אותם באתרי הלינה: בערב, כשהלהקות הגיעו לישון, או בבוקר שאחרי, כשיצאו לחפש אוכל.",
+  "רוב העגורים, 23,732, נספרו בעמק החולה שבצפון. אבל העגורים ישנים גם במקומות אחרים. בנגב המערבי, למשל, היו יותר מ-3,000.",
+  "קל לזהות עגור אפור: הגוף אפור, הראש והצוואר שחורים, ועל הראש יש כתם אדום. כשהוא פורש כנפיים, המרחק מקצה לקצה הוא בערך שני מטרים! יש לו גם קול חזק שנשמע למרחוק.",
+  "העגורים בוקעים בצפון אירופה ובאסיה. בנדידה חלקם ממשיכים לאפריקה, וחלקם נשארים כאן לחורף. למה חשוב לספור? כדי לדעת איפה הם נמצאים, לשמור עליהם ועל מקומות הלינה שלהם, ולעזור לחקלאים לשמור על השדות."
+ ],
+ "words": [
+  {
+   "w": "עגור",
+   "d": "ציפור גדולה עם רגליים ארוכות וקול חזק"
+  },
+  {
+   "w": "לינה",
+   "d": "שינה במקום מסוים בלילה"
+  },
+  {
+   "w": "ספירה ארצית",
+   "d": "בדיקה של כמה יש בכל הארץ"
+  },
+  {
+   "w": "חקלאים",
+   "d": "אנשים שמגדלים צמחים או חיות לאוכל"
+  }
+ ],
+ "questions": [
+  {
+   "q": "איפה סופרים את העגורים?",
+   "o": [
+    "בתוך הביצים",
+    "במקום שבו הם ישנים",
+    "בגן החיות"
+   ],
+   "a": 1
+  },
+  {
+   "q": "כמה עגורים מצאו בספירה?",
+   "o": [
+    "יותר מ-30 אלף",
+    "בערך מאה",
+    "מיליון"
+   ],
+   "a": 0
+  },
+  {
+   "q": "איפה היו רוב העגורים?",
+   "o": [
+    "בחוף הים",
+    "באילת",
+    "בעמק החולה"
+   ],
+   "a": 2
+  },
+  {
+   "q": "למה קשה לספור עגורים באמצע היום?",
+   "a": "כי ביום הם מתפזרים בשדות ומחפשים אוכל. בערב הם חוזרים לישון יחד, ואז קל יותר לספור."
+  }
+ ],
+ "tryIt": {
+  "title": "סופרים להקה על דף",
+  "need": "דף, עיפרון וחבר או חברה",
+  "steps": [
+   "ציירו הרבה נקודות על כל הדף, בלי לספור. זאת הלהקה שלכם.",
+   "החבר מסתכל על הדף חמש שניות ומנחש כמה נקודות יש.",
+   "חלקו את הדף בקווים לארבעה חלקים. ספרו את הנקודות בחלק אחד והכפילו בארבע.",
+   "עכשיו ספרו את כל הנקודות. איזה מספר היה קרוב יותר, הניחוש או החישוב?"
+  ],
+  "why": "כשיש הרבה מאוד דברים, אפשר לספור חלק קטן ולחשב בערך כמה יש בסך הכול. לזה קוראים אומדן."
+ },
+ "riddle": {
+  "q": "יש לי ארבע רגליים, אבל אני אף פעם לא הולך. בארוחת הצהריים כולם יושבים סביבי. מי אני?",
+  "a": "שולחן"
+ },
+ "art": "<svg viewBox=\"0 0 640 360\"><rect width=\"640\" height=\"360\" fill=\"#ffd9a0\"/><rect width=\"640\" height=\"90\" fill=\"#f7b27a\"/><circle cx=\"330\" cy=\"190\" r=\"56\" fill=\"#fff0c2\"/><path d=\"M0 214 L90 160 L170 196 L270 140 L390 200 L500 150 L640 206 V240 H0Z\" fill=\"#a9849b\"/><rect y=\"226\" width=\"640\" height=\"134\" fill=\"#7fb4c4\"/><rect x=\"250\" y=\"240\" width=\"160\" height=\"6\" rx=\"3\" fill=\"#fff0c2\"/><rect x=\"276\" y=\"256\" width=\"110\" height=\"6\" rx=\"3\" fill=\"#fff0c2\"/><rect x=\"300\" y=\"272\" width=\"60\" height=\"6\" rx=\"3\" fill=\"#fff0c2\"/><g transform=\"translate(330 44) scale(0.8)\"><path d=\"M-46 -22 Q-20 -22 0 0 Q20 -22 46 -22 Q22 -8 6 8 L-6 8 Q-22 -8 -46 -22Z\" fill=\"#4d5568\"/><path d=\"M4 4 L34 14\" stroke=\"#4d5568\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M-4 5 L-34 12\" stroke=\"#2b2f3a\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M33 12 L46 17 L33 17Z\" fill=\"#d9a441\"/></g><g transform=\"translate(250 66) scale(0.7)\"><path d=\"M-46 -22 Q-20 -22 0 0 Q20 -22 46 -22 Q22 -8 6 8 L-6 8 Q-22 -8 -46 -22Z\" fill=\"#4d5568\"/><path d=\"M4 4 L34 14\" stroke=\"#4d5568\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M-4 5 L-34 12\" stroke=\"#2b2f3a\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M33 12 L46 17 L33 17Z\" fill=\"#d9a441\"/></g><g transform=\"translate(410 70) scale(0.7)\"><path d=\"M-46 -22 Q-20 -22 0 0 Q20 -22 46 -22 Q22 -8 6 8 L-6 8 Q-22 -8 -46 -22Z\" fill=\"#4d5568\"/><path d=\"M4 4 L34 14\" stroke=\"#4d5568\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M-4 5 L-34 12\" stroke=\"#2b2f3a\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M33 12 L46 17 L33 17Z\" fill=\"#d9a441\"/></g><g transform=\"translate(180 92) scale(0.6)\"><path d=\"M-46 -22 Q-20 -22 0 0 Q20 -22 46 -22 Q22 -8 6 8 L-6 8 Q-22 -8 -46 -22Z\" fill=\"#4d5568\"/><path d=\"M4 4 L34 14\" stroke=\"#4d5568\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M-4 5 L-34 12\" stroke=\"#2b2f3a\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M33 12 L46 17 L33 17Z\" fill=\"#d9a441\"/></g><g transform=\"translate(484 100) scale(0.6)\"><path d=\"M-46 -22 Q-20 -22 0 0 Q20 -22 46 -22 Q22 -8 6 8 L-6 8 Q-22 -8 -46 -22Z\" fill=\"#4d5568\"/><path d=\"M4 4 L34 14\" stroke=\"#4d5568\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M-4 5 L-34 12\" stroke=\"#2b2f3a\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M33 12 L46 17 L33 17Z\" fill=\"#d9a441\"/></g><g transform=\"translate(122 120) scale(0.5)\"><path d=\"M-46 -22 Q-20 -22 0 0 Q20 -22 46 -22 Q22 -8 6 8 L-6 8 Q-22 -8 -46 -22Z\" fill=\"#4d5568\"/><path d=\"M4 4 L34 14\" stroke=\"#4d5568\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M-4 5 L-34 12\" stroke=\"#2b2f3a\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M33 12 L46 17 L33 17Z\" fill=\"#d9a441\"/></g><g transform=\"translate(546 128) scale(0.5)\"><path d=\"M-46 -22 Q-20 -22 0 0 Q20 -22 46 -22 Q22 -8 6 8 L-6 8 Q-22 -8 -46 -22Z\" fill=\"#4d5568\"/><path d=\"M4 4 L34 14\" stroke=\"#4d5568\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M-4 5 L-34 12\" stroke=\"#2b2f3a\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M33 12 L46 17 L33 17Z\" fill=\"#d9a441\"/></g><path d=\"M0 330 Q160 300 320 326 T640 316 V360 H0Z\" fill=\"#6f8f5a\"/><g transform=\"translate(150 240) scale(1.05 1.05)\"><path d=\"M-6 0 V78 M10 0 V78\" stroke=\"#2b2f3a\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M-6 78 H8 M10 78 H24\" stroke=\"#2b2f3a\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M-58 14 Q-66 -8 -40 -18 Q-6 -40 34 -20 Q42 0 10 10 Q-20 18 -38 10 L-52 34Z\" fill=\"#8f99aa\"/><path d=\"M-60 12 Q-48 -8 -10 -8 Q-24 12 -44 14 L-56 36Z\" fill=\"#6b7587\"/><path d=\"M26 -14 Q50 -30 42 -62 Q38 -84 54 -92\" stroke=\"#8f99aa\" stroke-width=\"15\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M44 -50 Q36 -80 54 -92\" stroke=\"#2b2f3a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M41 -52 Q35 -72 44 -86\" stroke=\"#f4f4f0\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"56\" cy=\"-94\" r=\"12\" fill=\"#2b2f3a\"/><path d=\"M48 -103 Q56 -111 64 -103Z\" fill=\"#d6453d\"/><path d=\"M66 -99 L96 -90 L66 -88Z\" fill=\"#d9a441\"/><circle cx=\"60\" cy=\"-95\" r=\"2.6\" fill=\"#fff\"/></g><g transform=\"translate(500 250) scale(-0.92 0.92)\"><path d=\"M-6 0 V78 M10 0 V78\" stroke=\"#2b2f3a\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M-6 78 H8 M10 78 H24\" stroke=\"#2b2f3a\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M-58 14 Q-66 -8 -40 -18 Q-6 -40 34 -20 Q42 0 10 10 Q-20 18 -38 10 L-52 34Z\" fill=\"#8f99aa\"/><path d=\"M-60 12 Q-48 -8 -10 -8 Q-24 12 -44 14 L-56 36Z\" fill=\"#6b7587\"/><path d=\"M26 -14 Q50 -30 42 -62 Q38 -84 54 -92\" stroke=\"#8f99aa\" stroke-width=\"15\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M44 -50 Q36 -80 54 -92\" stroke=\"#2b2f3a\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M41 -52 Q35 -72 44 -86\" stroke=\"#f4f4f0\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"56\" cy=\"-94\" r=\"12\" fill=\"#2b2f3a\"/><path d=\"M48 -103 Q56 -111 64 -103Z\" fill=\"#d6453d\"/><path d=\"M66 -99 L96 -90 L66 -88Z\" fill=\"#d9a441\"/><circle cx=\"60\" cy=\"-95\" r=\"2.6\" fill=\"#fff\"/></g><path d=\"M30 344 V270 M42 346 V286 M20 344 V292 M610 340 V268 M598 342 V288 M622 342 V290\" stroke=\"#4e6f43\" stroke-width=\"5\" stroke-linecap=\"round\"/><rect x=\"25\" y=\"262\" width=\"10\" height=\"26\" rx=\"5\" fill=\"#8a5a3c\"/><rect x=\"605\" y=\"260\" width=\"10\" height=\"26\" rx=\"5\" fill=\"#8a5a3c\"/></svg>",
+ "artAlt": "ציור של שני עגורים אפורים עומדים ליד אגם בשקיעה, ומעליהם להקת עגורים עפה",
+ "sources": [
+  {
+   "name": "כיכר השבת: ספירת העגורים הארצית הראשונה",
+   "url": "https://www.kikar.co.il/israel-news/israel-first-national-crane-count-2026"
+  },
+  {
+   "name": "ישראל היום: יותר מ-30 אלף עגורים בישראל",
+   "url": "https://www.israelhayom.co.il/tech/animals/article/22152436"
+  }
+ ]
+}
