@@ -1,6 +1,7 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-29', emoji: '📊', title: 'מבחן ה־IQ: טווח הציון בחינם', blurb: 'בסוף המבחן רואים בחינם את טווח הציון ואת התחום החזק. הציון המלא 3.90 ₪, ועם דוח מורחב והסבר לכל שאלה 9.90 ₪.', to: '/iq-test', kind: 'play' },
   { date: '2026-12-29', emoji: '🧠', title: 'שכל חד: אימון מוח למבוגרים', blurb: 'טריק לזיכרון, חמישה משחקים ופרק בתעלומה, עשר דקות ביום במשך 30 יום. היום הראשון בחינם.', to: '/brain-training', kind: 'play' },
   { date: '2026-12-29', emoji: '🔐', title: 'חדרי הבריחה: בוחרים גיל ומתחילים', blurb: 'כל חדר נפתח עכשיו ישר בחידה. אפשר להדפיס את הקיט מכל כרטיס, ובסוף מחכה תעודה לקבוצה שפתחה את כל המנעולים.', to: '/tools/escape-rooms', kind: 'play' },
   { date: '2026-12-29', emoji: '📝', title: 'מבדקים קצרים בחשבון לכיתה ב׳', blurb: 'חיבור וחיסור, בעיות מילוליות, שעון, כסף וכפל. עמוד אחד לכל נושא, שתי גרסאות באותה רמה ודף תשובות.', to: '/math/tests/grade-2/short-quizzes', kind: 'print' },

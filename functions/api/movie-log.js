@@ -1,7 +1,8 @@
 // POST /api/movie-log { v, e, c, n, t } — what people do in the movie maker (owner, 27.12.2026), for his private numbers page (dash.js).
+// Since 29.12.2026 also the IQ test, counted apart by kind: iq-done (finished), iq-pay and iq-ask (val: score or report).
 // v is a random code the browser makes for one day. No IP, no email; a note to us is kept without emails and phone numbers, and everything is deleted after 60 days.
 const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|python|curl|wget|phantom|selenium|puppeteer|playwright|facebookexternalhit|gptbot|chatgpt|claude|perplexity|monitor/i
-const KIND = /^(movie-(step|design|render|photos|ten|price|done|fail|time|clean|save|send|email|note)|pack-movie(30|100|200))$/
+const KIND = /^(movie-(step|design|render|photos|ten|price|done|fail|time|clean|save|send|email|note)|pack-movie(30|100|200)|iq-(done|pay|ask))$/
 export const TABLE = 'CREATE TABLE IF NOT EXISTS ug_movie_log (id INTEGER PRIMARY KEY, ts INTEGER NOT NULL, v TEXT NOT NULL, kind TEXT NOT NULL, val TEXT, n INTEGER, country TEXT, device TEXT, note TEXT)'
 export const redact = s => String(s || '').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[מייל]').replace(/\+?\d[\d\s().-]{7,}\d/g, '[מספר]').replace(/\s+/g, ' ').trim().slice(0, 400)
 const none = () => new Response(null, { status: 204 })

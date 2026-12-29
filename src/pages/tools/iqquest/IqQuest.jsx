@@ -7,13 +7,16 @@ import SeoBody, { faqSchema } from '../../../components/ui/SeoBody'
 import { nextQuestion, scoreTest, newSeed, clock, KIND_NAMES } from '../../../utils/iqTest'
 import { payVisitor } from '../../../utils/payVisitor'
 import { orderMeta } from '../../../utils/iqOrder'
+import { logMovie as logStep } from '../../../tools/memorymovie/log'
+import IqTiers from '../../../components/ui/IqTiers'
+import { areasOf, freeRange } from '../../../utils/iqReport'
 import { Stem, Option } from '../IqTest'
 import { createQuestScene, WORLD_COLORS } from './questScene'
 import './quest.css'
 
 // מסע ה־IQ של בוגה (/iq-test/quest, owner 16.12.2026): the same 25 adaptive questions and scoring as /iq-test, played as a
 // journey through five 3D worlds (ported from Thinkabara's Capy IQ Quest, with UGABUGA's own texts and guide).
-// The exact score is UGABUGA Pro (₪3, pack "iq"): the result is kept like /iq-test keeps it, so after paying the
+// The exact score is UGABUGA Pro (3.90 or 9.90, src/utils/iqReport.js): the result is kept like /iq-test keeps it, so after paying the
 // visitor lands on /iq-test with the exact score open. No timer, no right/wrong during the quest.
 const N = 25, PER = 5, LAST_KEY = 'ug-iq-last'
 const WORLDS = [
@@ -24,10 +27,10 @@ const WORLDS = [
   { name: 'פסגת הגאונים', line: 'האתגרים האחרונים. מי מגיע לקריסטל?' },
 ]
 const hex = n => '#' + n.toString(16).padStart(6, '0')
-const lo = iq => Math.max(60, Math.min(140, Math.floor((iq - 10) / 5) * 5))
+const lo = iq => freeRange(iq)[0]
 const FAQ = [
   { q: 'מה ההבדל בין המסע למבחן ה־IQ הרגיל?', a: 'השאלות והציון זהים: 25 שאלות חשיבה מ־13 סוגים, שמתאימות את עצמן אליכם. במסע עוברים חמישה עולמות מונפשים עם בוגה, אוספים יהלומים, ואין שעון שלוחץ.' },
-  { q: 'כמה זה עולה?', a: 'המסע בחינם, וגם טווח הציון בסוף. הציון שלכם, התעודה והכניסה ללוח השיאים הם חלק מעוגה בוגה פרו ועולים 3 ₪ בתשלום חד־פעמי.' },
+  { q: 'כמה זה עולה?', a: 'המסע בחינם, וגם טווח הציון בסוף. הציון המשוער המלא עולה 3.90 ₪, ועם דוח מורחב 9.90 ₪, בתשלום חד־פעמי.' },
   { q: 'האם זה מבחן IQ רשמי?', a: 'לא. זה מבחן חשיבה להנאה ולאתגר, ולא אבחון של פסיכולוג.' },
 ]
 
@@ -60,16 +63,19 @@ export default function IqQuest() {
       const r = { ...scoreTest(qs, a), seconds: Math.round((Date.now() - t0.current) / 1000) }
       setResult(r); setPhase('done'); sc.current && sc.current.finale()
       try { localStorage.setItem(LAST_KEY, JSON.stringify({ seed, answers: a, result: r })) } catch { /* private mode */ }
+      logStep('iq-done', { c: 'quest' })
       try { window.gtag?.('event', 'iq_quest_done') } catch { /* ignore */ }
       return
     }
     setQs(list => [...list, nextQuestion(seed, a.length, list, a)])
     if (a.length % PER === 0) showWorld(a.length / PER)
   }
-  const buy = async () => {
+  const buy = async pack => {
     setPaying(true)
+    logStep('iq-pay', { c: pack === 'iqr' ? 'report' : 'score' })
+    try { window.gtag?.('event', 'iq_buy_click', { pack, tier: pack === 'iqr' ? 'report' : 'score', from: 'quest' }) } catch { /* ignore */ }
     try {
-      const j = await (await fetch('/api/pay', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ vid: payVisitor(), pack: 'iq', meta: orderMeta(seed, answers, result, { g: 'quest' }) }) })).json()
+      const j = await (await fetch('/api/pay', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ vid: payVisitor(), pack, meta: orderMeta(seed, answers, result, { g: 'quest' }) }) })).json()
       if (j?.url) { location.href = j.url; return }
     } catch { /* below */ }
     setPaying(false); alert('לא הצלחנו לפתוח את דף התשלום. נסו שוב בעוד רגע.')
@@ -85,7 +91,7 @@ export default function IqQuest() {
       <div className="cq-worlds">{WORLDS.map((w, i) => <span key={w.name} style={{ '--c': hex(WORLD_COLORS[i].gem) }}>{w.name}</span>)}</div>
       <button type="button" className="cq-go" onClick={start}>יוצאים למסע ✨</button>
       <FreePaid id="iq" />
-      <p className="cq-fine">בערך 15–20 דקות. בחינם. טווח הציון בחינם; הציון שלכם בעוגה בוגה פרו (3 ₪). לא מבחן IQ רשמי.</p>
+      <p className="cq-fine">בערך 15–20 דקות. בחינם. טווח הציון בחינם; הציון המשוער המלא 3.90 ₪, ועם דוח מורחב 9.90 ₪. לא מבחן IQ רשמי.</p>
     </div>
   } else if (phase === 'q') {
     const k = answers.length, q = qs[k], w = Math.floor(k / PER)
@@ -107,18 +113,18 @@ export default function IqQuest() {
       {banner != null && <div className="cq-banner" style={{ '--c': hex(WORLD_COLORS[banner].gem) }}><small>עולם {banner + 1} מתוך 5</small><b>{WORLDS[banner].name}</b><span>{WORLDS[banner].line}</span></div>}
     </div>
   } else {
+    const strong = areasOf(qs, answers)[0]
     ui = <div className="cq-play"><div className="cq-card cq-done text-slate-900">
       <p className="cq-kicker">🏆 המסע הושלם!</p>
       <h2 className="text-2xl font-black">הגעתם לקריסטל הזהב</h2>
-      <p className="mt-2 text-lg font-bold">הציון שלכם נמצא בטווח</p>
+      <p className="mt-2 text-lg font-bold">בחינם: הציון המשוער שלכם נמצא בטווח</p>
       <p className="text-5xl font-black">{lo(result.iq)}–{lo(result.iq) + 20}</p>
-      <p className="mt-2 select-none text-6xl font-black blur-md" aria-hidden="true">{result.iq}</p>
+      {strong && <p className="mt-2 text-lg">💪 התחום החזק ביותר שלכם: <b>{strong.name}</b></p>}
       <p className="mt-2">25 אתגרים ב־{clock(result.seconds)}.</p>
-      <div className="mx-auto mt-3 max-w-md rounded-2xl border-2 border-slate-800 bg-white p-4">
-        <p className="text-sm font-black text-amber-700">⭐ עוגה בוגה פרו</p>
-        <ul className="cq-get list-disc ps-5"><li>הציון שלכם</li><li>כמה תשובות נכונות</li><li>תעודה אישית להורדה</li><li>כניסה ללוח השיאים</li><li>כל טעות עם התשובה וההסבר</li></ul>
-        <button type="button" onClick={buy} disabled={paying} className="cq-go">{paying ? 'פותח תשלום…' : 'לציון שלי · ₪3'}</button>
-        <p className="mt-2 text-xs text-slate-600">תשלום חד־פעמי ומאובטח, בלי מנוי.</p>
+      <div className="mx-auto mt-3 max-w-xl rounded-2xl border-2 border-slate-800 bg-amber-50 p-4">
+        <p className="font-bold">רוצים את התמונה המלאה? בוחרים אחת משתיים:</p>
+        <IqTiers buy={buy} busy={paying} />
+        <p className="mt-2 text-xs text-slate-600">תשלום חד־פעמי ומאובטח, בלי מנוי. הציון הוא אומדן לצורכי התנסות, לא אבחון מקצועי.</p>
       </div>
       <p className="mt-4 flex flex-wrap justify-center gap-2"><button type="button" onClick={start} className="rounded-xl border-2 border-slate-800 bg-white px-4 py-2 font-black">🔄 מסע חדש, שאלות חדשות</button><Link to="/iq-test/motion" className="rounded-xl border-2 border-slate-800 bg-white px-4 py-2 font-black">🏁 מירוצי תנועה</Link></p>
     </div></div>

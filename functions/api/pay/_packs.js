@@ -1,10 +1,14 @@
 // UGABUGA paid products (owner 16.12.2026): Tranzila terminal "alufugabuga", shekels, one-time payments.
+import { IQ_TIERS } from '../../../src/utils/iqReport.js'
 export const TERMINAL = 'alufugabuga'
 export const PACKS = {
   // Owner 27.12.2026: one test 3 shekels, two tests 5 (the second one with new questions), ten tests 10 (nine to give away with one link).
   iq: { sum: '3', name: 'ציון IQ ותעודה', page: '/iq-test', meta: s => s.length <= 2400 },
   iq2: { sum: '5', name: 'שני מבחני IQ עם הציונים', page: '/iq-test', meta: s => s.length <= 2400 },
   iq10: { sum: '10', name: 'עשרה מבחני IQ עם הציונים', page: '/iq-test', meta: s => s.length <= 2400 },
+  // Owner 29.12.2026: the two choices of the result page. Prices in src/utils/iqReport.js; iq, iq2 and iq10 stay for older pages and links.
+  iqb: { sum: IQ_TIERS.iqb.sum, name: 'ציון IQ משוער', page: '/iq-test', meta: s => s.length <= 2400 },
+  iqr: { sum: IQ_TIERS.iqr.sum, name: 'ציון IQ משוער ודוח מורחב', page: '/iq-test', meta: s => s.length <= 2400 },
   ocean: { sum: '9.99', name: 'דוח האישיות המלא', page: '/personality-test', meta: s => s.length <= 400 },
   collage: { sum: '9.99', name: 'הורדת הקולאז׳ באיכות גבוהה', page: '/tools/collage', meta: s => /^[\w-]{0,40}$/.test(s) },
   // Owner 16.12.2026: the Hebrew Claude website course, 299 shekels, one time, access for good.
