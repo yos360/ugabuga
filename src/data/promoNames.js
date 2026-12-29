@@ -12,5 +12,5 @@ const NAMES = new Map([
   ...AFFILIATE_TOPICS.map(t => ['ali-' + t.id, `🛒 מוצרים מעלי אקספרס: ${t.title.replace(/^[^א-ת]+/, '')}`]),
   ...[...CORNER_CARDS, ...TIMELY_CARDS].flatMap(c => [['pop-' + c.id, `💬 פופ־אפ: ${c.title}`], ['pop-show-' + c.id, `💬 פופ־אפ: ${c.title}`]]), ...OWN_BANNERS.map(b => [b.id, `📣 באנר: ${b.title}`]),
 ])
-const KINDS = [['collage-promo', '🖼️ הקופסה של יוצר הקולאז׳'], ['ali-', '🛒 מוצרים מעלי אקספרס'], ['pop-', '💬 פופ־אפ'], ['rsvp', '📣 ספק באישורי הגעה']]
+const KINDS = [['supplier-free', '🙋 המקום הפנוי לספקים'], ['supplier-', '📣 ספק בבאנר למטה'], ['collage-promo', '🖼️ הקופסה של יוצר הקולאז׳'], ['ali-', '🛒 מוצרים מעלי אקספרס'], ['pop-', '💬 פופ־אפ'], ['rsvp', '📣 ספק באישורי הגעה']]
 export const promoName = id => NAMES.get(String(id)) || KINDS.find(([k]) => String(id).startsWith(k))?.[1] || '📣 באנר אחר'
