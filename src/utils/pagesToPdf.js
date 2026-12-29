@@ -10,6 +10,7 @@ const latin1 = s => { const b = new Uint8Array(s.length); for (let i = 0; i < s.
 
 import { buildPdf } from './pdfWriter'
 import { isInAppBrowser } from './pdfLink'
+import { pdfReady } from './pdfReady.js'
 import { savePdf } from './pdfRecovery'
 export { buildPdf } from './pdfWriter'
 
@@ -245,17 +246,14 @@ export async function savePagesAsPdf(sheets, filename, onProgress, options = {})
   // later surfaces as ugabuga.co.il/<uuid>. Hand them the file through the share sheet; if that is not
   // possible, do NOT create a blob link — the caller tells the visitor to open the page in Chrome/Safari.
   if (isInAppBrowser(navigator.userAgent)) {
-    try {
-      const file = new File([blob], name, { type: 'application/pdf' })
-      if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: name }); return 'shared' }
-    } catch (e) { if (e?.name === 'AbortError') return 'cancelled' }
-    return { status: 'needs-browser' }
+    return pdfReady(blob, name) ? 'shared' : { status: 'needs-browser' } // a sheet with real buttons: sharing needs a fresh tap
   }
   const url = URL.createObjectURL(blob)
   void savePdf(url, blob, name) // lets the 404 page give the file back if this link dies (see NotFound.jsx)
   const a = document.createElement('a')
   a.href = url; a.download = name
   document.body.appendChild(a); a.click(); a.remove()
+  pdfReady(blob, name) // phones: many of them ignore the download above
   // Starting a download does not prove that the browser saved it. Keep a direct
   // user-activated fallback link; the preview owns and releases this object URL.
   return { status: 'prepared', url, name }
