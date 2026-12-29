@@ -1,6 +1,7 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-29', emoji: '🌳', title: 'חידון ט״ו בשבט בבוגה לייב', blurb: '42 שאלות על עצים, פירות ושבעת המינים, בשלוש רמות. המשתתפים עונים מהטלפונים, והמסך הגדול מראה מי מוביל.', to: '/live?topic=tu-bishvat', kind: 'play' },
   { date: '2026-12-29', emoji: '💙', title: 'פלייר, שלט וחולצה עם דגל ישראל', blurb: 'שנים־עשר ציורים שלנו: דגל, מגן דוד, הכותל, ירושלים, מפה, יונה ורימון. כותבים משפט טוב ומדפיסים.', to: '/tools/shirt-designer/israel', kind: 'print' },
   { date: '2026-12-29', emoji: '📌', title: 'הלוח שלנו נהיה לוח אמיתי', blurb: 'לוח שעם עם פתקים ונעצים. כתבו רעיון, בקשה או תודה, והפתק שלכם נתלה בלוח.', to: '/board' },
   { date: '2026-12-28', emoji: '📚', title: 'הספרייה גדלה ל־91 ספרים', blurb: 'ביאליק, רחל, שלום עליכם, אנדרסן, ז׳ול ורן ועוד. קוראים או מקשיבים, ולכל פרק ולכל ספר יש דף עבודה עם תשובות.', to: '/books', kind: 'learn' },

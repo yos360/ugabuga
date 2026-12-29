@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
-import { LIVE_QUIZ_DIFFICULTIES, LIVE_QUIZ_TOPICS } from '../../data/liveQuizPacks.js'
+import { LIVE_QUIZ_DIFFICULTIES, liveTopicsNow } from '../../data/liveQuizPacks.js'
 import { RULES, cleanDuelCode, duelQuestions, hideWrong, newDuelCode, rivalDeadlineMs, settle } from '../../utils/duelLogic.js'
 
 // דו-קרב בוגה: two players, the same questions at the same moment. Answering fast earns stars (which buy
@@ -11,7 +11,7 @@ import { RULES, cleanDuelCode, duelQuestions, hideWrong, newDuelCode, rivalDeadl
 // Players pick a ready-made nickname: this is a children's site, so there is no free text between players.
 const PLAYERS = [['🦁', 'אריה'], ['🐯', 'נמר'], ['🦉', 'ינשוף'], ['🐬', 'דולפין'], ['🦊', 'שועל'], ['🐼', 'פנדה'], ['🦅', 'נשר'], ['🦔', 'קיפוד']]
 const BOT = ['🤖', 'בוגה (מחשב)']
-const TOPICS = LIVE_QUIZ_TOPICS.filter(t => t.id !== 'riddles')
+const TOPICS = liveTopicsNow().filter(t => t.id !== 'riddles')
 const BOT_SKILL = { easy: 0.7, medium: 0.62, hard: 0.55 }
 const REVEAL_MS = 4200
 const START = { phase: 'home', mode: null, me: 0, rival: null, cfg: { topic: 'mixed', diff: 'easy', seed: '' }, qs: [], i: 0, mine: null, theirs: null, score: [0, 0], stars: RULES.startStars, bank: 0, hidden: [], ext: 0, startedAt: 0, last: null, away: 0, code: '', copied: false, asked: false, netError: false }

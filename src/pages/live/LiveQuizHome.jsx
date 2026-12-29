@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
-import { buildLiveQuiz, getLiveQuizBankStats, LIVE_QUIZ_DIFFICULTIES, LIVE_QUIZ_MODES, LIVE_QUIZ_TOPICS } from '../../data/liveQuizPacks'
+import { buildLiveQuiz, getLiveQuizBankStats, LIVE_QUIZ_DIFFICULTIES, LIVE_QUIZ_MODES, LIVE_QUIZ_TOPICS, liveTopicsNow } from '../../data/liveQuizPacks'
 import { cleanCode, liveErrorText, liveMemory, liveQuestionProblem, liveQuizDb, newLiveToken } from '../../utils/liveQuizDb'
 import './live-quiz.css'
 
@@ -35,12 +35,13 @@ function LiveEditor({ onCreate, busy }) {
   const preview=()=>{const game=generate();setTitle(game.title);setQuestions(game.questions);setError('');setEditing(true)}
   const writeOwn=()=>{if(!hasDraft){setTitle('');setQuestions([q()])}setError('');setEditing(true)}
   const submit=e=>{e.preventDefault();const problem=liveQuestionProblem(questions);setError(problem);if(!problem)onCreate({title:title.trim()||'משחק חדש',questions:questions.map(item=>({...item,q:item.q.trim(),options:item.options.map(x=>x.trim())})),seconds})}
+  const shownTopics=liveTopicsNow(topic)
   const current=LIVE_QUIZ_TOPICS.find(item=>item.id===topic)
 
   if(!editing)return <section className="live-generator live-quick" aria-labelledby="live-quick-title">
     <h3 id="live-quick-title" className="live-step"><b>1</b> על מה החידון?</h3>
-    <div className="live-topic-grid">{(allTopics?LIVE_QUIZ_TOPICS:LIVE_QUIZ_TOPICS.filter((item,i)=>i<4||item.id===topic)).map(item=><button type="button" key={item.id} aria-pressed={topic===item.id} style={{'--topic-color':item.color}} onClick={()=>setTopic(item.id)}><i>{item.icon}</i><span>{item.label}</span></button>)}</div>
-    {!allTopics&&LIVE_QUIZ_TOPICS.length>4&&<button type="button" className="live-more-topics" onClick={()=>setAllTopics(true)}>עוד נושאים ({LIVE_QUIZ_TOPICS.length-4}) ▾</button>}
+    <div className="live-topic-grid">{(allTopics?shownTopics:shownTopics.filter((item,i)=>i<4||item.id===topic)).map(item=><button type="button" key={item.id} aria-pressed={topic===item.id} style={{'--topic-color':item.color}} onClick={()=>setTopic(item.id)}><i>{item.icon}</i><span>{item.label}</span></button>)}</div>
+    {!allTopics&&shownTopics.length>4&&<button type="button" className="live-more-topics" onClick={()=>setAllTopics(true)}>עוד נושאים ({shownTopics.length-4}) ▾</button>}
     <h3 className="live-step"><b>2</b> באיזו רמה?</h3>
     <div className="live-levels" role="group" aria-label="רמת קושי">{LIVE_QUIZ_DIFFICULTIES.map(item=><button type="button" key={item.id} aria-pressed={difficulty===item.id} onClick={()=>setDifficulty(item.id)}><span>{item.icon} {item.label}</span><small>{item.description}</small></button>)}</div>
     <details className="live-more"><summary>⚙️ הגדרות נוספות <small>{LIVE_QUIZ_MODES.find(m=>m.id===mode)?.label} · {questionCount} שאלות · {seconds} שניות לשאלה</small></summary>

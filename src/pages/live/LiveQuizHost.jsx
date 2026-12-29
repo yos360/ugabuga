@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
 import { MathText } from '../../components/quiz/QuizEditor'
-import { buildLiveQuiz, detectLiveQuizMode, detectLiveQuizPack, LIVE_QUIZ_DIFFICULTIES, LIVE_QUIZ_MODES, LIVE_QUIZ_TOPICS } from '../../data/liveQuizPacks'
+import { buildLiveQuiz, detectLiveQuizMode, detectLiveQuizPack, LIVE_QUIZ_DIFFICULTIES, LIVE_QUIZ_MODES, LIVE_QUIZ_TOPICS, liveTopicsNow } from '../../data/liveQuizPacks'
 import { liveErrorText, liveHostLink, liveMemory, livePlayLink, liveQuizDb } from '../../utils/liveQuizDb'
 import useLiveCountdown from './useLiveCountdown'
 import './live-quiz.css'
@@ -113,7 +113,7 @@ export default function LiveQuizHost(){
     <HostSummary stats={stats} leaderboard={data.leaderboard} title={data.title}/>
     <div className="live-replay-panel"><div className="live-replay-head"><span>עוד סיבוב?</span><h2>משחק חדש עם אותם משתתפים</h2><p>{total} המשתתפים נשארים בחדר עם אותו קוד. הניקוד מתאפס ומתחילים יחד.</p></div>
       {detectedPack&&<button className="live-replay-primary" disabled={busy} onClick={()=>freshRound(detectedPack.topicId,detectedPack.difficultyId)}><b>🔄 אותו נושא, שאלות חדשות</b><span>{currentTopic?.label} · {currentDifficulty?.label} · בלי לחזור על שאלות הסבב</span></button>}
-      <div className="live-replay-picker"><h3>או בוחרים נושא אחר</h3><div className="live-topic-grid">{LIVE_QUIZ_TOPICS.map(item=><button type="button" key={item.id} aria-pressed={replayTopic===item.id} style={{'--topic-color':item.color}} onClick={()=>setReplayTopic(item.id)}><i>{item.icon}</i><span>{item.label}</span></button>)}</div>
+      <div className="live-replay-picker"><h3>או בוחרים נושא אחר</h3><div className="live-topic-grid">{liveTopicsNow(detectedPack?.topicId).map(item=><button type="button" key={item.id} aria-pressed={replayTopic===item.id} style={{'--topic-color':item.color}} onClick={()=>setReplayTopic(item.id)}><i>{item.icon}</i><span>{item.label}</span></button>)}</div>
         <div className="live-replay-levels">{LIVE_QUIZ_DIFFICULTIES.map(item=><button type="button" key={item.id} aria-pressed={replayDifficulty===item.id} onClick={()=>setReplayDifficulty(item.id)}>{item.icon} {item.label}</button>)}</div>
         <div className="live-replay-levels live-replay-modes">{LIVE_QUIZ_MODES.map(item=><button type="button" key={item.id} aria-pressed={replayMode===item.id} onClick={()=>setReplayMode(item.id)}>{item.label}</button>)}</div>
         <button className="live-replay-start" disabled={busy} onClick={()=>freshRound(replayTopic,replayDifficulty)}>{busy?'מכינים את הסיבוב…':'פתיחת סיבוב בנושא שבחרתם'}</button>

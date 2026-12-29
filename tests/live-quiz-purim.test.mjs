@@ -4,9 +4,9 @@ import { buildLiveQuiz, detectLiveQuizPack, LIVE_QUIZ_TOPICS } from '../src/data
 import { PURIM_LIVE_QUIZ_BANK, PURIM_SOURCE } from '../src/data/liveQuizPurim.js'
 import { liveQuestionProblem } from '../src/utils/liveQuizDb.js'
 
-test('Purim pack is listed right after Hanukkah', () => {
+test('Purim pack is listed right after Tu BiShvat', () => {
   const index = LIVE_QUIZ_TOPICS.findIndex(item => item.id === 'purim')
-  assert.equal(index, LIVE_QUIZ_TOPICS.findIndex(item => item.id === 'hanukkah') + 1)
+  assert.equal(index, LIVE_QUIZ_TOPICS.findIndex(item => item.id === 'tu-bishvat') + 1)
   assert.equal(LIVE_QUIZ_TOPICS[index].label, 'פורים')
 })
 

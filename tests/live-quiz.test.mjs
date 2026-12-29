@@ -28,7 +28,7 @@ test('live countdown is unknown until it has a valid server timestamp', () => {
 })
 
 test('ready games cover every topic and difficulty with valid questions', () => {
-  assert.deepEqual(LIVE_QUIZ_TOPICS.map(item => item.id), ['mixed','hanukkah','purim','general','animals','science','world','israel','sports','math','riddles'])
+  assert.deepEqual(LIVE_QUIZ_TOPICS.map(item => item.id), ['mixed','hanukkah','tu-bishvat','purim','general','animals','science','world','israel','sports','math','riddles'])
   assert.deepEqual(LIVE_QUIZ_DIFFICULTIES.map(item => item.id), ['easy','medium','hard'])
   for (const topic of LIVE_QUIZ_TOPICS) for (const difficulty of LIVE_QUIZ_DIFFICULTIES) {
     const game = buildLiveQuiz(topic.id, difficulty.id, 8, '', () => 0.42)
@@ -41,8 +41,8 @@ test('the verified live bank contains more than 1,000 unique valid questions', (
   const generated = Object.values(GENERATED_MATH_QUIZ_BANK).flat()
   const stats = getLiveQuizBankStats()
   assert.equal(generated.length, 780)
-  // 1116 trivia/math questions + the daily riddles that have options (counted once)
-  assert.equal(stats.total, 1116 + DAILY_RIDDLE_LIVE_QUESTIONS.length)
+  // 1158 trivia/math questions + the daily riddles that have options (counted once)
+  assert.equal(stats.total, 1158 + DAILY_RIDDLE_LIVE_QUESTIONS.length)
   assert.equal(stats.unique, stats.total)
   assert.equal(new Set(generated.map(item => item.id)).size, generated.length)
   for (let i = 0; i < generated.length; i += 50) assert.equal(liveQuestionProblem(generated.slice(i, i + 50)), '')
@@ -155,4 +155,12 @@ test('the daily riddles are a בוגה לייב topic of their own, never mixed 
     assert.ok(game.questions.every(item => item.packTopicId === 'riddles'))
   }
   for (const difficulty of LIVE_QUIZ_DIFFICULTIES) assert.ok(buildLiveQuiz('mixed', difficulty.id, 20, [], () => 0.3).questions.every(item => item.packTopicId !== 'riddles'))
+})
+
+test('a holiday is offered only around its date, and a direct link keeps it', async () => {
+  const { liveTopicsNow } = await import('../src/data/liveQuizPacks.js'), ids = (d, k) => liveTopicsNow(k, new Date(d)).map(x => x.id)
+  assert.deepEqual(ids('2026-12-29T12:00').slice(0, 4), ['mixed', 'tu-bishvat', 'purim', 'general'])
+  assert.ok(ids('2026-12-05T12:00').includes('hanukkah')); assert.ok(ids('2027-06-05T12:00', 'hanukkah').includes('hanukkah')); assert.ok(!ids('2027-06-05T12:00').includes('purim'))
+  const { TU_BISHVAT_LIVE_QUIZ_BANK } = await import('../src/data/liveQuizTuBishvat.js')
+  for (const l of Object.values(TU_BISHVAT_LIVE_QUIZ_BANK)) { assert.equal(l.length, 14); for (const x of l) { assert.equal(new Set(x.options).size, 4); assert.ok(x.correct >= 0 && x.correct < 4) } }
 })

@@ -2,6 +2,7 @@ import { EXTRA_LIVE_QUIZ_BANK, LIVE_QUIZ_SOURCE_BY_TOPIC } from './liveQuizExtra
 import { GENERATED_MATH_QUIZ_BANK } from './liveQuizGeneratedMath.js'
 import { HANUKKAH_LIVE_QUIZ_BANK, HANUKKAH_SOURCE } from './liveQuizHanukkah.js'
 import { PURIM_LIVE_QUIZ_BANK, PURIM_SOURCE } from './liveQuizPurim.js'
+import { TU_BISHVAT_LIVE_QUIZ_BANK, TU_BISHVAT_SOURCE } from './liveQuizTuBishvat.js'
 import { DAILY_RIDDLE_LIVE_QUESTIONS } from './dailyRiddles.js'
 
 const question = (id, q, correct, ...options) => ({ id, q, options, correct })
@@ -14,8 +15,9 @@ export const LIVE_QUIZ_DIFFICULTIES = [
 
 export const LIVE_QUIZ_TOPICS = [
   { id: 'mixed', label: 'ערבוב נושאים', icon: '🎲', color: '#d13c78' },
-  { id: 'hanukkah', label: 'חנוכה', icon: '🕎', color: '#1f5fbf' },
-  { id: 'purim', label: 'פורים', icon: '🎭', color: '#8a3bb8' },
+  { id: 'hanukkah', label: 'חנוכה', icon: '🕎', color: '#1f5fbf', season: ['10-20', '12-20'] },
+  { id: 'tu-bishvat', label: 'ט״ו בשבט', icon: '🌳', color: '#2f7d32', season: ['12-15', '02-20'] },
+  { id: 'purim', label: 'פורים', icon: '🎭', color: '#8a3bb8', season: ['12-15', '04-01'] },
   { id: 'general', label: 'ידע כללי', icon: '🧠', color: '#6d48e5' },
   { id: 'animals', label: 'חיות וטבע', icon: '🐾', color: '#23875a' },
   { id: 'science', label: 'מדע וחלל', icon: '🚀', color: '#176fbd' },
@@ -27,6 +29,12 @@ export const LIVE_QUIZ_TOPICS = [
   // hard. Not mixed into "ערבוב נושאים" — a riddle needs thinking time, unlike a trivia question.
   { id: 'riddles', label: 'חידות קשות', icon: '🧩', color: '#c2410c' },
 ]
+
+// A holiday is offered only around its date (owner, 29.12.2026). A direct link such as /live?topic=hanukkah works all year.
+export function liveTopicsNow(keep = '', now = new Date()) {
+  const day = `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+  return LIVE_QUIZ_TOPICS.filter(({ id, season }) => !season || id === keep || (season[0] <= season[1] ? day >= season[0] && day <= season[1] : day >= season[0] || day <= season[1]))
+}
 
 export const LIVE_QUIZ_MODES = [
   { id: 'regular', label: 'רגיל', description: 'ארבע תשובות' },
@@ -246,6 +254,7 @@ const mixAnswers = (item, rng) => {
 // Holiday packs live in their own files, each with its own bank and source.
 const HOLIDAY_PACKS = {
   hanukkah: { bank: HANUKKAH_LIVE_QUIZ_BANK, source: HANUKKAH_SOURCE },
+  'tu-bishvat': { bank: TU_BISHVAT_LIVE_QUIZ_BANK, source: TU_BISHVAT_SOURCE },
   purim: { bank: PURIM_LIVE_QUIZ_BANK, source: PURIM_SOURCE },
 }
 
@@ -284,7 +293,7 @@ export function buildLiveQuiz(topicId, difficultyId, count = 6, previousHistory 
   const difficulty = LIVE_QUIZ_DIFFICULTIES.find(item => item.id === difficultyId) || LIVE_QUIZ_DIFFICULTIES[1]
   const mode = LIVE_QUIZ_MODES.find(item => item.id === modeId) || LIVE_QUIZ_MODES[0]
   const pool = topic.id === 'mixed'
-    ? playableTopics().filter(item => item.id !== 'riddles').flatMap(item => rawPool(item, difficulty))
+    ? liveTopicsNow().filter(item => !['riddles', 'mixed'].includes(item.id)).flatMap(item => rawPool(item, difficulty))
     : rawPool(topic, difficulty)
   const size = Math.max(3, Math.min(Number(count) || 6, pool.length))
   const valid = new Set(pool.map(item => item.id))
