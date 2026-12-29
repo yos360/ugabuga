@@ -13,7 +13,7 @@ export default function EnglishLanguageLink({ className, placement, children = '
   }
 
   return (
-    <a href={DESTINATION} lang="en" hrefLang="en" className={className}
+    <a href={DESTINATION} lang="en" hrefLang="en" rel="nofollow" className={className}
       aria-label="English on Thinkabara" title="English on Thinkabara"
       onClick={recordClick} onAuxClick={event => { if (event.button === 1) recordClick() }}>
       {children}
