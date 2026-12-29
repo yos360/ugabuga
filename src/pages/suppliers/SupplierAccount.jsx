@@ -6,6 +6,8 @@ import { PlansCompare, SupplierFAQ, PremiumPrice, PREMIUM, PREMIUM_PITCH, premiu
 import { suppliersDb, supplierAuth, currentSupplierUser, signInWithGoogle, googleEnabled, signInWithEmail, signOutSupplier, waLink, OWNER_WHATSAPP } from '../../utils/suppliersDb'
 import TrafficProof from '../../components/suppliers/TrafficProof'
 import FoundingOffer from '../../components/suppliers/FoundingOffer'
+import { categoryLabel } from '../../data/supplierOptions'
+import { captureSupplierDraft, clearSupplierDraft, draftStorage } from '../../utils/supplierInviteDraft'
 import { SupplierSocialQueue } from '../../components/suppliers/SupplierSocialQueue'
 import { SupplierContentEditor } from '../../components/suppliers/SupplierPageContent'
 import PremiumSupplierStats, { TrialSummary } from '../../components/suppliers/PremiumSupplierStats'
@@ -58,6 +60,17 @@ function SignIn() {
   </div>
 }
 
+function DraftNotice({ draft, onClear, signedIn }) {
+  return <section className="mx-auto my-5 max-w-2xl rounded-3xl border-2 border-emerald-300 bg-emerald-50 p-5" dir="rtl">
+    <h2 className="text-2xl font-black">🎈 הכנו לך טיוטת כרטיס</h2>
+    <p className="mt-2 text-xl font-bold">{draft.name}</p>
+    <p className="mt-1 text-slate-700">{categoryLabel(draft.category)} · {draft.area}</p>
+    <p className="mt-3">זו הזמנה למילוי פרטים, לא כרטיס רשום ולא מקום משוריין. עדיין לא נוצר כרטיס ולא פורסם דבר.</p>
+    <p className="mt-1">{signedIn ? 'אפשר לתקן את הפרטים בטופס למטה, להוסיף פרטי קשר ותמונות בעצמכם, ולאשר לפני שמירה לבדיקה.' : 'התחברו במייל שלכם. לאחר מכן תראו את הפרטים בטופס ותוכלו לערוך ולאשר אותם. אם קישור הכניסה נפתח במכשיר או בדפדפן אחר, חזרו לקישור ההזמנה המקורי אחרי ההתחברות.'}</p>
+    <button type="button" onClick={onClear} className="mt-3 min-h-11 rounded-xl border-2 border-slate-800 bg-white px-4 font-bold">המשך בלי הטיוטה</button>
+  </section>
+}
+
 function Stats({ stats }) {
   const k = stats?.by_kind || {}
   const cells = [['👀', 'צפיות בדף', k.view || 0], ['💬', 'לחיצות לוואטסאפ', k.whatsapp || 0], ['📞', 'לחיצות לחיוג', k.phone || 0], ['🌐', 'לחיצות לאתר ולרשתות', (k.social || 0) + (k.website || 0)]]
@@ -67,6 +80,14 @@ function Stats({ stats }) {
 export default function SupplierAccount() {
   const [user, setUser] = useState(undefined)
   const [cards, setCards] = useState(null)
+  const [invite, setInvite] = useState(undefined)
+  const inviteCaptured = useRef(false)
+  const dismissInvite = () => { clearSupplierDraft(draftStorage()); setInvite(null) }
+  useEffect(() => {
+    if (inviteCaptured.current) return
+    inviteCaptured.current = true
+    setInvite(captureSupplierDraft({ hash: window.location.hash, storage: draftStorage(), cleanFragment: () => window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search) }))
+  }, [])
   const [err, setErr] = useState('')
   const [requested, setRequested] = useState(false)
   const offer = useLaunchOffer(), trialAvailable = !!offer
@@ -81,6 +102,8 @@ export default function SupplierAccount() {
   }, [load])
 
   const card = cards?.[0]
+  // Drafts never replace or edit an existing supplier card.
+  useEffect(() => { if (card && invite) dismissInvite() }, [card, invite])
   const trial = card?.premium_trial
   const basic = card?.basic_access
   const publicCard = !!card && (basic?.is_public ?? card.status === 'approved')
@@ -109,6 +132,7 @@ export default function SupplierAccount() {
     {user === undefined ? <p className="py-10 text-center">רגע…</p>
       : !user ? <>
 
+        {invite && <DraftNotice draft={invite} onClear={dismissInvite} signedIn={false} />}
         <section className="mx-auto mb-8 max-w-md">
           <h2 className="mb-3 text-center text-2xl font-black">פתחו כרטיס ספק</h2>
           <SignIn />
@@ -126,9 +150,9 @@ export default function SupplierAccount() {
         </section>
       </>
       : <div className="space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600"><span>מחובר/ת בתור <b dir="ltr">{user.email}</b></span><button onClick={() => signOutSupplier().then(() => { setUser(null); setCards(null) })} className="underline">יציאה</button></div>
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600"><span>מחובר/ת בתור <b dir="ltr">{user.email}</b></span><button onClick={() => signOutSupplier().then(() => { dismissInvite(); setUser(null); setCards(null) })} className="underline">יציאה</button></div>
         {err && <p className="rounded-2xl bg-rose-50 p-4 font-bold text-rose-800">{err}</p>}
-        {cards === null ? <p className="py-10 text-center">טוענים…</p> : <>
+        {cards === null || invite === undefined ? <p className="py-10 text-center">טוענים…</p> : <>
           {card && <>
             <div className={`rounded-3xl border-2 p-5 ${STATUS[card.status]?.[2]}`}>
               <b className="text-xl">{card.status==='pending'&&publicCard?'השינויים ממתינים לבדיקה':card.status==='approved'&&!publicCard?'הכרטיס אושר, אך אינו מוצג כרגע':STATUS[card.status]?.[0]}</b>
@@ -161,12 +185,13 @@ export default function SupplierAccount() {
             </div>}
           </>}
           <h2 className="text-2xl font-black">{card ? '✏️ עריכת הכרטיס' : '✨ יצירת הכרטיס שלך'}</h2>
-          {!card && googleFill(user) && <p className="rounded-2xl bg-emerald-50 p-3 text-sm font-bold text-emerald-800">✓ מילאנו את השם והתמונה מחשבון הגוגל שלך — אפשר לשנות הכול.</p>}
+          {!card && invite && <DraftNotice draft={invite} onClear={dismissInvite} signedIn />}
+          {!card && !invite && googleFill(user) && <p className="rounded-2xl bg-emerald-50 p-3 text-sm font-bold text-emerald-800">✓ מילאנו את השם והתמונה מחשבון הגוגל שלך — אפשר לשנות הכול.</p>}
           {!card && offer===undefined && <p className="font-bold text-slate-600">טוענים את תנאי המסלולים…</p>}
           {!card && offer && <div className="rounded-2xl border bg-white p-4"><BasicPrice offer={offer}/><p className="text-sm">קיבלתם מאיתנו הבטחה קודמת לכרטיס חינם? פנו אלינו ונכבד אותה.</p><label className="mt-3 flex items-start gap-2 font-bold"><input type="checkbox" checked={basicAccepted} onChange={e=>setBasicAccepted(e.target.checked)} className="mt-1 size-5 shrink-0"/>אני מאשר/ת: בסיסי 10 ₪ לחודש, חודש חינם רק אם נשאר מקום מתוך 50 ספקים חדשים. פרימיום בנפרד: 30 יום חינם ואז 50 ₪ לחודש בבחירה. אין חיוב אוטומטי, ואם לא ממשיכים בתשלום הדף יוסתר כשנגמרת הזכאות.</label></div>}
           {card?.has_live_snapshot && <p className="rounded-xl bg-slate-50 p-3 text-sm">השינויים נשמרים לבדיקה ולא מחליפים את הגרסה המאושרת שמוצגת לציבור עד אישור. תוקף המסלול אינו משתנה.</p>}
-          <SupplierEditor key={card?.id || 'new'} initial={card || googleFill(user) || undefined} canSave={!!card || offer===null || (!!offer&&basicAccepted)} saveLabel={card ? 'שמירת שינויים' : 'שמירת כרטיס ספק לבדיקה'}
-            onSave={async p => { if(!card && offer && !basicAccepted) throw new Error('יש לאשר את תנאי המסלול לפני השמירה.'); const saved = await suppliersDb.save(card ? { ...p, id: card.id } : {...p,...(offer&&basicAccepted?{basic_terms_version:'supplier-launch-v2'}:{})}); const rows = await load(); return rows?.find(row => row.id === saved?.id) || saved }} />
+          <SupplierEditor key={card?.id || (invite ? 'draft-'+user.id : 'new-'+user.id)} initial={card || invite || googleFill(user) || undefined} requiresDraftConsent={!!invite && !card} canSave={!!card || offer===null || (!!offer&&basicAccepted)} saveLabel={card ? 'שמירת שינויים' : 'שמירת כרטיס ספק לבדיקה'}
+            onSave={async (p, consent) => { if (!card && invite && !consent?.draftConsentAccepted) throw new Error('יש לאשר את טיוטת העסק לפני השמירה.'); if(!card && offer && !basicAccepted) throw new Error('יש לאשר את תנאי המסלול לפני השמירה.'); const saved = await suppliersDb.save(card ? { ...p, id: card.id } : {...p,...(offer&&basicAccepted?{basic_terms_version:'supplier-launch-v2'}:{})}); if (!card && invite) clearSupplierDraft(draftStorage()); const rows = await load(); return rows?.find(row => row.id === saved?.id) || saved }} />
         </>}
       </div>}
   </div>

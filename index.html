@@ -95,9 +95,29 @@
       // Campaign tags (?utm_source=qr from a printed page…) count once, for the landing, and are
       // then removed from the address bar — otherwise a link copied or shared afterwards carries
       // them on and every friend who opens it is counted as another QR scan.
-      var landing = location.href;
-      gtag('config', 'G-5XK1W5R504', { page_location: landing });
-      try {
+      // Supplier invitations can carry business names; Auth return links can contain credentials.
+      // Never queue either URL in GA or load GA on that document, even after consent. Leave the
+      // Auth query and fragment intact for the client's own callback handler.
+      var supplierPath = location.pathname;
+      try { supplierPath = decodeURIComponent(supplierPath); } catch (e) {}
+      var supplierAccountLanding = /^\/(?:en\/)?suppliers\/(?:me|join)\/*$/i.test(supplierPath);
+      var supplierDraftLanding = supplierAccountLanding && location.hash.indexOf('#supplier-draft=') === 0;
+      var supplierAuthCallback = supplierAccountLanding && (function () {
+        // Supabase currently uses the implicit flow; also protect a possible PKCE or token-hash
+        // callback. URLSearchParams decodes percent-encoded field names. Include OAuth errors/state.
+        // Keep parsed parameters function-local so callback values do not linger on window.
+        var authName = /^(?:access_token|refresh_token|provider_token|provider_refresh_token|code|token|token_hash|id_token|state|error|error_code|error_description)$/i;
+        var authQuery = new URLSearchParams(location.search);
+        var authHash = new URLSearchParams(location.hash.slice(1).replace(/^\?/, ''));
+        var found = false;
+        authQuery.forEach(function (_, k) { if (authName.test(k)) found = true; });
+        authHash.forEach(function (_, k) { if (authName.test(k)) found = true; });
+        return found;
+      })();
+      var supplierPrivateLanding = supplierDraftLanding || supplierAuthCallback;
+      if (supplierPrivateLanding) window['ga-disable-G-5XK1W5R504'] = true;
+      else gtag('config', 'G-5XK1W5R504', { page_location: location.href });
+      if (!supplierAuthCallback) try {
         var q = new URLSearchParams(location.search), utm = q.get('utm_source');
         if (utm) {
           sessionStorage.setItem('buga-landing-utm', utm);
@@ -109,6 +129,7 @@
         }
       } catch (e) {}
       (function () {
+        if (supplierPrivateLanding) return;
         function load() { var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-5XK1W5R504'; document.head.appendChild(s); }
         function idle() { if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 3000 }); else setTimeout(load, 1500); }
         // Google's script loads only after the visitor agrees (16.12.2026 audit): no pings to Google before consent.

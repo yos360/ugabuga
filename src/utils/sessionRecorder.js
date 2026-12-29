@@ -12,9 +12,16 @@ const FLUSH_MS = 10000
 const MAX_CHUNKS = 120 // about 20 minutes
 const MAX_CHUNK_TEXT = 400000
 const STATE_KEY = 'buga-rec'
-export const PRIVATE_PATHS = /^\/(?:en\/)?(?:admin|live|play|r|hw|q|l|t|g|w|meet|parent-meetings|family-help|party-album|__test|teachers\/homework|classroom\/quiz|tools\/(?:image|resume|document|pdf|shifts))(?:\/|$)/
+export const PRIVATE_PATHS = /^\/(?:en\/)?(?:admin|suppliers\/(?:me|join)|live|play|r|hw|q|l|t|g|w|meet|parent-meetings|family-help|party-album|__test|teachers\/homework|classroom\/quiz|tools\/(?:image|resume|document|pdf|shifts))(?:\/|$)/
 
-export const recordablePath = path => !PRIVATE_PATHS.test(path)
+// React Router accepts case-insensitive and URL-encoded path segments. Keep supplier
+// account screens private even if someone opens a noncanonical spelling of the URL.
+export function recordablePath(path) {
+  let decoded = path
+  try { decoded = decodeURIComponent(path) } catch { /* keep original */ }
+  if (/^\/(?:en\/)?suppliers\/(?:me|join)(?:\/|$)/i.test(decoded)) return false
+  return !PRIVATE_PATHS.test(path)
+}
 export const chunkPath = path => (/^\/[a-zA-Z0-9/_%.-]*$/.test(path) && path.length <= 300 ? path : '/')
 
 // Decided once per tab. `force` (?rec=1) lets the owner test it on their own device.
