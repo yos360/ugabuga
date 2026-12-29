@@ -73,6 +73,9 @@ test('supplier auth callback query and hash stay intact, but never enter analyti
       assert.equal(ctx['ga-disable-G-5XK1W5R504'], true)
       assert.doesNotMatch(JSON.stringify(ctx.dataLayer), /SYNTHETIC|access_token|token_hash|page_location/)
       assert.equal(session.size, 0)
+      assert.equal(ctx.authQuery, undefined, 'parsed auth data must not persist on window')
+      assert.equal(ctx.authHash, undefined)
+      assert.equal(ctx.q, undefined, 'skip campaign parsing entirely for auth callbacks')
       assert.equal(ctx.location.search, original.search, 'auth query still available to Supabase')
       assert.equal(ctx.location.hash, original.hash, 'auth hash still available to Supabase')
     }
