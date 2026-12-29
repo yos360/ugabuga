@@ -38,8 +38,8 @@ test('draft landings never queue the business name or request Google Analytics, 
   }
 })
 
-test('ordinary pages and ordinary supplier signup keep the existing consent and config flow', () => {
-  for (const path of ['/learn/space?utm_source=qr', '/suppliers/me']) {
+test('ordinary non-account pages retain existing consent and config flow', () => {
+  for (const path of ['/learn/space?utm_source=qr', '/suppliers/cakes']) {
     for (const consented of [false,true]) {
       const { ctx, sources, callbacks } = analyticsAt(path, consented)
       assert.match(JSON.stringify(ctx.dataLayer), /page_location/)
@@ -82,10 +82,13 @@ test('supplier auth callback query and hash stay intact, but never enter analyti
   }
 })
 
-test('ordinary supplier UTM query and ordinary hash retain the existing analytics path', () => {
-  const { ctx, sources, session } = analyticsAt('/suppliers/me?utm_source=email#help', true)
-  assert.equal(sources.length, 1)
-  assert.match(JSON.stringify(ctx.dataLayer), /page_location/)
+test('ordinary supplier account landing suppresses GA before a future same-document draft navigation; UTM still kept', () => {
+  const { ctx, sources, session, callbacks } = analyticsAt('/suppliers/me?utm_source=email#help', true)
+  assert.equal(sources.length, 0)
+  assert.equal(ctx['ga-disable-G-5XK1W5R504'],true)
+  assert.doesNotMatch(JSON.stringify(ctx.dataLayer), /page_location/)
   assert.equal(ctx.location.hash, '#help')
   assert.equal(session.get('buga-landing-utm'), 'email')
+  callbacks.get('buga:consent')?.({detail:'yes'})
+  assert.equal(sources.length,0)
 })
