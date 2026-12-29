@@ -21,7 +21,7 @@ const STATIONERY = {
   ball: <g {...line}><circle cx="50" cy="50" r="38" fill="#fca5a5" /><path d="M50 12Q26 50 50 88M50 12Q74 50 50 88M12 50H88" fill="none" /></g>,
   book: <g {...line}><path d="M50 24Q32 12 10 18V78Q32 72 50 84Q68 72 90 78V18Q68 12 50 24Z" fill="#fff" /><path d="M50 24V84M20 34Q32 32 42 38M20 48Q32 46 42 52M58 38Q68 32 80 34M58 52Q68 46 80 48" fill="none" /></g>,
 }
-function Item({ id, x, y, size }) {
+export function Item({ id, x, y, size }) {
   const Produce = PRODUCE_ART[id]
   return <g transform={`translate(${x} ${y}) scale(${size / 100})`}>{Produce ? <Produce /> : STATIONERY[id]}</g>
 }
@@ -61,7 +61,7 @@ function PriceTag({ x, y, price, w = 22 }) {
 }
 
 // Coins and notes in a row, right to left, starting at `right`.
-function Money({ list, right, y }) {
+export function Money({ list, right, y }) {
   const width = v => (NOTES[v] ? 40 : COINS[v].r * 1.5)
   return list.map((v, i) => {
     const edge = right - list.slice(0, i).reduce((s, u) => s + width(u) + 2.5, 0)
@@ -69,8 +69,8 @@ function Money({ list, right, y }) {
   })
 }
 
-const Blank = ({ x, y, w }) => <path d={`M${x} ${y}h${w}`} stroke={INK} strokeWidth="0.5" />
-const Rule = ({ y }) => <path d={`M12 ${y}H188`} stroke={SOFT} strokeWidth="0.3" strokeDasharray="2 2" />
+export const Blank = ({ x, y, w }) => <path d={`M${x} ${y}h${w}`} stroke={INK} strokeWidth="0.5" />
+export const Rule = ({ y }) => <path d={`M12 ${y}H188`} stroke={SOFT} strokeWidth="0.3" strokeDasharray="2 2" />
 
 function Head({ level, title, text }) {
   return <>

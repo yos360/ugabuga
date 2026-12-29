@@ -350,7 +350,7 @@ function GradePage({ n }) {
     </header>
 
     {topics.length > 0 ? <>
-      <div className="mth-actions mt-5"><Link to={g.testPath} className="ln-btn go">📝 {testKeyword(g)}</Link>{n >= 1 && n <= 6 && <Link to={`/math/games/grade-${n}`} className="ln-btn alt">🎮 משחקי חשבון {toGrade(g)}</Link>}{MID_YEAR_GRADES.includes(n) && <Link to={midYearPath(g)} className="ln-btn alt">🗓️ מבחן אמצע שנה</Link>}{(n === 4 || n === 5) && <Link to="/math/fractions" className="ln-btn alt">🍕 איך מלמדים שברים</Link>}{(n === 4 || n === 5) && <Link to="/math/mixed-numbers" className="ln-btn alt">🔁 מספר מעורב ושבר מדומה</Link>}{n >= 3 && n <= 5 && <Link to="/math/symmetry" className="ln-btn alt">🪞 סימטריה</Link>}{n >= 2 && n <= 4 && <Link to={`/math/word-problems/grade-${n}`} className="ln-btn alt">📖 שאלות מילוליות עם פתרון</Link>}{(n === 2 || n === 3) && <Link to="/classroom/math-centers" className="ln-btn alt">🔢 תחנות למידה לכיתה</Link>}</div>
+      <div className="mth-actions mt-5"><Link to={g.testPath} className="ln-btn go">📝 {testKeyword(g)}</Link>{n >= 1 && n <= 6 && <Link to={`/math/games/grade-${n}`} className="ln-btn alt">🎮 משחקי חשבון {toGrade(g)}</Link>}{MID_YEAR_GRADES.includes(n) && <Link to={midYearPath(g)} className="ln-btn alt">🗓️ מבחן אמצע שנה</Link>}{n === 2 && <Link to="/math/tests/grade-2/short-quizzes" className="ln-btn alt">🖨️ מבדקים קצרים לפי נושא</Link>}{(n === 4 || n === 5) && <Link to="/math/fractions" className="ln-btn alt">🍕 איך מלמדים שברים</Link>}{(n === 4 || n === 5) && <Link to="/math/mixed-numbers" className="ln-btn alt">🔁 מספר מעורב ושבר מדומה</Link>}{n >= 3 && n <= 5 && <Link to="/math/symmetry" className="ln-btn alt">🪞 סימטריה</Link>}{n >= 2 && n <= 4 && <Link to={`/math/word-problems/grade-${n}`} className="ln-btn alt">📖 שאלות מילוליות עם פתרון</Link>}{(n === 2 || n === 3) && <Link to="/classroom/math-centers" className="ln-btn alt">🔢 תחנות למידה לכיתה</Link>}</div>
       {groups.map(gr => <section key={gr.strand} className="mt-8" aria-labelledby={`s-${gr.strand}`}>
         <h2 id={`s-${gr.strand}`} className="mb-3 text-2xl font-black"><span aria-hidden="true">{gr.emoji} </span>{gr.label}</h2>
         <div className="grid gap-3 sm:grid-cols-2">{gr.topics.map(t => <Link key={t.slug} to={topicPath(t)} className="wobbly card-lift border-2 border-[var(--border)] bg-[var(--card)] sketch-shadow p-4 text-right mth-topic-card">
@@ -456,6 +456,7 @@ function TopicPage({ topic }) {
       <p className="mt-2 font-bold text-[var(--muted-foreground)]">{STRANDS[topic.strand]?.label} · {g.stageLabel}</p>
       {/^word-problems-[23]$/.test(topic.slug) && <p className="mt-3"><Link to={`/math/word-problems/grade-${topic.slug.slice(-1)}`} className="ln-chip">📖 12 שאלות מילוליות עם פתרון מלא ודף להדפסה</Link></p>}
       {topic.slug === 'money' && <p className="mt-3"><Link to="/printables/money-worksheets" className="ln-chip">🛒 דפי עבודה בקניות ועודף, וכסף משחק לגזירה</Link></p>}
+      {topic.grade === 2 && ['add-sub-100', 'word-problems-2', 'clock', 'money', 'times-tables-intro', 'multiplication-meaning'].includes(topic.slug) && <p className="mt-3"><Link to="/math/tests/grade-2/short-quizzes" className="ln-chip">📝 מבדק קצר להדפסה בנושא הזה, עם תשובות</Link></p>}
       {topic.slug === 'even-odd' && <p className="mt-3"><Link to="/math/even-odd" className="ln-chip">🖨️ דפי עבודה להדפסה: לוח המאה, מיון לבתים וזוגות בציור</Link></p>}
     </header>
 
@@ -585,6 +586,7 @@ function TestPage({ n, midYear = false }) {
         ? <p className="mx-auto mt-2 max-w-2xl text-lg text-[var(--muted-foreground)]">{h1} עם תשובות. מסמנים את הנושאים שלמדתם עד עכשיו, ומקבלים מבחן חדש רק מהם: אונליין עם ציון והסבר לכל טעות, או להדפסה עם דף תשובות.</p>
         : <p className="mx-auto mt-2 max-w-2xl text-lg text-[var(--muted-foreground)]">{h1} עם תשובות — מבחן שמערבב שאלות מכל הנושאים של {gradeName(g)}. עונים על כל השאלות, ובסוף מקבלים ציון והסבר לכל טעות.</p>}
       {!midYear && MID_YEAR_GRADES.includes(n) && <p className="mt-3 no-print"><Link to={midYearPath(g)} className="font-bold underline">🗓️ {midYearKeyword(g)}: בוחרים רק את הנושאים שכבר נלמדו</Link></p>}
+      {n === 2 && <p className="mt-3 no-print"><Link to="/math/tests/grade-2/short-quizzes" className="font-bold underline">🖨️ מבדקים קצרים להדפסה: עמוד אחד לכל נושא, בשתי גרסאות</Link></p>}
     </header>
 
     {midYear && !quiz && <section className="ln-box mt-6 no-print" aria-labelledby="pick-h">

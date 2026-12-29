@@ -116,7 +116,7 @@ export function gridRectSvg(w, h, { label = false } = {}) {
   return wrap(W, H, body, `מלבן ${w} על ${h} משבצות`)
 }
 
-// Analog clock showing h:m (m multiple of 5).
+// Analog clock showing h:m (m multiple of 5). Without arguments: an empty face, for drawing the hands.
 export function clockSvg(h, m) {
   let body = `<circle cx="80" cy="80" r="72" fill="#fff" stroke="currentColor" stroke-width="4"/>`
   for (let i = 1; i <= 12; i++) {
@@ -127,6 +127,7 @@ export function clockSvg(h, m) {
     const a = (i * Math.PI) / 30, r1 = i % 5 ? 68 : 64
     body += `<line x1="${f(80 + r1 * Math.sin(a))}" y1="${f(80 - r1 * Math.cos(a))}" x2="${f(80 + 72 * Math.sin(a))}" y2="${f(80 - 72 * Math.cos(a))}" stroke="currentColor" stroke-width="${i % 5 ? 0.8 : 2}"/>`
   }
+  if (h === undefined) return wrap(160, 160, `${body}<circle cx="80" cy="80" r="4" fill="currentColor"/>`, 'שעון בלי מחוגים')
   const ha = (((h % 12) + m / 60) * Math.PI) / 6, ma = (m * Math.PI) / 30
   body += `<line x1="80" y1="80" x2="${f(80 + 36 * Math.sin(ha))}" y2="${f(80 - 36 * Math.cos(ha))}" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>`
   body += `<line x1="80" y1="80" x2="${f(80 + 54 * Math.sin(ma))}" y2="${f(80 - 54 * Math.cos(ma))}" stroke="#d33" stroke-width="3.5" stroke-linecap="round"/>`

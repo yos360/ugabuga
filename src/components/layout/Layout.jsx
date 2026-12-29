@@ -34,7 +34,7 @@ const CollageSpotlight = lazy(() => import('../home/CollageSpotlight'))
 import ScrollToTop from './ScrollToTop'
 const RecentActivity = lazy(() => import('./RecentActivityWidget'))
 const PrintQrFallback = lazy(() => import('./PrintQrFallback'))
-import PrintFollowUp from '../print/PrintFollowUp'
+const PrintFollowUp = lazy(() => import('../print/PrintFollowUp'))
 // Lazy: shown only after mount, and the entry sits at its 150 KB budget.
 const WhatsAppShare = lazy(() => import('./WhatsAppShare'))
 const NoVoiceNotice = lazy(() => import('./NoVoiceNotice'))
@@ -131,7 +131,7 @@ export default function Layout({ children }) {
       {mounted && !presenting && <Suspense fallback={null}><ChannelBar /></Suspense>}
       {mounted && !presenting && <Suspense fallback={null}><WelcomeBack /></Suspense>}
       {mounted && <Suspense fallback={null}><PrintQrFallback /></Suspense>}
-      {mounted && <PrintFollowUp />}
+      {mounted && <Suspense fallback={null}><PrintFollowUp /></Suspense>}
       {mounted && !presenting && <Suspense fallback={null}><ClassroomOffer /></Suspense>}
       {/* /kids is for a child browsing alone: no share button there. */}
       {mounted && !presenting && pathname !== '/' && !/^\/kids\/?$/.test(pathname) && <Suspense fallback={null}><WhatsAppShare /></Suspense>}

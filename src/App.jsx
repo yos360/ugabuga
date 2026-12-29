@@ -467,6 +467,7 @@ const WordProblemsGuide = lazy(() => import('./math/WordProblemsGuide'))
 const EnglishPhonics = lazy(() => import('./learn/englishPhonics/EnglishPhonics'))
 const MathTest = lazy(() => import('./math/MathPages').then(m => ({ default: m.MathTest })))
 const MathMidYearTest = lazy(() => import('./math/MathPages').then(m => ({ default: m.MathMidYearTest })))
+const ShortQuizzes = lazy(() => import('./math/ShortQuizzes'))
 const SupplierCategory = lazy(() => import('./pages/suppliers/SupplierCategory'))
 const HebrewBirthday = lazy(() => import('./pages/tools/HebrewBirthday'))
 const BatMitzvahIdeas = lazy(() => import('./pages/ideas/BatMitzvahIdeas'))
@@ -1574,6 +1575,7 @@ export default function App() {
               <Route path="/math/word-problems/:gradeSlug" element={<WordProblemsGuide />} />
               <Route path="/math/tests/:gradeSlug" element={<MathTest />} />
               <Route path="/math/tests/:gradeSlug/mid-year" element={<MathMidYearTest />} />
+              <Route path="/math/tests/grade-2/short-quizzes" element={<ShortQuizzes />} />
               <Route path="/math/:gradeSlug" element={<MathGrade />} />
               <Route path="/math/:gradeSlug/:topicSlug" element={<MathTopic />} />
               <Route path="/recipes/shabbat" element={<ShabbatRecipes />} />
