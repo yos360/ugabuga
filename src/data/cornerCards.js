@@ -76,7 +76,7 @@ export const TIMELY_CARDS = [
   { id: 'day-family', icon: '👨‍👩‍👧', title: 'יום המשפחה בפתח', text: 'פעילויות, עץ משפחה ומתנות קטנות.', cta: 'ליום המשפחה ←', to: '/holidays/family-day', from: '2027-01-31', until: '2027-02-07' },
   { id: 'day-purim', icon: '🎭', title: 'למה מתחפשים השנה?', text: 'רעיונות לתחפושות לפורים, גם מדברים שיש בבית.', cta: 'לתחפושות ←', to: '/holidays/purim/costumes', from: '2027-03-01', until: '2027-03-23' },
 ]
-// The only pop-up for now (ONLY_BRAIN in utils/onePop.js). ✕ hides one text for two weeks, so there are four.
+// The brain training. Only the first one is in use, on grown-ups' pages, unless ONLY_BRAIN in utils/onePop.js is true. ✕ hides one text for two weeks, so there are four.
 export const BRAIN_CARDS = [
   { id: 'brain', icon: '🧠', title: 'אפשר לזכור שמונה מילים?', text: 'ניסוי של שתי דקות, וטריק אחד שמשנה את התוצאה. היום הראשון בחינם.', cta: 'לנסות ←', to: '/brain-training' },
   { id: 'brain-bell', icon: '🔔', title: 'סיפור בלשי שמאמן את הזיכרון: מי גנב את הפעמון?', text: 'כל יום פרק של דקה, שלוש שאלות ורמז. הפרק הראשון בחינם.', cta: 'לפרק הראשון ←', to: '/brain-training' },
