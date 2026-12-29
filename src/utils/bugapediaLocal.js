@@ -27,8 +27,21 @@ const PREFIX = /^(וה|שה|כש|מה|לה|בה|ה|ו|ב|ל|מ|ש|כ)(?=[א-ת]{
 // Light stemming so plurals meet singulars: עכבישים → עכביש, שברים → שבר.
 const stem = w => (w.length >= 5 ? w.replace(/(ים|ות)$/, '') : w)
 const words = text => [...new Set((text.match(/[א-ת]{2,}|[a-zA-Z]{3,}/g) || []).map(w => w.replace(PREFIX, '')).filter(w => w.length >= 3 && !STOP.has(w)).map(stem))]
+// First the site's own search (it knows synonyms and which page is best for a word: "שחמט" → play chess), and only pages
+// whose title holds every real word of the question. The word count below is the second try. (Owner, 29.12.2026: whoever asks
+// about something we already have gets the answer and a link to it.)
+const ASK = new Set([...STOP, 'מהו', 'מהי', 'מהם', 'מהן', 'היה', 'הייתה', 'היו', 'האם', 'ספר', 'ספרו', 'תסביר', 'תסבירו', 'הסבר', 'רוצה', 'אני', 'לי', 'לנו', 'בבקשה'])
+export function searchLinks(items, search, question) {
+  const real = String(question).replace(/[?!.,"׳״']/g, ' ').split(/\s+/).filter(w => w && !ASK.has(w))
+  if (!real.length) return []
+  const found = search(items, real.join(' ')).filter(x => x.to && !x.to.startsWith('/bugapedia') && !x.low && x.hits >= real.filter(w => w.length > 1 || /\d/.test(w)).length && x.score / x.hits >= 9)
+  const term = x => (/\(מושג ב/.test(x.title) ? 1 : 0), seen = new Set()
+  return found.sort((a, b) => term(a) - term(b)).filter(x => { const k = x.to.split(/[?#]/)[0]; return !seen.has(k) && seen.add(k) }).slice(0, 4)
+}
 export async function siteLinksFor(question, answer = '') {
-  const { STATIC_ITEMS } = await import('../data/searchStatic.js')
+  const [{ STATIC_ITEMS }, { searchItems }] = await Promise.all([import('../data/searchStatic.js'), import('../data/searchIndex.js')])
+  const best = searchLinks(STATIC_ITEMS, searchItems, question)
+  if (best.length) return best
   const q = words(question), a = new Set(words(answer.slice(0, 300)))
   if (!q.length) return []
   const scored = []

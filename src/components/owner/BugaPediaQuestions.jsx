@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react'
 import { ownerSupabase } from '../../utils/ownerAuth'
+import { siteLinksFor } from '../../utils/bugapediaLocal'
 const formatTime = value => new Date(value).toLocaleString('he-IL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+// The page of ours that the visitor gets with the answer (since 29.12.2026).
+function OurPage({ question, answer }) {
+  const [page, setPage] = useState(null)
+  useEffect(() => { let on = true; siteLinksFor(question, answer || '').then(x => { if (on) setPage(x[0] || false) }).catch(() => {}); return () => { on = false } }, [question, answer])
+  return page ? <a href={page.to} target="_blank" rel="noopener noreferrer" className="mt-1 block text-xs font-bold text-emerald-700 underline">🔗 קישור לאתר: {page.title}</a> : null
+}
 // What the visitor saw: the text recorded with the question (written answer or article excerpt);
 // older rows fall back to the written answer matched by question. Every row links to the live page.
 function Result({ row }) {
@@ -9,9 +16,10 @@ function Result({ row }) {
   const head = row.found || text ? <span className="text-emerald-700">✓ {row.result_title || 'תשובה כתובה'}</span> : <span className="font-bold text-red-700">לא נמצאה תשובה</span>
   const page = `/bugapedia?from=owner&q=${encodeURIComponent(row.question)}${row.subject ? `&subject=${encodeURIComponent(row.subject)}` : ''}`
   const live = <a href={page} target="_blank" rel="noopener noreferrer" className="mt-1 block text-xs font-bold text-violet-700 underline">פתיחת הדף כפי שהמבקר ראה ↗</a>
-  if (!text) return <>{head}{live}</>
+  const ours = <OurPage question={row.question} answer={text} />
+  if (!text) return <>{head}{ours}{live}</>
   const sources = row.shown_text ? (row.shown_url ? [{ url: row.shown_url, title: 'המקור' }] : []) : row.sources || []
-  return <details>
+  return <>{ours}<details>
     <summary className="cursor-pointer">{head} <span className="text-xs font-bold text-violet-700 underline">הצגת התשובה</span></summary>
     <div className="mt-2 rounded-xl bg-violet-50 p-3 text-slate-800">
       <p className="mb-1 text-xs font-bold text-violet-700">{written ? '✨ תשובה כתובה של בוגה־פדיה' : '📖 קטע מהערך שהוצג'}</p>
@@ -20,7 +28,7 @@ function Result({ row }) {
       {sources.length > 0 && <p className="mt-2 text-xs">מקורות: {sources.map((src, i) => <a key={i} href={src.url} target="_blank" rel="noopener noreferrer" className="ml-2 text-violet-700 underline">{src.title || src.url}</a>)}</p>}
       {live}
     </div>
-  </details>
+  </details></>
 }
 export default function BugaPediaQuestions({ from, to, tick = 0 }) {
   const [rows, setRows] = useState([]), [error, setError] = useState('')

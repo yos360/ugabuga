@@ -39,7 +39,7 @@ function MyQuestions({ version }) {
   </section>
 }
 
-// "Practice it here": pages on this site that fit the question.
+// "It is already here": pages on this site that fit the question. The first one is a big link, right with the answer.
 function SiteLinks({ question, answer }) {
   const [links, setLinks] = useState({ key: '', items: [] })
   const key = question + '|' + (answer || '').slice(0, 40)
@@ -50,7 +50,9 @@ function SiteLinks({ question, answer }) {
   }, [key]) // eslint-disable-line react-hooks/exhaustive-deps
   const items = links.key === key ? links.items : []
   if (!items.length) return null
-  return <div className="bp-site-links"><h3>🎯 רוצים להמשיך באתר?</h3><div>{items.map(item => <Link key={item.to} to={item.to}><span aria-hidden="true">{item.emoji}</span> <b>{item.title}</b>{item.desc && <small>{item.desc}</small>}</Link>)}</div></div>
+  const [first, ...rest] = items
+  return <div className="bp-site-links"><Link className="bp-here" to={first.to}><span aria-hidden="true">{first.emoji || '🎯'}</span><span><small>יש לנו את זה באתר</small><b>{first.title}</b></span><i aria-hidden="true">←</i></Link>
+    {rest.length > 0 && <h3>ועוד על זה באתר</h3>}<div>{rest.map(item => <Link key={item.to} to={item.to}><span aria-hidden="true">{item.emoji}</span> <b>{item.title}</b>{item.desc && <small>{item.desc}</small>}</Link>)}</div></div>
 }
 
 const SOURCE_NAMES = {
@@ -192,7 +194,7 @@ export default function BugaPedia() {
       {state === 'error' && <p className="bp-message" role="alert">אין חיבור — נסו שוב. <button type="button" onClick={() => setAttempt(value => value + 1)}>לנסות שוב</button></p>}
       {state === 'blocked' && <section className="bp-answer bp-empty" role="alert"><span>🤝</span><h2>זו שאלה שכדאי לשאול מבוגר שאתם סומכים עליו</h2><p>בוגה־פדיה לא מחפשת בנושא הזה. אפשר לדבר עליו עם הורה, מורה או מבוגר אחר שאתם סומכים עליו — ובינתיים לשאול כאן כל שאלה סקרנית אחרת.</p></section>}
       {state === 'selfharm' && <section className="bp-answer bp-empty" role="alert"><span>💛</span><h2>אתם לא לבד, ומגיע לכם שיקשיבו לכם</h2><p>אם עצוב או קשה לכם עכשיו, ספרו על זה להורה, למורה או ליועצת בבית הספר. אפשר גם להתקשר לער״ן — קו חם לתמיכה רגשית בטלפון <a href="tel:1201"><b>1201</b></a>, בכל שעה. אם יש סכנה מיידית — חייגו 101 (מד״א).</p></section>}
-      {state === 'empty' && <section className="bp-answer bp-empty"><span>🔎</span><h2>עוד אין תשובה אמינה לשאלה הזאת</h2><p>נסו לנסח את השאלה אחרת או לכתוב שם מדויק של אדם, מקום, אירוע, מילה או מושג. אפשר גם לשלוח לנו בקשה ונבדוק מה כדאי להוסיף.</p><button onClick={requestIdea}>שליחת בקשה אישית</button></section>}
+      {state === 'empty' && <section className="bp-answer bp-empty"><span>🔎</span><h2>עוד אין תשובה אמינה לשאלה הזאת</h2><p>נסו לנסח את השאלה אחרת או לכתוב שם מדויק של אדם, מקום, אירוע, מילה או מושג. אפשר גם לשלוח לנו בקשה ונבדוק מה כדאי להוסיף.</p><SiteLinks question={asked} /><button onClick={requestIdea}>שליחת בקשה אישית</button></section>}
       {choosing && <section className="bp-choose" aria-live="polite">
         <h2>למה התכוונתם?</h2>
         <p>מצאנו כמה תשובות אפשריות לשאלה הזאת. בחרו את מה שחיפשתם:</p>
@@ -204,6 +206,7 @@ export default function BugaPedia() {
         <article className="bp-answer bp-written">
           {writtenImage && <img src={writtenImage} alt="" loading="lazy" />}
           <div><p className="bp-kicker">✨ התשובה של בוגה־פדיה{young ? ' · בפשטות' : ''}</p><h2>{asked}</h2><p className="bp-extract">{answer.answer}</p>
+            <SiteLinks question={asked} answer={answer.answer} />
             {!answer.confident && <p className="bp-unsure">לא בטוחים בכל הפרטים — כדאי לבדוק גם במקור או לשאול מורה.</p>}
             {answer.sources.length > 0 && <div className="bp-answer-actions">{answer.sources.map(source => <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer">{source.title} ↗</a>)}</div>}
             <div className="bp-answer-tools">
@@ -213,7 +216,6 @@ export default function BugaPedia() {
             </div>
           </div>
         </article>
-        <SiteLinks question={asked} answer={answer.answer} />
         <p className="bp-license">🤖 את התשובה כתבה בינה מלאכותית, על סמך ערכים מוויקיפדיה ומקורות פתוחים שמופיעים בקישורים. בוגה בודק, אבל גם בוגה טועה לפעמים — בדברים חשובים כדאי לבדוק במקור או לשאול מורה.</p>
       </section>}
       {state === 'ready' && !writing && reading[0] && !choosing && <section className="bp-results" aria-live="polite">
@@ -221,6 +223,7 @@ export default function BugaPedia() {
         <article className={showWritten ? 'bp-answer bp-secondary' : 'bp-answer'}>
           {reading[0].image && !writtenImage && <img src={reading[0].image} alt="" loading="lazy" />}
           <div><p className="bp-kicker">{reading[0].sourceLabel || 'התשובה שמצאנו'}</p><h2>{reading[0].title}</h2><p className="bp-extract">{reading[0].extract}</p>
+            {!showWritten && <SiteLinks question={asked} answer={reading[0].extract} />}
             <div className="bp-answer-actions">{reading[0].url && <a href={reading[0].url} target="_blank" rel="noopener noreferrer">{reading[0].linkLabel || 'לקריאה במקור ↗'}</a>}<button onClick={requestIdea}>רוצים תוכן מיוחד בנושא הזה?</button></div>
           </div>
         </article>
@@ -228,7 +231,6 @@ export default function BugaPedia() {
           const body = <><b>{page.title}</b><span>{page.extract.slice(0, 130)}{page.extract.length > 130 ? '…' : ''}</span></>
           return page.url ? <a href={page.url} target="_blank" rel="noopener noreferrer" key={page.id}>{body}</a> : <div key={page.id}>{body}</div>
         })}</div></div>}
-        {!showWritten && <SiteLinks question={asked} answer={reading[0].extract} />}
         <p className="bp-license">{sourceNote(reading[0])} בנושאים רפואיים, משפטיים או בטיחותיים יש לבדוק גם מקור מקצועי.</p>
       </section>}
 
