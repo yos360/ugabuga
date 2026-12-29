@@ -21,3 +21,10 @@ test('new pages are in the sitemap list, so they are pre-rendered for Google', (
   const s = readFileSync(new URL('../public/sitemap-static.xml', import.meta.url), 'utf8')
   for (const p of ['/board', '/board/rules', '/tools/reaction-test', '/tools/cps-test', '/tools/number-memory-test', '/typing/test']) assert.ok(s.includes(`<loc>https://ugabuga.co.il${p}</loc>`), p)
 })
+
+test('the board: what people wrote comes first, a post of ours that somebody answered counts, then our own', async () => {
+  const { boardNotes } = await import('../src/data/boardPosts.js')
+  const team = [{ to: '/a', key: 'n:/a' }, { to: '/b', key: 'n:/b' }], posts = [{ id: 1, kind: 'idea', at: '2026-12-20T10' }, { id: 2, kind: 'comment', parent: 'n:/b', at: '2026-12-22T10' }, { id: 3, kind: 'made', at: '2026-12-21T10' }]
+  const { people, notes } = boardNotes(posts, team)
+  assert.deepEqual(notes.map(n => n.team ? n.p.to : n.p.id), ['/b', 3, 1, '/a']); assert.equal(people.length, 3)
+})

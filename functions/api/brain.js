@@ -1,8 +1,10 @@
 // "שכל חד", the Hebrew brain room at /brain/ (owner, 29.12.2026: 30 shekels for 30 days, one payment, day 1 free).
 // GET /api/brain?o=<order> → { ok, room, until, gift } for a paid order; { ok: false, why: 'none' | 'wait' | 'over' } otherwise.
+// GET /api/brain?a=<id>[&o=<order>] → one narration (mp3, with ranges); the first day needs no order.
 // This repo is public, so the paid text is not here: it comes from our private server, which checks the same order again.
 import { tokenOk } from './pay/_packs.js'
 import { giftToken } from './pay/index.js'
+const HOME = 'https://thinkabara.com/api/brain-he', FREE = /^(trick-1|case-1|m1-he|y1-he|bayit-male-tmunot)$/
 export const DAYS = 37 // thirty days, and one week more for days that were missed
 const json = (b, status = 200) => Response.json(b, { status, headers: { 'cache-control': 'no-store' } })
 export async function access(env, o, now = Math.floor(Date.now() / 1000)) {
@@ -14,9 +16,17 @@ export async function access(env, o, now = Math.floor(Date.now() / 1000)) {
   return now > until ? { why: 'over' } : { until, ts: r.ts }
 }
 export async function onRequestGet({ request, env }) {
-  const o = new URL(request.url).searchParams.get('o') || '', g = await access(env, o)
+  const q = new URL(request.url).searchParams, o = q.get('o') || '', a = q.get('a')
+  if (a !== null) {
+    if (!/^[a-z0-9-]{2,60}$/.test(a)) return new Response('Not found', { status: 404 })
+    if (!FREE.test(a) && !(await access(env, o)).until) return new Response('Not open', { status: 403, headers: { 'cache-control': 'no-store' } })
+    const range = request.headers.get('range'), r = await fetch(`${HOME}?a=${a}&o=${FREE.test(a) ? '' : o}`, { headers: range ? { range } : {} })
+    const h = new Headers({ 'x-robots-tag': 'noindex' }); for (const k of ['content-type', 'content-length', 'content-range', 'accept-ranges', 'cache-control']) if (r.headers.get(k)) h.set(k, r.headers.get(k))
+    return new Response(r.body, { status: r.status, headers: h })
+  }
+  const g = await access(env, o)
   if (!g.until) return json({ ok: false, why: g.why })
-  const room = await fetch('https://thinkabara.com/api/brain-he?o=' + o, { signal: AbortSignal.timeout(20000) }).then(r => (r.ok ? r.json() : null)).catch(() => null)
+  const room = await fetch(HOME + '?o=' + o, { signal: AbortSignal.timeout(20000) }).then(r => (r.ok ? r.json() : null)).catch(() => null)
   if (!room?.cs) return json({ ok: false, why: 'wait' }, 503)
   // The gift: IQ tests with the score behind one link, the same kind of code as in the pack of ten.
   let gift = ''

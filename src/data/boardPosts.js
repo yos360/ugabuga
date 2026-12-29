@@ -25,3 +25,13 @@ export function teamPosts(now = Date.now(), days = 10) {
   }
   return out
 }
+
+/** What hangs on the board, in order: what people wrote first (a post of theirs, or a post of ours that somebody answered), newest first, then our own posts. */
+export function boardNotes(posts, team) {
+  const last = k => posts.filter(p => p.parent === k).map(p => p.at).sort().at(-1) || ''
+  const people = [
+    ...posts.filter(p => p.kind !== 'comment').map(p => ({ p, at: [p.at, last('p' + p.id)].sort().at(-1) })),
+    ...team.filter(p => p.key && last(p.key)).map(p => ({ p, team: true, at: last(p.key) })),
+  ].sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0))
+  return { people, notes: [...people, ...team.filter(p => !p.key || !last(p.key)).map(p => ({ p, team: true, at: '' }))] }
+}
