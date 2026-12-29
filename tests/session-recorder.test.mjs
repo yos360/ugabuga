@@ -17,11 +17,11 @@ test('only a sampled share of ordinary visits is recorded', () => {
 
 test('pages that show other people\'s names are never recorded', () => {
   for (const path of ['/admin/recordings', '/live', '/live/ABCD/host', '/play/ABCD', '/en/play/X', '/q/x1', '/hw/abc',
-    '/teachers/homework/abc', '/classroom/quiz/abc', '/meet', '/party-album', '/g/x', '/__test/admin-suppliers']) {
+    '/teachers/homework/abc', '/classroom/quiz/abc', '/meet', '/party-album', '/g/x', '/__test/admin-suppliers', '/suppliers/me', '/suppliers/join', '/suppliers/join/', '/en/suppliers/me', '/SUPPLIERS/ME', '/%73uppliers/%6de', '/Suppliers/Join/']) {
     assert.equal(recordablePath(path), false, path)
     assert.equal(recordingDecision({ ...base, path, force: true }), false, path)
   }
-  for (const path of ['/', '/learn/space', '/tools/eretz-ir', '/printables', '/games/quiz-x', '/liveable']) assert.equal(recordablePath(path), true, path)
+  for (const path of ['/', '/learn/space', '/tools/eretz-ir', '/printables', '/games/quiz-x', '/liveable', '/suppliers', '/suppliers/cakes', '/suppliers/measurement']) assert.equal(recordablePath(path), true, path)
 })
 
 test('anything the visitor typed is starred out wherever it appears', () => {

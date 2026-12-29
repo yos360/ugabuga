@@ -1,0 +1,52 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import vm from 'node:vm'
+
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
+const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes("gtag('config'"))
+assert.ok(script)
+
+function analyticsAt(path, alreadyConsented) {
+  const location = new URL(path, 'https://ugabuga.co.il')
+  const callbacks = new Map(), sources = [], session = new Map()
+  const ctx = {
+    location, URLSearchParams, Date, decodeURIComponent,
+    localStorage: { getItem: k => k === 'buga-consent' && alreadyConsented ? 'yes' : null, setItem() {} },
+    sessionStorage: { setItem: (k,v) => session.set(k,v) },
+    history: { state: null, replaceState(_s,_t,url) { ctx.location = new URL(url, ctx.location) } },
+    document: { readyState: 'complete', createElement: () => ({}), head: { appendChild: s => sources.push(s.src) } },
+    requestIdleCallback: f => f(), setTimeout: f => f(), 
+    addEventListener: (n,f) => callbacks.set(n,f), removeEventListener: n => callbacks.delete(n),
+  }
+  ctx.window = ctx
+  vm.runInNewContext(script, ctx)
+  return { ctx, sources, callbacks, session }
+}
+
+test('draft landings never queue the business name or request Google Analytics, even after consent', () => {
+  for (const path of ['/suppliers/me', '/suppliers/join/', '/SUPPLIERS/ME', '/%73uppliers/%6de']) {
+    for (const consented of [false,true]) {
+      const { ctx, sources, callbacks, session } = analyticsAt(path + '?utm_source=email#supplier-draft=1&name=DemoBakery', consented)
+      callbacks.get('buga:consent')?.({ detail: 'yes' })
+      assert.equal(sources.length, 0)
+      assert.equal(ctx['ga-disable-G-5XK1W5R504'], true)
+      assert.doesNotMatch(JSON.stringify(ctx.dataLayer), /supplier-draft|DemoBakery/)
+      assert.equal(session.get('buga-landing-utm'), 'email')
+      assert.equal(ctx.location.hash, '#supplier-draft=1&name=DemoBakery', 'React still needs to validate and capture the draft')
+    }
+  }
+})
+
+test('ordinary pages and ordinary supplier signup keep the existing consent and config flow', () => {
+  for (const path of ['/learn/space?utm_source=qr', '/suppliers/me']) {
+    for (const consented of [false,true]) {
+      const { ctx, sources, callbacks } = analyticsAt(path, consented)
+      assert.match(JSON.stringify(ctx.dataLayer), /page_location/)
+      assert.equal(sources.length, consented ? 1 : 0)
+      if (!consented) callbacks.get('buga:consent')?.({ detail: 'yes' })
+      assert.equal(sources.length, 1)
+      assert.match(sources[0], /googletagmanager\.com\/gtag/)
+    }
+  }
+})

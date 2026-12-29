@@ -95,8 +95,14 @@
       // Campaign tags (?utm_source=qr from a printed page…) count once, for the landing, and are
       // then removed from the address bar — otherwise a link copied or shared afterwards carries
       // them on and every friend who opens it is counted as another QR scan.
-      var landing = location.href;
-      gtag('config', 'G-5XK1W5R504', { page_location: landing });
+      // Invitation fragments contain public business names. Never queue them in GA or load GA
+      // during a visit opened from a supplier draft link (including an already-consented browser).
+      var supplierPath = location.pathname;
+      try { supplierPath = decodeURIComponent(supplierPath); } catch (e) {}
+      var supplierDraftLanding = /^\/(?:en\/)?suppliers\/(?:me|join)\/?$/i.test(supplierPath) && location.hash.indexOf('#supplier-draft=') === 0;
+      var landing = supplierDraftLanding ? location.origin + location.pathname + location.search : location.href;
+      if (supplierDraftLanding) window['ga-disable-G-5XK1W5R504'] = true;
+      else gtag('config', 'G-5XK1W5R504', { page_location: landing });
       try {
         var q = new URLSearchParams(location.search), utm = q.get('utm_source');
         if (utm) {
@@ -109,6 +115,7 @@
         }
       } catch (e) {}
       (function () {
+        if (supplierDraftLanding) return;
         function load() { var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-5XK1W5R504'; document.head.appendChild(s); }
         function idle() { if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 3000 }); else setTimeout(load, 1500); }
         // Google's script loads only after the visitor agrees (16.12.2026 audit): no pings to Google before consent.
