@@ -270,7 +270,61 @@ export const ICONS = [
     {[[34, 34], [62, 28], [50, 50]].map(([x, y], i) => <g key={i}><path d={`M${x} ${y + 15} Q${x + 4} ${y + 40} 50 94`} fill="none" stroke={ink} strokeWidth={1.8} /><ellipse cx={x} cy={y} rx={13} ry={16} fill={ink} /><ellipse cx={x - 5} cy={y - 6} rx={3} ry={5} fill={bg} /></g>)}
   </g> },
   { id: 'heart', label: 'לב', cat: 'school', draw: ink => <path fill={ink} d="M50 90 C14 64 4 44 14 26 C24 10 44 14 50 28 C56 14 76 10 86 26 C96 44 86 64 50 90 Z" /> },
+  // ── Israel (owner, 29.12.2026): our own drawings, all of them positive. The map has no border lines inside and no text.
+  { id: 'il-wave', label: 'דגל מתנופף', cat: 'israel', draw: (ink, bg) => <g>
+    <rect x={10} y={8} width={5} height={88} rx={2.5} fill={ink} /><circle cx={12.5} cy={7} r={4.5} fill={ink} />
+    <path d="M17 16 Q36 6 56 15 T95 14 V62 Q76 72 56 63 T17 64 Z" fill={bg} stroke={ink} strokeWidth={2.5} strokeLinejoin="round" />
+    <path d="M17 21 Q36 11 56 20 T95 19 V27 Q76 37 56 28 T17 29 Z M17 51 Q36 41 56 50 T95 49 V57 Q76 67 56 58 T17 59 Z" fill={ink} />
+    <g fill="none" stroke={ink} strokeWidth={2.4} strokeLinejoin="round"><path d="M56 30 L64 44 H48 Z" /><path d="M56 49 L48 35 H64 Z" /></g>
+  </g> },
+  { id: 'il-star', label: 'מגן דוד מלא', cat: 'israel', draw: (ink, bg) => <g>
+    <path d="M50 4 L90 73 H10 Z M50 96 L10 27 H90 Z" fill={ink} /><path d="M50 34 L64 42 V58 L50 66 L36 58 V42 Z" fill={bg} /><path d="M50 60 C38 52 41 43 46.5 43 C49 43 50 46 50 46 C50 46 51 43 53.5 43 C59 43 62 52 50 60 Z" fill={ink} />
+  </g> },
+  { id: 'il-kotel', label: 'הכותל', cat: 'israel', draw: (ink, bg) => <g>
+    <rect x={4} y={14} width={92} height={74} rx={2} fill={ink} />
+    <g stroke={bg} strokeWidth={2} fill="none"><path d="M4 26 H96 M4 38 H96 M4 52 H96 M4 66 H96 M4 78 H96" /><path d="M20 14 V26 M42 14 V26 M62 14 V26 M82 14 V26 M12 26 V38 M31 26 V38 M52 26 V38 M74 26 V38 M24 38 V52 M50 38 V52 M78 38 V52 M14 52 V66 M40 52 V66 M66 52 V66 M88 52 V66 M28 66 V78 M56 66 V78 M80 66 V78 M16 78 V88 M44 78 V88 M70 78 V88" /></g>
+    <g fill={bg} stroke={ink} strokeWidth={1}><path d="M30 38 q-9 -4 -7 -11 q5 1 7 5 q1 -7 7 -8 q3 7 -3 11 q5 -1 7 3 q-5 4 -11 0 Z" /><path d="M66 52 q-8 -4 -6 -10 q5 1 6 4 q2 -6 7 -6 q2 6 -3 9 q5 0 6 3 q-5 3 -10 0 Z" /></g>
+    <rect x={48} y={62} width={6} height={7} fill={bg} transform="rotate(12 51 65)" /><rect x={35} y={74} width={6} height={6} fill={bg} transform="rotate(-10 38 77)" />
+  </g> },
+  { id: 'il-jerusalem', label: 'ירושלים', cat: 'israel', draw: (ink, bg) => <g>
+    <path d="M4 88 V62 H8 V57 H13 V62 H18 V57 H23 V62 H28 V57 H31 V34 H29 V28 H33 V31 H36 V28 H40 V31 H43 V28 H47 V34 H45 V57 H50 V62 H55 V57 H60 V62 H64 V88 Z" fill={ink} />
+    <path d="M34 28 L38 10 L42 28 Z" fill={ink} /><rect x={36} y={38} width={4.5} height={9} rx={2.2} fill={bg} /><path d="M27 88 V76 a8 8 0 0 1 16 0 V88 Z" fill={bg} />
+    <path d="M69 88 L73 52 H89 L93 88 Z" fill={ink} /><path d="M72 53 Q81 38 90 53 Z" fill={ink} /><path d="M77 88 V78 a4 4 0 0 1 8 0 V88 Z" fill={bg} />
+    <g stroke={ink} strokeWidth={3.4} strokeLinecap="round"><path d="M64 34 L98 68 M98 34 L64 68" /></g><circle cx={81} cy={51} r={3.5} fill={bg} />
+    <path d="M10 74 h7 M14 81 h7 M50 72 h8 M48 80 h8" stroke={bg} strokeWidth={2} /><rect x={2} y={88} width={96} height={5} rx={2.5} fill={ink} />
+  </g> },
+  { id: 'il-map', label: 'מפת ישראל', cat: 'israel', draw: (ink, bg) => <g>
+    <path d="M51.0 9.8 L50.6 13.6 L49.6 16.0 L48.1 15.9 L46.9 23.9 L44.9 32.3 L43.7 35.2 L41.4 40.7 L39.4 44.3 L36.1 48.6 L33.0 52.2 L34.0 54.6 L36.7 63.5 L39.8 74.3 L42.8 81.5 L46.9 96.2 L48.6 94.7 L50.0 85.1 L52.1 76.7 L52.7 69.5 L56.8 61.1 L58.6 56.3 L58.8 47.9 L60.3 41.7 L59.9 33.5 L60.7 26.3 L60.7 20.8 L62.5 19.4 L64.8 18.2 L67.0 13.8 L66.2 9.0 L65.8 4.2 L63.3 4.0 L61.7 5.7 L60.5 5.2 L59.2 9.5 L55.6 9.5 Z" fill={ink} stroke={ink} strokeWidth={2.5} strokeLinejoin="round" />
+    <ellipse cx={61.1} cy={16.2} rx={1.9} ry={2.9} fill={bg} /><path d="M59.0 41.7 q-2 6 -1 13" fill="none" stroke={bg} strokeWidth={2.6} strokeLinecap="round" />
+    <path d="M51.9 41.0 m0 5 c-6 -4 -5 -8.5 -2.3 -8.5 c1.5 0 2.3 1.7 2.3 1.7 c0 0 .8 -1.7 2.3 -1.7 c2.7 0 3.7 4.5 -2.3 8.5 Z" fill={bg} />
+  </g> },
+  { id: 'il-menorah', label: 'מנורה', cat: 'israel', draw: ink => <g fill="none" stroke={ink} strokeWidth={5} strokeLinecap="round">
+    <path d="M50 28 V84 M14 28 V32 a36 34 0 0 0 72 0 V28 M26 28 V32 a24 23 0 0 0 48 0 V28 M38 28 V32 a12 12 0 0 0 24 0 V28" /><path d="M32 92 H68 M40 84 H60" strokeWidth={7} />
+    {[14, 26, 38, 50, 62, 74, 86].map(x => <path key={x} d={`M${x} 8 q5 7 0 11 q-5 -4 0 -11 Z`} fill={ink} stroke="none" />)}
+  </g> },
+  { id: 'il-dove', label: 'יונה ועלה זית', cat: 'israel', draw: (ink, bg) => <g>
+    <path d="M12 60 Q30 62 40 50 Q28 34 34 10 Q54 20 60 40 Q66 30 77 32 Q85 34 86 41 L95 45 L85 49 Q82 72 58 76 Q44 78 34 74 L14 84 L20 70 Z" fill={ink} /><circle cx={78} cy={40} r={2.3} fill={bg} /><path d="M46 50 Q52 58 64 56" fill="none" stroke={bg} strokeWidth={2.5} strokeLinecap="round" />
+    <path d="M91 48 Q90 62 80 70" fill="none" stroke={ink} strokeWidth={2.5} /><g fill={ink}><ellipse cx={95} cy={57} rx={2.7} ry={6} transform="rotate(-35 95 57)" /><ellipse cx={91} cy={68} rx={2.7} ry={6} transform="rotate(-60 91 68)" /><ellipse cx={81} cy={77} rx={2.7} ry={6} transform="rotate(10 81 77)" /></g>
+  </g> },
+  { id: 'il-olive', label: 'ענף זית', cat: 'israel', draw: (ink, bg) => <g>
+    <path d="M14 90 Q44 66 86 12" fill="none" stroke={ink} strokeWidth={4} strokeLinecap="round" />
+    <g fill={ink}>{[[28, 66, -80], [34, 86, 100], [44, 50, -75], [52, 71, 105], [59, 34, -70], [68, 53, 110], [73, 17, -62], [83, 34, 118]].map(([x, y, a]) => <ellipse key={x} cx={x} cy={y} rx={13} ry={5.5} transform={`rotate(${a / 2.2} ${x} ${y})`} />)}<circle cx={43} cy={79} r={6} /><circle cx={62} cy={63} r={5.5} /></g><circle cx={41} cy={77} r={1.5} fill={bg} /><circle cx={60} cy={61} r={1.5} fill={bg} />
+  </g> },
+  { id: 'il-heart', label: 'לב עם מגן דוד', cat: 'israel', draw: (ink, bg) => <g>
+    <path d="M50 92 C6 62 2 40 10 24 C19 8 41 9 50 27 C59 9 81 8 90 24 C98 40 94 62 50 92 Z" fill={ink} /><g fill="none" stroke={bg} strokeWidth={4.5} strokeLinejoin="round"><path d="M50 30 L66 58 H34 Z" /><path d="M50 67 L34 39 H66 Z" /></g>
+  </g> },
+  { id: 'il-pomegranate', label: 'רימון', cat: 'israel', draw: (ink, bg) => <g>
+    <path d="M50 26 L38 6 L46 13 L50 4 L54 13 L62 6 Z" fill={ink} /><circle cx={50} cy={58} r={36} fill={ink} /><path d="M50 38 Q72 42 70 64 Q64 82 46 78 Q30 68 36 50 Q40 40 50 38 Z" fill={bg} />
+    <g fill={ink}>{[[48, 47], [58, 50], [44, 56], [54, 59], [63, 61], [46, 67], [56, 70]].map(([x, y]) => <ellipse key={x} cx={x} cy={y} rx={3.6} ry={4.6} />)}</g>
+  </g> },
+  { id: 'il-anemone', label: 'כלנית', cat: 'israel', draw: (ink, bg) => <g>
+    <path d="M50 52 Q46 78 52 97" fill="none" stroke={ink} strokeWidth={4} strokeLinecap="round" /><path d="M50 80 Q30 82 26 68 Q42 66 50 80 Z M51 86 Q70 86 74 72 Q58 72 51 86 Z" fill={ink} />
+    <g fill={ink} stroke={bg} strokeWidth={2}>{[0, 60, 120, 180, 240, 300].map(a => <ellipse key={a} cx={50} cy={17} rx={12} ry={16} transform={`rotate(${a} 50 36)`} />)}</g><circle cx={50} cy={36} r={9.5} fill={bg} /><circle cx={50} cy={36} r={5.5} fill={ink} />
+  </g> },
+  { id: 'il-hands', label: 'יד ביד', cat: 'israel', draw: (ink, bg) => <g>
+    {[20, 50, 80].map(x => <g key={x}><circle cx={x} cy={34} r={9} fill={ink} /><path d={`M${x - 9} 48 Q${x} 42 ${x + 9} 48 L${x + 7} 74 H${x + 6} V92 H${x + 1} V76 H${x - 1} V92 H${x - 6} V74 H${x - 7} Z`} fill={ink} /></g>)}
+    <path d="M28 51 L35 64 L42 51 M58 51 L65 64 L72 51 M12 51 L3 40 M88 51 L97 40" fill="none" stroke={ink} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" /><path d="M50 6 L57 18 H43 Z M50 22 L43 10 H57 Z" fill="none" stroke={ink} strokeWidth={2} strokeLinejoin="round" />
+  </g> },
 ]
-
-export const ICON_CATS = [['army', '🎖️ צבא'], ['animals', '🦁 חיות'], ['symbols', '⭐ סמלים'], ['school', '🎓 בית ספר ותנועה']]
+export const ICON_CATS = [['israel', '💙 ישראל'], ['army', '🎖️ צבא'], ['animals', '🦁 חיות'], ['symbols', '⭐ סמלים'], ['school', '🎓 בית ספר ותנועה']]
 export const iconById = id => ICONS.find(i => i.id === id) || ICONS[0]

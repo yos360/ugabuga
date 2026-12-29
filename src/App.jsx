@@ -1805,6 +1805,7 @@ export default function App() {
               <Route path="/tools/word-count" element={<WordCount />} />
               <Route path="/tools/countdown-timer" element={<CountdownTimer />} />
               <Route path="/tools/shirt-designer" element={<ShirtDesigner />} />
+              <Route path="/tools/shirt-designer/israel" element={<ShirtDesigner key="israel" israel />} />
               <Route path="/tools/flip-clock" element={<FlipClock />} />
               <Route path="/tools/album" element={<AlbumPage />} />
               <Route path="/tools/album/:event" element={<AlbumPage />} />
