@@ -12,13 +12,17 @@ free and are the founders, after that it costs money. Free from start to end.
 Order: cakes, play room (clip p8zffWaehw is ready), balloons, inflatables, magician's table, sweet table, photographer's camera, face paint, DJ, crafts table, petting corner.
 
 ## Publishing (owner approved, 28.12.2026 19:24: "upload it"; every day, 18:57)
-One film a day, Sunday to Friday (Friday before 14:00, nothing on Saturday), on עוגה בוגה's TikTok and Instagram. Never a film that already ran.
+**From 30.12.2026 at 8 in the morning, on all our networks except the WhatsApp channel (owner, 29.12.2026 09:06): TikTok, Instagram, Facebook, YouTube.** Sunday to Friday, nothing on Saturday.
+One film a day. Never a film that already ran.
 - Mute the tab first (script in CLAUDE.md, "העלאות בשקט"). Chrome: MONTAGEMASTER only, own new tabs, closed at the end.
 - **TikTok:** https://publish.buffer.com/channels/6af4399162b70b94b0f2bea1/schedule (channel hellorwsvm8) > New Post > file > caption, up to 5 hashtags > AI-Generated ON, Your brand ON > "Next Available" menu > Now > button. Check in the Sent tab.
 - **Instagram:** account ugabuga.co.il (home page > "החלפה" when another account is open) > create > file > crop "מקור" > next > next > caption > AI label ON > "שיתוף ב" the personal Facebook profile OFF (a box opens: "לא לשתף את סרטון Reels הזה"). Take a screenshot before sharing: a white switch is ON, a dark one is OFF. At the end switch back to thinkabara.
+- **Facebook:** https://www.facebook.com/reels/create as עוגה בוגה (the box says "…עוגה?") > file, text with the link /suppliers/join?utm_source=facebook&utm_medium=video&utm_campaign=suppliers > הבא > AI label ON, "קידום פוסט" (paid) OFF > פרסום.
+- **YouTube:** https://studio.youtube.com/channel/UCFXZd5zbGFzkMgMHoMdKkwQ/videos/upload?d=ud > file > title, description, about 24 tags, not made for kids, no paid promotion, AI: yes > next x3 > public.
 - Clips: three per film. The clips are not in the repo; make them new, only when the button in Magnific says it costs no credits. If it asks for credits, stop and write it in the report.
 
 | date | film | where |
 |---|---|---|
 | 28.12 | cakes | TikTok 19:31, Instagram 19:33 |
-| 29.12 | gymboree: READY, `suppliers/gymboree.mp4` on the `reels-daily` branch, shown to the owner on 28.12. Do not make it again; publish this file | (fill in) |
+| 29.12 | gymboree | TikTok, Instagram, Facebook, YouTube, 09:08 to 09:16 |
+| 30.12 | next: balloons | (fill in) |

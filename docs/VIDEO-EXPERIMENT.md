@@ -35,7 +35,7 @@ Title with the sum itself ("חידת גפרורים: 6 - 3 = 5? הזיזו גפ�
 | 31.12 | the day's video (who am I) |
 No more "בוגה לייב" cards and no supplier cards on a plain background there. Chrome is usually on the thinkabara account. **Switch without a password:** instagram.com home page > "החלפה" beside the name >
 wait up to 10 s > ugabuga.co.il. (Not through "עוד" on a profile page, that one asks for a password.) Turn off sharing to the personal Facebook profile in each reel. At the end switch back to thinkabara.
-**Also a supplier film every day on TikTok and Instagram (owner, 28.12.2026 18:57 and 19:24):** its own task at 12:41, `scripts/supplier-films/README.md`. It comes in addition to the table, and replaces `suppliers-2` on 30.12 and the supplier reel on 4.1. The 08:00 run does not make supplier films.
+**Also a supplier film every day on TikTok and Instagram (owner, 28.12.2026 18:57 and 19:24):** from 30.12 at 8 in the morning and also on Facebook and YouTube (owner, 29.12.2026 09:06), its own task, `scripts/supplier-films/README.md`. It comes in addition to the table, and replaces `suppliers-2` on 30.12 and the supplier reel on 4.1. The 08:00 run does not make supplier films.
 The check on 7.1: views per kind on Instagram, and the YouTube films against the median of 5 to 8.
 
 ## The table (Israel date; no video on Saturday)
