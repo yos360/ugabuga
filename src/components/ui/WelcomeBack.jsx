@@ -5,7 +5,8 @@ import { WELCOME_KEY, welcomeBackDue } from '../../utils/welcomeBack'
 import { markPop, popSeenToday } from '../../utils/onePop'
 
 // A small toast at the bottom for visitors who came back on another day — once a day, gone after 7 s.
-export default function WelcomeBack() {
+// quiet: only the page memory works, without the toast (owner, 29.12.2026: every pop-up is the brain training).
+export default function WelcomeBack({ quiet }) {
   // The last pages this device used, for "continue" on the home page. After 8 seconds: a real visit.
   const { pathname } = useLocation()
   useEffect(() => {
@@ -16,7 +17,7 @@ export default function WelcomeBack() {
   const [show, setShow] = useState(() => {
     try {
       // One pop-up a day in all: this greeting comes only on days without the corner card's turn (one day in five).
-      if (popSeenToday() || new Date().getDate() % 5) return false
+      if (quiet || popSeenToday() || new Date().getDate() % 5) return false
       if (!welcomeBackDue(JSON.parse(localStorage.getItem('buga-visit-days') || 'null'), localStorage.getItem(WELCOME_KEY))) return false
       localStorage.setItem(WELCOME_KEY, new Date().toDateString()); markPop()
       return true

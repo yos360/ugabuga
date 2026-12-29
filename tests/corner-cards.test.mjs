@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { AFFILIATE_TOPICS } from '../src/data/affiliate.js'
 import { RSVP_SPONSORS, SPONSORS } from '../src/data/sponsors.js'
-import { CORNER_CARDS, TIMELY_CARDS, cornerQuiet, firstCorner, nextCorner, pickCorner, timelyCards } from '../src/data/cornerCards.js'
+import { BRAIN_CARDS, CORNER_CARDS, TIMELY_CARDS, cornerQuiet, firstCorner, nextCorner, pickCorner, timelyCards } from '../src/data/cornerCards.js'
 import { actionText, adName, ads } from '../functions/api/dash.js'
 
 test('every corner card leads to a real page and has its own id', () => {
@@ -48,7 +48,7 @@ test('the hour, the week and special days bring their own cards, in Israel time'
   assert.deepEqual(at('2027-02-16T13:00:00+02:00'), [])
   assert.ok(at('2026-12-31T13:00:00+02:00').includes('day-hebrew')); assert.ok(!at('2027-01-01T13:00:00+02:00').includes('day-hebrew'))
   const wed = Date.parse('2027-02-17T13:00:00+02:00')
-  assert.equal(pickCorner('/', 0, undefined, wed, () => 0)[0].id, 'shabbat'); assert.equal(pickCorner('/', 0, undefined, wed, () => 0.9)[0].id, 'iq')
+  assert.equal(pickCorner('/', 0, undefined, wed, () => 0, false)[0].id, 'shabbat'); assert.equal(pickCorner('/', 0, undefined, wed, () => 0.9, false)[0].id, 'iq')
 })
 test('one pop-up a day for each visitor', () => {
   for (const f of ['ui/CornerCard', 'holidays/HolidayCalendarPop']) assert.match(fs.readFileSync(new URL(`../src/components/${f}.jsx`, import.meta.url), 'utf8'), /popSeenToday\(\)[\s\S]*markPop\(\)/, f)
@@ -57,7 +57,13 @@ test('one pop-up a day for each visitor', () => {
 test('nothing pops up over a prayer, a day of mourning or a story, and never a card about the page itself', () => {
   for (const p of ['/blessings', '/blessings/birkat-hamazon', '/holidays/blessings/yom-hazikaron', '/holidays/yom-hazikaron', '/holidays/yom-kippur', '/stories/some-story', '/books/peretz', '/family/bedtime-story', '/contact']) assert.ok(cornerQuiet(p), p)
   for (const p of ['/stories', '/books', '/parasha', '/shabbat-times/tel-aviv', '/holidays/purim']) assert.ok(!cornerQuiet(p), p)
-  const wed = Date.parse('2026-12-30T10:00:00+02:00'), got = path => { const out = new Set(); for (let r = 0; r < 1; r += 0.05) for (let i = 0; i < CORNER_CARDS.length; i++) for (const q of [0.1, 0.9]) { let k = 0; const c = pickCorner(path, i, undefined, wed, () => (k++ ? r : q)); if (c) out.add(c[0].id) } return out }
+  const wed = Date.parse('2026-12-30T10:00:00+02:00'), got = path => { const out = new Set(); for (let r = 0; r < 1; r += 0.05) for (let i = 0; i < CORNER_CARDS.length; i++) for (const q of [0.1, 0.9]) { let k = 0; const c = pickCorner(path, i, undefined, wed, () => (k++ ? r : q), false); if (c) out.add(c[0].id) } return out }
   assert.ok(got('/').has('parasha')); assert.ok(got('/').has('shabbat'))
   for (const [path, id] of [['/parasha', 'parasha'], ['/parasha/vayigash', 'parasha'], ['/parasha/vayigash', 'shabbat'], ['/shabbat-times/tel-aviv', 'shabbat'], ['/shabbat-activities/x', 'shabbat'], ['/adults/crosswords/1', 'crossword'], ['/tools/riddles', 'riddle'], ['/printables/calendar-2028', 'calendar'], ['/how-to-draw/cat', 'draw'], ['/suppliers/category/cakes', 'suppliers']]) assert.ok(!got(path).has(id), `${id} on ${path}`)
+})
+test('for now every pop-up is the brain training, on every kind of page, and never where people play', () => {
+  for (const p of ['/', '/printables/coloring', '/holidays/purim', '/adults/crosswords', '/learn/reading/grade-3']) for (const r of [0, 0.3, 0.6, 0.99]) assert.equal(pickCorner(p, 0, undefined, Date.now(), () => r)[0].to, '/brain-training', p)
+  assert.equal(pickCorner('/', 0, id => id !== 'brain-bell')[0].id, 'brain-bell'); assert.equal(pickCorner('/', 0, () => true), null)
+  for (const c of BRAIN_CARDS) assert.match(adName('pop-' + c.id), /פופ־אפ: /)
+  for (const p of ['/online-games', '/kids', '/brain-training']) assert.ok(cornerQuiet(p), p)
 })

@@ -54,6 +54,7 @@ import { KidsLockGate } from './KidsLockCore'
 import ReportContent, { isUgcPath } from './ReportContent'
 const PageFeedback = lazy(() => import('./PageFeedback'))
 import { feedbackEligible } from '../../utils/feedbackPages'
+import { ONLY_BRAIN } from '../../utils/onePop'
 
 export default function Layout({ children }) {
   // Only mount RecentActivity AFTER hydration. The old `!window.__PRERENDER__`
@@ -129,7 +130,7 @@ export default function Layout({ children }) {
       {!presenting && <ScrollToTop />}
       {!presenting && <Navbar />}
       {mounted && !presenting && <Suspense fallback={null}><ChannelBar /></Suspense>}
-      {mounted && !presenting && <Suspense fallback={null}><WelcomeBack /></Suspense>}
+      {mounted && !presenting && <Suspense fallback={null}><WelcomeBack quiet={ONLY_BRAIN} /></Suspense>}
       {mounted && <Suspense fallback={null}><PrintQrFallback /></Suspense>}
       {mounted && <Suspense fallback={null}><PrintFollowUp /></Suspense>}
       {mounted && !presenting && <Suspense fallback={null}><ClassroomOffer /></Suspense>}
@@ -144,7 +145,7 @@ export default function Layout({ children }) {
       {mounted && !presenting && isUgcPath(pathname) && <ReportContent />}
       {/* Personal tools send what was created to the owner's report: say so where it happens. */}
       {mounted && creatorTool(pathname) && <p className="no-print no-present mx-auto max-w-3xl px-4 pb-6 text-center text-xs text-[var(--muted-foreground)]">✍️ מה שיוצרים כאן נשמר אצלנו (בלי מספרי טלפון וכתובות) כדי לשפר את הכלים, ונמחק אחרי 90 יום. <a href="/privacy" className="underline">מדיניות הפרטיות</a></p>}
-      {mounted && !presenting && !CORNER_SKIP.test(pathname) && !rsvpOfferWanted(pathname) && <Suspense fallback={null}>{HOLIDAY_PAGE.test(pathname) ? <HolidayCalendarPop key={pathname} pathname={pathname} /> : <CornerCard key={pathname} pathname={pathname} />}</Suspense>}
+      {mounted && !presenting && !CORNER_SKIP.test(pathname) && (ONLY_BRAIN || !rsvpOfferWanted(pathname)) && <Suspense fallback={null}>{HOLIDAY_PAGE.test(pathname) && !ONLY_BRAIN ? <HolidayCalendarPop key={pathname} pathname={pathname} /> : <CornerCard key={pathname} pathname={pathname} />}</Suspense>}
       {mounted && !presenting && rsvpOfferWanted(pathname) &&<Suspense fallback={null}><RsvpOffer pathname={pathname} /></Suspense>}
       {!presenting && <Suspense fallback={null}><EmojiRelated pathname={pathname} /></Suspense>}
       <PrintPreviewFigure pathname={pathname} />
