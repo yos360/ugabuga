@@ -260,6 +260,8 @@ async function handle(context) {
       if (html.includes('<meta name="ugabuga-standalone" content="arrow-maze-3d">')) return res
       return notFound(html, res.headers)
     }
+    // "שכל חד" is a page of its own (public/brain/index.html), not a route of the app.
+    if (path === '/brain') return (await work.text()).includes('<meta name="ugabuga-standalone" content="brain">') ? res : notFound('', res.headers)
     const routes = await loadRoutes(env, url)
     if (!routes) return res
     if (!routes.some(re => re.test(path))) return notFound(work.body, res.headers)

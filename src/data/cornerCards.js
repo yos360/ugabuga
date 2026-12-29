@@ -3,6 +3,7 @@
 // simply fun are mixed (owner, 28.12.2026: calendar, daily challenge, anything that makes people do more here). Free things first, short words, no claims about results. Every page named here exists. A new tool gets one line; clicks are counted by id.
 import { NO_SPONSOR, matchesPlacement } from './sponsors.js'
 import { solemn } from '../utils/solemn.js'
+import { winksAt } from '../club/wink.js'
 
 export const CORNER_CARDS = [
   { id: 'iq', icon: '🧠', title: 'חושבים שאתם חכמים?', text: 'בואו נראה אתכם מנצחים את מבחן ה־IQ שלנו. המבחן בחינם!', cta: 'למבחן ←', to: '/iq-test' },
@@ -56,7 +57,7 @@ const TOPIC = {
   'day-gananet': /gananet|teacher/, 'day-tubishvat': /tu-?bishvat/, 'day-family': /family-day/, 'day-purim': /purim|costume/, 'day-hebrew': /hebrew-language-day/, iq: /iq-test/, personality: /personality/, wall: /thank-you/,
 }
 const about = (c, path) => matchesPlacement(c.to, path) || Boolean(TOPIC[c.id]?.test(path))
-const QUIET = [...NO_SPONSOR, '/iq-test', '/personality-test', '/rsvp', '/classroom', '/brain-games', '/board', '/pay', '/daily-crossword', '/tools/memory-movie', '/tools/video-maker', '/tools/photo-video', '/tools/collage', '/courses', '/typing', '/tools/reaction-test', '/tools/number-memory-test', '/tools/eretz-ir', '/secret-friend', '/thank-you-wall', '/tools/bring-list', '/party-album', '/duel', '/live']
+const QUIET = [...NO_SPONSOR, '/iq-test', '/personality-test', '/rsvp', '/classroom', '/brain-games', '/board', '/pay', '/daily-crossword', '/brain-training', '/tools/memory-movie', '/tools/video-maker', '/tools/photo-video', '/tools/collage', '/courses', '/typing', '/tools/reaction-test', '/tools/number-memory-test', '/tools/eretz-ir', '/secret-friend', '/thank-you-wall', '/tools/bring-list', '/party-album', '/duel', '/live']
 export const cornerQuiet = path => solemn(path) || QUIET.some(p => matchesPlacement(p, path))
 
 // Cards of the hour and of the week (owner, 28.12.2026: bedtime in the evening, the morning routine in the morning, Shabbat from Wednesday, and a day
@@ -74,6 +75,11 @@ export const TIMELY_CARDS = [
   { id: 'day-family', icon: '👨‍👩‍👧', title: 'יום המשפחה בפתח', text: 'פעילויות, עץ משפחה ומתנות קטנות.', cta: 'ליום המשפחה ←', to: '/holidays/family-day', from: '2027-01-31', until: '2027-02-07' },
   { id: 'day-purim', icon: '🎭', title: 'למה מתחפשים השנה?', text: 'רעיונות לתחפושות לפורים, גם מדברים שיש בבית.', cta: 'לתחפושות ←', to: '/holidays/purim/costumes', from: '2027-03-01', until: '2027-03-23' },
 ]
+// Grown-ups' pages (owner, 29.12.2026: "start showing it in pop-ups for adults"): the brain training comes in 6 of 10 cases there, and never on children's pages.
+export const ADULT_CARDS = [
+  { id: 'brain', icon: '🧠', title: 'אפשר לזכור שמונה מילים?', text: 'ניסוי של שתי דקות, וטריק אחד שמשנה את התוצאה. היום הראשון בחינם.', cta: 'לנסות ←', to: '/brain-training' },
+]
+export const adultPath = path => winksAt(path) || /^\/(adults|pro|courses|excel|cakes|recipes|logic-puzzles|sudoku|time-tunnel|family-names|horoscope|tools\/(resume|document|sheets|pdf|image|shifts|currency|google-review-qr|expenses|time-clock|qr))(\/|$)/.test(path)
 const clock = now => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jerusalem', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23', weekday: 'short' }).formatToParts(now).map(x => [x.type, x.value])); return { date: `${p.year}-${p.month}-${p.day}`, hour: Number(p.hour), day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday) } }
 export function timelyCards(now = Date.now()) {
   const t = clock(now)
@@ -81,6 +87,8 @@ export function timelyCards(now = Date.now()) {
 }
 // The card of this visitor: a card of the hour in 6 of 10 cases when there is one, otherwise the next of the list. [card, its place or null]
 export function pickCorner(path, i, isHidden = () => false, now = Date.now(), random = Math.random) {
+  const grown = adultPath(path) ? ADULT_CARDS.filter(c => !about(c, path) && !isHidden(c.id)) : []
+  if (grown.length && random() < 0.6) return [grown[0], null]
   const timely = timelyCards(now).filter(c => !about(c, path) && !isHidden(c.id))
   if (timely.length && random() < 0.6) return [timely[Math.floor(random() * timely.length)], null]
   return nextCorner(path, i, isHidden, now)

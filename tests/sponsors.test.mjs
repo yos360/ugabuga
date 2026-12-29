@@ -67,7 +67,7 @@ test('"new on UGABUGA" cards take turns: IQ, movie, another tool, and every thir
   const seq = Array.from({ length: 90 }, (_, i) => bannerOfTurn(i)?.id || 'ad')
   assert.equal(seq.filter(x => x === 'ad').length, 30)
   for (const b of OWN_BANNERS) { assert.ok(seq.includes(b.id), b.id); assert.match(b.to, /^\//); assert.match(b.text, /בחינם/) }
-  assert.deepEqual(seq.slice(0, 5), ['new-iq', 'new-movie', 'ad', 'new-ocean', 'new-iq'])
+  assert.deepEqual(seq.slice(0, 5), ['new-iq', 'new-movie', 'ad', 'new-brain', 'new-iq'])
   assert.notEqual(pickCard('/iq-test', 0).own.id, 'new-iq')
   assert.equal(pickCard('/speech', 0, id => id === 'new-iq').own.id, 'new-movie')
   assert.ok(pickCard('/speech', 2).sponsor)
