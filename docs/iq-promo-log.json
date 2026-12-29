@@ -513,5 +513,50 @@
   "status": "nothing to do: every network already has ✓ for today in TOPICS.md (reels-daily) by the 08:00 run",
   "experiment": "letter-sequence",
   "text": ""
+ },
+ {
+  "date": "2026-12-29",
+  "kind": "video",
+  "platform": "youtube",
+  "url": "https://youtube.com/shorts/GG9teFzY8SY",
+  "status": "published by the 08:00 local run",
+  "experiment": "matchsticks",
+  "text": "3+2=4, scripts/matchsticks film 2026-12-29"
+ },
+ {
+  "date": "2026-12-29",
+  "kind": "video",
+  "platform": "youtube",
+  "url": "https://youtube.com/shorts/FAaiodOmPlo",
+  "status": "scheduled by the 08:00 local run for 16:15",
+  "experiment": "matchsticks",
+  "text": "8-2=9, scripts/matchsticks film 2026-12-29-2"
+ },
+ {
+  "date": "2026-12-29",
+  "kind": "video",
+  "platform": "instagram",
+  "url": "https://www.instagram.com/ugabuga.co.il/reel/DhhZon0Mt9S/",
+  "status": "published by the 08:00 local run",
+  "experiment": "matchsticks",
+  "text": "3+2=4, scripts/matchsticks film 2026-12-29"
+ },
+ {
+  "date": "2026-12-29",
+  "kind": "video",
+  "platform": "tiktok",
+  "url": "https://www.tiktok.com/@hellorwsvm8/video/7724603286287912213",
+  "status": "published by the 08:00 local run",
+  "experiment": "picture-puzzle",
+  "text": "8-2=9, scripts/matchsticks film 2026-12-29-2"
+ },
+ {
+  "date": "2026-12-29",
+  "kind": "video",
+  "platform": "facebook-page",
+  "url": "https://www.facebook.com/reel/1921270495540280/",
+  "status": "published by the 08:00 local run",
+  "experiment": "picture-puzzle",
+  "text": "8-2=9, scripts/matchsticks film 2026-12-29-2"
  }
 ]
