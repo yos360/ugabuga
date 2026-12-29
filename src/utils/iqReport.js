@@ -10,6 +10,8 @@ export const IQ_TIERS = {
 // server checks the paid order first (functions/api/pay/index.js).
 export const IQ_UPGRADE = (Number(IQ_TIERS.iqr.sum) - Number(IQ_TIERS.iqb.sum)).toFixed(2)
 export const BRAIN_FULL = '30', BRAIN_IQ = '18', BRAIN_KEY = 'ug-room-iq'
+// Five tests to use any way they like, and the brain pass: those five with the thirty days (owner, 29.12.2026, 22:24: 14.90 and 27.90).
+export const FIVE_SUM = '14.90', PASS_SUM = '27.90', APART = (Number(FIVE_SUM) + Number(BRAIN_IQ)).toFixed(2), SAVE = String(Number(APART) - Number(PASS_SUM))
 export const hasReport = pack => pack !== 'iqb'
 export const IQ_PACK_RE = /^iq([br2]|10)?$/
 export const freeRange = iq => { const low = Math.max(60, Math.min(140, Math.floor((iq - 10) / 5) * 5)); return [low, low + 20] }

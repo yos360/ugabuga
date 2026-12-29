@@ -1,5 +1,5 @@
 // UGABUGA paid products (owner 16.12.2026): Tranzila terminal "alufugabuga", shekels, one-time payments.
-import { IQ_TIERS, BRAIN_FULL } from '../../../src/utils/iqReport.js'
+import { IQ_TIERS, BRAIN_FULL, FIVE_SUM, PASS_SUM } from '../../../src/utils/iqReport.js'
 export const TERMINAL = 'alufugabuga'
 export const PACKS = {
   // Owner 27.12.2026: one test 3 shekels, two tests 5 (the second one with new questions), ten tests 10 (nine to give away with one link).
@@ -33,6 +33,8 @@ export const PACKS = {
   movie200: { sum: '50', name: 'סרט מתמונות, עד 200 תמונות', page: '/tools/memory-movie', meta: s => s === '' },
   // Owner 29.12.2026: "שכל חד", the brain room at /brain/, 30 days with one payment (functions/api/brain.js).
   brain: { sum: BRAIN_FULL, name: 'שכל חד: אימון מוח ל-30 יום', page: '/brain/', meta: s => s === '' },
+  iq5: { sum: FIVE_SUM, name: 'חמישה מבחני IQ עם הציונים', page: '/iq-test', meta: s => s === '' },
+  brainpass: { sum: PASS_SUM, name: 'שכל חד ל-30 יום וחמישה מבחני IQ', page: '/iq-test', meta: s => s === '' },
   test: { sum: '1', name: 'תשלום בדיקה', page: '/', meta: () => true },
 }
 export const tokenOk = t => /^[a-f0-9]{24}$/.test(String(t || ''))

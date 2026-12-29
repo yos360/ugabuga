@@ -5,7 +5,9 @@ import fs from 'node:fs'
 import { DatabaseSync } from 'node:sqlite'
 import { onRequestPost } from '../functions/api/pay/index.js'
 import { onRequestPost as notify } from '../functions/api/pay/notify.js'
-import { BRAIN_FULL, BRAIN_IQ, IQ_UPGRADE } from '../src/utils/iqReport.js'
+import { onRequestGet as get } from '../functions/api/pay/index.js'
+import { access } from '../functions/api/brain.js'
+import { APART, BRAIN_FULL, BRAIN_IQ, FIVE_SUM, IQ_UPGRADE, PASS_SUM, SAVE } from '../src/utils/iqReport.js'
 const A = 'a'.repeat(24), meta = s => JSON.stringify({ iq: 100, seed: s, a: '0'.repeat(25) })
 const setup = () => {
   const db = new DatabaseSync(':memory:')
@@ -37,4 +39,19 @@ test('the brain training: 18 with a paid IQ order, 30 without, and always an ema
 test('the brain page shows the same prices', () => {
   const h = fs.readFileSync(new URL('../public/brain/index.html', import.meta.url), 'utf8')
   assert.ok(h.includes(`iq:'${BRAIN_IQ}',iqs:'3.90'`)); assert.ok(h.includes(`id="pr">${BRAIN_FULL} ₪`)); assert.ok(h.includes('id="em"'))
+})
+
+test('five tests, and the brain pass: right price, only for IQ customers, five and no more', async () => {
+  const { db, env } = setup(); assert.deepEqual([FIVE_SUM, PASS_SUM, APART, SAVE], ['14.90', '27.90', '32.90', '5'])
+  const five = await post(env, { pack: 'iq5', meta: '' }); assert.equal(row(db, five.order).sum, FIVE_SUM)
+  assert.equal((await post(env, { pack: 'brainpass', meta: '', email: 'a@b.co' })).error, 'offer'); assert.equal((await post(env, { pack: 'brainpass', meta: '', iqo: A })).error, 'email')
+  const pass = await post(env, { pack: 'brainpass', meta: '', iqo: A, email: 'a@b.co' }); assert.equal(row(db, pass.order).sum, PASS_SUM)
+  const see = async o => (await get({ request: new Request('https://ugabuga.co.il/api/pay?o=' + o), env })).json()
+  assert.equal((await see(pass.order)).gift, undefined, 'nothing before it is paid'); assert.equal((await access(env, pass.order)).why, 'wait')
+  db.prepare("UPDATE ug_orders SET status = 'paid' WHERE token IN (?, ?)").run(five.order, pass.order)
+  assert.ok((await access(env, pass.order)).pass); assert.equal((await access(env, five.order)).why, 'none', 'five tests do not open the room')
+  const g = await see(five.order); assert.equal(g.total, 5); assert.equal(g.used, 0); assert.equal((await see(g.gift)).left, 5)
+  const paper = JSON.stringify({ iq: 100, seed: 'abcdef123', a: '0'.repeat(25) })
+  for (let i = 0; i < 5; i++) assert.ok((await post(env, { gt: g.gift, meta: paper })).ok, 'test ' + (i + 1))
+  assert.equal((await post(env, { gt: g.gift, meta: paper })).error, 'used'); assert.equal((await see(five.order)).used, 5)
 })

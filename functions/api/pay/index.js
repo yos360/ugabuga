@@ -18,13 +18,21 @@ const IQ = ['iq', 'iq2', 'iq10'], HAS_RETEST = "(pack = 'iq2' OR (pack = 'iq' AN
 // (pack 'iqg') that never tells whose it is; each test taken with it is one more 0-shekel order with a fixed key, 1 to 9.
 export const GIFTS = 9
 export const giftToken = o => derived('iq-gift|' + o)
-const giftUsed = async (env, code) => { const k = await Promise.all(Array.from({ length: GIFTS }, (_, i) => derived(`iq-gift|${code}|${i + 1}`))), r = await env.DB.prepare(`SELECT COUNT(*) n FROM ug_orders WHERE token IN (${k.map(() => '?').join(',')})`).bind(...k).first(); return { k, used: r?.n || 0 } }
+// How many tests a code holds is kept in its own row (meta); the packs of ten came before that and hold nine.
+const sizeOf = r => { const n = Number(r?.meta); return n >= 1 && n <= GIFTS ? n : GIFTS }
+export async function makeGift(env, o, n, ts) {
+  const code = await giftToken(o)
+  await env.DB.prepare("INSERT OR IGNORE INTO ug_orders (token, ts, pack, sum, meta, v, country, tv, status, paid_ts) VALUES (?, ?, 'iqg', '0', ?, 'gift', '', '', 'paid', ?)").bind(code, ts, String(n), ts).run()
+  return code
+}
+const giftUsed = async (env, code, n) => { const k = await Promise.all(Array.from({ length: n }, (_, i) => derived(`iq-gift|${code}|${i + 1}`))), r = await env.DB.prepare(`SELECT COUNT(*) n FROM ug_orders WHERE token IN (${k.map(() => '?').join(',')})`).bind(...k).first(); return { k, used: r?.n || 0 } }
 const goodMeta = s => { try { const m = JSON.parse(s); return m && typeof m === 'object' && Number.isFinite(m.iq) && typeof m.seed === 'string' && PACKS.iq.meta(s) ? m : null } catch { return null } }
 async function gift(b, env, request) {
   if (!tokenOk(b.gt)) return json({ ok: false, error: 'order' }, 400)
-  if (!(await env.DB.prepare("SELECT 1 x FROM ug_orders WHERE token = ? AND pack = 'iqg'").bind(b.gt).first())) return json({ ok: false, error: 'order' }, 404)
+  const code = await env.DB.prepare("SELECT meta FROM ug_orders WHERE token = ? AND pack = 'iqg'").bind(b.gt).first()
+  if (!code) return json({ ok: false, error: 'order' }, 404)
   if (!goodMeta(b.meta)) return json({ ok: false, error: 'meta' }, 400)
-  const { k } = await giftUsed(env, b.gt), now = Math.floor(Date.now() / 1000)
+  const { k } = await giftUsed(env, b.gt, sizeOf(code)), now = Math.floor(Date.now() / 1000)
   for (const t of k) {
     const r = await env.DB.prepare("INSERT OR IGNORE INTO ug_orders (token, ts, pack, sum, meta, v, country, tv, status, paid_ts) VALUES (?, ?, 'iq', '0', ?, 'gift', ?, '', 'paid', ?)").bind(t, now, b.meta, request.cf?.country || '', now).run()
     if (r.meta?.changes > 0) return json({ ok: true, order: t })
@@ -45,12 +53,14 @@ async function retest(b, env, request) {
   return r.meta?.changes > 0 ? json({ ok: true, order: t }) : json({ ok: false, error: 'used', order: t }, 409)
 }
 // Two prices that need a paid IQ order behind them: the report for the difference (the same test), and the brain training for IQ customers.
+const ROOM = ['brain', 'brainpass']
 const seedOf = m => { try { return String(JSON.parse(m).seed || '') } catch { return '' } }
 async function priceFor(env, b, meta, sum) {
-  const o = b.pack === 'iqr' ? b.iqb : b.pack === 'brain' ? b.iqo : ''
-  if (typeof o !== 'string' || !tokenOk(o)) return sum
+  const o = b.pack === 'iqr' ? b.iqb : ROOM.includes(b.pack) ? b.iqo : '', pass = b.pack === 'brainpass'
+  if (typeof o !== 'string' || !tokenOk(o)) return pass ? null : sum
   const r = await env.DB.prepare("SELECT pack, meta FROM ug_orders WHERE token = ? AND status = 'paid' AND pack IN ('iq', 'iq2', 'iq10', 'iqb', 'iqr')").bind(o).first()
-  if (!r) return sum
+  if (!r) return pass ? null : sum // the pass is only for IQ customers
+  if (pass) return sum
   if (b.pack === 'brain') return BRAIN_IQ
   return r.pack === 'iqb' && seedOf(meta) && seedOf(r.meta) === seedOf(meta) ? IQ_UPGRADE : sum
 }
@@ -66,9 +76,11 @@ export async function onRequestPost({ request, env }) {
   const meta = typeof b.meta === 'string' ? b.meta : ''
   if (!p.meta(meta)) return Response.json({ ok: false, error: 'meta' }, { status: 400 })
   // The brain training lasts 30 days, so its personal link goes to an email that the buyer types before paying (owner, 29.12.2026).
-  const email = b.pack === 'brain' ? String(b.email || '').trim().toLowerCase().slice(0, 120) : ''
-  if (b.pack === 'brain' && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return json({ ok: false, error: 'email' }, 400)
-  p = { ...p, sum: await priceFor(env, b, meta, p.sum) }
+  const email = ROOM.includes(b.pack) ? String(b.email || '').trim().toLowerCase().slice(0, 120) : ''
+  if (ROOM.includes(b.pack) && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return json({ ok: false, error: 'email' }, 400)
+  const sum = await priceFor(env, b, meta, p.sum)
+  if (!sum) return json({ ok: false, error: 'offer' }, 400)
+  p = { ...p, sum }
   const now = Math.floor(Date.now() / 1000), t = token()
   const v = await hash(`ug|${request.headers.get('cf-connecting-ip') || ''}`)
   const many = await env.DB.prepare('SELECT COUNT(*) n FROM ug_orders WHERE v = ? AND ts > ?').bind(v, now - 3600).first()
@@ -96,13 +108,16 @@ export async function onRequestGet({ request, env }) {
   const r = await env.DB.prepare('SELECT status, pack, meta, ts, sum FROM ug_orders WHERE token = ?').bind(o).first()
   if (!r) return Response.json({ ok: false }, { status: 404 })
   const paid = r.status === 'paid'
-  if (r.pack === 'iqg') return json({ ok: true, pack: 'iqg', status: r.status, left: GIFTS - (await giftUsed(env, o)).used })
+  if (r.pack === 'iqg') return json({ ok: true, pack: 'iqg', status: r.status, left: sizeOf(r) - (await giftUsed(env, o, sizeOf(r))).used })
   // The IQ score: is the second test still waiting, or the other test's result, for the comparison.
   let again = {}
-  if (paid && r.pack === 'iq10') {
+  if (paid && (r.pack === 'iq5' || r.pack === 'brainpass')) {
+    const code = await makeGift(env, o, 5, r.ts)
+    again = { gift: code, total: 5, used: (await giftUsed(env, code, 5)).used }
+  } else if (paid && r.pack === 'iq10') {
     const code = await giftToken(o)
     await env.DB.prepare("INSERT OR IGNORE INTO ug_orders (token, ts, pack, sum, meta, v, country, tv, status, paid_ts) VALUES (?, ?, 'iqg', '0', '', 'gift', '', '', 'paid', ?)").bind(code, r.ts, r.ts).run()
-    again = { gift: code, used: (await giftUsed(env, code)).used }
+    again = { gift: code, used: (await giftUsed(env, code, GIFTS)).used }
   } else if (paid && IQ.includes(r.pack)) {
     const metaOf = async t => (await env.DB.prepare("SELECT meta FROM ug_orders WHERE token = ? AND pack IN ('iq', 'iq2') AND status = 'paid'").bind(t).first())?.meta || ''
     let rt = ''
