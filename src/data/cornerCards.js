@@ -44,6 +44,7 @@ export const CORNER_CARDS = [
   { id: 'supplier-join', icon: '🏅', title: 'יש לכם עסק לימי הולדת?', text: '50 העסקים הראשונים נכנסים ללוח שלנו בחינם, כמייסדים.', cta: 'להצטרף ←', to: '/suppliers/join' },
   { id: 'allergy', icon: '🥜', title: 'בגן לא אוכלים בוטנים?', text: 'שלטים ומדבקות לאלרגיות, עם השם של הילד. מדפיסים בחינם.', cta: 'לשלטים ←', to: '/printables/allergy-signs' },
   { id: 'draw', icon: '✍️', title: 'גם אתם יודעים לצייר', text: 'ציורים צעד אחר צעד, מפילים ועד חלליות. בחינם.', cta: 'לבחור ציור ←', to: '/how-to-draw' },
+  { id: 'escape', icon: '🔐', title: 'חדר בריחה, אצלכם בסלון', text: 'בוחרים לפי גיל, משחקים על המסך או מדפיסים. בחינם.', cta: 'לבחור חדר ←', to: '/tools/escape-rooms' },
   { id: 'eretz-ir', icon: '🌍', title: 'ארץ עיר, ישר במסך', text: 'בוחרים אות ומתחילים. יש גם דוגמאות למי שנתקע.', cta: 'לשחק ←', to: '/tools/eretz-ir' },
 ]
 // Never over a game, a test, a form of an event or a workspace, and nowhere that promises "no ads".
@@ -51,7 +52,7 @@ export const CORNER_CARDS = [
 const TOPIC = {
   calendar: /calendar|school-year/, 'phone-calendar': /calendar|holidays/, greeting: /greeting|wishes|blessing/, crosswords: /crossword/, crossword: /crossword/, riddle: /riddle/, numbers: /color-by-number/, coloring: /coloring/, 'name-coloring': /name-coloring/,
   bedtime: /stories|bedtime/, evening: /routine/, morning: /routine/, 'morning-chart': /routine/, shabbat: /shabbat|parasha/, parasha: /parasha/, collage: /collage/, invitation: /invitation/, bingo: /bingo/, draw: /draw/, differences: /differences/,
-  suppliers: /suppliers/, 'supplier-join': /suppliers/, 'family-names': /family-names/, famous: /birthday-famous|born/, allergy: /allerg/, 'name-labels': /labels|name-tags/, typing: /typing/, memory: /memory/, matchsticks: /matchstick/, 'eretz-ir': /eretz-ir/, courses: /course|excel|canva/,
+  suppliers: /suppliers/, 'supplier-join': /suppliers/, 'family-names': /family-names/, famous: /birthday-famous|born/, allergy: /allerg/, 'name-labels': /labels|name-tags/, typing: /typing/, escape: /escape|secret-codes/, memory: /memory/, matchsticks: /matchstick/, 'eretz-ir': /eretz-ir/, courses: /course|excel|canva/,
   'day-gananet': /gananet|teacher/, 'day-tubishvat': /tu-?bishvat/, 'day-family': /family-day/, 'day-purim': /purim|costume/, 'day-hebrew': /hebrew-language-day/, iq: /iq-test/, personality: /personality/, wall: /thank-you/,
 }
 const about = (c, path) => matchesPlacement(c.to, path) || Boolean(TOPIC[c.id]?.test(path))

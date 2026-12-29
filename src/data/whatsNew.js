@@ -1,6 +1,7 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-29', emoji: '🔐', title: 'חדרי הבריחה: בוחרים גיל ומתחילים', blurb: 'כל חדר נפתח עכשיו ישר בחידה. אפשר להדפיס את הקיט מכל כרטיס, ובסוף מחכה תעודה לקבוצה שפתחה את כל המנעולים.', to: '/tools/escape-rooms', kind: 'play' },
   { date: '2026-12-29', emoji: '📝', title: 'מבדקים קצרים בחשבון לכיתה ב׳', blurb: 'חיבור וחיסור, בעיות מילוליות, שעון, כסף וכפל. עמוד אחד לכל נושא, שתי גרסאות באותה רמה ודף תשובות.', to: '/math/tests/grade-2/short-quizzes', kind: 'print' },
   { date: '2026-12-29', emoji: '🌳', title: 'חידון ט״ו בשבט בבוגה לייב', blurb: '42 שאלות על עצים, פירות ושבעת המינים, בשלוש רמות. המשתתפים עונים מהטלפונים, והמסך הגדול מראה מי מוביל.', to: '/live?topic=tu-bishvat', kind: 'play' },
   { date: '2026-12-29', emoji: '💙', title: 'פלייר, שלט וחולצה עם דגל ישראל', blurb: 'שנים־עשר ציורים שלנו: דגל, מגן דוד, הכותל, ירושלים, מפה, יונה ורימון. כותבים משפט טוב ומדפיסים.', to: '/tools/shirt-designer/israel', kind: 'print' },

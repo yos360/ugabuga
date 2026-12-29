@@ -13,10 +13,13 @@ import { ESCAPE_ROOMS } from '../../data/escapeRoomsExpanded'
 import { buildEscapeAdventure, ESCAPE_LEVELS } from '../../data/escapeAdventure'
 import { ESCAPE_ROOM_GUIDES } from '../../data/escapeRoomGuides'
 import { nearby } from '../../utils/nearby'
+import RoomCard from '../../components/escape/RoomCard'
+import EscapePrintKit from '../../components/escape/EscapePrintKit'
+import { easyKit, easyKitPages, kitPages } from '../../utils/escapeKit'
 
 const escapeRoomsFaq = [
   { q: 'חדרי הבריחה כאן בחינם? צריך להירשם?', a: 'כן, כל החדרים בחינם ובלי הרשמה. לוחצים על כפתור ההדפסה ליד החדר, ובתצוגה שנפתחת בוחרים אם להדפיס או להוריד קובץ PDF.' },
-  { q: 'כמה דפים מדפיסים לחדר אחד?', a: 'ברמה הקלה הקיט כולל דף למנחה ועוד 6 כרטיסי שלבים בגודל A4. ברמה הבינונית יש 8 כרטיסים וברמה הקשה 10. את רוב הכרטיסים אפשר להדפיס בשחור־לבן; רק כשחידה מדברת על צבעים עדיף להדפיס בצבע.' },
+  { q: 'כמה דפים מדפיסים לחדר אחד?', a: 'ברמה הקלה הקיט כולל דף למנחה, 6 כרטיסי שלבים בגודל A4 ותעודה לקבוצה, 8 עמודים בסך הכול. ברמה הבינונית יש 8 כרטיסים וברמה הקשה 10. את רוב הכרטיסים אפשר להדפיס בשחור־לבן; רק כשחידה מדברת על צבעים עדיף להדפיס בצבע.' },
   { q: 'איזה חדר בריחה מתאים ליום הולדת של ילד בן 8?', a: 'יש כמה חדרים שנבנו לגילאי 6–9 ו-7–9 — קהל היעד מופיע בכרטיס של כל חדר. לילדים צעירים יותר מתאים במיוחד תעלומת העוגה הנעלמת, חדר קליל של 10–15 דקות.' },
   { q: 'צריך ציוד מיוחד חוץ מהדפסה?', a: 'לרוב לא — רק מדפסת, מספריים, ולפעמים מעטפות או תיבה קטנה להסתרת רמזים, לפי ההוראות שמצורפות לכל חדר.' },
 ]
@@ -27,7 +30,7 @@ const escapeRoomsBody = [
 ]
 const escapeRoomsHowTo = [
   'בוחרים חדר לפי הגיל והאירוע — הקהל, משך הזמן ורמת הקושי מופיעים בכרטיס של כל חדר.',
-  'משחקים ישר על המסך, או פותחים את קיט ההפעלה ומדפיסים: דף מנחה עם הסיפור וכל התשובות, וכרטיס A4 לכל שלב.',
+  'משחקים ישר על המסך, או פותחים את קיט ההפעלה ומדפיסים: דף מנחה עם הסיפור וכל התשובות, כרטיס A4 לכל שלב ותעודה לקבוצה.',
   'מחביאים את כרטיסי השלבים בחדר, כך שכל תשובה מובילה לכרטיס הבא, ומקריאים את סיפור הפתיחה.',
   'מפעילים טיימר. כשקבוצה נתקעת נותנים רמז אחד בכל פעם — הרמזים מדורגים, והראשון אף פעם לא מגלה את התשובה.',
   'הקוד האחרון פותח קופסה או מעטפה עם הפרס: שקיות הפתעה, העוגה, תעודה או כל מה שמתאים לאירוע.',
@@ -39,12 +42,12 @@ const bringList = item => { const all = (item.materials || []).filter(m => !/מ�
 // Every room in one table: who it is for, how long it takes, how many pages it prints and what to bring.
 function RoomTable({ onPrint }) {
   const [age, setAge] = useState('')
-  const rows = useMemo(() => ESCAPE_ROOMS.map(item => ({ item, pages: buildEscapeAdventure(item, 'easy', 0).steps.length + 1 })), [])
+  const rows = useMemo(() => ESCAPE_ROOMS.map(item => ({ item, pages: easyKitPages(item) })), [])
   const list = rows.filter(({ item }) => !age || (item.tags?.ages || []).includes(age))
   return <section id="all-rooms" className="mt-12 scroll-mt-6" aria-labelledby="all-rooms-title">
     <h2 id="all-rooms-title" className="text-2xl font-bold mb-3">כל {ESCAPE_ROOMS.length} חדרי הבריחה: גיל, זמן ומה מדפיסים</h2>
     <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="סינון לפי גיל">{AGE_FILTERS.map(([id, label]) => <button key={id} type="button" aria-pressed={age === id} onClick={() => setAge(id)} className={`min-h-[44px] rounded-full border-2 border-[var(--border)] px-4 font-bold ${age === id ? 'bg-[var(--yellow)]' : 'bg-white'}`}>{label}</button>)}</div>
-    <p className="mb-3 text-sm text-[var(--muted-foreground)]" aria-live="polite">{list.length} חדרים. מספר העמודים הוא ברמה הקלה, כולל דף המנחה עם התשובות.</p>
+    <p className="mb-3 text-sm text-[var(--muted-foreground)]" aria-live="polite">{list.length} חדרים. מספר העמודים הוא ברמה הקלה, כולל דף המנחה עם התשובות ותעודה לקבוצה.</p>
     <div className="overflow-x-auto rounded-2xl border-2 border-[var(--border)] bg-white">
       <table className="w-full min-w-[720px] border-collapse text-right text-[15px]">
         <thead><tr className="border-b-2 border-[var(--border)]">{['חדר', 'הדפסה', 'למי', 'זמן משחק', 'עמודים', 'מביאים מהבית'].map(h => <th key={h} scope="col" className="p-3">{h}</th>)}</tr></thead>
@@ -55,6 +58,21 @@ function RoomTable({ onPrint }) {
         </tr>)}</tbody>
       </table>
     </div>
+  </section>
+}
+// The hub opens with choosing: an age, then a card with the two things people do, play or print.
+function RoomPicker({ onPrint }) {
+  const [age, setAge] = useState('')
+  const [all, setAll] = useState(false)
+  const list = ESCAPE_ROOMS.filter(item => !age || (item.tags?.ages || []).includes(age))
+  const shown = all ? list : list.slice(0, 6)
+  return <section className="mb-10" aria-labelledby="pick-room">
+    <h2 id="pick-room" className="mb-3 text-center text-2xl font-bold">בני כמה המשתתפים?</h2>
+    <div className="mb-5 flex flex-wrap justify-center gap-2" role="group" aria-label="בחירת חדר לפי גיל">{AGE_FILTERS.map(([id, label]) => <button key={id} type="button" aria-pressed={age === id} onClick={() => { setAge(id); setAll(false) }} className={`min-h-[44px] rounded-full border-2 border-[var(--border)] px-4 font-bold ${age === id ? 'bg-[var(--yellow)]' : 'bg-white'}`}>{label}</button>)}</div>
+    <p className="sr-only" aria-live="polite">{list.length} חדרים</p>
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{shown.map(item => <RoomCard key={item.id} room={item} onPrint={onPrint} text={ESCAPE_ROOM_GUIDES[item.id]?.hook || item.description} />)}</div>
+    {list.length > shown.length && <div className="mt-4 text-center"><button type="button" onClick={() => setAll(true)} className="min-h-[48px] rounded-2xl border-2 border-[var(--border)] bg-white px-6 font-bold">עוד {list.length - shown.length} חדרים</button></div>}
+    <p className="mt-4 text-center"><a href="#all-rooms" className="font-bold underline">טבלה של כל החדרים: גיל, זמן ומה מביאים מהבית</a></p>
   </section>
 }
 const SETTING_LABELS = { birthday: 'יום הולדת', classroom: 'כיתה', family: 'משפחה', team: 'גיבוש', holiday: 'חגים' }
@@ -68,56 +86,6 @@ const NUMBER_WORDS = new Map(HEBREW_NUMBERS.flatMap((forms, n) => forms.split('|
 function normalizeAnswer(value) {
   const text = finals(String(value).normalize('NFKD').replace(/[\u0591-\u05C7]/g, '')).trim().toLowerCase().replace(/["'`׳״.,!?:;()\-־]/g, ' ').replace(/\s+/g, ' ').trim()
   return NUMBER_WORDS.get(text) ?? text
-}
-
-// Printable kit: page 1 is the facilitator sheet (setup + every answer), then one A4 card per stage
-// for the players. Built from the same `room` object the screen shows, so preview and paper always match.
-function EscapePrintKit({ room, base, levelLabel }) {
-  const hintsOf = (item) => (item.hints?.length ? item.hints : [item.hint]).filter(Boolean)
-  const setup = [
-    ...(base.materials || []),
-    `מדפיסים את ${room.steps.length} כרטיסי השלבים (מהעמוד הבא) ומסדרים אותם לפי המספר — או מחביאים כל כרטיס בחדר, וכל תשובה מובילה לכרטיס הבא.`,
-    'מקריאים לקבוצה את סיפור הפתיחה ומפעילים טיימר.',
-    'כשהקבוצה נתקעת — נותנים רמז מהטבלה, אחד בכל פעם.',
-    ...(base.printableKit || []),
-  ]
-  // The props list above is written for the easy level. Harder levels swap some puzzles, so say
-  // which stages changed instead of letting the kit promise props that no longer match.
-  const changed = room.steps.map((s, i) => (s.levelChanged ? i + 1 : 0)).filter(Boolean)
-  if (changed.length) setup.splice((base.materials || []).length, 0, `שימו לב: רשימת האביזרים כתובה לרמה הקלה. ברמה הזו ${changed.length === 1 ? `שלב ${changed[0]} שונה` : `השלבים ${changed.join(', ')} שונים`} — הכינו אותם לפי כרטיסי השלבים והקודים בטבלה למטה.`)
-  return <>
-    <article className="buga-flow escape-kit" style={{ fontFamily: 'Heebo, Arial, sans-serif' }}>
-      <h2 style={{ fontSize: 26, margin: '0 0 4px' }}>{room.emoji} {room.title} — קיט הפעלה למנחה</h2>
-      <p style={{ margin: '0 0 8px', fontSize: 14 }}>{[room.audience, room.duration, levelLabel && `רמה: ${levelLabel}`, `${room.steps.length} שלבים`].filter(Boolean).join(' · ')}</p>
-      <p style={{ margin: '0 0 8px', fontSize: 14 }}><b>סיפור הפתיחה:</b> {room.intro}{base.story ? ` ${base.story}` : ''}</p>
-      <h3 style={{ fontSize: 17, margin: '8px 0 2px' }}>הכנה</h3>
-      <ol style={{ margin: '0 0 6px', paddingRight: 20, fontSize: 13.5, listStyle: 'decimal' }}>{setup.map((m) => <li key={m}>{m}</li>)}</ol>
-      <h3 style={{ fontSize: 17, margin: '8px 0 4px' }}>תשובות ורמזים (למנחה בלבד)</h3>
-      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
-        <thead><tr style={{ borderBottom: '2px solid #111' }}><th style={{ textAlign: 'right', padding: '4px' }}>שלב</th><th style={{ textAlign: 'right', padding: '4px' }}>תשובה / קוד</th><th style={{ textAlign: 'right', padding: '4px' }}>רמזים</th></tr></thead>
-        <tbody>{room.steps.map((item, index) => <tr key={index} style={{ borderBottom: '1px solid #ccc', breakInside: 'avoid' }}>
-          <td style={{ padding: '4px', verticalAlign: 'top', whiteSpace: 'nowrap' }}>{index + 1}. {item.title}</td>
-          <td style={{ padding: '4px', verticalAlign: 'top', fontWeight: 800 }}><bdi>{item.answer}</bdi></td>
-          <td style={{ padding: '4px', verticalAlign: 'top' }}>{hintsOf(item).join(' · ')}</td>
-        </tr>)}</tbody>
-      </table>
-      {room.finalMessage && <p style={{ marginTop: 8, fontSize: 13.5 }}><b>בסיום מקריאים:</b> {room.finalMessage}</p>}
-    </article>
-    {room.steps.map((item, index) => (
-      <article key={index} className="buga-a4 escape-card" style={{ alignItems: 'stretch', fontFamily: 'Heebo, Arial, sans-serif', textAlign: 'center' }}>
-        <p style={{ margin: 0, fontSize: 15, fontWeight: 700 }}>{room.emoji} {room.title} · שלב {index + 1} מתוך {room.steps.length}</p>
-        <h2 style={{ fontSize: 40, margin: '14px 0 18px' }}>{item.title}</h2>
-        <p style={{ fontSize: 26, lineHeight: 1.6, margin: '0 0 20px' }}>{item.story}</p>
-        {item.visual && <div dir="ltr" style={{ fontSize: 46, lineHeight: 1.5, border: '2px dashed #999', borderRadius: 14, padding: '18px 10px', margin: '0 0 16px', overflowWrap: 'anywhere' }}>{item.visual}</div>}
-        <p style={{ fontSize: 32, fontWeight: 800, margin: '0 0 14px' }}>{item.question || item.prompt}</p>
-        <div style={{ flex: 1, minHeight: 60 }} />
-        <div style={{ border: '3px solid #111', borderRadius: 16, padding: '12px 16px', textAlign: 'right' }}>
-          <p style={{ margin: '0 0 6px', fontSize: 18, fontWeight: 800 }}>✍️ התשובה שלנו:</p>
-          <div style={{ height: 110, borderBottom: '2px solid #777' }} />
-        </div>
-      </article>
-    ))}
-  </>
 }
 
 export default function EscapeRooms() {
@@ -178,6 +146,8 @@ export default function EscapeRooms() {
     setCompletedSteps([])
     requestAnimationFrame(() => roomPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   }
+
+  const toGame = () => roomPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 
   const checkAnswer = () => {
     if (!step || status === 'correct' || !answer.trim()) return
@@ -256,37 +226,26 @@ export default function EscapeRooms() {
       <Breadcrumbs items={isRoomPage ? [{ label: 'ראשי', href: '/' }, { label: 'חדרי בריחה', href: '/tools/escape-rooms' }, { label: base.title }] : [{ label: 'ראשי', href: '/' }, { label: 'כלים' }, { label: 'חדרי בריחה' }]} />
 
       {isRoomPage ? (
-        <section className="mb-8 text-center">
-          <div className="text-6xl mb-2">{base.emoji}</div>
-          <h1 className="text-4xl md:text-5xl font-hand font-bold mb-3">חדר בריחה: {base.title}</h1>
+        <section className="mb-6 text-center">
+          <h1 className="text-4xl md:text-5xl font-hand font-bold mb-3">{base.emoji} חדר בריחה: {base.title}</h1>
           <p className="text-lg max-w-3xl mx-auto mb-4">{base.description}</p>
-          {guide.about && <p className="max-w-3xl mx-auto mb-4 leading-relaxed text-[var(--foreground)]/85">{guide.about}</p>}
           <div className="flex flex-wrap justify-center gap-2 mb-6">
             <Badge>{base.audience}</Badge>
             {base.difficulty && <Badge color="yellow">{base.difficulty}</Badge>}
             {base.duration && <Badge color="blue">{base.duration}</Badge>}
           </div>
-          <div className="grid md:grid-cols-2 gap-4 text-right max-w-4xl mx-auto">
-            <WobblyCard hover={false} padding="p-5">
-              <h2 className="text-2xl font-hand font-bold mb-2">הסיפור</h2>
-              <p className="leading-relaxed">{base.intro}</p>
-              {base.story && <p className="leading-relaxed mt-2">{base.story}</p>}
-              <p className="mt-3 text-sm text-[var(--muted-foreground)]">{base.steps.length} תחנות בסיפור · בגרסה הדיגיטלית אפשר לבחור רמת קושי שמוסיפה מנעולים.</p>
-            </WobblyCard>
-            <WobblyCard hover={false} padding="p-5">
-              <h2 className="text-2xl font-hand font-bold mb-2">להפעלה בבית או בכיתה</h2>
-              {base.materials?.length > 0 && <><h3 className="font-bold">מה מכינים</h3><ul className="list-disc pr-5 mb-2">{base.materials.map((m) => <li key={m}>{m}</li>)}</ul></>}
-              {base.printableKit?.length > 0 && <><h3 className="font-bold">טיפים למנחה</h3><ul className="list-disc pr-5">{base.printableKit.map((m) => <li key={m}>{m}</li>)}</ul></>}
-            </WobblyCard>
+          <div className="flex flex-wrap justify-center gap-3">
+            <button type="button" onClick={toGame} className="min-h-[52px] rounded-2xl bg-purple-700 px-6 text-lg font-bold text-white">▶️ משחקים כאן</button>
+            <button type="button" data-print-main onClick={() => setPrintingKit(true)} className="min-h-[52px] rounded-2xl bg-slate-900 px-6 text-lg font-bold text-white">🖨️ מדפיסים קיט ({kitPages(room.steps.length)} עמודים)</button>
           </div>
         </section>
       ) : (
       <>
       <h1 className="text-4xl md:text-5xl font-hand font-bold text-center mb-2">🔐 חדר בריחה להדפסה לילדים</h1>
       <p className="text-center text-[var(--ink)]/70 mb-8 max-w-3xl mx-auto">
-        {ESCAPE_ROOMS.length} חדרי בריחה בחינם ובלי הרשמה, מגיל 4 ועד מבוגרים. מדפיסים או מורידים PDF: דף מנחה עם הסיפור, הרמזים והפתרונות,
-        וכרטיס A4 לכל שלב. אפשר גם לשחק ישר על המסך. <a href="#all-rooms" className="font-bold underline">לטבלה של כל החדרים לפי גיל וזמן</a>
+        {ESCAPE_ROOMS.length} חדרי בריחה בחינם ובלי הרשמה, מגיל 4 ועד מבוגרים. משחקים על המסך, או מדפיסים קיט עם רמזים, פתרונות ותעודה.
       </p>
+      <RoomPicker onPrint={setTableRoom} />
       <nav aria-label="חדרי בריחה לפי נושא" className="mb-8 flex flex-wrap justify-center gap-2">
         {Object.entries(ESCAPE_COLLECTIONS).map(([slug, c]) => <Link key={slug} to={'/tools/escape-rooms/topic/' + slug} className="wobbly-sm border-2 border-[var(--border)] bg-white px-3 py-2 font-bold">{c.emoji} {c.title}</Link>)}
         <Link to="/tools/secret-codes" className="wobbly-sm border-2 border-[var(--border)] bg-white px-3 py-2 font-bold">🕵️ כתב סתרים וצפנים</Link>
@@ -294,18 +253,18 @@ export default function EscapeRooms() {
       </>
       )}
 
-      <section className="mb-6 rounded-3xl border border-[var(--border)] bg-white p-5" aria-label="בחירת רמת קושי">
-        <h2 className="text-2xl font-bold mb-3">{isRoomPage ? `רמת הקושי של "${base.title}" באתר` : 'קודם בוחרים רמת קושי'}</h2>
-        <div className="grid sm:grid-cols-3 gap-3">{ESCAPE_LEVELS.map(level => <button key={level.id} aria-pressed={difficulty === level.id} className={`text-right rounded-2xl border p-4 ${difficulty===level.id?'bg-purple-100 border-purple-500':'bg-white'}`} onClick={() => {if(level.id!==difficulty && (!completedSteps.length || window.confirm('החלפת רמה תתחיל את החדר מחדש. להמשיך?')))setDifficulty(level.id)}}><strong className="block text-xl">{level.label}</strong><span className="text-sm">{level.detail}</span></button>)}</div>
+      <section className="mb-6 rounded-3xl border border-[var(--border)] bg-white p-3 sm:p-5" aria-label="בחירת רמת קושי">
+        <h2 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3">{isRoomPage ? 'רמת קושי' : `לטעימה, משחקים כאן: ${base.title}`}</h2>
+        <div className="grid grid-cols-3 gap-2 sm:gap-3">{ESCAPE_LEVELS.map(level => <button key={level.id} aria-pressed={difficulty === level.id} className={`text-center sm:text-right rounded-2xl border px-2 py-3 sm:p-4 ${difficulty===level.id?'bg-purple-100 border-purple-500':'bg-white'}`} onClick={() => {if(level.id!==difficulty && (!completedSteps.length || window.confirm('החלפת רמה תתחיל את החדר מחדש. להמשיך?')))setDifficulty(level.id)}}><strong className="block text-xl">{level.label}</strong><span className="text-sm"><span className="sm:hidden">{level.count} שלבים</span><span className="hidden sm:inline">{level.detail}</span></span></button>)}</div>
         {!isRoomPage && <p className="text-sm mt-3 text-[var(--muted-foreground)]">רמזי הפתיחה משותפים לכל הרמות. בהמשך המנעולים נעשים מורכבים יותר. בכל שלב אפשר לבקש רמז.</p>}
       </section>
 
       <div className="grid lg:grid-cols-[330px_1fr] gap-6 items-start">
         <aside className="order-2 space-y-4 lg:order-1 lg:sticky lg:top-4">
           <WobblyCard hover={false} padding="p-5">
-            <h2 className="text-2xl font-hand font-bold mb-3">{isRoomPage ? 'בחרו חדר אחר' : 'בחרו חדר'}</h2>
+            <h2 className="text-2xl font-hand font-bold mb-3">בחרו חדר אחר</h2>
             <div className="space-y-3 lg:max-h-[80vh] lg:overflow-y-auto lg:pl-1">
-              {(showAllRooms ? ESCAPE_ROOMS : isRoomPage ? [] : ESCAPE_ROOMS.slice(0, 6).concat(ESCAPE_ROOMS.slice(6).filter((item) => item.id === roomId))).map((item) => (
+              {(showAllRooms ? ESCAPE_ROOMS : []).map((item) => (
                 <Link
                   key={item.id}
                   to={'/tools/escape-rooms/' + item.id}
@@ -340,7 +299,7 @@ export default function EscapeRooms() {
               <WobblyButton onClick={() => setShowPrintKit((value) => !value)} variant="secondary">
                 {showPrintKit ? 'הסתר קיט' : 'הצג קיט להפעלה'}
               </WobblyButton>
-              <button data-print-main type="button" onClick={() => setPrintingKit(true)} className="min-h-[44px] rounded-xl bg-slate-900 px-4 py-2 font-bold text-white">🖨️ הדפסת הקיט</button>
+              <button data-print-main={isRoomPage ? undefined : true} type="button" onClick={() => setPrintingKit(true)} className="min-h-[44px] rounded-xl bg-slate-900 px-4 py-2 font-bold text-white">🖨️ הדפסת הקיט</button>
             </div>
           </WobblyCard>
         </aside>
@@ -460,13 +419,27 @@ export default function EscapeRooms() {
 
       {tableRoom && (
         <PrintPreview title={`קיט הפעלה: ${tableRoom.title}`} onClose={() => setTableRoom(null)}>
-          <EscapePrintKit room={buildEscapeAdventure(tableRoom, 'easy', 0)} base={tableRoom} levelLabel={ESCAPE_LEVELS[0].label} />
+          <EscapePrintKit room={easyKit(tableRoom)} base={tableRoom} levelLabel={ESCAPE_LEVELS[0].label} />
         </PrintPreview>
       )}
 
       {isRoomPage && (
         <section className="mt-12 space-y-8" aria-label={`מדריך הפעלה: ${base.title}`}>
           <h2 className="text-3xl font-hand font-bold">מדריך הפעלה: {base.emoji} {base.title}</h2>
+          {guide.about && <p className="max-w-3xl leading-relaxed text-[var(--foreground)]/85">{guide.about}</p>}
+          <div className="grid md:grid-cols-2 gap-4 text-right">
+            <WobblyCard hover={false} padding="p-5">
+              <h3 className="text-2xl font-hand font-bold mb-2">הסיפור</h3>
+              <p className="leading-relaxed">{base.intro}</p>
+              {base.story && <p className="leading-relaxed mt-2">{base.story}</p>}
+              <p className="mt-3 text-sm text-[var(--muted-foreground)]">{base.steps.length} תחנות בסיפור · בגרסה הדיגיטלית אפשר לבחור רמת קושי שמוסיפה מנעולים.</p>
+            </WobblyCard>
+            <WobblyCard hover={false} padding="p-5">
+              <h3 className="text-2xl font-hand font-bold mb-2">להפעלה בבית או בכיתה</h3>
+              {base.materials?.length > 0 && <><h4 className="font-bold">מה מכינים</h4><ul className="list-disc pr-5 mb-2">{base.materials.map((m) => <li key={m}>{m}</li>)}</ul></>}
+              {base.printableKit?.length > 0 && <><h4 className="font-bold">טיפים למנחה</h4><ul className="list-disc pr-5">{base.printableKit.map((m) => <li key={m}>{m}</li>)}</ul></>}
+            </WobblyCard>
+          </div>
           <div className="grid md:grid-cols-2 gap-5">
             <WobblyCard hover={false} padding="p-5">
               <h3 className="text-xl font-bold mb-2">מה מתרגלים בחדר</h3>
@@ -478,7 +451,7 @@ export default function EscapeRooms() {
             </WobblyCard>
             <WobblyCard hover={false} padding="p-5">
               <h3 className="text-xl font-bold mb-2">הכנה והדפסה</h3>
-              <p className="leading-relaxed">ברמה {ESCAPE_LEVELS.find((l) => l.id === difficulty)?.label} הקיט המודפס כולל {room.steps.length + 1} עמודים: דף מנחה עם סיפור הפתיחה, רשימת ההכנה וכל התשובות, ועוד כרטיס A4 לכל אחד מ-{room.steps.length} השלבים.{props.length >= 2 ? ` מלבד ההדפסה כדאי להכין מראש את ${props[0]} ו${/^[\d"״]/.test(props.at(-1)) ? '-' : ''}${props.at(-1)}.` : ''}</p>
+              <p className="leading-relaxed">ברמה {ESCAPE_LEVELS.find((l) => l.id === difficulty)?.label} הקיט המודפס כולל {kitPages(room.steps.length)} עמודים: דף מנחה עם סיפור הפתיחה, רשימת ההכנה וכל התשובות, כרטיס A4 לכל אחד מ-{room.steps.length} השלבים, ותעודה לקבוצה.{props.length >= 2 ? ` מלבד ההדפסה כדאי להכין מראש את ${props[0]} ו${/^[\d"״]/.test(props.at(-1)) ? '-' : ''}${props.at(-1)}.` : ''}</p>
               {base.printableKit?.[0] && <p className="leading-relaxed mt-2"><strong>הכי חשוב בהכנה:</strong> {base.printableKit[0]}</p>}
             </WobblyCard>
             <WobblyCard hover={false} padding="p-5">
