@@ -1,6 +1,7 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-29', emoji: '📌', title: 'הלוח שלנו נהיה לוח אמיתי', blurb: 'לוח שעם עם פתקים ונעצים. כתבו רעיון, בקשה או תודה, והפתק שלכם נתלה בלוח.', to: '/board' },
   { date: '2026-12-28', emoji: '📚', title: 'הספרייה גדלה ל־91 ספרים', blurb: 'ביאליק, רחל, שלום עליכם, אנדרסן, ז׳ול ורן ועוד. קוראים או מקשיבים, ולכל פרק ולכל ספר יש דף עבודה עם תשובות.', to: '/books', kind: 'learn' },
   { date: '2026-12-28', emoji: '📖', title: 'כרטיסיות קריאה לפי תנועות', blurb: 'חפיסה לכל תנועה: קמץ ופתח, שווא, חיריק, חולם ועוד. 16 מילים גדולות בכל חפיסה, רק עם סימנים שהילד כבר למד.', to: '/printables/vowel-reading-cards', kind: 'print' },
   { date: '2026-12-28', emoji: '☕', title: 'החיים הטובים: מועדון 60 פלוס', blurb: 'חידה ושאלה לקפה של הבוקר, קלפים, תשבץ, תקליטים בסגנונות של פעם ומשחקי השכונה. באותיות גדולות ובחינם.', to: '/60-plus', kind: 'family' },

@@ -20,7 +20,7 @@ export { adName }
 export const ads = rows => rows && ({ seen: rows.find(r => r[0] === 'pop-show')?.[2] || 0, list: rows.filter(r => r[0] !== 'pop-show').map(r => [adName(r[0]), r[1]]).sort((a, b) => b[1] - a[1]) })
 export function actionText(r) {
   const cat = String(r.category || '')
-  if (cat === 'sponsor:pop-show') return ['💬 הוצג להם', 'פופ־אפ']
+  if (cat.startsWith('sponsor:pop-show')) return ['💬 הוצג להם', `${cat === 'sponsor:pop-show' ? 'פופ־אפ' : adName(cat.slice(8)).replace(/^💬 /, '')} (בזמן שהיו בדף הזה)`]
   if (cat.startsWith('sponsor:')) return ['לחצו על', adName(cat.slice(8))]
   let last = ''
   try { last = decodeURIComponent(String(r.path || '').split('/').filter(Boolean).at(-1) || '') } catch { /* odd address */ }

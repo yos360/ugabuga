@@ -1,7 +1,8 @@
 import { useEffect, useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { KINDS } from '../../data/boardPosts'
-import { boardDb, boardPhoto, likedKeys, rememberLike } from '../../utils/boardDb'
+import { boardDb, boardPhoto, likedKeys, rememberLike, waiting } from '../../utils/boardDb'
+import './cork.css'
 import { filterProblem, hasPhone, FILTER_MESSAGES } from '../../utils/contentFilter'
 
 const track = (name, p) => { try { window.gtag?.('event', name, p) } catch { /* ignore */ } }
@@ -71,6 +72,16 @@ export function Comments({ list }) {
 }
 export const Reply = ({ t }) => <p className="mt-2 rounded-xl bg-violet-50 px-3 py-2"><b>צוות עוגה בוגה:</b> {t}</p>
 
+/** The visitor's own notes that wait for approval. Nobody else sees them. */
+export function useWaiting(posts) {
+  const [list, setList] = useState([])
+  useEffect(() => { const f = () => setList(waiting(posts)); f(); addEventListener('board-mine', f); return () => removeEventListener('board-mine', f) }, [posts])
+  return list
+}
+export function WaitingPost({ m, heading: H = 'h2' }) {
+  const k = KINDS[m.kind] || KINDS.idea
+  return <article className="cork-new flex h-full flex-col p-5"><span className="cork-wait self-start">⏳ ממתין לאישור, רק אתם רואים</span>{m.photo && <img src={m.photo} alt="התמונה שצירפתם" className="max-h-56 w-full object-contain" />}<p className="text-sm font-bold">{k.e} {k.t}</p><H className="mt-1 text-lg font-black">{m.name || 'הפתק שלכם'}</H><p className="mt-1 leading-relaxed">{m.body}</p></article>
+}
 export function TeamPost({ p, likes = {}, comments = [], heading: H = 'h2' }) {
   const [open, setOpen] = useState(false)
   return <article className="flex h-full flex-col rounded-3xl border-2 border-slate-200 bg-white p-5 text-slate-900">

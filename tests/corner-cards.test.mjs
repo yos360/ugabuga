@@ -33,7 +33,8 @@ test('no pop-up in games, tests, event forms and pages without ads', () => {
   for (const p of ['/', '/printables/coloring', '/learn/reading/grade-3', '/unseen/english/grade-7']) assert.ok(!cornerQuiet(p), p)
 })
 test('the numbers page says what was seen and pressed in words', () => {
-  assert.deepEqual(actionText({ category: 'sponsor:pop-show', action: 'use' }), ['💬 הוצג להם', 'פופ־אפ'])
+  assert.deepEqual(actionText({ category: 'sponsor:pop-show', action: 'use' }), ['💬 הוצג להם', 'פופ־אפ (בזמן שהיו בדף הזה)'])
+  assert.match(actionText({ category: 'sponsor:pop-show-iq', action: 'use' })[1], /^פופ־אפ: .+ \(בזמן שהיו בדף הזה\)$/)
   assert.match(adName('pop-rsvp'), /פופ־אפ: יש אירוע/)
   assert.deepEqual(ads([['pop-show', 9, 7], ['pop-iq', 2, 2]]), { seen: 7, list: [[adName('pop-iq'), 2]] })
   assert.equal(ads(null), null)

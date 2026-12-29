@@ -11,15 +11,20 @@ async function rpc(fn, body = {}) {
   throw new Error(/bad_mail|no_links|no_contact|inappropriate|rate_limited|message_required/.exec(e.message || '')?.[0] || 'network')
 }
 let list
+// What this visitor pinned on the board and still waits for the owner's approval: only this browser shows it, for up to 14 days.
+const MINE = 'buga-board-mine'
+export const waiting = (posts = []) => { try { return JSON.parse(localStorage.getItem(MINE) || '[]').filter(m => Date.now() - m.at < 12096e5 && !posts.some(p => (p.body || '') === m.body && p.kind === m.kind)) } catch { return [] } }
+const pin = m => { try { localStorage.setItem(MINE, JSON.stringify([m, ...waiting()].slice(0, 5))) } catch { /* private mode */ } if (typeof dispatchEvent === 'function') dispatchEvent(new Event('board-mine')) }
 export const boardDb = {
   list: fresh => (fresh || !list ? list = rpc('board_list').then(d => ({ posts: d?.posts || [], likes: d?.likes || {} })).catch(() => { list = null; return { posts: [], likes: {} } }) : list),
   photo: id => rpc('board_photo', { p_id: id }).catch(() => null),
   like: key => local() ? null : rpc('board_like', { p_key: key }).catch(() => {}),
   send: async ({ kind, parent = null, body, name, photo = null, mail = '' }) => {
-    if (local()) return true
+    const hang = () => { if (kind !== 'comment') pin({ kind, body, name, photo: photo && photo.length < 150000 ? photo : null, at: Date.now() }) }
+    if (local()) { hang(); return true }
     const gift = [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, '0')).join('')
     await rpc('board_send', { p_kind: kind, p_parent: parent, p_body: body, p_name: name || null, p_photo: photo, p_gift: gift, p_mail: kind === 'made' && mail.trim() ? mail.trim() : null })
-    keepGift(gift); return true
+    keepGift(gift); hang(); return true
   },
   gifts: () => { const mine = myGifts(); return mine.length ? rpc('board_gift_status', { p_tokens: mine }).catch(() => []) : Promise.resolve([]) },
   claim: b => fetch('/api/board-gift', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).then(r => r.json()).catch(() => ({ ok: false })),

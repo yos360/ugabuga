@@ -10,7 +10,7 @@ const NAMES = new Map([
   ['home-games', '📣 באנר בדף הבית: משחקים בלי פרסומות'], ['rsvp-slot', '📣 המקום הפנוי לספק באישורי הגעה'], ['rsvp-iq', '📣 מבחן IQ באישורי הגעה'], ['club-wink', '☕ הקריצה למועדון החיים הטובים'],
   ...SPONSORS.map(s => [s.id, `📣 מפרסם: ${s.name}`]), ...RSVP_SPONSORS.map(s => [s.id, `📣 ספק באישורי הגעה: ${s.name}`]),
   ...AFFILIATE_TOPICS.map(t => ['ali-' + t.id, `🛒 מוצרים מעלי אקספרס: ${t.title.replace(/^[^א-ת]+/, '')}`]),
-  ...[...CORNER_CARDS, ...TIMELY_CARDS].map(c => ['pop-' + c.id, `💬 פופ־אפ: ${c.title}`]), ...OWN_BANNERS.map(b => [b.id, `📣 באנר: ${b.title}`]),
+  ...[...CORNER_CARDS, ...TIMELY_CARDS].flatMap(c => [['pop-' + c.id, `💬 פופ־אפ: ${c.title}`], ['pop-show-' + c.id, `💬 פופ־אפ: ${c.title}`]]), ...OWN_BANNERS.map(b => [b.id, `📣 באנר: ${b.title}`]),
 ])
 const KINDS = [['collage-promo', '🖼️ הקופסה של יוצר הקולאז׳'], ['ali-', '🛒 מוצרים מעלי אקספרס'], ['pop-', '💬 פופ־אפ'], ['rsvp', '📣 ספק באישורי הגעה']]
 export const promoName = id => NAMES.get(String(id)) || KINDS.find(([k]) => String(id).startsWith(k))?.[1] || '📣 באנר אחר'

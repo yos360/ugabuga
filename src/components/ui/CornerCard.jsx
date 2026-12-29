@@ -20,12 +20,12 @@ export default function CornerCard({ pathname }) {
     const show = afterPrint => {
       if (done || popSeenToday()) return
       // One box at a time, never in a hidden tab, in full screen or during a game.
-      if (document.hidden || document.fullscreenElement || document.documentElement.classList.contains('game-on') || document.querySelector('.buga-suggest, [role=dialog], [role=alertdialog]')) { clearTimeout(t); t = setTimeout(show, 4000); return }
+      if (document.hidden || document.fullscreenElement || document.documentElement.classList.contains('game-on') || document.querySelector('.buga-suggest, [role=dialog], [role=alertdialog], dialog[open]')) { clearTimeout(t); t = setTimeout(show, 4000); return }
       const next = pickCorner(pathname, place(), hidden)
       if (!next) return
       done = true; clearTimeout(t)
       markPop(); if (next[1] !== null) write(PLACE, next[1] + 1)
-      setPrinted(afterPrint === true); setCard(next[0]); logCornerShow()
+      setPrinted(afterPrint === true); setCard(next[0]); logCornerShow(next[0].id)
     }
     t = setTimeout(show, 12000)
     const afterPrint = () => { clearTimeout(t); t = setTimeout(() => show(true), 1500) }

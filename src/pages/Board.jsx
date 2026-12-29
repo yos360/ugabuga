@@ -4,7 +4,7 @@ import SEO from '../components/ui/SEO'
 import Breadcrumbs from '../components/ui/Breadcrumbs'
 import GiftBox from '../components/board/GiftBox'
 import PuzzleBox from '../components/board/PuzzleBox'
-import { BoardForm, TeamPost, VisitorPost } from '../components/board/BoardBits'
+import { BoardForm, TeamPost, useWaiting, VisitorPost, WaitingPost } from '../components/board/BoardBits'
 import { KINDS, teamPosts } from '../data/boardPosts'
 import { boardDb } from '../utils/boardDb'
 
@@ -21,6 +21,7 @@ export default function Board() {
     ...(show === 'all' || show === 'new' ? team.map(p => [p.date + 'T00', <TeamPost key={'t' + p.to} p={p} likes={d.likes} comments={kids(p.key)} />]) : []),
     ...mine.filter(p => show === 'all' || p.kind === show).map(p => [p.at, <VisitorPost key={p.id} p={p} likes={d.likes} comments={kids('p' + p.id)} />]),
   ].sort((a, b) => (a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0))
+  const own = useWaiting(d.posts)
   const have = ['idea', 'request', 'thanks', 'made'].filter(k => mine.some(p => p.kind === k))
   const chip = (k, t) => <button key={k} type="button" aria-pressed={show === k} onClick={() => setShow(k)} className={`min-h-11 rounded-full border-2 px-4 font-bold ${show === k ? 'border-slate-900 bg-[var(--postit)] text-slate-900' : 'border-slate-300 bg-white text-slate-800'}`}>{t}</button>
   return <div className="mx-auto max-w-5xl px-4 py-8" dir="rtl">
@@ -41,6 +42,6 @@ export default function Board() {
       <p className="text-sm">הלוח מיועד להורים ולמורים. כל הודעה נבדקת לפני שהיא מופיעה. כתבו שם פרטי בלבד, ובלי טלפון או כתובת.</p>
     </section>
     {have.length > 0 && <div role="group" aria-label="מה להציג" className="mt-7 flex flex-wrap gap-2">{chip('all', 'הכול')}{chip('new', '✨ מה חדש')}{have.map(k => chip(k, `${KINDS[k].e} ${KINDS[k].t}`))}</div>}
-    <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{cards.map(c => c[1])}</div>
+    <div className="cork mt-6 grid sm:grid-cols-2 lg:grid-cols-3">{own.map(m => <WaitingPost key={m.at} m={m} />)}{cards.map(c => c[1])}</div>
   </div>
 }

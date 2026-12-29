@@ -92,7 +92,7 @@ function usePageTitles() {
 // Cards and pop-ups: only shown, or really clicked (owner, 28.12.2026: "the same visitor got 3 pop-ups?" was one shown and two clicks).
 function actionWord(action, category) {
   const c = String(category || '')
-  return c === 'sponsor:pop-show' ? 'הוצג להם' : c.startsWith('sponsor:') ? 'לחצו על' : ACTION_LABELS[action] || action
+  return c.startsWith('sponsor:pop-show') ? 'הוצג להם' : c.startsWith('sponsor:') ? 'לחצו על' : ACTION_LABELS[action] || action
 }
 function pageName(row) {
   // A click on one of our own cards or on a banner: say which one, never its code (owner asked what "sponsor:iq-nudge" is, 23.12.2026).

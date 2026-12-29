@@ -255,7 +255,7 @@ export function sponsorCategory(id) {
   return clean ? `sponsor:${clean}` : null
 }
 // The corner pop-up was seen (ui/CornerCard). Sent only for real people: it waits for a human sign like every page view, and is never a click.
-export const logCornerShow = (pathname = location.pathname) => logSponsorClick('pop-show', pathname, false)
+export const logCornerShow = id => logSponsorClick('pop-show' + (id ? '-' + id : ''), location.pathname, false)
 export function logSponsorClick(id, pathname = location.pathname, clicked = true) {
   const category = sponsorCategory(id)
   if (!category || excluded(pathname)) return
