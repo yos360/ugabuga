@@ -9,5 +9,5 @@ export const WEEKLY_MAIL = [
 export const MAIL_OFFERS = [] // { title, path }; only sent to marketing opt-ins, within the same weekly email.
 
 // The weekly mail to the consented teachers' list (teacher_signups, /teachers/join): the newest things on the site.
-// Off until the owner says yes (30.12.2026): before that day nothing was ever sent to this list.
-export const TEACHER_WEEKLY_ON = false
+// On since 30.12.2026 19:11 (owner: "שהמייל יצא ביום חמישי"). Before that day nothing was ever sent to this list.
+export const TEACHER_WEEKLY_ON = true
