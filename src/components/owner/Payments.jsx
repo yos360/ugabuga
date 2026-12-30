@@ -41,12 +41,7 @@ export function useSales(volume = 0.6) {
         if (!live || !j) return
         const fresh = seen.current !== null && j.paid > seen.current
         seen.current = j.paid
-        let rung = 0
-        try { rung = Number(localStorage.getItem('buga-kaching-paid') || 0) } catch { /* private mode */ }
-        if (fresh && j.paid > rung) {
-          try { localStorage.setItem('buga-kaching-paid', String(j.paid)) } catch { /* private mode */ }
-          playKaching(vol.current, authHeaders)
-        }
+        // No ring here (owner, 30.12.2026): the till rings in one place only, his private numbers page, once per sale.
         setS(cur => ({ ...j, at: fresh ? Date.now() : cur?.at || 0 }))
       } catch { /* try again in 20 seconds */ }
     }
