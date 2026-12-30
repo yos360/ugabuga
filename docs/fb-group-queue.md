@@ -78,3 +78,7 @@ Titles are written by the builder; never put request texts, emails, names or ids
 
 ## 2026-12-27
 - חזקות, סדר פעולות ומשולשים — חוברת של 21 עמודים לכיתות ז׳–ח׳: בסיס שלילי, מספרים מכוונים, שטח משולש במערכת צירים וטענה ונימוק, עם תשובות | https://ugabuga.co.il/booklets/powers-order-triangles-grade-7
+
+## 2026-12-30
+- 10 דפי צביעה עם חיבור וחיסור עד 10 — אותו מקרא צבעים בכל הדפים, עם מקרא גדול לתלייה בכיתה ודפי פתרון | https://ugabuga.co.il/printables/color-by-answer/one-key
+- נובי גוד ודד מורוז: הרצאה קצרה לכיתה — טקסט מוכן לשלוש דקות, תשובות לשאלות ושש כרטיסיות להדפסה | https://ugabuga.co.il/holidays/novy-god/class-talk

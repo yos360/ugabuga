@@ -3,9 +3,11 @@ import { Link } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
 import { faqSchema } from '../../components/ui/SeoBody'
 import PrintPreview from '../../components/ui/PrintPreview'
-import { SHEETS, sheetNodes } from '../../components/printables/NovyGodSheets'
+import { SHEETS as ALL_SHEETS, sheetNodes } from '../../components/printables/NovyGodSheets'
 import { PATH, RU_PATH, NEXT, RU, WORDS } from '../../data/novyGod'
 import { HREFLANG, useDaysLeft } from './NovyGod'
+
+const SHEETS = ALL_SHEETS.filter(s => s.ru)
 
 // /ru/novyj-god: the Russian-language page. The same eight A4 sheets as the Hebrew hub, with Russian
 // captions, for Russian-speaking parents, grandparents and teachers (in Israel and anywhere else).

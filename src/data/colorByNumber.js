@@ -1279,6 +1279,7 @@ function rng(seed) {
   let a = seed >>> 0
   return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
 }
+export const seededRandom = text => rng(hashStr(text))
 const pick = (r, list) => list[Math.floor(r() * list.length)]
 
 // Answer pools per math kind. Every answer can be reached by several different exercises, so a
@@ -1337,7 +1338,7 @@ export function cbnAnswers(p, kind = cbnMathKind(p)) {
   return Object.fromEntries(counts.map((c, i) => [c.num, chosen[i]]))
 }
 
-function exerciseFor(kind, answer, r) {
+export function exerciseFor(kind, answer, r) {
   if (kind === 'mult') {
     const [a, b] = pick(r, multPairs(answer))
     return { a, b, op: '×', text: `${a}×${b}` }

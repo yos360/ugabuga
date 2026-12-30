@@ -41,7 +41,7 @@ export default function NovyGod() {
     author: { '@type': 'Organization', name: 'עוגה בוגה', url: 'https://ugabuga.co.il' },
   }
   return <div className="mx-auto max-w-5xl px-4 py-8 buga-fade-in" dir="rtl">
-    <SEO title="נובי גוד 2027: מה זה, מתי חוגגים, ברכות ודפים להדפסה" description="נובי גוד (Новый год) הוא חג השנה האזרחית החדשה של יוצאי ברית המועצות, בליל 31 בדצמבר. הסבר פשוט, מנהגים, ברכות ברוסית ובעברית, ו־8 דפים להדפסה לילדים. בחינם." path={PATH} hreflang={HREFLANG} type="article" structuredData={[article, faqSchema(FAQ)]} />
+    <SEO title="נובי גוד 2027: מה זה, מתי חוגגים, ברכות ודפים להדפסה" description="נובי גוד (Новый год) הוא חג השנה האזרחית החדשה של יוצאי ברית המועצות, בליל 31 בדצמבר. הסבר פשוט, מנהגים, ברכות ברוסית ובעברית, ו־9 דפים להדפסה לילדים. בחינם." path={PATH} hreflang={HREFLANG} type="article" structuredData={[article, faqSchema(FAQ)]} />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'חגים', href: '/holidays' }, { label: 'נובי גוד' }]} />
     <h1 className="mb-2 text-center text-4xl sm:text-5xl">🎄 נובי גוד: מה זה, מתי חוגגים ואיך מברכים</h1>
     <p className="mx-auto mb-2 max-w-2xl text-center text-lg text-[var(--muted-foreground)]">כל מה שרציתם לדעת על החג של השנה החדשה, ודפים להדפסה לילדים בעברית וברוסית.</p>
@@ -122,7 +122,7 @@ export default function NovyGod() {
 
     <section className="mb-10 rounded-3xl border-2 border-[var(--border)] bg-amber-50 p-5" aria-labelledby="print">
       <H2 id="print">🖨️ דפים להדפסה לנובי גוד</H2>
-      <p className="mb-4 text-lg">שמונה דפים בגודל A4: דפי צביעה, כרטיס ברכה, מכתב לדד מורוז, קישוטים לגזירה, שעון משאלות וכרטיסיות מילים. בוחרים דף ומדפיסים, או שומרים כ־PDF. <Link className="font-bold underline" to={RU_PATH}>אותם דפים ברוסית (на русском)</Link>.</p>
+      <p className="mb-4 text-lg">תשעה דפים בגודל A4: דפי צביעה, כרטיס ברכה, מכתב לדד מורוז, קישוטים לגזירה, שעון משאלות כרטיסיות מילים וכרטיסיות להרצאה בכיתה. בוחרים דף ומדפיסים, או שומרים כ־PDF. <Link className="font-bold underline" to={RU_PATH}>אותם דפים ברוסית (на русском)</Link>.</p>
       <div className="mb-4"><Choice label="בחירת דף" value={sheet} onChange={setSheet} options={SHEETS.map(s => [s.id, `${s.emoji} ${s.he}`])} /></div>
       <div className="grid items-start gap-6 md:grid-cols-2">
         <div className="space-y-4">
@@ -159,7 +159,7 @@ export default function NovyGod() {
       <ul className="list-disc space-y-2 pr-6 text-lg leading-relaxed">{CLASS_TIPS.map(t => <li key={t}>{t}</li>)}</ul>
     </section>
 
-    {print && <PrintPreview title={print === 'all' ? 'נובי גוד: שמונה דפים' : 'נובי גוד: ' + toPrint[0].he} onClose={() => setPrint(null)}>
+    {print && <PrintPreview title={print === 'all' ? 'נובי גוד: תשעה דפים' : 'נובי גוד: ' + toPrint[0].he} onClose={() => setPrint(null)}>
       {toPrint.map(s => <article key={s.id} className="buga-a4"><div className="print-art">{nodes[s.id]}</div><footer>עוגה בוגה · ugabuga.co.il</footer></article>)}
     </PrintPreview>}
 

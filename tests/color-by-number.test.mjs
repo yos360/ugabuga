@@ -160,3 +160,26 @@ test('new pages are routed and in the sitemap', () => {
   const pages = ['/printables/color-by-answer', ...CBN_MATH_KINDS.map(k => `/printables/color-by-answer/${k.slug}`), '/printables/color-by-letter', '/printables/color-by-letter/english']
   for (const path of pages) assert.ok(xml.includes(`<loc>https://ugabuga.co.il${path}</loc>`), path)
 })
+
+test('one key: ten sheets, the same answer is the same color on all of them, + and − up to 10', async () => {
+  const { ONE_KEY, ONE_KEY_COLORS, ONE_KEY_PICTURES, ONE_KEY_PATH, oneKeyExercises } = await import('../src/data/colorOneKey.js')
+  assert.equal(ONE_KEY_PICTURES.length, 10)
+  assert.equal(new Set(ONE_KEY.map(k => k.answer)).size, ONE_KEY.length)
+  for (const p of ONE_KEY_PICTURES) {
+    assert.equal(p.colors, ONE_KEY_COLORS)
+    const grid = cbnGrid(p), cells = oneKeyExercises(p), ops = new Set()
+    assert.deepEqual(cells, oneKeyExercises(p))
+    grid.forEach((row, r) => row.forEach((n, c) => {
+      const ex = cells[r][c]
+      if (!n) return assert.equal(ex, null)
+      ops.add(ex.op)
+      assert.ok(n > 0, `${p.slug}: color missing from the key`)
+      assert.equal(cbnEval(ex), ONE_KEY[n - 1].answer, `${p.slug} ${ex.text}`)
+      assert.equal(ONE_KEY[n - 1].hex, CBN_COLORS[p.rows[r][c]].hex, p.slug)
+      assert.ok(ex.a >= 1 && ex.a <= 10 && ex.b >= 1 && ex.b <= 10, ex.text)
+    }))
+    assert.equal(ops.size, 2, `${p.slug} mixes + and −`)
+  }
+  const xml = readFileSync(new URL('../public/sitemap-static.xml', import.meta.url), 'utf8')
+  assert.ok(xml.includes(`<loc>https://ugabuga.co.il${ONE_KEY_PATH}</loc>`))
+})

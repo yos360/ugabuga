@@ -1,0 +1,3 @@
+-- Page requests handled by the daily requests task (scripts/requests-inbox.mjs). Safe to run again.
+update public.page_requests set status = 'done', public_title = 'נובי גוד ודד מורוז: הרצאה קצרה לכיתה, עם כרטיסיות להדפסה', result_path = '/holidays/novy-god/class-talk', done_at = coalesce(done_at, now()) where id = 85 and status in ('new', 'planned');
+update public.page_requests set status = 'done', public_title = '10 דפי צביעה עם חיבור וחיסור עד 10, מקרא אחד לכולם', result_path = '/printables/color-by-answer/one-key', done_at = coalesce(done_at, now()) where id = 86 and status in ('new', 'planned');

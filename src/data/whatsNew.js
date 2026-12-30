@@ -1,6 +1,8 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-30', emoji: '🖍️', title: '10 דפי צביעה עם חיבור וחיסור עד 10', blurb: 'אותו מקרא צבעים בכל הדפים: לומדים אותו פעם אחת וצובעים. עם מקרא גדול לתלייה בכיתה ודפי פתרון.', to: '/printables/color-by-answer/one-key', kind: 'print' },
+  { date: '2026-12-30', emoji: '🎤', title: 'נובי גוד: הרצאה קצרה לכיתה', blurb: 'טקסט מוכן לשלוש דקות על נובי גוד ודד מורוז, תשובות לשאלות של הכיתה ושש כרטיסיות להדפסה.', to: '/holidays/novy-god/class-talk', kind: 'learn' },
   { date: '2026-12-30', emoji: '🖍️', title: '16 דפי צביעה חדשים לט״ו בשבט', blurb: 'שתילה, שקדייה פורחת, זר שבעת המינים, עץ זית עתיק, סדר ט״ו בשבט, דקלים עם גמל ועוד. ציורים מפורטים, להדפסה בחינם.', to: '/holidays/tu-bishvat/coloring', kind: 'print' },
   { date: '2026-12-30', emoji: '🗓️', title: 'רשימת הרשמה: גם שלט לסריקה ותזכורת מוכנה', blurb: 'שיחות הורים, תורנות או מתנדבים בקישור אחד. חדש: הודעה מוכנה עם מה שעוד פנוי, שלט עם קוד לדלת הכיתה, טבלה להדפסה והורדה לאקסל.', to: '/tools/sign-up', kind: 'family' },
   { date: '2026-12-30', emoji: '🌱', title: 'העץ שלי: משחק לט״ו בשבט', blurb: 'בוחרים עץ מעצי ארץ ישראל, משקים פעם ביום והוא גדל עד החג. בכל יום הפתעה קטנה, יער לכל הגן ותעודה להדפסה.', to: '/holidays/tu-bishvat/my-tree', kind: 'play' },

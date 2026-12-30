@@ -9,7 +9,8 @@ import {
   CBN_PICTURES, CBN_LEVELS, CBN_MATH_KINDS, CBN_LETTER_LEVELS, cbnBySlug, cbnLevel, cbnGrid, cbnPath,
   cbnMathKindBySlug, cbnFitsKind, cbnAnswers, cbnMathGrid, cbnLetterTags, cbnLetterGrid,
 } from '../../data/colorByNumber'
-import { CbnSvg, Legend, PaintBar, Sheet, useCbnPainting } from './cbnShared'
+import { CbnSvg, CodePlay, Sheet } from './cbnShared'
+import ColorOneKey from './ColorOneKey'
 
 // The color-by-number pictures with something else in the cells:
 //   /printables/color-by-answer            — hub: one card per exercise kind
@@ -39,27 +40,6 @@ function PicturePicker({ list, current, onPick }) {
     </label>
     <button type="button" onClick={() => onPick(list[(i + 1) % list.length].slug)} className="min-h-[44px] rounded-xl border-2 border-[var(--border)] bg-[var(--card)] px-4 font-bold">⏭️ הציור הבא</button>
   </div>
-}
-
-// online coloring of one picture; remount with a new key to reset
-function CodePlay({ p, cells, tags, tagName, label }) {
-  const grid = useMemo(() => cbnGrid(p), [p])
-  const painting = useCbnPainting(), { fills, active, erasing, paint, pick } = painting
-  const [reveal, setReveal] = useState(false)
-  const total = grid.flat().filter(n => n > 0).length
-  const correct = Object.entries(fills).filter(([k, n]) => { const [r, c] = k.split('-').map(Number); return grid[r][c] === n }).length
-  return <section className="no-print cbn-play mt-6" aria-label="צביעה אונליין">
-    <p className="cbn-hint">בוחרים צבע במקרא ולוחצים על המשבצות. טעיתם? לוחצים שוב על המשבצת, או על "ביטול".</p>
-    <Legend p={p} tags={tags} tagName={tagName} active={erasing ? 0 : active} onPick={pick} />
-    <PaintBar painting={painting} />
-    <div className="cbn-board wobbly-md">
-      <CbnSvg p={p} mode={reveal ? 'solution' : 'code'} cells={cells} fills={fills} onPaint={reveal ? null : paint} label={label} />
-    </div>
-    <div className="cbn-tools">
-      <span role="status">{correct === total ? '🎉 כל הכבוד! הציור הושלם' : `נצבעו נכון ${correct} מתוך ${total} משבצות`}</span>
-      <button type="button" onClick={() => setReveal(v => !v)}>{reveal ? '🙈 הסתרת הפתרון' : '👀 הצגת הפתרון'}</button>
-    </div>
-  </section>
 }
 
 function PrintBar({ onOne, onBooklet, withSolution, setWithSolution }) {
@@ -118,6 +98,7 @@ export function ColorByAnswerHub() {
         </Link>
       })}
     </section>
+    <p className="mt-6 text-center text-lg"><Link to="/printables/color-by-answer/one-key" className="font-bold underline">🖍️ חדש: 10 דפים עם חיבור וחיסור עד 10, ומקרא אחד שזהה בכולם</Link></p>
     <div className="mt-10"><SeoBody paragraphs={[
       'צביעה לפי תשובות הופכת תרגול חשבון למשחק: במקום עמוד של תרגילים יבשים, כל תרגיל פתור צובע עוד משבצת בציור. ילדים פותרים עשרות תרגילים בלי לשים לב, ובודקים את עצמם — ציור שיוצא „לא נכון” מראה שמשהו התפספס.',
       `כל ${CBN_PICTURES.length} הציורים של צביעה לפי מספרים זמינים בכל אחת מהפעולות: חיבור וחיסור עד 10 לגן ולכיתה א׳, חיבור וחיסור עד 20 לכיתות א׳–ב׳, לוח הכפל וחילוק לכיתות הגבוהות. לכל דף יש דף פתרון צבעוני, ואפשר להדפיס חוברת של ${BOOKLET} ציורים בבת אחת.`,
@@ -134,8 +115,13 @@ function answerFaq(k) {
   ]
 }
 
+// /one-key is served from here, not from a route of its own in App.jsx: the main entry is at its size budget
 export function ColorByAnswerKind() {
   const { op } = useParams()
+  return op === 'one-key' ? <ColorOneKey /> : <AnswerKind op={op} />
+}
+
+function AnswerKind({ op }) {
   const k = cbnMathKindBySlug(op)
   const list = useMemo(() => (k ? byLevelFirst(CBN_PICTURES.filter(p => cbnFitsKind(p, k.id)), k.level) : []), [k])
   const [p, pick, params] = usePicture(list)

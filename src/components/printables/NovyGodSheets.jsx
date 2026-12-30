@@ -233,6 +233,30 @@ export function WordCardsSheet({ lang = 'he', words }) {
   </Sheet>
 }
 
+// Six numbered cue cards for a pupil's talk in class (Hebrew only: /holidays/novy-god/class-talk).
+const TALK = [
+  { t: 'מה זה נובי גוד', l: ['ברוסית: "שנה חדשה"', 'חג חילוני ומשפחתי', 'חוגגים יוצאי ברית', 'המועצות לשעבר'] },
+  { t: 'מתי חוגגים', l: ['ליל 31 בדצמבר', 'ארוחה גדולה בערב', 'בחצות: 12 צלצולים ומשאלה', '"ס נוֹבִים גוֹדוֹם!"'] },
+  { t: 'מאיפה המסורת', l: ['1699: הצאר פיוטר הגדול', 'קבע שנה חדשה ב־1 בינואר', '1935: העץ חזר, בלי קשר לדת', 'שם העץ: יולקה'] },
+  { t: 'מי זה דד מורוז', l: ['"סבא כפור", מביא מתנות', 'מעיל ארוך, זקן לבן ומטה', '1840: אגדה על מורוז', 'הנכדה: סנגורוצ׳קה'] },
+  { t: 'למה חוגגים', l: ['נפרדים מהשנה שהייתה', 'מקווים לשנה טובה', 'שומרים על השפה, האוכל', 'והזיכרונות של המשפחה'] },
+  { t: 'סיום', l: ['סיפור אחד משלי:', '________________', 'תודה שהקשבתם!', 'יש שאלות?'] },
+]
+export function TalkCardsSheet() {
+  return <Sheet label="שש כרטיסיות להרצאה בכיתה על נובי גוד">
+    <T x="100" y="13" size="9" weight="800">כרטיסיות להרצאה: נובי גוד ודד מורוז</T>
+    {TALK.map((c, i) => { const x = i % 2 ? 5 : 102, y = 19 + Math.floor(i / 2) * 81
+      return <g key={c.t}>
+        <rect x={x} y={y} width="93" height="78" rx="4" fill="#fff" stroke={INK} strokeWidth="0.5" strokeDasharray="2 1.4" />
+        <circle cx={x + 83} cy={y + 11} r="6" {...S} /><T x={x + 83} y={y + 13.6} size="7.4" weight="800">{i + 1}</T>
+        <T x={x + 73} y={y + 14} size="8" weight="800" anchor="start">{c.t}</T>
+        <path d={`M${x + 6} ${y + 21} H${x + 87}`} stroke={INK} strokeWidth="0.4" />
+        {c.l.map((l, j) => <T key={l} x={x + 87} y={y + 33 + j * 12} size="6.2" anchor="start">{l}</T>)}
+      </g> })}
+    <T x="100" y="267" size="3.6" fill="#777">{foot('he')}</T>
+  </Sheet>
+}
+
 export const SHEETS = [
   { id: 'yolka', emoji: '🎄', he: 'יולקה לצביעה', ru: 'Ёлка' },
   { id: 'ded', emoji: '🎅', he: 'דד מורוז לצביעה', ru: 'Дед Мороз' },
@@ -242,6 +266,7 @@ export const SHEETS = [
   { id: 'ornaments', emoji: '🔴', he: 'קישוטים לגזירה', ru: 'Игрушки на ёлку' },
   { id: 'clock', emoji: '🕛', he: 'שעון 12 המשאלות', ru: 'Часы желаний' },
   { id: 'words', emoji: '🔤', he: 'כרטיסיות מילים', ru: 'Карточки слов' },
+  { id: 'talk', emoji: '🎤', he: 'כרטיסיות להרצאה' }, // no `ru`: Hebrew only
 ]
 
 export function sheetNodes({ lang, name, to, from, words, year }) {
@@ -249,5 +274,6 @@ export function sheetNodes({ lang, name, to, from, words, year }) {
     yolka: <YolkaSheet lang={lang} name={name} />, ded: <DedMorozSheet lang={lang} name={name} />, sneg: <SnegurochkaSheet lang={lang} name={name} />,
     card: <CardSheet lang={lang} to={to} from={from} />, letter: <LetterSheet lang={lang} name={name} />, ornaments: <OrnamentsSheet lang={lang} />,
     clock: <WishClockSheet lang={lang} name={name} year={year} />, words: <WordCardsSheet lang={lang} words={words} />,
+    ...(lang === 'he' && { talk: <TalkCardsSheet /> }),
   }
 }

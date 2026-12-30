@@ -118,6 +118,27 @@ export function Legend({ p, mode, tags, tagName, active, onPick, compact }) {
   })}</ul>
 }
 
+// online coloring of one picture; remount with a new key to reset
+export function CodePlay({ p, cells, tags, tagName, label }) {
+  const grid = useMemo(() => cbnGrid(p), [p])
+  const painting = useCbnPainting(), { fills, active, erasing, paint, pick } = painting
+  const [reveal, setReveal] = useState(false)
+  const total = grid.flat().filter(n => n > 0).length
+  const correct = Object.entries(fills).filter(([k, n]) => { const [r, c] = k.split('-').map(Number); return grid[r][c] === n }).length
+  return <section className="no-print cbn-play mt-6" aria-label="צביעה אונליין">
+    <p className="cbn-hint">בוחרים צבע במקרא ולוחצים על המשבצות. טעיתם? לוחצים שוב על המשבצת, או על "ביטול".</p>
+    <Legend p={p} tags={tags} tagName={tagName} active={erasing ? 0 : active} onPick={pick} />
+    <PaintBar painting={painting} />
+    <div className="cbn-board wobbly-md">
+      <CbnSvg p={p} mode={reveal ? 'solution' : 'code'} cells={cells} fills={fills} onPaint={reveal ? null : paint} label={label} />
+    </div>
+    <div className="cbn-tools">
+      <span role="status">{correct === total ? '🎉 כל הכבוד! הציור הושלם' : `נצבעו נכון ${correct} מתוך ${total} משבצות`}</span>
+      <button type="button" onClick={() => setReveal(v => !v)}>{reveal ? '🙈 הסתרת הפתרון' : '👀 הצגת הפתרון'}</button>
+    </div>
+  </section>
+}
+
 // One printable A4 sheet. For 'code' sheets pass title, how, cells and tags.
 export function Sheet({ p, mode, title, how, cells, tags, footer = 'צביעה לפי מספרים' }) {
   const level = cbnLevel(p.level)
