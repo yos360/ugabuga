@@ -1,5 +1,5 @@
 // The live room of a private lesson: אחד על אחד on UGABUGA and Study Desk on Thinkabara (owner, 30.12.2026). One Durable Object per
-// lesson, WebSocket Hibernation. It is deployed from this repo (.github/workflows/deploy-tutor.yml) and serves both sites.
+// lesson, WebSocket Hibernation. Cloudflare builds it from this repo (Workers Builds, root workers/tutor) and it serves both sites.
 const ORIGIN = /^https:\/\/(?:www\.)?(?:ugabuga\.co\.il|thinkabara\.com)$|^https:\/\/[a-z0-9-]+\.(?:thinkabara|ugabuga)\.pages\.dev$|^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/
 export default {
   async fetch(request, env) {
