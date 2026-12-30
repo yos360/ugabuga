@@ -4,9 +4,12 @@ import { Link, useParams, useSearchParams } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import SiteInvite from '../../components/ui/SiteInvite'
+import { faqSchema } from '../../components/ui/SeoBody'
+import { SignupPrint, SignupPoster } from './signup/SignupPrint'
+import SignupGuide, { SIGNUP_FAQ } from './signup/SignupGuide'
 import { partyDb, partyMemory, newId } from '../../utils/partyDb'
 import useModalDialog from '../../hooks/useModalDialog'
-import { groupSlots, slotsToItems, slotId, signupLink, joinTaker, splitTaker, makeTimeSlots, makeDaySlots, packKind, unpackKind, templateOf,
+import { groupSlots, slotsToItems, slotId, signupLink, joinTaker, splitTaker, makeTimeSlots, makeDaySlots, packKind, unpackKind, templateOf, openLines, sheetCsv,
   TEMPLATES, SIGNUP_SLOT_MAX, SIGNUP_PLACES_MAX, MAX_NAME, MAX_NOTE } from '../../utils/signupSheet'
 
 // רשימת הרשמה (owner, 14.12.2026: "like the sign-up sheet in Thinkabara", the free part only for now). It runs on
@@ -34,6 +37,9 @@ function tokenFromHash(code) {
 }
 const inviteText = (tpl, title, code) => `${tpl.emoji} ${title || 'רשימת הרשמה'}\nבוחרים משבצת ונרשמים בלחיצה — בלי אפליקציה ובלי סיסמה 👇\n${signupLink(code)}?wa\nנוצר בחינם בעוגה בוגה 🎂`
 
+// A reminder for the group: only what is still open, so nobody has to scroll the sheet to find a place.
+const nudgeText = (tpl, title, code, slots, open) => `${tpl.emoji} ${title || 'רשימת הרשמה'}\n${open === 1 ? 'נשאר מקום אחד פנוי' : `נשארו ${open} מקומות פנויים`}:\n${openLines(slots).join('\n')}\nנרשמים כאן 👇\n${signupLink(code)}?wa`
+
 function useToast() {
   const [toast, setToast] = useState(null)
   const timer = useRef()
@@ -58,9 +64,9 @@ function SlotRow({ slot, tpl, hide, mine, busy, asking, isOwner, closed, onStart
   const submit = e => { e.preventDefault(); if (name.trim()) onConfirm(name.trim(), note.trim()) }
   return <li className={`rounded-2xl border-2 p-3 ${free === 0 ? 'border-emerald-200 bg-emerald-50' : 'border-slate-200 bg-slate-50'}`}>
     <div className="flex flex-wrap items-center gap-2">
-      <span className="min-w-0 flex-1"><b className="text-[17px]">{heading(slot)}</b>{slot.label && when(slot) && <span className="mr-2 text-sm text-slate-600">🗓️ {when(slot)}</span>}</span>
+      <span className="w-full min-w-0 sm:w-auto sm:flex-1"><b className="text-[17px]">{heading(slot)}</b>{slot.label && when(slot) && <span className="mr-2 text-sm text-slate-600">🗓️ {when(slot)}</span>}</span>
       <span className={`rounded-full px-2.5 py-1 text-sm font-bold ${free === 0 ? 'bg-emerald-200 text-emerald-900' : 'bg-white text-slate-700'}`}>{free === 0 ? 'מלא ✓' : slot.places.length > 1 ? `${free} מתוך ${slot.places.length} פנויים` : 'פנוי'}</span>
-      {free > 0 && !asking && <button onClick={onStart} disabled={busy || closed} className="min-h-[44px] shrink-0 rounded-xl border-2 border-slate-800 bg-white px-3 font-bold disabled:opacity-40">{busy ? 'רושמים…' : isOwner ? '＋ רישום' : tpl.claim}</button>}
+      {free > 0 && !asking && <button onClick={onStart} disabled={busy || closed} className="mr-auto min-h-[44px] shrink-0 rounded-xl border-2 border-slate-800 bg-white px-3 font-bold disabled:opacity-40 sm:mr-0">{busy ? 'רושמים…' : isOwner ? '＋ רישום' : tpl.claim}</button>}
     </div>
     {asking && <form onSubmit={submit} className="mt-2 grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto_auto]">
       <input autoFocus value={name} onChange={e => setName(e.target.value)} maxLength={MAX_NAME} enterKeyHint="next" placeholder={isOwner ? 'שם מי שנרשם/ת' : 'השם שלך'} aria-label="שם" className="min-w-0 rounded-lg border-2 border-slate-800 bg-white px-3 py-2.5 text-[17px] focus:outline-none" />
@@ -120,17 +126,17 @@ function SlotEditor({ slots, tpl, onChange }) {
   }
   return <div className="mt-3 space-y-2">
     <SlotMaker tpl={tpl} onAdd={list => onChange([...slots, ...list.slice(0, Math.max(0, room))])} />
-    {slots.map(s => <div key={s.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 rounded-2xl border-2 border-slate-200 bg-slate-50 p-2 sm:grid-cols-[minmax(0,1fr)_6rem_6rem_auto_auto]">
-      <input value={s.label} onChange={e => set(s, { label: e.target.value })} maxLength={50} placeholder={tpl.times ? 'שם (לא חובה)' : 'משבצת'} aria-label="משבצת" className="min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[17px] font-bold focus:border-slate-800 focus:outline-none" />
-      <button onClick={() => s.taken.length ? null : onChange(slots.filter(x => x.id !== s.id))} disabled={s.taken.length > 0} title={s.taken.length ? 'יש כאן נרשמים. הסירו אותם קודם.' : ''} className="grid h-10 w-9 place-items-center rounded-lg text-slate-400 hover:bg-red-50 hover:text-red-600 disabled:opacity-30 sm:order-last" aria-label={`מחיקת ${heading(s) || 'משבצת'}`}>✕</button>
-      <input value={s.date} onChange={e => set(s, { date: e.target.value.replace(/[^\d.]/g, '').slice(0, 10) })} placeholder="תאריך 22.12" aria-label="תאריך" inputMode="decimal" className={small} />
-      <input value={s.time} onChange={e => set(s, { time: e.target.value.replace(/[^\d:]/g, '').slice(0, 5) })} placeholder="שעה 16:30" aria-label="שעה" inputMode="numeric" className={small} />
-      <label className="col-span-2 flex items-center gap-1 text-sm sm:col-span-1">מקומות
-        <input type="number" inputMode="numeric" min={Math.max(1, s.taken.length)} max={SIGNUP_SLOT_MAX} value={size(s)} onChange={e => setCount(s, Number(e.target.value) || 1)} className="w-16 rounded-lg border border-slate-200 bg-white px-2 py-2 text-center text-[17px]" />
+    {slots.map(s => <div key={s.id} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] gap-2 rounded-2xl border-2 border-slate-200 bg-slate-50 p-2 sm:grid-cols-[minmax(0,1fr)_6rem_6rem_auto_auto]">
+      <input value={s.label} onChange={e => set(s, { label: e.target.value })} maxLength={50} placeholder={tpl.times ? 'שם (לא חובה)' : 'משבצת'} aria-label="משבצת" className="col-span-2 min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[17px] font-bold sm:col-span-1 focus:border-slate-800 focus:outline-none" />
+      <button onClick={() => s.taken.length ? null : onChange(slots.filter(x => x.id !== s.id))} disabled={s.taken.length > 0} title={s.taken.length ? 'יש כאן נרשמים. הסירו אותם קודם.' : ''} className="grid h-10 w-9 place-items-center justify-self-end rounded-lg text-slate-400 hover:bg-red-50 hover:text-red-600 disabled:opacity-30 sm:order-last" aria-label={`מחיקת ${heading(s) || 'משבצת'}`}>✕</button>
+      <input value={s.date} onChange={e => set(s, { date: e.target.value.replace(/[^\d.]/g, '').slice(0, 10) })} placeholder="22.12" aria-label="תאריך" inputMode="decimal" className={`${small} min-w-0`} />
+      <input value={s.time} onChange={e => set(s, { time: e.target.value.replace(/[^\d:]/g, '').slice(0, 5) })} placeholder="16:30" aria-label="שעה" inputMode="numeric" className={`${small} min-w-0`} />
+      <label className="flex items-center gap-1 text-sm">מקומות
+        <input type="number" inputMode="numeric" min={Math.max(1, s.taken.length)} max={SIGNUP_SLOT_MAX} value={size(s)} onChange={e => setCount(s, Number(e.target.value) || 1)} className="w-14 rounded-lg border border-slate-200 bg-white px-1 py-2 text-center text-[17px]" />
       </label>
     </div>)}
     <form onSubmit={add} className="flex flex-wrap gap-2">
-      <input value={label} onChange={e => setLabel(e.target.value)} maxLength={50} placeholder={tpl.times ? 'או הוסיפו משבצת בעצמכם' : "משבצת חדשה, למשל: יום ב' 16:30"} aria-label="משבצת חדשה" className="min-w-0 flex-1 rounded-xl border-2 border-dashed border-slate-300 px-3 py-2.5 text-[17px] focus:border-slate-800 focus:outline-none" />
+      <input value={label} onChange={e => setLabel(e.target.value)} maxLength={50} placeholder={tpl.times ? 'או הוסיפו משבצת בעצמכם' : "משבצת חדשה, למשל: יום ב' 16:30"} aria-label="משבצת חדשה" className="w-full min-w-0 rounded-xl border-2 border-dashed border-slate-300 px-3 py-2.5 text-[17px] sm:w-auto sm:flex-1 focus:border-slate-800 focus:outline-none" />
       <input type="number" inputMode="numeric" min={1} max={SIGNUP_SLOT_MAX} value={places} onChange={e => setPlaces(Number(e.target.value) || 1)} aria-label="מספר מקומות" className="w-16 rounded-xl border-2 border-dashed border-slate-300 px-2 text-center text-[17px]" />
       <button disabled={room < 1} className="shrink-0 rounded-xl border-2 border-slate-800 bg-white px-4 font-bold disabled:opacity-40">＋ הוספה</button>
     </form>
@@ -155,6 +161,7 @@ export default function SignupSheet() {
   const [asking, setAsking] = useState(null), [pending, setPending] = useState(null)
   const [status, setStatus] = useState(''), [sharing, setSharing] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const [printing, setPrinting] = useState(null) // 'sheet' | 'poster'
   const confirmRef = useModalDialog(() => setConfirmDelete(false), !!confirmDelete)
   const [deleted, setDeleted] = useState(false)
   const [toast, showToast] = useToast()
@@ -235,7 +242,12 @@ export default function SignupSheet() {
   }
 
   const taken = slots.reduce((n, s) => n + s.taken.length, 0), total = slots.reduce((n, s) => n + s.places.length, 0)
-  const full = taken >= SIGNUP_PLACES_MAX
+  const open = total - taken, full = total > 0 && open === 0
+  const downloadCsv = () => {
+    const url = URL.createObjectURL(new Blob([sheetCsv(slots)], { type: 'text/csv;charset=utf-8' }))
+    const a = document.createElement('a'); a.href = url; a.download = `${title.replace(/[^\p{L}\p{N} ]+/gu, ' ').trim() || 'רשימת הרשמה'}.csv`
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000)
+  }
   // Sign up: take the first free place of the slot; if someone took it a moment earlier, try the next one.
   const claim = async (slot, who, note) => {
     setPending(slot.id)
@@ -293,19 +305,19 @@ export default function SignupSheet() {
         </div>
         <label className="mt-3 block text-sm font-bold">הערה לנרשמים (לא חובה)<textarea value={details.note || ''} onChange={e => changeDetail('note', e.target.value)} maxLength={300} placeholder="למשל: כל שיחה 10 דקות. מי שלא יכול להגיע — בטלו כאן כדי לפנות מקום." className={`${input} mt-1 min-h-[70px]`} /></label>
         <label className="mt-3 flex items-center gap-2 text-sm font-bold"><input type="checkbox" checked={kind.hide} onChange={e => setHide(e.target.checked)} className="h-5 w-5" /> להסתיר את שמות הנרשמים מהנרשמים האחרים (רק אתם רואים מי נרשם)</label>
-        <h2 className="mt-5 text-xl font-bold">המשבצות</h2>
+        <h2 className="mt-5 text-xl font-bold">המשבצות <span className="text-sm font-normal text-slate-600">(תאריך ושעה לא חובה)</span></h2>
         <SlotEditor slots={slots} tpl={tpl} onChange={changeSlots} />
         {code && <button onClick={() => setEditing(false)} className="mt-5 w-full rounded-xl bg-slate-900 px-4 py-3 font-bold text-white">✓ סיימתי לערוך</button>}
       </> : <>
         <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-dashed pb-4">
           <div className="min-w-0 flex-1">
-            <h2 className="text-2xl font-bold">{tpl.emoji} {title}</h2>
+            <h1 className="text-2xl font-bold sm:text-3xl">{tpl.emoji} {title}</h1>
             {where && <p className="mt-1 text-slate-600">📍 {where}</p>}
           </div>
           <span className="rounded-full bg-emerald-100 px-3 py-2 font-bold text-emerald-800">{taken}/{total} נרשמו</span>
         </div>
         {details.note && <p className="mt-3 whitespace-pre-line rounded-xl bg-[var(--postit)] px-3 py-2">{details.note}</p>}
-        {full && <p className="mt-3 rounded-xl bg-amber-100 px-3 py-2 font-bold">הרשימה מלאה.</p>}
+        {full && <p className="mt-3 rounded-xl bg-amber-100 px-3 py-2 font-bold">🎉 כל המקומות נתפסו.</p>}
         <ul className="mt-4 space-y-3">
           {slots.filter(s => s.places.length).map(s => <SlotRow key={s.id} slot={s} tpl={tpl} hide={kind.hide} mine={mine} isOwner={owner} closed={full} busy={pending === s.id} asking={asking === s.id}
             onStart={() => setAsking(s.id)} onConfirm={(who, note) => claim(s, who, note)} onCancel={() => setAsking(null)}
@@ -325,9 +337,12 @@ export default function SignupSheet() {
         <button onClick={shareWhatsApp} disabled={sharing || !ready} className="mt-5 w-full rounded-xl bg-[#25D366] px-4 py-3 text-lg font-bold text-white disabled:opacity-60">📱 {sharing ? 'רגע…' : 'שליחה בוואטסאפ'}</button>
         <button onClick={copyLink} disabled={sharing || !ready} className="mt-2 w-full rounded-xl border-2 border-slate-800 bg-white px-4 py-3 font-bold disabled:opacity-60">🔗 העתקת קישור</button>
         {!ready && <p className="mt-2 text-sm text-slate-600">כתבו שם לרשימה והוסיפו לפחות משבצת אחת.</p>}
+        {code && !editing && taken > 0 && open > 0 && <a href={`https://wa.me/?text=${encodeURIComponent(nudgeText(tpl, title.trim(), code, slots, open))}`} target="_blank" rel="noopener noreferrer" className="mt-2 block w-full rounded-xl border-2 border-slate-800 bg-white px-4 py-3 text-center font-bold">🔔 תזכורת לקבוצה: מה עוד פנוי ({open})</a>}
         {code && <p className="mt-3 rounded-lg bg-white/70 px-3 py-2 text-center text-sm">הקישור: <bdi dir="ltr" className="font-bold">{signupLink(code).replace(/^https?:\/\//, '')}</bdi></p>}
       </>}
-      <button onClick={() => window.print()} className="no-print mt-2 w-full rounded-xl border-2 border-slate-800 bg-white px-4 py-3 font-bold">🖨️ הדפסה</button>
+      <button onClick={() => setPrinting('sheet')} disabled={!slots.length} className="no-print mt-2 w-full rounded-xl border-2 border-slate-800 bg-white px-4 py-3 font-bold disabled:opacity-60">🖨️ {owner && !taken ? 'הדפסה לרישום על נייר' : 'הדפסת הרשימה'}</button>
+      {owner && code && <button onClick={() => setPrinting('poster')} className="mt-2 w-full rounded-xl border-2 border-slate-800 bg-white px-4 py-3 font-bold">🔳 שלט עם קוד לסריקה</button>}
+      {owner && code && taken > 0 && <button onClick={downloadCsv} className="mt-2 w-full rounded-xl border-2 border-slate-800 bg-white px-4 py-3 font-bold">📊 הורדה לאקסל</button>}
       {owner
         ? <p className="mt-4 text-sm text-slate-600">הכול בחינם, בלי הרשמה לאתר. מי שמקבל את הקישור יכול רק להירשם ולבטל את ההרשמה של עצמו.</p>
         : <p className="mt-4 text-sm text-slate-600">צריכים רשימה כזאת בעצמכם? <Link to="/tools/sign-up" className="font-bold underline">פתחו רשימת הרשמה</Link></p>}
@@ -339,14 +354,18 @@ export default function SignupSheet() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 print:py-0">
-      <SEO title="רשימת הרשמה אונליין — שיחות הורים, תורנויות ומתנדבים" description="רשימת הרשמה אונליין בחינם: יוצרים משבצות (שעות, ימים או תפקידים), שולחים קישור בוואטסאפ וכל אחד נרשם בלחיצה — לשיחות הורים, תורנויות, מתנדבים וארוחות." path="/tools/sign-up" noindex={Boolean(code0)} />
+      <SEO title="רשימת הרשמה אונליין — שיחות הורים, תורנויות ומתנדבים" description="רשימת הרשמה אונליין בחינם: יוצרים משבצות (שעות, ימים או תפקידים), שולחים קישור בוואטסאפ וכל אחד נרשם בלחיצה — לשיחות הורים, תורנויות, מתנדבים וארוחות." path="/tools/sign-up" noindex={Boolean(code0)} structuredData={code0 ? undefined : faqSchema(SIGNUP_FAQ)} />
       <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'כלים', href: '/tools' }, { label: 'רשימת הרשמה' }]} />
-      <header className="mb-7 text-center">
+      {/* A sheet that was sent opens at its own name; the tool's title is for whoever makes one. */}
+      {(editing || error || deleted) && <header className="mb-7 text-center">
         <h1 className="text-4xl sm:text-5xl">📋 רשימת הרשמה</h1>
-        <p className="mt-2 text-lg text-[var(--muted-foreground)]">שיחות הורים, תורנויות, מתנדבים וארוחות — כל אחד נרשם בקישור אחד, בלי אפליקציה.</p>
-      </header>
+        <p className="mt-2 text-lg text-[var(--muted-foreground)]">שיחות הורים, תורנויות, מתנדבים וארוחות: שולחים קישור אחד, וכל אחד נרשם בלחיצה.</p>
+      </header>}
       {body}
-      {!owner && code && !deleted && !error && !loading && <SiteInvite context="bring" className="no-print mt-8" />}
+      {!owner && code && !deleted && !error && !loading && <SiteInvite context="signup" className="no-print mt-8" />}
+      {!code0 && !code && <SignupGuide />}
+      {printing === 'sheet' && <SignupPrint title={`${tpl.emoji} ${title || 'רשימת הרשמה'}`} where={where} note={details.note} slots={slots} showNames={owner || !kind.hide} onClose={() => setPrinting(null)} />}
+      {printing === 'poster' && <SignupPoster title={title} where={where} tpl={tpl} link={signupLink(code)} onClose={() => setPrinting(null)} />}
       {confirmDelete && createPortal(<div className="fixed inset-0 z-50 grid items-end bg-black/40 sm:items-center" onClick={() => setConfirmDelete(false)}>
         <div ref={confirmRef} tabIndex={-1} onClick={e => e.stopPropagation()} className="mx-auto w-full max-w-md rounded-t-3xl bg-white p-5 shadow-xl sm:rounded-3xl" role="alertdialog" aria-modal="true" aria-labelledby="su-del-q">
           <h2 id="su-del-q" className="text-xl font-bold">למחוק את הרשימה?</h2>

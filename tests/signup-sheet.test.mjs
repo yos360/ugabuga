@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { groupSlots, slotsToItems, slotText, parseSlotText, joinTaker, splitTaker, makeTimeSlots, makeDaySlots, packKind, unpackKind, SIGNUP_PLACES_MAX } from '../src/utils/signupSheet.js'
+import { groupSlots, slotsToItems, slotText, parseSlotText, joinTaker, splitTaker, makeTimeSlots, makeDaySlots, packKind, unpackKind, openLines, sheetRows, sheetCsv, SIGNUP_PLACES_MAX } from '../src/utils/signupSheet.js'
 
 test('a new slot with 3 places becomes 3 items with the same text', () => {
   const items = slotsToItems([{ id: 'a1', label: "יום ב'", date: '22.12', time: '16:00', places: [], taken: [], want: 3 }])
@@ -53,4 +53,26 @@ test('template and hide-names flag fit the spare detail', () => {
   assert.deepEqual(unpackKind(packKind('parents', true)), { tpl: 'parents', hide: true })
   assert.ok(packKind('potluck', true).length <= 10)
   assert.deepEqual(unpackKind(''), { tpl: 'other', hide: false })
+})
+
+test('the reminder names only slots with a free place', () => {
+  const slots = groupSlots([
+    { id: 'a', text: 'הקמה · 22.12', cat: 's:x', takenBy: 'דנה' }, { id: 'b', text: 'הקמה · 22.12', cat: 's:x', takenBy: '' }, { id: 'c', text: 'הקמה · 22.12', cat: 's:x', takenBy: '' },
+    { id: 'd', text: 'צילום', cat: 's:y', takenBy: 'יוסי' }, { id: 'e', text: 'כיבוד', cat: 's:z', takenBy: '' },
+  ])
+  assert.deepEqual(openLines(slots), ['• הקמה · 22.12: עוד 2 מקומות', '• כיבוד'])
+  assert.deepEqual(openLines(slots, 1), ['• הקמה · 22.12: עוד 2 מקומות', 'ועוד משבצת אחת פנויה'])
+})
+
+test('the printed table has a line for every place, and hides names when asked', () => {
+  const sent = groupSlots([{ id: 'a', text: 'הקמה', cat: 's:x', takenBy: 'דנה · עד הסוף' }, { id: 'b', text: 'הקמה', cat: 's:x', takenBy: '' }])
+  assert.deepEqual(sheetRows(sent).map(r => [r.label, r.name, r.note, r.first]), [['הקמה', 'דנה', 'עד הסוף', true], ['הקמה', '', '', false]])
+  assert.deepEqual(sheetRows(sent, false).map(r => r.name), ['תפוס', ''])
+  assert.equal(sheetRows([{ id: 'n', label: "יום א'", date: '', time: '', places: [], taken: [], want: 3 }]).length, 3)
+})
+
+test('the Excel file keeps Hebrew and never runs a formula', () => {
+  const csv = sheetCsv(groupSlots([{ id: 'a', text: 'עוגה "גדולה"', cat: 's:x', takenBy: '=1+1' }]))
+  assert.ok(csv.startsWith('\ufeff"משבצת"'))
+  assert.ok(csv.includes('"עוגה ""גדולה"""') && csv.includes(`"'=1+1"`))
 })

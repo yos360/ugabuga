@@ -123,7 +123,7 @@ export default function ParentsMeetingKit() {
       <h2 className="text-2xl font-black">איך משתמשים בערכה</h2>
       <ol className="mt-2 list-decimal space-y-1 pr-6 text-lg">
         <li><b>שבוע לפני:</b> התלמידים ממלאים בכיתה את דף ההערכה העצמית — א׳–ג׳ עם פרצופים לצביעה, ד׳–ו׳ עם סולם 1–4 ושאלות פתוחות.</li>
-        <li><b>מתכננים את הערב:</b> בונים כאן לוח פגישות לפי שעות ושולחים להורים <Link to="/rsvp/parents-meeting" className="font-bold underline">אישור הגעה לאסיפת הורים</Link>.</li>
+        <li><b>מתכננים את הערב:</b> בונים כאן לוח פגישות לפי שעות, או נותנים לכל הורה <Link to="/tools/sign-up?t=parents" className="font-bold underline">לבחור שעה בעצמו בקישור</Link>, ושולחים להורים <Link to="/rsvp/parents-meeting" className="font-bold underline">אישור הגעה לאסיפת הורים</Link>.</li>
         <li><b>בפגישה:</b> פותחים במה שהילד כתב על עצמו, ממשיכים למה שהמורה רואה, וכותבים יחד שתיים־שלוש מטרות בדף הסיכום.</li>
         <li><b>אחרי:</b> כל ילד מקבל פתק מחמאה אישי, ובתאריך שנקבע בודקים איך מתקדמים היעדים.</li>
       </ol>
@@ -154,6 +154,6 @@ export default function ParentsMeetingKit() {
     <div className="mt-10"><SeoBody paragraphs={[
       'אסיפת הורים טובה מתחילה לפני הערב עצמו. כשהתלמיד ממלא קודם דף הערכה עצמית, ההורים שומעים בפגישה גם את קולו: במה הוא מרגיש חזק, במה הוא מתאמץ ומה הוא רוצה לשפר. השיחה נעשית פחות "ציונים והתנהגות" ויותר תכנון משותף.',
       'בערכה שני דפי הערכה עצמית: לכיתות א׳–ג׳ משפטים קצרים עם פרצופים לצביעה, שלוש שאלות פתוחות ומקום לציור; לכיתות ד׳–ו׳ סולם 1–4 בלמידה, בהרגלים ובחברה, שאלות פתוחות ומטרה אישית. בנוסף יש לוח פגישות שנבנה לפי שעת ההתחלה ואורך הפגישה, דף סיכום עם יעדים — מה עושה התלמיד, מה עושים בבית ומה עושה המורה — ופתקי מחמאה לגזירה.',
-    ]} faq={FAQ} related={[{ label: 'אישור הגעה לאסיפת הורים', href: '/rsvp/parents-meeting' }, { label: 'הערכה מילולית בתעודה', href: '/classroom/report-card-comments' }, { label: 'קבצים לרכזות ולכיתה', href: '/printables/teacher-templates' }, { label: 'פינת רגשות ופינת שקט', href: '/classroom/feelings-corner' }, { label: 'חומרים לפי כיתה', href: '/classroom/by-grade' }]} /></div>
+    ]} faq={FAQ} related={[{ label: 'רשימת הרשמה לשיחות הורים', href: '/tools/sign-up' }, { label: 'אישור הגעה לאסיפת הורים', href: '/rsvp/parents-meeting' }, { label: 'הערכה מילולית בתעודה', href: '/classroom/report-card-comments' }, { label: 'קבצים לרכזות ולכיתה', href: '/printables/teacher-templates' }, { label: 'פינת רגשות ופינת שקט', href: '/classroom/feelings-corner' }, { label: 'חומרים לפי כיתה', href: '/classroom/by-grade' }]} /></div>
   </div>
 }

@@ -68,6 +68,29 @@ export function slotsToItems(slots) {
   return items
 }
 
+// What is still open, for the organizer's reminder message: "• הקמה · 22.12: עוד 2 מקומות". Long sheets are cut with a count.
+export function openLines(slots, max = 12) {
+  const open = slots.map(s => ({ text: slotText(s), n: s.places.length - s.taken.length })).filter(s => s.n > 0 && s.text)
+  const lines = open.slice(0, max).map(s => `• ${s.text}${s.n > 1 ? `: עוד ${s.n} מקומות` : ''}`)
+  if (open.length > max) lines.push(`ועוד ${open.length - max === 1 ? 'משבצת אחת פנויה' : `${open.length - max} משבצות פנויות`}`)
+  return lines
+}
+// One row for every place, for the printed table and the Excel file. A sheet that was not sent yet uses `want`.
+export function sheetRows(slots, showNames = true) {
+  return slots.filter(s => slotText(s)).flatMap(s => {
+    const base = { label: s.label, date: s.date, time: s.time }
+    const names = s.places.map(p => p.takenBy ? (showNames ? splitTaker(p.takenBy) : { name: 'תפוס', note: '' }) : { name: '', note: '' })
+    const want = Math.min(SIGNUP_SLOT_MAX, Math.max(1, names.length, s.want ?? 0))
+    while (names.length < want) names.push({ name: '', note: '' })
+    return names.map((n, i) => ({ ...base, ...n, first: i === 0 }))
+  })
+}
+// CSV that Excel opens in Hebrew. Text that would run as a formula gets a leading apostrophe.
+export function sheetCsv(slots) {
+  const cell = v => `"${String(v ?? '').replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""')}"`
+  return '\ufeff' + [['משבצת', 'תאריך', 'שעה', 'שם', 'הערה'], ...sheetRows(slots).map(r => [r.label, r.date, r.time, r.name, r.note])].map(r => r.map(cell).join(',')).join('\r\n')
+}
+
 export const signupLink = code => `${globalThis.location?.origin || 'https://ugabuga.co.il'}/hr/${code}`
 
 let seq = 0
