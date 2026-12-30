@@ -298,7 +298,11 @@ export function kindOrder(seed) {
 export function nextQuestion(seed, k, asked = [], answers = []) {
   const kind = kindOrder(seed)[k]
   const theta = k ? estimate(responsesOf(asked, answers)).theta : 95
-  const level = k === 0 ? 2 : Math.max(1, Math.min(5, levelFor(theta) + (k % 4 === 3 ? 1 : 0)))
+  // A gentle start (30.12.2026): after three right answers question 4 was already at the top level. Papers whose seed begins with "l"
+  // (newSeed below; older seeds never do) climb slowly for five questions; older papers stay exactly as they were, because a paid
+  // result rebuilds its paper from the seed.
+  const free = levelFor(theta) + (k % 4 === 3 ? 1 : 0), gentle = String(seed)[0] === 'l' && k < 5
+  const level = k === 0 ? 2 : Math.max(1, Math.min(5, gentle ? Math.min([2, 2, 3, 3, 4][k], free) : free))
   return { ...MAKERS[kind](seeded(`iq|${seed}|${k}`), level), level }
 }
 export function replayTest(seed, answers) {
@@ -329,5 +333,5 @@ export const NICK_ANIMALS = ['ינשוף', 'שועל', 'דולפין', 'נמר',
 export const NICK_TRAITS = ['חכם', 'נועז', 'זריז', 'שקט', 'חד', 'מהיר', 'אמיץ', 'ערמומי', 'סקרן', 'נבון', 'שנון', 'רגוע', 'עקשן', 'זוהר', 'נחוש', 'קליל', 'מסתורי', 'ממוקד', 'חרוץ', 'מבריק', 'ערני', 'יצירתי', 'צנוע', 'שובב']
 export const randomNick = (rand = Math.random) => ({ a: Math.floor(rand() * NICK_ANIMALS.length), b: Math.floor(rand() * NICK_TRAITS.length), n: 10 + Math.floor(rand() * 90) })
 export const nickText = ({ a, b, n }) => `${NICK_ANIMALS[a]} ${NICK_TRAITS[b]} ${n}`
-export const newSeed = (rand = Math.random) => Array.from({ length: 10 }, () => 'abcdefghijkmnpqrstuvwxyz23456789'[Math.floor(rand() * 32)]).join('')
+export const newSeed = (rand = Math.random) => 'l' + Array.from({ length: 9 }, () => 'abcdefghijkmnpqrstuvwxyz23456789'[Math.floor(rand() * 32)]).join('')
 export const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`

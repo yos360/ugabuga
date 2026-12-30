@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { ANALOGIES, ODD_ONES } from '../src/data/iqWords.js'
-import { buildTest, replayTest, nextQuestion, kindOrder, scoreTest, rotate, mirror, OPERATORS, FUNCTIONS, NICK_ANIMALS, NICK_TRAITS, nickText, iqTitle } from '../src/utils/iqTest.js'
+import { buildTest, newSeed, replayTest, nextQuestion, kindOrder, scoreTest, rotate, mirror, OPERATORS, FUNCTIONS, NICK_ANIMALS, NICK_TRAITS, nickText, iqTitle } from '../src/utils/iqTest.js'
 
 const key = v => JSON.stringify(v)
 // Adaptive papers for one seed: someone who gets everything right, everything wrong, and a random mix.
@@ -131,4 +131,10 @@ test('the score table under the test: shares add up to 100% and match the normal
 test('the five solved examples exist in the examples paper', () => {
   const paper = buildTest('ug-examples')
   for (const [kind, level] of [['series', 3], ['matrix', 3], ['rotation', 1], ['analogy', 4], ['order', 1]]) assert.ok(paper.find(q => q.kind === kind && q.level === level), kind)
+})
+
+test('a new paper starts gently and an older seed gives the same paper as before', () => {
+  const run = seed => { const q = [], a = []; for (let k = 0; k < 12; k++) { const it = nextQuestion(seed, k, q, a); q.push(it); a.push(it.answer) } return q.map(x => x.level).join('') }
+  assert.equal(run('abc'), '233544455555')
+  assert.match(run('labc234567'), /^22334/); assert.match(newSeed(), /^l[a-z2-9]{9}$/)
 })
