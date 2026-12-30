@@ -410,7 +410,7 @@ export const SUBJECTS = [
       { q: 'הניסויים בטוחים?', a: 'כן, בתנאי שעושים אותם עם מבוגר. משתמשים רק בחומרים מהמטבח, לא טועמים, לא מדליקים אש לבד ולא מערבבים חומרי ניקוי. בשיעור על בטיחות בבית מוסבר מה עושים אם מישהו בלע חומר מסוכן.' },
       { q: 'אפשר להשתמש בזה בכיתה?', a: 'כן. בכל שיעור יש חידון, שאלות לשיחה ודף עבודה להדפסה עם תשובות, ובעמודי הכיתות יש מבחנים לדוגמה ומילון מושגים עם עמוד לכל יסוד.' },
     ] },
-  { key: 'physics', title: 'פיזיקה לילדים', emoji: '🧲', short: 'פיזיקה', inShort: 'בפיזיקה', grades: 'ה׳–ט׳', files: ['physics', 'physics-more'], gradeList: [5, 6, 7, 8, 9],
+  { key: 'physics', title: 'פיזיקה לילדים', emoji: '🧲', short: 'פיזיקה', inShort: 'בפיזיקה', grades: 'ה׳–ט׳', files: ['physics', 'physics-more'], exam: true, gradeList: [5, 6, 7, 8, 9],
     desc: 'מה זה פיזיקה, תנועה ומהירות, כוחות, חוקי ניוטון, כבידה, מסה ומשקל, אנרגיה, חום וטמפרטורה, לחץ וציפה, גלים וקול, אור, חשמל, מגנטיות ופיזיקאים מפורסמים',
     seoTitle: 'פיזיקה לילדים — כוחות, חוקי ניוטון, אנרגיה, אור, קול וחשמל, עם חידונים',
     seoDesc: 'לומדים פיזיקה בשפה פשוטה: מהירות ותאוצה, כוחות וחוקי ניוטון, כבידה, מסה ומשקל, אנרגיה, חום, לחץ וציפה, גלים וקול, אור, חשמל ומגנטיות. עם חידון ודף עבודה.',
@@ -508,7 +508,11 @@ export async function loadTopics(key) {
   const s = SUBJECT_BY_KEY[key]
   if (!s) return []
   const mods = await Promise.all(s.files.map(f => import(`./data/${f}.js`).catch(() => ({ TOPICS: [] }))))
-  return mods.flatMap(m => m.TOPICS || [])
+  const topics = mods.flatMap(m => m.TOPICS || [])
+  if (!s.exam) return topics
+  // ./data/<key>-exam.js: what the sample exams leave out and add, per lesson (see examQuestions).
+  const { EXAM } = await import(`./data/${key}-exam.js`).catch(() => ({}))
+  return EXAM ? topics.map(t => ({ ...t, examSkip: EXAM.skip?.[t.slug], examExtra: EXAM.extra?.[t.slug] })) : topics
 }
 // A subject's glossary (./data/<key>-concepts.js exports CONCEPTS); empty until written.
 export const loadConcepts = key => import(`./data/${key}-concepts.js`).then(m => m.CONCEPTS || []).catch(() => [])
@@ -526,11 +530,25 @@ export const gradeSlug = n => `grade-${n}`
 
 // The sample exam for a grade: `count` questions spread over the grade's lessons, the same for
 // everyone with the same seed (seed 0 = the page's fixed exam).
-export function examQuestions(topics, count = 20, seed = 0) {
+// A lesson can keep questions out of exams (t.examSkip: indexes or 'all', for years and names) and add exam-only questions
+// from a grade up (t.examExtra, each with `from`). With `grade`, every lesson gives a question of that grade first and then one of
+// its own, in turns, so an exam for grade 8 opens with grade 8 questions. A choice of lessons with almost nothing left keeps the skipped ones.
+export function examQuestions(topics, count = 20, seed = 0, grade = 0, keepSkipped = false) {
   let x = (seed || 977) % 2147483648
   const rnd = () => { x = (x * 1103515245 + 12345) % 2147483648; return x / 2147483648 }
-  const pools = topics.map(t => placeQuiz(t.slug, t.quiz).map((q, i) => ({ ...q, id: `${t.slug}#${i}`, topic: t })))
-  for (const p of pools) for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1));[p[i], p[j]] = [p[j], p[i]] }
+  const mix = p => { for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1));[p[i], p[j]] = [p[j], p[i]] } return p }
+  const skipped = (t, i) => !keepSkipped && (t.examSkip === 'all' || (Array.isArray(t.examSkip) && t.examSkip.includes(i)))
+  const pools = topics.map(t => placeQuiz(t.slug, t.quiz).map((q, i) => ({ ...q, id: `${t.slug}#${i}`, topic: t })).filter((_, i) => !skipped(t, i)))
+  for (const p of pools) mix(p)
+  if (grade) topics.forEach((t, k) => {
+    const extra = placeQuiz(`${t.slug}+`, t.examExtra || []).map((q, i) => ({ ...q, id: `${t.slug}+${i}`, topic: t })).filter(q => q.from <= grade)
+    if (!extra.length) return
+    // One of the grade, one of the lesson, and so on: calculations first, without an exam of calculations only.
+    const base = pools[k], out = []; mix(extra)
+    for (let i = 0; i < Math.max(extra.length, base.length); i++) { if (extra[i]) out.push(extra[i]); if (base[i]) out.push(base[i]) }
+    pools[k] = out
+  })
+  if (!keepSkipped && pools.reduce((n, p) => n + p.length, 0) < Math.min(count, 5)) return examQuestions(topics, count, seed, grade, true)
   const order = pools.map((_, i) => i)
   for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1));[order[i], order[j]] = [order[j], order[i]] }
   const out = []

@@ -321,11 +321,11 @@ function ExamPage({ subjectKey, grade }) {
   // Topics ticked for a partial test (mid-year, or one unit); nothing ticked = the whole year.
   const [picked, setPicked] = useState([])
   const chosen = useMemo(() => picked.length ? list.filter(t => picked.includes(t.slug)) : list, [list, picked])
-  const qs = useMemo(() => examQuestions(chosen, 20, seed), [chosen, seed])
+  const qs = useMemo(() => examQuestions(chosen, 20, seed, grade), [chosen, seed, grade])
   // ?mode=adapted: the adapted exam (read-aloud, large type, three answers, no clock) on the same questions.
   const [params, setParams] = useSearchParams()
   const adapted = params.get('mode') === 'adapted'
-  const aqs = useMemo(() => examQuestions(chosen, 10, seed).map(adaptQuestion), [chosen, seed])
+  const aqs = useMemo(() => examQuestions(chosen, 10, seed, grade).map(adaptQuestion), [chosen, seed, grade])
   const setAdapted = on => { setParams(on ? { mode: 'adapted' } : {}, { replace: true }); window.scrollTo(0, 0) }
   if (!topics) return <Page><Loading /></Page>
   if (!s.gradeList.includes(grade) || list.length < MIN_GRADE_TOPICS) return <NotFound />

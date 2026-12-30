@@ -12,7 +12,7 @@ const inSitemap = path => sitemap.includes(`<loc>https://ugabuga.co.il${path}</l
 const MIN_GRADE_TOPICS = 4
 
 test('every data file belongs to a subject', () => {
-  const files = new Set(SUBJECTS.flatMap(s => [...s.files, `${s.key}-concepts`]))
+  const files = new Set(SUBJECTS.flatMap(s => [...s.files, `${s.key}-concepts`, ...(s.exam ? [`${s.key}-exam`] : [])]))
   for (const f of readdirSync(new URL('../src/learn/subjects/data/', import.meta.url))) assert.ok(files.has(f.replace(/\.js$/, '')), `${f} is not listed in SUBJECTS[].files`)
 })
 
@@ -86,3 +86,31 @@ for (const s of SUBJECTS) {
     if (concepts.length) assert.ok(inSitemap(`/learn/${s.key}/concepts`))
   })
 }
+
+// Physics sample exams (30.12.2026): no years and names, and from grade 7 the exam opens with calculations of that grade.
+test('physics exams: no dates and biography, and grade questions first from grade 7', async () => {
+  const topics = await loadTopics('physics'), { EXAM } = await import('../src/learn/subjects/data/physics-exam.js')
+  const slugs = new Set(topics.map(t => t.slug))
+  for (const [slug, skip] of Object.entries(EXAM.skip)) { assert.ok(slugs.has(slug), slug); if (skip !== 'all') for (const i of skip) assert.ok(i >= 0 && i < 8, `${slug} ${i}`) }
+  const seen = new Set()
+  for (const [slug, list] of Object.entries(EXAM.extra)) {
+    assert.ok(slugs.has(slug), slug)
+    for (const q of list) {
+      assert.ok([7, 8, 9].includes(q.from) && q.q.length > 10 && q.exp.length > 10, q.q)
+      assert.equal(new Set(q.options.map(o => o.trim())).size, 4, q.q)
+      assert.ok(!seen.has(q.q), q.q); seen.add(q.q)
+    }
+  }
+  for (const g of [5, 6, 7, 8, 9]) for (const seed of [0, 7, 123456]) {
+    const exam = examQuestions(topicsForGrade(topics, g), 20, seed, g)
+    assert.equal(exam.length, 20, `grade ${g}`)
+    assert.equal(new Set(exam.map(q => q.id)).size, 20)
+    assert.ok(!exam.some(q => q.topic.slug === 'famous-physicists' || /ב־1[0-9]{3}/.test(q.q)), `grade ${g}: a date or a name question`)
+    const own = exam.filter(q => q.id.includes('+'))
+    assert.ok(own.every(q => q.from <= g))
+    assert.ok(g < 7 ? own.length === 0 : own.length >= 9 && own.length < 20, `grade ${g}: ${own.length} grade questions`)
+    for (const q of exam) assert.ok(q.answer >= 0 && q.answer < 4 && q.options.length === 4)
+  }
+  // Only the names lesson chosen: its questions come back, the exam is never empty.
+  assert.equal(examQuestions(topics.filter(t => t.slug === 'famous-physicists'), 20, 0, 8).length, 8)
+})
