@@ -12,7 +12,7 @@ const FLUSH_MS = 10000
 const MAX_CHUNKS = 120 // about 20 minutes
 const MAX_CHUNK_TEXT = 400000
 const STATE_KEY = 'buga-rec'
-export const PRIVATE_PATHS = /^\/(?:en\/)?(?:admin|suppliers\/(?:me|join)|live|play|r|hw|q|l|t|g|w|meet|parent-meetings|family-help|party-album|__test|teachers\/homework|classroom\/quiz|tools\/(?:image|resume|document|pdf|shifts))(?:\/|$)/
+export const PRIVATE_PATHS = /^\/(?:en\/)?(?:admin|suppliers\/(?:me|join)|live|play|r|hw|q|l|t|g|w|meet|parent-meetings|family-help|party-album|__test|teachers\/homework|classroom\/(?:quiz|report-card)|tools\/(?:certificates|image|resume|document|pdf|shifts))(?:\/|$)/
 
 // React Router accepts case-insensitive and URL-encoded path segments. Keep supplier
 // account screens private even if someone opens a noncanonical spelling of the URL.

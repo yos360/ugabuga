@@ -62,7 +62,7 @@ export const MENU_DOMAINS = [
       {
         title: 'משחקים לקבוצה, לכיתה ולגן', icon: '👫', to: '/games',
         items: [
-          { to: '/live', label: 'בוגה לייב — חידון חי לעד 100 משתתפים', icon: '⚡' },
+          { to: '/live', label: 'בוגה לייב: חידון חי', icon: '⚡' },
           { to: '/winter', label: 'בוגה שוקו חם — אזור החורף', icon: '☕' },
           { to: '/games/kindergarten', label: 'משחקים לגן', icon: '🧸' },
           { to: '/games/classroom', label: 'משחקים לכיתה', icon: '🏫' },
@@ -79,7 +79,7 @@ export const MENU_DOMAINS = [
         title: 'כלים חינמיים לבית ולעבודה', icon: '🧰',
         items: [
           { to: '/tools/document', label: 'וורד אונליין — מסמכים ותבניות', icon: '📝' },
-          { to: '/tools/pdf', label: 'כלי PDF — איחוד, פיצול, דחיסה, וורד', icon: '📕' },
+          { to: '/tools/pdf', label: 'כלי PDF: איחוד, פיצול ועוד', icon: '📕' },
           { to: '/tools/resume', label: 'קורות חיים', icon: '📄' },
           { to: '/tools/image', label: 'עורך תמונות', icon: '🖼️' },
           { to: '/tools/shifts', label: 'סידור משמרות ותורנויות', icon: '📋' },
@@ -159,6 +159,8 @@ export const MENU_DOMAINS = [
         title: 'חדר מורים', icon: '🧑‍🏫', to: '/classroom',
         items: [
           { to: '/one-on-one', label: 'אחד על אחד: שיעור פרטי', icon: '✏️' },
+          { to: '/classroom/report-card', label: 'תעודות הערכה', icon: '📜' },
+          { to: '/tools/certificates', label: 'מחולל תעודות', icon: '🏅' },
           { to: '/planner', label: 'מערכת השעות — שיעור מוכן לכל שעה', icon: '🗓️' },
           { to: '/classroom/this-week', label: 'השבוע בכיתה שלי', icon: '🗓️' },
           { to: '/classroom/ten-minutes', label: 'שיעור בעוד 10 דקות', icon: '⏱️' },
@@ -206,7 +208,7 @@ export const MENU_DOMAINS = [
           { to: '/learn/english/grade-3', label: 'כיתות ג׳–ו׳ — רמת יסוד', icon: '🌿' },
           { to: '/learn/english/grade-7', label: 'כיתות ז׳–ט׳ — רמת ביניים', icon: '🌳' },
           { to: '/learn/english/grade-10', label: 'כיתות י׳–י״ב — בגרות', icon: '🎓' },
-          { to: '/learn/english-grammar', label: 'דקדוק באנגלית — הסבר, חידון ודף עבודה', icon: '📘' },
+          { to: '/learn/english-grammar', label: 'דקדוק באנגלית', icon: '📘' },
           { to: '/learn/english-grammar/worksheets', label: 'דפי עבודה בזמנים באנגלית', icon: '🔁' },
           { to: '/unseen/english', label: 'אנסין באנגלית — תרגול ומבחנים', icon: '📝' },
           { to: '/learn/english-reading', label: 'קטעי קריאה עם מילון לכל מילה', icon: '📖' },
@@ -243,7 +245,7 @@ export const MENU_DOMAINS = [
       {
         title: 'קלינאות תקשורת', icon: '🗣️', to: '/speech',
         items: [
-          { to: '/speech', label: 'קלינאות תקשורת — חומרי היגוי ושפה', icon: '🗣️' },
+          { to: '/speech', label: 'קלינאות תקשורת', icon: '🗣️' },
           { to: '/speech/sounds/r', label: 'תרגול האות ר׳', icon: '🚂' },
           { to: '/speech/sounds/s', label: 'תרגול האות ס׳', icon: '🐴' },
           { to: '/speech/sounds/sh', label: 'תרגול האות ש׳', icon: '☀️' },

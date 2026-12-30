@@ -8,6 +8,7 @@ import { MINI_TOOLS } from './mini/index'
 const DOMAINS = [...MENU_DOMAINS, CLASSROOM_MENU]
 
 const DESC = Object.fromEntries([
+  { to: '/tools/certificates', emoji: '🏅', title: 'מחולל תעודות', desc: 'סיום, הצטיינות, הוקרה, קורסים וספורט. תעודה לכל שם ברשימה.' },
   { to: '/tools/trivia-quiz', emoji: '🎯', title: 'טריוויה', desc: 'טריוויה עם מצבי משחק, ניקוד ותחרות.' },
   { to: '/tools/truth-or-buga', emoji: '🎭', title: 'אמת או בוגה', desc: 'משחק אמת/שקר עם נושאים, קבוצות וניקוד.' },
   { to: '/tools/buga-town', emoji: '🏙️', title: 'בוגה טאון', desc: 'משחק לוח של עיר ונכסים עם קוביות, ל-2–4 שחקנים.' },

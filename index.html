@@ -115,7 +115,7 @@
         return found;
       })();
       // The same for the private-lesson desk (30.12.2026): its addresses hold sign-in keys and students' first names.
-      var supplierPrivateLanding = supplierAccountLanding || /^\/one-on-one\/desk\/*$/i.test(supplierPath);
+      var supplierPrivateLanding = supplierAccountLanding || /^#(ask|got)=/.test(location.hash) || /^\/one-on-one\/desk\/*$/i.test(supplierPath);
       if (supplierPrivateLanding) window['ga-disable-G-5XK1W5R504'] = true;
       else gtag('config', 'G-5XK1W5R504', { page_location: location.href });
       if (!supplierAuthCallback) try {

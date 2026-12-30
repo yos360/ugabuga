@@ -150,7 +150,7 @@ export default function ParentsMeetingKit() {
 
     {pr && <PrintPreview title={`אסיפת הורים — ${pr.label.replace(/^\S+ /, '')}`} onClose={() => setPrinting(null)}><pr.Paper slots={slots} /></PrintPreview>}
 
-    <p className="mt-8 text-center text-lg">עוד לקראת האסיפה: <Link to="/classroom/report-card-comments" className="font-bold underline">הערכה מילולית בתעודה</Link> · <Link to="/printables/teacher-templates" className="font-bold underline">קבצים לרכזות ולכיתה</Link> · <Link to="/classroom/feelings-corner" className="font-bold underline">פינת רגשות</Link></p>
+    <p className="mt-8 text-center text-lg">עוד לקראת האסיפה: <Link to="/classroom/report-card" className="font-bold underline">תעודות הערכה לכל הכיתה</Link>, <Link to="/classroom/report-card-comments" className="font-bold underline">הערכה מילולית בתעודה</Link> · <Link to="/printables/teacher-templates" className="font-bold underline">קבצים לרכזות ולכיתה</Link> · <Link to="/classroom/feelings-corner" className="font-bold underline">פינת רגשות</Link></p>
     <div className="mt-10"><SeoBody paragraphs={[
       'אסיפת הורים טובה מתחילה לפני הערב עצמו. כשהתלמיד ממלא קודם דף הערכה עצמית, ההורים שומעים בפגישה גם את קולו: במה הוא מרגיש חזק, במה הוא מתאמץ ומה הוא רוצה לשפר. השיחה נעשית פחות "ציונים והתנהגות" ויותר תכנון משותף.',
       'בערכה שני דפי הערכה עצמית: לכיתות א׳–ג׳ משפטים קצרים עם פרצופים לצביעה, שלוש שאלות פתוחות ומקום לציור; לכיתות ד׳–ו׳ סולם 1–4 בלמידה, בהרגלים ובחברה, שאלות פתוחות ומטרה אישית. בנוסף יש לוח פגישות שנבנה לפי שעת ההתחלה ואורך הפגישה, דף סיכום עם יעדים — מה עושה התלמיד, מה עושים בבית ומה עושה המורה — ופתקי מחמאה לגזירה.',

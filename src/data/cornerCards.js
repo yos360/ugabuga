@@ -58,7 +58,7 @@ const TOPIC = {
   'day-gananet': /gananet|teacher/, 'day-tubishvat': /tu-?bishvat/, 'day-family': /family-day/, 'day-purim': /purim|costume/, 'day-hebrew': /hebrew-language-day/, iq: /iq-test/, personality: /personality/, wall: /thank-you/,
 }
 const about = (c, path) => matchesPlacement(c.to, path) || Boolean(TOPIC[c.id]?.test(path))
-const QUIET = [...NO_SPONSOR, '/iq-test', '/personality-test', '/rsvp', '/classroom', '/one-on-one', '/brain-games', '/board', '/pay', '/daily-crossword', '/brain-training', '/tools/memory-movie', '/tools/video-maker', '/tools/photo-video', '/tools/collage', '/courses', '/typing', '/tools/reaction-test', '/tools/number-memory-test', '/tools/eretz-ir', '/secret-friend', '/thank-you-wall', '/tools/bring-list', '/party-album', '/duel', '/live']
+const QUIET = [...NO_SPONSOR, '/iq-test', '/personality-test', '/rsvp', '/classroom', '/one-on-one', '/brain-games', '/board', '/pay', '/daily-crossword', '/brain-training', '/tools/certificates', '/tools/memory-movie', '/tools/video-maker', '/tools/photo-video', '/tools/collage', '/courses', '/typing', '/tools/reaction-test', '/tools/number-memory-test', '/tools/eretz-ir', '/secret-friend', '/thank-you-wall', '/tools/bring-list', '/party-album', '/duel', '/live']
 export const cornerQuiet = path => solemn(path) || QUIET.some(p => matchesPlacement(p, path))
 
 // Cards of the hour and of the week (owner, 28.12.2026: bedtime in the evening, the morning routine in the morning, Shabbat from Wednesday, and a day
