@@ -50,6 +50,18 @@ export default function HolidayPrintables({ h, kind }) {
           <p className="mt-1 font-bold">{item.name}{item.age ? <span className="font-normal text-sm"> · {item.age}</span> : null}</p>
         </button>)}
       </div>
+      {c.gallery && <section className="mb-10" aria-label="עוד ציורים">
+        <h2 className="mb-1 text-center text-3xl font-black">ועוד {c.gallery.names.length} ציורים חדשים ✨</h2>
+        <p className="mb-4 text-center text-lg text-[var(--muted-foreground)]">ציורים מפורטים יותר, לילדים שאוהבים לצבוע לאט. לוחצים על ציור ומדפיסים.</p>
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {c.gallery.names.map((name, i) => <Link key={name} to={`/printables/coloring/${c.gallery.slug}/${c.gallery.from + i}`}
+            className="rounded-2xl border-2 border-[var(--border)] bg-white p-2 text-center sketch-shadow-sm transition-transform hover:-translate-y-1">
+            <img src={`/coloring/${c.gallery.slug}/${c.gallery.slug}-${c.gallery.from + i}.webp`} alt={`דף צביעה: ${name}`} width="400" height="560" loading="lazy" className="aspect-[5/7] w-full object-contain" />
+            <p className="mt-1 font-bold leading-tight">{name}</p>
+          </Link>)}
+        </div>
+        <p className="mt-4 text-center"><Link to={`/printables/coloring/${c.gallery.slug}`} className="font-bold underline">לכל {c.gallery.total} הציורים ←</Link></p>
+      </section>}
       <NextSteps h={h} current={`${h.base}/${kind}`} />
       <SeoBody paragraphs={c.body} faq={c.faq} related={c.related} />
       {print && <PrintPreview title={c.crumb + ' ל' + h.name} onClose={() => setPrint(null)}>{print.map(item => <article className="buga-a4" key={item.id} {...seriesOf(item)}><div className="print-art"><item.C /></div><PrintNextHolidayQr /></article>)}</PrintPreview>}

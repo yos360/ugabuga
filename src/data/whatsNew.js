@@ -1,6 +1,7 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-30', emoji: '🖍️', title: '16 דפי צביעה חדשים לט״ו בשבט', blurb: 'שתילה, שקדייה פורחת, זר שבעת המינים, עץ זית עתיק, סדר ט״ו בשבט, דקלים עם גמל ועוד. ציורים מפורטים, להדפסה בחינם.', to: '/holidays/tu-bishvat/coloring', kind: 'print' },
   { date: '2026-12-30', emoji: '🗓️', title: 'רשימת הרשמה: גם שלט לסריקה ותזכורת מוכנה', blurb: 'שיחות הורים, תורנות או מתנדבים בקישור אחד. חדש: הודעה מוכנה עם מה שעוד פנוי, שלט עם קוד לדלת הכיתה, טבלה להדפסה והורדה לאקסל.', to: '/tools/sign-up', kind: 'family' },
   { date: '2026-12-30', emoji: '🌱', title: 'העץ שלי: משחק לט״ו בשבט', blurb: 'בוחרים עץ מעצי ארץ ישראל, משקים פעם ביום והוא גדל עד החג. בכל יום הפתעה קטנה, יער לכל הגן ותעודה להדפסה.', to: '/holidays/tu-bishvat/my-tree', kind: 'play' },
   { date: '2026-12-30', emoji: '🧲', title: 'מבחני פיזיקה לפי כיתה', blurb: 'במבחנים לכיתות ז׳ עד ט׳ יש עכשיו שאלות חישוב של הכיתה: מהירות, כוחות, צפיפות, לחץ וחוק אוהם. בלי שאלות על שנים ושמות.', to: '/learn/physics/grade-8/exam' },
