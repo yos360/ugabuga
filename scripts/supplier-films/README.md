@@ -8,6 +8,11 @@ free and are the founders, after that it costs money. Free from start to end.
 4. `node render.mjs <film> stills`, look, then `MUSIC=<mp3> node render.mjs <film>` → /tmp/<film>.mp4, under 3.8 MB for the upload tool. Music: our own records (Thinkabara, public/audio/good-life).
    Dull, gray clips: add `"look": "eq=gamma=1.22:contrast=1.06:saturation=1.38"` to the film in films.json.
    **End card (owner, 28.12.2026 20:22): in Hebrew, `"search": "עוגה בוגה ספקים"` ("חפשו בגוגל: עוגה בוגה ספקים"), no English address.** Checked 28.12: our site is the first result. Write the same line in the captions too; the address may stay there after it.
+   **Better way since 30.12 (the magician film):** first make still pictures in the image generator (Nano Banana 2.1, 9:16, 1K, "Credit-free generations"), the next ones with "Use as reference" so the place stays the same,
+   then use each picture as the Start frame of a Kling 2.5 clip (720p, ∞ ON). All clips came out right the first time. Write a small story with a turn, not three nice shots. Keep 24 fps (`"fps": 24`), no slow motion.
+   Magician film: `magic.html` (own page, the end is a card that flips), `magic-sfx.py` (sounds), `magic-phone.py` (puts the messages on the phone in clip 3), magic-1b = clip 1 with 0.5 s of still start (tpad).
+   `SFX=/tmp/magic.wav MUSIC=… RATE=6M node render.mjs magic`, then a two-pass copy at 1080k for the upload tool.
+   Which Chrome: the one that is open (owner, 30.12.2026: "why always ask, choose the Chrome that is open and work on it").
 5. Label it as AI-generated on each site. Link: /suppliers/join.
 Order: cakes, play room (clip p8zffWaehw is ready), balloons, inflatables, magician's table, sweet table, photographer's camera, face paint, DJ, crafts table, petting corner.
 
@@ -26,4 +31,5 @@ One film a day. Never a film that already ran.
 | 28.12 | cakes | TikTok 19:31, Instagram 19:33 |
 | 29.12 | gymboree | TikTok, Instagram, Facebook, YouTube, 09:08 to 09:16 |
 | 30.12 | none | Not published: the scheduled run had no Claude in Chrome (it ran in the cloud without the owner's computer) |
+| ready | magic | 24 s, made 30.12 on the owner's request; sent to him |
 | next | balloons | texts are ready in films.json; clips balloons-1, -2, -3 are still to be made |
