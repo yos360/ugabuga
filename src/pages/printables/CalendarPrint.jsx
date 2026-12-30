@@ -394,7 +394,7 @@ export default function CalendarPrint({ preset }) {
         { q: 'האם פרשת השבוע מופיעה בלוח?', a: 'כן. בדף של כל חודש שם הפרשה כתוב בכל שבת, לפי הקריאה בישראל. בשבת שחלה בחג מופיע שם החג. אפשר גם להדפיס בלי הפרשות.' },
         { q: 'אפשר להדפיס את כל השנה בדף אחד?', a: 'כן. בוחרים "כל השנה בדף אחד" ומקבלים 12 חודשים מוקטנים בדף A4, עם עיגול סביב ימי החג.' },
       ]}
-      related={[{ label: 'טבלת מטלות לילדים', href: '/printables/chore-chart' }, { label: 'מערכת שעות להדפסה', href: '/printables/class-schedule' }, { label: 'טיימר ספירה לאחור', href: '/tools/countdown-timer' }, { label: 'כל החגים', href: '/holidays' }, { label: 'מה היום? התאריך העברי והלועזי', href: '/ma-hayom' }]}
+      related={[{ label: 'טבלת מטלות לילדים', href: '/printables/chore-chart' }, { label: 'מערכת שעות להדפסה', href: '/printables/class-schedule' }, { label: 'טיימר ספירה לאחור', href: '/tools/countdown-timer' }, { label: 'חופשות בית הספר בשנה הקרובה', href: '/school-holidays' }, { label: 'כל החגים', href: '/holidays' }, { label: 'מה היום? התאריך העברי והלועזי', href: '/ma-hayom' }]}
     />
   )
 }
