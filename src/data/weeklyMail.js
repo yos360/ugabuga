@@ -7,3 +7,7 @@ export const WEEKLY_MAIL = [
   [{ title: 'משחקי קופסה להדפסה', path: '/board-games' }, { title: 'רעיונות ופעילויות לחגים', path: '/holidays' }, { title: 'זמן יצירה וצביעה', path: '/printables/coloring' }],
 ]
 export const MAIL_OFFERS = [] // { title, path }; only sent to marketing opt-ins, within the same weekly email.
+
+// The weekly mail to the consented teachers' list (teacher_signups, /teachers/join): the newest things on the site.
+// Off until the owner says yes (30.12.2026): before that day nothing was ever sent to this list.
+export const TEACHER_WEEKLY_ON = false

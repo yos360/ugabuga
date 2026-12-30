@@ -2,7 +2,8 @@ import { normalizeMail, mailGrade, MAIL_GRADES, MAIL_CONSENT_VERSION } from '../
 import { shabbatCity } from '../../src/data/shabbatCities.js'
 import { shabbatForDate, formatTime, SHABBAT_NOTICE } from '../../src/utils/shabbatTimes.js'
 import { israelToday } from '../../src/utils/parashaCalendar.js'
-import { WEEKLY_MAIL, MAIL_OFFERS } from '../../src/data/weeklyMail.js'
+import { WEEKLY_MAIL, MAIL_OFFERS, TEACHER_WEEKLY_ON } from '../../src/data/weeklyMail.js'
+import { WHATS_NEW } from '../../src/data/whatsNew.js'
 import { plusDays, weekPlan, weekStart } from '../../src/utils/classWeek.js'
 import { announceText } from '../../src/utils/requestAnnounce.js'
 
@@ -135,6 +136,26 @@ export function gradeItems(grade, date) {
  const all = [...new Map(p.days.flatMap(d => d[2]).filter(x => !skip.has(x[2])).map(x => [x[2], { title: x[1], path: x[2] }])).values()], games = all.filter(x => /^\/games\//.test(x.path)), pages = all.filter(x => !game.test(x.path))
  return { name, items: [{ title: `כל השבוע הקרוב ל${name}, יום אחרי יום`, path: `/classroom/this-week?k=${g}` }, ...pages.slice(0, 5), ...games.slice(0, 1), ...(p.holiday ? [{ title: `${p.holiday.icon} ${p.holiday.links[0][0]}`, path: p.holiday.links[0][1] }] : [])] }
 }
+// The teachers' weekly mail: up to five things that are new on the site in the last eight days (newest first), or the
+// evergreen issue in a week with nothing new. The same text for everyone; the private unsubscribe link is added per address.
+export function teacherIssue(date, news = WHATS_NEW) {
+ const from = new Date(Date.parse(`${date}T12:00:00Z`) - 8 * 86400000).toISOString().slice(0, 10)
+ const fresh = news.filter(x => x.date > from && x.date <= date && /^\/[^\s]*$/.test(x.to || '')).slice(0, 5)
+ const items = fresh.length >= 2 ? fresh.map(x => ({ title: `${x.emoji || ''} ${x.title}`.trim(), path: x.to, blurb: x.blurb })) : WEEKLY_MAIL[Math.floor(Date.parse(`${date}T12:00:00Z`) / (7 * 86400000)) % WEEKLY_MAIL.length]
+ return { subject: fresh.length >= 2 ? 'חדש השבוע בעוגה בוגה' : 'רעיונות לשבוע מעוגה בוגה', body: `${fresh.length >= 2 ? 'מה חדש השבוע באתר, הכול בחינם:' : 'קצת השראה לשבוע שלכם:'}\n\n${items.map(x => `${x.title}${x.blurb ? `\n${x.blurb}` : ''}\n${SITE}${x.path}`).join('\n\n')}` }
+}
+async function teacherMails(env, date) {
+ let sent = 0, failed = 0
+ const campaign = `weekly:${date}`, issue = teacherIssue(date)
+ for (const r of await rpc(env, 'recipients', { campaign }, 'teacher_mail')) {
+  try {
+   if (!await rpc(env, 'claim', { id: r.id, campaign }, 'teacher_mail')) continue
+   await send(env, r.email, issue.subject, `${issue.body}\n\nעוגה בוגה · hellohugabuga@gmail.com\nקיבלתם את המייל כי נרשמתם לעדכונים למורות ולגננות. להסרה בלחיצה:\n${SITE}/teachers/unsubscribe?t=${r.token}`, `t${r.id}:${campaign}`, null)
+   await rpc(env, 'sent', { id: r.id, campaign }, 'teacher_mail'); sent++
+  } catch { failed++ }
+ }
+ return { sent, failed }
+}
 async function dispatch(env, after) {
  const now = new Date(), date = israelToday(now), weekly = weeklyWindow(now)
  const friday = new Date(`${date}T12:00:00Z`).getUTCDay() === 5
@@ -142,6 +163,8 @@ async function dispatch(env, after) {
  if (!weekly && !friday) return { ...ready, next: null }
  const rows = await rpc(env, 'recipients', { after: after || null, kind: friday ? 'shabbat' : 'weekly', campaign: `${friday ? 'shabbat' : 'weekly'}:${date}` })
  let { sent, failed } = ready
+ // Five teachers a run (every ten minutes, four hours): enough for a list of a few dozen.
+ if (weekly && !after && TEACHER_WEEKLY_ON) { const t = await teacherMails(env, date).catch(() => ({ sent: 0, failed: 1 })); sent += t.sent; failed += t.failed }
  for (const r of rows) {
   const token = await manageToken(env, r.email), manage = `${SITE}/mail-preferences#manage=${token}`
   let subject, text, campaign, kind
