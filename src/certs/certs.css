@@ -46,3 +46,7 @@
 .ct-card.d-classic .ct-in>.ct-base{padding-inline:6mm}.ct-card .ct-base b{white-space:nowrap}.ct-card .ct-in>.ct-base{margin-top:auto;display:flex;gap:6mm;align-items:end}.ct-card .ct-base .ct-sign{flex:1;min-width:0;font-size:calc(3.6*var(--u))}.ct-card .ct-sign.line b{padding-top:calc(5*var(--u))}
 .ct-out{position:fixed;inset-block-start:0;inset-inline-start:-20000px;visibility:hidden}
 @media print{html.ct-printing,html.ct-printing body{margin:0!important;padding:0!important;background:#fff!important;min-height:0!important;height:auto!important}html.ct-printing body>*:not(.ct-out):not(#ct-a):not(#ct-b){display:none!important}html.ct-printing .ct-out{position:static;visibility:visible;display:block}.ct-out .ct-page{break-after:page;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ct-out .ct-page:last-child{break-after:auto}}
+
+/* The sites style their own headings and tables, and lose the colours in print. A sheet keeps its own. */
+.ct-page.ct-page h2{color:var(--a)!important}.ct-page.ct-page h3{color:var(--a)!important;font-family:var(--ct-sans)!important;font-weight:700}
+.ct-page.ct-page tbody th{font-weight:700}.ct-page.ct-page thead th{font-weight:700;color:#fff!important}
