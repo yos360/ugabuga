@@ -33,3 +33,12 @@ One film a day. Never a film that already ran.
 | 30.12 | none | Not published: the scheduled run had no Claude in Chrome (it ran in the cloud without the owner's computer) |
 | ready | magic | 24 s, made 30.12 on the owner's request; sent to him |
 | next | balloons | texts are ready in films.json; clips balloons-1, -2, -3 are still to be made |
+
+## Animal films (30.12.2026, waiting for the owner's choice; not published)
+
+`rabbit` (magician), `puppy` (balloons), `castle` (inflatables), `photo` (photographer). Page: `party.html`; captions, flashes, the search insert, the polaroid, the supplier card and the sounds are all in `films.json`. In a caption `*word*` is a highlighted word and `_` is a space inside it. Clips: Nano Banana 2.1 stills animated with Kling 2.5 on Magnific's unlimited plan (free). Keep every clip at its own speed (24 fps), so nothing stutters.
+
+    python3 party-sfx.py rabbit /tmp/rabbit.wav
+    SFX=/tmp/rabbit.wav MUSIC=.../good-life/mister-tuba-takes-a-walk.mp3 RATE=6M node render.mjs rabbit
+
+The pictures (`pic`, `polaroid.pic`) are jpg stills in the clips folder. The first magician film (`magic`) was rejected by the owner: do not publish it.
