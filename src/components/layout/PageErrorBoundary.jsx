@@ -4,7 +4,7 @@ import { recordPageError } from './RecentActivity'
 
 // A deploy removes the previous build's chunks, so a page opened (or crawled) before it can fail to load
 // its code. One reload fetches the new build; the session flag stops a reload loop.
-const isChunkError = error => /dynamically imported module|importing a module script|ChunkLoad|Loading chunk|Loading CSS chunk/i.test(String(error?.message || error))
+const isChunkError = error => /dynamically imported module|importing a module script|ChunkLoad|Loading (CSS )?chunk/i.test(String(error?.message || error))
 function reloadOnce() {
   try {
     const key = `chunk-reload:${window.location.pathname}`
@@ -30,8 +30,8 @@ class Boundary extends Component {
     if (this.props.en) return <div className="en-page"><h1>Something went wrong</h1><p>Please reload the page.</p><button onClick={() => window.location.reload()}>Reload page</button><p><a href="/en">English home</a></p></div>
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center" dir="rtl">
-        <p className="text-3xl mb-6 font-bold" role="alert">🙈 אופס, משהו השתבש בעמוד הזה</p>
-        <button type="button" onClick={() => window.location.reload()} className="rounded-2xl bg-pink-600 px-6 py-3 text-lg font-bold text-white">🔄 טעינה מחדש</button>
+        <p className="text-3xl mb-6 font-bold" role="alert">🙈 אופס, משהו השתבש</p>
+        <button onClick={() => window.location.reload()} className="rounded-2xl bg-pink-600 px-6 py-3 text-lg font-bold text-white">🔄 טעינה מחדש</button>
         <p className="mt-4"><a href="/" className="underline">לעמוד הבית</a></p>
       </div>
     )
