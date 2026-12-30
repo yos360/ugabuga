@@ -1,7 +1,10 @@
-import { useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { sharePage, shareAudience, shareLink, pageLink, pageTitle, countShare, shareOnFacebook } from '../../utils/share'
+import { canEmbed } from '../../../server/embed-any.js'
 import './whatsapp-share.css'
+
+const EmbedDialog = lazy(() => import('./EmbedDialog'))
 
 // Floating "share on WhatsApp" button on every public page. It shares the page
 // title + a clean link (utm-tagged, so visits that come back are counted as WhatsApp).
@@ -73,6 +76,7 @@ export default function WhatsAppShare() {
   // Computers: a small menu above the button — WhatsApp, copy link, e-mail — so a click always shows something.
   // the menu belongs to the page it was opened on, so moving to another page closes it
   const [menuAt, setMenuAt] = useState(null), [copied, setCopied] = useState(false)
+  const [embedAt, setEmbedAt] = useState(null)
   const menu = menuAt === pathname
   const setMenu = open => setMenuAt(open ? pathname : null)
   useEffect(() => {
@@ -93,6 +97,7 @@ export default function WhatsAppShare() {
   }
   const mail = `mailto:?subject=${encodeURIComponent(pageTitle())}&body=${encodeURIComponent(`${audience.intro}\n${shareLink(pathname, 'floating', 'email')}`)}`
   return <>
+    {embedAt === pathname && <Suspense fallback={null}><EmbedDialog path={pathname} onClose={() => setEmbedAt(null)} /></Suspense>}
     {menu && <div className="wa-menu no-print" role="menu" dir="rtl" aria-label="שיתוף העמוד">
       <p className="wa-menu-title">{audience.invite}</p>
       <button type="button" role="menuitem" onClick={() => { setMenu(false); sharePage(pathname, 'floating') }}><WhatsAppIcon size={20} /> שליחה בוואטסאפ</button>
@@ -100,6 +105,7 @@ export default function WhatsAppShare() {
       {touch && typeof navigator.share === 'function' && <button type="button" role="menuitem" onClick={async () => { setMenu(false); try { await navigator.share({ title: pageTitle(), text: audience.intro, url: shareLink(pathname, 'floating', 'native') }) } catch { /* cancelled */ } }}>📲 שיתוף באפליקציות</button>}
       <button type="button" role="menuitem" onClick={copy}>{copied ? '✅ הקישור הועתק' : '🔗 העתקת קישור'}</button>
       <a role="menuitem" href={mail} onClick={() => { countShare('email'); setMenu(false) }}>✉️ שליחה במייל</a>
+      {canEmbed(pathname) && <button type="button" role="menuitem" onClick={() => { setMenu(false); setEmbedAt(pathname) }}>🧩 להטמיע באתר שלי</button>}
     </div>}
     {bubble && <div className={`wa-bubble no-print${tucked ? ' is-tucked' : ''}`} role="status" dir="rtl">
       <button type="button" className="wa-bubble-text" onClick={share}>{printedNow ? '🖨️ עוד מישהו הדפיס עכשיו משהו דומה · שתפו גם אתם 💛' : audience.invite}</button>

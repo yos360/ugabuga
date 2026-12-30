@@ -64,10 +64,15 @@ function CopyBox({ code }) {
 // /embed — the gallery: a live preview of each widget and its copy-paste code.
 export default function EmbedsHub() {
   return <div className="mx-auto max-w-4xl px-4 py-8" dir="rtl">
-    <SEO title="כלים חינמיים להטמעה באתר — טיימר, קובייה וספירה לאחור לחגים" description="טיימר עם צלצול, קוביה וירטואלית וספירה לאחור לחנוכה ולחגים — להטמעה חינם באתר של הגן, הכיתה או הבלוג. מעתיקים שורת קוד אחת ומדביקים." path="/embed" />
+    <SEO title="משחקים וכלים להטמעה באתר, בחינם" description="משחקים, מחשבונים, דפי צביעה, טיימר וקובייה להטמעה באתר של הכיתה, הגן או הבלוג. מעתיקים שורת קוד אחת ומדביקים. בחינם ובלי פרסומות." path="/embed" />
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'כלים', href: '/tools' }, { label: 'הטמעה באתר' }]} />
     <h1 className="mb-2 text-4xl font-black">🧩 כלים להטמעה באתר שלכם</h1>
     <p className="mb-6 text-lg text-[var(--muted-foreground)]">יש לכם אתר לגן, לכיתה או בלוג? מעתיקים שורת קוד אחת, מדביקים — והכלי עובד אצלכם. בחינם, בלי הרשמה ובלי פרסומות.</p>
+    <section className="mb-8 rounded-2xl border-2 border-[var(--border)] bg-[var(--postit)] p-5">
+      <h2 className="text-2xl font-black">כמעט כל דף באתר אפשר להטמיע</h2>
+      <p className="mt-1">משחקים, מחשבונים, דפי צביעה, דפי עבודה, חידות וחידונים. נכנסים לדף שאוהבים, לוחצים על <b>שתפו</b> ואז על <b>🧩 להטמיע באתר שלי</b>, ומעתיקים את הקוד. דפים אישיים ודברים בתשלום נשארים אצלנו.</p>
+      <p className="mt-3 flex flex-wrap gap-2">{[['/online-games', 'משחקים'], ['/printables/coloring', 'דפי צביעה'], ['/calculator', 'מחשבונים'], ['/riddles', 'חידות'], ['/trivia', 'חידונים']].map(([to, t]) => <Link key={to} to={to} className="rounded-full border-2 border-[#222] bg-white px-4 py-1.5 font-bold text-[#222]">{t}</Link>)}</p>
+    </section>
     <div className="space-y-8">{WIDGETS.map(w => <section key={w.id} className="wobbly border-2 border-[var(--border)] bg-white p-5">
       <h2 className="text-2xl font-bold">{w.emoji} {w.title}</h2>
       <p className="mb-3 text-[var(--muted-foreground)]">{w.blurb} <Link to={w.full} className="underline">לכלי המלא באתר</Link></p>

@@ -112,6 +112,8 @@ export default function Layout({ children }) {
     }).catch(() => {})
     return () => { live = false; timers.forEach(clearTimeout); if (open) document.removeEventListener('click', open) }
   }, [pathname])
+  // The page inside a frame on another site (/embed/<page>, server/embed-any.js): only the page itself.
+  if (window.__EMBED__) return <main id="site-content" tabIndex={-1} data-tight="" {...(pathname.startsWith('/en/') ? { lang: 'en', dir: 'ltr' } : {})}>{children}</main>
   // A live game is a focused, full-screen experience on phones and projectors.
   // Keep the site navigation, newsletter and footer outside the host/player session.
   if (['/en/travel/play','/en/travel/offline'].includes(pathname)) return <main id="site-content" tabIndex={-1}>{children}</main>

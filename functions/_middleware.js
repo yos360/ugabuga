@@ -12,6 +12,7 @@
 
 import { supplierShell } from '../server/supplier-shell.js'
 import { dailyShell } from '../server/daily-shell.js'
+import { embeddedPath, embedResponse } from '../server/embed-any.js'
 import { NOINDEX_PATHS } from '../scripts/noindex-paths.mjs'
 
 let routesPromise = null
@@ -203,6 +204,14 @@ async function handle(context) {
     const get = new Request(request.url, { method: 'GET', headers: request.headers, redirect: 'manual' })
     const r = await handle({ ...context, request: get, next: () => next(get) })
     return new Response(null, { status: r.status, statusText: r.statusText, headers: r.headers })
+  }
+  // /embed/<any free page>: the page itself, made ready for a frame on another site (server/embed-any.js).
+  const framed = request.method === 'GET' && embeddedPath(new URL(request.url).pathname)
+  if (framed) {
+    return embedResponse(framed, path => {
+      const real = new Request(new URL(path, request.url), { headers: request.headers, redirect: 'manual' })
+      return handle({ ...context, request: real, next: () => env.ASSETS.fetch(real) })
+    })
   }
   const res = await next()
   // Work on a clone: if anything below throws after reading the body, the

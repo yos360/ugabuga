@@ -24,7 +24,7 @@ createRoot(rootElement).render(
 // switched off on 2.12.2026 (owner's decision); old replays stay viewable at /admin/recordings.
 const afterLoad = () => (window.requestIdleCallback || setTimeout)(() => {
   void import('./utils/consentBanner.js').then(({ showConsentBanner }) => {
-    if (!window.__PRERENDER__ && !navigator.webdriver) showConsentBanner()
+    if (!window.__PRERENDER__ && !window.__EMBED__ && !navigator.webdriver) showConsentBanner()
   }).catch(() => {})
 })
 if (document.readyState === 'complete') afterLoad()
