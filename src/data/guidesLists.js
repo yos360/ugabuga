@@ -71,7 +71,7 @@ export const LIST_GUIDES = [
       { label: 'בוגה לייב — חידון כיתתי', href: '/live' },
       { label: 'מחלק קבוצות', href: '/tools/team-generator' },
       { label: 'בוחר אקראי', href: '/tools/random-picker' },
-      { label: 'מתחם לכיתה', href: '/classroom' },
+      { label: 'חדר מורים', href: '/classroom' },
     ],
   },
 

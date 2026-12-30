@@ -21,7 +21,7 @@ const eretzIrBody = [
   'ארץ-עיר הוא אחד המשחקים הכי ותיקים שיש. הגרסה כאן שומרת על החוויה המוכרת ופותרת את הבעיות הקבועות: הגרלת אות הוגנת (בלי לחזור על אות שכבר יצאה), טיימר שכולם רואים, וספירת נקודות פשוטה בסוף כל סיבוב.',
   'ארץ-עיר מתאים במיוחד לשולחן שבת, לנסיעה ארוכה או כהפסקה בכיתה. לילדים שאוהבים גם שאלות ידע, טריוויה היא המשך טבעי.',
 ]
-const eretzIrRelated = [{ label: 'טריוויה', href: '/tools/trivia-quiz' }, { label: 'הפכים ומילים נרדפות', href: '/words/opposites' }, { label: 'דגלי העולם', href: '/flags' }, { label: 'מתחם לכיתה', href: '/classroom' }]
+const eretzIrRelated = [{ label: 'טריוויה', href: '/tools/trivia-quiz' }, { label: 'הפכים ומילים נרדפות', href: '/words/opposites' }, { label: 'דגלי העולם', href: '/flags' }, { label: 'חדר מורים', href: '/classroom' }]
 
 const PACKS = {
   easy: { label: 'קל', emoji: '🟢', hint: 'לקטנים', categories: ['שם', 'חיה', 'מאכל', 'צבע', 'עיר'], letters: 'אבגדהולמנסקרשת' },

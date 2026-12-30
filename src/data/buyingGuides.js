@@ -357,7 +357,7 @@ export const BUYING_GUIDES = [
       'קונים ציוד מתכלה (טושים, כיסי למינציה) בכמות לשנה שלמה — יוצא זול יותר.',
     ],
     related: [
-      { label: 'מתחם לכיתה — כל הכלים', href: '/classroom' },
+      { label: 'חדר מורים — כל הכלים', href: '/classroom' },
       { label: 'שלטים לכיתה להדפסה', href: '/printables/classroom-signs' },
       { label: 'תבניות למורה', href: '/printables/teacher-templates' },
       { label: 'טיימר לכיתה', href: '/tools/countdown-timer' },

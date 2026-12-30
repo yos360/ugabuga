@@ -1,5 +1,6 @@
 // UGABUGA paid products (owner 16.12.2026): Tranzila terminal "alufugabuga", shekels, one-time payments.
 import { IQ_TIERS, BRAIN_FULL, FIVE_SUM, PASS_SUM } from '../../../src/utils/iqReport.js'
+import { TUTOR_PRICE } from '../../../src/tutor/ug.js'
 export const TERMINAL = 'alufugabuga'
 export const PACKS = {
   // Owner 27.12.2026: one test 3 shekels, two tests 5 (the second one with new questions), ten tests 10 (nine to give away with one link).
@@ -35,6 +36,8 @@ export const PACKS = {
   brain: { sum: BRAIN_FULL, name: 'שכל חד: אימון מוח ל-30 יום', page: '/brain/', meta: s => s === '' },
   iq5: { sum: FIVE_SUM, name: 'חמישה מבחני IQ עם הציונים', page: '/iq-test', meta: s => s === '' },
   brainpass: { sum: PASS_SUM, name: 'שכל חד ל-30 יום וחמישה מבחני IQ', page: '/iq-test', meta: s => s === '' },
+  // Owner 30.12.2026: אחד על אחד for private tutors, 30 days without a limit of students. meta = the teacher's id (src/tutor/server.js).
+  tutor: { sum: TUTOR_PRICE, name: 'אחד על אחד, 30 יום', page: '/one-on-one/desk', meta: s => /^[a-f0-9]{20}$/.test(s) },
   test: { sum: '1', name: 'תשלום בדיקה', page: '/', meta: () => true },
 }
 export const tokenOk = t => /^[a-f0-9]{24}$/.test(String(t || ''))

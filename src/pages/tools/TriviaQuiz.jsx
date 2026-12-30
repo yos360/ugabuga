@@ -34,7 +34,7 @@ const triviaBody = [
   'טריוויה משתלבת טוב במיוחד לצד ארץ עיר אונליין — שני המשחקים דורשים חשיבה מהירה וידע כללי, אבל בפורמטים שונים, כך שהחלפה ביניהם שומרת על עניין לאורך זמן.',
   'טיפ מעשי לתכנון: קובעים מראש כמה סיבובים ישוחקו, במקום להמשיך "עד שנמאס".',
 ]
-const triviaRelated = [ { label: 'שאלות טריוויה עם תשובות', href: '/trivia/with-answers' }, { label: 'חידות לילדים', href: '/tools/riddles' }, { label: 'ארץ עיר אונליין', href: '/tools/eretz-ir' }, { label: 'מתחם לכיתה', href: '/classroom' } ]
+const triviaRelated = [ { label: 'שאלות טריוויה עם תשובות', href: '/trivia/with-answers' }, { label: 'חידות לילדים', href: '/tools/riddles' }, { label: 'ארץ עיר אונליין', href: '/tools/eretz-ir' }, { label: 'חדר מורים', href: '/classroom' } ]
 
 function makePlayers(names) {
   return names.map((name, index) => ({

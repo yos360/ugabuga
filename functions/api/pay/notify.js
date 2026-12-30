@@ -4,6 +4,8 @@ import { tokenOk } from './_packs.js'
 import { sendAccess, slugForPack } from '../course/_access.js'
 import { rsvpProSync } from '../pro.js'
 import { sendBrain } from '../brain.js'
+import { passPaid } from '../../../src/tutor/server.js'
+import { tutorSite } from '../../../src/tutor/ug.js'
 const run = async ({ request, env }) => {
   const u = new URL(request.url), f = Object.fromEntries(u.searchParams)
   try {
@@ -27,6 +29,8 @@ const run = async ({ request, env }) => {
   if (courseSlug && email) await sendAccess(env, email, courseSlug, o, u.origin)
   // "שכל חד": the personal link by email, so the thirty days survive a new phone.
   if (room && to) await sendBrain(env, to, o, u.origin, r.pack === 'brainpass')
+  // אחד על אחד: thirty more days for this teacher.
+  if (r.pack === 'tutor') await passPaid(env, tutorSite(env), r.meta, o)
   // RSVP Pro: the answer limit lives in Supabase, so the paid event is marked there too.
   if (r.pack === 'rsvp_pro') await rsvpProSync(env, r.meta)
   return new Response('ok')

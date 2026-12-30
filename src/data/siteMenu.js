@@ -153,11 +153,12 @@ export const MENU_DOMAINS = [
   {
     id: 'learn', label: SECTION.learn, icon: '🏫', to: '/learn',
     landingLabel: 'בית ספר — כל המקצועות',
-    prefixes: ['/learn', '/news', '/math', '/letters', '/words', '/english', '/abc', '/languages', '/typing', '/excel', '/courses', '/logic-puzzles', '/classroom/first-grade', '/printables/math-worksheets', '/printables/math-order-puzzles', '/printables/money-worksheets', '/printables/hebrew-letters', '/printables/abc-letters', '/printables/singular-plural-verbs-workbook', '/speech', '/classroom', '/teachers', '/hw', '/secret-friend', '/thank-you-wall', '/q', '/g', '/w', '/gan', '/planner', '/path', '/tutoring'],
+    prefixes: ['/learn', '/one-on-one', '/news', '/math', '/letters', '/words', '/english', '/abc', '/languages', '/typing', '/excel', '/courses', '/logic-puzzles', '/classroom/first-grade', '/printables/math-worksheets', '/printables/math-order-puzzles', '/printables/money-worksheets', '/printables/hebrew-letters', '/printables/abc-letters', '/printables/singular-plural-verbs-workbook', '/speech', '/classroom', '/teachers', '/hw', '/secret-friend', '/thank-you-wall', '/q', '/g', '/w', '/gan', '/planner', '/path', '/tutoring'],
     groups: [
       {
-        title: 'למורים ולכיתה', icon: '🧑‍🏫', to: '/classroom',
+        title: 'חדר מורים', icon: '🧑‍🏫', to: '/classroom',
         items: [
+          { to: '/one-on-one', label: 'אחד על אחד: שיעור פרטי', icon: '✏️' },
           { to: '/planner', label: 'מערכת השעות — שיעור מוכן לכל שעה', icon: '🗓️' },
           { to: '/classroom/this-week', label: 'השבוע בכיתה שלי', icon: '🗓️' },
           { to: '/classroom/ten-minutes', label: 'שיעור בעוד 10 דקות', icon: '⏱️' },

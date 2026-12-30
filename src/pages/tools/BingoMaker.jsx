@@ -11,7 +11,7 @@ const bingoBody = [
   'השימוש הכי טוב בכלי הזה הוא בפתיחה של אירוע שבו לא כולם מכירים אחד את השני: כיתה חדשה בתחילת שנה, קייטנה ביום הראשון, או מפגש הורים-ילדים. הכרטיס עצמו נותן לכל ילד תירוץ ברור לגשת למישהו ולדבר איתו.',
   'אחרי שהבינגו מסתיים, שווה לעבור ישר למשחק היכרות נוסף כדי לנצל את המומנטום — פנטומימה או מי אני? עובדים טוב כהמשך.',
 ]
-const bingoRelated = [ { label: 'משחקי היכרות ושוברי קרח', href: '/games/icebreaker' }, { label: 'מתחם לכיתה', href: '/classroom' }, { label: 'משחקי יום הולדת', href: '/games/birthday' } ]
+const bingoRelated = [ { label: 'משחקי היכרות ושוברי קרח', href: '/games/icebreaker' }, { label: 'חדר מורים', href: '/classroom' }, { label: 'משחקי יום הולדת', href: '/games/birthday' } ]
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import Badge from '../../components/ui/Badge'
 import PrintPreview from '../../components/ui/PrintPreview'

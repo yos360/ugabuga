@@ -37,3 +37,4 @@ out/
 public/calendar/shabbat-*.ics
 public/calendar/weekly-*.ics
 public/calendar/school-holidays-*.ics
+.wrangler

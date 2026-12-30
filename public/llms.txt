@@ -11,18 +11,64 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 
 ## למורות ולגננות — כלים חינמיים לכיתה
 
-- [מתחם לכיתה](https://ugabuga.co.il/classroom): כל הכלים למורות ולגננות במקום אחד, בחינם ובלי הרשמה
+- [אחד על אחד](https://ugabuga.co.il/one-on-one): מערכת למורים פרטיים: לוח משותף בזמן אמת ותרגילים מוכנים לפי כיתה ונושא ליד Google Meet, הזמנות ותזכורות במייל, כרטיסיות שיעורים ושיעורי בית. תלמיד אחד בחינם, 39 ש״ח ל־30 יום בלי הגבלה, בלי עמלה
+- [חדר מורים](https://ugabuga.co.il/classroom): כל הכלים למורות ולגננות במקום אחד, בחינם ובלי הרשמה
 - [בוגה לייב](https://ugabuga.co.il/live): חידון חי לכיתה: המורה מציגה שאלות על הלוח והתלמידים עונים מהטלפון (כמו קהוט, בעברית ובחינם)
+- [לוח הכיתה](https://ugabuga.co.il/classroom/board): לוח למקרן עם טיימר, בוחר שמות, קבוצות, רמזור, מד רעש ו-10 משחקי כיתה, בחינם
+- [חימום לפני השיעור](https://ugabuga.co.il/classroom/warm-up): הפסקת תנועה של 2–5 דקות על המקרן, עם טיימר: חימום ספורטיבי, חשבון בתנועה, Simon says באנגלית ונשימות להרגעה
 - [מבחן אמריקאי אונליין](https://ugabuga.co.il/classroom/quiz): בונים מבחן, שולחים קישור לתלמידים ורואים ציונים
 - [בוגה־פדיה](https://ugabuga.co.il/bugapedia): אנציקלופדיה לילדים: שואלים שאלה ומקבלים תשובה קצרה ומדויקת בעברית, לפי מקצוע
 - [מחולל תשבצים ותפזורות](https://ugabuga.co.il/tools/crossword-maker): מכינים דף משימה מהמילים של השיעור ומדפיסים
-- [מחולל תפזורת מילים](https://ugabuga.co.il/tools/word-search-maker): תפזורת מותאמת לשיעור, להדפסה
 - [הכנה לכיתה א׳](https://ugabuga.co.il/classroom/first-grade): משחקים וחוברת הכנה להדפסה
 - [הבנת הנקרא לפי כיתה (א׳–ח׳)](https://ugabuga.co.il/learn/reading): קטעים עם שאלות, הקראה בקול ודפים להדפסה
 - [דפי עבודה בחשבון](https://ugabuga.co.il/printables/math-worksheets): מחולל דפים לכיתה א׳–ב׳, עם דף תשובות לבדיקה
 - [משחקים לכיתה](https://ugabuga.co.il/games/classroom): משחקי פתיחה, הפסקה וחזרה על החומר, עם הוראות
 - [הרשמה לאספות הורים](https://ugabuga.co.il/parent-meetings): ההורים בוחרים שעה בקישור אחד
 - [גמד וענק](https://ugabuga.co.il/secret-friend): הגרלת שמות לכיתה
+- [הגרלת משלוח מנות לכיתה](https://ugabuga.co.il/holidays/purim/mishloach-manot-draw): מי נותן למי: מגרילים את שמות הילדים, וכל הורה מקבל קישור אישי בוואטסאפ; פורים 2027 ביום שלישי 23.3
+- [בוגה לייב לפורים](https://ugabuga.co.il/live?topic=purim): חידון פורים חי לכיתה: 42 שאלות על מגילת אסתר ומצוות החג בשלוש רמות, עונים מהטלפונים
+
+## חנוכה 2026 — משחקים, שירים, חוברות לכל כיתה וחידון חי
+
+- [אזור חנוכה](https://ugabuga.co.il/holidays/hanukkah): כל חנוכה לילדים במקום אחד: משחקים, שירים, לימודים, דפי עבודה וחידון חי לכיתה; נר ראשון ביום שישי 4.12.2026 בערב
+- [החנוכייה המשותפת](https://ugabuga.co.il/hanukkiah): כל המשפחה או הכיתה מדליקה יחד: פותחים חנוכייה, שולחים קישור בוואטסאפ, ובכל ערב כל אחד מדליק נר מהטלפון עם שמו
+- [בוגה לייב לט״ו בשבט](https://ugabuga.co.il/live?topic=tu-bishvat): חידון חי לכיתה או למשפחה: עונים מהטלפונים והמסך הגדול מראה מי מוביל
+- [חוברת חנוכה לגן ולכיתות א׳–ב׳](https://ugabuga.co.il/booklets/hanukkah): 15 עמודים להדפסה
+- [חוברת חנוכה לכיתה א׳](https://ugabuga.co.il/booklets/hanukkah-grade-1): סיפור בניקוד, אותיות הסביבון וחשבון עד 20, עם דף תשובות
+- [חוברת חנוכה לכיתה ב׳](https://ugabuga.co.il/booklets/hanukkah-grade-2): הבנת הנקרא, בעיות מילוליות ומשחק סביבון, עם דף תשובות
+- [חוברת חנוכה לכיתה ג׳](https://ugabuga.co.il/booklets/hanukkah-grade-3): הבנת הנקרא, כפל וחילוק וכתיבה, עם דף תשובות
+- [חוברת חנוכה לכיתה ד׳](https://ugabuga.co.il/booklets/hanukkah-grade-4): ציר זמן, החשמונאים והמתייוונים ופסקת טיעון, עם דף תשובות
+- [חוברת חנוכה לכיתות ה׳–ו׳](https://ugabuga.co.il/booklets/hanukkah-grade5): הבנת הנקרא, תשבץ, חידות וגימטריה
+- [חוברת חנוכה לכיתה ו׳](https://ugabuga.co.il/booklets/hanukkah-grade-6): הלניזם ויהדות, השוואת מקורות ואחוזים, עם דף תשובות
+- [חוברת חנוכה לחטיבת הביניים](https://ugabuga.co.il/booklets/hanukkah-middle-school): ממלכת החשמונאים, השוואת מקורות והסתברות בסביבון
+- [שירי חנוכה](https://ugabuga.co.il/holidays/hanukkah/songs): סביבון, כד קטן, באנו חושך לגרש, מעוז צור ועוד
+- [סביבון וירטואלי](https://ugabuga.co.il/holidays/hanukkah/sevivon): מסובבים בלחיצה, עם ניקוד לכל המשפחה
+- [לומדים על ט״ו בשבט](https://ugabuga.co.il/holidays/tu-bishvat/learn): 10 סיכומים לתלמידים, דפי עבודה ומבחן עם מחוון
+- [מערכי מפגש לט״ו בשבט בגן](https://ugabuga.co.il/holidays/tu-bishvat/circle-time): 6 מערכי מעגל של 20 דקות
+- [סיפורים לט״ו בשבט לגן](https://ugabuga.co.il/holidays/tu-bishvat/kindergarten-stories): 4 סיפורים מקוריים עם חוברת להדפסה
+- [מערכי מפגש לפורים בגן](https://ugabuga.co.il/holidays/purim/circle-time): 6 מערכי מעגל של 20 דקות
+- [סיפורים לפורים לגן](https://ugabuga.co.il/holidays/purim/kindergarten-stories): 4 סיפורים מקוריים עם חוברת להדפסה
+- [ברכות לפורים ופתקים למשלוח מנות](https://ugabuga.co.il/holidays/purim/greetings): 30 ברכות וכרטיסים להדפסה
+- [חשבון של פורים](https://ugabuga.co.il/holidays/purim/math): בעיות מילוליות מגן עד כיתה ו׳, עם דף תשובות
+- [חשבון של פסח](https://ugabuga.co.il/holidays/pesach/math): בעיות מילוליות מגן עד כיתה ו׳, עם דף תשובות
+- [תפזורת פסח](https://ugabuga.co.il/holidays/pesach/word-search): 3 רמות להדפסה עם פתרון
+- [מצא את הזהה לפסח](https://ugabuga.co.il/holidays/pesach/match-game): משחק קלפים על המסך ולהדפסה
+- [חיפוש אפיקומן](https://ugabuga.co.il/holidays/pesach/afikoman): כרטיסי רמזים להדפסה לגן, לכיתות א׳–ג׳ ולכיתות ד׳–ו׳
+- [חדר בריחה לפסח](https://ugabuga.co.il/holidays/pesach/escape-room): 5 תחנות לפי סיפור יציאת מצרים, לגן ולכיתות ג׳–ו׳, על המקרן או להדפסה
+- [לומדים על פסח](https://ugabuga.co.il/holidays/pesach/learn): 10 סיכומים על יציאת מצרים וליל הסדר, דפי עבודה ומבחן עם מחוון
+- [מערכי מפגש לפסח בגן](https://ugabuga.co.il/holidays/pesach/circle-time): 6 מערכי מעגל של 20 דקות
+- [סיפורים לפסח לגן](https://ugabuga.co.il/holidays/pesach/kindergarten-stories): 4 סיפורים מקוריים עם חוברת להדפסה
+- [ברכות לפסח](https://ugabuga.co.il/holidays/pesach/greetings): 30 ברכות קצרות וכרטיסים להדפסה
+- [חוברות פסח לכל כיתה](https://ugabuga.co.il/booklets/pesach-grade-2): מהגן ועד חטיבת הביניים, עם דף תשובות
+- [תפזורת פורים](https://ugabuga.co.il/holidays/purim/word-search): 3 רמות להדפסה עם פתרון
+- [מצא את הזהה לפורים](https://ugabuga.co.il/holidays/purim/match-game): משחק קלפים על המסך ולהדפסה
+- [חדר בריחה לפורים](https://ugabuga.co.il/holidays/purim/escape-room): 5 תחנות לפי המגילה, לגן ולכיתות ג׳–ו׳, על המקרן או להדפסה
+- [לומדים על פורים](https://ugabuga.co.il/holidays/purim/learn): 10 סיכומים על מגילת אסתר ומנהגי החג, דפי עבודה ומבחן עם מחוון
+- [חדר בריחה לט״ו בשבט](https://ugabuga.co.il/holidays/tu-bishvat/escape-room): לגן ולכיתות ג׳–ו׳, על המקרן או להדפסה
+- [חשבון של ט״ו בשבט](https://ugabuga.co.il/holidays/tu-bishvat/math): בעיות מילוליות מגן עד כיתה ו׳, עם דף תשובות
+- [תפזורת ט״ו בשבט](https://ugabuga.co.il/holidays/tu-bishvat/word-search): 3 רמות להדפסה עם פתרון
+- [חדר בריחה לחנוכה](https://ugabuga.co.il/holidays/hanukkah/escape-room): לכיתה על המקרן או להדפסה
+- [חימום חנוכה לפני השיעור](https://ugabuga.co.il/classroom/warm-up): סביבון, נרות ומכבים בתנועה, 3 דקות על המקרן
 
 ## עמודים מרכזיים
 
@@ -33,6 +79,8 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 - [אותיות בכתב יד](https://ugabuga.co.il/letters/cursive): טבלת דפוס וכתב, מדפוס לכתב ודפי תרגול
 - [חשבון לפי כיתה (א׳–י״ב)](https://ugabuga.co.il/math): תרגול, מבחנים ודפי עבודה עם תשובות
 - [דפי עבודה בחשבון לכיתה א׳–ב׳](https://ugabuga.co.il/printables/math-worksheets): חיבור וחיסור עד 10 ועד 20
+- [חשבון בכסף לכיתות א׳–ג׳](https://ugabuga.co.il/printables/money-worksheets): דפי עבודה בקניות ועודף עם תשובות, וכסף משחק לגזירה
+- [מבדקים קצרים בחשבון לכיתה ב׳](https://ugabuga.co.il/math/tests/grade-2/short-quizzes): עמוד לכל נושא, שתי גרסאות ודף תשובות
 - [חוברות עבודה להדפסה](https://ugabuga.co.il/booklets): חוברות PDF חינמיות לפי גיל וכיתה: קריאה וניקוד, חשבון, אנגלית וחגים, חלקן נבנו לפי בקשת הורים ומורות
 - [ועד הורים](https://ugabuga.co.il/vaad): כל הכלים לוועד הכיתה והגן בחינם: גבייה, מתנות, ימי מכירה ורעיונות לגיוס כסף
 - [הבנת הנקרא לפי כיתה (א׳–ח׳)](https://ugabuga.co.il/learn/reading): קטעים עם שאלות ותשובות
@@ -59,6 +107,18 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 - [מתנה לגננת ולמורה לסוף שנה — 10 רעיונות שעובדים](https://ugabuga.co.il/recommended/teacher-gift): 10 סוגי מתנות לגננת, לסייעת ולמורה לסוף השנה: מתנה אישית מהילד או מתנה כיתתית אחת, מה עדיף להשאיר בחנות ואיך לחסוך.
 - [מה לקנות לחנוכה לילדים — חנוכייה, סביבונים ומתנות](https://ugabuga.co.il/recommended/hanukkah): מה כדאי לקנות לחנוכה עם ילדים: חנוכייה משלהם, סביבונים, ציוד ליצירה ולאפייה ומתנות לחופשה — עם כללי בטיחות לנרות.
 
+## משחקים בחינם ללא פרסומות בזמן המשחק
+
+- [החיים הטובים — מועדון למבוגרים 60 פלוס](https://ugabuga.co.il/60-plus): בחינם ובלי הרשמה, באותיות גדולות: חידה ושאלת זיכרונות לכל בוקר, תשבץ יומי, קלפים, נגן תקליטים בסגנונות של פעם ומשחקי שכונה לשחק עם הנכדים.
+- [הזמן שלי — משחקי חשיבה ופנאי](https://ugabuga.co.il/adults/my-time): משחקים מקוריים בעברית, ללא הרשמה או הורדה וללא פרסומות בזמן המשחק. הטלפון והמחשב נתמכים.
+- [משחק רפסודה בנהר — בוגה בנהר](https://ugabuga.co.il/online-games/river-rush): מנווטים בנהר, אוספים פירות ומתחמקים ממכשולים. חינם וללא פרסומות בזמן המשחק.
+- [משחק פינוי מסלולים — בוגה: דרך הבריחה](https://ugabuga.co.il/online-games/lane-escape): משחררים כל מסלול בכיוון החץ ומפנים את הלוח. חינם וללא פרסומות בזמן המשחק.
+- [משחק כדור תלת־ממדי — מסע הגבישים של בוגה](https://ugabuga.co.il/online-games/crystal-trail): מגלגלים כדור בין איים תלת־ממדיים ומפעילים שערים. חינם וללא פרסומות בזמן המשחק.
+- [משחק קוביות תלת־ממדי — בוגה – קוביות במסלול](https://ugabuga.co.il/online-games/orbit-cubes): מסובבים את מערך הקריסטלים ומשגרים קוביות כשהדרך פנויה. חינם וללא פרסומות בזמן המשחק.
+- [משחק התאמת אריחים — מגדלי הסמלים של בוגה](https://ugabuga.co.il/online-games/symbol-towers): מתאימים זוגות של אותיות, מספרים וצורות ומפנים את המגדל. חינם וללא פרסומות בזמן המשחק.
+- [משחק חיצים ומבוכים — אטלס החיצים של בוגה](https://ugabuga.co.il/online-games/arrow-atlas): פנו מסלולים מתפתלים מהמפה, חקרו ושברו את השיא. חינם וללא פרסומות בזמן המשחק.
+- [משחק מיון טבעות בתלת־ממד — מגדלי הטבעות של בוגה](https://ugabuga.co.il/online-games/prism-stacks): מסובבים את הגן בתלת־ממד וממיינים טבעות לפי צבע וסמל. חינם וללא פרסומות בזמן המשחק.
+
 ## משחקים
 
 - [כל המשחקים](https://ugabuga.co.il/games)
@@ -84,6 +144,8 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 - [מכפילים עד 2048](https://ugabuga.co.il/online-games/merge-2048)
 - [מסיבת בלוקים](https://ugabuga.co.il/online-games/block-puzzle)
 - [פקק תנועה](https://ugabuga.co.il/online-games/traffic-jam)
+- [מרוץ מכוניות — חדש!](https://ugabuga.co.il/online-games/car-race)
+- [משחק הלבשה — חדש!](https://ugabuga.co.il/online-games/dress-up)
 - [סוליטר](https://ugabuga.co.il/online-games/solitaire)
 - [סוליטר עכביש](https://ugabuga.co.il/online-games/spider-solitaire)
 - [שולה מוקשים](https://ugabuga.co.il/online-games/minesweeper)
@@ -107,7 +169,6 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 - [וורד אונליין — מסמכים ותבניות](https://ugabuga.co.il/tools/document)
 - [כלי PDF — איחוד, פיצול, דחיסה, וורד](https://ugabuga.co.il/tools/pdf)
 - [קורות חיים](https://ugabuga.co.il/tools/resume)
-- [מונטאז׳ תמונות ומצגת עם מוזיקה](https://ugabuga.co.il/tools/memory-movie): הופך תמונות וסרטונים למונטאז׳ או למצגת לאירוע, עם פתיח ומוזיקה מקורית; עד 10 תמונות בחינם ב־Full HD ובלי הרשמה, ומעבר לזה תשלום אחד מ־10 ₪ בלי מנוי
 - [עורך תמונות](https://ugabuga.co.il/tools/image)
 - [סידור משמרות ותורנויות](https://ugabuga.co.il/tools/shifts)
 - [המרת מטבע](https://ugabuga.co.il/tools/currency)
@@ -141,6 +202,9 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 - [בן כמה אני?](https://ugabuga.co.il/tools/age-calculator)
 - [אימוג׳י וסמיילים להעתקה](https://ugabuga.co.il/emoji)
 - [מחשבון גימטריה](https://ugabuga.co.il/tools/gematria)
+- [מבחן IQ קשה](https://ugabuga.co.il/iq-test)
+- [שכל חד: אימון מוח](https://ugabuga.co.il/brain-training)
+- [המשחק היומי: תשובה נדירה](https://ugabuga.co.il/rare-answer)
 - [אמת או בוגה](https://ugabuga.co.il/tools/truth-or-buga)
 - [סובב את הבקבוק](https://ugabuga.co.il/tools/spin-the-bottle)
 - [מה לצייר?](https://ugabuga.co.il/tools/drawing-prompt)
@@ -156,6 +220,7 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 - [חידוני טריוויה לפי נושא](https://ugabuga.co.il/trivia/topics)
 - [שאלות טריוויה עם תשובות](https://ugabuga.co.il/trivia/with-answers)
 - [חידות לפי נושא וגיל](https://ugabuga.co.il/riddles/topics)
+- [חידת הצורות](https://ugabuga.co.il/riddles/shapes)
 - [בדיחות לילדים](https://ugabuga.co.il/jokes/topics)
 - [בדיחות קרש](https://ugabuga.co.il/jokes/keresh)
 - [שאלות לשיחה ולמשחק](https://ugabuga.co.il/questions)
@@ -168,13 +233,19 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 
 - [בית ספר — כל המקצועות](https://ugabuga.co.il/learn)
 
-### למורים ולכיתה
+### חדר מורים
+- [אחד על אחד: שיעור פרטי](https://ugabuga.co.il/one-on-one)
 - [מערכת השעות — שיעור מוכן לכל שעה](https://ugabuga.co.il/planner)
+- [השבוע בכיתה שלי](https://ugabuga.co.il/classroom/this-week)
+- [שיעור בעוד 10 דקות](https://ugabuga.co.il/classroom/ten-minutes)
+- [בוגה של השבוע](https://ugabuga.co.il/week)
+- [קופסה מוכנה לשבת, לחג או לכיתה](https://ugabuga.co.il/box)
 - [חומרים לפי כיתה](https://ugabuga.co.il/classroom/by-grade)
 - [לגננת — כל מה שצריך לגן](https://ugabuga.co.il/gan)
 - [שיעורי בית אינטראקטיביים](https://ugabuga.co.il/teachers)
 - [מבחן אמריקאי אונליין](https://ugabuga.co.il/classroom/quiz)
 - [קבצים לרכזות, לכיתה ולגן](https://ugabuga.co.il/printables/teacher-templates)
+- [דרכון קריאה](https://ugabuga.co.il/printables/reading-passport)
 - [כוכב/ת השבוע — תעודה](https://ugabuga.co.il/printables/star-of-the-week)
 - [גמד וענק — הגרלת שמות](https://ugabuga.co.il/secret-friend)
 - [קיר ברכות לגננת ולמורה](https://ugabuga.co.il/thank-you-wall)
@@ -192,6 +263,7 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 - [משחק לוח הכפל](https://ugabuga.co.il/learn/multiplication-game)
 - [אתגר לוח הכפל בדקה](https://ugabuga.co.il/learn/times-tables)
 - [דפי עבודה בחשבון](https://ugabuga.co.il/printables/math-worksheets)
+- [חשבון בכסף](https://ugabuga.co.il/printables/money-worksheets)
 - [פותרים ומסדרים](https://ugabuga.co.il/printables/math-order-puzzles)
 - [תשבצי היגיון](https://ugabuga.co.il/logic-puzzles)
 
@@ -202,6 +274,7 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 - [כיתות ז׳–ט׳ — רמת ביניים](https://ugabuga.co.il/learn/english/grade-7)
 - [כיתות י׳–י״ב — בגרות](https://ugabuga.co.il/learn/english/grade-10)
 - [דקדוק באנגלית — הסבר, חידון ודף עבודה](https://ugabuga.co.il/learn/english-grammar)
+- [דפי עבודה בזמנים באנגלית](https://ugabuga.co.il/learn/english-grammar/worksheets)
 - [אנסין באנגלית — תרגול ומבחנים](https://ugabuga.co.il/unseen/english)
 - [קטעי קריאה עם מילון לכל מילה](https://ugabuga.co.il/learn/english-reading)
 - [חוברות אנגלית להדפסה](https://ugabuga.co.il/booklets)
@@ -212,6 +285,8 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 
 ### עברית, לשון וקריאה
 - [לשון עברית](https://ugabuga.co.il/learn/lashon)
+- [ספרות: שירה, סיפור, מחזה ויוצרים](https://ugabuga.co.il/learn/literature)
+- [ערבית: אותיות, תנועות, מספרים ומילים ראשונות](https://ugabuga.co.il/learn/arabic)
 - [חוברת יחיד ורבים ופעלים](https://ugabuga.co.il/printables/singular-plural-verbs-workbook)
 - [לימוד אותיות בעברית](https://ugabuga.co.il/letters)
 - [משחק אותיות לגן](https://ugabuga.co.il/letters/game)
@@ -220,6 +295,9 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 - [נקדן אוטומטי](https://ugabuga.co.il/tools/nakdan)
 - [מקלדת ניקוד](https://ugabuga.co.il/tools/nikud-keyboard)
 - [הבנת הנקרא](https://ugabuga.co.il/learn/reading)
+- [ספרים עם דפי עבודה](https://ugabuga.co.il/books)
+- [סיפור אחד בתשע רמות](https://ugabuga.co.il/learn/reading/nine-levels)
+- [חדשות לילדים — סיפור אמיתי כל יום](https://ugabuga.co.il/news)
 - [אנסין — אנגלית ועברית](https://ugabuga.co.il/unseen)
 - [מילון לתלמידים](https://ugabuga.co.il/dictionary)
 - [כרטיסיות לימוד](https://ugabuga.co.il/learn/flashcards)
@@ -255,15 +333,23 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 
 ### מקצועות
 - [תנ״ך לילדים](https://ugabuga.co.il/learn/tanakh)
+- [יהדות: שבת, בית כנסת, משנה ומעגל החיים](https://ugabuga.co.il/learn/judaism)
 - [מדע וטכנולוגיה](https://ugabuga.co.il/learn/science)
 - [היסטוריה](https://ugabuga.co.il/learn/history)
 - [גאוגרפיה ומולדת](https://ugabuga.co.il/learn/geography)
 - [אזרחות וחברה](https://ugabuga.co.il/learn/civics)
+- [גאומטריה: זוויות, שטח, מעגל ופיתגורס](https://ugabuga.co.il/learn/geometry)
+- [איך לומדים? מבחנים, סיכום ועבודת חקר](https://ugabuga.co.il/learn/study-skills)
+- [רגשות וכישורי חיים](https://ugabuga.co.il/learn/life-skills)
 - [שפות: ערבית, צרפתית, ספרדית, רוסית, אמהרית](https://ugabuga.co.il/languages)
 - [הקלדה עיוורת](https://ugabuga.co.il/typing)
 - [מבחן מהירות הקלדה](https://ugabuga.co.il/typing/test)
+- [מבחן זיכרון](https://ugabuga.co.il/tools/number-memory-test)
+- [מבחן זמן תגובה](https://ugabuga.co.il/tools/reaction-test)
+- [מבחן קליקים (CPS)](https://ugabuga.co.il/tools/cps-test)
 - [קורס אקסל](https://ugabuga.co.il/excel)
-- [כל הקורסים החינמיים](https://ugabuga.co.il/courses)
+- [כל הקורסים בעברית](https://ugabuga.co.il/courses)
+- [עבודות בתנ״ך](https://ugabuga.co.il/printables/tanakh-projects)
 - [עבודת שורשים](https://ugabuga.co.il/printables/roots-project)
 
 ## עולם ותחביבים
@@ -277,8 +363,11 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 - [חידון דגלים](https://ugabuga.co.il/flags/quiz)
 - [בירות ודגלים](https://ugabuga.co.il/discover/capitals)
 - [מערכת השמש](https://ugabuga.co.il/discover/solar-system)
-- [החלל — כוכבי לכת, כוכבים ואסטרונאוטים](https://ugabuga.co.il/learn/space)
+- [החלל לילדים](https://ugabuga.co.il/learn/space)
 - [כדור הארץ — רעידות אדמה, הרי געש ועננים](https://ugabuga.co.il/learn/earth-science)
+- [מזג אוויר ועונות השנה: גשם, רוח, ברקים ותחזית](https://ugabuga.co.il/learn/weather)
+- [כימיה לילדים: אטומים, יסודות והטבלה המחזורית](https://ugabuga.co.il/learn/chemistry)
+- [פיזיקה לילדים: כוחות, אנרגיה וחשמל](https://ugabuga.co.il/learn/physics)
 - [ממציאים והמצאות — מי המציא את המטוס, הטלפון והנורה](https://ugabuga.co.il/learn/inventors)
 - [מקומות מפורסמים בעולם — האוורסט, האמזונס וים המלח](https://ugabuga.co.il/learn/world-wonders)
 - [עמים ושבטים בעולם — אינואיט, מאורים, בדואים ועוד](https://ugabuga.co.il/learn/peoples)
@@ -290,6 +379,7 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 - [מדינות העולם: בירות, גבולות, שפות ודגלים](https://ugabuga.co.il/learn/countries)
 - [עובדות על חיות](https://ugabuga.co.il/animals)
 - [עולם החי לעומק: כרישים, נחשים, עכבישים](https://ugabuga.co.il/learn/animals)
+- [חרקים לילדים](https://ugabuga.co.il/learn/insects)
 - [פירות וירקות: פרי או ירק? מאיפה הגיעו](https://ugabuga.co.il/learn/fruits-vegetables)
 - [בוטניקה וגינון: צמחים, פרחי בר וגינת ירק](https://ugabuga.co.il/learn/botany)
 - [ציפורים: נדידה, קנים וציפורי ישראל](https://ugabuga.co.il/learn/birds)
@@ -314,7 +404,11 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 - [וידאו וקולנוע — מצלמים ועורכים סרטון](https://ugabuga.co.il/learn/video)
 
 ### סקרנות
+- [הורוסקופ יומי לילדים](https://ugabuga.co.il/horoscope)
 - [מזלות לילדים](https://ugabuga.co.il/learn/zodiac)
+- [מקצועות לילדים](https://ugabuga.co.il/learn/professions)
+- [כסף לילדים: חיסכון, תקציב, בנק וריבית](https://ugabuga.co.il/learn/money)
+- [כלי תחבורה](https://ugabuga.co.il/learn/transportation)
 - [עדות ישראל](https://ugabuga.co.il/learn/communities)
 - [איך מכינים את זה?](https://ugabuga.co.il/learn/how-its-made)
 - [דינוזאורים לילדים](https://ugabuga.co.il/learn/dinosaurs)
@@ -336,10 +430,12 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 - [מבוכים להדפסה](https://ugabuga.co.il/printables/mazes)
 - [אוריגמי לילדים — קיפולי נייר](https://ugabuga.co.il/origami)
 - [אימוג׳י סטודיו](https://ugabuga.co.il/tools/emoji-studio)
+- [הדפסת תלת־ממד — חדש!](https://ugabuga.co.il/3d-print)
 
 ### מחוללים
 - [מחולל תשבצים](https://ugabuga.co.il/tools/crossword-maker)
 - [מחולל תפזורת](https://ugabuga.co.il/tools/word-search-maker)
+- [מבחן אוצר מילים באנגלית](https://ugabuga.co.il/tools/vocab-quiz-maker)
 - [מחולל בינגו](https://ugabuga.co.il/tools/bingo-maker)
 - [מחולל דפי עבודה](https://ugabuga.co.il/tools/worksheet-maker)
 
@@ -358,33 +454,6 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 - [פתקים לקופסת האוכל](https://ugabuga.co.il/printables/lunchbox-notes)
 - [רשימת ציוד לבית הספר](https://ugabuga.co.il/printables/school-supplies-list)
 
-## הורוסקופ
-
-- [הורוסקופ יומי לילדים](https://ugabuga.co.il/horoscope): 12 מזלות, חדש בכל יום: מחשבה טובה, חברים ובית ספר ומשימה קטנה. לכיף בלבד, בלי תחזיות
-
-## ברכות ותפילות
-
-- [כל הברכות והתפילות](https://ugabuga.co.il/blessings): מאגר עם חיפוש לפי מצב בחיים: מה מברכים, מתי, ובאיזה נוסח, עם ניקוד, השמעה והדפסה
-- [ברכת המזון](https://ugabuga.co.il/blessings/birkat-hamazon): הנוסח המלא עם ניקוד בנוסח אשכנז, ספרד ועדות המזרח, עם התוספות לשבת, לראש חודש, לחגים, לחנוכה ולפורים
-- [על המחיה ובורא נפשות](https://ugabuga.co.il/blessings/meein-shalosh): מסמנים מה אכלתם ומקבלים את הנוסח המתאים: על המחיה, על הגפן, על העץ או בורא נפשות, עם ניקוד, בנוסח אשכנז ועדות המזרח.
-- [מה מברכים על כל מאכל](https://ugabuga.co.il/blessings/birkot-hanehenin): כותבים שם של מאכל ומקבלים את הברכה לפניו ואחריו: בננה, אורז, פיצה, שוקולד ועוד יותר ממאה מאכלים. כל ברכות הנהנין עם ניקוד.
-- [ברכות השחר](https://ugabuga.co.il/blessings/birkot-hashachar): ברכות השחר וברכות התורה לפי הסדר, עם ניקוד מלא, בנוסח אשכנז ועדות המזרח. בוחרים גבר או אישה, מגדילים אותיות ומדפיסים.
-- [מודה אני](https://ugabuga.co.il/blessings/modeh-ani): מודה אני לפניך, הנוסח המלא עם ניקוד והשמעה, לבן ולבת, עם הסבר קצר לילדים ודף להדפסה.
-- [אשר יצר](https://ugabuga.co.il/blessings/asher-yatzar): ברכת אשר יצר עם ניקוד, בנוסח אשכנז ועדות המזרח, באותיות גדולות. מדפיסים ותולים ליד הכיור.
-- [קריאת שמע על המיטה](https://ugabuga.co.il/blessings/kriat-shema): קריאת שמע לפני השינה עם ניקוד: ברכת המפיל, שמע ישראל, המלאך הגואל וברכת כוהנים. נוסח קצר שמתאים גם לילדים.
-- [תפילת הדרך](https://ugabuga.co.il/blessings/tefilat-haderech): תפילת הדרך המלאה עם ניקוד, בנוסח אשכנז ועדות המזרח, באותיות גדולות לטלפון. מתי אומרים ברכב, ברכבת ובמטוס, ודף להדפסה לרכב.
-- [ברכת הגומל](https://ugabuga.co.il/blessings/hagomel): הנוסח של ברכת הגומל עם ניקוד, מה הקהל עונה, ומי מברך: אחרי טיסה, מחלה, לידה או סכנה.
-- [ברכות העלייה לתורה](https://ugabuga.co.il/blessings/aliyah-latorah): ברכות העלייה לתורה לפני הקריאה ואחריה, עם ניקוד, ומי אומר כל שורה. מתאים להכנה לבר מצווה, עם השמעה ודף להדפסה.
-- [ברכות הברית](https://ugabuga.co.il/blessings/brit-mila): כל הברכות בברית מילה לפי הסדר: מה אומר האבא, מה המוהל, ומה הקהל עונה. עם ניקוד, בנוסח אשכנז ועדות המזרח, ודף להדפסה.
-- [פדיון הבן](https://ugabuga.co.il/blessings/pidyon-haben): השיחה בין הכוהן, האב והאם, והברכות של פדיון הבן, עם ניקוד ולפי הסדר. מתי עושים, למי צריך, ודף להדפסה.
-- [נשמת כל חי](https://ugabuga.co.il/blessings/nishmat-kol-chai): נשמת כל חי עם ניקוד מלא, מחולק לקטעים, בנוסח אשכנז ועדות המזרח, באותיות גדולות. מתי אומרים בתפילה ומתי אומרים כתודה.
-- [אגרת הרמב״ן](https://ugabuga.co.il/blessings/iggeret-haramban): אגרת הרמב״ן המלאה עם ניקוד, ומתחת לכל קטע הסבר קצר בעברית של היום. מתאים גם לילדים ולקריאה שבועית.
-- [פרק שירה](https://ugabuga.co.il/blessings/perek-shira): פרק שירה המלא עם ניקוד, בשישה פרקים: מה אומרים השמים, העצים, הציפורים והחיות, והמקור של כל פסוק. עם השמעה והדפסה.
-- [פרשת המן](https://ugabuga.co.il/blessings/parashat-haman): פרשת המן המלאה עם ניקוד, שמות ט״ז. אפשר לקרוא ברצף, או שניים מקרא ואחד תרגום עם אונקלוס. מתי קוראים ולמה, ודף להדפסה.
-- [שיר השירים](https://ugabuga.co.il/blessings/shir-hashirim): כל שמונת הפרקים של שיר השירים עם ניקוד ומספרי פסוקים, באותיות גדולות, עם מעבר בין פרקים והדפסה.
-- [ברכות על הטבע](https://ugabuga.co.il/blessings/birkot-hateva): הברכות על ברק, רעם, קשת בענן, ים, הרים, עצים פורחים וריח טוב. כל ברכה עם ניקוד, מתי אומרים אותה והשמעה.
-- [ברכות הבית והמצוות](https://ugabuga.co.il/blessings/birkot-habayit): מה מברכים כשקובעים מזוזה, מפרישים חלה, מטבילים כלים או לובשים בגד חדש. כל ברכה עם ניקוד, מתי אומרים אותה והשמעה.
-
 ## יום הולדת
 
 - [כל מה שצריך ליום הולדת](https://ugabuga.co.il/birthday)
@@ -392,10 +461,11 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 ### מתכננים מסיבה
 - [מחשבון מסיבה](https://ugabuga.co.il/calculator)
 - [מחולל הזמנות](https://ugabuga.co.il/invitation)
-- [אישורי הגעה בחינם](https://ugabuga.co.il/rsvp): קישור אחד לוואטסאפ, רשימת מגיעים, אלרגיות וסידור שולחנות, עד 1,000 תשובות לאירוע, בלי הרשמה ובלי תשלום
-- [רשימת הרשמה בחינם](https://ugabuga.co.il/tools/sign-up): משבצות לתורנויות, מתנדבים ופגישות הורים, כל אחד נרשם מהקישור
+- [אישורי הגעה וסידור שולחנות](https://ugabuga.co.il/rsvp)
 - [בוגה מתחתנים — מתכנן חתונה](https://ugabuga.co.il/wedding)
+- [חוברת לשולחן הילדים](https://ugabuga.co.il/wedding/kids-booklet)
 - [רשימת "מי מביא מה"](https://ugabuga.co.il/tools/bring-list)
+- [רשימת הרשמה (משבצות)](https://ugabuga.co.il/tools/sign-up)
 - [מחולל ברכות](https://ugabuga.co.il/greeting)
 - [ברכות ליום הולדת](https://ugabuga.co.il/birthday-greetings)
 - [מי נולד ביום שלי?](https://ugabuga.co.il/tools/birthday-famous)
@@ -436,9 +506,12 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 - [פרשת השבוע וחידון להדפסה](https://ugabuga.co.il/parasha)
 - [חבילת פעילויות לשבת](https://ugabuga.co.il/shabbat-activities)
 - [כניסת שבת וצאת השבת](https://ugabuga.co.il/shabbat-times)
+- [כל הברכות והתפילות](https://ugabuga.co.il/blessings)
+- [ברכת המזון](https://ugabuga.co.il/blessings/birkat-hamazon)
 - [ברכות וקריאות לחגים](https://ugabuga.co.il/holidays/blessings)
 - [משחקים לשבת](https://ugabuga.co.il/games/shabbat)
 - [לוח חופשות 2026–2027](https://ugabuga.co.il/school-holidays)
+- [מתי יום המשפחה ויום הגננת?](https://ugabuga.co.il/school-holidays/special-days)
 - [לוח שנה עברי לועזי](https://ugabuga.co.il/hebrew-calendar)
 - [יום הולדת עברי](https://ugabuga.co.il/tools/hebrew-birthday)
 - [ספירת העומר היום](https://ugabuga.co.il/omer)
@@ -456,6 +529,8 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 - [כמה עוד נשאר? טיימר לנסיעה](https://ugabuga.co.il/travel/countdown)
 - [מה לוקחים לנסיעה עם ילדים](https://ugabuga.co.il/travel/packing-list)
 - [משחקים לתור ולמסעדה](https://ugabuga.co.il/travel/waiting-games)
+- [קמפינג ראשון עם ילדים](https://ugabuga.co.il/travel/camping-with-kids)
+- [ירושלים עם ילדים](https://ugabuga.co.il/travel/jerusalem-with-kids)
 - [מה לעשות בטיסה ארוכה](https://ugabuga.co.il/travel/guides/long-flight)
 - [איך להעסיק פעוט בטיסה](https://ugabuga.co.il/travel/guides/toddler-flight)
 - [משחקים לנסיעה ארוכה ברכב](https://ugabuga.co.il/travel/guides/long-car-ride)
@@ -484,6 +559,9 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 
 ### פנאי למבוגרים
 - [פנאי למבוגרים — הכול בגדול](https://ugabuga.co.il/adults)
+- [החיים הטובים, 60 פלוס](https://ugabuga.co.il/60-plus)
+- [הזמן שלי — משחקים מרגיעים](https://ugabuga.co.il/adults/my-time)
+- [התשבץ היומי](https://ugabuga.co.il/daily-crossword)
 - [תשחצים להדפסה](https://ugabuga.co.il/adults/crosswords)
 - [מחולל מנדלות לצביעה](https://ugabuga.co.il/adults/mandalas)
 - [משחק זיכרון בקלפים גדולים](https://ugabuga.co.il/adults/memory)
@@ -514,6 +592,10 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 - [Reading and the ABC](https://ugabuga.co.il/en/reading): Short stories with read-aloud, letter tracing and picture word games.
 - [Reading comprehension passages](https://ugabuga.co.il/en/reading-comprehension): Original passages from Grade 3 to Bagrut Module G, with every answer explained, read-aloud and printable worksheets.
 - [Free online tools](https://ugabuga.co.il/en/tools): A school calculator, a Hebrew keyboard, a PDF studio, a QR code maker and touch typing.
+- [Party and group games](https://ugabuga.co.il/en/party-games): Over 100 games for birthdays, classrooms and family nights, plus card, dice and board games and ready-made treasure hunts.
+- [Printable escape rooms](https://ugabuga.co.il/en/tools/escape-rooms): 42 escape rooms for kids, teens and families, with three levels and a print kit for each.
+- [How to draw and color by number](https://ugabuga.co.il/en/how-to-draw): Step-by-step drawing lessons, color by number pages, mandalas and color by answer math sheets.
+- [Trivia, riddles and jokes](https://ugabuga.co.il/en/trivia): Trivia quizzes on 41 topics, nearly 300 riddles with hints and clean jokes kids love to retell.
 - [Free Excel course](https://ugabuga.co.il/en/excel): Ten hands-on lessons with a live spreadsheet in the page.
 - [Travel with Buga](https://ugabuga.co.il/en/travel): Print, play, listen and save for airplane mode.
 - [Play a live quiz together](https://ugabuga.co.il/en/live): Create questions and let up to 100 players answer from their phones.
@@ -531,71 +613,3 @@ Ugabuga (עוגה בוגה, also written "אוגה בוגה") is a free Hebrew w
 - [How to play dreidel](https://ugabuga.co.il/en/jewish-holidays/hanukkah/how-to-play-dreidel): The four letters, the simple rules and a dreidel you can spin on screen.
 - [Candle lighting and blessings](https://ugabuga.co.il/en/jewish-holidays/hanukkah/candle-lighting): The three blessings in Hebrew, transliteration and English, and how many candles to light each night.
 - [Hanukkah activities for kids](https://ugabuga.co.il/en/jewish-holidays/hanukkah/activities): Twelve easy ideas for the eight nights, with printables and games.
-
-## כלים מהירים (חדש, דצמבר 2026)
-- [אבן נייר ומספריים](https://ugabuga.co.il/tools/rock-paper-scissors): משחק נגד המחשב עם ניקוד והטוב מ־3 או מ־5
-- [מגדלי האנוי](https://ugabuga.co.il/tools/tower-of-hanoi): פאזל המגדלים הקלאסי, 3 עד 7 טבעות, עם מונה מהלכים
-- [בול פגיעה](https://ugabuga.co.il/tools/code-breaker): מנחשים קוד סודי של 4 ספרות לפי בול ופגיעה
-- [זיכרון צבעים](https://ugabuga.co.il/tools/color-memory-game): רצף צבעים שהולך ומתארך — חוזרים עליו בלי לטעות
-- [כדור קסם](https://ugabuga.co.il/tools/magic-answer-ball): שואלים שאלת כן או לא, מנערים ומקבלים תשובה בצחוק
-- [מילה אקראית](https://ugabuga.co.il/tools/random-word-generator): מילים אקראיות בעברית לפי נושא, לסיפור, לפנטומימה ולציור
-- [חיה אקראית](https://ugabuga.co.il/tools/random-animal-generator): חיה אקראית עם עובדה מעניינת ובית גידול
-- [מדינה אקראית](https://ugabuga.co.il/tools/random-country-generator): מדינה אקראית מכל העולם עם דגל, בירה ויבשת
-- [שוברי לשון](https://ugabuga.co.il/tools/tongue-twisters): שוברי לשון בעברית ברמות קל, בינוני וקשה
-- [נושאים לוויכוח](https://ugabuga.co.il/tools/debate-topics): נושאים לוויכוח ולדיבייט בכיתה, לפי גיל, ואיך מנהלים ויכוח
-- [טקסט הפוך](https://ugabuga.co.il/tools/backwards-text-generator): הופכים משפט: אותיות מהסוף, סדר מילים או כל מילה
-- [מתרגם ברייל](https://ugabuga.co.il/tools/braille-translator): מילים בעברית ובאנגלית בכתב ברייל, עם הסבר על לואי ברייל
-- [מתרגם בינארי](https://ugabuga.co.il/tools/binary-translator): טקסט ומספרים לבינארי וחזרה, עם הסבר על ביט ובייט
-- [סידור לפי א״ב](https://ugabuga.co.il/tools/alphabetical-order): מסדרים רשימת מילים או שמות לפי א״ב, בלי כפילויות
-- [ענן מילים](https://ugabuga.co.il/tools/word-cloud-generator): ענן מילים בעברית מטקסט, לסיכום שיעור ולמצגת
-- [רעש לבן](https://ugabuga.co.il/tools/white-noise): רעש לבן, ורוד וחום וקול גשם, עם טיימר כיבוי
-- [תרגיל נשימה](https://ugabuga.co.il/tools/breathing-exercise): עיגול מונחה לנשימת קופסה, 4-7-8 ונשימה רגועה לילדים
-- [מונה לחיצות](https://ugabuga.co.il/tools/tally-counter): מונה גדול בלחיצה, עד 4 מונים עם שמות
-- [מד זווית](https://ugabuga.co.il/tools/online-protractor): מד זווית על המסך עם זרוע נגררת וסוג הזווית
-- [מבחן קריאה מהירה](https://ugabuga.co.il/tools/speed-reading-test): מודדים מילים לדקה ובודקים הבנה בשלושה קטעים
-- [ציור פיקסלים](https://ugabuga.co.il/tools/pixel-art-maker): מציירים בפיקסלים על רשת ושומרים כתמונה
-- [תופים](https://ugabuga.co.il/tools/drum-kit): 8 תופים במקלדת או במגע, בלי הורדה
-
-- [מסך לבן](https://ugabuga.co.il/tools/white-screen): מסך לבן במסך מלא — תאורה לשיחת וידאו, ניקוי מסך והעתקת ציורים
-- [מסך שחור](https://ugabuga.co.il/tools/black-screen): מסך שחור במסך מלא — מנוחה למסך, ריכוז ובדיקת דליפת אור
-- [בדיקת מסך](https://ugabuga.co.il/tools/screen-test): בדיקת פיקסלים מתים וצבעים במסך מלא
-- [בדיקת מקלדת](https://ugabuga.co.il/tools/keyboard-test): כל מקש שנלחץ נדלק על המקלדת שעל המסך
-- [בדיקת עכבר](https://ugabuga.co.il/tools/mouse-test): בדיקת לחיצות, דאבל קליק וגלגלת, ומונה קליקים לשנייה
-- [בדיקת מיקרופון](https://ugabuga.co.il/tools/mic-test): בדיקת מיקרופון עם מד עוצמה והקלטה קצרה, בלי להעלות כלום
-- [בדיקת מצלמה](https://ugabuga.co.il/tools/webcam-test): בדיקת מצלמת רשת: תמונה חיה, רזולוציה וצילום
-- [בדיקת רמקולים](https://ugabuga.co.il/tools/speaker-test): בדיקת רמקולים ואוזניות: שמאל, ימין וצלילים בכמה תדרים
-- [מקליט קול](https://ugabuga.co.il/tools/voice-recorder): מקליטים קול בדפדפן ומורידים את ההקלטה
-- [פנקס רשימות](https://ugabuga.co.il/tools/online-notepad): פנקס שנשמר לבד בדפדפן, עם ספירת מילים והורדה
-- [שעון מעורר](https://ugabuga.co.il/tools/alarm-clock): שעון מעורר בדפדפן עם נודניק ושלושה צלילים
-- [מצפן](https://ugabuga.co.il/tools/online-compass): מצפן בטלפון לפי החיישן, עם כיווני השמיים
-- [פלס](https://ugabuga.co.il/tools/bubble-level): פלס בטלפון עם בועה ומעלות
-- [סרגל](https://ugabuga.co.il/tools/online-ruler): סרגל על המסך בסנטימטרים ובאינצ׳ים, עם כיול לפי כרטיס
-- [סורק QR](https://ugabuga.co.il/tools/qr-code-scanner): סורקים קוד QR במצלמה או מתמונה
-- [אימון כיוון](https://ugabuga.co.il/tools/aim-trainer): 30 מטרות, זמן תגובה ממוצע ושיא אישי
-- [זיכרון מספרים](https://ugabuga.co.il/tools/number-memory-test): זוכרים מספר שהולך ומתארך — עד כמה ספרות תגיעו?
-- [סיפור מצחיק להשלמה](https://ugabuga.co.il/tools/silly-story-fill-in): ממלאים מילים בלי לדעת את הסיפור ומקבלים סיפור מצחיק
-- [אות אקראית](https://ugabuga.co.il/tools/random-letter-generator): מגרילים אות בעברית או באנגלית, גם בלי חזרות
-- [מחולל כינויים](https://ugabuga.co.il/tools/nickname-generator): כינויים מצחיקים וחמודים לילדים בלחיצה
-- [מחולל שמות משתמש](https://ugabuga.co.il/tools/username-generator): שמות משתמש באנגלית למשחקים, עם טיפים לבטיחות
-- [מחולל עלילות](https://ugabuga.co.il/tools/plot-generator): גיבור, מקום, בעיה ותפנית — רעיון לסיפור בלחיצה
-- [חזרה על טקסט](https://ugabuga.co.il/tools/text-repeater): משכפלים מילה, אימוג׳י או משפט עד 1,000 פעם
-- [אותיות גדולות וקטנות](https://ugabuga.co.il/tools/case-converter): ממירים טקסט באנגלית לאותיות גדולות, קטנות או תחילת משפט
-- [תו בלתי נראה](https://ugabuga.co.il/tools/invisible-character): רווח ריק לוואטסאפ ולשם במשחק, וסימני RLM ו־LRM
-- [שבר לעשרוני](https://ugabuga.co.il/tools/fraction-to-decimal): שבר לעשרוני ועשרוני לשבר, כולל שברים מחזוריים
-- [בוחר צבעים](https://ugabuga.co.il/tools/color-picker): קוד צבע HEX, RGB ו־HSL עם גוונים
-- [פלטת צבעים](https://ugabuga.co.il/tools/color-palette-generator): חמישה צבעים מתאימים בלחיצה, עם נעילה
-- [מחשבון שינה](https://ugabuga.co.il/tools/sleep-calculator): כמה שעות שינה לפי גיל ומתי ללכת לישון
-- [משחק הדינוזאור](https://ugabuga.co.il/tools/dinosaur-game): דינוזאור קטן רץ, קופץ מעל סלעים ואוסף כוכבים
-- [התוכי המעופף](https://ugabuga.co.il/tools/flying-bird-game): תוכי כחול עף בין גפנים ועננים בלחיצה
-- [מבוך אונליין](https://ugabuga.co.il/tools/maze-muncher): מבוך חדש בכל פעם: אוספים כוכבים ויוצאים מהדלת
-- [לוח חידון](https://ugabuga.co.il/tools/quiz-board-maker): לוח שאלות לפי נושאים ונקודות לתחרות קבוצות בכיתה
-- [מבחן חברות](https://ugabuga.co.il/tools/friendship-test): כמה אתם מכירים את החבר? משחק לשניים על אותו מסך
-- [מבחן מילים באנגלית](https://ugabuga.co.il/tools/vocabulary-test): 10 שאלות על מילים באנגלית לפי נושא, עם המילים לחזרה
-- [שם אקראי](https://ugabuga.co.il/tools/random-name-generator): שם עברי אקראי עם משמעות, לבן, לבת או ליוניסקס
-- [שם לעסק](https://ugabuga.co.il/tools/business-name-generator): רעיונות לשם לדוכן לימונדה, מכירת עוגיות ועסקים קטנים
-- [המזל הסיני](https://ugabuga.co.il/tools/chinese-zodiac): לאיזו חיה במחזור הסיני שייכת שנת הלידה שלכם
-- [ממיר בסיסים](https://ugabuga.co.il/tools/binary-to-decimal): בינארי לעשרוני וגם בסיס 8 ו־16, עם פירוק
-- [ריבית דריבית](https://ugabuga.co.il/tools/compound-interest-calculator): כמה יצטבר בחיסכון ומה הוסיפה הריבית
-- [כתב מעוצב](https://ugabuga.co.il/tools/fancy-text-generator): אותיות מיוחדות באנגלית לביו ולשם במשחק
-- [טקסט דמה](https://ugabuga.co.il/tools/lorem-ipsum-generator): טקסט דמה בעברית ובלטינית לעיצוב
-- [סידור JSON](https://ugabuga.co.il/tools/json-formatter): בדיקה וסידור של JSON בדפדפן

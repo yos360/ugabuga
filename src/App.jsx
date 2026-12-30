@@ -403,6 +403,7 @@ const ReadingStory = lazy(() => import('./learn/englishReading/EnglishReadingPag
 const FavoritesPage = lazy(() => import('./pages/FavoritesPage'))
 const PlannerPage = lazy(() => import('./pages/planner/PlannerPage'))
 const LearningPath = lazy(() => import('./pages/planner/LearningPath'))
+const OneOnOne = lazy(() => import('./pages/tutor/OneOnOne'))
 const TutoringHome = lazy(() => import('./pages/tutoring/TutoringHome'))
 const TutoringPlan = lazy(() => import('./pages/tutoring/TutoringPlan'))
 const TutoringSkill = lazy(() => import('./pages/tutoring/TutoringSkill'))
@@ -927,6 +928,8 @@ export default function App() {
               <Route path="/favorites" element={<FavoritesPage />} />
               <Route path="/planner" element={<PlannerPage />} />
               <Route path="/path" element={<LearningPath />} />
+              <Route path="/one-on-one" element={<OneOnOne />} />
+              <Route path="/one-on-one/desk" element={<OneOnOne />} />
               <Route path="/tutoring" element={<TutoringHome />} />
               <Route path="/tutoring/plan" element={<TutoringPlan />} />
               <Route path="/tutoring/:id" element={<TutoringSkill />} />
