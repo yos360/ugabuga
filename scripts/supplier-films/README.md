@@ -25,4 +25,5 @@ One film a day. Never a film that already ran.
 |---|---|---|
 | 28.12 | cakes | TikTok 19:31, Instagram 19:33 |
 | 29.12 | gymboree | TikTok, Instagram, Facebook, YouTube, 09:08 to 09:16 |
-| 30.12 | next: balloons | (fill in) |
+| 30.12 | none | Not published: the scheduled run had no Claude in Chrome (it ran in the cloud without the owner's computer) |
+| next | balloons | texts are ready in films.json; clips balloons-1, -2, -3 are still to be made |
