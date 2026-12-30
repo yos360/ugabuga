@@ -1,0 +1,30 @@
+/* "העץ שלי" (/holidays/tu-bishvat/my-tree) */
+.mt-art { display: block; width: 100%; height: auto; max-height: 46vh; margin: 0 auto; }
+.mt-stagebox { max-width: 22rem; margin: 0 auto; }
+.mt-pop .mt-art { animation: mt-pop .7s ease-out; }
+@keyframes mt-pop { 0% { transform: scale(.86); } 60% { transform: scale(1.05); } 100% { transform: scale(1); } }
+.mt-can { animation: mt-tilt 1.6s ease-in-out; transform-origin: 144px 30px; }
+@keyframes mt-tilt { 0% { transform: rotate(0); opacity: 0; } 15% { opacity: 1; } 30%, 80% { transform: rotate(-24deg); } 100% { transform: rotate(0); } }
+.mt-drop { animation: mt-fall .8s linear infinite; }
+@keyframes mt-fall { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(120px); opacity: 0; } }
+.mt-opt { min-height: 72px; min-width: 6.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; border: 2.5px solid #1f2937; border-radius: 1.1rem; background: #fff; padding: .5rem .9rem; font-size: 1.25rem; font-weight: 800; }
+.mt-opt.is-wrong { background: #fee2e2; opacity: .6; }
+.mt-opt.is-right { background: #bbf7d0; }
+.mt-opt .ic { font-size: 2rem; line-height: 1; }
+.mt-step { width: 2.1rem; height: 2.1rem; border-radius: 999px; border: 2px solid #1f2937; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; background: #fff; }
+.mt-step.on { background: #86efac; }
+.mt-find { width: 2.6rem; height: 2.6rem; border-radius: 999px; border: 2px dashed #94a3b8; display: inline-flex; align-items: center; justify-content: center; font-size: 1.4rem; background: #fff; color: #94a3b8; font-weight: 800; }
+.mt-find.on { border-style: solid; border-color: #1f2937; background: #fef9c3; }
+.mt-forest { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .75rem; }
+.mt-forest figure { margin: 0; border: 2px solid #1f2937; border-radius: 1rem; background: #f0fdf4; padding: .4rem .4rem .5rem; text-align: center; position: relative; }
+.mt-forest .mt-art { max-height: 11rem; }
+.mt-forest figcaption { font-weight: 800; font-size: 1.1rem; }
+.mt-forest-wrap:fullscreen { background: #ecfdf5; padding: 1.5rem; overflow: auto; }
+.mt-forest-wrap:fullscreen .mt-forest { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
+.mt-forest-wrap:fullscreen .mt-forest .mt-art { max-height: 15rem; }
+.mt-cert { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border: 6px double #166534; border-radius: 18px; padding: 14mm 12mm; color: #14532d; }
+.mt-cert h2 { font-size: 34pt; margin: 0 0 4mm; }
+.mt-cert .who { font-size: 26pt; font-weight: 800; border-bottom: 2px solid #166534; min-width: 90mm; min-height: 14mm; margin: 3mm 0 5mm; }
+.mt-cert p { font-size: 15pt; margin: 1.5mm 0; }
+.mt-cert .mt-art { max-height: 95mm; width: 95mm; }
+@media (prefers-reduced-motion: reduce) { .mt-pop .mt-art, .mt-can, .mt-drop { animation: none; } }

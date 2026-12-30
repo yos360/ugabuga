@@ -12,6 +12,7 @@ import TuBishvatPack from '../../components/tubishvat/TuBishvatPack'
 import HolidayCalendarReminder from '../../components/holidays/HolidayCalendarReminder'
 
 const BLURB = {
+  '/my-tree': 'שותלים עץ, משקים פעם ביום והוא גדל עד החג',
   '/seven-species': 'הסבר על כל מין ומשחק זיכרון',
   '/learn': 'מה עושים ולמה: 10 סיכומים, דפי עבודה ומבחן עם מחוון',
   '/circle-time': '6 מערכי מעגל של 20 דקות לשבוע ט״ו בשבט',

@@ -11,6 +11,7 @@ export const TUBISHVAT_H = {
   tab: 'bg-green-200', soft: 'bg-green-50',
   pages: [
     { to: base, label: 'הכול על ט״ו בשבט', emoji: '🌳' },
+    { to: base + '/my-tree', label: 'העץ שלי: משחק', emoji: '🌱' },
     { to: base + '/seven-species', label: 'שבעת המינים', emoji: '🍇' },
     { to: base + '/learn', label: 'לומדים על ט״ו בשבט', emoji: '📖' },
     { to: base + '/quiz', label: 'חידון', emoji: '❓' },

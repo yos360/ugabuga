@@ -1,6 +1,7 @@
 // "חדש באתר" (/new): every new page or feature gets a line here, newest first.
 // { date: 'YYYY-MM-DD', emoji, title, blurb, to, kind: 'print' | 'play' | 'learn' | 'family' }
 export const WHATS_NEW = [
+  { date: '2026-12-30', emoji: '🌱', title: 'העץ שלי: משחק לט״ו בשבט', blurb: 'בוחרים עץ מעצי ארץ ישראל, משקים פעם ביום והוא גדל עד החג. בכל יום הפתעה קטנה, יער לכל הגן ותעודה להדפסה.', to: '/holidays/tu-bishvat/my-tree', kind: 'play' },
   { date: '2026-12-30', emoji: '🧲', title: 'מבחני פיזיקה לפי כיתה', blurb: 'במבחנים לכיתות ז׳ עד ט׳ יש עכשיו שאלות חישוב של הכיתה: מהירות, כוחות, צפיפות, לחץ וחוק אוהם. בלי שאלות על שנים ושמות.', to: '/learn/physics/grade-8/exam' },
   { date: '2026-12-30', emoji: '📜', title: 'תעודת הערכה לכל הכיתה', blurb: 'מדביקים ציונים מאקסל, הממוצע מחושב לבד, וכל מורה ממלא את המקצוע שלו מקישור. בסוף מדפיסים תעודה לכל ילד. בחינם.', to: '/classroom/report-card', kind: 'learn' },
   { date: '2026-12-30', emoji: '🏅', title: 'מחולל תעודות: סיום, הצטיינות והוקרה', blurb: '37 תעודות עם נוסח מוכן, מסיום גן ועד סיום קורס. משנים כל מילה, מדביקים שמות ומדפיסים. בחינם.', to: '/tools/certificates', kind: 'print' },
