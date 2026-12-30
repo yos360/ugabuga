@@ -218,7 +218,7 @@
     ctx.restore();
     const wp = UI.fadeIn(t, ev.logo + 0.1, 0.2);
     he(ctx, 'עוגה בוגה', 540, 560 + (1 - wp) * 24, { size: 112, w: 900, alpha: wp });
-    he(ctx, 'הפתגם השלישי מחכה בדף הפתגמים', 540, 650, { size: 48, w: 800, color: C.ink, alpha: UI.fadeIn(t, L[0], 0.25), maxW: 860 });
+    he(ctx, 'התשובה לפתגם השלישי מחכה בדף הפתגמים', 540, 650, { size: 48, w: 800, color: C.ink, alpha: UI.fadeIn(t, L[0], 0.25), maxW: 860 });
     popAt(ctx, t, L[1], 540, 760, (c) => pill(c, 0, 0, 'ugabuga.co.il/learn/lashon/proverbs', { size: 36, w: 600, bg: C.blue, fg: '#fff', padX: 34, dir: 'ltr', fam: 'Fredoka', seed: 92, maxW: 880 }));
     he(ctx, 'בחינם, בלי הרשמה', 540, 860, { size: 42, w: 700, color: C.muted, alpha: UI.fadeIn(t, L[2], 0.25), maxW: 860 });
     popAt(ctx, t, L[3], 540, 1010, (c) => { card(c, -400, -92, 800, 184, { fill: C.red, r: 40, seed: 93, shadow: 8, lw: 4.5 }); he(c, 'איזהו חכם? הלומד מכל…', 0, -8, { size: 62, w: 900, color: '#fff', maxW: 740 }); he(c, 'כתבו א, ב, ג או ד בתגובות', 0, 62, { size: 52, w: 800, color: '#fff4bb' }); }, { rot: -0.02 });

@@ -388,3 +388,9 @@ Note 2026-12-29 (local 08:00 run): the cloud made the bagrut-trick video from an
 | 2026-12-30 | "השלימו את הפתגם" — שלושה פתגמים עם מילה אחרונה חסרה מדף הפתגמים (proverb; כל ההתחלות קשות ✓, תפסת מרובה לא תפסת ✓ נפתרים בסרטון, "איזהו חכם? הלומד מכל…" נשאר פתוח; 4 תשובות א–ד, שעון, מדף ספרים בפיקסלים) | /learn/lashon/proverbs | YouTube ✗ | Instagram ✗ | Facebook ✗ | TikTok ✗ |
 
 Note 2026-12-30: cloud run, no browser — upload at 08:00 from the owner's Chrome. Files in uploads/2026-12-30/ (reel-upload.mp4, 23.4s, cover.jpg = second 14.0, captions.md with separate Facebook/YouTube/TikTok texts); source in examples/proverb/. Format proverb per docs/VIDEO-EXPERIMENT.md on main (EXPERIMENT.md here is a copy). Facts from src/learn/subjects/data/lashon.js slug "proverbs"; the third answer (אדם) is never shown in the video or captions. Audio -14.0 LUFS; sync verified. Live-site check of the page was not possible from the cloud (route exists in App.jsx).
+
+Note 2026-12-30 (local 08:00 run): READY, NOT UPLOADED ANYWHERE. The owner's Chrome (e97a8d49) was not connected from 08:02 on; only 82ae0aa1 and 58b8cf1c were listed, and the owner's rule allows no other browser. Everything is in uploads/2026-12-30/:
+- TikTok (Buffer): reel-tiktok.mp4 (cover burned into the first 0.1 s). Facebook and LinkedIn: reel-upload.mp4 + cover.jpg. Texts: captions.md. Proverbs do NOT go to YouTube.
+- YouTube only: matchsticks-a.mp4 (7-2=4, now) and matchsticks-b.mp4 (5+1=9, scheduled 8 hours after a). Texts: captions-matchsticks.md. Both sums: one solution only, checked by the game's code; the links ?p=m724 and ?p=p519 were checked on the live site.
+- Instagram: today belongs to the supplier film task. WhatsApp: needs a QR login.
+Editor gate round 1: 9/8/8, 7/9/7, 9/9/7; round 2 after fixes: 9/9/8 for all three. The cloud files of the proverbs were replaced (end card and caption reworded). The 16:23 run may publish from this folder if the right Chrome is connected.
