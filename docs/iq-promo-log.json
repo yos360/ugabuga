@@ -575,5 +575,89 @@
   "status": "nothing to do: every network already ✓ for today in TOPICS.md by the 08:00 run (note there: 16:23 run uploads nothing again)",
   "experiment": "picture-puzzle",
   "text": ""
+ },
+ {
+  "date": "2026-12-30",
+  "kind": "fb",
+  "group": "יש שיגעון בהגיון",
+  "url": "https://www.facebook.com/groups/1337649473073084/posts/3639570522880956/",
+  "status": "published (joined today as עוגה בוגה; public, no rules against links)",
+  "text": "ערב טוב לפותרי החידות 🧩 ... מבחן IQ בעברית עם סדרות, צורות ומטריצות, השאלות מתאימות את עצמן ... המבחן וטווח הציון בחינם, בלי הרשמה ... https://ugabuga.co.il/iq-test ... ספרו בתגובות לאיזה טווח הגעתם"
+ },
+ {
+  "date": "2026-12-30",
+  "kind": "fb",
+  "group": "לנצח את המשחק - למידה חוויתית",
+  "url": "https://www.facebook.com/groups/gamesandlearning",
+  "status": "pending (membership from 28.12 approved; post sent to admins for approval)",
+  "text": "שלום לכולם, כאן עוגה בוגה 👋 בנינו \"מירוצי תנועה\" ... https://ugabuga.co.il/iq-test/motion ... אתם משתמשים בחידות כאלה בתחילת שיעור, או יותר כפרס בסוף?"
+ },
+ {
+  "date": "2026-12-30",
+  "kind": "fb",
+  "group": "חידות ופנאי",
+  "url": "https://www.facebook.com/groups/166046697417644",
+  "status": "pending (join request as עוגה בוגה; rules: no offensive comments, anyone may post riddles) — nothing posted",
+  "text": ""
+ },
+ {
+  "date": "2026-12-30",
+  "kind": "fb",
+  "group": "חידות בשביל הכיף!!!",
+  "url": "https://www.facebook.com/groups/RiddlesForFun",
+  "status": "pending (join request as עוגה בוגה; rules about riddles only, nothing against links) — nothing posted",
+  "text": ""
+ },
+ {
+  "date": "2026-12-30",
+  "kind": "fb",
+  "group": "פעילות עם ילדים",
+  "url": "https://www.facebook.com/groups/653655288750459",
+  "status": "no-links (rule: no self-promotion or links)",
+  "text": ""
+ },
+ {
+  "date": "2026-12-30",
+  "kind": "fb",
+  "group": "רעיונות יצירה להורים",
+  "url": "https://www.facebook.com/groups/createwithkids",
+  "status": "no-links (rule: no business posts or links without written admin approval)",
+  "text": ""
+ },
+ {
+  "date": "2026-12-30",
+  "kind": "video",
+  "platform": "youtube",
+  "url": "https://youtube.com/shorts/2u9njgqpA70",
+  "status": "published by the 16:23 run (Browser 82ae0aa1, channel עוגה בוגה)",
+  "experiment": "matchsticks",
+  "text": "7-2=4, uploads/2026-12-30/matchsticks-a.mp4"
+ },
+ {
+  "date": "2026-12-30",
+  "kind": "video",
+  "platform": "youtube",
+  "url": "https://youtube.com/shorts/dGmk9JdZI3s",
+  "status": "scheduled by the 16:23 run for 31.12 00:45",
+  "experiment": "matchsticks",
+  "text": "5+1=9, uploads/2026-12-30/matchsticks-b.mp4"
+ },
+ {
+  "date": "2026-12-30",
+  "kind": "video",
+  "platform": "facebook-page",
+  "url": "https://www.facebook.com/reel/1559260263936786",
+  "status": "published by the 16:23 run, cover.jpg",
+  "experiment": "proverb",
+  "text": "השלימו את הפתגם, uploads/2026-12-30/reel-upload.mp4"
+ },
+ {
+  "date": "2026-12-30",
+  "kind": "video",
+  "platform": "tiktok",
+  "url": "",
+  "status": "sent through Buffer (hellorwsvm8, Publish Now) by the 16:23 run; TikTok was still processing, no live link yet",
+  "experiment": "proverb",
+  "text": "השלימו את הפתגם, uploads/2026-12-30/reel-tiktok.mp4"
  }
 ]
