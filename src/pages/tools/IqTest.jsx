@@ -12,6 +12,7 @@ import { payVisitor } from '../../utils/payVisitor'
 import { fromOrder, orderMeta } from '../../utils/iqOrder'
 import { logMovie as logStep } from '../../tools/memorymovie/log'
 import IqTiers from '../../components/ui/IqTiers'
+import IqPrint from '../../components/ui/IqPrint'
 import IqNext, { FiveBoard } from '../../components/ui/IqNext'
 import IqReveal from '../../components/ui/IqReveal'
 import { IQ_TIERS, IQ_PACK_RE, areasOf, freeRange, hasReport, IQ_UPGRADE, BRAIN_KEY } from '../../utils/iqReport'
@@ -507,6 +508,7 @@ export default function IqTest() {
         <p className="mt-5 flex flex-wrap justify-center gap-2">
           {full && <a href="#iq-review-h" className="rounded-xl border-2 border-slate-800 bg-amber-300 px-5 py-3 text-lg font-black text-slate-900">📖 איפה טעיתי?</a>}
           {!(paid && credit) && <button type="button" onClick={() => start()} className="rounded-xl border-2 border-slate-800 bg-white px-5 py-3 text-lg font-black">🔁 מבחן חדש</button>}
+          {paid && <IqPrint result={result} areas={areas} full={full} className="rounded-xl border-2 border-slate-800 bg-white px-5 py-3 text-lg font-black" />}
           {full && <button type="button" onClick={() => saveCertificate(result, saved?.me ? nickText(nick) : '')} className="rounded-xl border-2 border-slate-800 bg-white px-5 py-3 text-lg font-black">🏅 תעודה להורדה</button>}
           {<a href={share} target="_blank" rel="noopener noreferrer" className="rounded-xl border-2 border-slate-800 bg-green-600 px-5 py-3 text-lg font-black text-white">אתגרו חברים בוואטסאפ</a>}
         </p>
