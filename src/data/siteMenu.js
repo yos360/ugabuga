@@ -223,6 +223,7 @@ export const MENU_DOMAINS = [
         title: 'עברית, לשון וקריאה', icon: '🔤', to: '/letters',
         items: [
           { to: '/learn/lashon', label: 'לשון עברית', icon: '✍️' },
+          { to: '/learn/writing', label: 'כתיבה והבעה: חיבור, סיפור, טיעון ומכתב', icon: '📝' },
           { to: '/learn/literature', label: 'ספרות: שירה, סיפור, מחזה ויוצרים', icon: '📚' },
           { to: '/learn/arabic', label: 'ערבית: אותיות, תנועות, מספרים ומילים ראשונות', icon: '🌙' },
           { to: '/printables/singular-plural-verbs-workbook', label: 'חוברת יחיד ורבים ופעלים', icon: '📒' },
@@ -681,6 +682,7 @@ export const FOOTER_COLUMNS = [
       ['/learn/judaism', 'יהדות ומסורת ישראל'],
       ['/learn/study-skills', 'איך לומדים? מיומנויות למידה'],
       ['/learn/lashon', 'לשון עברית'],
+      ['/learn/writing', 'כתיבה והבעה'],
       ['/learn/literature', 'ספרות לילדים'],
       ['/learn/arabic', 'ערבית לתלמידים'],
       ['/learn/science', 'מדע וטכנולוגיה'],

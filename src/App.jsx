@@ -394,6 +394,9 @@ const GeographyMidYear = lazy(() => import('./learn/subjects/GeographyMidYear'))
 const SubjectExam = lazy(() => import('./learn/subjects/SubjectPages').then(m => ({ default: m.SubjectExam })))
 const ConceptIndex = lazy(() => import('./learn/subjects/SubjectPages').then(m => ({ default: m.ConceptIndex })))
 const ConceptPage = lazy(() => import('./learn/subjects/SubjectPages').then(m => ({ default: m.ConceptPage })))
+// The key makes React start the page afresh when moving between subjects. Shorter than writing the subject's name twice
+// on every route, which keeps the entry chunk inside its budget (tests/entry-budget.mjs).
+const subject = (Page, name) => <Page key={name} subjectKey={name} />
 const NewsHub = lazy(() => import('./kidsNews/NewsPages'))
 const NewsTopic = lazy(() => import('./kidsNews/NewsPages').then(m => ({ default: m.NewsTopic })))
 const NewsStory = lazy(() => import('./kidsNews/NewsStory'))
@@ -1276,31 +1279,31 @@ export default function App() {
               <Route path="/learn/gifted-test/bar-ilan" element={<BarIlanPage />} />
               <Route path="/learn/psychometric-kids" element={<PsychometricKids />} />
               <Route path="/learn/gifted-test/:type" element={<GiftedType />} />
-              <Route path="/learn/tanakh" element={<SubjectHub key="tanakh" subjectKey="tanakh" />} />
-              <Route path="/learn/tanakh/concepts" element={<ConceptIndex key="tanakh-c" subjectKey="tanakh" />} />
-              <Route path="/learn/tanakh/concepts/:term" element={<ConceptPage key="tanakh-ct" subjectKey="tanakh" />} />
-              <Route path="/learn/tanakh/:slug/exam" element={<SubjectExam key="tanakh-e" subjectKey="tanakh" />} />
-              <Route path="/learn/tanakh/:slug" element={<SubjectTopic key="tanakh" subjectKey="tanakh" />} />
-              <Route path="/learn/lashon" element={<SubjectHub key="lashon" subjectKey="lashon" />} />
-              <Route path="/learn/lashon/concepts" element={<ConceptIndex key="lashon-c" subjectKey="lashon" />} />
-              <Route path="/learn/lashon/concepts/:term" element={<ConceptPage key="lashon-ct" subjectKey="lashon" />} />
-              <Route path="/learn/lashon/:slug/exam" element={<SubjectExam key="lashon-e" subjectKey="lashon" />} />
-              <Route path="/learn/lashon/:slug" element={<SubjectTopic key="lashon" subjectKey="lashon" />} />
-              <Route path="/learn/civics" element={<SubjectHub key="civics" subjectKey="civics" />} />
-              <Route path="/learn/civics/concepts" element={<ConceptIndex key="civics-c" subjectKey="civics" />} />
-              <Route path="/learn/civics/concepts/:term" element={<ConceptPage key="civics-ct" subjectKey="civics" />} />
-              <Route path="/learn/civics/:slug/exam" element={<SubjectExam key="civics-e" subjectKey="civics" />} />
-              <Route path="/learn/civics/:slug" element={<SubjectTopic key="civics" subjectKey="civics" />} />
-              <Route path="/learn/science" element={<SubjectHub key="science" subjectKey="science" />} />
-              <Route path="/learn/science/concepts" element={<ConceptIndex key="science-c" subjectKey="science" />} />
-              <Route path="/learn/science/concepts/:term" element={<ConceptPage key="science-ct" subjectKey="science" />} />
-              <Route path="/learn/science/:slug/exam" element={<SubjectExam key="science-e" subjectKey="science" />} />
-              <Route path="/learn/science/:slug" element={<SubjectTopic key="science" subjectKey="science" />} />
-              <Route path="/learn/history" element={<SubjectHub key="history" subjectKey="history" />} />
-              <Route path="/learn/history/concepts" element={<ConceptIndex key="history-c" subjectKey="history" />} />
-              <Route path="/learn/history/concepts/:term" element={<ConceptPage key="history-ct" subjectKey="history" />} />
-              <Route path="/learn/history/:slug/exam" element={<SubjectExam key="history-e" subjectKey="history" />} />
-              <Route path="/learn/history/:slug" element={<SubjectTopic key="history" subjectKey="history" />} />
+              <Route path="/learn/tanakh" element={subject(SubjectHub, 'tanakh')} />
+              <Route path="/learn/tanakh/concepts" element={subject(ConceptIndex, 'tanakh')} />
+              <Route path="/learn/tanakh/concepts/:term" element={subject(ConceptPage, 'tanakh')} />
+              <Route path="/learn/tanakh/:slug/exam" element={subject(SubjectExam, 'tanakh')} />
+              <Route path="/learn/tanakh/:slug" element={subject(SubjectTopic, 'tanakh')} />
+              <Route path="/learn/lashon" element={subject(SubjectHub, 'lashon')} />
+              <Route path="/learn/lashon/concepts" element={subject(ConceptIndex, 'lashon')} />
+              <Route path="/learn/lashon/concepts/:term" element={subject(ConceptPage, 'lashon')} />
+              <Route path="/learn/lashon/:slug/exam" element={subject(SubjectExam, 'lashon')} />
+              <Route path="/learn/lashon/:slug" element={subject(SubjectTopic, 'lashon')} />
+              <Route path="/learn/civics" element={subject(SubjectHub, 'civics')} />
+              <Route path="/learn/civics/concepts" element={subject(ConceptIndex, 'civics')} />
+              <Route path="/learn/civics/concepts/:term" element={subject(ConceptPage, 'civics')} />
+              <Route path="/learn/civics/:slug/exam" element={subject(SubjectExam, 'civics')} />
+              <Route path="/learn/civics/:slug" element={subject(SubjectTopic, 'civics')} />
+              <Route path="/learn/science" element={subject(SubjectHub, 'science')} />
+              <Route path="/learn/science/concepts" element={subject(ConceptIndex, 'science')} />
+              <Route path="/learn/science/concepts/:term" element={subject(ConceptPage, 'science')} />
+              <Route path="/learn/science/:slug/exam" element={subject(SubjectExam, 'science')} />
+              <Route path="/learn/science/:slug" element={subject(SubjectTopic, 'science')} />
+              <Route path="/learn/history" element={subject(SubjectHub, 'history')} />
+              <Route path="/learn/history/concepts" element={subject(ConceptIndex, 'history')} />
+              <Route path="/learn/history/concepts/:term" element={subject(ConceptPage, 'history')} />
+              <Route path="/learn/history/:slug/exam" element={subject(SubjectExam, 'history')} />
+              <Route path="/learn/history/:slug" element={subject(SubjectTopic, 'history')} />
               <Route path="/60-plus" element={<Club />} />
               <Route path="/60-plus/records" element={<Club page="records" />} />
               <Route path="/60-plus/street-games" element={<Club page="street" />} />
@@ -1318,227 +1321,232 @@ export default function App() {
               <Route path="/adults/grandparents/interview" element={<GrandparentsInterview />} />
           <Route path="/adults/seniors-games" element={<AdultGuide slug="seniors-games" />} />
           <Route path="/adults/word-games" element={<AdultGuide slug="word-games" />} />
-              <Route path="/learn/ai" element={<SubjectHub key="ai" subjectKey="ai" />} />
+              <Route path="/learn/ai" element={subject(SubjectHub, 'ai')} />
               <Route path="/learn/ai/teach-the-robot" element={<TeachTheRobot />} />
               <Route path="/learn/ai/prompt-lab" element={<PromptLab />} />
               <Route path="/learn/ai/spot-the-mistake" element={<SpotTheMistake />} />
-              <Route path="/learn/ai/concepts" element={<ConceptIndex key="ai-c" subjectKey="ai" />} />
-              <Route path="/learn/ai/concepts/:term" element={<ConceptPage key="ai-ct" subjectKey="ai" />} />
-              <Route path="/learn/ai/:slug/exam" element={<SubjectExam key="ai-e" subjectKey="ai" />} />
-              <Route path="/learn/ai/:slug" element={<SubjectTopic key="ai" subjectKey="ai" />} />
-              <Route path="/learn/photography" element={<SubjectHub key="photography" subjectKey="photography" />} />
-              <Route path="/learn/photography/concepts" element={<ConceptIndex key="photography-c" subjectKey="photography" />} />
-              <Route path="/learn/photography/concepts/:term" element={<ConceptPage key="photography-ct" subjectKey="photography" />} />
-              <Route path="/learn/photography/:slug/exam" element={<SubjectExam key="photography-e" subjectKey="photography" />} />
-              <Route path="/learn/photography/:slug" element={<SubjectTopic key="photography" subjectKey="photography" />} />
-              <Route path="/learn/zodiac" element={<SubjectHub key="zodiac" subjectKey="zodiac" />} />
+              <Route path="/learn/ai/concepts" element={subject(ConceptIndex, 'ai')} />
+              <Route path="/learn/ai/concepts/:term" element={subject(ConceptPage, 'ai')} />
+              <Route path="/learn/ai/:slug/exam" element={subject(SubjectExam, 'ai')} />
+              <Route path="/learn/ai/:slug" element={subject(SubjectTopic, 'ai')} />
+              <Route path="/learn/photography" element={subject(SubjectHub, 'photography')} />
+              <Route path="/learn/photography/concepts" element={subject(ConceptIndex, 'photography')} />
+              <Route path="/learn/photography/concepts/:term" element={subject(ConceptPage, 'photography')} />
+              <Route path="/learn/photography/:slug/exam" element={subject(SubjectExam, 'photography')} />
+              <Route path="/learn/photography/:slug" element={subject(SubjectTopic, 'photography')} />
+              <Route path="/learn/zodiac" element={subject(SubjectHub, 'zodiac')} />
               <Route path="/learn/zodiac/which-sign" element={<WhichSign />} />
-              <Route path="/learn/zodiac/concepts" element={<ConceptIndex key="zodiac-c" subjectKey="zodiac" />} />
-              <Route path="/learn/zodiac/concepts/:term" element={<ConceptPage key="zodiac-ct" subjectKey="zodiac" />} />
-              <Route path="/learn/zodiac/:slug/exam" element={<SubjectExam key="zodiac-e" subjectKey="zodiac" />} />
-              <Route path="/learn/zodiac/:slug" element={<SubjectTopic key="zodiac" subjectKey="zodiac" />} />
-              <Route path="/learn/animals" element={<SubjectHub key="animals" subjectKey="animals" />} />
-              <Route path="/learn/animals/concepts" element={<ConceptIndex key="animals-c" subjectKey="animals" />} />
-              <Route path="/learn/animals/concepts/:term" element={<ConceptPage key="animals-ct" subjectKey="animals" />} />
-              <Route path="/learn/animals/:slug/exam" element={<SubjectExam key="animals-e" subjectKey="animals" />} />
-              <Route path="/learn/animals/:slug" element={<SubjectTopic key="animals" subjectKey="animals" />} />
-              <Route path="/learn/fruits-vegetables" element={<SubjectHub key="fruits-vegetables" subjectKey="fruits-vegetables" />} />
-              <Route path="/learn/fruits-vegetables/concepts" element={<ConceptIndex key="fruits-vegetables-c" subjectKey="fruits-vegetables" />} />
-              <Route path="/learn/fruits-vegetables/concepts/:term" element={<ConceptPage key="fruits-vegetables-ct" subjectKey="fruits-vegetables" />} />
-              <Route path="/learn/fruits-vegetables/:slug/exam" element={<SubjectExam key="fruits-vegetables-e" subjectKey="fruits-vegetables" />} />
-              <Route path="/learn/fruits-vegetables/:slug" element={<SubjectTopic key="fruits-vegetables" subjectKey="fruits-vegetables" />} />
-              <Route path="/learn/birds" element={<SubjectHub key="birds" subjectKey="birds" />} />
-              <Route path="/learn/birds/concepts" element={<ConceptIndex key="birds-c" subjectKey="birds" />} />
-              <Route path="/learn/birds/concepts/:term" element={<ConceptPage key="birds-ct" subjectKey="birds" />} />
-              <Route path="/learn/birds/:slug/exam" element={<SubjectExam key="birds-e" subjectKey="birds" />} />
-              <Route path="/learn/birds/:slug" element={<SubjectTopic key="birds" subjectKey="birds" />} />
-              <Route path="/learn/pets-breeds" element={<SubjectHub key="pets-breeds" subjectKey="pets-breeds" />} />
-              <Route path="/learn/pets-breeds/concepts" element={<ConceptIndex key="pets-breeds-c" subjectKey="pets-breeds" />} />
-              <Route path="/learn/pets-breeds/concepts/:term" element={<ConceptPage key="pets-breeds-ct" subjectKey="pets-breeds" />} />
-              <Route path="/learn/pets-breeds/:slug/exam" element={<SubjectExam key="pets-breeds-e" subjectKey="pets-breeds" />} />
-              <Route path="/learn/pets-breeds/:slug" element={<SubjectTopic key="pets-breeds" subjectKey="pets-breeds" />} />
-              <Route path="/learn/communities" element={<SubjectHub key="communities" subjectKey="communities" />} />
-              <Route path="/learn/communities/concepts" element={<ConceptIndex key="communities-c" subjectKey="communities" />} />
-              <Route path="/learn/communities/concepts/:term" element={<ConceptPage key="communities-ct" subjectKey="communities" />} />
-              <Route path="/learn/communities/:slug/exam" element={<SubjectExam key="communities-e" subjectKey="communities" />} />
-              <Route path="/learn/communities/:slug" element={<SubjectTopic key="communities" subjectKey="communities" />} />
-              <Route path="/learn/how-its-made" element={<SubjectHub key="how-its-made" subjectKey="how-its-made" />} />
-              <Route path="/learn/how-its-made/concepts" element={<ConceptIndex key="how-its-made-c" subjectKey="how-its-made" />} />
-              <Route path="/learn/how-its-made/concepts/:term" element={<ConceptPage key="how-its-made-ct" subjectKey="how-its-made" />} />
-              <Route path="/learn/how-its-made/:slug/exam" element={<SubjectExam key="how-its-made-e" subjectKey="how-its-made" />} />
-              <Route path="/learn/how-its-made/:slug" element={<SubjectTopic key="how-its-made" subjectKey="how-its-made" />} />
-              <Route path="/learn/dinosaurs" element={<SubjectHub key="dinosaurs" subjectKey="dinosaurs" />} />
-              <Route path="/learn/dinosaurs/concepts" element={<ConceptIndex key="dinosaurs-c" subjectKey="dinosaurs" />} />
-              <Route path="/learn/dinosaurs/concepts/:term" element={<ConceptPage key="dinosaurs-ct" subjectKey="dinosaurs" />} />
-              <Route path="/learn/dinosaurs/:slug/exam" element={<SubjectExam key="dinosaurs-e" subjectKey="dinosaurs" />} />
-              <Route path="/learn/dinosaurs/:slug" element={<SubjectTopic key="dinosaurs" subjectKey="dinosaurs" />} />
-              <Route path="/learn/space" element={<SubjectHub key="space" subjectKey="space" />} />
-              <Route path="/learn/space/concepts" element={<ConceptIndex key="space-c" subjectKey="space" />} />
-              <Route path="/learn/space/concepts/:term" element={<ConceptPage key="space-ct" subjectKey="space" />} />
-              <Route path="/learn/space/:slug/exam" element={<SubjectExam key="space-e" subjectKey="space" />} />
-              <Route path="/learn/space/:slug" element={<SubjectTopic key="space" subjectKey="space" />} />
-              <Route path="/learn/ancient-worlds" element={<SubjectHub key="ancient-worlds" subjectKey="ancient-worlds" />} />
-              <Route path="/learn/ancient-worlds/concepts" element={<ConceptIndex key="ancient-worlds-c" subjectKey="ancient-worlds" />} />
-              <Route path="/learn/ancient-worlds/concepts/:term" element={<ConceptPage key="ancient-worlds-ct" subjectKey="ancient-worlds" />} />
-              <Route path="/learn/ancient-worlds/:slug/exam" element={<SubjectExam key="ancient-worlds-e" subjectKey="ancient-worlds" />} />
-              <Route path="/learn/ancient-worlds/:slug" element={<SubjectTopic key="ancient-worlds" subjectKey="ancient-worlds" />} />
-              <Route path="/learn/earth-science" element={<SubjectHub key="earth-science" subjectKey="earth-science" />} />
-              <Route path="/learn/earth-science/concepts" element={<ConceptIndex key="earth-science-c" subjectKey="earth-science" />} />
-              <Route path="/learn/earth-science/concepts/:term" element={<ConceptPage key="earth-science-ct" subjectKey="earth-science" />} />
-              <Route path="/learn/earth-science/:slug/exam" element={<SubjectExam key="earth-science-e" subjectKey="earth-science" />} />
-              <Route path="/learn/earth-science/:slug" element={<SubjectTopic key="earth-science" subjectKey="earth-science" />} />
-              <Route path="/learn/inventors" element={<SubjectHub key="inventors" subjectKey="inventors" />} />
-              <Route path="/learn/inventors/concepts" element={<ConceptIndex key="inventors-c" subjectKey="inventors" />} />
-              <Route path="/learn/inventors/concepts/:term" element={<ConceptPage key="inventors-ct" subjectKey="inventors" />} />
-              <Route path="/learn/inventors/:slug/exam" element={<SubjectExam key="inventors-e" subjectKey="inventors" />} />
-              <Route path="/learn/inventors/:slug" element={<SubjectTopic key="inventors" subjectKey="inventors" />} />
-              <Route path="/learn/computers" element={<SubjectHub key="computers" subjectKey="computers" />} />
-              <Route path="/learn/computers/concepts" element={<ConceptIndex key="computers-c" subjectKey="computers" />} />
-              <Route path="/learn/computers/concepts/:term" element={<ConceptPage key="computers-ct" subjectKey="computers" />} />
-              <Route path="/learn/computers/:slug/exam" element={<SubjectExam key="computers-e" subjectKey="computers" />} />
-              <Route path="/learn/computers/:slug" element={<SubjectTopic key="computers" subjectKey="computers" />} />
-              <Route path="/learn/sports" element={<SubjectHub key="sports" subjectKey="sports" />} />
-              <Route path="/learn/sports/concepts" element={<ConceptIndex key="sports-c" subjectKey="sports" />} />
-              <Route path="/learn/sports/concepts/:term" element={<ConceptPage key="sports-ct" subjectKey="sports" />} />
-              <Route path="/learn/sports/:slug/exam" element={<SubjectExam key="sports-e" subjectKey="sports" />} />
-              <Route path="/learn/sports/:slug" element={<SubjectTopic key="sports" subjectKey="sports" />} />
-              <Route path="/learn/human-body" element={<SubjectHub key="human-body" subjectKey="human-body" />} />
-              <Route path="/learn/human-body/concepts" element={<ConceptIndex key="human-body-c" subjectKey="human-body" />} />
-              <Route path="/learn/human-body/concepts/:term" element={<ConceptPage key="human-body-ct" subjectKey="human-body" />} />
-              <Route path="/learn/human-body/:slug/exam" element={<SubjectExam key="human-body-e" subjectKey="human-body" />} />
-              <Route path="/learn/human-body/:slug" element={<SubjectTopic key="human-body" subjectKey="human-body" />} />
-              <Route path="/learn/nutrition" element={<SubjectHub key="nutrition" subjectKey="nutrition" />} />
-              <Route path="/learn/nutrition/concepts" element={<ConceptIndex key="nutrition-c" subjectKey="nutrition" />} />
-              <Route path="/learn/nutrition/concepts/:term" element={<ConceptPage key="nutrition-ct" subjectKey="nutrition" />} />
-              <Route path="/learn/nutrition/:slug/exam" element={<SubjectExam key="nutrition-e" subjectKey="nutrition" />} />
-              <Route path="/learn/nutrition/:slug" element={<SubjectTopic key="nutrition" subjectKey="nutrition" />} />
-              <Route path="/learn/oceans" element={<SubjectHub key="oceans" subjectKey="oceans" />} />
-              <Route path="/learn/oceans/concepts" element={<ConceptIndex key="oceans-c" subjectKey="oceans" />} />
-              <Route path="/learn/oceans/concepts/:term" element={<ConceptPage key="oceans-ct" subjectKey="oceans" />} />
-              <Route path="/learn/oceans/:slug/exam" element={<SubjectExam key="oceans-e" subjectKey="oceans" />} />
-              <Route path="/learn/oceans/:slug" element={<SubjectTopic key="oceans" subjectKey="oceans" />} />
-              <Route path="/learn/environment" element={<SubjectHub key="environment" subjectKey="environment" />} />
-              <Route path="/learn/environment/concepts" element={<ConceptIndex key="environment-c" subjectKey="environment" />} />
-              <Route path="/learn/environment/concepts/:term" element={<ConceptPage key="environment-ct" subjectKey="environment" />} />
-              <Route path="/learn/environment/:slug/exam" element={<SubjectExam key="environment-e" subjectKey="environment" />} />
-              <Route path="/learn/environment/:slug" element={<SubjectTopic key="environment" subjectKey="environment" />} />
-              <Route path="/learn/countries" element={<SubjectHub key="countries" subjectKey="countries" />} />
-              <Route path="/learn/countries/concepts" element={<ConceptIndex key="countries-c" subjectKey="countries" />} />
-              <Route path="/learn/countries/concepts/:term" element={<ConceptPage key="countries-ct" subjectKey="countries" />} />
-              <Route path="/learn/countries/:slug/exam" element={<SubjectExam key="countries-e" subjectKey="countries" />} />
-              <Route path="/learn/countries/:slug" element={<SubjectTopic key="countries" subjectKey="countries" />} />
-              <Route path="/learn/insects" element={<SubjectHub key="insects" subjectKey="insects" />} />
-              <Route path="/learn/insects/concepts" element={<ConceptIndex key="insects-c" subjectKey="insects" />} />
-              <Route path="/learn/insects/concepts/:term" element={<ConceptPage key="insects-ct" subjectKey="insects" />} />
-              <Route path="/learn/insects/:slug/exam" element={<SubjectExam key="insects-e" subjectKey="insects" />} />
-              <Route path="/learn/insects/:slug" element={<SubjectTopic key="insects" subjectKey="insects" />} />
-              <Route path="/learn/professions" element={<SubjectHub key="professions" subjectKey="professions" />} />
-              <Route path="/learn/professions/concepts" element={<ConceptIndex key="professions-c" subjectKey="professions" />} />
-              <Route path="/learn/professions/concepts/:term" element={<ConceptPage key="professions-ct" subjectKey="professions" />} />
-              <Route path="/learn/professions/:slug/exam" element={<SubjectExam key="professions-e" subjectKey="professions" />} />
-              <Route path="/learn/professions/:slug" element={<SubjectTopic key="professions" subjectKey="professions" />} />
-              <Route path="/learn/transportation" element={<SubjectHub key="transportation" subjectKey="transportation" />} />
-              <Route path="/learn/transportation/concepts" element={<ConceptIndex key="transportation-c" subjectKey="transportation" />} />
-              <Route path="/learn/transportation/concepts/:term" element={<ConceptPage key="transportation-ct" subjectKey="transportation" />} />
-              <Route path="/learn/transportation/:slug/exam" element={<SubjectExam key="transportation-e" subjectKey="transportation" />} />
-              <Route path="/learn/transportation/:slug" element={<SubjectTopic key="transportation" subjectKey="transportation" />} />
-              <Route path="/learn/chemistry" element={<SubjectHub key="chemistry" subjectKey="chemistry" />} />
-              <Route path="/learn/chemistry/concepts" element={<ConceptIndex key="chemistry-c" subjectKey="chemistry" />} />
-              <Route path="/learn/chemistry/concepts/:term" element={<ConceptPage key="chemistry-ct" subjectKey="chemistry" />} />
-              <Route path="/learn/chemistry/:slug/exam" element={<SubjectExam key="chemistry-e" subjectKey="chemistry" />} />
-              <Route path="/learn/chemistry/:slug" element={<SubjectTopic key="chemistry" subjectKey="chemistry" />} />
-              <Route path="/learn/physics" element={<SubjectHub key="physics" subjectKey="physics" />} />
-              <Route path="/learn/physics/concepts" element={<ConceptIndex key="physics-c" subjectKey="physics" />} />
-              <Route path="/learn/physics/concepts/:term" element={<ConceptPage key="physics-ct" subjectKey="physics" />} />
-              <Route path="/learn/physics/:slug/exam" element={<SubjectExam key="physics-e" subjectKey="physics" />} />
-              <Route path="/learn/physics/:slug" element={<SubjectTopic key="physics" subjectKey="physics" />} />
-              <Route path="/learn/literature" element={<SubjectHub key="literature" subjectKey="literature" />} />
-              <Route path="/learn/literature/concepts" element={<ConceptIndex key="literature-c" subjectKey="literature" />} />
-              <Route path="/learn/literature/concepts/:term" element={<ConceptPage key="literature-ct" subjectKey="literature" />} />
-              <Route path="/learn/literature/:slug/exam" element={<SubjectExam key="literature-e" subjectKey="literature" />} />
-              <Route path="/learn/literature/:slug" element={<SubjectTopic key="literature" subjectKey="literature" />} />
-              <Route path="/learn/life-skills" element={<SubjectHub key="life-skills" subjectKey="life-skills" />} />
-              <Route path="/learn/life-skills/concepts" element={<ConceptIndex key="life-skills-c" subjectKey="life-skills" />} />
-              <Route path="/learn/life-skills/concepts/:term" element={<ConceptPage key="life-skills-ct" subjectKey="life-skills" />} />
-              <Route path="/learn/life-skills/:slug/exam" element={<SubjectExam key="life-skills-e" subjectKey="life-skills" />} />
-              <Route path="/learn/life-skills/:slug" element={<SubjectTopic key="life-skills" subjectKey="life-skills" />} />
-              <Route path="/learn/weather" element={<SubjectHub key="weather" subjectKey="weather" />} />
-              <Route path="/learn/weather/concepts" element={<ConceptIndex key="weather-c" subjectKey="weather" />} />
-              <Route path="/learn/weather/concepts/:term" element={<ConceptPage key="weather-ct" subjectKey="weather" />} />
-              <Route path="/learn/weather/:slug/exam" element={<SubjectExam key="weather-e" subjectKey="weather" />} />
-              <Route path="/learn/weather/:slug" element={<SubjectTopic key="weather" subjectKey="weather" />} />
-              <Route path="/learn/arabic" element={<SubjectHub key="arabic" subjectKey="arabic" />} />
-              <Route path="/learn/arabic/concepts" element={<ConceptIndex key="arabic-c" subjectKey="arabic" />} />
-              <Route path="/learn/arabic/concepts/:term" element={<ConceptPage key="arabic-ct" subjectKey="arabic" />} />
-              <Route path="/learn/arabic/:slug/exam" element={<SubjectExam key="arabic-e" subjectKey="arabic" />} />
-              <Route path="/learn/arabic/:slug" element={<SubjectTopic key="arabic" subjectKey="arabic" />} />
-              <Route path="/learn/judaism" element={<SubjectHub key="judaism" subjectKey="judaism" />} />
-              <Route path="/learn/judaism/concepts" element={<ConceptIndex key="judaism-c" subjectKey="judaism" />} />
-              <Route path="/learn/judaism/concepts/:term" element={<ConceptPage key="judaism-ct" subjectKey="judaism" />} />
-              <Route path="/learn/judaism/:slug/exam" element={<SubjectExam key="judaism-e" subjectKey="judaism" />} />
-              <Route path="/learn/judaism/:slug" element={<SubjectTopic key="judaism" subjectKey="judaism" />} />
-              <Route path="/learn/study-skills" element={<SubjectHub key="study-skills" subjectKey="study-skills" />} />
-              <Route path="/learn/study-skills/concepts" element={<ConceptIndex key="study-skills-c" subjectKey="study-skills" />} />
-              <Route path="/learn/study-skills/concepts/:term" element={<ConceptPage key="study-skills-ct" subjectKey="study-skills" />} />
-              <Route path="/learn/study-skills/:slug/exam" element={<SubjectExam key="study-skills-e" subjectKey="study-skills" />} />
-              <Route path="/learn/study-skills/:slug" element={<SubjectTopic key="study-skills" subjectKey="study-skills" />} />
-              <Route path="/learn/geometry" element={<SubjectHub key="geometry" subjectKey="geometry" />} />
-              <Route path="/learn/geometry/concepts" element={<ConceptIndex key="geometry-c" subjectKey="geometry" />} />
-              <Route path="/learn/geometry/concepts/:term" element={<ConceptPage key="geometry-ct" subjectKey="geometry" />} />
-              <Route path="/learn/geometry/:slug/exam" element={<SubjectExam key="geometry-e" subjectKey="geometry" />} />
-              <Route path="/learn/geometry/:slug" element={<SubjectTopic key="geometry" subjectKey="geometry" />} />
-              <Route path="/learn/money" element={<SubjectHub key="money" subjectKey="money" />} />
-              <Route path="/learn/money/concepts" element={<ConceptIndex key="money-c" subjectKey="money" />} />
-              <Route path="/learn/money/concepts/:term" element={<ConceptPage key="money-ct" subjectKey="money" />} />
-              <Route path="/learn/money/:slug/exam" element={<SubjectExam key="money-e" subjectKey="money" />} />
+              <Route path="/learn/zodiac/concepts" element={subject(ConceptIndex, 'zodiac')} />
+              <Route path="/learn/zodiac/concepts/:term" element={subject(ConceptPage, 'zodiac')} />
+              <Route path="/learn/zodiac/:slug/exam" element={subject(SubjectExam, 'zodiac')} />
+              <Route path="/learn/zodiac/:slug" element={subject(SubjectTopic, 'zodiac')} />
+              <Route path="/learn/animals" element={subject(SubjectHub, 'animals')} />
+              <Route path="/learn/animals/concepts" element={subject(ConceptIndex, 'animals')} />
+              <Route path="/learn/animals/concepts/:term" element={subject(ConceptPage, 'animals')} />
+              <Route path="/learn/animals/:slug/exam" element={subject(SubjectExam, 'animals')} />
+              <Route path="/learn/animals/:slug" element={subject(SubjectTopic, 'animals')} />
+              <Route path="/learn/fruits-vegetables" element={subject(SubjectHub, 'fruits-vegetables')} />
+              <Route path="/learn/fruits-vegetables/concepts" element={subject(ConceptIndex, 'fruits-vegetables')} />
+              <Route path="/learn/fruits-vegetables/concepts/:term" element={subject(ConceptPage, 'fruits-vegetables')} />
+              <Route path="/learn/fruits-vegetables/:slug/exam" element={subject(SubjectExam, 'fruits-vegetables')} />
+              <Route path="/learn/fruits-vegetables/:slug" element={subject(SubjectTopic, 'fruits-vegetables')} />
+              <Route path="/learn/birds" element={subject(SubjectHub, 'birds')} />
+              <Route path="/learn/birds/concepts" element={subject(ConceptIndex, 'birds')} />
+              <Route path="/learn/birds/concepts/:term" element={subject(ConceptPage, 'birds')} />
+              <Route path="/learn/birds/:slug/exam" element={subject(SubjectExam, 'birds')} />
+              <Route path="/learn/birds/:slug" element={subject(SubjectTopic, 'birds')} />
+              <Route path="/learn/pets-breeds" element={subject(SubjectHub, 'pets-breeds')} />
+              <Route path="/learn/pets-breeds/concepts" element={subject(ConceptIndex, 'pets-breeds')} />
+              <Route path="/learn/pets-breeds/concepts/:term" element={subject(ConceptPage, 'pets-breeds')} />
+              <Route path="/learn/pets-breeds/:slug/exam" element={subject(SubjectExam, 'pets-breeds')} />
+              <Route path="/learn/pets-breeds/:slug" element={subject(SubjectTopic, 'pets-breeds')} />
+              <Route path="/learn/communities" element={subject(SubjectHub, 'communities')} />
+              <Route path="/learn/communities/concepts" element={subject(ConceptIndex, 'communities')} />
+              <Route path="/learn/communities/concepts/:term" element={subject(ConceptPage, 'communities')} />
+              <Route path="/learn/communities/:slug/exam" element={subject(SubjectExam, 'communities')} />
+              <Route path="/learn/communities/:slug" element={subject(SubjectTopic, 'communities')} />
+              <Route path="/learn/how-its-made" element={subject(SubjectHub, 'how-its-made')} />
+              <Route path="/learn/how-its-made/concepts" element={subject(ConceptIndex, 'how-its-made')} />
+              <Route path="/learn/how-its-made/concepts/:term" element={subject(ConceptPage, 'how-its-made')} />
+              <Route path="/learn/how-its-made/:slug/exam" element={subject(SubjectExam, 'how-its-made')} />
+              <Route path="/learn/how-its-made/:slug" element={subject(SubjectTopic, 'how-its-made')} />
+              <Route path="/learn/dinosaurs" element={subject(SubjectHub, 'dinosaurs')} />
+              <Route path="/learn/dinosaurs/concepts" element={subject(ConceptIndex, 'dinosaurs')} />
+              <Route path="/learn/dinosaurs/concepts/:term" element={subject(ConceptPage, 'dinosaurs')} />
+              <Route path="/learn/dinosaurs/:slug/exam" element={subject(SubjectExam, 'dinosaurs')} />
+              <Route path="/learn/dinosaurs/:slug" element={subject(SubjectTopic, 'dinosaurs')} />
+              <Route path="/learn/space" element={subject(SubjectHub, 'space')} />
+              <Route path="/learn/space/concepts" element={subject(ConceptIndex, 'space')} />
+              <Route path="/learn/space/concepts/:term" element={subject(ConceptPage, 'space')} />
+              <Route path="/learn/space/:slug/exam" element={subject(SubjectExam, 'space')} />
+              <Route path="/learn/space/:slug" element={subject(SubjectTopic, 'space')} />
+              <Route path="/learn/ancient-worlds" element={subject(SubjectHub, 'ancient-worlds')} />
+              <Route path="/learn/ancient-worlds/concepts" element={subject(ConceptIndex, 'ancient-worlds')} />
+              <Route path="/learn/ancient-worlds/concepts/:term" element={subject(ConceptPage, 'ancient-worlds')} />
+              <Route path="/learn/ancient-worlds/:slug/exam" element={subject(SubjectExam, 'ancient-worlds')} />
+              <Route path="/learn/ancient-worlds/:slug" element={subject(SubjectTopic, 'ancient-worlds')} />
+              <Route path="/learn/earth-science" element={subject(SubjectHub, 'earth-science')} />
+              <Route path="/learn/earth-science/concepts" element={subject(ConceptIndex, 'earth-science')} />
+              <Route path="/learn/earth-science/concepts/:term" element={subject(ConceptPage, 'earth-science')} />
+              <Route path="/learn/earth-science/:slug/exam" element={subject(SubjectExam, 'earth-science')} />
+              <Route path="/learn/earth-science/:slug" element={subject(SubjectTopic, 'earth-science')} />
+              <Route path="/learn/inventors" element={subject(SubjectHub, 'inventors')} />
+              <Route path="/learn/inventors/concepts" element={subject(ConceptIndex, 'inventors')} />
+              <Route path="/learn/inventors/concepts/:term" element={subject(ConceptPage, 'inventors')} />
+              <Route path="/learn/inventors/:slug/exam" element={subject(SubjectExam, 'inventors')} />
+              <Route path="/learn/inventors/:slug" element={subject(SubjectTopic, 'inventors')} />
+              <Route path="/learn/computers" element={subject(SubjectHub, 'computers')} />
+              <Route path="/learn/computers/concepts" element={subject(ConceptIndex, 'computers')} />
+              <Route path="/learn/computers/concepts/:term" element={subject(ConceptPage, 'computers')} />
+              <Route path="/learn/computers/:slug/exam" element={subject(SubjectExam, 'computers')} />
+              <Route path="/learn/computers/:slug" element={subject(SubjectTopic, 'computers')} />
+              <Route path="/learn/sports" element={subject(SubjectHub, 'sports')} />
+              <Route path="/learn/sports/concepts" element={subject(ConceptIndex, 'sports')} />
+              <Route path="/learn/sports/concepts/:term" element={subject(ConceptPage, 'sports')} />
+              <Route path="/learn/sports/:slug/exam" element={subject(SubjectExam, 'sports')} />
+              <Route path="/learn/sports/:slug" element={subject(SubjectTopic, 'sports')} />
+              <Route path="/learn/human-body" element={subject(SubjectHub, 'human-body')} />
+              <Route path="/learn/human-body/concepts" element={subject(ConceptIndex, 'human-body')} />
+              <Route path="/learn/human-body/concepts/:term" element={subject(ConceptPage, 'human-body')} />
+              <Route path="/learn/human-body/:slug/exam" element={subject(SubjectExam, 'human-body')} />
+              <Route path="/learn/human-body/:slug" element={subject(SubjectTopic, 'human-body')} />
+              <Route path="/learn/nutrition" element={subject(SubjectHub, 'nutrition')} />
+              <Route path="/learn/nutrition/concepts" element={subject(ConceptIndex, 'nutrition')} />
+              <Route path="/learn/nutrition/concepts/:term" element={subject(ConceptPage, 'nutrition')} />
+              <Route path="/learn/nutrition/:slug/exam" element={subject(SubjectExam, 'nutrition')} />
+              <Route path="/learn/nutrition/:slug" element={subject(SubjectTopic, 'nutrition')} />
+              <Route path="/learn/oceans" element={subject(SubjectHub, 'oceans')} />
+              <Route path="/learn/oceans/concepts" element={subject(ConceptIndex, 'oceans')} />
+              <Route path="/learn/oceans/concepts/:term" element={subject(ConceptPage, 'oceans')} />
+              <Route path="/learn/oceans/:slug/exam" element={subject(SubjectExam, 'oceans')} />
+              <Route path="/learn/oceans/:slug" element={subject(SubjectTopic, 'oceans')} />
+              <Route path="/learn/environment" element={subject(SubjectHub, 'environment')} />
+              <Route path="/learn/environment/concepts" element={subject(ConceptIndex, 'environment')} />
+              <Route path="/learn/environment/concepts/:term" element={subject(ConceptPage, 'environment')} />
+              <Route path="/learn/environment/:slug/exam" element={subject(SubjectExam, 'environment')} />
+              <Route path="/learn/environment/:slug" element={subject(SubjectTopic, 'environment')} />
+              <Route path="/learn/countries" element={subject(SubjectHub, 'countries')} />
+              <Route path="/learn/countries/concepts" element={subject(ConceptIndex, 'countries')} />
+              <Route path="/learn/countries/concepts/:term" element={subject(ConceptPage, 'countries')} />
+              <Route path="/learn/countries/:slug/exam" element={subject(SubjectExam, 'countries')} />
+              <Route path="/learn/countries/:slug" element={subject(SubjectTopic, 'countries')} />
+              <Route path="/learn/insects" element={subject(SubjectHub, 'insects')} />
+              <Route path="/learn/insects/concepts" element={subject(ConceptIndex, 'insects')} />
+              <Route path="/learn/insects/concepts/:term" element={subject(ConceptPage, 'insects')} />
+              <Route path="/learn/insects/:slug/exam" element={subject(SubjectExam, 'insects')} />
+              <Route path="/learn/insects/:slug" element={subject(SubjectTopic, 'insects')} />
+              <Route path="/learn/professions" element={subject(SubjectHub, 'professions')} />
+              <Route path="/learn/professions/concepts" element={subject(ConceptIndex, 'professions')} />
+              <Route path="/learn/professions/concepts/:term" element={subject(ConceptPage, 'professions')} />
+              <Route path="/learn/professions/:slug/exam" element={subject(SubjectExam, 'professions')} />
+              <Route path="/learn/professions/:slug" element={subject(SubjectTopic, 'professions')} />
+              <Route path="/learn/transportation" element={subject(SubjectHub, 'transportation')} />
+              <Route path="/learn/transportation/concepts" element={subject(ConceptIndex, 'transportation')} />
+              <Route path="/learn/transportation/concepts/:term" element={subject(ConceptPage, 'transportation')} />
+              <Route path="/learn/transportation/:slug/exam" element={subject(SubjectExam, 'transportation')} />
+              <Route path="/learn/transportation/:slug" element={subject(SubjectTopic, 'transportation')} />
+              <Route path="/learn/chemistry" element={subject(SubjectHub, 'chemistry')} />
+              <Route path="/learn/chemistry/concepts" element={subject(ConceptIndex, 'chemistry')} />
+              <Route path="/learn/chemistry/concepts/:term" element={subject(ConceptPage, 'chemistry')} />
+              <Route path="/learn/chemistry/:slug/exam" element={subject(SubjectExam, 'chemistry')} />
+              <Route path="/learn/chemistry/:slug" element={subject(SubjectTopic, 'chemistry')} />
+              <Route path="/learn/physics" element={subject(SubjectHub, 'physics')} />
+              <Route path="/learn/physics/concepts" element={subject(ConceptIndex, 'physics')} />
+              <Route path="/learn/physics/concepts/:term" element={subject(ConceptPage, 'physics')} />
+              <Route path="/learn/physics/:slug/exam" element={subject(SubjectExam, 'physics')} />
+              <Route path="/learn/physics/:slug" element={subject(SubjectTopic, 'physics')} />
+              <Route path="/learn/literature" element={subject(SubjectHub, 'literature')} />
+              <Route path="/learn/literature/concepts" element={subject(ConceptIndex, 'literature')} />
+              <Route path="/learn/literature/concepts/:term" element={subject(ConceptPage, 'literature')} />
+              <Route path="/learn/literature/:slug/exam" element={subject(SubjectExam, 'literature')} />
+              <Route path="/learn/literature/:slug" element={subject(SubjectTopic, 'literature')} />
+              <Route path="/learn/life-skills" element={subject(SubjectHub, 'life-skills')} />
+              <Route path="/learn/life-skills/concepts" element={subject(ConceptIndex, 'life-skills')} />
+              <Route path="/learn/life-skills/concepts/:term" element={subject(ConceptPage, 'life-skills')} />
+              <Route path="/learn/life-skills/:slug/exam" element={subject(SubjectExam, 'life-skills')} />
+              <Route path="/learn/life-skills/:slug" element={subject(SubjectTopic, 'life-skills')} />
+              <Route path="/learn/weather" element={subject(SubjectHub, 'weather')} />
+              <Route path="/learn/weather/concepts" element={subject(ConceptIndex, 'weather')} />
+              <Route path="/learn/weather/concepts/:term" element={subject(ConceptPage, 'weather')} />
+              <Route path="/learn/weather/:slug/exam" element={subject(SubjectExam, 'weather')} />
+              <Route path="/learn/weather/:slug" element={subject(SubjectTopic, 'weather')} />
+              <Route path="/learn/arabic" element={subject(SubjectHub, 'arabic')} />
+              <Route path="/learn/arabic/concepts" element={subject(ConceptIndex, 'arabic')} />
+              <Route path="/learn/arabic/concepts/:term" element={subject(ConceptPage, 'arabic')} />
+              <Route path="/learn/arabic/:slug/exam" element={subject(SubjectExam, 'arabic')} />
+              <Route path="/learn/arabic/:slug" element={subject(SubjectTopic, 'arabic')} />
+              <Route path="/learn/judaism" element={subject(SubjectHub, 'judaism')} />
+              <Route path="/learn/judaism/concepts" element={subject(ConceptIndex, 'judaism')} />
+              <Route path="/learn/judaism/concepts/:term" element={subject(ConceptPage, 'judaism')} />
+              <Route path="/learn/judaism/:slug/exam" element={subject(SubjectExam, 'judaism')} />
+              <Route path="/learn/judaism/:slug" element={subject(SubjectTopic, 'judaism')} />
+              <Route path="/learn/study-skills" element={subject(SubjectHub, 'study-skills')} />
+              <Route path="/learn/study-skills/concepts" element={subject(ConceptIndex, 'study-skills')} />
+              <Route path="/learn/study-skills/concepts/:term" element={subject(ConceptPage, 'study-skills')} />
+              <Route path="/learn/study-skills/:slug/exam" element={subject(SubjectExam, 'study-skills')} />
+              <Route path="/learn/study-skills/:slug" element={subject(SubjectTopic, 'study-skills')} />
+              <Route path="/learn/geometry" element={subject(SubjectHub, 'geometry')} />
+              <Route path="/learn/geometry/concepts" element={subject(ConceptIndex, 'geometry')} />
+              <Route path="/learn/geometry/concepts/:term" element={subject(ConceptPage, 'geometry')} />
+              <Route path="/learn/geometry/:slug/exam" element={subject(SubjectExam, 'geometry')} />
+              <Route path="/learn/geometry/:slug" element={subject(SubjectTopic, 'geometry')} />
+              <Route path="/learn/writing" element={subject(SubjectHub, 'writing')} />
+              <Route path="/learn/writing/concepts" element={subject(ConceptIndex, 'writing')} />
+              <Route path="/learn/writing/concepts/:term" element={subject(ConceptPage, 'writing')} />
+              <Route path="/learn/writing/:slug/exam" element={subject(SubjectExam, 'writing')} />
+              <Route path="/learn/writing/:slug" element={subject(SubjectTopic, 'writing')} />
+              <Route path="/learn/money" element={subject(SubjectHub, 'money')} />
+              <Route path="/learn/money/concepts" element={subject(ConceptIndex, 'money')} />
+              <Route path="/learn/money/concepts/:term" element={subject(ConceptPage, 'money')} />
+              <Route path="/learn/money/:slug/exam" element={subject(SubjectExam, 'money')} />
               <Route path="/learn/money/piggy-bank" element={<PiggyBank />} />
-              <Route path="/learn/money/:slug" element={<SubjectTopic key="money" subjectKey="money" />} />
-              <Route path="/learn/coding" element={<SubjectHub key="coding" subjectKey="coding" />} />
-              <Route path="/learn/coding/concepts" element={<ConceptIndex key="coding-c" subjectKey="coding" />} />
-              <Route path="/learn/coding/concepts/:term" element={<ConceptPage key="coding-ct" subjectKey="coding" />} />
-              <Route path="/learn/coding/:slug/exam" element={<SubjectExam key="coding-e" subjectKey="coding" />} />
-              <Route path="/learn/coding/:slug" element={<SubjectTopic key="coding" subjectKey="coding" />} />
-              <Route path="/learn/world-wonders" element={<SubjectHub key="world-wonders" subjectKey="world-wonders" />} />
-              <Route path="/learn/world-wonders/concepts" element={<ConceptIndex key="world-wonders-c" subjectKey="world-wonders" />} />
-              <Route path="/learn/world-wonders/concepts/:term" element={<ConceptPage key="world-wonders-ct" subjectKey="world-wonders" />} />
-              <Route path="/learn/world-wonders/:slug/exam" element={<SubjectExam key="world-wonders-e" subjectKey="world-wonders" />} />
-              <Route path="/learn/world-wonders/:slug" element={<SubjectTopic key="world-wonders" subjectKey="world-wonders" />} />
-              <Route path="/learn/arts" element={<SubjectHub key="arts" subjectKey="arts" />} />
-              <Route path="/learn/arts/concepts" element={<ConceptIndex key="arts-c" subjectKey="arts" />} />
-              <Route path="/learn/arts/concepts/:term" element={<ConceptPage key="arts-ct" subjectKey="arts" />} />
-              <Route path="/learn/arts/:slug/exam" element={<SubjectExam key="arts-e" subjectKey="arts" />} />
-              <Route path="/learn/arts/:slug" element={<SubjectTopic key="arts" subjectKey="arts" />} />
-              <Route path="/learn/video" element={<SubjectHub key="video" subjectKey="video" />} />
-              <Route path="/learn/video/concepts" element={<ConceptIndex key="video-c" subjectKey="video" />} />
-              <Route path="/learn/video/concepts/:term" element={<ConceptPage key="video-ct" subjectKey="video" />} />
-              <Route path="/learn/video/:slug/exam" element={<SubjectExam key="video-e" subjectKey="video" />} />
-              <Route path="/learn/video/:slug" element={<SubjectTopic key="video" subjectKey="video" />} />
-              <Route path="/learn/dj-music" element={<SubjectHub key="dj-music" subjectKey="dj-music" />} />
-              <Route path="/learn/dj-music/concepts" element={<ConceptIndex key="dj-music-c" subjectKey="dj-music" />} />
-              <Route path="/learn/dj-music/concepts/:term" element={<ConceptPage key="dj-music-ct" subjectKey="dj-music" />} />
-              <Route path="/learn/dj-music/:slug/exam" element={<SubjectExam key="dj-music-e" subjectKey="dj-music" />} />
-              <Route path="/learn/dj-music/:slug" element={<SubjectTopic key="dj-music" subjectKey="dj-music" />} />
-              <Route path="/learn/peoples" element={<SubjectHub key="peoples" subjectKey="peoples" />} />
-              <Route path="/learn/peoples/concepts" element={<ConceptIndex key="peoples-c" subjectKey="peoples" />} />
-              <Route path="/learn/peoples/concepts/:term" element={<ConceptPage key="peoples-ct" subjectKey="peoples" />} />
-              <Route path="/learn/peoples/:slug/exam" element={<SubjectExam key="peoples-e" subjectKey="peoples" />} />
-              <Route path="/learn/peoples/:slug" element={<SubjectTopic key="peoples" subjectKey="peoples" />} />
-              <Route path="/learn/botany" element={<SubjectHub key="botany" subjectKey="botany" />} />
-              <Route path="/learn/botany/concepts" element={<ConceptIndex key="botany-c" subjectKey="botany" />} />
-              <Route path="/learn/botany/concepts/:term" element={<ConceptPage key="botany-ct" subjectKey="botany" />} />
-              <Route path="/learn/botany/:slug/exam" element={<SubjectExam key="botany-e" subjectKey="botany" />} />
-              <Route path="/learn/botany/:slug" element={<SubjectTopic key="botany" subjectKey="botany" />} />
-              <Route path="/learn/what-is" element={<SubjectHub key="what-is" subjectKey="what-is" />} />
-              <Route path="/learn/what-is/concepts" element={<ConceptIndex key="what-is-c" subjectKey="what-is" />} />
-              <Route path="/learn/what-is/concepts/:term" element={<ConceptPage key="what-is-ct" subjectKey="what-is" />} />
-              <Route path="/learn/what-is/:slug/exam" element={<SubjectExam key="what-is-e" subjectKey="what-is" />} />
-              <Route path="/learn/what-is/:slug" element={<SubjectTopic key="what-is" subjectKey="what-is" />} />
-              <Route path="/learn/geography" element={<SubjectHub key="geography" subjectKey="geography" />} />
-              <Route path="/learn/geography/concepts" element={<ConceptIndex key="geography-c" subjectKey="geography" />} />
-              <Route path="/learn/geography/concepts/:term" element={<ConceptPage key="geography-ct" subjectKey="geography" />} />
+              <Route path="/learn/money/:slug" element={subject(SubjectTopic, 'money')} />
+              <Route path="/learn/coding" element={subject(SubjectHub, 'coding')} />
+              <Route path="/learn/coding/concepts" element={subject(ConceptIndex, 'coding')} />
+              <Route path="/learn/coding/concepts/:term" element={subject(ConceptPage, 'coding')} />
+              <Route path="/learn/coding/:slug/exam" element={subject(SubjectExam, 'coding')} />
+              <Route path="/learn/coding/:slug" element={subject(SubjectTopic, 'coding')} />
+              <Route path="/learn/world-wonders" element={subject(SubjectHub, 'world-wonders')} />
+              <Route path="/learn/world-wonders/concepts" element={subject(ConceptIndex, 'world-wonders')} />
+              <Route path="/learn/world-wonders/concepts/:term" element={subject(ConceptPage, 'world-wonders')} />
+              <Route path="/learn/world-wonders/:slug/exam" element={subject(SubjectExam, 'world-wonders')} />
+              <Route path="/learn/world-wonders/:slug" element={subject(SubjectTopic, 'world-wonders')} />
+              <Route path="/learn/arts" element={subject(SubjectHub, 'arts')} />
+              <Route path="/learn/arts/concepts" element={subject(ConceptIndex, 'arts')} />
+              <Route path="/learn/arts/concepts/:term" element={subject(ConceptPage, 'arts')} />
+              <Route path="/learn/arts/:slug/exam" element={subject(SubjectExam, 'arts')} />
+              <Route path="/learn/arts/:slug" element={subject(SubjectTopic, 'arts')} />
+              <Route path="/learn/video" element={subject(SubjectHub, 'video')} />
+              <Route path="/learn/video/concepts" element={subject(ConceptIndex, 'video')} />
+              <Route path="/learn/video/concepts/:term" element={subject(ConceptPage, 'video')} />
+              <Route path="/learn/video/:slug/exam" element={subject(SubjectExam, 'video')} />
+              <Route path="/learn/video/:slug" element={subject(SubjectTopic, 'video')} />
+              <Route path="/learn/dj-music" element={subject(SubjectHub, 'dj-music')} />
+              <Route path="/learn/dj-music/concepts" element={subject(ConceptIndex, 'dj-music')} />
+              <Route path="/learn/dj-music/concepts/:term" element={subject(ConceptPage, 'dj-music')} />
+              <Route path="/learn/dj-music/:slug/exam" element={subject(SubjectExam, 'dj-music')} />
+              <Route path="/learn/dj-music/:slug" element={subject(SubjectTopic, 'dj-music')} />
+              <Route path="/learn/peoples" element={subject(SubjectHub, 'peoples')} />
+              <Route path="/learn/peoples/concepts" element={subject(ConceptIndex, 'peoples')} />
+              <Route path="/learn/peoples/concepts/:term" element={subject(ConceptPage, 'peoples')} />
+              <Route path="/learn/peoples/:slug/exam" element={subject(SubjectExam, 'peoples')} />
+              <Route path="/learn/peoples/:slug" element={subject(SubjectTopic, 'peoples')} />
+              <Route path="/learn/botany" element={subject(SubjectHub, 'botany')} />
+              <Route path="/learn/botany/concepts" element={subject(ConceptIndex, 'botany')} />
+              <Route path="/learn/botany/concepts/:term" element={subject(ConceptPage, 'botany')} />
+              <Route path="/learn/botany/:slug/exam" element={subject(SubjectExam, 'botany')} />
+              <Route path="/learn/botany/:slug" element={subject(SubjectTopic, 'botany')} />
+              <Route path="/learn/what-is" element={subject(SubjectHub, 'what-is')} />
+              <Route path="/learn/what-is/concepts" element={subject(ConceptIndex, 'what-is')} />
+              <Route path="/learn/what-is/concepts/:term" element={subject(ConceptPage, 'what-is')} />
+              <Route path="/learn/what-is/:slug/exam" element={subject(SubjectExam, 'what-is')} />
+              <Route path="/learn/what-is/:slug" element={subject(SubjectTopic, 'what-is')} />
+              <Route path="/learn/geography" element={subject(SubjectHub, 'geography')} />
+              <Route path="/learn/geography/concepts" element={subject(ConceptIndex, 'geography')} />
+              <Route path="/learn/geography/concepts/:term" element={subject(ConceptPage, 'geography')} />
               <Route path="/learn/geography/grade-5/mid-year" element={<GeographyMidYear />} />
-              <Route path="/learn/geography/:slug/exam" element={<SubjectExam key="geography-e" subjectKey="geography" />} />
-              <Route path="/learn/geography/:slug" element={<SubjectTopic key="geography" subjectKey="geography" />} />
+              <Route path="/learn/geography/:slug/exam" element={subject(SubjectExam, 'geography')} />
+              <Route path="/learn/geography/:slug" element={subject(SubjectTopic, 'geography')} />
               <Route path="/learn/english-grammar" element={<GrammarHub />} />
               <Route path="/news" element={<NewsHub />} />
               <Route path="/news/topic/:topic" element={<NewsTopic />} />
