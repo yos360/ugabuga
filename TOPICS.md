@@ -397,6 +397,8 @@ Editor gate round 1: 9/8/8, 7/9/7, 9/9/7; round 2 after fixes: 9/9/8 for all thr
 
 Note 2026-12-30 (16:23 run): published from this folder through Chrome 82ae0aa1 (owner's CLAUDE.md rule of 30.12, 15:20): YouTube matchsticks-a now and matchsticks-b scheduled for 31.12 00:45; Facebook page reel with cover.jpg; TikTok via Buffer (hellorwsvm8, Publish Now, link not yet live). LinkedIn and WhatsApp not done. Muted every upload tab.
 
-| 2026-12-31 | "מה אני?" — חידה אחת מדף "מה אני?" (who-am-i; שלושה רמזים: נכנסת יבשה לכוס מים חמים / יוצאת רטובה / משאירה צבע וטעם; ארבע תשובות א–ד, שעון 5 שניות; התשובה לא מוצגת) | /riddles/what-am-i | YouTube ✗ | Instagram ✗ | Facebook ✗ | TikTok ✗ |
+| 2026-12-31 | "מה אני?" — חידה אחת מדף "מה אני?" (who-am-i; שלושה רמזים: נכנסת יבשה לכוס מים חמים / יוצאת רטובה / משאירה צבע וטעם; ארבע תשובות א–ד, שעון 5 שניות; התשובה לא מוצגת) | /riddles/what-am-i | YouTube ✓ (matchsticks 4+3=9, https://youtube.com/shorts/Asvf4Y9FBBA) | Instagram ✓ https://www.instagram.com/reel/DhndA1Ksnx9/ | Facebook ✓ (page reel) | TikTok ✓ (Buffer, Publish Now) |
 
 Note 2026-12-31: cloud run, no browser — upload at 08:00 from the owner's Chrome. Files in uploads/2026-12-31/ (reel-upload.mp4 5.5MB, 24.4s, cover.jpg = second 11.5, captions.md with separate Facebook/YouTube/TikTok texts); source in examples/who-am-i-tea/. Facts from src/data/content/riddles.js slug "what-am-i" (riddle 7, שקית תה). Audio -14 LUFS; the end-card boom measures +50ms late in verify (all else ✓). Live-site check was blocked from the cloud. Riddle is not rhymed because it is the page's own text.
+
+Note 2026-12-31 (16:23 run): no 08:00 matchstick film, so the 16:23 run rendered 2026-12-31 from scripts/matchsticks and put it on YouTube; the day's who-am-i reel went to the Facebook page, Instagram (ugabuga.co.il, switched back to thinkabara) and TikTok through Buffer. Browser 82ae0aa1. Muted every upload tab.
