@@ -1,11 +1,12 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import SEO from '../../components/ui/SEO'
 import SupplierEditor from '../../components/suppliers/SupplierEditor'
 import { Logo } from '../../components/suppliers/SupplierBits'
 import { suppliersDb } from '../../utils/suppliersDb'
 import { categoryLabel, SUPPLIER_CATEGORIES, SUPPLIER_AREAS } from '../../data/supplierOptions'
-import { supplierDraftFragment } from '../../utils/supplierInviteDraft'
+import { AdminSupplierClaim } from '../../components/suppliers/SupplierClaim'
+import { pauseSupplierAnalytics, supplierDraftFragment } from '../../utils/supplierInviteDraft'
 import { categoryPageBySlug } from '../../data/supplierCategoryPages'
 import TrafficProof from '../../components/suppliers/TrafficProof'
 import { AdminSocialQueue } from '../../components/suppliers/SupplierSocialQueue'
@@ -134,6 +135,7 @@ function ManualAccess({supplier,onDone}) {
   return <details className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3"><summary className="cursor-pointer font-bold">תיעוד תשלום ידני שהתקבל (לא סליקה)</summary><form className="mt-2 space-y-2" onSubmit={run}><select className="w-full rounded-xl border p-2" value={plan} onChange={e=>{setPlan(e.target.value);setConfirmed(false)}}><option value="basic">בסיסי – 10 ₪</option><option value="premium">פרימיום – 50 ₪</option></select><label className="block">מזהה אסמכתה, ללא מידע אישי<input className="w-full rounded-xl border p-2" value={ref} onChange={e=>{setRef(e.target.value);setConfirmed(false)}} required minLength={4} maxLength={80} pattern="[A-Za-z0-9_-]+" dir="ltr"/></label><label className="flex items-start gap-2"><input type="checkbox" className="mt-1" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/>בדקתי שהתקבל בפועל תשלום מתאים לספק ולמסלול שבחר. התיעוד מפעיל 30 יום ואינו מחייב את הספק.</label><button className="rounded-xl bg-[var(--ink)] px-4 py-2 font-bold text-white disabled:opacity-50" disabled={busy||!confirmed||ref.trim().length<4}>תיעוד והפעלת גישה</button>{err&&<p role="alert" className="text-rose-800">{err}</p>}</form></details>
 }
 export default function AdminSuppliers() {
+  useLayoutEffect(() => pauseSupplierAnalytics(window), [])
   const offer=useLaunchOffer()
   const [list, setList] = useState(null), [err, setErr] = useState('')
   const [filter, setFilter] = useState('all')
@@ -189,6 +191,7 @@ export default function AdminSuppliers() {
           <button onClick={() => setConfirmDel(s)} className="rounded-xl px-3 py-2 text-rose-700 underline">מחיקה</button>
         </div>
         {s.basic_access && s.basic_access.state!=='legacy' && <button className="mt-3 text-sm font-bold text-blue-800 underline" onClick={async()=>{if(!window.confirm('האם ניתנה לספק הזה הבטחה לכרטיס בסיסי חינם לפני השקת התמחור?'))return;try{await suppliersDb.preserveBasic(s.id);await load()}catch(e){setErr(e.message)}}}>כיבוד הבטחה קודמת לכרטיס חינם</button>}
+        <AdminSupplierClaim supplier={s} />
         <ManualAccess supplier={s} onDone={load}/>
       </li> })}</ul>}
 

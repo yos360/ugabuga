@@ -19,7 +19,7 @@ export const PRIVATE_PATHS = /^\/(?:en\/)?(?:admin|suppliers\/(?:me|join)|live|p
 export function recordablePath(path) {
   let decoded = path
   try { decoded = decodeURIComponent(path) } catch { /* keep original */ }
-  if (/^\/(?:en\/)?suppliers\/(?:me|join)(?:\/|$)/i.test(decoded)) return false
+  if (/^\/(?:en\/)?(?:suppliers\/(?:me|join)|admin\/suppliers)(?:\/|$)/i.test(decoded)) return false
   return !PRIVATE_PATHS.test(path)
 }
 export const chunkPath = path => (/^\/[a-zA-Z0-9/_%.-]*$/.test(path) && path.length <= 300 ? path : '/')

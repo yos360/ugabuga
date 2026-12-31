@@ -27,6 +27,12 @@ export const supplierAuth = createClient(URL, KEY, {
 const ownerDb = TEST_OWNER ? createClient(URL, KEY, { global: { headers: { 'x-test-claims': TEST_OWNER } }, auth: { persistSession: false } }) : ownerSupabase
 
 const ERRORS = {
+  claim_not_authenticated: 'יש להתחבר בחשבון עם מייל מאומת לפני קבלת הכרטיס.',
+  claim_not_allowed: 'אין הרשאה לפעולה הזו.',
+  claim_bad_email: 'יש להזין כתובת מייל עסקית תקינה.',
+  claim_unavailable: 'ההזמנה אינה זמינה לחשבון הזה, או שכבר נוצלה, בוטלה או פג תוקפה.',
+  claim_consent_required: 'יש לאשר את קבלת הכרטיס.',
+  claim_review_stale: 'פרטי הכרטיס השתנו. פתחו שוב את קישור ההזמנה ובדקו את הגרסה המעודכנת.',
   already_has_card: 'כבר יש לך כרטיס — אפשר לערוך אותו כאן.',
   name_required: 'חסר שם העסק.',
   bad_slug: 'כתובת הדף יכולה להכיל רק אותיות באנגלית, מספרים ומקף (3–40 תווים).',
@@ -87,6 +93,11 @@ export const suppliersDb = {
   traffic: () => fetch('/api/counts?fn=public_site_traffic').then(r => { if (!r.ok) throw new Error('traffic_unavailable'); return r.json() }),
   // Founding-supplier places taken out of 50 — see 20261126200000_founding_program.sql
   founding: () => publicDb.rpc('founding_suppliers_status').then(run),
+  claimPreview: token => supplierAuth.rpc('supplier_claim_preview', { p_token: token }).then(run),
+  claimRedeem: (token, revision, accept) => supplierAuth.rpc('supplier_claim_redeem', { p_token: token, p_revision: revision, p_accept: accept }).then(run),
+  claimCreate: (id, email) => ownerDb.rpc('supplier_claim_create', { p_supplier: id, p_email: email }).then(run),
+  claimStatus: id => ownerDb.rpc('supplier_claim_status', { p_supplier: id }).then(run),
+  claimRevoke: (id, invite) => ownerDb.rpc('supplier_claim_revoke', { p_supplier: id, p_invite: invite }).then(run),
   // signed-in supplier
   mine: () => supplierAuth.rpc('supplier_mine').then(run),
   save: p => supplierAuth.rpc('supplier_save', { p }).then(run),

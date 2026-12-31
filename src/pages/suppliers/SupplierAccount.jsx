@@ -8,6 +8,8 @@ import TrafficProof from '../../components/suppliers/TrafficProof'
 import FoundingOffer from '../../components/suppliers/FoundingOffer'
 import { categoryLabel } from '../../data/supplierOptions'
 import { captureSupplierDraft, clearSupplierDraft, draftStorage, stageSupplierDraft, supplierDraftFragment, pauseSupplierAnalytics } from '../../utils/supplierInviteDraft'
+import { SupplierClaim } from '../../components/suppliers/SupplierClaim'
+import { captureClaim, clearClaim } from '../../utils/supplierClaim'
 import { SupplierSocialQueue } from '../../components/suppliers/SupplierSocialQueue'
 import { SupplierContentEditor } from '../../components/suppliers/SupplierPageContent'
 import PremiumSupplierStats, { TrialSummary } from '../../components/suppliers/PremiumSupplierStats'
@@ -83,6 +85,7 @@ export default function SupplierAccount() {
   const [invite, setInvite] = useState(undefined)
   const [incomingDraft, setIncomingDraft] = useState(null), [draftEpoch, setDraftEpoch] = useState(0)
   const inviteCaptured = useRef(false)
+  const [claim, setClaim] = useState(undefined)
   // On an SPA visit from a non-account page the existing GA client may already be loaded.
   // Suppress it for this mounted account screen before handling any incoming invitation fragment.
   useLayoutEffect(() => pauseSupplierAnalytics(window), [])
@@ -91,9 +94,14 @@ export default function SupplierAccount() {
     const cleanFragment = () => window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search)
     if (!inviteCaptured.current) {
       inviteCaptured.current = true
+      setClaim(captureClaim({ hash: window.location.hash, cleanFragment }))
       setInvite(captureSupplierDraft({ hash: window.location.hash, storage: draftStorage(), cleanFragment }))
     }
     const onIncoming = () => {
+      if (/^#supplier-claim(?:=|$)/.test(window.location.hash)) {
+        setClaim(captureClaim({ hash: window.location.hash, cleanFragment }))
+        return
+      }
       const fresh = stageSupplierDraft({ hash: window.location.hash, cleanFragment })
       // A same-document navigation may arrive while a form has unsaved edits. The old
       // draft (including browser cache) and editor consent remain intact until explicit choice.
@@ -112,12 +120,32 @@ export default function SupplierAccount() {
   const [basicAccepted,setBasicAccepted] = useState(false), [basicBusy,setBasicBusy] = useState(false)
   const [trialAccepted, setTrialAccepted] = useState(false), [trialBusy, setTrialBusy] = useState(false)
   const trialPending = useRef(false)
-  const load = useCallback(() => suppliersDb.mine().then(rows => { setCards(rows); return rows }).catch(e => { setErr(e.message); return null }), [])
-  useEffect(() => {
-    currentSupplierUser().then(u => { setUser(u); if (u) load() })
-    const { data } = supplierAuth.auth.onAuthStateChange((event, session) => { if (event === 'INITIAL_SESSION') return; const u = session?.user || null; setUser(prev => { if (u && !prev) load(); return u }) })
-    return () => data.subscription.unsubscribe()
+  const activeAccount = useRef(null)
+  const load = useCallback(() => {
+    const id = activeAccount.current
+    return suppliersDb.mine().then(rows => {
+      if (id && activeAccount.current === id) { setCards(rows); return rows }
+      return null
+    }).catch(e => { if (id && activeAccount.current === id) setErr(e.message); return null })
+  }, [])
+  const applyUser = useCallback(u => {
+    const id = u?.id || null
+    if (activeAccount.current !== id) {
+      activeAccount.current = id; setCards(null); setErr('')
+      // Do not call Supabase RPC while its auth callback holds the auth lock.
+      if (id) setTimeout(() => { if (activeAccount.current === id) load() }, 0)
+    }
+    setUser(u)
   }, [load])
+  useEffect(() => {
+    let live = true, changed = false
+    currentSupplierUser().then(u => { if (live && !changed) applyUser(u) })
+    const { data } = supplierAuth.auth.onAuthStateChange((event, session) => {
+      if (event === 'INITIAL_SESSION') return
+      changed = true; applyUser(session?.user || null)
+    })
+    return () => { live = false; data.subscription.unsubscribe() }
+  }, [applyUser])
 
   const card = cards?.[0]
   // Drafts never replace or edit an existing supplier card.
@@ -146,6 +174,20 @@ export default function SupplierAccount() {
     try { await suppliersDb.requestPage(card.id); setRequested(true) } catch { if (!win) setErr('לא הצלחנו לשלוח. נסו שוב.') }
   }
 
+  if (claim === undefined) return <p className="py-10 text-center">טוענים…</p>
+  if (claim === false) return <section className="mx-auto max-w-xl space-y-4 rounded-2xl bg-white p-6 text-center">
+    <SEO title="הזמנת ספק לא תקינה" path="/suppliers/me" noindex />
+    <h1 className="text-2xl font-black">קישור ההזמנה אינו תקין</h1>
+    <p>בקשו מעוגה בוגה קישור אישי חדש. אם כבר הוכן עבורך כרטיס, אין צורך לפתוח כרטיס נוסף.</p>
+    <button className="underline" onClick={()=>{clearClaim();setClaim(null)}}>חזרה לאזור הספקים</button>
+  </section>
+  if (claim) return <div className="mx-auto max-w-6xl px-4 py-8">
+    <SEO title="קבלת כרטיס ספק" path="/suppliers/me" noindex />
+    <SupplierClaim token={claim} user={user} SignIn={SignIn}
+      onDismiss={()=>{clearClaim();setClaim(null)}}
+      onSignOut={async()=>{await signOutSupplier();applyUser(null)}}
+      onClaim={async ()=>{clearClaim();dismissInvite();setCards(null);setClaim(null);await load();}} />
+  </div>
   return <div className="mx-auto max-w-6xl px-4 py-8">
     <SEO title="אזור ספקים" description="כרטיס ספק ועמוד עסק מקצועי בעוגה בוגה." path="/suppliers/me" noindex />
     <header className="mb-6 text-center">
@@ -187,7 +229,7 @@ export default function SupplierAccount() {
         </section>
       </>
       : <div className="space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600"><span>מחובר/ת בתור <b dir="ltr">{user.email}</b></span><button onClick={() => signOutSupplier().then(() => { dismissInvite(); setUser(null); setCards(null) })} className="underline">יציאה</button></div>
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600"><span>מחובר/ת בתור <b dir="ltr">{user.email}</b></span><button onClick={() => signOutSupplier().then(() => { dismissInvite(); applyUser(null) })} className="underline">יציאה</button></div>
         {err && <p className="rounded-2xl bg-rose-50 p-4 font-bold text-rose-800">{err}</p>}
         {cards === null || invite === undefined ? <p className="py-10 text-center">טוענים…</p> : <>
           {card && <>
