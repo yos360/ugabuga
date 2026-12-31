@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
+import KingdomChessBanner from '../../components/games/KingdomChessBanner'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import QuickAnswer from '../../components/ui/QuickAnswer'
 import { faqSchema } from '../../components/ui/SeoBody'
@@ -63,6 +64,7 @@ export default function OnlineGamesHub() {
         <h1>🕹️ משחקים אונליין לילדים, ללא פרסומות במשחק</h1>
         <p>משחקי אונליין בחינם לילדים ולמבוגרים: הקלאסיקות שכולם אוהבים — צוללות, ארבע בשורה, איקס עיגול, סוליטר, שולה מוקשים, סודוקו, נחש ועוד — לצד משחקי חשיבה ופאזלים מקוריים. בלי הורדה, בלי הרשמה ובלי פרסומות בתוך המשחק. כל משחק נפתח על כל המסך, עם מוזיקת רקע נעימה (אפשר להשתיק ב־🎵).</p>
       </header>
+      <KingdomChessBanner />
       <QuickAnswer q="איפה משחקים משחקי חשיבה אונליין בחינם בלי הורדה?" a="כאן: צוללות, ארבע בשורה, איקס עיגול, סוליטר, שולה מוקשים, סודוקו, נחש, 2048 ועוד משחקי חשיבה — ישר מהדפדפן, על כל המסך, בטלפון ובמחשב. בלי הורדה, בלי הרשמה ובלי פרסומות בתוך המשחק, וכל יום יש אתגר יומי חדש." rows={[['מספר משחקים', `${ARCADE.length} משחקים`], ['משחקים לשניים', 'ארבע בשורה, איקס עיגול, צוללות'], ['מתאים ל', 'ילדים ומבוגרים, בבית ובכיתה'], ['מחיר', 'חינם, בלי הורדה ובלי הרשמה']]} updated="2026-12-26" />
       <div className="arc-related" role="group" aria-label="בחירת משחקים לפי גיל" style={{ marginBottom: 18 }}>
         <span>משחקים לפי גיל:</span>

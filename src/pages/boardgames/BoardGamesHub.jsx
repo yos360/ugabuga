@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
+import KingdomChessBanner from '../../components/games/KingdomChessBanner'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import { BOARD_GAMES } from '../../boardgames/registry'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
@@ -21,6 +22,7 @@ export default function BoardGamesHub() {
         <h1>♟️ משחקי לוח קלאסיים – לשחק וללמוד</h1>
         <p>משחקים שכולם מכירים, בלי הרשמה ובלי פרסומות בתוך המשחק: משחקים נגד המחשב או נגד חבר על אותו מסך, לומדים את החוקים בשיעורים קצרים, ומדפיסים את החוקים.</p>
       </header>
+      <KingdomChessBanner />
       <div className="bg-hub">
         {BOARD_GAMES.map(g => (
           <Link key={g.slug} to={`/board-games/${g.slug}`} className="bg-card">

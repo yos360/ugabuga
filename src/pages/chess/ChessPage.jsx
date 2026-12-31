@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Chess } from 'chess.js'
 import SEO from '../../components/ui/SEO'
+import KingdomChessBanner from '../../components/games/KingdomChessBanner'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import FullScreenGame from '../../components/games/FullScreenGame'
@@ -153,6 +154,8 @@ export default function ChessPage() {
         <h1>♟️ שחמט אונליין</h1>
         <p>שחמט אונליין בחינם, ישר מהדפדפן: משחקים נגד המחשב – מרמת מתחיל שילדים מנצחים ועד רמה מתקדמת שתאתגר גם מבוגרים – או שני שחקנים על אותו טלפון. לוחצים על כלי (או גוררים אותו) והלוח מראה לאן מותר לזוז.</p>
       </header>
+
+      <KingdomChessBanner />
 
       <FullScreenGame><section className="cz-play" aria-label="לוח המשחק">
         <div>
