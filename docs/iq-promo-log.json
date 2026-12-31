@@ -659,5 +659,65 @@
   "status": "sent through Buffer (hellorwsvm8, Publish Now) by the 16:23 run; TikTok was still processing, no live link yet",
   "experiment": "proverb",
   "text": "השלימו את הפתגם, uploads/2026-12-30/reel-tiktok.mp4"
+ },
+ {
+  "date": "2026-12-31",
+  "kind": "fb",
+  "group": "חידות בשביל הכיף!!!",
+  "url": "https://www.facebook.com/groups/RiddlesForFun/posts/3780440282118788/",
+  "status": "published (join from 30.12 approved; rules about riddles only, nothing against links)",
+  "text": "חידה לסיום השנה 🧩 בנינו בעוגה בוגה את \"מסע ה-IQ של בוגה\" ... https://ugabuga.co.il/iq-test/quest ... מי מגיע עד התחנה האחרונה?"
+ },
+ {
+  "date": "2026-12-31",
+  "kind": "fb",
+  "group": "חינוך ביתי (קבוצה שלישית)",
+  "url": "https://www.facebook.com/groups/2707028082915519/posts/4612434519041523/",
+  "status": "published (joined today as עוגה בוגה, no rules listed)",
+  "text": "שלום לכולם, כאן עוגה בוגה 👋 רעיון לשיעור חשיבה בבית: מבחן IQ בעברית ... https://ugabuga.co.il/iq-test ... אצלכם עושים חידות כאלה ביחד?"
+ },
+ {
+  "date": "2026-12-31",
+  "kind": "fb",
+  "group": "מה עושים עם הילדים בשבת",
+  "url": "https://www.facebook.com/groups/350838858420561",
+  "status": "no-links (rule: no self-promotion or irrelevant links)",
+  "text": ""
+ },
+ {
+  "date": "2026-12-31",
+  "kind": "video",
+  "platform": "youtube",
+  "url": "https://youtube.com/shorts/Asvf4Y9FBBA",
+  "status": "published by the 16:23 run (Browser 82ae0aa1; no 08:00 film, rendered here from films.json)",
+  "experiment": "matchsticks",
+  "text": "4+3=9"
+ },
+ {
+  "date": "2026-12-31",
+  "kind": "video",
+  "platform": "facebook-page",
+  "url": "",
+  "status": "published by the 16:23 run (reel, no custom cover)",
+  "experiment": "who-am-i",
+  "text": "מה אני? שקית תה, uploads/2026-12-31/reel-upload.mp4"
+ },
+ {
+  "date": "2026-12-31",
+  "kind": "video",
+  "platform": "tiktok",
+  "url": "",
+  "status": "sent through Buffer (hellorwsvm8, Publish Now)",
+  "experiment": "who-am-i",
+  "text": "מה אני? שקית תה"
+ },
+ {
+  "date": "2026-12-31",
+  "kind": "video",
+  "platform": "instagram",
+  "url": "https://www.instagram.com/reel/DhndA1Ksnx9/",
+  "status": "shared as ugabuga.co.il (FB share off)",
+  "experiment": "who-am-i",
+  "text": "מה אני? שקית תה"
  }
 ]
