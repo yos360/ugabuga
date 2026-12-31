@@ -164,7 +164,25 @@ function usePageChoice(b) {
     <label>רק עמודים: <input value={range} onChange={e => setRange(e.target.value)} placeholder={`למשל 2-5, ${b.pages.length}`} inputMode="numeric" data-booklet-pages /></label>
     {wanted === false ? <span role="alert">כתבו מספרי עמודים בין 1 ל־{b.pages.length}, למשל 2-5, 9</span> : (wanted || mode !== 'all') && <output>מדפיסים {b.pages.filter((_, i) => keepPage(i, b.pages.length)).length} מתוך {b.pages.length} העמודים.</output>}
   </div>
-  return { keepPage, options, reset: () => { setMode('all'); setRange('') } }
+  return { keepPage, options, pick: setRange, reset: () => { setMode('all'); setRange('') } }
+}
+
+// Ages 3, 4 and 5: which of the three to start with, by what the child already enjoys doing.
+const AGE_STEPS = [
+  ['age-3', 'גיל 3', 'סופרים עד 3, מדביקים, גוזרים קו קצר'],
+  ['age-4', 'גיל 4', 'סופרים עד 5, ממשיכים דפוס, מבוך קל'],
+  ['age-5', 'גיל 5', 'אותיות, סופרים עד 10, חיבור בתמונות'],
+]
+function AgeSteps({ slug }) {
+  return <nav className="mt-6" aria-label="חוברות לפי גיל">
+    <h2 className="text-2xl font-bold">באיזו חוברת להתחיל?</h2>
+    <p className="mt-1">בוחרים לפי מה שהילד כבר אוהב לעשות, ולא רק לפי הגיל.</p>
+    <div className="mt-3 grid gap-2 sm:grid-cols-3">{AGE_STEPS.map(([s, age, what]) => {
+      const inside = <><b className="text-lg">{age}{s === slug ? ' · כאן' : ''}</b><span className="block">{what}</span></>
+      return s === slug ? <div key={s} aria-current="page" className="rounded-2xl border-2 border-violet-600 bg-[var(--card)] p-3">{inside}</div>
+        : <Link key={s} to={`/booklets/${s}`} className="rounded-2xl border-2 border-[var(--border)] bg-[var(--card)] p-3">{inside}</Link>
+    })}</div>
+  </nav>
 }
 
 function BookletView({ b }) {
@@ -186,7 +204,12 @@ function BookletView({ b }) {
       <p className="mx-auto mt-3 max-w-2xl text-lg">{b.intro}</p>
       <p className="mx-auto mt-3 max-w-2xl text-sm text-[var(--muted-foreground)]">✍️ נכתבה במיוחד לעוגה בוגה{school ? ', לפי תוכנית הלימודים של משרד החינוך' : ''}{b.added ? ` · נוספה ב־${dayLabel(b.added)}` : ''} · <Link to="/about" className="underline">איך אנחנו כותבים ובודקים</Link></p>
       <button type="button" onClick={() => setSeed(newSeed())} className={`${button} mt-5 bg-violet-600 text-white shadow-[0_4px_0_#5b21b6]`}>📘 לחוברת המלאה — הדפסה או PDF</button>
+      {b.packs && <div className="mt-5" data-booklet-packs>
+        <p className="font-bold">או מדפיסים רק חלק:</p>
+        <div className="mt-2 flex flex-wrap justify-center gap-2">{b.packs.map(([label, range]) => <button key={label} type="button" onClick={() => { choice.pick(range); setSeed(newSeed()) }} className="min-h-[44px] rounded-full border-2 border-violet-300 bg-white px-4 font-bold text-slate-900">{label}</button>)}</div>
+      </div>}
     </header>
+    {AGE_STEPS.some(a => a[0] === b.slug) && <AgeSteps slug={b.slug} />}
     <section className="mt-8" aria-label="מה יש בחוברת">
       <h2 className="text-2xl font-bold">מה יש בחוברת?</h2>
       <ol className="mt-3 grid list-decimal gap-x-8 gap-y-1 pr-6 sm:grid-cols-2">{b.pages.map(p => <li key={p}>{p}</li>)}</ol>

@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 import { BOOKLETS } from '../src/booklets/registry.js'
+import { pageKind, parsePageRange } from '../src/utils/pageRange.js'
 
 const read = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
 
@@ -37,4 +38,12 @@ test('every booklet module exists and reads its page list from the registry', ()
   }
   const subjects = read('src/booklets/registry-subjects.js')
   assert.equal([...registry.matchAll(/load: \(\) => import/g)].length + [...subjects.matchAll(/load: subject\(/g)].length, BOOKLETS.length)
+})
+
+test('the "print only a part" buttons point at real pages, never at the cover, the answers or the certificate', () => {
+  for (const b of BOOKLETS.filter(x => x.packs)) for (const [label, range] of b.packs) {
+    const pages = parsePageRange(range, b.pages.length)
+    assert.ok(pages && pages.size >= 2, `${b.slug}: ${label}`)
+    for (const n of pages) assert.ok(n > 1 && pageKind(b.pages[n - 1]) === 'page', `${b.slug}: ${label} page ${n}`)
+  }
 })

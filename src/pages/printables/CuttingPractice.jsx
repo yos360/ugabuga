@@ -117,6 +117,6 @@ export default function CuttingPractice() {
       'הדפים בנויים בשש רמות. מתחילים בקווים ישרים, עוברים לזיגזג ולמדרגות (שבהם עוצרים בפינה ומסובבים את הדף), אחר כך לגלים, לצורות סגורות ולבסוף לספירלה. לקטנים בוחרים קו עבה, ולגדולים קו דק שדורש יותר דיוק.',
     ]}
     faq={FAQ}
-    related={[{ label: 'מוטוריקה עדינה — מחולל', href: '/printables/fine-motor' }, { label: 'גזרו וסדרו', href: '/printables/activity/cut-and-order' }, { label: 'מבוכים להדפסה', href: '/printables/mazes' }, { label: 'דפי עבודה לגן', href: '/printables/kindergarten-worksheets' }]}
+    related={[{ label: 'מוטוריקה עדינה — מחולל', href: '/printables/fine-motor' }, { label: 'גזרו וסדרו', href: '/printables/activity/cut-and-order' }, { label: 'מבוכים להדפסה', href: '/printables/mazes' }, { label: 'דפי עבודה לגן', href: '/printables/kindergarten-worksheets' }, { label: 'חוברת לגיל 3 עם גזירה ראשונה', href: '/booklets/age-3' }]}
     body={<p className="mx-auto max-w-3xl text-center">אחרי הגזירה אפשר לעבור ל<Link to="/printables/activity/cut-and-order" className="font-bold underline">גזרו וסדרו</Link> — גוזרים כרטיסים ומסדרים סיפור לפי הסדר.</p>} />
 }

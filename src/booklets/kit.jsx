@@ -86,9 +86,10 @@ export function TracePage({ n, title, instruction, rows, repeats = 6 }) {
 }
 
 // Draw a line between matching items. `pairs` = [[right, left]] (right column is read first in Hebrew).
-export function MatchPage({ n, title, instruction, sub, pairs, seed }) {
+// `maxStep`: row height limit; raise it for toddlers, so that few pairs fill the page with big pictures.
+export function MatchPage({ n, title, instruction, sub, pairs, seed, maxStep = 82 }) {
   const left = rngFor(seed, n).shuffle(pairs.map(p => p[1]))
-  const top = 150, step = Math.min(82, 640 / pairs.length)
+  const top = 150, step = Math.min(maxStep, 640 / pairs.length)
   return <SvgPage label={title}>
     <Head n={n} title={title} instruction={instruction} sub={sub} />
     {pairs.map(([r], i) => { const y = top + i * step + step / 2; return <g key={`r${i}`}>

@@ -164,7 +164,7 @@ export function ToddlerPage() {
 const AGE_RELATED = {
   1: [{ label: 'יום הולדת שנה — רעיונות', href: '/toddlers/birthday-age-1' }, { label: 'מתנות לגיל שנה', href: '/gifts/age-1' }, { label: 'ברכות ליום הולדת שנה', href: '/greetings/age-1' }],
   2: [{ label: 'יום הולדת שנתיים — רעיונות', href: '/toddlers/birthday-age-2' }, { label: 'מתנות לגיל שנתיים', href: '/gifts/age-2' }, { label: 'טבלת גמילה מחיתולים', href: '/printables/potty-chart' }],
-  3: [{ label: 'יום הולדת 3 — רעיונות', href: '/toddlers/birthday-age-3' }, { label: 'מתנות לגיל 3', href: '/gifts/age-3' }, { label: 'משחקים לגיל 4', href: '/games/age/4' }, { label: 'סיפורים לפני השינה', href: '/stories' }],
+  3: [{ label: 'חוברת עבודה לגיל 3 להדפסה', href: '/booklets/age-3' }, { label: 'יום הולדת 3 — רעיונות', href: '/toddlers/birthday-age-3' }, { label: 'מתנות לגיל 3', href: '/gifts/age-3' }, { label: 'משחקים לגיל 4', href: '/games/age/4' }, { label: 'סיפורים לפני השינה', href: '/stories' }],
 }
 
 function AgePage({ age }) {

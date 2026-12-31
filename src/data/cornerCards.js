@@ -19,6 +19,7 @@ export const CORNER_CARDS = [
   { id: 'club', icon: '☕', title: 'מכירים מישהו בן 60 פלוס?', text: 'ב״החיים הטובים״ יש תקליטים, קלפים וחידה לכל בוקר. באותיות גדולות, בחינם.', cta: 'להציץ ←', to: '/60-plus' },
   { id: 'matchsticks', icon: '🔥', title: 'מזיזים גפרור אחד. רק אחד.', text: 'חידת גפרורים שנראית קלה, עד שמנסים. בחינם.', cta: 'לנסות ←', to: '/online-games/matchsticks' },
   { id: 'wall', icon: '💛', title: 'ברכה לגננת או למורה, מכולם', text: 'שולחים קישור אחד, כל הורה כותב, ובסוף מדפיסים חוברת. בחינם.', cta: 'לפתוח קיר ברכות ←', to: '/thank-you-wall' },
+  { id: 'age3', icon: '🧸', title: 'יש בבית ילד בן 3?', text: 'חוברת עם מדבקות, צבעים וגזירה ראשונה. מדפיסים הכול או רק חמישה עמודים, בחינם.', cta: 'לחוברת ←', to: '/booklets/age-3' },
   { id: 'numbers', icon: '🖌️', title: 'צביעה לפי מספרים', text: 'צובעים לפי המספר, והציור מתגלה לאט לאט. מדפיסים בחינם.', cta: 'לבחור ציור ←', to: '/printables/color-by-number' },
   { id: 'find-buga', icon: '🔎', title: 'איפה בוגה מתחבא היום?', text: 'תמונה חדשה בכל יום, ובוגה מסתתר בתוך הקהל. בחינם.', cta: 'לחפש אותו ←', to: '/online-games/find-buga' },
   { id: 'collage', icon: '🖼️', title: 'קולאז׳ בצורת לב, שם או מספר', text: 'מתנה מהתמונות שלכם. מעצבים ומורידים למסך בחינם.', cta: 'לעצב ←', to: '/tools/collage' },
@@ -56,7 +57,7 @@ const TOPIC = {
   calendar: /calendar|school-year/, 'phone-calendar': /calendar|holidays/, greeting: /greeting|wishes|blessing/, crosswords: /crossword/, crossword: /crossword/, riddle: /riddle/, numbers: /color-by-number/, coloring: /coloring/, 'name-coloring': /name-coloring/,
   bedtime: /stories|bedtime/, evening: /routine/, morning: /routine/, 'morning-chart': /routine/, shabbat: /shabbat|parasha/, parasha: /parasha/, collage: /collage/, invitation: /invitation/, bingo: /bingo/, draw: /draw/, differences: /differences/,
   suppliers: /suppliers/, 'supplier-join': /suppliers/, 'family-names': /family-names/, famous: /birthday-famous|born/, allergy: /allerg/, 'name-labels': /labels|name-tags/, typing: /typing/, escape: /escape|secret-codes/, memory: /memory/, matchsticks: /matchstick/, 'eretz-ir': /eretz-ir/, courses: /course|excel|canva/,
-  'day-gananet': /gananet|teacher/, 'day-tubishvat': /tu-?bishvat/, 'day-family': /family-day/, 'day-purim': /purim|costume/, 'day-hebrew': /hebrew-language-day/, iq: /iq-test/, personality: /personality/, wall: /thank-you/,
+  'day-gananet': /gananet|teacher/, 'day-tubishvat': /tu-?bishvat/, 'day-family': /family-day/, 'day-purim': /purim|costume/, 'day-hebrew': /hebrew-language-day/, iq: /iq-test/, personality: /personality/, wall: /thank-you/, age3: /booklets\/age-/,
 }
 const about = (c, path) => matchesPlacement(c.to, path) || Boolean(TOPIC[c.id]?.test(path))
 const QUIET = [...NO_SPONSOR, '/iq-test', '/personality-test', '/rsvp', '/classroom', '/one-on-one', '/brain-games', '/board', '/pay', '/daily-crossword', '/brain-training', '/tools/certificates', '/tools/memory-movie', '/tools/video-maker', '/tools/photo-video', '/tools/collage', '/courses', '/typing', '/tools/reaction-test', '/tools/number-memory-test', '/tools/eretz-ir', '/secret-friend', '/thank-you-wall', '/tools/bring-list', '/party-album', '/duel', '/live']
