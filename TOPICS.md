@@ -403,6 +403,8 @@ Note 2026-12-31: cloud run, no browser — upload at 08:00 from the owner's Chro
 
 Note 2026-12-31 (16:23 run): no 08:00 matchstick film, so the 16:23 run rendered 2026-12-31 from scripts/matchsticks and put it on YouTube; the day's who-am-i reel went to the Facebook page, Instagram (ugabuga.co.il, switched back to thinkabara) and TikTok through Buffer. Browser 82ae0aa1. Muted every upload tab.
 
-| 2027-01-01 | "איזו אות באה אחר כך? ב, ד, ו, ח, ?" — חידה מספר 7 מ-src/data/boardPuzzles.js מילה במילה (letter-sequence; 4 תשובות 1–4, שעון 5 שניות, התשובה לא מסומנת; נוף חלל פיקסלי עם הילדה והרקטה, במקום חוף הלילה) | /board?z=7 | YouTube ✗ (matchsticks only) | Instagram ✗ | Facebook ✗ | TikTok ✗ |
+| 2027-01-01 | "איזו אות באה אחר כך? ב, ד, ו, ח, ?" — חידה מספר 7 מ-src/data/boardPuzzles.js מילה במילה (letter-sequence; 4 תשובות 1–4, שעון 5 שניות, התשובה לא מסומנת; נוף חלל פיקסלי עם הילדה והרקטה, במקום חוף הלילה) | /board?z=7 | YouTube ✗ (matchsticks only; no Friday film after 14:00) | Instagram ✓ (https://www.instagram.com/reel/DhqCHnpsGOY/) | Facebook ✓ (https://www.facebook.com/reel/1182880717672059/) | TikTok ✓ (Buffer hellorwsvm8, Publish Now) |
 
 Note 2027-01-01: cloud run, no browser — upload at 08:00 from the owner's Chrome. Files in uploads/2027-01-01/ (reel-upload.mp4 1.4MB, 14.6s, cover.jpg = second 3.2, captions.md); source in examples/letter-sequence-7/ (adapted from letter-sequence-4). Puzzle 7 checked: ב,ד,ו,ח = 2,4,6,8, so only י (10) fits. Live check of /board?z=7 not possible from the cloud.
+
+Note 2027-01-01 (16:23 run): the day's letter-sequence reel went to the Facebook page (reel), Instagram (ugabuga.co.il, share to Facebook off, switched back to thinkabara) and TikTok through Buffer. No YouTube film: the matchstick rule allows no Friday film after 14:00. Browser 82ae0aa1; every upload tab muted.
