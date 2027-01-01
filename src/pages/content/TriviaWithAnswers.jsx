@@ -97,6 +97,7 @@ function Page({ sec }) {
     <div className="no-print mt-4 flex flex-wrap justify-center gap-2">
       <button type="button" className="ln-btn alt" aria-pressed={allOpen} onClick={() => setOpen(allOpen ? new Set() : new Set(shownIds))}>{allOpen ? '🙈 הסתרת כל התשובות' : '👀 הצג את כל התשובות'}</button>
       <Link to="/tools/trivia-quiz" className="ln-btn go inline-flex items-center">🎮 מצב חידון עם ניקוד</Link>
+      <Link to="/live" className="ln-btn alt inline-flex items-center">📺 חידון לכל הכיתה, עונים מהטלפון</Link>
     </div>
 
     <TriviaPrint title={printTitle} questions={shown.flatMap(s => s.questions.map(q => ({ q: q.q, a: q.a, explain: q.fact })))} note="השאלות בקטגוריות שבחרתם, עם תשובות למנחה לפי אותו מספור" />

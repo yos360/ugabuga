@@ -6467,6 +6467,7 @@ const TOOL_DESC = {
   '/tools/experiment-maker': 'בוחרים ניסוי, ממלאים דף חקר ומדפיסים.',
 }
 const TOOL_KEYS = {
+  '/live': 'חידון לכיתה אונליין חידון מהטלפון משחק שאלות לכיתה שאלות מאקסל חידון עם קוד חידון כיתתי חידון עם QR',
   '/tools/eretz-ir': 'ארץ עיר תשובות ארץ באות עיר באות חיה באות צומח דומם דף תשובות ארץ עיר להדפסה',
   '/tools/random-picker': 'גלגל מזל גלגל שמות הגרלה הגרלת שמות בוחר אקראי', '/tools/team-generator': 'קבוצות חלוקה', '/tools/countdown-timer': 'שעון עצר',
   '/tools/crossword-maker': 'תשבץ', '/tools/word-search-maker': 'תפזורת תפזורות תפזורת לילדים תפזורת להדפסה', '/tools/worksheet-maker': 'דף עבודה דפי עבודה מחולל דפי עבודה יצירת דף עבודה','/invitation': 'הזמנה הזמנות', '/greeting': 'ברכה ברכות',

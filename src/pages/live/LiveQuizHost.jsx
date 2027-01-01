@@ -5,6 +5,8 @@ import { MathText } from '../../components/quiz/QuizEditor'
 import { buildLiveQuiz, detectLiveQuizMode, detectLiveQuizPack, LIVE_QUIZ_DIFFICULTIES, LIVE_QUIZ_MODES, LIVE_QUIZ_TOPICS, liveTopicsNow } from '../../data/liveQuizPacks'
 import { liveErrorText, liveHostLink, liveMemory, livePlayLink, liveQuizDb } from '../../utils/liveQuizDb'
 import useLiveCountdown from './useLiveCountdown'
+import { missed } from '../../utils/liveQuizText'
+import { ReviewPrint } from './LivePrint'
 import './live-quiz.css'
 import { liveSoundOnce, markHeard } from './liveSounds'
 import LiveSoundToggle from './LiveSoundToggle'
@@ -17,14 +19,18 @@ function useQr(text){const[svg,setSvg]=useState('');useEffect(()=>{import('qrcod
 const statsKey=(code,title)=>`buga-live-stats-${code}-${title}`
 const readStats=key=>{try{return JSON.parse(localStorage.getItem(key)||'{}')}catch{return {}}}
 function HostSummary({stats,leaderboard,title}){
+ const [printing,setPrinting]=useState(false)
  const rows=Object.values(stats).sort((a,b)=>a.i-b.i)
  if(!rows.length)return null
  const pct=r=>r.answered?Math.round(r.right/r.answered*100):0
  const hardest=rows.filter(r=>r.answered).sort((a,b)=>pct(a)-pct(b))[0]
+ const again=missed(rows)
  const csv=()=>{const esc=v=>`"${String(v).replace(/"/g,'""')}"`;const lines=[['שאלה','התשובה הנכונה','ענו','צדקו','אחוז הצלחה'].map(esc).join(','),...rows.map(r=>[r.q,r.answer,r.answered,r.right,`${pct(r)}%`].map(esc).join(',')),'',['מקום','שם','ניקוד'].map(esc).join(','),...leaderboard.map((p,i)=>[p.rank||i+1,p.name,p.score].map(esc).join(','))];const url=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=`buga-live-${new Date().toISOString().slice(0,10)}.csv`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
  return <section className="live-summary"><h2>📊 סיכום למנחה</h2>
   {hardest&&<p className="live-summary-hard">השאלה הכי קשה: <b>{hardest.q}</b> — {pct(hardest)}% צדקו</p>}
   <ol>{rows.map(r=><li key={r.i}><span>{r.q}</span><i style={{'--pct':`${pct(r)}%`}}><em/></i><b>{pct(r)}%</b><small>{r.right}/{r.answered}</small></li>)}</ol>
+  {again.length>0&&<div className="live-again"><h3>מה כדאי להסביר שוב</h3><ul>{again.slice(0,5).map(r=><li key={r.i}>{r.q} <b>התשובה: <bdi>{r.answer}</bdi></b></li>)}</ul><button type="button" onClick={()=>setPrinting(true)}>🖨️ דף חזרה להדפסה</button></div>}
+  {printing&&<ReviewPrint title={title} rows={again} onClose={()=>setPrinting(false)}/>}
   <button type="button" onClick={csv}>⬇️ הורדת התוצאות לאקסל (CSV)</button>
   <p className="live-summary-note">הסיכום נשמר רק במכשיר של המנחה.</p>
  </section>}
@@ -88,6 +94,7 @@ export default function LiveQuizHost(){
  if(error&&!data)return <div className="live-missing"><SEO title="ניהול בוגה לייב" path={`/live/${code}/host`} noindex/><h1>לא הצלחנו לפתוח את המשחק</h1><p>{error}</p><Link to="/live">פתיחת משחק חדש</Link></div>
  if(!data)return <div className="live-stage live-loading">מכינים את המשחק…</div>
  const idx=data.question_index,q=data.questions[idx],isLast=idx===data.questions.length-1,total=data.players.length
+ const answeredNow=Object.values(data.counts||{}).reduce((t,n)=>t+(Number(n)||0),0),rightNow=Number(data.counts?.[q?.correct])||0
  const currentTopic=LIVE_QUIZ_TOPICS.find(item=>item.id===detectedPack?.topicId),currentDifficulty=LIVE_QUIZ_DIFFICULTIES.find(item=>item.id===detectedPack?.difficultyId)
  return <main className={`live-stage phase-${data.phase}`}><SEO title={`ניהול: ${data.title}`} path={`/live/${code}/host`} noindex/>
   <header className="live-stage-head"><Link to="/live" className="live-stage-brand"><i>B!</i><span>בוגה לייב</span></Link><div><b>{data.title}</b><span>קוד משחק <strong dir="ltr">{code}</strong></span></div><LiveSoundToggle label={false} /><button onClick={fullscreen}>⛶ מסך מלא</button></header>
@@ -105,7 +112,8 @@ export default function LiveQuizHost(){
     <div className="live-timer-track"><span style={{width:`${left===null?100:Math.max(0,left)/(data.settings.seconds||20)*100}%`}}/></div><button className="live-reveal-now" disabled={busy} onClick={()=>act('reveal')}>הצגת התשובה עכשיו</button>
   </section>}
   {data.phase==='reveal'&&q&&<section className="live-reveal-stage"><div className="live-stage-meta"><span>שאלה {idx+1} מתוך {data.questions.length}</span><strong>התשובה הנכונה</strong><span>{data.answer_count}/{total} ענו</span></div>
-    <h1><MathText>{q.q}</MathText></h1><div className="live-result-grid"><div className="live-results-options">{q.options.map((option,i)=><div className={`live-answer ${COLORS[i]} ${q.correct===i?'correct':'dim'}`} key={i}><b>{q.correct===i?'✓':MARKS[i]}</b><span><MathText>{option}</MathText></span><em>{data.counts[i]||0}</em></div>)}</div>
+    <h1><MathText>{q.q}</MathText></h1>{answeredNow>=3&&rightNow/answeredNow<0.5&&<p className="live-pause">💬 {rightNow===0?'אף אחד לא צדק הפעם':rightNow===1?`רק אחד מתוך ${answeredNow} צדק`:`רק ${rightNow} מתוך ${answeredNow} צדקו`}. שווה לעצור ולהסביר לפני שממשיכים.</p>}
+    <div className="live-result-grid"><div className="live-results-options">{q.options.map((option,i)=><div className={`live-answer ${COLORS[i]} ${q.correct===i?'correct':'dim'}`} key={i}><b>{q.correct===i?'✓':MARKS[i]}</b><span><MathText>{option}</MathText></span><em>{data.counts[i]||0}</em></div>)}</div>
       <aside><h2>לוח מובילים</h2><Leaderboard rows={data.leaderboard} limit={5}/></aside></div>
     <button className="live-start-button" disabled={busy} onClick={()=>act(isLast?'finish':'next')}>{isLast?'לתוצאות הסופיות':'לשאלה הבאה'} <span>←</span></button>
   </section>}
