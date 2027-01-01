@@ -42,7 +42,7 @@ export default function Easy({ x }) {
           {!demo && <h4 className="ez-for">לכבוד מה הסרט?</h4>}{!demo && <div className="ez-chips">{OCCASIONS.map(o => <button key={o[0]} type="button" className={p.day === o[0] ? 'on' : ''} aria-pressed={p.day === o[0]} onClick={() => x.occasion(o)}>{o[1]}</button>)}</div>}
           {!demo && <label className="mm-f"><span>שם או כותרת</span><input value={p.title} maxLength={60} placeholder="סבא יוסי בן 80" onChange={e => x.change({ title: e.target.value }, false)} /></label>}
           {!demo && <Add file={x.file}>+ עוד תמונות</Add>}
-          <p className="ez-tip">🔒 התמונות נשארות במכשיר שלכם. עד {x.FREE} תמונות בחינם. בסרט חינם יש שורה קטנה של עוגה בוגה למטה.{!demo && n > x.FREE && !x.paid ? ` סרט עם ${n} תמונות עולה ${x.tier[1]}, תשלום אחד. קודם רואים אותו, ואז מחליטים.` : ''}</p>
+          <p className="ez-tip">🔒 התמונות נשארות במכשיר שלכם. עד {x.FREE} תמונות בחינם. בסרט חינם יש שורה קטנה של עוגה בוגה למטה.{!demo && n > x.FREE && !x.paid ? ` סרט עם ${n} תמונות אפשר להכין כולו בחינם עם סימן מים גדול. בלי סימן המים הוא עולה ${x.tier[1]}, תשלום אחד.` : ''}</p>
         </section>}
         {step === 3 && <section>
           {num}<h3>בוחרים מוזיקה</h3>

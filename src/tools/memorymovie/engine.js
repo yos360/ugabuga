@@ -30,6 +30,9 @@ export class Movie {
     // the line at the bottom of a free movie, from its first second to the last (owner, 26.12.2026); a paid movie does not have it
     this.mark = plane(this.front, tex(cnv(1024, 96, g => { g.font = '700 54px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; const s = 'נוצר בחינם ב־ugabuga.co.il/movie', w = Math.min(1016, g.measureText(s).width + 52); g.fillStyle = 'rgba(12,8,5,.5)'; g.beginPath(); g.roundRect(512 - w / 2, 8, w, 80, 40); g.fill(); g.fillStyle = 'rgba(255,255,255,.95)'; g.fillText(s, 512, 50, 960) })), 1, 0.094)
     this.mark.position.y = -0.94; this.watermark = true; this.words = {}
+    // the whole movie before paying (owner, 1.1.2027): big words across every frame, so people watch all of it and then decide
+    const wide = tex(cnv(1024, 512, g => { g.font = '800 58px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 6; g.strokeStyle = 'rgba(0,0,0,.4)'; g.fillStyle = 'rgba(255,255,255,.55)'; for (const [x, y] of [[512, 128], [0, 384], [1024, 384]]) { g.strokeText('תצוגה · ugabuga.co.il/movie', x, y, 940); g.fillText('תצוגה · ugabuga.co.il/movie', x, y, 940) } })); wide.wrapS = wide.wrapT = THREE.RepeatWrapping; wide.repeat.set(8 / 1.5, 8 / 0.75)
+    this.bigMark = plane(this.front, wide, 8, 8); this.bigMark.rotation.z = 0.4; this.bigMark.visible = false; this.heavy = false
   }
   H() { return this.hh }
   // The words of the song (lyrics.js), or null. They take a strip under the picture, so the picture gets its own, wider shape.
@@ -243,7 +246,7 @@ export class Movie {
     else { this.part(s.q, t); if (tl.end === tl.body) dark = ease((t - tl.end + 0.8) / 0.75); if (!tl.start) dark = Math.max(dark, 1 - out(t / 0.7)) }
     P.finish({ mix, plain: this.hero && q < 0, t, vig: (s.part === 'scene' ? /white|chalk|crayon/.test(s.scene.style) : /white|chalk|crayon/.test(tl.page) && (s.part === 'intro' ? tl.opening : tl.ending) === 'simple') ? 0.08 : VIG[layout] ?? 0.6, dark: clamp(dark), tint: TINT[layout], flash: Math.max(flash, this.flash) }); this.flash = 0
     if (this.sung) this.lyr.draw(r, this.fcam, t, v.x, v.y, P.band, dark)
-    if (this.watermark) { r.clearDepth(); r.render(this.front, this.fcam) }
+    this.mark.visible = !!this.watermark; this.bigMark.visible = !!this.heavy; if (this.watermark || this.heavy) { r.clearDepth(); r.render(this.front, this.fcam) }
   }
   // How long one frame of the finished movie takes on this device (ms). A weak device gets the light mode.
   async measure(w, h) {
