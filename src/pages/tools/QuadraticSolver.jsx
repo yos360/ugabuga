@@ -7,7 +7,8 @@ import Breadcrumbs from '../../components/ui/Breadcrumbs'
 // class. Exact fractions when the discriminant is a perfect square, √ form otherwise.
 const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a))
 const round = n => Math.round(n * 1000) / 1000
-const num = n => (Number.isInteger(n) ? String(n) : String(round(n)))
+// a very small number keeps its digits (0.00000001 must not be shown as 0)
+const num = n => (Number.isInteger(n) ? String(n) : round(n) === 0 || Math.abs(n) < 0.001 ? String(Number(n.toPrecision(4))) : String(round(n)))
 const LTR = ({ children }) => <span dir="ltr" className="inline-block font-mono">{children}</span>
 function frac(p, q) { // p/q reduced, for integers
   if (!Number.isInteger(p) || !Number.isInteger(q)) return num(p / q)
@@ -43,7 +44,7 @@ export default function QuadraticSolver() {
     <div className="flex flex-wrap items-center justify-center gap-3 rounded-2xl border-2 border-slate-200 bg-white p-4" dir="ltr">
       {field(a, setA, 'x²')}<span className="text-2xl">+</span>{field(b, setB, 'x')}<span className="text-2xl">+</span>{field(c, setC, '')}<span className="text-2xl font-bold">= 0</span>
     </div>
-    {!valid && <p role="alert" className="mt-3 text-center font-bold text-red-700">{A === 0 && a.trim() !== '' ? 'כש־a = 0 זו לא משוואה ריבועית אלא משוואה ממעלה ראשונה.' : 'מלאו מספרים בשלושת המקדמים.'}</p>}
+    {!valid && <p role="alert" className="mt-3 text-center font-bold text-red-700">{A === 0 && a.trim() !== '' ? B === 0 && b.trim() !== '' ? 'כש־a = 0 וגם b = 0 לא נשאר x במשוואה, ולכן אין מה לפתור.' : 'כש־a = 0 זו לא משוואה ריבועית אלא משוואה ממעלה ראשונה.' : 'מלאו מספרים בשלושת המקדמים.'}</p>}
     {r && <section className="mt-5 rounded-2xl border-[3px] border-violet-300 bg-violet-50/50 p-5">
       <p className="text-center text-xl"><LTR>{term(A, 'x²', true)}{term(B, 'x')}{term(C, '')}= 0</LTR></p>
       <h2 className="mt-3 text-2xl font-black">{r.roots.length === 0 ? 'אין פתרון ממשי' : r.roots.length === 1 ? 'פתרון אחד' : 'שני פתרונות'}</h2>
