@@ -26,7 +26,8 @@ export function attempt(fn, fallback = 'Check the numbers and try again.') {
   try { return { value: fn(), error: null } } catch { return { value: null, error: fallback } }
 }
 
-export const fmt = (n, digits = 2) => new Intl.NumberFormat('en-US', { maximumFractionDigits: digits }).format(Object.is(n, -0) ? 0 : n)
+// a number too small for the digits asked keeps its first digits, so 0.000001 is never shown as 0
+export const fmt = (n, digits = 2) => n && Number.isFinite(n) && Math.abs(n) < 0.5 / 10 ** digits && Math.abs(n) > 1e-13 ? new Intl.NumberFormat('en-US', { maximumSignificantDigits: 4, maximumFractionDigits: 20 }).format(n) : new Intl.NumberFormat('en-US', { maximumFractionDigits: digits }).format(Object.is(n, -0) ? 0 : n)
 
 export const randomInt = (min, max) => {
   const span = max - min + 1

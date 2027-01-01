@@ -47,14 +47,14 @@ const ils = n => `₪${Math.round(n).toLocaleString('he-IL')}`
 function CompoundInterest() {
   const [v, setV] = useState({ start: 500, monthly: 50, rate: 4, years: 10 })
   const set = k => e => setV(s => ({ ...s, [k]: Math.max(0, +e.target.value || 0) }))
-  const rows = savings({ ...v, years: Math.min(v.years, 60) })
+  const rows = savings({ ...v, years: Math.min(Math.floor(v.years), 60) })
   const last = rows[rows.length - 1] || { balance: v.start, deposited: v.start }
   const max = last.balance || 1
   const fields = [['start', 'סכום התחלתי (₪)'], ['monthly', 'הפקדה בכל חודש (₪)'], ['rate', 'ריבית שנתית (%)'], ['years', 'כמה שנים']]
   return (
     <div>
       <div className="grid gap-3 sm:grid-cols-2">
-        {fields.map(([k, label]) => <label key={k} className="font-bold">{label}<input type="number" min="0" step={k === 'rate' ? '0.1' : '1'} value={v[k]} onChange={set(k)} className={`${FIELD} mt-1`} /></label>)}
+        {fields.map(([k, label]) => <label key={k} className="font-bold">{label}<input type="number" min="0" step={k === 'rate' ? '0.1' : '1'} value={v[k]} onChange={set(k)} onBlur={k === 'years' ? () => setV(o => ({ ...o, years: Math.max(0, Math.floor(+o.years || 0)) })) : undefined} className={`${FIELD} mt-1`} /></label>)}
       </div>
       <div aria-live="polite" className="mt-5 wobbly-md border-[3px] border-[var(--border)] bg-[var(--card)] p-5 text-center">
         <p className="text-lg">אחרי {rows.length} שנים יהיו בקופה</p>
@@ -153,7 +153,9 @@ function JsonFormatter() {
   const [text, setText] = useState('{"name":"Buga","age":7,"friends":["parrot","cake"]}')
   const [indent, setIndent] = useState('2')
   let out = '', error = ''
-  try { out = JSON.stringify(JSON.parse(text), null, indent === 'min' ? 0 : +indent) } catch (e) { error = e.message }
+  // Written back token by token from what was typed, so a long number, 1e400 or a repeated key is never changed (a parsed copy loses them).
+  const keep = (src, pad) => { const tok = src.match(/"(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|true|false|null|[{}\[\],:]/g) || []; let o = '', d = 0; const nl = () => pad === null ? '' : '\n' + pad.repeat(d); tok.forEach((t, i) => { if (t === '{' || t === '[') { o += t; if (tok[i + 1] !== '}' && tok[i + 1] !== ']') { d++; o += nl() } } else if (t === '}' || t === ']') { if (tok[i - 1] !== '{' && tok[i - 1] !== '[') { d--; o += nl() } o += t } else if (t === ',') o += t + nl(); else if (t === ':') o += pad === null ? ':' : ': '; else o += t }); return o }
+  try { JSON.parse(text); out = keep(text, indent === 'min' ? null : ' '.repeat(+indent)) } catch (e) { error = e.message }
   return (
     <div>
       <label className="block font-bold mb-1" htmlFor="js-in">הדביקו JSON</label>

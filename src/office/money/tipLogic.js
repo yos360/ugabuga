@@ -6,7 +6,8 @@ export const TIP_MAX = 1e9
 export function computeTip(bill, pct, people = 1, roundUp = false) {
   if (!Number.isFinite(bill) || bill <= 0 || bill > TIP_MAX) return null
   if (!Number.isFinite(pct) || pct < 0 || pct > 100) return null
-  const p = Math.floor(people)
+  if (!Number.isInteger(people)) return null // 2.5 diners is a typing slip, not two
+  const p = people
   if (!(p >= 1 && p <= 100)) return null
   const b = Math.round(bill * 100)
   let tip = Math.round(b * pct / 100)

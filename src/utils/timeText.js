@@ -82,7 +82,7 @@ export function countText(text) {
   const words = normalized.match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*(?:['’׳״"][\p{L}\p{N}][\p{L}\p{N}\p{M}]*)*/gu) || []
   const characters = [...normalized.replace(/\p{M}/gu, '')].length
   const withoutSpaces = [...normalized.replace(/[\p{M}\s]/gu, '')].length
-  const sentences = (normalized.match(/[^.!?。！？]+[.!?。！？]*/gu) || []).filter(s => /[\p{L}\p{N}]/u.test(s)).length
+  const sentences = (normalized.replace(/(\d)\.(?=\d)/g, '$1·').match(/[^.!?。！？]+[.!?。！？]*/gu) || []).filter(s => /[\p{L}\p{N}]/u.test(s)).length
   const paragraphs = normalized.split(/\n\s*\n/).filter(s => s.trim()).length
   return { words: words.length, characters, withoutSpaces, sentences, paragraphs, readingMinutes: words.length ? Math.ceil(words.length / 200) : 0 }
 }

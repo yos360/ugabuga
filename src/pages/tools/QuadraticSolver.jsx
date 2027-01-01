@@ -8,7 +8,7 @@ import Breadcrumbs from '../../components/ui/Breadcrumbs'
 const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a))
 const round = n => Math.round(n * 1000) / 1000
 // a very small number keeps its digits (0.00000001 must not be shown as 0)
-const num = n => (Number.isInteger(n) ? String(n) : round(n) === 0 || Math.abs(n) < 0.001 ? String(Number(n.toPrecision(4))) : String(round(n)))
+const num = n => (Number.isInteger(n) ? String(n) : round(n) === 0 || Math.abs(n) < 0.001 ? Number(n.toPrecision(4)).toLocaleString('en-US', { maximumFractionDigits: 20, useGrouping: false }) : String(round(n)))
 const LTR = ({ children }) => <span dir="ltr" className="inline-block font-mono">{children}</span>
 function frac(p, q) { // p/q reduced, for integers
   if (!Number.isInteger(p) || !Number.isInteger(q)) return num(p / q)
@@ -22,8 +22,10 @@ export function solve(a, b, c) {
   const D = b * b - 4 * a * c
   const steps = [`a = ${num(a)}, b = ${num(b)}, c = ${num(c)}`, `Δ = b² − 4ac = (${num(b)})² − 4·(${num(a)})·(${num(c)}) = ${num(D)}`]
   if (D < 0) return { D, roots: [], steps: [...steps, 'Δ < 0 — אין פתרונות ממשיים (לפרבולה אין נקודות חיתוך עם ציר x).'] }
-  const s = Math.sqrt(D), exact = Number.isInteger(a) && Number.isInteger(b) && Number.isInteger(s)
-  const r1 = (-b + s) / (2 * a), r2 = (-b - s) / (2 * a)
+  const s = Math.sqrt(D), exact = Number.isInteger(a) && Number.isInteger(b) && Number.isInteger(s) && Math.abs(b * b) < 2 ** 53 && s * s === D
+  // the stable form: with a very large b, (−b + √Δ) loses the small root to rounding and shows 0
+  const q = -(b + (b < 0 ? -s : s)) / 2, big = q / a, small = q ? c / q : big
+  const r1 = b < 0 ? big : small, r2 = b < 0 ? small : big
   if (D === 0) return { D, roots: [r1], exactRoots: exact ? [frac(-b, 2 * a)] : null, steps: [...steps, `Δ = 0 — פתרון אחד: x = −b / 2a = ${exact ? frac(-b, 2 * a) : num(r1)}`] }
   const shown = exact ? [frac(-b + s, 2 * a), frac(-b - s, 2 * a)] : [num(r1), num(r2)]
   return { D, roots: [r1, r2], exactRoots: exact ? shown : null, steps: [...steps, `x₁,₂ = (−b ± √Δ) / 2a = (${num(-b)} ± ${Number.isInteger(s) ? s : `√${num(D)}`}) / ${num(2 * a)}`, `x₁ = ${shown[0]},  x₂ = ${shown[1]}`] }
