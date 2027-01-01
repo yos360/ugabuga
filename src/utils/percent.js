@@ -10,7 +10,8 @@ export function parseNumber(value) {
   return Number.isFinite(n) ? n : null
 }
 
-export const formatNumber = n => new Intl.NumberFormat('he-IL', { maximumFractionDigits: 2 }).format(Object.is(n, -0) ? 0 : n)
+// a very small number keeps its first digits, so 0.004 is not written as 0 in the explanation
+export const formatNumber = n => n && Number.isFinite(n) && Math.abs(n) < 0.005 && Math.abs(n) > 1e-13 ? new Intl.NumberFormat('he-IL', { maximumSignificantDigits: 4, maximumFractionDigits: 20 }).format(n) : new Intl.NumberFormat('he-IL', { maximumFractionDigits: 2 }).format(Object.is(n, -0) ? 0 : n)
 const finite = n => Number.isFinite(n) ? n : null
 export function percentOf(x, y) { return finite(x / 100 * y) }
 export function whatPercent(x, y) { return y === 0 ? null : finite(x / y * 100) }
