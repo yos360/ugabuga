@@ -11,6 +11,7 @@ const key = 'buga-gin-rummy-session-v1'
 const LEVELS = { he: [['easy', 'רגוע'], ['normal', 'חכם'], ['hard', 'מומחה']], en: [['easy', 'Calm'], ['normal', 'Smart'], ['hard', 'Expert']] }
 function Face({ card, hidden = false, selected = false, meld = false, onClick, disabled }) {
   if (hidden) return <span className="gr-card is-back">◆</span>
+  if (!card) return <span className="gr-card" aria-hidden="true" style={{ opacity: 0.35 }} /> // the discard pile is empty right after its only card was taken
   return <button type="button" className={`gr-card${isRed(card) ? ' is-red' : ''}${selected ? ' is-selected' : ''}${meld ? ' is-meld' : ''}`} onClick={onClick} disabled={disabled} aria-pressed={selected} aria-label={`${rankLabel(card.rank)}${SUITS[card.suit]}`}><b>{rankLabel(card.rank)}</b><span>{SUITS[card.suit]}</span></button>
 }
 
