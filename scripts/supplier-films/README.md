@@ -33,6 +33,7 @@ One film a day. Never a film that already ran.
 | 30.12 | none | Not published: the scheduled run had no Claude in Chrome (it ran in the cloud without the owner's computer) |
 | 30.12 | castle (dogs, inflatables) | YouTube, TikTok, Instagram, Facebook, 09:41 to 09:48 (owner: "upload it to all networks") |
 | 31.12 | none | Not published at 07:37: again no Claude in Chrome. The scheduled task is not tied to the owner's computer ("Require this computer" is off); balloons is still next |
+| 1.1 | none | Not published at 07:37: third run without Claude in Chrome, for the same reason ("Require this computer" is off for this task); balloons is still next |
 | rejected | magic | 24 s, made 30.12 on the owner's request; sent to him |
 | next | balloons | texts are ready in films.json; clips balloons-1, -2, -3 are still to be made |
 
