@@ -8,6 +8,7 @@ import { useGameDialog } from './useGameDialog'
 import Confetti from './Confetti'
 import { WhatsAppIcon } from '../components/layout/WhatsAppShare'
 import './arcade.css'
+import './paper.css'
 
 // Full-screen game stage: covers the whole window (and goes into real browser
 // full-screen where the device allows it). Games render into the flexible body.

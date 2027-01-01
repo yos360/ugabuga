@@ -9,6 +9,7 @@ import { useProgress } from './hooks'
 import { Stars } from './ui'
 import { shareOnWhatsApp, shareLink } from '../utils/share'
 import './arcade.css'
+import './paper.css'
 
 // Full-screen marathon: intro card → play the stage → ✅ → next game … → final result.
 export default function MarathonStage({ onClose }) {

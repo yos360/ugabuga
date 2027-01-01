@@ -1,0 +1,26 @@
+/* The "warm paper" look of every game screen (owner, 1.1.2027: "this ugly design looks childish"; he chose look C of three).
+   UGABUGA only: arcade.css itself stays the same file as on Thinkabara. Calm paper background, thin lines, no hard shadows,
+   newspaper letters on titles and letter tiles. Font: Frank Ruhl Libre (SIL Open Font License, public/fonts). */
+@font-face { font-family: 'Frank Ruhl Libre'; src: url('/fonts/frank-ruhl-hebrew-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+.arc-stage{background:#f4efe6!important;--arc-ink:#2b2622;--arc-yellow:#e3bd55}
+.arc-stage .arc-top{background:#f4efe6!important;border-bottom:1.5px solid #2b2622!important}
+.arc-stage .arc-title{font-family:'Frank Ruhl Libre','David Libre',serif!important;font-weight:700!important;font-size:clamp(20px,5vw,26px)!important}
+.arc-stage .arc-icon-btn,.arc-stage .arc-tool{border:1.5px solid #2b2622!important;box-shadow:none!important;border-radius:999px!important;background:transparent!important}
+.arc-stage .arc-share{border:1.5px solid #2b2622!important;border-radius:999px!important;font-weight:700!important;background:#2b2622!important}
+.arc-stage .arc-pill{border:0!important;border-bottom:1.5px solid #2b2622!important;box-shadow:none!important;background:transparent!important;font-weight:600!important;border-radius:0!important}.arc-stage .arc-pill b{color:#a4492b!important}
+.arc-stage .arc-seg{border:1.5px solid #2b2622!important;box-shadow:none!important;background:transparent!important;border-radius:999px!important}
+.arc-stage .arc-seg button{background:transparent!important;font-weight:600!important;min-height:38px!important}
+.arc-stage .arc-seg button[aria-pressed=true],.arc-stage .arc-seg button.is-on,.arc-stage .arc-seg button[aria-checked=true]{background:#2b2622!important;color:#f4efe6!important}
+.arc-stage .wg5-cell{border:1.5px solid #b9ae9c!important;border-radius:3px!important;font-weight:700!important;background:#fbf8f2!important;font-family:'Frank Ruhl Libre','David Libre',serif!important}
+.arc-stage .wg5-cell.is-typed{border-color:#2b2622!important}
+.arc-stage .wg5-cell.is-hit{background:#4f7a55!important}.arc-stage .wg5-cell.is-near{background:#c08a2e!important}.arc-stage .wg5-cell.is-miss{background:#8b8378!important}
+.arc-stage .wg-key{border:1.5px solid #2b2622!important;box-shadow:none!important;background:#fbf8f2!important;border-radius:4px!important;font-weight:600!important}
+.arc-stage .wg-key.is-hit{background:#4f7a55!important;border-color:#4f7a55!important}.arc-stage .wg-key.is-near{background:#c08a2e!important;border-color:#c08a2e!important}.arc-stage .wg-key.is-miss{background:#8b8378!important;border-color:#8b8378!important}
+.arc-stage .wg5-keys .wg5-wide.is-go{background:#2b2622!important;color:#f4efe6!important}
+.arc-stage .wg5-msg{font-weight:600!important}.arc-stage .wg5-opts{font-weight:500!important}
+.arc-stage .arc-btn{border:1.5px solid #2b2622!important;box-shadow:none!important;border-radius:999px!important}.arc-stage .arc-btn-main{background:#2b2622!important;color:#f4efe6!important}
+.arc-stage .arc-end-card{border:1.5px solid #2b2622!important;box-shadow:0 10px 30px #2b262222!important;border-radius:14px!important;background:#fbf8f2!important}
+.arc-stage .arc-toast{background:#2b2622!important}
+.arc-stage .wg5-hint{background:#efe6d4!important;color:#2b2622!important;border-radius:4px!important}
+.arc-stage .wg5-opts select{border:1.5px solid #2b2622!important;border-radius:999px!important;background:#fbf8f2!important}
+.arc-stage .wg5-opts input{accent-color:#2b2622!important}
