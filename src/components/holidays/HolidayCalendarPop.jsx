@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { CALENDAR_HOST, calendarPath } from '../../utils/holidayCalendar'
 import { logInviteCta } from '../../utils/liveActivity'
 import CornerCard from '../ui/CornerCard'
-import { markPop, popSeenToday } from '../../utils/onePop'
+import { markPop, popSeenToday, popWait } from '../../utils/onePop'
 import { solemn } from '../../utils/solemn'
 
 // The corner card of every holiday page (owner 22.12.2026): offers the holiday reminders calendar a few seconds after
@@ -24,7 +24,7 @@ export default function HolidayCalendarPop({ pathname }) {
       if (popSeenToday() || solemn(window.location.pathname)) return
       mark(() => sessionStorage); markPop(); setOpen(true)
     }
-    t = setTimeout(tryOpen, 6000)
+    t = setTimeout(tryOpen, Math.max(popWait(), 6000)) // only after two minutes on the site (owner, 1.1.2027)
     return () => clearTimeout(t)
   }, [skip])
   if (skip) return <CornerCard pathname={pathname} />

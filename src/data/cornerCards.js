@@ -2,7 +2,8 @@
 // (owner, the same evening: "or it will drive them crazy"), and another one every time. Things that cost money and things that are
 // simply fun are mixed (owner, 28.12.2026: calendar, daily challenge, anything that makes people do more here). Free things first, short words, no claims about results. Every page named here exists. A new tool gets one line; clicks are counted by id.
 import { NO_SPONSOR, matchesPlacement } from './sponsors.js'
-import { ONLY_BRAIN } from '../utils/onePop.js'
+import { ONLY_BRAIN, interest } from '../utils/onePop.js'
+export { interest }
 import { solemn } from '../utils/solemn.js'
 import { winksAt } from '../club/wink.js'
 
@@ -92,11 +93,22 @@ export function timelyCards(now = Date.now()) {
   const t = clock(now)
   return TIMELY_CARDS.filter(c => (!c.hours || t.hour >= c.hours[0] && t.hour < c.hours[1]) && (!c.days || c.days.includes(t.day)) && (!c.from || t.date >= c.from && t.date <= c.until))
 }
-// The card of this visitor: a card of the hour in 6 of 10 cases when there is one, otherwise the next of the list. [card, its place or null]
-export function pickCorner(path, i, isHidden = () => false, now = Date.now(), random = Math.random, only = ONLY_BRAIN) {
+// What a visitor is busy with (owner, 1.1.2027: "busy with a game, offer another game; with teachers' things, something for teachers").
+// A page has one kind or none (interest, utils/onePop.js); a card can fit several kinds.
+export const FITS = {
+  play: ['iq', 'memory', 'games', 'personality', 'matchsticks', 'find-buga', 'riddle', 'duel', 'crossword', 'crosswords', 'typing', 'reaction', 'differences', 'escape', 'eretz-ir', 'live'],
+  teach: ['live', 'wall', 'bingo', 'signup', 'bring', 'allergy', 'name-labels', 'calendar', 'phone-calendar', 'board', 'escape', 'courses', 'numbers'],
+  print: ['age3', 'numbers', 'name-coloring', 'coloring', 'draw', 'name-labels', 'calendar', 'allergy', 'bingo'],
+  party: ['greeting', 'gamad', 'invitation', 'rsvp', 'suppliers', 'album', 'collage', 'movie', 'famous', 'bring'],
+}
+// The card of this visitor: in 7 of 10 cases one that fits what they are busy with (`kind`), at random so it keeps changing;
+// otherwise a card of the hour in 6 of 10 cases when there is one, otherwise the next of the list. [card, its place or null]
+export function pickCorner(path, i, isHidden = () => false, now = Date.now(), random = Math.random, only = ONLY_BRAIN, kind = '') {
   if (only) { const open = BRAIN_CARDS.filter(c => !about(c, path) && !isHidden(c.id)); return open.length ? [open[Math.floor(random() * open.length)], null] : null }
   const grown = adultPath(path) ? ADULT_CARDS.filter(c => !about(c, path) && !isHidden(c.id)) : []
   if (grown.length && random() < 0.6) return [grown[0], null]
+  const fit = FITS[kind] ? CORNER_CARDS.filter(c => FITS[kind].includes(c.id) && !(c.until && now > Date.parse(c.until)) && !about(c, path) && !isHidden(c.id)) : []
+  if (fit.length && random() < 0.7) return [fit[Math.floor(random() * fit.length)], null]
   const timely = timelyCards(now).filter(c => !about(c, path) && !isHidden(c.id))
   if (timely.length && random() < 0.6) return [timely[Math.floor(random() * timely.length)], null]
   return nextCorner(path, i, isHidden, now)

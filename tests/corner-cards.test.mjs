@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { AFFILIATE_TOPICS } from '../src/data/affiliate.js'
 import { RSVP_SPONSORS, SPONSORS } from '../src/data/sponsors.js'
-import { BRAIN_CARDS, CORNER_CARDS, TIMELY_CARDS, cornerQuiet, firstCorner, nextCorner, pickCorner, timelyCards } from '../src/data/cornerCards.js'
+import { FITS, interest, BRAIN_CARDS, CORNER_CARDS, TIMELY_CARDS, cornerQuiet, firstCorner, nextCorner, pickCorner, timelyCards } from '../src/data/cornerCards.js'
 import { actionText, adName, ads } from '../functions/api/dash.js'
 
 test('every corner card leads to a real page and has its own id', () => {
@@ -67,4 +67,15 @@ test('all kinds of pop-ups are on, and the switch for brain training only still 
   const wed = Date.parse('2027-02-17T13:00:00+02:00'); assert.notEqual(pickCorner('/printables/coloring', 0, undefined, wed)[0].to, '/brain-training')
   for (const c of BRAIN_CARDS) assert.match(adName('pop-' + c.id), /פופ־אפ: /)
   for (const p of ['/online-games', '/kids', '/brain-training']) assert.ok(cornerQuiet(p), p)
+})
+
+test('a pop-up that fits what the visitor is busy with, only after two minutes (owner, 1.1.2027)', async () => {
+  assert.equal(interest('/online-games/matchsticks'), 'play'); assert.equal(interest('/learn/reading/grade-3'), 'teach'); assert.equal(interest('/printables/coloring'), 'print'); assert.equal(interest('/birthday/ideas'), 'party'); assert.equal(interest('/about'), '')
+  const ids = new Set(CORNER_CARDS.map(c => c.id))
+  for (const k in FITS) for (const id of FITS[k]) assert.ok(ids.has(id), id)
+  for (const r of [0, 0.3, 0.69]) assert.ok(FITS.teach.includes(pickCorner('/', 0, undefined, Date.parse('2027-01-05T13:00:00+02:00'), () => r, false, 'teach')[0].id))
+  assert.notEqual(pickCorner('/live', 0, undefined, Date.now(), () => 0, false, 'teach')[0].id, 'live')
+  assert.equal(pickCorner('/', 0, undefined, Date.parse('2027-01-05T13:00:00+02:00'), () => 0.9, false, 'play')[0].id, 'iq')
+  const { popWait } = await import('../src/utils/onePop.js'), now = Date.now()
+  assert.ok(popWait(now) > 110000); assert.equal(popWait(now + 121000), 0)
 })

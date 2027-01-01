@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { rememberPage, worthKeeping } from '../../utils/myBuga'
 import { WELCOME_KEY, welcomeBackDue } from '../../utils/welcomeBack'
-import { markPop, popSeenToday } from '../../utils/onePop'
+import { markPop, popSeenToday, popWait } from '../../utils/onePop'
 
 // A small toast at the bottom for visitors who came back on another day — once a day, gone after 7 s.
 // quiet: only the page memory works, without the toast (owner, 29.12.2026: every pop-up is the brain training).
@@ -17,7 +17,8 @@ export default function WelcomeBack({ quiet }) {
   const [show, setShow] = useState(() => {
     try {
       // One pop-up a day in all: this greeting comes only on days without the corner card's turn (one day in five).
-      if (quiet || popSeenToday() || new Date().getDate() % 5) return false
+      // Owner, 1.1.2027: no pop-up in the first two minutes on the site, so this greeting on arrival rests.
+      if (quiet || popWait() > 0 || popSeenToday() || new Date().getDate() % 5) return false
       if (!welcomeBackDue(JSON.parse(localStorage.getItem('buga-visit-days') || 'null'), localStorage.getItem(WELCOME_KEY))) return false
       localStorage.setItem(WELCOME_KEY, new Date().toDateString()); markPop()
       return true

@@ -54,7 +54,7 @@ import { KidsLockGate } from './KidsLockCore'
 import ReportContent, { isUgcPath } from './ReportContent'
 const PageFeedback = lazy(() => import('./PageFeedback'))
 import { feedbackEligible } from '../../utils/feedbackPages'
-import { ONLY_BRAIN } from '../../utils/onePop'
+import { ONLY_BRAIN, notePage } from '../../utils/onePop'
 
 export default function Layout({ children }) {
   // Only mount RecentActivity AFTER hydration. The old `!window.__PRERENDER__`
@@ -71,6 +71,8 @@ export default function Layout({ children }) {
     setMounted(true)
     installCreationCapture()
   }, [])
+  // What this visitor is busy with, for a pop-up that fits (owner, 1.1.2027; utils/onePop.js).
+  useEffect(() => { notePage(pathname) }, [pathname])
   // No ads while a game is running (utils/playQuiet.js).
   useEffect(() => {
     let stop = null, gone = false

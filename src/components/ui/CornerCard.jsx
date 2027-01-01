@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { cornerQuiet, firstCorner, pickCorner } from '../../data/cornerCards'
-import { markPop, popSeenToday } from '../../utils/onePop'
+import { cornerQuiet, firstCorner, interest, pickCorner } from '../../data/cornerCards'
+import { likes, markPop, popSeenToday, popWait } from '../../utils/onePop'
 import { logCornerShow, logSponsorClick } from '../../utils/liveActivity'
 
 // The small corner pop-up (owner, 28.12.2026, like Thinkabara's): another card every time, one a day for each visitor (utils/onePop.js).
-// It comes after 12 seconds, or right after printing, stays six seconds (longer under the mouse) and never covers the page.
+// It comes only after two minutes on the site (owner, 1.1.2027) and fits what the visitor was busy with; right after printing too, once the two minutes passed. It stays six seconds (longer under the mouse) and never covers the page.
 // ✕ hides that card for two weeks. Shows and clicks are on the owner's numbers page.
 const PLACE = 'buga-corner-i', AWAY = 14 * 864e5, STAY = 6000
 const write = (key, v) => { try { localStorage.setItem(key, String(v)) } catch { /* private mode */ } }
@@ -21,14 +21,15 @@ export default function CornerCard({ pathname }) {
       if (done || popSeenToday()) return
       // One box at a time, never in a hidden tab, in full screen or during a game.
       if (document.hidden || document.fullscreenElement || document.documentElement.classList.contains('game-on') || document.querySelector('.buga-suggest, [role=dialog], [role=alertdialog], dialog[open]')) { clearTimeout(t); t = setTimeout(show, 4000); return }
-      const next = pickCorner(pathname, place(), hidden)
+      if (popWait() > 0) { clearTimeout(t); t = setTimeout(show, popWait() + 500); return }
+      const next = pickCorner(pathname, place(), hidden, Date.now(), Math.random, undefined, likes() || interest(pathname))
       if (!next) return
       done = true; clearTimeout(t)
       markPop(); if (next[1] !== null) write(PLACE, next[1] + 1)
       setPrinted(afterPrint === true); setCard(next[0]); logCornerShow(next[0].id)
     }
-    t = setTimeout(show, 12000)
-    const afterPrint = () => { clearTimeout(t); t = setTimeout(() => show(true), 1500) }
+    t = setTimeout(show, Math.max(popWait(), 12000))
+    const afterPrint = () => { if (popWait() > 0) return; clearTimeout(t); t = setTimeout(() => show(true), 1500) }
     window.addEventListener('afterprint', afterPrint)
     return () => { clearTimeout(t); window.removeEventListener('afterprint', afterPrint) }
   }, [pathname])
