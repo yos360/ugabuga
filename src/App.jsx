@@ -50,6 +50,8 @@ const EnglishFlyingBaby = lazy(() => import('./en/travel/EnglishTravelGuides').t
 const EnglishCarSickness = lazy(() => import('./en/travel/EnglishTravelGuides').then(m => ({ default: m.EnglishCarSickness })))
 const TravelHub = lazy(() => import('./travel/TravelPage'))
 const Home = lazy(() => import('./pages/Home'))
+const AtHome = lazy(() => import('./pages/AtHome'))
+import { AT_HOME_ON } from './data/atHomeOn'
 const HubPage = lazy(() => import('./pages/HubPage'))
 const RecommendedHub = lazy(() => import('./pages/recommended/RecommendedPages'))
 const RecommendedGuide = lazy(() => import('./pages/recommended/RecommendedPages').then(m => ({ default: m.RecommendedGuide })))
@@ -771,7 +773,9 @@ export default function App() {
           <PageErrorBoundary>
           <div data-page-root style={{ display: 'contents' }}><Suspense fallback={<Loading />}>
             <Routes>
-              <Route path="/" element={<Home />} />
+              <Route path="/" element={AT_HOME_ON ? <AtHome /> : <Home />} />
+              <Route path="/at-home" element={<AtHome />} />
+              <Route path="/home-classic" element={<Home />} />
               <Route path="/travel/kit" element={<TravelKit />} />
               <Route path="/travel/bingo" element={<TravelBingo />} />
               <Route path="/travel/passport" element={<TravelPassport />} />

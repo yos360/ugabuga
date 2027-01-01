@@ -20,6 +20,7 @@ import HomeSpotlight from '../components/home/HomeSpotlight'
 import BugaCarRun from '../components/home/BugaCarRun'
 import CollageSpotlight from '../components/home/CollageSpotlight'
 import HomeKindCards from '../components/home/HomeKindCards'
+import { AT_HOME_ON } from '../data/atHomeOn'
 import { KIND_DEFAULT } from '../data/homeKinds'
 import HomeStart from '../components/home/HomeStart'
 import HolidayHome from '../components/home/HolidayHome'
@@ -275,7 +276,7 @@ export default function Home() {
   const request = <RequestTop key="request" variant={variant} />
   // Buga Live and "ask us for a page" lead every version (owner's request), right under the quick links.
   const featured = [<LiveTop key="live" variant={variant} />, request]
-  return <><SEO counterpartPath="/en" path="/" title="עוגה בוגה — משחקים, דפי פעילות ולמידה לילדים בחינם" description="משחקים לילדים, משחקי אונליין, דפי צביעה ודפי פעילות להדפסה, תרגול חשבון לפי כיתה, אותיות וקריאה — בעברית, בחינם וללא הרשמה." structuredData={faqSchema(homeFaq)} /><div className={`hp hp-v-${variant}`} dir="rtl">
+  return <><SEO counterpartPath="/en" path="/" noindex={AT_HOME_ON} title="עוגה בוגה — משחקים, דפי פעילות ולמידה לילדים בחינם" description="משחקים לילדים, משחקי אונליין, דפי צביעה ודפי פעילות להדפסה, תרגול חשבון לפי כיתה, אותיות וקריאה — בעברית, בחינם וללא הרשמה." structuredData={faqSchema(homeFaq)} /><div className={`hp hp-v-${variant}`} dir="rtl">
     <section className="hp-hero">
       {/* Owner, 23.12.2026: one clear first screen — what to do today, the search, the four doors, the grades. */}
       <h1>{HOME_H1}</h1>

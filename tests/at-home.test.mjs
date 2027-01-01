@@ -1,0 +1,22 @@
+// "בבית עם הילדים" (src/data/atHome.js): every card opens a real page, nothing is sold, and nothing pops up there.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { AT_HOME_GROUPS, AT_HOME_MORE, AT_HOME_HEAD, AT_HOME_LEAD } from '../src/data/atHome.js'
+import { solemn } from '../src/utils/solemn.js'
+const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
+const cards = AT_HOME_GROUPS.flatMap(([, c]) => c)
+test('every address in the zone is a route of the site', () => {
+  for (const to of [...cards.map(c => c[0]), ...AT_HOME_MORE.map(m => m[0]), '/at-home', '/home-classic']) assert.ok(app.includes(`path="${to}"`), to)
+})
+test('six to nine cards in four groups, no price and no alarm words', () => {
+  assert.equal(AT_HOME_GROUPS.length, 4)
+  assert.ok(cards.length >= 6 && cards.length <= 9)
+  const text = AT_HOME_HEAD + AT_HOME_LEAD + cards.map(c => c[2] + c[3]).join(' ')
+  assert.doesNotMatch(text, /₪|\$|מלחמה|אזעק|טיל|ממ"ד|בלי קליטה|אופליין/)
+})
+test('no pop-up on the page, also while it is the front page', () => { assert.ok(solemn('/at-home')); assert.ok(solemn('/')); assert.ok(!solemn('/at-homework')); assert.ok(!solemn('/home-classic')) })
+test('one switch puts the regular home page back', () => {
+  assert.match(app, /path="\/" element=\{AT_HOME_ON \? <AtHome \/> : <Home \/>\}/)
+  assert.match(app, /path="\/home-classic" element=\{<Home \/>\}/)
+})

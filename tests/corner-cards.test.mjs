@@ -30,7 +30,8 @@ test('the owner never sees a raw code', () => {
 })
 test('no pop-up in games, tests, event forms and pages without ads', () => {
   for (const p of ['/online-games', '/online-games/matchsticks', '/adults/my-time', '/kids', '/iq-test', '/rsvp/wedding', '/admin/board', '/tools/memory-movie', '/typing/test']) assert.ok(cornerQuiet(p), p)
-  for (const p of ['/', '/printables/coloring', '/learn/reading/grade-3', '/unseen/english/grade-7']) assert.ok(!cornerQuiet(p), p)
+  // While "בוגה לעזרת חבר" is the front page (data/atHomeOn.js) nothing pops up on `/`; the regular home page keeps its pop-up.
+  for (const p of ['/home-classic', '/printables/coloring', '/learn/reading/grade-3', '/unseen/english/grade-7']) assert.ok(!cornerQuiet(p), p)
 })
 test('the numbers page says what was seen and pressed in words', () => {
   assert.deepEqual(actionText({ category: 'sponsor:pop-show', action: 'use' }), ['💬 הוצג להם', 'פופ־אפ (בזמן שהיו בדף הזה)'])
@@ -62,7 +63,8 @@ test('nothing pops up over a prayer, a day of mourning or a story, and never a c
   for (const [path, id] of [['/parasha', 'parasha'], ['/parasha/vayigash', 'parasha'], ['/parasha/vayigash', 'shabbat'], ['/shabbat-times/tel-aviv', 'shabbat'], ['/shabbat-activities/x', 'shabbat'], ['/adults/crosswords/1', 'crossword'], ['/tools/riddles', 'riddle'], ['/printables/calendar-2028', 'calendar'], ['/how-to-draw/cat', 'draw'], ['/suppliers/category/cakes', 'suppliers']]) assert.ok(!got(path).has(id), `${id} on ${path}`)
 })
 test('all kinds of pop-ups are on, and the switch for brain training only still works (off since 30.12.2026)', () => {
-  for (const p of ['/', '/printables/coloring', '/holidays/purim', '/adults/crosswords', '/learn/reading/grade-3']) for (const r of [0, 0.3, 0.6, 0.99]) assert.equal(pickCorner(p, 0, undefined, Date.now(), () => r, true)[0].to, '/brain-training', p)
+  // While "בוגה לעזרת חבר" is the front page (data/atHomeOn.js) nothing pops up on `/`; the regular home page keeps its pop-up.
+  for (const p of ['/home-classic', '/printables/coloring', '/holidays/purim', '/adults/crosswords', '/learn/reading/grade-3']) for (const r of [0, 0.3, 0.6, 0.99]) assert.equal(pickCorner(p, 0, undefined, Date.now(), () => r, true)[0].to, '/brain-training', p)
   assert.equal(pickCorner('/', 0, id => id !== 'brain-bell', Date.now(), Math.random, true)[0].id, 'brain-bell'); assert.equal(pickCorner('/', 0, () => true, Date.now(), Math.random, true), null)
   const wed = Date.parse('2027-02-17T13:00:00+02:00'); assert.notEqual(pickCorner('/printables/coloring', 0, undefined, wed)[0].to, '/brain-training')
   for (const c of BRAIN_CARDS) assert.match(adName('pop-' + c.id), /פופ־אפ: /)
