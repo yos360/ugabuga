@@ -719,5 +719,81 @@
   "status": "shared as ugabuga.co.il (FB share off)",
   "experiment": "who-am-i",
   "text": "מה אני? שקית תה"
+ },
+ {
+  "date": "2027-01-01",
+  "kind": "fb",
+  "group": "חידות ופנאי",
+  "url": "https://www.facebook.com/groups/166046697417644",
+  "status": "pending (join from 30.12 approved; rules: no offensive comments, good manners, anyone may post riddles; post sent to admins for approval)",
+  "text": "שבת שלום לחובבי החידות 🏁 ... מכוניות, סוסים וטילים דוהרים כל אחד לדגל שלו ... לנחש מי יגיע ראשון ... https://ugabuga.co.il/iq-test/motion ... באיזה מירוץ טעיתם?"
+ },
+ {
+  "date": "2027-01-01",
+  "kind": "fb",
+  "group": "מורות, גננות והורים",
+  "url": "https://www.facebook.com/groups/6498503983509175/posts/42677300205202762/",
+  "status": "published (joined today as עוגה בוגה, no rules listed)",
+  "text": "שלום לכולן, כאן עוגה בוגה 👋 רעיון לסופ\"ש הראשון של השנה: מבחן IQ בעברית שהשאלות בו מתאימות את עצמן ... המבחן וטווח הציון בחינם ... https://ugabuga.co.il/iq-test ... מי פותר מהר יותר, אתן או הילדים?"
+ },
+ {
+  "date": "2027-01-01",
+  "kind": "fb",
+  "group": "להיות הורים",
+  "url": "https://www.facebook.com/groups/247234825779060",
+  "status": "no-links (rule: no self-promotion, spam or irrelevant links; services only under the Thursday post)",
+  "text": ""
+ },
+ {
+  "date": "2027-01-01",
+  "kind": "fb",
+  "group": "הדרכת הורים - כלים להורות טובה יותר",
+  "url": "https://www.facebook.com/groups/3126595774220280",
+  "status": "no-links (rule: strict ban on any link or phone number)",
+  "text": ""
+ },
+ {
+  "date": "2027-01-01",
+  "kind": "fb",
+  "group": "חינוך ביתי (442396495853027)",
+  "url": "https://www.facebook.com/groups/442396495853027",
+  "status": "skipped: already a member, one older post of ours still waits for admin approval; no rule against links",
+  "text": ""
+ },
+ {
+  "date": "2027-01-01",
+  "kind": "video",
+  "platform": "youtube",
+  "url": "",
+  "status": "skipped: YouTube takes only matchstick films, and none on Friday after 14:00",
+  "experiment": "matchsticks",
+  "text": ""
+ },
+ {
+  "date": "2027-01-01",
+  "kind": "video",
+  "platform": "facebook-page",
+  "url": "https://www.facebook.com/reel/1182880717672059/",
+  "status": "published by the 16:23 run (reel, utm link)",
+  "experiment": "letter-sequence",
+  "text": "איזו אות באה אחר כך? ב, ד, ו, ח, ? (חידה 7 בלוח), uploads/2027-01-01/reel-upload.mp4"
+ },
+ {
+  "date": "2027-01-01",
+  "kind": "video",
+  "platform": "tiktok",
+  "url": "",
+  "status": "sent through Buffer (hellorwsvm8, Publish Now)",
+  "experiment": "letter-sequence",
+  "text": "איזו אות באה אחר כך? ב, ד, ו, ח, ? (חידה 7 בלוח), uploads/2027-01-01/reel-upload.mp4"
+ },
+ {
+  "date": "2027-01-01",
+  "kind": "video",
+  "platform": "instagram",
+  "url": "https://www.instagram.com/reel/DhqCHnpsGOY/",
+  "status": "shared as ugabuga.co.il (FB share off, original 9:16 crop), switched back to thinkabara",
+  "experiment": "letter-sequence",
+  "text": "איזו אות באה אחר כך? ב, ד, ו, ח, ? (חידה 7 בלוח), uploads/2027-01-01/reel-upload.mp4"
  }
 ]
