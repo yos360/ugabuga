@@ -16,7 +16,7 @@ import { TEMPLATES, MOVES, BACKS, template, readLines, guess, plan } from './lyr
 
 const FONTS = ['KtavYad', 'KtavYad', 'Suez One', 'Suez One', 'Secular One', 'Amatic SC', 'Frank Ruhl Libre', 'Bellefair', 'Secular One', 'Karantina', 'Karantina', 'Suez One', 'Rubik', 'Fredoka Variable']
 const BGS = [['', 'Blurred photo'], ['night', 'Night'], ['rose', 'Rose'], ['forest', 'Forest'], ['gold', 'Gold'], ['paper', 'Paper']]
-const FREE = 10 // photos and videos in a movie that is free for good, Full HD, with the UGABUGA line and ending (owner, 26.12.2026)
+const FREE = 0 // owner, 1.1.2027: no free 10 photos any more. Every movie is made and watched free with the big watermark, and one payment takes it off. Before: photos and videos in a movie that is free for good, Full HD, with the UGABUGA line and ending (owner, 26.12.2026)
 const TIERS = [[30, '10 ₪', 'movie30'], [100, '30 ₪', 'movie100'], [200, '50 ₪', 'movie200']] // the same prices as PACKS in functions/api/pay/_packs.js
 const orders = () => ls('ug-movie-orders').split(',').filter(x => /^[a-f0-9]{24}$/.test(x))
 const DEMO = ['1988', '1994', '1997', '2010', '2016', '2022', '2024', '2026'], DEMO_WORDS = ['היום שבו נולדתי', 'לא לעזוב!', '', 'כמה גאווה', 'הריקוד שלנו', '', 'הסבא הכי טוב בעולם', '']
@@ -201,7 +201,7 @@ export default function MovieMaker({ day: first = '', full = false }) {
 
   // How far people get (counts only, no names or files): over the free size, saw the price, finished, failed.
   const seen = useRef(new Set()), once = (k, c) => { if (!seen.current.has(k)) { seen.current.add(k); track(k, { c, n }) } }
-  useEffect(() => { if (demo) return; if (n > FREE) once('movie-ten', 'big'); if (tab === 'finish' && !paid) once('movie-price', tier[2]) }, [n, tab, demo, paid])
+  useEffect(() => { if (demo) return; if (n > 10) once('movie-ten', 'big'); if (tab === 'finish' && !paid) once('movie-price', tier[2]) }, [n, tab, demo, paid])
   useEffect(() => { if (done && !done.tease) once('movie-done', done.marked ? 'marked' : n > FREE ? 'paid' : 'free') }, [done])
   // Every step people reach, for the owner's numbers (27.12.2026).
   useEffect(() => { track('movie-step', { c: 'enter' }) }, [])
@@ -259,7 +259,7 @@ export default function MovieMaker({ day: first = '', full = false }) {
             {!done && !job && !demo && n > 0 && <button type="button" className="mm-link" onClick={() => render(false, true)}>טעימה של 30 שניות להראות למשפחה (בחינם)</button>}
             {paid && !bought && !job && !demo && n > 0 && !clean && <button type="button" className="mm-link" onClick={() => { setClean(true); track('movie-clean', {}) }}>שמירה בלי השורה של עוגה בוגה ({TIERS[0][1]})</button>}
             {!unlocked && !job && (!done || clean || done.marked) && <form className="mm-hd" onSubmit={pay}>
-              {paid ? <><b>הסרט שלכם בלי השורה והסיום של עוגה בוגה</b><span><b>תשלום אחד, בלי מנוי.</b> במשך 30 יום כל סרט שתשמרו כאן יהיה נקי.</span></> : <><b>בסרט שלכם {n} תמונות</b><span>עד {FREE} תמונות בחינם. לכל האלבום בלי סימן מים יש <b>תשלום אחד, בלי מנוי.</b></span></>}
+              {paid ? <><b>הסרט שלכם בלי השורה והסיום של עוגה בוגה</b><span><b>תשלום אחד, בלי מנוי.</b> במשך 30 יום כל סרט שתשמרו כאן יהיה נקי.</span></> : <><b>בסרט שלכם {n} תמונות</b><span>להכין ולראות את הסרט זה בחינם, עם סימן מים. בלי סימן המים יש <b>תשלום אחד, בלי מנוי.</b></span></>}
               <div className="mm-tiers" role="group" aria-label="גודל הסרט">{fits.map(x => <button key={x[0]} type="button" className={x === tier ? 'on' : ''} aria-pressed={x === tier} onClick={() => setSize(x[0])}><strong>{x[1]}</strong>עד {x[0]}</button>)}</div>
               <button type="submit" className="mm-go">{wait ? 'פתיחת דף התשלום שוב' : `לסרט שלי ב־${tier[1]}`}</button>
               <small>{wait ? 'משלמים בכרטיסייה שנפתחה ומשאירים את העמוד הזה פתוח. הסרט ייפתח כאן כמה שניות אחרי התשלום.' : 'Full HD, בלי השורה והסיום שלנו. אפשר לשנות ולשמור שוב במשך 30 יום.'}</small>
