@@ -638,7 +638,7 @@ export default function OwnerActivityReport() {
 
         <ReportSections sections={[
           { id: 'payments', title: '💰 תשלומים · עוגה בוגה פרו', badge: payments?.rows?.length || null,
-            preview: (payments?.rows || []).slice(0, 3).map(r => <span key={r.id + r.ts}><b>{r.pack}</b> · ₪{r.sum} · {r.status === 'paid' ? '✅ שילם' : r.status === 'new' ? '⏳ לא שילם' : r.status}</span>),
+            preview: (payments?.rows || []).slice(0, 3).map(r => <span key={r.id + r.ts}><b>{r.pack}</b> · {Number(r.sum) ? `₪${r.sum}` : 'בחינם'} · {r.status === 'paid' && !Number(r.sum) ? '🎁 לא קנייה' : r.status === 'paid' ? '✅ שילם' : r.status === 'new' ? '⏳ לא שילם' : r.status}</span>),
             render: () => <Payments d={payments} /> },
           { id: 'things', title: '🎉 אירועים ודברים שיצרו (אישורי הגעה, קירות, מבחנים…)', badge: things.rows?.length || null, empty: things.error ? 'צריך להריץ ב-Supabase את supabase/migrations/202610190003_owner_created_things.sql.' : 'לא נוצר כלום בתקופה הזו.',
             preview: (things.rows || []).slice(0, 3).map((r, i) => <span key={i}><b>{THING_KINDS[r.kind]?.split(' ')[0]} {r.title}</b> · {thingSummary(r)}</span>),
