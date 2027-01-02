@@ -71,6 +71,15 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
 .sketch-shadow { box-shadow: var(--shadow-card); }
 .sketch-shadow-sm { box-shadow: 0 2px 8px rgb(37 46 88 / 6%); }
 
+/* Small buttons of the content pages (riddles, jokes, greetings, guides, holiday summaries). The classes were used
+   on a dozen pages without any style, so a button looked like plain text. */
+@layer components {
+  .btn-primary, .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 6px 16px; border: 2px solid var(--border); border-radius: var(--wobbly-sm); font-weight: 700; line-height: 1.35; text-decoration: none; cursor: pointer; }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-foreground); }
+  .btn-secondary { background: var(--card); color: var(--card-foreground); }
+  @media (hover: hover) { .btn-secondary:hover { border-color: var(--pen); } .btn-primary:hover { filter: brightness(.94); } }
+}
+
 /* Button press */
 .sketch-press {
   box-shadow: 0 3px 10px rgb(37 46 88 / 8%);

@@ -51,6 +51,6 @@ export default function BrainGamesPage({ topic = 'home' }) {
     {content.sections.map(([title, text]) => <section className="arc-box" key={title} style={{ maxWidth: 880, margin: '24px auto', lineHeight: 1.85 }}><h2>{title}</h2><p>{text}</p></section>)}
     {topic === 'matchsticks' && <Suspense fallback={<div style={{ minHeight: 700 }} />}><MatchstickDigits example /></Suspense>}
     <section className="arc-box arc-faq" style={{ maxWidth: 880, margin: '24px auto' }}><h2>שאלות נפוצות</h2>{content.faq.map(({ q, a }) => <div key={q}><h3>{q}</h3><p>{a}</p></div>)}</section>
-    <nav className="arc-related" aria-label="מדריכי חשיבה נוספים">{Object.entries(BRAIN_PAGES).filter(([key]) => key !== topic).map(([key, page]) => <Link key={key} to={page.path}>{page.title}</Link>)}<Link to="/online-games">כל משחקי האונליין</Link></nav>
+    <nav className="arc-related" aria-label="מדריכי חשיבה נוספים">{Object.entries(BRAIN_PAGES).filter(([key]) => key !== topic).map(([key, page]) => <Link key={key} to={page.path}>{page.title}</Link>)}{home && <Link to="/riddles/topics">חידות עם תשובות להדפסה</Link>}<Link to="/online-games">כל משחקי האונליין</Link></nav>
   </article>
 }

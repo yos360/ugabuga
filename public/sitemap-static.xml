@@ -447,7 +447,7 @@
   <url><loc>https://ugabuga.co.il/thank-you-wall</loc><lastmod>2026-10-11</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/hanukkiah</loc><lastmod>2026-11-14</lastmod><priority>0.9</priority></url>
   <url><loc>https://ugabuga.co.il/tools/birthday-famous</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/tools/riddles</loc><priority>0.9</priority></url>
+  <url><loc>https://ugabuga.co.il/tools/riddles</loc><lastmod>2027-01-02</lastmod><priority>0.9</priority></url>
   <url><loc>https://ugabuga.co.il/tools/trivia-quiz</loc><priority>0.9</priority></url>
   <url><loc>https://ugabuga.co.il/tools/truth-or-buga</loc><priority>0.9</priority></url>
   <url><loc>https://ugabuga.co.il/tools/buga-town</loc><priority>0.9</priority></url>
@@ -485,9 +485,9 @@
   <url><loc>https://ugabuga.co.il/ideas</loc><priority>0.9</priority></url>
   <url><loc>https://ugabuga.co.il/ideas/at-home</loc><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/winter</loc><lastmod>2026-10-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://ugabuga.co.il/riddles/adults</loc><lastmod>2026-11-07</lastmod><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/riddles/job-interview</loc><lastmod>2026-11-07</lastmod><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/riddles/detective</loc><lastmod>2026-11-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/riddles/adults</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/riddles/job-interview</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/riddles/detective</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/greetings/retirement</loc><lastmod>2026-11-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/questions/family-evening</loc><lastmod>2026-11-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/trivia/hanukkah-adults</loc><lastmod>2026-11-07</lastmod><priority>0.7</priority></url>
@@ -2033,30 +2033,30 @@
   <url><loc>https://ugabuga.co.il/animals/red-fox</loc><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/animals/grey-wolf</loc><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/animals/brown-bear</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/riddles/topics</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/riddles/kids-easy</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/riddles/kindergarten</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/riddles/logic</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/riddles/topics</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/riddles/kids-easy</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/riddles/kindergarten</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/riddles/logic</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/logic-puzzles</loc><lastmod>2026-10-11</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/logic-puzzles/kids</loc><lastmod>2026-10-11</lastmod><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/logic-puzzles/easy</loc><lastmod>2026-10-11</lastmod><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/logic-puzzles/hard</loc><lastmod>2026-10-11</lastmod><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/logic-puzzles/print</loc><lastmod>2026-10-11</lastmod><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/logic-puzzles/solutions</loc><lastmod>2026-10-11</lastmod><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/riddles/math</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/riddles/what-am-i</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/riddles/animals</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/riddles/food</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/riddles/nature</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/riddles/objects</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/riddles/words</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/riddles/lateral</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/riddles/hanukkah</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/riddles/purim</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/riddles/pesach</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/riddles/teens</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/riddles/family</loc><priority>0.7</priority></url>
-  <url><loc>https://ugabuga.co.il/riddles/videos</loc><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/riddles/math</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/riddles/what-am-i</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/riddles/animals</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/riddles/food</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/riddles/nature</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/riddles/objects</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/riddles/words</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/riddles/lateral</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/riddles/hanukkah</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/riddles/purim</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/riddles/pesach</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/riddles/teens</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/riddles/family</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ugabuga.co.il/riddles/videos</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/learn/english-grammar/worksheets</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://ugabuga.co.il/riddles/shapes</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://ugabuga.co.il/riddles/daily</loc><priority>0.7</priority></url>

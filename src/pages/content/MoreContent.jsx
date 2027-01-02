@@ -1,5 +1,5 @@
 import PrintExisting from '../../components/ui/PrintExisting'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
 import IqWarmup from '../../components/ui/IqWarmup'
@@ -9,6 +9,9 @@ import SpeakButton from '../../components/ui/SpeakButton'
 import NotFound from '../NotFound'
 import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import { RIDDLE_PAGES } from '../../data/content/riddles'
+import { RIDDLE_GROUPS, riddleShareText } from '../../data/content/riddlePacks'
+import { RiddleMixer, RiddlePrintBar } from './RiddlePack'
+import { shareLink, shareOnWhatsApp } from '../../utils/share'
 import { dailyRiddle } from '../../data/dailyRiddles'
 import { DailyRiddleView } from './DailyRiddles'
 import { JOKE_PAGES } from '../../data/content/jokes'
@@ -17,19 +20,40 @@ import { ABC_LETTERS } from '../../data/content/abcLetters'
 import { ABC_MORE, ABC_HUB, ENGLISH_TOPICS } from '../../data/content/abcLettersMore'
 import { Chip, Header, Hub, More } from './contentUi'
 
-export const RiddlesHub = () => <Hub seo={{ title: 'חידות לפי נושא וגיל — דפי חידות לגן, היגיון, חשבון וחגים', description: `חידות לפי נושא: ${RIDDLE_PAGES.length} דפי חידות עם תשובות — חידות לילדים, לגן, היגיון, חשבון, "מה אני?", חגים ונוער — כל תשובה מוסתרת עד שלוחצים.`, path: '/riddles/topics' }} crumbs={[{ label: 'ראשי', href: '/' }, { label: 'חידות', href: '/tools/riddles' }, { label: 'לפי נושא' }]} emoji="🤔" title="חידות לפי נושא" intro="בכל דף 12–24 חידות, עם רמז ותשובה." items={RIDDLE_PAGES} base="/riddles/" />
-function Riddle({ r, n }) {
+export function RiddlesHub() {
+  return (
+    <div className="max-w-5xl mx-auto px-4 py-8 buga-fade-in">
+      <SEO title="חידות עם תשובות לפי גיל ונושא, גם להדפסה" description={`${RIDDLE_PAGES.length} דפי חידות עם רמזים ותשובות: לגן, לבית הספר, לנוער, למבוגרים ולמשפחה. בוחרים גיל ומדפיסים חבילה של 12 חידות עם דף תשובות, או כרטיסיות לגזירה. בחינם.`} path="/riddles/topics" structuredData={faqSchema(HUB_FAQ)} />
+      <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'חידות', href: '/tools/riddles' }, { label: 'לפי נושא' }]} />
+      <Header emoji="🤔" title="חידות לפי גיל ונושא" intro="בכל דף 12 חידות או יותר, עם רמז ותשובה." />
+      <RiddleMixer />
+      {RIDDLE_GROUPS.map(g => <section key={g.id} className="mt-8" aria-labelledby={'rg-' + g.id}>
+        <h2 id={'rg-' + g.id} className="text-2xl font-hand font-bold mb-3">{g.heading}</h2>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">{g.pages.map(slug => RIDDLE_PAGES.find(p => p.slug === slug)).map(p => <Link key={p.slug} to={'/riddles/' + p.slug} className="block"><WobblyCard hover padding="p-4" className="h-full"><h3 className="font-hand font-bold text-xl"><span aria-hidden="true">{p.emoji}</span> {p.title}</h3><p className="text-sm text-[var(--muted-foreground)]">{p.riddles.length + (p.bonus?.length || 0)} חידות</p></WobblyCard></Link>)}</div>
+      </section>)}
+      <div className="mt-10"><SeoBody faq={HUB_FAQ} related={[{ label: 'החידה היומית', href: '/riddles/daily' }, { label: 'חידה אחרי חידה על המסך', href: '/tools/riddles' }, { label: 'משחקי חשיבה לפי גיל', href: '/brain-games' }, { label: 'בדיחות קרש', href: '/jokes/keresh' }, { label: 'חדרי בריחה להדפסה', href: '/tools/escape-rooms' }]} /></div>
+    </div>
+  )
+}
+const HUB_FAQ = [
+  { q: 'איך מדפיסים חידות עם תשובות?', a: 'בוחרים למי החידות ולוחצים על ״12 חידות עם תשובות״. נפתחת תצוגה של הדפים: החידות עם שורה לכתיבה, ובסוף דף תשובות נפרד. משם מדפיסים או שומרים כ־PDF. בכל דף חידות יש גם כפתור שמדפיס את כל החידות שבו.' },
+  { q: 'איזה חידות מתאימות לאיזה גיל?', a: 'לגן: חידות ״מי אני?״ על חיות, פירות וחפצים. לכיתות א׳ עד ג׳: חידות קלות, חיות, אוכל וטבע. מכיתה ג׳ ומעלה: היגיון, חשבון, מילים ומחוץ לקופסה. לנוער ולמבוגרים יש חידות קשות, חידות בלשים וחידות מראיונות עבודה.' },
+  { q: 'איך משחקים בכרטיסיות?', a: 'גוזרים, מערבבים ושמים במרכז השולחן. כל אחד בתורו מרים כרטיס ומקריא, ומי שעונה ראשון שומר אותו. בסוף סופרים כרטיסים. דף התשובות נשאר אצל מי שמנהל את המשחק, לפי המספר שעל הכרטיס.' },
+  { q: 'החידות עולות כסף?', a: 'לא. כל החידות, הדפים והכרטיסיות בחינם ובלי הרשמה.' },
+]
+function Riddle({ r, n, slug }) {
   const [hint, setHint] = useState(false), [ans, setAns] = useState(false)
   return (
-    <WobblyCard hover={false} padding="p-4">
+    <div id={'r' + n} style={{ scrollMarginTop: 130 }}><WobblyCard hover={false} padding="p-4">
       <div className="flex items-start justify-between gap-2"><h2 className="font-bold text-lg whitespace-pre-line">{n}. {r.q}</h2><SpeakButton text={r.q} label="השמעת החידה" className="shrink-0" /></div>
       <div className="mt-2 flex flex-wrap gap-2">
         {!hint && !ans && <button className="btn-secondary text-sm" onClick={() => setHint(true)}>💡 רמז</button>}
         {!ans && <button className="btn-secondary text-sm" onClick={() => setAns(true)}>👀 תשובה</button>}
+        <button className="btn-secondary text-sm" onClick={() => shareOnWhatsApp(riddleShareText(r, `${shareLink('/riddles/' + slug, 'riddle')}#r${n}`))} aria-label={`שליחת חידה ${n} בוואטסאפ, בלי התשובה`}>💬 לשלוח</button>
       </div>
       {hint && !ans && <p className="mt-2">💡 {r.hint}</p>}
       {ans && <p className="mt-2 flex items-center gap-2 font-bold text-green-800">✅ {r.a} <SpeakButton text={r.a} label="השמעת התשובה" /></p>}
-    </WobblyCard>
+    </WobblyCard></div>
   )
 }
 // Optional page-specific copy shared by the riddle / joke / hunt pages:
@@ -47,16 +71,19 @@ const Extras = ({ p }) => <><Uses p={p} />{(p.about || p.faq || p.related) && <d
 
 export function RiddlePage() {
   const { slug } = useParams(); const p = RIDDLE_PAGES.find(x => x.slug === slug)
+  // A riddle sent to a friend opens at that riddle.
+  useEffect(() => { if (/^#r\d+$/.test(location.hash)) document.getElementById(location.hash.slice(1))?.scrollIntoView() }, [slug])
   if (!p) { const d = dailyRiddle(slug); return d ? <DailyRiddleView r={d} /> : <NotFound /> }
   return (
     <div className="max-w-3xl mx-auto px-4 py-8 buga-fade-in">
       <SEO title={p.title} description={p.description} path={'/riddles/' + slug} structuredData={faqSchema(p.faq)} />
       <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'חידות', href: '/tools/riddles' }, { label: 'חידות לפי נושא', href: '/riddles/topics' }, { label: p.title }]} />
       <Header emoji={p.emoji} title={p.title} intro={p.intro} />
-      <Lead p={p} />
-      <div className="space-y-3">{p.riddles.map((r, i) => <Riddle key={i} r={r} n={i + 1} />)}</div>
-      <details className="mt-8 wobbly border-2 border-dashed border-[var(--border)] bg-[var(--card)] p-4"><summary className="font-bold cursor-pointer">📋 כל התשובות</summary><ol className="list-decimal pr-6 mt-2">{p.riddles.map((r, i) => <li key={i}>{r.a}</li>)}</ol></details>
-      {p.bonus && <section className="mt-10"><h2 className="text-2xl font-bold mb-3">{p.bonusTitle}</h2><div className="space-y-3">{p.bonus.map((r, i) => <Riddle key={i} r={r} n={p.riddles.length + i + 1} />)}</div></section>}
+      <RiddlePrintBar key={slug} title={p.title} riddles={[...p.riddles, ...(p.bonus || [])]} />
+      <div className="space-y-3">{p.riddles.map((r, i) => <Riddle key={slug + i} r={r} n={i + 1} slug={slug} />)}</div>
+      <details className="mt-8 wobbly border-2 border-dashed border-[var(--border)] bg-[var(--card)] p-4"><summary className="font-bold cursor-pointer">📋 כל התשובות</summary><ol className="list-decimal pr-6 mt-2">{[...p.riddles, ...(p.bonus || [])].map((r, i) => <li key={i}>{r.a}</li>)}</ol></details>
+      {p.bonus && <section className="mt-10"><h2 className="text-2xl font-bold mb-3">{p.bonusTitle}</h2><div className="space-y-3">{p.bonus.map((r, i) => <Riddle key={slug + i} r={r} n={p.riddles.length + i + 1} slug={slug} />)}</div></section>}
+      {p.lead && <div className="mt-10"><Lead p={p} /></div>}
       <Extras p={p} />
       {['adults', 'logic', 'teens'].includes(slug) && <IqWarmup key={slug} surface="riddles_topic" />}
       <More items={RIDDLE_PAGES} base="/riddles/" current={slug} all="/riddles/topics" allLabel="כל החידות" />

@@ -19,7 +19,7 @@ export const RIDDLES = [
 export const ROOMS = [
   { id: 'games', icon: '🃏', title: 'משחקים וחידות', sub: 'קלפים, תשבצים, סודוקו', groups: [
     ['קלפים על המסך', [['/online-games/solitaire', 'סוליטר'], ['/online-games/spider-solitaire', 'סוליטר עכביש'], ['/online-games/freecell', 'פריסל'], ['/online-games/hearts', 'לבבות'], ['/online-games/gin-rummy', 'ג׳ין רמי'], ['/adults/memory', 'זיכרון בקלפים גדולים']]],
-    ['מילים ומספרים', [['/daily-crossword', 'התשבץ היומי'], ['/adults/crosswords', 'תשחצים להדפסה'], ['/online-games/sudoku', 'סודוקו'], ['/tools/word-search-maker', 'תפזורת לפי נושא'], ['/adults/word-games', 'משחקי מילים'], ['/riddles/adults', 'חידות למבוגרים']]],
+    ['מילים ומספרים', [['/daily-crossword', 'התשבץ היומי'], ['/adults/crosswords', 'תשחצים להדפסה'], ['/online-games/sudoku', 'סודוקו'], ['/tools/word-search-maker', 'תפזורת לפי נושא'], ['/adults/word-games', 'משחקי מילים'], ['/riddles/adults', 'חידות למבוגרים, גם להדפסה']]],
     ['ליד השולחן', [['/board-games/backgammon', 'שש־בש: איך משחקים'], ['/card-games/rami', 'רמי: איך משחקים'], ['/card-games/yaniv', 'יניב: איך משחקים'], ['/board-games/chess', 'שחמט: איך משחקים'], ['/trivia/with-answers', 'טריוויה עם תשובות']]],
   ] },
   { id: 'music', icon: '🎶', title: 'מוזיקה', sub: 'תקליטים ופסנתר למתחילים', groups: [

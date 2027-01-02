@@ -31,6 +31,7 @@ export default function Riddles() {
   const [topic, setTopic] = useState('all')
   const [current, setCurrent] = useState(null)
   const seenIds = useRef([])
+  const riddleTop = useRef(null)
   const [showAnswer, setShowAnswer] = useState(false)
   const [showHint, setShowHint] = useState(false)
   const [score, setScore] = useState({ correct: 0, total: 0 })
@@ -89,6 +90,12 @@ export default function Riddles() {
     setScore({ correct: 0, total: 0 })
   }
 
+  // Topic and level sit under the riddle, so a choice there brings the new riddle back into view.
+  const chooseBelow = (setter, value) => {
+    updateFilter(setter, value)
+    riddleTop.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+  }
+
   // "ידעתי!" counts the point and shows the answer, so the kids can check they really knew it.
   const guessedRight = () => {
     setScore((s) => ({ correct: s.correct + 1, total: s.total + 1 }))
@@ -102,7 +109,6 @@ export default function Riddles() {
   }
 
   const currentTopic = QUESTION_TOPICS.find((item) => item.id === current?.topic)
-  const currentAudience = AUDIENCES.find((item) => item.id === audience)
   const currentDifficulty = DIFFICULTIES.find((item) => item.id === (current?.difficulty || difficulty))
   const questionAudience = AUDIENCES.find((item) => item.id === (current?.audience || audience))
 
@@ -121,61 +127,11 @@ export default function Riddles() {
         חידות לילדים ולכל המשפחה, מצחיקות ומאתגרות — חושבים, מנחשים, ואם נתקעים מבקשים רמז
       </p>
 
-      <WobblyCard hover={false} padding="p-5" className="mb-6">
-        <div className="space-y-5">
-          <div>
-            <h2 className="font-hand font-bold text-xl mb-2">למי החידה?</h2>
-            <div className="flex flex-wrap gap-2">
-              {AUDIENCES.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => updateFilter(setAudience, item.id)}
-                  className={`px-4 py-2 border-2 border-[var(--ink)] wobbly-sm font-medium transition-colors ${audience === item.id ? 'bg-[var(--yellow)] font-bold' : 'bg-white hover:bg-[var(--muted)]/30'}`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-            {currentAudience && <p className="text-sm text-[var(--muted-foreground)] mt-2">{currentAudience.description}</p>}
-          </div>
-
-          <div>
-            <h2 className="font-hand font-bold text-xl mb-2">נושא</h2>
-            <div className="flex flex-wrap gap-2">
-              <button
-                onClick={() => updateFilter(setTopic, 'all')}
-                className={`px-4 py-2 border-2 border-[var(--ink)] wobbly-sm ${topic === 'all' ? 'bg-[var(--blue)] text-white font-bold' : 'bg-white'}`}
-              >
-                🌈 כל הנושאים
-              </button>
-              {QUESTION_TOPICS.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => updateFilter(setTopic, item.id)}
-                  className={`px-4 py-2 border-2 border-[var(--ink)] wobbly-sm ${topic === item.id ? 'bg-[var(--blue)] text-white font-bold' : 'bg-white'}`}
-                >
-                  {item.emoji} {item.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <h2 className="font-hand font-bold text-xl mb-2">רמת קושי</h2>
-            <div className="flex flex-wrap gap-2">
-              {DIFFICULTIES.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => updateFilter(setDifficulty, item.id)}
-                  className={`px-4 py-2 border-2 border-[var(--ink)] wobbly-sm ${difficulty === item.id ? 'bg-[var(--green)] text-white font-bold' : 'bg-white'}`}
-                >
-                  {item.emoji} {item.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      </WobblyCard>
+      <div className="mb-5 flex flex-wrap items-center justify-center gap-2" role="group" aria-label="למי החידה?">
+        {AUDIENCES.map((item) => (
+          <button key={item.id} type="button" aria-pressed={audience === item.id} title={item.description} onClick={() => updateFilter(setAudience, item.id)} className={`min-h-[44px] px-4 py-2 border-2 border-[var(--ink)] wobbly-sm font-medium transition-colors ${audience === item.id ? 'bg-[var(--yellow)] font-bold' : 'bg-white hover:bg-[var(--muted)]/30'}`}>{item.label}</button>
+        ))}
+      </div>
 
       {score.total > 0 && (
         <div className="text-center mb-4">
@@ -183,6 +139,7 @@ export default function Riddles() {
         </div>
       )}
 
+      <div ref={riddleTop} style={{ scrollMarginTop: 80 }} />
       {current ? (
         <WobblyCard hover={false} padding="p-8" className="text-center mb-6">
           <div className="flex justify-center flex-wrap gap-2 mb-4 text-sm">
@@ -251,6 +208,46 @@ export default function Riddles() {
         </div>
       )}
 
+      <WobblyCard hover={false} padding="p-5" className="mt-8">
+        <div className="space-y-5">
+          <div>
+            <h2 className="font-hand font-bold text-xl mb-2">נושא</h2>
+            <div className="flex flex-wrap gap-2">
+              <button
+                onClick={() => chooseBelow(setTopic, 'all')}
+                className={`px-4 py-2 border-2 border-[var(--ink)] wobbly-sm ${topic === 'all' ? 'bg-[var(--blue)] text-white font-bold' : 'bg-white'}`}
+              >
+                🌈 כל הנושאים
+              </button>
+              {QUESTION_TOPICS.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => chooseBelow(setTopic, item.id)}
+                  className={`px-4 py-2 border-2 border-[var(--ink)] wobbly-sm ${topic === item.id ? 'bg-[var(--blue)] text-white font-bold' : 'bg-white'}`}
+                >
+                  {item.emoji} {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2 className="font-hand font-bold text-xl mb-2">רמת קושי</h2>
+            <div className="flex flex-wrap gap-2">
+              {DIFFICULTIES.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => chooseBelow(setDifficulty, item.id)}
+                  className={`px-4 py-2 border-2 border-[var(--ink)] wobbly-sm ${difficulty === item.id ? 'bg-[var(--green)] text-white font-bold' : 'bg-white'}`}
+                >
+                  {item.emoji} {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </WobblyCard>
+
       <WobblyCard hover={false} padding="p-6" className="mt-8">
         <h2 className="text-xl font-hand font-bold mb-3">🧩 איך משחקים עם החידות?</h2>
         <p className="leading-relaxed mb-3">
@@ -264,7 +261,7 @@ export default function Riddles() {
 
       <IqWarmup surface="riddles" />
       <div className="rounded-3xl border-2 border-dashed border-[var(--border)] bg-white p-5 text-center mt-8">
-        <p className="font-display text-xl font-bold mb-2">מעדיפים דף חידות מוכן?</p>
+        <p className="font-display text-xl font-bold mb-2">מעדיפים דף חידות מוכן, או כרטיסיות להדפסה?</p>
         <Link to="/riddles/topics" className="inline-block rounded-xl border-2 border-slate-800 bg-[var(--postit)] px-5 py-2 font-bold">🧩 חידות לפי נושא וגיל ←</Link>
         <Link to="/riddles/daily" className="inline-block rounded-xl border-2 border-slate-800 bg-white px-5 py-2 font-bold mr-2">🧠 החידה היומית ←</Link>
         <Link to="/riddles/one-word" className="inline-block rounded-xl border-2 border-slate-800 bg-white px-5 py-2 font-bold mr-2">🤯 מילה אחת, פתגם שלם ←</Link>
