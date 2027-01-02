@@ -1,7 +1,5 @@
 /* One day at home, yellow and black like the film (owner, 2.1.2027 13:20). Flat colours, one typeface for everything that speaks, no cards
    and no shadows. At night, and for visitors in dark mode, the same page turns navy and cream. */
-@font-face { font-family: 'Rubik'; font-weight: 900; font-display: swap; src: url('/fonts/rubik-900-hebrew.woff2') format('woff2'); unicode-range: U+0590-05FF, U+200E-200F, U+20AA; }
-@font-face { font-family: 'Rubik'; font-weight: 900; font-display: swap; src: url('/fonts/rubik-900-digits.woff2') format('woff2'); unicode-range: U+0020-003F, U+00B7, U+2013, U+2026; }
 .dy { --ink: #1e1b2e; --paper: #ffd54d; --or: #ff6b2c; position: relative; overflow: clip; background: var(--paper); color: var(--ink); text-align: right; line-height: 1.5; }
 .dy h1, .dy h2, .dy b, .dy-at, .dy-say, .dy-go { font-family: 'Rubik', 'Heebo', sans-serif; font-weight: 900; letter-spacing: -.01em; }
 .dy :is(h1, h2, p, ul, header) { margin: 0; padding: 0; }

@@ -52,6 +52,7 @@ const TravelHub = lazy(() => import('./travel/TravelPage'))
 const Home = lazy(() => import('./pages/Home'))
 const AtHome = lazy(() => import('./pages/AtHome'))
 const Homeschool = lazy(() => import('./homeschool/Homeschool'))
+const LockPage = lazy(() => import('./lock/LockPage'))
 import { AT_HOME_ON } from './data/atHomeOn'
 const HubPage = lazy(() => import('./pages/HubPage'))
 const RecommendedHub = lazy(() => import('./pages/recommended/RecommendedPages'))
@@ -941,6 +942,7 @@ export default function App() {
               <Route path="/planner" element={<PlannerPage />} />
               <Route path="/path" element={<LearningPath />} />
               <Route path="/homeschool" element={<Homeschool />} />
+              <Route path="/lock" element={<LockPage />} />
               <Route path="/one-on-one" element={<OneOnOne />} />
               <Route path="/one-on-one/desk" element={<OneOnOne />} />
               <Route path="/tutoring" element={<TutoringHome />} />

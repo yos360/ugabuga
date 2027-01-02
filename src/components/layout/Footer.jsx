@@ -4,6 +4,9 @@ import { SITE_SLOGAN, CHANNEL_GO } from '../../data/brand'
 import { SOCIAL_LIVE } from '../../data/social'
 import { FREE_PCT } from '../../data/pro'
 import '../mail/mail.css'
+import './footer.css'
+import FooterLetters from './FooterLetters'
+import { lookOf } from '../../look/look'
 
 // The signup box sits at the bottom of every page — its code stays out of the entry bundle.
 const MailSignup = lazy(() => import('../mail/MailSignup'))
@@ -16,12 +19,8 @@ import { FOOTER_COLUMNS, SITE_MAP_LINK } from '../../data/siteMenu'
 const FOOTER_MAX = 5
 const COLUMNS = FOOTER_COLUMNS.map(c => (c.domain ? { ...c, links: c.links.slice(0, FOOTER_MAX) } : c))
 
-function FooterLink({ to, children }) {
-  return <li><Link to={to} className="flex min-h-[44px] w-full items-center py-1.5 hover:underline underline-offset-4">{children}</Link></li>
-}
-
 function ColumnLinks({ links }) {
-  return <ul className="mt-2 text-lg">{links.map(([to, label]) => <FooterLink key={to} to={to}>{label}</FooterLink>)}</ul>
+  return <ul>{links.map(([to, label]) => <li key={to}><Link to={to}>{label}</Link></li>)}</ul>
 }
 
 // "רוצים אתר כזה?" (owner, 28.12.2026): a nice strip at the top of the footer. The message says where it came from. Not in the kids zone.
@@ -32,9 +31,9 @@ const BUILT = {
 function BuiltWithLove({ en }) {
   const [title, text, go, msg] = en ? BUILT.en : BUILT.he
   return (
-    <div dir={en ? 'ltr' : 'rtl'} className="buga-ad mb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-2xl border border-[var(--border)] bg-amber-100/60 px-5 py-4 text-lg dark:bg-amber-400/10">
-      <p className="min-w-[240px] flex-1"><strong>💛 {title}</strong><br />{text}</p>
-      <a href={`https://wa.me/972507772930?text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center rounded-full bg-emerald-700 px-5 py-2 font-bold text-white hover:bg-emerald-800">💬 {go}</a>
+    <div dir={en ? 'ltr' : 'rtl'} className="buga-ad df-built">
+      <p><strong className="df-big">{title}</strong>{text}</p>
+      <a href={`https://wa.me/972507772930?text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener noreferrer" className="df-go">{go}</a>
     </div>
   )
 }
@@ -43,8 +42,9 @@ function BuiltWithLove({ en }) {
 // no supplier sign-up, no mailto — just a quiet sign-off.
 function KidsFooter() {
   return (
-    <footer className="site-footer mt-16 border-t border-[var(--border)] no-print">
-      <p className="mx-auto max-w-6xl px-4 py-8 text-center text-base text-[var(--muted-foreground)]">עוגה בוגה 🎂 משחקים ופעילויות בעברית</p>
+    <footer className="site-footer df df-kids no-print" data-keep-colors="">
+      <FooterLetters />
+      <div className="df-ground"><p className="df-in">משחקים ופעילויות בעברית</p></div>
     </footer>
   )
 }
@@ -53,44 +53,29 @@ export default function Footer() {
   const { pathname } = useLocation()
   if (/^\/kids\/?$/.test(pathname)) return <KidsFooter />
   return (
-    <footer className="site-footer mt-16 border-t border-[var(--border)] no-print">
-      <div className="mx-auto max-w-6xl px-4 py-10">
+    <footer className="site-footer df no-print" data-keep-colors="">
+      {/* Days of mourning and prayers: the same letters, without faces. */}
+      <FooterLetters eyes={lookOf(pathname) !== 'calm'} />
+      <div className="df-ground"><div className="df-in">
         {!/^\/admin(\/|$)/.test(pathname) && <BuiltWithLove en={/^\/en(\/|$)/.test(pathname)} />}
         {!/^\/(admin|en|mail-preferences)(\/|$)/.test(pathname) && !/^\/shabbat-times\/[^/]+\/?$/.test(pathname) && <Suspense fallback={null}><MailSignup key={pathname} allowShabbat={/^\/(holidays|shabbat-times|shabbat-activities|shabbat-parents)(\/|$)/.test(pathname)} /></Suspense>}
-        {/* Mobile: collapsed accordions to keep the footer short */}
-        <div className="sm:hidden">
-          {COLUMNS.map(col => (
-            <details key={col.title} className="border-b border-[var(--border)] py-2">
-              <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between py-2 text-xl font-bold">
-                {col.title}<span aria-hidden="true">▾</span>
-              </summary>
-              <ColumnLinks links={col.links} />
-            </details>
-          ))}
+        {/* Phones: closed sections keep the footer short. */}
+        <div className="df-fold">{COLUMNS.map(col => <details key={col.title}><summary>{col.title}</summary><ColumnLinks links={col.links} /></details>)}</div>
+        <div className="df-cols">{COLUMNS.map(col => <div key={col.title}><h2>{col.title}</h2><ColumnLinks links={col.links} /></div>)}</div>
+        <Link to={SITE_MAP_LINK.to} className="df-map">{SITE_MAP_LINK.label}</Link>
+        <div className="df-end">
+          {SOCIAL_LIVE.length > 0 && <div className="df-social"><span>עקבו אחרינו</span>{SOCIAL_LIVE.map(([id, name, href, d]) => <a key={id} href={href} target="_blank" rel="noopener noreferrer" aria-label={`עוגה בוגה ב${name}`} title={name}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={d} /></svg></a>)}</div>}
+          <p>דף חדש כל יום: <a href={CHANNEL_GO} target="_blank" rel="noopener noreferrer">הצטרפו לערוץ הוואטסאפ שלנו</a></p>
+          <p>רעיון למשחק? תיקון? משוב? כתבו לנו בוואטסאפ: <a href="https://wa.me/972507772930" target="_blank" rel="noopener noreferrer">050-7772930</a></p>
+          <p>נותנים שירות לימי הולדת? <Link to="/suppliers/me">הצטרפו למאגר הספקים בחינם</Link></p>
+          <p>{FREE_PCT}% מהאתר בחינם, בלי הרשמה ובלי מנוי. <Link to="/pro">מה יש בעוגה בוגה פרו</Link></p>
+          <p>רוצים להגיע להורים ולגננות? <Link to="/advertise">פרסום בעוגה בוגה</Link></p>
+          <p><Link to="/board">הלוח: מה חדש, בקשות ותודות</Link></p>
+          <p><Link to="/about">אודות</Link> · <Link to="/contact">צור קשר</Link> · <Link to="/editorial-policy">מדיניות עריכה</Link></p>
+          <p><a href="mailto:hellohugabuga@gmail.com" dir="ltr">hellohugabuga@gmail.com</a></p>
+          <p className="df-copy">עוגה בוגה, {SITE_SLOGAN}. כל הזכויות שמורות.</p>
         </div>
-        {/* Desktop: open columns, unchanged */}
-        <div className="hidden gap-8 sm:grid sm:grid-cols-3 lg:grid-cols-4">
-          {COLUMNS.map(col => (
-            <div key={col.title}>
-              <h2 className="text-xl">{col.title}</h2>
-              <ColumnLinks links={col.links} />
-            </div>
-          ))}
-        </div>
-        <Link to={SITE_MAP_LINK.to} className="mt-6 flex min-h-[44px] items-center text-lg font-bold underline underline-offset-4">🗺️ {SITE_MAP_LINK.label} ←</Link>
-        <div className="mt-8 border-t border-[var(--border)] pt-6 text-base">
-          <a href="mailto:hellohugabuga@gmail.com" className="flex min-h-[44px] items-center underline decoration-dashed" dir="ltr">✉️ hellohugabuga@gmail.com</a>
-          <p className="mt-2">📢 דף חדש כל יום: <a href={CHANNEL_GO} target="_blank" rel="noopener noreferrer" className="font-bold underline decoration-dashed">הצטרפו לערוץ הוואטסאפ שלנו</a></p>
-          <p className="mt-2">💛 רעיון למשחק? תיקון? משוב? כתבו לנו בוואטסאפ: <a href="https://wa.me/972507772930" target="_blank" rel="noopener noreferrer" className="underline decoration-dashed">050-7772930</a></p>
-          {SOCIAL_LIVE.length > 0 && <div className="mt-2 flex flex-wrap items-center gap-2"><span>📱 עקבו אחרינו:</span>{SOCIAL_LIVE.map(([id, name, href, d]) => <a key={id} href={href} target="_blank" rel="noopener noreferrer" aria-label={`עוגה בוגה ב${name}`} title={name} className="grid h-11 w-11 place-items-center rounded-full border border-[var(--border)] hover:bg-[var(--muted)]"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d={d} fill="currentColor" /></svg></a>)}</div>}
-          <p className="mt-2">🎪 נותנים שירות לימי הולדת? <Link to="/suppliers/me" className="underline decoration-dashed">הצטרפו למאגר הספקים בחינם</Link></p>
-          <p className="mt-2">🎁 {FREE_PCT}% מהאתר בחינם, בלי הרשמה ובלי מנוי. <Link to="/pro" className="underline decoration-dashed">⭐ מה יש בעוגה בוגה פרו</Link></p>
-          <p className="mt-2">📣 רוצים להגיע להורים ולגננות? <Link to="/advertise" className="underline decoration-dashed">פרסום בעוגה בוגה</Link></p>
-          <p className="mt-2">📌 <Link to="/board" className="underline decoration-dashed">הלוח: מה חדש, בקשות ותודות</Link></p>
-          <p className="mt-2"><Link to="/about" className="underline decoration-dashed">אודות</Link> · <Link to="/contact" className="underline decoration-dashed">צור קשר</Link> · <Link to="/editorial-policy" className="underline decoration-dashed">מדיניות עריכה</Link></p>
-          <p className="mt-4 text-[var(--muted-foreground)]">עוגה בוגה 🎂 {SITE_SLOGAN} · כל הזכויות שמורות.</p>
-        </div>
-      </div>
+      </div></div>
     </footer>
   )
 }

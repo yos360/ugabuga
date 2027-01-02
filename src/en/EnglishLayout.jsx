@@ -10,6 +10,10 @@ import BackLink from '../components/ui/BackLink'
 import { hebrewCounterpart } from './englishLinks'
 import { ENGLISH_SECTIONS } from './englishSections'
 import './english.css'
+import './day.css'
+import '../components/layout/footer.css'
+import FooterLetters from '../components/layout/FooterLetters'
+import { lookOf } from '../look/look'
 export default function EnglishLayout({ children }) {
   const {pathname} = useLocation()
   const [open,setOpen] = useState(false)
@@ -48,8 +52,14 @@ export default function EnglishLayout({ children }) {
       <nav className="en-desktop-nav" aria-label="Main navigation">{nav}</nav>
       {open&&<nav ref={panel} id="en-mobile-menu" className="en-mobile-nav" aria-label="Mobile navigation">{nav}</nav>}
     </header>
-    <main id="site-content" tabIndex={-1}><ReturnNavigation lang="en" />{children}</main>
-    <footer className="en-footer"><p><strong>UGABUGA</strong> · A little bit of everything. A whole lot of fun.</p><nav aria-label="Footer navigation"><Link to="/en">Home</Link>{nav}<Link to={he} lang="he">עברית</Link></nav><p>Games, printable activities and happy moments together.</p><p><a href="mailto:hellohugabuga@gmail.com">Contact us</a> · <Link to="/privacy">Privacy policy (Hebrew)</Link></p></footer>
+    <main id="site-content" tabIndex={-1} data-look={lookOf(pathname)}><ReturnNavigation lang="en" />{children}</main>
+    <footer className="df no-print" data-keep-colors="">
+      <FooterLetters words={['UGA', 'BUGA']} ltr eyes={lookOf(pathname) !== 'calm'} />
+      <div className="df-ground"><div className="df-in">
+        <nav className="df-row" aria-label="Footer navigation"><Link to="/en">Home</Link>{nav}<Link to={he} lang="he">עברית</Link></nav>
+        <div className="df-end"><p>Games, printable activities and happy moments together.</p><p><a href="mailto:hellohugabuga@gmail.com">Contact us</a> · <Link to="/privacy">Privacy policy (Hebrew)</Link></p></div>
+      </div></div>
+    </footer>
   </div>
 }
 export function EnglishNotFound() {

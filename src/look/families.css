@@ -1,0 +1,49 @@
+/* Page families that carry colours of their own in their own style files: the games' doors, the adults area, courses, tools and banners.
+   Boards, keys, dice, keyboards and maps are left alone. Loaded with day-look.css; same gate (see there). */
+@media screen {
+  html:not([data-theme='dark']):has(main:is([data-look='day'], [data-look='read'])) #root {
+    /* boxes: flat and pale */
+    & :is(.arc-card, .arc-box, .arc-play-hero, .arc-related a, .dl-banner, .today-quiz, .adult-card, .adult-box, .cr-card, .cr-buy, .cr-box, .xl-box, .bn-card, .tt-cal-month, .tt-year, .tt-soon, .town-setup, .news-tools, .ln-box, .travel-card, .travel>.quick-answer, .bg-box, .bg-card, .cz-box, .cz-card, .cz-side, .wp-box, .ei-box, .motor-panel, .hb-hero, .ty-box, .ty-lesson, .fam-roll, .fam-box, .sg-hero, .inv-controls, .inv-design-box, .week-box, .cs-inner, .sdk-card, .sdk-box, .sk, .lp-block, .sg-card, .sc-card, .fam-day, .cp-box, .okb-card, .ei-card, .cd-arena, .cd-result, .cd-stat, .kt-box, .quick-answer, .request-card, .bp-custom, .bp-search, .br-hero, .news-side) { background: var(--card) !important; border-color: transparent !important; box-shadow: none !important; }
+    & :is(section, div, aside, header, nav, article, a, p):is(.bg-gradient-to-l, .bg-gradient-to-r, .bg-gradient-to-b, .bg-gradient-to-br, .bg-gradient-to-bl, .bg-gradient-to-t):is([class*='from-violet-50'], [class*='from-violet-100'], [class*='from-sky-50'], [class*='from-sky-100'], [class*='from-amber-50'], [class*='from-amber-100'], [class*='from-pink-50'], [class*='from-emerald-50'], [class*='from-emerald-100'], [class*='from-slate-300'], [class*='from-[#fff']) { background: var(--card) !important; border-color: transparent; }
+    & :is(.bg-\[\#eef6ff\], .bg-\[\#f4f1ff\], .bg-\[\#fff6d6\], .bg-\[\#fff4bb\], .bg-\[\#fffbe8\], .bg-\[\#fff8e1\], .bg-\[\#fff3bf\], .bg-\[\#fff8d6\], .bg-\[var\(--hub-bg\)\]):not(.buga-a4 *) { background: var(--card); border-color: transparent; box-shadow: none; }
+    & .bp-hero { background: none !important; box-shadow: none !important; }
+    & .bugapedia-page { background: none !important; }
+    & aside.sketch-shadow[style*='background'] { background: var(--card) !important; border-color: transparent !important; }
+    /* what you press */
+    & :is(.arc-play-btn, .arc-play-chip, .arc-share, .adult-btn:not(.alt), .cs-cta, .ru-y, .ln-btn:not(.alt):not([class*='bg-']), .cr-btn:not(.alt), .travel-cta, .bg-primary, .motor-primary, .mail-button, .cd-roll, .travel-controls > button:first-of-type, .inv-primary, .town-primary, .lp-main, .cp-main, .ei-go, .cz-btn.is-primary, .sdk-btn) { background: #1e1b2e !important; color: #ffd54d !important; border-color: #1e1b2e !important; box-shadow: none !important; border-radius: 999px; }
+    & :is(.ln-btn.go, .arc-play-hero .arc-play-btn) { background: #ff6b2c !important; color: #1e1b2e !important; border-color: #ff6b2c !important; }
+    & :is(.adult-btn.alt, .adult-chip, .ln-btn.alt:not([class*='bg-']), .cr-btn.alt, .ty-chip, .arc-chip, .cp-chip, .cp-btn, .sdk-chip, .sdk-mini, .sdk-tool, .sk-tab, .cz-btn:not(.is-primary):not(.is-yellow), .cd-chip, .ln-opt:not([class*='bg-']):not([class*='is-'])) { background: #fff5d1 !important; color: #1e1b2e !important; border: 2px solid #1e1b2e !important; box-shadow: none !important; }
+    & :is(.adult-chip.on, .arc-chip[aria-pressed='true']) { background: #1e1b2e !important; color: #ffd54d !important; }
+    & :is(.sk-tab[aria-selected='true'], .sk-tab.on, .cp-chip.on, .cp-chip[aria-pressed='true'], .cd-chip.on, .sdk-chip[aria-current], .sdk-chip[aria-pressed='true']) { background: #1e1b2e !important; color: #ffd54d !important; }
+    /* links that were blue or violet */
+    & :is(.ln-hub-all, .tt-lead, .tt-cal-month a, .sdk-link, .ei-link, .cd-empty, .inv-hint, .inv-export-size, .chess-link, .cz-link, .lp-lead, .town-lead) { color: #1e1b2e; }
+  }
+  /* the club keeps its large type and calm boxes, in the page's own colours */
+  html:not([data-theme='dark']):has(main[data-look='day']) #root .club { --ink: #1e1b2e; --sea: #1e1b2e; --sun: #1e1b2e; --line: #e8cf7c; background: #fff5d1; border: 0; border-radius: 30px; }
+  html:not([data-theme='dark']):has(main[data-look='day']) #root .travel { --trip-ink: #1e1b2e; --trip-yellow: #1e1b2e; }
+
+  /* a character beside the title of a section page (HubScene.jsx, wide screens only) */
+  main#site-content:has(> .hub-pic) { position: relative; }
+  .hub-pic { position: absolute; z-index: 0; top: 64px; left: max(20px, calc(50% - 640px)); width: clamp(190px, 17vw, 250px); pointer-events: none; }
+  html[data-theme='dark'] .hub-pic { display: none; }
+}
+@media screen {
+  html:not([data-theme='dark']):has(main:is([data-look='day'], [data-look='read'])) #root {
+    & main a:is(.cz-more, .cz-side a, .cz-box a, .sdk-box a, .sk a, .lp-block a, .arc-box a, .ln-box a, .tt-cal-month a):not([class*='btn']):not([class*='card']) { color: #1e1b2e; text-decoration-color: #ff6b2c; }
+    & rate-us button:not(.ru-y) { background: #fff5d1; border: 2px solid #1e1b2e; border-radius: 999px; box-shadow: none; }
+  }
+}
+
+/* Buga Live's own front page (the game itself, on the projector and on the phones, keeps its night colours) */
+@media screen {
+  html:not([data-theme='dark']):has(main[data-look='day']) #root .live-home { --live-navy: #1e1b2e; --live-purple: #1e1b2e; --live-pink: #1e1b2e; --live-cyan: #ff6b2c; background: none;
+    & :is(.live-builder, .live-generator, .live-how div, .live-question-edit, .live-replay-panel) { background: #fff5d1; border-color: #e8cf7c; box-shadow: none; }
+    & .live-tabbar { background: #ffe793; } & .live-hero h1 { background: none; color: #1e1b2e; -webkit-text-fill-color: currentColor; } & :is(button, a)[class*='primary'], & .live-create-quick { background: #1e1b2e; box-shadow: none; }
+  }
+  html:not([data-theme='dark']):has(main:is([data-look='day'], [data-look='read'])) #root {
+    & :is(.st-badge.age, .st-badge.time, .st-badge.theme) { background: #ffe793; border-color: transparent; } & .st-night { box-shadow: none; border: 0; background: #1e1b2e; }
+    & .cr-filter .cr-opt[aria-pressed='true'] { background: #1e1b2e; color: #ffd54d; }
+    & .bp-choose, & .bp-mine, & [class^='bp-'][class*='card'] { background: #fff5d1; border-color: transparent; box-shadow: none; }
+    & .sdk-chip[aria-current] { color: #ffd54d !important; }
+  }
+}

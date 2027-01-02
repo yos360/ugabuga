@@ -1,0 +1,53 @@
+/* The footer of every page (owner, 2.1.2027: "גם הפוטר… באותו סגנון"): yellow ends, and the site's name stands on black ground that holds the links.
+   The dark mode turns pages over, so the footer keeps its own colours (data-keep-colors) and brings its own night. */
+.df { --g: #1e1b2e; --y: #ffd54d; position: relative; overflow: clip; color: #fff; font-family: 'Heebo', system-ui, sans-serif; font-weight: 500; line-height: 1.5; }
+html[data-theme='dark'] .df { --g: #14122a; }
+.df :is(h2, summary, .df-big, .df-go, .df-map) { font-family: 'Rubik', 'Heebo', sans-serif; font-weight: 900; letter-spacing: -.01em; }
+.df a { color: inherit; } .df a:hover { color: var(--y); } .df :is(a, button, summary, input, select):focus-visible { outline: 3px solid #ff6b2c; outline-offset: 3px; border-radius: 8px; }
+
+.df-stage { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 1180px; margin: 0 auto; padding: 56px 26px 0; -webkit-tap-highlight-color: transparent; }
+.df-word { display: block; width: 100%; max-width: 560px; height: auto; overflow: visible; fill: var(--g); cursor: pointer; } html[data-theme='dark'] .df-word { fill: #ffefc2; }
+.df-eye ellipse { fill: #fff; } .df-pupil { fill: #1e1b2e; transform: translate(var(--px, 0px), var(--py, 6px)); transition: transform .12s linear; } html[data-theme='dark'] .df-eye ellipse { fill: #262250; } html[data-theme='dark'] .df-pupil { fill: #ffefc2; }
+.df-lid { fill: none; stroke: #fff; stroke-width: 22; stroke-linecap: round; display: none; } html[data-theme='dark'] .df-lid { stroke: #262250; }
+.df-stage[data-asleep] .df-eye { display: none; } .df-stage[data-asleep] .df-lid { display: block; }
+.df-l { transform-box: fill-box; transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .df-stage[data-on] .df-eye { animation: df-blink 5.2s calc(var(--i) * -1.37s) infinite; }
+  .df-stage[data-on]:not([data-asleep]) .df-l { animation: df-nod 11s calc(var(--i) * 1.3s) infinite; }
+  .df-stage[data-on][data-asleep] .df-l { animation: df-breathe 4.4s calc(var(--i) * -.5s) ease-in-out infinite; }
+  .df-stage .df-l.is-hop { animation: df-hop .75s cubic-bezier(.3, .7, .4, 1); }
+}
+@keyframes df-blink { 0%, 95%, 100% { transform: scaleY(1) } 97.5% { transform: scaleY(.06) } }
+@keyframes df-nod { 0%, 6%, 100% { transform: none } 1.4% { transform: scale(1.06, .88) } 3% { transform: translateY(-62px) scale(.95, 1.07) } 4.6% { transform: scale(1.07, .9) } }
+@keyframes df-breathe { 50% { transform: scale(1.012, .965) } }
+@keyframes df-hop { 0%, 100% { transform: none } 18% { transform: scale(1.14, .74) } 48% { transform: translateY(-190px) rotate(-7deg) scale(.94, 1.1) } 78% { transform: scale(1.12, .8) } }
+
+.df-ground { background: var(--g); position: relative; margin-top: -1px; }
+.df-in { max-width: 1180px; margin: 0 auto; padding: 34px 20px 46px; }
+.df-built { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 30px; margin-bottom: 30px; }
+.df-built p { margin: 0; flex: 1 1 260px; font-size: 1.08rem; } .df-big { display: block; color: var(--y); font-size: clamp(1.4rem, 5.6vw, 2.1rem); line-height: 1.12; margin-bottom: 4px; }
+.df .df-go { display: inline-flex; align-items: center; min-height: 52px; padding: 8px 26px; border-radius: 999px; background: #ff6b2c; color: #1e1b2e; font-size: 1.1rem; text-decoration: none; transition: transform .18s; } .df .df-go:hover { color: #1e1b2e; transform: scale(1.04) rotate(-1deg); }
+
+.df .mail-signup { max-width: none; margin: 0 0 34px; padding: 24px 26px; border: 0; border-radius: 28px; background: var(--y); color: #1e1b2e; } .df .mail-signup a:hover { color: inherit; }
+.df .mail-signup h2 { font-size: clamp(1.4rem, 5.6vw, 2.1rem); line-height: 1.1; } .df .mail-button { background: #1e1b2e; color: var(--y); border-radius: 999px; min-height: 52px; padding-inline: 26px; font: 900 1.1rem 'Rubik', 'Heebo', sans-serif; }
+.df .mail-form { border-color: #1e1b2e33; } .df .mail-form :is(input[type='email'], select) { border: 3px solid #1e1b2e; border-radius: 16px; color: #1e1b2e; } .df .mail-options { background: #fff5d1; border-radius: 18px; } .df .mail-check input { accent-color: #1e1b2e; } .df .mail-fine { color: #3a3430; }
+
+.df-cols { display: none; } .df-cols h2, .df summary { color: var(--y); font-size: 1.28rem; line-height: 1.2; margin: 0; } .df ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.df li a { display: flex; align-items: center; min-height: 44px; padding: 5px 0; font-size: 1.06rem; text-decoration: none; } .df li a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.df-fold details { border-bottom: 3px solid #3b3752; } .df-fold summary { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 8px 0; cursor: pointer; list-style: none; font-size: 1.32rem; } .df-fold summary::-webkit-details-marker { display: none; }
+.df-fold summary::after { content: ''; width: 11px; height: 11px; border: solid currentColor; border-width: 0 0 4px 4px; transform: translateY(-3px) rotate(-45deg); transition: transform .2s; margin-inline-end: 6px; } .df-fold details[open] summary::after { transform: translateY(3px) rotate(135deg); } .df-fold ul { padding-bottom: 12px; }
+.df .df-map { display: inline-flex; align-items: center; min-height: 48px; margin-top: 18px; color: var(--y); font-size: 1.22rem; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
+.df-end { margin-top: 26px; padding-top: 24px; border-top: 3px solid #3b3752; display: grid; gap: 4px; font-size: 1.04rem; } .df-end p { margin: 0; line-height: 1.6; } .df-end p a { display: inline-block; padding: 7px 0; text-decoration: underline; text-decoration-color: #ff6b2c; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.df-social { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 12px; } .df-social > span { font: 900 1.28rem 'Rubik', 'Heebo', sans-serif; color: var(--y); margin-inline-end: 6px; }
+.df .df-social a { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--y); color: #1e1b2e; transition: transform .18s, background-color .18s; } .df .df-social a:hover { background: #ff6b2c; color: #1e1b2e; transform: translateY(-5px) rotate(-6deg); } .df-social svg { width: 24px; height: 24px; }
+.df-copy { opacity: .78; margin-top: 12px !important; }
+.df-kids .df-in { padding-block: 22px 30px; text-align: center; font-size: 1.1rem; }
+
+@media (min-width: 640px) {
+  .df-fold { display: none; } .df-cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 30px 34px; }
+  .df-in { padding: 54px 32px 64px; } .df-built { margin-bottom: 40px; } .df .mail-signup { padding: 30px 36px; margin-bottom: 48px; }
+  .df-end { grid-template-columns: 1fr 1fr; gap: 2px 50px; } .df-social, .df-copy { grid-column: 1 / -1; }
+}
+@media (min-width: 860px) { .df-stage { flex-direction: row; align-items: flex-end; gap: 4.4%; padding: 90px 32px 0; } .df-word { max-width: none; } .df-word { flex: var(--w) 1 0; min-width: 0; } }
+@media (prefers-reduced-motion: reduce) { .df * { transition: none !important; } }
+@media print { .df { display: none !important; } }

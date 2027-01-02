@@ -1,0 +1,114 @@
+/* The front page's yellow and black on every page (owner, 2.1.2027). Everything here waits for <main data-look> (src/look/look.js, set in Layout),
+   so frames on other sites, live games and the PDF stage (which hangs on <body>) keep the plain colours; paper is put back at the end of this file.
+   Dark mode turns the whole page over by itself (index.css), so the colours are only for the light page and the shapes are for both. */
+@font-face { font-family: 'Rubik'; font-weight: 900; font-display: swap; src: url('/fonts/rubik-900-hebrew.woff2') format('woff2'); unicode-range: U+0590-05FF, U+200E-200F, U+20AA, U+FB1D-FB4F; }
+@font-face { font-family: 'Rubik'; font-weight: 900; font-display: swap; src: url('/fonts/rubik-900-digits.woff2') format('woff2'); unicode-range: U+0020-003F, U+00B7, U+2013, U+2026; }
+@font-face { font-family: 'Rubik'; font-weight: 900; font-display: swap; src: url('/fonts/rubik-900-latin.woff2') format('woff2'); unicode-range: U+0040-005A, U+005B-005F, U+0061-007A, U+00D7, U+00E0-00FF, U+2014, U+2019, U+201C-201D, U+2190, U+2192; }
+
+@media screen {
+  /* ---- shapes, light and dark ---- */
+  html:has(main:is([data-look='day'], [data-look='read'], [data-look='calm'])) #root {
+    --font-heading: 'Rubik', 'Heebo', sans-serif; --shadow-card: 0 0 #0000;
+    --wobbly: 26px; --wobbly-md: 22px; --wobbly-sm: 18px;
+  }
+
+  /* ---- colours, light page only ---- */
+  html:not([data-theme='dark']):has(main[data-look]) { --ground: #ffd54d; }
+  html:not([data-theme='dark']):has(main[data-look='read']) { --ground: #ffe38a; }
+  html:not([data-theme='dark']):has(main[data-look='calm']) { --ground: #efe8d6; }
+  html:not([data-theme='dark']):has(main[data-look]) body { background-color: var(--ground); }
+  html:not([data-theme='dark']):has(main:is([data-look='day'], [data-look='read'], [data-look='calm'])) #root {
+    --background: var(--ground); --paper: var(--ground); --foreground: #1e1b2e; --ink: #1e1b2e;
+    --card: #fff5d1; --card-foreground: #1e1b2e; --muted: #ffe99f; --muted-foreground: #4a4232;
+    --accent: #1e1b2e; --accent-foreground: #ffd54d; --red: #a81e10; --pen: #1e1b2e; --pen-foreground: #ffd54d; --blue: #1e1b2e; --violet: #1e1b2e; --green: #03583f;
+    --postit: #ffe793; --yellow: #ffe793; --border: #e8cf7c; --ring: #ff6b2c;
+    --color-white: #fffaeb;
+    --color-slate-50: #fff1c2; --color-slate-100: #ffe99f; --color-slate-200: #ecd48a; --color-slate-300: #d6bd6f; --color-slate-400: #6f6446; --color-slate-500: #5a5140; --color-slate-600: #4a4336; --color-slate-700: #35303a; --color-slate-800: #1e1b2e; --color-slate-900: #1e1b2e; --color-slate-950: #1e1b2e;
+    --color-gray-50: #fff1c2; --color-gray-100: #ffe99f; --color-gray-200: #ecd48a; --color-gray-300: #d6bd6f; --color-gray-400: #6f6446; --color-gray-500: #5a5140; --color-gray-600: #4a4336; --color-gray-700: #35303a; --color-gray-800: #1e1b2e; --color-gray-900: #1e1b2e;
+    --color-amber-50: #fff1c2; --color-amber-100: #ffe99f; --color-amber-200: #ffdd78; --color-amber-700: #7a3b00; --color-amber-800: #5f2d00; --color-amber-900: #4a2300; --color-amber-950: #3a1b00;
+    --color-yellow-50: #fff1c2; --color-yellow-100: #ffe99f; --color-yellow-200: #ffdd78; --color-yellow-700: #6b4400; --color-yellow-800: #553500; --color-yellow-900: #402800;
+    --color-orange-50: #ffe9cf; --color-orange-100: #ffdcb5; --color-orange-200: #ffc893; --color-orange-700: #8a3200; --color-orange-800: #6d2700; --color-orange-900: #541e00;
+    --color-violet-50: #fff1c2; --color-violet-100: #ffe48a; --color-violet-200: #efcb62; --color-violet-300: #d3ac38; --color-violet-400: #a8841c; --color-violet-500: #1e1b2e; --color-violet-600: #1e1b2e; --color-violet-700: #1e1b2e; --color-violet-800: #1e1b2e; --color-violet-900: #1e1b2e; --color-violet-950: #1e1b2e;
+    --color-purple-50: #fff1c2; --color-purple-100: #ffe48a; --color-purple-200: #efcb62; --color-purple-300: #d3ac38; --color-indigo-50: #fff1c2; --color-indigo-100: #ffe48a; --color-indigo-200: #efcb62; --color-indigo-300: #d3ac38;
+    --color-fuchsia-50: #fff1c2; --color-fuchsia-100: #ffe48a; --color-fuchsia-200: #efcb62; --color-pink-50: #ffe9cf; --color-pink-100: #ffdcb5; --color-pink-200: #ffc893;
+    --color-sky-50: #fff1c2; --color-sky-100: #ffe48a; --color-sky-200: #efcb62; --color-sky-300: #d3ac38; --color-blue-50: #fff1c2; --color-blue-100: #ffe48a; --color-blue-200: #efcb62; --color-blue-300: #d3ac38; --color-cyan-50: #fff1c2; --color-cyan-100: #ffe48a; --color-cyan-200: #efcb62; --color-teal-50: #eef2c4; --color-teal-100: #d9eab0;
+    --color-lime-50: #eef2c4; --color-lime-100: #d9eab0; --color-lime-200: #bcd989; --color-emerald-50: #eef2c4; --color-emerald-100: #d9eab0; --color-emerald-200: #bcd989; --color-emerald-300: #93bd5c; --color-emerald-600: #04704f; --color-emerald-700: #03583f; --color-green-50: #eef2c4; --color-green-100: #d9eab0; --color-green-200: #bcd989; --color-green-600: #0f6b34; --color-green-700: #0b5529;
+    --color-red-50: #ffe2cd; --color-red-100: #ffd0b5; --color-red-600: #b92112; --color-red-700: #98180c; --color-rose-50: #ffe2cd; --color-rose-100: #ffd0b5; --color-rose-200: #ffb791; --color-rose-600: #b0213a; --color-rose-700: #8f162c;
+    color: var(--foreground);
+  }
+  html:not([data-theme='dark']):has(main[data-look='calm']) #root { --card: #fffaf0; --postit: #f6efdc; --yellow: #f6efdc; --muted: #f0e7d0; --border: #dccfae; --color-white: #fffdf7; --accent-foreground: #fff; }
+
+  /* ---- page ---- */
+  html:has(main[data-look]) main#site-content { background-image: none; }
+  html:not([data-theme='dark']) main#site-content[data-look='own'] { background-color: #fffefa; }
+  html:not([data-theme='dark']) main#site-content[data-look='own']:has(.dy) { background: none; }
+  html:has(main:is([data-look='day'], [data-look='read'], [data-look='calm'])) main :is(h1, h2, h3) { font-weight: 900; letter-spacing: -.012em; }
+  html:has(main:is([data-look='day'], [data-look='read'], [data-look='calm'])) main h1:not(:is(.paper-block, .buga-a4, .tap-own) h1) { line-height: 1.06; text-wrap: balance; }
+  html:has(main:is([data-look='day'], [data-look='read'], [data-look='calm'])) main h1:where(:not([class*='text-'])) { font-size: 2rem; }
+  @media (min-width: 860px) { html:has(main:is([data-look='day'], [data-look='read'], [data-look='calm'])) main h1:not([class*='text-[']) { font-size: clamp(2.6rem, 4.6vw, 3.7rem); } }
+
+  /* ---- things on the page (shapes for both, light and dark) ---- */
+  html:has(main:is([data-look='day'], [data-look='read'], [data-look='calm'])) #root :is(.sketch-shadow, .sketch-shadow-sm, .sketch-shadow-rich, .sketch-press, .card-lift, .shadow-sm, .shadow, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl) { box-shadow: none !important; }
+  html:has(main:is([data-look='day'], [data-look='read'], [data-look='calm'])) main [class*="shadow-["]:is([class*="px_0_"], [class*="px_0px_"]) { box-shadow: none !important; }
+  /* boxes lose their thin frame; what you can press and the boxes inside forms keep theirs */
+  html:has(main:is([data-look='day'], [data-look='read'], [data-look='calm'])) main :is(.wobbly, .wobbly-md):is(.border, .border-2):not(button, input, select, textarea, label, [class*='border-dashed'], [class*='border-emerald'], [class*='border-red'], [class*='border-green']) { border-color: transparent; }
+  /* the main thing to press: black with yellow letters, like the front page */
+  html:not([data-theme='dark']):has(main:is([data-look='day'], [data-look='read'])) #root :is(a, button, summary, label):is(.bg-\[var\(--accent\)\], .bg-\[var\(--red\)\], .bg-\[var\(--blue\)\], .bg-\[var\(--ink\)\], .bg-\[var\(--pen\)\], .bg-violet-600, .bg-violet-700, .bg-indigo-600, .bg-indigo-700, .bg-slate-800, .bg-slate-900, .btn-primary) { background-color: #1e1b2e; color: #ffd54d; border-color: #1e1b2e; }
+  html:not([data-theme='dark']):has(main:is([data-look='day'], [data-look='read'])) #root :is(a, button):is(.bg-blue-600, .bg-blue-700, .bg-sky-600, .bg-sky-700, .bg-pink-600, .bg-pink-700, .bg-purple-600, .bg-purple-700, .bg-fuchsia-600, .bg-orange-500, .bg-orange-600).text-white:is([class*='px-'], .w-full) { background-color: #1e1b2e; color: #ffd54d; border-color: #1e1b2e; }
+  html:not([data-theme='dark']):has(main:is([data-look='day'], [data-look='read'], [data-look='calm'])) #root :is(.text-sky-700, .text-sky-800, .text-sky-900, .text-blue-600, .text-blue-700, .text-blue-800, .text-blue-900, .text-purple-700, .text-purple-800, .text-indigo-700, .text-indigo-900, .text-pink-700, .text-fuchsia-700):not([class*='bg-']) { color: #1e1b2e; }
+  @media (hover: hover) {
+    html:not([data-theme='dark']):has(main:is([data-look='day'], [data-look='read'])) main a:is(.card-lift, .wobbly, .wobbly-md):hover { background-color: #1e1b2e !important; border-color: #1e1b2e; color: #ffd54d; transform: translateY(-4px) rotate(-.6deg); }
+    html:not([data-theme='dark']):has(main:is([data-look='day'], [data-look='read'])) main a:is(.card-lift, .wobbly, .wobbly-md):hover :is(h2, h3, h4, p, strong, b, small, span:not([class*='bg-'])) { color: inherit !important; }
+  }
+  html:not([data-theme='dark']):has(main:is([data-look='day'], [data-look='read'])) main .ln-chip[aria-pressed='true'] { background: #1e1b2e; border-color: #1e1b2e; color: #ffd54d; }
+  html:not([data-theme='dark']):has(main[data-look]) #site-content[data-tight] p[data-short]::after { color: #1e1b2e; background: linear-gradient(to left, transparent, var(--short-bg, var(--ground)) 28px); text-decoration: underline; }
+
+  /* ---- header and menu ---- */
+  html:not([data-theme='dark']):has(main[data-look]) .site-header { --line: #1e1b2e; background: var(--ground); color: #1e1b2e; }
+  html:not([data-theme='dark']):has(main[data-look]) :is(.site-domains, .site-mobile-language) { background: none; border: 0; }
+  html:has(main[data-look]) .site-domain-link { font: 900 1.02rem 'Rubik', 'Heebo', sans-serif; letter-spacing: -.01em; }
+  html:has(main[data-look]) .site-domain-link.is-active::after { height: 5px; background: #ff6b2c; border-radius: 5px; bottom: 2px; }
+  html:has(main[data-look]) :is(.site-feature-pill, .site-kids-pill, .site-language-link, .site-mobile-kids-pill) { box-shadow: none; font-family: 'Rubik', 'Heebo', sans-serif; font-weight: 900; }
+  html:not([data-theme='dark']):has(main[data-look]) .site-header .site-feature-pill { background: #1e1b2e; color: #ffd54d; border: 0; }
+  html:not([data-theme='dark']):has(main[data-look]) .site-header .site-feature-iq-test { background: #ff6b2c; color: #1e1b2e; }
+  html:not([data-theme='dark']):has(main[data-look]) :is(.site-kids-pill, .site-mobile-kids-pill, .site-language-link, .site-mobile-language a) { background: none; border: 3px solid #1e1b2e; color: #1e1b2e; }
+  html:not([data-theme='dark']):has(main[data-look]) :is(.site-kids-pill, .site-mobile-kids-pill, .site-language-link, .site-domain-toggle, .site-icon-button):hover, html:not([data-theme='dark']):has(main[data-look]) :is(.site-kids-pill.is-active, .site-domain-toggle[aria-expanded='true']) { background: #1e1b2e; color: #ffd54d; filter: none; }
+  html:not([data-theme='dark']):has(main[data-look]) .site-domain-toggle { color: #1e1b2e; }
+  /* the open menu is the black strip of hours, unfolded */
+  html:has(main[data-look]) .site-mega { border: 0; border-radius: 0 0 30px 30px; box-shadow: none; padding: 26px 30px 16px; }
+  html:has(main[data-look]) .site-mega.is-compact { border-radius: 26px; border: 0; }
+  html:not([data-theme='dark']):has(main[data-look]) :is(.site-mega, .site-mobile-menu) { background: #1e1b2e; color: #fff; }
+  html:has(main[data-look]) :is(.site-mega-heading, .site-mobile-section h3, .site-mobile-section-toggle, .site-mobile-kids) { font-family: 'Rubik', 'Heebo', sans-serif; font-weight: 900; }
+  html:has(main[data-look]) .site-mega-heading { font-size: 1.08rem; }
+  html:not([data-theme='dark']):has(main[data-look]) :is(.site-mega-heading, .site-mobile-section h3, .site-mega-footer a, .site-mobile-landing) { color: #ffd54d; }
+  html:not([data-theme='dark']):has(main[data-look]) :is(a.site-mega-heading:hover, .site-mega li a:hover, .site-mobile-section li a:active) { background: #ffd54d; color: #1e1b2e; }
+  html:not([data-theme='dark']):has(main[data-look]) :is(.site-mega-footer, .site-mobile-sections > li) { border-color: #4a4660; }
+  html:not([data-theme='dark']):has(main[data-look]) .site-mega-footer a.is-muted { color: #fff; }
+  html:not([data-theme='dark']):has(main[data-look]) :is(.site-mega li a.is-highlight, .site-mobile-section li a.is-highlight, .site-mobile-kids) { background: #ffd54d; border: 0; color: #1e1b2e; }
+  html:not([data-theme='dark']):has(main[data-look]) .site-mobile-menu { border: 0; }
+  html:not([data-theme='dark']):has(main[data-look]) :is(.site-mobile-section-toggle, .site-mobile-sections > li.is-classroom .site-mobile-section-toggle) { color: #fff; font-size: 1.25rem; }
+  html:not([data-theme='dark']):has(main[data-look]) .site-mobile-section-toggle:is(.is-active, [aria-expanded='true']) { color: #ffd54d !important; }
+  html:not([data-theme='dark']):has(main[data-look]) .site-mobile-menu .site-feature-pill { background: #ffd54d; color: #1e1b2e; }
+  html:not([data-theme='dark']):has(main[data-look]) .site-mobile-menu .site-feature-iq-test { background: #ff6b2c; }
+  html:has(main[data-look]) :is(.site-header, .site-mega, .site-mobile-menu) :is(a, button):focus-visible { outline: 3px solid #ff6b2c; outline-offset: 2px; }
+
+  /* ---- what floats and what sits between the page and the footer ---- */
+  html:has(main[data-look]) .wa-fab { box-shadow: none; }
+  html:not([data-theme='dark']):has(main[data-look]) .pm-open { background: #1e1b2e; color: #ffd54d; border: 0 !important; box-shadow: none !important; }
+  html:not([data-theme='dark']):has(main[data-look]) .buga-live { background: var(--ground); border: 0; color: #1e1b2e; }
+  html:not([data-theme='dark']):has(main[data-look]) .buga-live-close { color: #1e1b2e; }
+  html:not([data-theme='dark']):has(main[data-look]) .buga-live-dot { background: #ff6b2c; box-shadow: 0 0 0 4px #ff6b2c44; }
+}
+
+/* ---- paper: whatever is printed, saved or drawn on a sheet keeps its own colours and letters ---- */
+@media screen {
+  html:has(main[data-look]) #root :is(.buga-print-dialog, .buga-a4, .buga-flow, .legacy-print, .paper-own) {
+    --background: #fffefa; --foreground: #14162d; --card: #ffffff; --card-foreground: #14162d; --muted: #eff1f7; --muted-foreground: #686d87; --accent: #cf2f56; --accent-foreground: #ffffff;
+    --ink: #14162d; --pen: #226bd7; --pen-foreground: #ffffff; --postit: #fff4bb; --border: #e4e1f0; --ring: #00bfe8; --paper: #fffefa; --red: #cf2f56; --yellow: #fff4bb; --blue: #226bd7; --green: #23874d; --violet: #6d48e5;
+    --wobbly: 24px; --wobbly-md: 16px; --wobbly-sm: 14px; --font-heading: 'Fredoka', 'Heebo', sans-serif; --shadow-card: 0 1px 2px rgb(43 29 111 / 4%), 0 8px 24px rgb(43 29 111 / 7%);
+    --color-amber-100: oklch(96.2% 0.059 95.617); --color-amber-200: oklch(92.4% 0.12 95.746); --color-amber-50: oklch(98.7% 0.022 95.277); --color-amber-700: oklch(55.5% 0.163 48.998); --color-amber-800: oklch(47.3% 0.137 46.201); --color-amber-900: oklch(41.4% 0.112 45.904); --color-amber-950: oklch(27.9% 0.077 45.635); --color-blue-100: oklch(93.2% 0.032 255.585); --color-blue-200: oklch(88.2% 0.059 254.128); --color-blue-300: oklch(80.9% 0.105 251.813); --color-blue-50: oklch(97% 0.014 254.604); --color-cyan-100: oklch(95.6% 0.045 203.388); --color-cyan-200: oklch(91.7% 0.08 205.041); --color-cyan-50: oklch(98.4% 0.019 200.873); --color-emerald-100: oklch(95% 0.052 163.051); --color-emerald-200: oklch(90.5% 0.093 164.15); --color-emerald-300: oklch(84.5% 0.143 164.978); --color-emerald-50: oklch(97.9% 0.021 166.113); --color-emerald-600: oklch(59.6% 0.145 163.225); --color-emerald-700: oklch(50.8% 0.118 165.612); --color-fuchsia-100: oklch(95.2% 0.037 318.852); --color-fuchsia-200: oklch(90.3% 0.076 319.62); --color-fuchsia-50: oklch(97.7% 0.017 320.058); --color-gray-100: oklch(96.7% 0.003 264.542); --color-gray-200: oklch(92.8% 0.006 264.531); --color-gray-300: oklch(87.2% 0.01 258.338); --color-gray-400: oklch(70.7% 0.022 261.325); --color-gray-50: oklch(98.5% 0.002 247.839); --color-gray-500: oklch(55.1% 0.027 264.364); --color-gray-600: oklch(44.6% 0.03 256.802); --color-gray-700: oklch(37.3% 0.034 259.733); --color-gray-800: oklch(27.8% 0.033 256.848); --color-gray-900: oklch(21% 0.034 264.665); --color-green-100: oklch(96.2% 0.044 156.743); --color-green-200: oklch(92.5% 0.084 155.995); --color-green-50: oklch(98.2% 0.018 155.826); --color-green-600: oklch(62.7% 0.194 149.214); --color-green-700: oklch(52.7% 0.154 150.069); --color-indigo-100: oklch(93% 0.034 272.788); --color-indigo-200: oklch(87% 0.065 274.039); --color-indigo-300: oklch(78.5% 0.115 274.713); --color-indigo-50: oklch(96.2% 0.018 272.314); --color-orange-100: oklch(95.4% 0.038 75.164); --color-orange-200: oklch(90.1% 0.076 70.697); --color-orange-50: oklch(98% 0.016 73.684); --color-orange-700: oklch(55.3% 0.195 38.402); --color-orange-800: oklch(47% 0.157 37.304); --color-orange-900: oklch(40.8% 0.123 38.172); --color-pink-100: oklch(94.8% 0.028 342.258); --color-pink-200: oklch(89.9% 0.061 343.231); --color-pink-50: oklch(97.1% 0.014 343.198); --color-purple-100: oklch(94.6% 0.033 307.174); --color-purple-200: oklch(90.2% 0.063 306.703); --color-purple-300: oklch(82.7% 0.119 306.383); --color-purple-50: oklch(97.7% 0.014 308.299); --color-red-100: oklch(93.6% 0.032 17.717); --color-red-50: oklch(97.1% 0.013 17.38); --color-red-600: oklch(57.7% 0.245 27.325); --color-red-700: oklch(50.5% 0.213 27.518); --color-rose-100: oklch(94.1% 0.03 12.58); --color-rose-200: oklch(89.2% 0.058 10.001); --color-rose-50: oklch(96.9% 0.015 12.422); --color-rose-600: oklch(58.6% 0.253 17.585); --color-rose-700: oklch(51.4% 0.222 16.935); --color-sky-100: oklch(95.1% 0.026 236.824); --color-sky-200: oklch(90.1% 0.058 230.902); --color-sky-300: oklch(82.8% 0.111 230.318); --color-sky-50: oklch(97.7% 0.013 236.62); --color-slate-100: oklch(96.8% 0.007 247.896); --color-slate-200: oklch(92.9% 0.013 255.508); --color-slate-300: oklch(86.9% 0.022 252.894); --color-slate-400: oklch(70.4% 0.04 256.788); --color-slate-50: oklch(98.4% 0.003 247.858); --color-slate-500: oklch(55.4% 0.046 257.417); --color-slate-600: oklch(44.6% 0.043 257.281); --color-slate-700: oklch(37.2% 0.044 257.287); --color-slate-800: oklch(27.9% 0.041 260.031); --color-slate-900: oklch(20.8% 0.042 265.755); --color-slate-950: oklch(12.9% 0.042 264.695); --color-teal-100: oklch(95.3% 0.051 180.801); --color-teal-50: oklch(98.4% 0.014 180.72); --color-violet-100: oklch(94.3% 0.029 294.588); --color-violet-200: oklch(89.4% 0.057 293.283); --color-violet-300: oklch(81.1% 0.111 293.571); --color-violet-400: oklch(70.2% 0.183 293.541); --color-violet-50: oklch(96.9% 0.016 293.756); --color-violet-500: oklch(60.6% 0.25 292.717); --color-violet-600: oklch(54.1% 0.281 293.009); --color-violet-700: oklch(49.1% 0.27 292.581); --color-violet-800: oklch(43.2% 0.232 292.759); --color-violet-900: oklch(38% 0.189 293.745); --color-violet-950: oklch(28.3% 0.141 291.089); --color-white: #fff; --color-yellow-100: oklch(97.3% 0.071 103.193); --color-yellow-200: oklch(94.5% 0.129 101.54); --color-yellow-50: oklch(98.7% 0.026 102.212); --color-yellow-700: oklch(55.4% 0.135 66.442); --color-yellow-800: oklch(47.6% 0.114 61.907); --color-yellow-900: oklch(42.1% 0.095 57.708);
+ --color-lime-50: oklch(98.6% 0.031 120.757); --color-lime-100: oklch(96.7% 0.067 122.328); --color-lime-200: oklch(93.8% 0.127 124.321);
+    color: #14162d;
+  }
+  html:has(main[data-look]) #root :is(.buga-a4, .buga-flow) :is(h1, h2, h3) { font-weight: 600; letter-spacing: -.02em; }
+}

@@ -56,6 +56,8 @@ import ReportContent, { isUgcPath } from './ReportContent'
 const PageFeedback = lazy(() => import('./PageFeedback'))
 import { feedbackEligible } from '../../utils/feedbackPages'
 import { ONLY_BRAIN, notePage } from '../../utils/onePop'
+import { lookOf } from '../../look/look'
+const HubScene = lazy(() => import('../../look/HubScene'))
 
 export default function Layout({ children }) {
   // Only mount RecentActivity AFTER hydration. The old `!window.__PRERENDER__`
@@ -144,7 +146,7 @@ export default function Layout({ children }) {
       {mounted && <Suspense fallback={null}><NoVoiceNotice /></Suspense>}
       {mounted && !presenting && <Suspense fallback={null}><MobilePrintBar /></Suspense>}
       {mounted && !presenting && (pathname === '/' || chatWanted) && <Suspense fallback={null}><SiteChatWidget /></Suspense>}
-      <main id="site-content" tabIndex={-1} data-tight={READING_PAGE.test(pathname) ? undefined : ''} className="min-h-screen">{!presenting && <ReturnNavigation />}{mounted ? <KidsLockGate>{children}</KidsLockGate> : children}{mounted && !presenting && COLLAGE_PROMO_PATHS.test(pathname) && <Suspense fallback={null}><CollageSpotlight compact place={pathname.split('/')[1]} /></Suspense>}</main>
+      <main id="site-content" tabIndex={-1} data-look={lookOf(pathname)} data-tight={READING_PAGE.test(pathname) ? undefined : ''} className="min-h-screen">{mounted && !presenting && lookOf(pathname) === 'day' && <Suspense fallback={null}><HubScene pathname={pathname} /></Suspense>}{!presenting && <ReturnNavigation />}{mounted ? <KidsLockGate>{children}</KidsLockGate> : children}{mounted && !presenting && COLLAGE_PROMO_PATHS.test(pathname) && <Suspense fallback={null}><CollageSpotlight compact place={pathname.split('/')[1]} /></Suspense>}</main>
       {!presenting && pathname !== '/' && <Suspense fallback={null}><ToolVideos key={pathname} pathname={pathname} /></Suspense>}
       {mounted && !presenting && feedbackEligible(pathname) && <Suspense fallback={null}><PageFeedback key={pathname} pathname={pathname} /></Suspense>}
       {mounted && !presenting && isUgcPath(pathname) && <ReportContent />}

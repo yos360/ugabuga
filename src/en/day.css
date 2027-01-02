@@ -1,0 +1,21 @@
+/* The English pages in the yellow and black of the whole site (owner, 2.1.2027; src/look/). Same gate: <main data-look>, screen only. */
+@media screen {
+  html:not([data-theme='dark']):has(main[data-look]) .english-site { background: var(--ground); color: #1e1b2e; }
+  html:has(main:is([data-look='day'], [data-look='read'])) .english-site :is(h1, h2, h3) { font-family: 'Rubik', 'Heebo', sans-serif; font-weight: 900; letter-spacing: -.01em; }
+  html:not([data-theme='dark']):has(main[data-look]) .english-site .site-header { background: var(--ground); border: 0; }
+  html:not([data-theme='dark']):has(main[data-look]) .en-desktop-nav { border: 0; }
+  html:has(main[data-look]) .en-desktop-nav a { font: 900 1.05rem 'Rubik', 'Heebo', sans-serif; border-bottom-width: 5px; } .en-desktop-nav a[aria-current='page'] { border-color: #ff6b2c; }
+  html:not([data-theme='dark']):has(main[data-look]) .en-brand b, html:not([data-theme='dark']):has(main[data-look]) .en-brand b span { font-family: 'Rubik', 'Heebo', sans-serif; font-weight: 900; color: #1e1b2e; text-shadow: none; }
+  html:not([data-theme='dark']):has(main[data-look]) .en-brand small { color: #1e1b2e; }
+  html:not([data-theme='dark']):has(main[data-look]) .en-mobile-nav { background: #1e1b2e !important; color: #fff; }
+  html:not([data-theme='dark']):has(main:is([data-look='day'], [data-look='read'])) .english-site {
+    & :is(.en-card, .en-feature, .en-dates, .en-quiz, .en-home-play, .en-home-rsvp, .en-selection-bar, .home-intent, .home-door) { background: #fff5d1; border-color: transparent; box-shadow: none; border-radius: 26px; }
+    & a.en-card:hover, & .en-select-sheet.is-selected { background: #1e1b2e; color: #ffd54d; box-shadow: none; } & a.en-card:hover :is(h2, h3, p, small, strong, span) { color: inherit; }
+    & .en-card img, & .en-sheet-thumb { background: #fff; }
+    & .en-button, & button:where(:not(.mm-card):not(.arc-tool):not(.arc-btn):not(.en-rsvp *):not(.rc-page *)) { border-radius: 999px; }
+    & .en-button, & main button:where(:not([class])) { color: #ffd54d; }
+    & :is(.en-eyebrow, .en-small, .en-source) { color: #4a4232; }
+  }
+  .english-site main { min-height: 62vh; }
+  .df-row { display: flex; flex-wrap: wrap; gap: 4px 30px; } .df .df-row a { display: inline-flex; align-items: center; min-height: 48px; font: 900 1.25rem 'Rubik', 'Heebo', sans-serif; color: #ffd54d; text-decoration: none; } .df .df-row a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+}
