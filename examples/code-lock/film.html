@@ -1,0 +1,95 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:R;font-weight:900;src:url(rubik-900-hebrew.woff2);unicode-range:U+0590-05FF}
+@font-face{font-family:R;font-weight:900;src:url(rubik-900-digits.woff2);unicode-range:U+0020-003F,U+00B7,U+2013,U+2026}
+@font-face{font-family:R;font-weight:900;src:url(rubik-900-latin.woff2);unicode-range:U+0040-007A,U+2019}
+body{margin:0;background:#888}canvas{display:block;height:100vh}</style><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const EDS = {
+  ug: { rtl: 1, bg: '#ffd54d', bg2: '#ffc45c', ink: '#1e1b2e', on: '#ffd54d', pale: '#ffeaa6', hot: '#ff6b2c', hook: ['חידה קשה', 'מי פותח את המנעול?'], ask: 'מה הקוד?', stop: 'לעצור ולפתור', end: ['כתבו את הקוד', 'בתגובות'], only: 'המנעול נפתח כאן:', url: 'ugabuga.co.il/lock',
+    rows: [['8392', 'in', ['ספרה אחת נכונה', 'ובמקום']], ['5918', 'out', ['שתיים נכונות,', 'לא במקום']], ['1623', 'no', ['אף אחת', 'לא נכונה']], ['1503', 'out', ['אחת נכונה,', 'לא במקום']], ['3790', 'mix', ['שתיים נכונות:', 'אחת במקום,', 'אחת לא']]], tries: ['2468', '9071', '5185'] },
+  tk: { rtl: 0, bg: '#5fcab0', bg2: '#ffb765', ink: '#2a1d12', on: '#fff1d8', pale: '#fff1d8', hot: '#ff8f2e', hook: ['Hard riddle', 'Who can open the lock?'], ask: 'What’s the code?', stop: 'Pause and solve it', end: ['Write the code', 'in the comments'], only: 'The lock opens here:', url: 'thinkabara.com/lock',
+    rows: [['2579', 'out', ['Two digits right,', 'wrong places']], ['9713', 'in', ['One right,', 'right place']], ['7836', 'out', ['One right,', 'wrong place']], ['8714', 'mix', ['Two right:', 'one in place,', 'one is not']], ['3496', 'no', ['None', 'are right']]], tries: ['1357', '8024', '6491'] },
+}
+const E = EDS[new URLSearchParams(location.search).get('ed') || 'ug'], g = document.getElementById('c').getContext('2d'), W = 1080, H = 1920, BT = .5, OFF = .1
+const { sin, cos, PI, min, max, abs, exp, floor } = Math
+const cl = (x, a = 0, b = 1) => max(a, min(b, x)), lerp = (a, b, q) => a + (b - a) * q, seg = (u, a, b) => cl((u - a) / (b - a)), io = x => { x = cl(x); return x * x * (3 - 2 * x) }, oB = (x, s = 1.7) => { x = cl(x); return 1 + (s + 1) * (x - 1) ** 3 + s * (x - 1) ** 2 }, oC = x => 1 - (1 - cl(x)) ** 3
+const hop = (u, n = 1) => u <= 0 || u >= 1 ? 0 : abs(sin(PI * u * n)), ring = (u, f = 9, d = 7) => u <= 0 ? 0 : exp(-d * u) * sin(f * u * 2), beatP = b => exp(-6 * (b - floor(b)))
+const rr = (x, y, w, h, r, c) => { g.fillStyle = c; g.beginPath(); g.roundRect(x - w / 2, y - h / 2, w, h, r); g.fill() }
+function eye(x, y, r, lx, ly, lid = 0) { // lid 0 open, 1 shut
+  if (lid > .92) { g.strokeStyle = '#fff'; g.lineWidth = r * .3; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - r * .8, y); g.quadraticCurveTo(x, y + r * .55, x + r * .8, y); g.stroke(); return }
+  g.save(); g.translate(x, y); g.scale(1, 1 - lid); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(0, 0, r, r * 1.12, 0, 0, 7); g.fill(); g.clip(); g.fillStyle = E.ink; g.beginPath(); g.arc(lx * r * .42, ly * r * .48, r * .58, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(lx * r * .42 - r * .2, ly * r * .48 - r * .22, r * .15, 0, 7); g.fill(); g.restore()
+}
+const blinkAt = (b, ts) => ts.reduce((m, t) => max(m, exp(-(((b - t) * 9) ** 2))), 0)
+const TW = 118, TH = 158, TG = 11
+function tile(d, x, y, o = {}) { // x,y = centre of the foot
+  const { s = 1, sx = 1, sy = 1, rot = 0, a = 1, eyes = 0, lx = 0, ly = 0, lid = 0, body = E.ink, ink = E.on } = o
+  g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(rot); g.scale(s * sx, s * sy)
+  if (eyes > .02) { const up = 30 * eyes; for (const k of [-1, 1]) { g.fillStyle = body; g.beginPath(); g.arc(k * 27, -TH - up + 24, 33, 0, 7); g.fill() } for (const k of [-1, 1]) eye(k * 27, -TH - up + 20, 23, lx, ly, lid) }
+  rr(0, -TH / 2, TW, TH, 34, body); g.fillStyle = ink; g.font = '900 128px R'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.direction = 'ltr'; g.fillText(d, 0, -TH / 2 + 46); g.restore()
+}
+function lock(x, y, s, o = {}) { // x,y = centre of the foot, 1000 wide at s=1
+  const { lx = 0, ly = 0, lid = 0, rot = 0, sx = 1, sy = 1, lift = 0, slots = ['?', '?', '?', '?'], hotAt = -1, pop = [0, 0, 0, 0], hot } = o
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s * sx, s * sy)
+  g.strokeStyle = E.ink; g.lineWidth = 104; g.lineCap = 'round'; g.beginPath(); g.moveTo(-215, -470 - lift); g.lineTo(-215, -660 - lift); g.arc(0, -660 - lift, 215, PI, 0); g.lineTo(215, -470 - lift * .2); g.stroke()
+  rr(0, -270, 900, 540, 130, E.ink)
+  for (const k of [-1, 1]) eye(k * 118, -412, 74, lx, ly, lid)
+  slots.forEach((d, i) => { const X = (i - 1.5) * 196, p = pop[i] || 0; rr(X, -158, 176, 220, 46, i === hotAt || hot ? E.hot : E.pale); g.save(); g.translate(X, -158); g.scale(1 + p * .25, 1 + p * .25); g.fillStyle = E.ink; g.font = '900 172px R'; g.textAlign = 'center'; g.direction = 'ltr'; g.fillText(d, 0, 61); g.restore() })
+  g.restore()
+}
+// words rise one after another; align: 'c' centre, 's' start of the reading direction at x
+function words(text, x, y, size, t, o = {}) {
+  const { align = 'c', color = E.ink, out = 0, step = .09, still = 0, max: mw = 0 } = o
+  g.font = `900 ${size}px R`; g.direction = E.rtl ? 'rtl' : 'ltr'; const W0 = g.measureText(text).width; if (mw && W0 > mw) { size *= mw / W0; g.font = `900 ${size}px R` }
+  const ws = text.split(' '), sp = size * .24, wd = ws.map(w => g.measureText(w).width), tot = wd.reduce((a, b) => a + b, 0) + sp * (ws.length - 1)
+  let cx = align === 'c' ? x + (E.rtl ? tot / 2 : -tot / 2) : x
+  ws.forEach((w, i) => { const q = still ? 1 : oB((t - i * step) / .34, 2.2), mid = E.rtl ? cx - wd[i] / 2 : cx + wd[i] / 2; if (q > 0.01 && t - i * step > 0 || still) { g.save(); g.globalAlpha = cl(still ? 1 : (t - i * step) / .1) * (1 - out); g.translate(mid, y + (1 - q) * size * .7 - out * size * .8); g.scale(1, lerp(.55, 1, min(q, 1.1))); g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(w, 0, 0); g.restore() } cx += (E.rtl ? -1 : 1) * (wd[i] + sp) })
+}
+const ROW0 = 6, RL = 4, SOLVE = ROW0 + RL * 5, END = SOLVE + 14, LAST = END + 8
+const edge = E.rtl ? 952 : 128, tx = i => E.rtl ? edge - 4 * TW - 3 * TG + TW / 2 + i * (TW + TG) : edge + TW / 2 + i * (TW + TG), textX = E.rtl ? edge - 4 * TW - 3 * TG - 34 : edge + 4 * TW + 3 * TG + 34, textW = E.rtl ? textX - 56 : 1040 - textX, rowY = i => 490 + i * 208
+function row(i, b) {
+  const [digits, kind, lines] = E.rows[i], u = b - (ROW0 + i * RL); if (u < 0) return
+  const gone = b - END - i * .12, act = u < RL + .3
+  const eyes = oB(seg(u, .9, 1.3)) * (1 - io(seg(u, RL - .1, RL + .35)))
+  ;[...digits].forEach((d, k) => {
+    const L = k * .5, v = u - L; if (v < -.45) return
+    const fall = seg(v, -.45, 0), land = v > 0 ? exp(-8 * v) : 0; let x = tx(k), y = rowY(i) - (1 - fall * fall) * 620, sx = 1 + .28 * land, sy = 1 - .3 * land, rot = 0, a = 1, lx = 0, ly = .5, lid = blinkAt(b, [ROW0 + i * RL + 1.7, ROW0 + i * RL + 3.3])
+    const r = u - 2 // the reaction, the whole row together so nothing is given away
+    if (r > 0 && act) {
+      if (kind === 'in') { const n = hop(seg(r, 0 + k * .06, .5 + k * .06)) + hop(seg(r, 1 + k * .06, 1.5 + k * .06)); y -= 34 * n; sy *= 1 + .06 * n; ly = -.5 }
+      if (kind === 'out' || kind === 'mix') { const p = [1, 0, 3, 2][k], go = io(seg(r, .0, .5)) - io(seg(r, 1, 1.5)), up = sin(PI * seg(r, 0, .5)) + sin(PI * seg(r, 1, 1.5)); x = lerp(tx(k), tx(p), go); y -= up * (k % 2 ? 74 : 18); rot = (k % 2 ? -1 : 1) * up * .09; lx = (p > k ? 1 : -1) * .9; ly = 0 }
+      if (kind === 'no') { const q = ring(r, 14, 1.3); x += q * 20; rot = q * .09; lid = .45; ly = .9; lx = sin(r * 14) * .8 }
+    }
+    if (kind === 'no') { const f = seg(u, 3.2, 3.9); a = lerp(1, .3, f); y += f * 0 }
+    if (gone > 0) { const q = gone * BT - k * .03; if (q > 0) { y += 2600 * q * q - 260 * q; rot += (k - 1.5) * q * .9 } }
+    if (y < H + 300) tile(d, x, y, { sx, sy, rot, a, eyes: act ? eyes : 0, lx, ly, lid })
+  })
+  const o = seg(b, END - .1, END + .3); if (u > 2 && o < 1) { const n = lines.length, fs = n > 2 ? 52 : 60, lh = fs * 1.06; lines.forEach((l, j) => words(l, textX, rowY(i) - TH / 2 + fs * .35 + (j - (n - 1) / 2) * lh, fs, (u - 2) * BT - j * .12, { align: 's', out: o, max: textW })) }
+}
+function frame(t) {
+  const b = (t - OFF) / BT
+  g.globalAlpha = 1; const heat = io(seg(b, SOLVE - .5, SOLVE + .5)) * (1 - io(seg(b, END - .3, END + .4))); g.fillStyle = heat > 0 ? mix(E.bg, E.bg2, heat) : E.bg; g.fillRect(0, 0, W, H)
+  // the title
+  const o1 = seg(b, 4.6, 5.3)
+  if (o1 < 1) { words(E.hook[0], 540, 470, 210, 9, { still: 1, out: o1, max: 960 }); words(E.hook[1], 540, 606, 100, 9, { still: 1, out: o1, max: 940 }) }
+  if (b > 5 && b < SOLVE + .4) words(E.ask, 540, 246, 118, (b - 5) * BT, { out: seg(b, SOLVE - .2, SOLVE + .3), max: 900 })
+  if (b > SOLVE + .2 && b < END + .4) { const o = seg(b, END - .2, END + .3); words(E.stop, 540, 236, 104, (b - SOLVE - .2) * BT, { out: o, max: 900 }); for (let i = 0; i < 7; i++) { const lit = b < SOLVE + 2 * (i + 1) - .15, q = oB((b - SOLVE - .6 - i * .1) / .6), off = oC(seg(b, SOLVE + 2 * (i + 1) - .15, SOLVE + 2 * (i + 1) + .3)); if (q > 0 && off < 1 && o < 1) { g.globalAlpha = 1 - o; const X = 540 + (E.rtl ? 1 : -1) * (i - 3) * -58; g.fillStyle = E.ink; g.beginPath(); g.arc(X, 296, 17 * q * (lit ? 1 : 1 - off), 0, 7); g.fill(); g.globalAlpha = 1 } } }
+  for (let i = 0; i < 5; i++) row(i, b)
+  // the lock
+  const down = io(seg(b, 4.7, 5.9)), up = io(seg(b, END - .1, END + 1.1)), big = max(1 - down, up), s = lerp(.43, lerp(.86, .74, up), big), fx = 540, fy = lerp(1800, lerp(1640, 1226, up), big)
+  let p = beatP(b), sx = 1 + .025 * p, sy = 1 - .035 * p, rot = 0, x = fx, y = fy, lx = 0, ly = .25, slots = ['?', '?', '?', '?'], hotAt = -1, pop = [0, 0, 0, 0], hot = false, lid = blinkAt(b, [1.5, 3.6, 8.7, 12.7, 16.7, 20.7, 24.5, END + 2.6, END + 5.5])
+  const scramble = (from, code) => { const u = b - from; if (u < 0 || u > 2.6) return; if (u < 1.9) { slots = [...code].map((c, i) => u > i * .4 ? c : '?'); pop = [0, 1, 2, 3].map(i => exp(-9 * max(0, u - i * .4)) * (u > i * .4 ? 1 : 0)); hotAt = min(3, floor(u / .4)); lx = (hotAt - 1.5) * .6; ly = .9 } else { slots = [...code]; const q = u - 1.9; x += ring(q, 13, 3.4) * 46; rot = ring(q, 13, 3.4) * .07; lid = q < .6 ? .5 : lid; hot = q < .55 } }
+  if (b < 4.6) { scramble(1.9, E.tries[0]); if (b < 1.9) { const h = hop(seg(b, 0, .9)); y -= 60 * h; sy *= 1 + .05 * h; lx = b < 1 ? -.7 : .7; ly = -.3 } }
+  else if (b < SOLVE) { const i = floor((b - ROW0) / RL), u = (b - ROW0) % RL; ly = -1; lx = E.rtl ? (u < 2 ? .55 : -.5) : (u < 2 ? -.55 : .5); if (i < 0) { lx = 0 } }
+  else if (b < END) { const k = floor((b - SOLVE - 1) / 4.4); if (k >= 0 && k < 3) scramble(SOLVE + 1 + k * 4.4, E.tries[k]); if (slots[0] === '?') { lx = sin(b * 1.1) * .9; ly = -.7 } }
+  else { const u = b - END; ly = .95; lx = 0; if (u > 1) { const h = hop(seg(u % 2, 0, .8)); y -= 42 * h; sy *= 1 + .05 * h } if (u < 1.2) ly = -.4 }
+  lock(x, y, s, { lx, ly, lid, rot, sx, sy, slots, hotAt, pop, hot })
+  // the end
+  const e = b - END
+  if (e > .6) { E.end.forEach((l, i) => words(l, 540, 316 + i * 124, 124, (e - .6) * BT - i * .18, { max: 930 })); words(E.only, 540, 1356, 66, (e - 2) * BT, { max: 800 }); const q = oB((e - 2.6) * BT / .4, 2); if (e > 2.6) { g.save(); g.translate(540, 1452); g.scale(q * (1 + .02 * p), q * (1 + .02 * p)); g.font = '900 78px R'; g.direction = 'ltr'; const w = min(930, g.measureText(E.url).width + 90); rr(0, 0, w, 132, 66, E.hot); g.fillStyle = E.ink; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(E.url, 0, 27); g.restore() } }
+}
+const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), mix = (a, b, q) => { a = hx(a); b = hx(b); return `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], q)))})` }
+window.DUR = OFF + LAST * BT
+window.shot = (t, q = .94) => { frame(t); return document.getElementById('c').toDataURL('image/jpeg', q) }
+window.ready = Promise.all(['אב', '12?', 'Ab/'].map(s => document.fonts.load('900 100px R', s)))
+window.ready.then(() => { if (new URLSearchParams(location.search).get('play') != null) { const t0 = performance.now(); (function f() { frame(((performance.now() - t0) / 1000) % window.DUR); requestAnimationFrame(f) })() } else frame(1) })
+</script>
