@@ -2,7 +2,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
-import { GRADES, COUNTS, STARTS, BREAK_LINKS, subjectsOf, inStep, indexByDate, lessonOn, openDay, timetable, total } from '../src/homeschool/day.js'
+import { GRADES, COUNTS, STARTS, BREAK_LINKS, sheetLinks, subjectsOf, inStep, indexByDate, lessonOn, openDay, timetable, total } from '../src/homeschool/day.js'
 const dir = new URL('../src/data/planner/', import.meta.url), seqs = {}
 for (const f of readdirSync(dir)) if (!['engine.js', 'schema.js', 'schoolYear.js'].includes(f)) for (const s of (await import(new URL(f, dir))).SEQUENCES) seqs[`${s.subject}-${s.grade}`] = s
 const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8'), page = readFileSync(new URL('../src/homeschool/Homeschool.jsx', import.meta.url), 'utf8')
@@ -30,3 +30,13 @@ test('every address on the page is a route of the site, and it is listed for sea
   assert.ok(readFileSync(new URL('../public/sitemap-static.xml', import.meta.url), 'utf8').includes('https://ugabuga.co.il/homeschool<'))
 })
 test('nothing is sold and nothing frightens', () => assert.doesNotMatch(page, /₪|מלחמה|אזעק|ממ"ד|מרחב מוגן/))
+
+test('most worksheets have questions: the lesson itself or a near lesson of its unit, own questions first', () => {
+  let n = 0, ok = 0
+  for (const g of GRADES) for (let d = 0; d < 5; d++) for (const x of subjectsOf(seqs, g, d, 3)) { const l = lessonOn(seqs, g, x, d, 3, indexByDate(seqs[`${x}-${g}`], '2027-01-03')), list = sheetLinks(l); n++; if (list.length) ok++; if (list.some(i => i[1])) assert.equal(list[0][1], true) }
+  assert.ok(ok / n > .85, `${ok} of ${n}`)
+})
+test('looking at a lesson in /path does not move the child, and the week on paper is the week on the screen', () => {
+  assert.match(page, /&lesson=\$\{l\.index \+ 1\}/); assert.match(page, /rows=\{plan\.rows\}/); assert.match(page, /together\(d\)\[i\]/)
+  assert.match(readFileSync(new URL('../src/pages/planner/LearningPath.jsx', import.meta.url), 'utf8'), /params\.get\('lesson'\)/)
+})

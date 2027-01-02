@@ -38,13 +38,15 @@ export default function LearningPath() {
   const seq = seqs[`${subject}-${grade}`]
   const id = `${subject}-${grade}`
   const mine = state.paths?.[id] || { idx: 0, done: [] }
-  const at = Math.min(mine.idx, yearLessons(seq))
+  // &lesson=N (from /homeschool) shows that lesson; the saved place moves only when a lesson is finished or another one is chosen.
+  const look = Number(params.get('lesson'))
+  const at = Math.min(look > 0 && Number.isInteger(look) ? look - 1 : mine.idx, yearLessons(seq))
   const lesson = lessonAt(seq, at)
   const p = { period: 1, cls: { id: 'path', subject, grade, name: '' }, lesson }
   const unit = lesson ? lesson.unitNumber - 1 : seq.units.length - 1
   const total = yearLessons(seq)
   const doneToday = mine.done?.at(-1) === todayIso()
-  const setMine = patch => setState(s => ({ ...s, subject, grade, paths: { ...(s.paths || {}), [id]: { ...mine, ...patch } } }))
+  const setMine = patch => { if (params.has('lesson')) setParams({ subject, grade: String(grade) }, { replace: true }); setState(s => ({ ...s, subject, grade, paths: { ...(s.paths || {}), [id]: { ...mine, ...patch } } })) }
   const choose = (s, g) => { setParams({ subject: s, grade: String(g) }, { replace: true }); setState(x => ({ ...x, subject: s, grade: g })) }
   const finish = () => setMine({ idx: at + 1, done: [...(mine.done || []).filter(d => d !== todayIso()), todayIso()].slice(-400) })
   const days = (mine.done || []).length

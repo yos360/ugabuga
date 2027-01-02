@@ -66,3 +66,10 @@ export function timetable(grades, count, start, day) {
 export const BREAK_LINKS = [...SHORT, ...FOOD, ...LONG, ...Object.values(READ)]
 /** The school day to open on: today, and on Friday and Saturday the coming Sunday. */
 export function openDay(iso) { const d = new Date(`${iso}T12:00:00`).getDay(); return d > 4 ? { day: 0, sunday: addDays(weekStart(iso), 7) } : { day: d, sunday: weekStart(iso) } }
+
+// Which links of a unit have questions to print, nearest first: today's lesson, the lessons before it, then the ones after.
+const WITH_QUESTIONS = ['math-topic', 'lesson', 'tanakh-topic', 'grammar', 'vocab']
+export function sheetLinks({ unit, step }) {
+  const at = unit.steps.indexOf(step), order = [step, ...unit.steps.slice(0, Math.max(0, at)).reverse(), ...unit.steps.slice(at + 1)], seen = new Set()
+  return order.flatMap(s => (s.links || []).filter(l => WITH_QUESTIONS.includes(l.type)).map(l => [l, s === step])).filter(([l]) => { const k = `${l.type}:${l.slug}`; return seen.has(k) ? false : seen.add(k) })
+}

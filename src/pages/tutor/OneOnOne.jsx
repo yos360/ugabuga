@@ -2,12 +2,14 @@ import { lazy } from 'react'
 import { useLocation } from 'react-router-dom'
 import SEO from '../../components/ui/SEO'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
+import { OPEN_DAY, openNow } from '../../data/openNow'
 
 // /one-on-one, אחד על אחד: a private lesson with a shared board and the site's exercises, for private tutors (owner, 30.12.2026).
 // Everything written here must be something that works today; the questions are the ones tutors ask an AI assistant or Google.
 const FAQ = [
   ['מה זה אחד על אחד?', 'מערכת למורים פרטיים שיש בה שני דברים יחד: חדר שיעור חי עם לוח משותף ותרגילים מוכנים, וניהול של התלמידים, השיעורים, הכרטיסיות ושיעורי הבית. היא חלק מחדר המורים של עוגה בוגה.'],
-  ['כמה זה עולה?', 'התלמיד הראשון בחינם, בלי הגבלת זמן ועם כל האפשרויות. מהתלמיד השני: 39 ש״ח ל־30 יום, בלי הגבלה של תלמידים או שיעורים. התשלום לא מתחדש לבד.'],
+  // While everything is open (data/openNow.js) the answer starts with that; it drops out by itself on the date.
+  ['כמה זה עולה?', (openNow() ? `עד ${OPEN_DAY} פתוח לכולם בחינם, בלי הגבלת תלמידים. אחר כך: ` : '') + 'התלמיד הראשון בחינם, בלי הגבלת זמן ועם כל האפשרויות. מהתלמיד השני: 39 ש״ח ל־30 יום, בלי הגבלה של תלמידים או שיעורים. התשלום לא מתחדש לבד.'],
   ['התלמיד צריך להירשם או להתקין משהו?', 'לא. התלמיד לוחץ על הקישור שהגיע במייל או בוואטסאפ, כותב שם פרטי ונכנס. זה עובד בדפדפן, במחשב, בטאבלט ובטלפון.'],
   ['איך זה עובד עם Google Meet?', 'השיחה עצמה היא ב־Google Meet שלכם. מדביקים את הקישור פעם אחת, והוא נכנס לכל הזמנה ותזכורת וגם לכפתור בתוך השיעור. אפשר גם זום או Teams. ליד השיחה פותחים את חדר השיעור, ושם הלוח והתרגילים.'],
   ['אילו חומרים מוכנים יש?', 'תרגילי חשבון מכיתה א׳ עד ט׳ בשלוש רמות, 139 קטעי הבנת הנקרא עם שאלות לכיתות א׳–ח׳, אנגלית, לשון, תנ״ך, מדעים, היסטוריה, גאוגרפיה ואזרחות, ומשחק קצר לסיום. בוחרים כיתה ונושא, והפעילות נפתחת אצל כולם.'],
@@ -30,6 +32,8 @@ const SCHEMA = [
 const btn = 'inline-flex min-h-[56px] items-center justify-center rounded-xl px-7 text-xl font-bold'
 const Start = () => <p className="my-6 flex flex-wrap gap-3"><a href="/one-on-one/desk?try" className={`${btn} bg-[#1f4bd8] text-white`}>לנסות שיעור עכשיו, בלי הרשמה</a><a href="/one-on-one/desk" className={`${btn} border-2 border-[#1d2a44] text-[#1d2a44]`}>כניסה למורים</a></p>
 
+const Open = () => openNow() && <p className="mt-4 rounded-xl bg-[#ffd54d] px-5 py-3 text-xl font-bold text-[#1e1b2e]">עד {OPEN_DAY} פתוח לכולם: כל האפשרויות, בלי הגבלת תלמידים ובלי תשלום.</p>
+
 // The desk is a page of its own; it is reached through here so that the site's main file stays small.
 const TutorDesk = lazy(() => import('./TutorDesk'))
 export default function OneOnOne() {
@@ -42,6 +46,7 @@ function Landing() {
     <Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'חדר מורים', href: '/classroom' }, { label: 'אחד על אחד' }]} />
     <h1 className="text-3xl font-black sm:text-5xl">אחד על אחד: השיעור הפרטי שלכם, מוכן תוך דקה</h1>
     <p className="mt-3 text-xl">לוח משותף ותרגילים מוכנים לפי כיתה ונושא, ליד ה־Google Meet שלכם. ההזמנות, הכרטיסיות ושיעורי הבית באותו מקום.</p>
+    <Open />
     <Start />
     <img src="/images/one-on-one/lesson.jpg" width="1280" height="720" alt="חדר השיעור: המורה רואה את תרגילי הכפל, את התשובות של נועה תוך כדי הקלדה ואת כפתור שיחת הווידאו" className="w-full rounded-xl border-2 border-[#1d2a44]" />
     <h2 className="mt-10 text-2xl font-black sm:text-3xl">תוכנה לניהול שיעורים יש הרבה. זו גם עוזרת ללמד.</h2>
@@ -53,6 +58,7 @@ function Landing() {
       <li><b>אחרי.</b> סיכום להורים, שיעורי בית שנבדקים לבד, ושיעור אחד יורד מהכרטיסייה.</li>
     </ol>
     <h2 className="mt-10 text-2xl font-black sm:text-3xl">כמה זה עולה</h2>
+    <Open />
     <div className="mt-3 overflow-x-auto"><table className="w-full border-collapse text-right [&_td]:border-t [&_td]:border-slate-300 [&_td]:p-3 [&_th]:p-3"><thead><tr><th></th><th>בחינם</th><th>מנוי</th></tr></thead><tbody>
       <tr><td>מחיר</td><td>0 ש״ח, בלי הגבלת זמן</td><td><b>39 ש״ח ל־30 יום</b></td></tr><tr><td>תלמידים</td><td>אחד</td><td>בלי הגבלה, וקבוצות של עד 10</td></tr><tr><td>שיעורים, לוח, תרגילים, כרטיסיות ושיעורי בית</td><td>הכול</td><td>הכול</td></tr><tr><td>עמלה על התשלום של התלמידים</td><td>אין</td><td>אין</td></tr><tr><td>חידוש אוטומטי</td><td>אין</td><td>אין. מחדשים רק אם רוצים</td></tr></tbody></table></div>
     <h2 className="mt-10 text-2xl font-black sm:text-3xl">מה אין כאן</h2>
