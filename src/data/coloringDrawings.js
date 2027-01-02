@@ -1,3 +1,4 @@
+import { COLORING_EXPANSION_2027 } from './coloringExpansion2027.js'
 import { COLORING_SUBJECTS } from './coloringSubjects.js'
 import { COLORING_FACTS } from './coloringFacts.js'
 
@@ -1211,6 +1212,10 @@ const DETAILS = {
     ["4–8","ארמון חורף מושלג עם מגדלים וגגות חדים, שלג על החומה, פתיתי שלג בשמיים, עצי אורן מושלגים ואיש שלג עם כובע.","השאירו את השלג לבן, וצבעו את הגגות והדלת בצבעים חזקים כמו אדום וכחול כדי שיבלטו.","ציירו צעיף ומקל לאיש השלג, וכפפות לכל אחד מהידיים."],
     ["4–8","טירה קטנה על גבעה ליד אגם, עם מגדל גבוה ומגדל נמוך, סירת מפרש עם דגל על המים, קני סוף ועץ על החוף.","צבעו את שני המפרשים בצבעים שונים, ואת האגם בפסים של כחול וירוק.","ציירו שמש שמשתקפת במים, או עוד סירה קטנה באגם."],
   ],
+}
+
+for (const [slug, rows] of Object.entries(COLORING_EXPANSION_2027)) {
+  DETAILS[slug].push(...rows.map(d => d.details))
 }
 
 export const COLORING_DRAWINGS = Object.fromEntries(COLORING_SUBJECTS.map(s => [s.slug,

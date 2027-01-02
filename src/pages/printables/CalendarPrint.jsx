@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import { calendarPrintSelection } from '../../utils/calendarPrintSelection'
 import PrintableShell, { Sheet, T, Choice, Field } from '../../components/printables/PrintableShell'
 import { shrinkPhoto } from '../../utils/shrinkPhoto'
 import { FitPhoto, PhotoControls, measurePhoto, photoText, PHOTO_START } from '../../components/printables/PhotoFit'
@@ -192,33 +194,46 @@ function YearSheet({ months, opts, holidays, title }) {
             <rect x={X} y={Y} width={cw} height={ch} rx={3} fill="#fff" stroke="#111" strokeWidth={0.5} />
             <rect x={X} y={Y} width={cw} height={8} rx={3} fill={opts.color ? COLORS[m] : '#fff'} stroke="#111" strokeWidth={0.5} />
             <T x={X + cw / 2} y={Y + 5.8} size={4.6} weight={800}>{HEB_MONTHS[m]} {y}</T>
-            {HEB_DAY_LETTERS.map((l, i) => <T key={l} x={X + 2 + (6 - i) * c + c / 2} y={Y + 13} size={3} weight={700} fill="#555">{l}</T>)}
+            {opts.hebrew && <T x={X + cw / 2} y={Y + 10.9} size={2.65} fill="#444">{hebrewSpan(y, m)}</T>}
+            {HEB_DAY_LETTERS.map((l, i) => <T key={l} x={X + 2 + (6 - i) * c + c / 2} y={Y + (opts.hebrew ? 15 : 13)} size={3} weight={700} fill="#555">{l}</T>)}
             {Array.from({ length: days }, (_, k) => {
-              const d = k + 1, i = first + k, cx = X + 2 + (6 - (i % 7)) * c + c / 2, cy = Y + 19 + Math.floor(i / 7) * 6.3
-              const hol = opts.holidays && holidays.get(dayKey(new Date(y, m, d)))
-              return <g key={d}>{hol && <circle cx={cx} cy={cy - 1.2} r={2.6} fill={opts.color ? '#ffd23f' : 'none'} stroke="#8a3b00" strokeWidth={0.35} />}<T x={cx} y={cy} size={3.4} weight={i % 7 === 6 ? 800 : 400}>{d}</T></g>
+              const d = k + 1, i = first + k, cx = X + 2 + (6 - (i % 7)) * c + c / 2, cy = Y + (opts.hebrew ? 20 : 19) + Math.floor(i / 7) * 6.3
+              const date = new Date(y, m, d), hol = opts.holidays && holidays.get(dayKey(date))
+              const heb = opts.hebrew ? hebrewParts(date) : null
+              return <g key={d}>
+                {hol && <circle cx={cx} cy={cy - 1.2} r={2.35} fill={opts.color ? '#ffd23f' : 'none'} stroke="#8a3b00" strokeWidth={0.35} />}
+                <T x={cx} y={cy} size={3.4} weight={i % 7 === 6 ? 800 : 400}>{d}</T>
+                {heb && <T x={cx} y={cy + 2.7} size={2.35} weight={heb.day === 1 ? 700 : 400} fill="#555">{gematria(heb.day)}</T>}
+              </g>
             })}
           </g>
         )
       })}
-      {opts.holidays && <T x={100} y={268} size={4} fill="#555">עיגול = חג או מועד · שמות החגים מופיעים בלוחות החודשיים</T>}
+      {opts.hebrew && <T x={100} y={266} size={3.4} fill="#555">מספר גדול — תאריך לועזי · מספר באותיות — תאריך עברי · עיגול — חג או מועד</T>}
     </Sheet>
   )
 }
 
 export default function CalendarPrint({ preset }) {
   const p = PRESETS[preset]
-  const [view, setView] = useState('month')
+  const [params] = useSearchParams()
+  const months = useMemo(() => Array.from({ length: 12 }, (_, i) => { const d = new Date(p.start[0], p.start[1] + i, 1); return [d.getFullYear(), d.getMonth()] }), [p])
+  const choice = calendarPrintSelection(params, months)
+  const [view, setView] = useState(choice.view)
   const [color, setColor] = useState('color')
   const [hebrew, setHebrew] = useState('yes')
   const [title, setTitle] = useState('')
   const [portions, setPortions] = useState('yes')
   const [parasha, setParasha] = useState(null)
-  const months = useMemo(() => Array.from({ length: 12 }, (_, i) => { const d = new Date(p.start[0], p.start[1] + i, 1); return [d.getFullYear(), d.getMonth()] }), [p])
   const holidays = useMemo(() => holidayMap(new Date(...months[0], 1), new Date(months[11][0], months[11][1] + 1, 0)), [months])
   // Print first, three choices in the open, the rest folded (owner + the four AI advisers, 27.12.2026).
   // Decorating the months: a photo and a header icon per month, and stickers on days (key = dayKey).
-  const [edit, setEdit] = useState(0)
+  const [edit, setEdit] = useState(choice.edit)
+  // Back/forward or a calendar deep link may change the format without remounting the route.
+  useEffect(() => {
+    const next = calendarPrintSelection(params, months)
+    setView(next.view); setEdit(next.edit)
+  }, [params, months])
   const [photos, setPhotos] = useState({}) // 'all' = the same photo every month, 0–11 = one month's own; each { photo, pos }
   const allRef = useRef()
   const [icons, setIcons] = useState({})
@@ -270,11 +285,14 @@ export default function CalendarPrint({ preset }) {
   const keyOf = i => photos[i] ? i : 'all'
   const decoFor = i => ({ ...(photos[keyOf(i)] || {}), setPos: setPosOf(keyOf(i)), icon: icons[i], stickers, events: dayEvents })
   const putSticker = key => setStickers(s => { const n = { ...s }; if (n[key] === sticker) delete n[key]; else n[key] = sticker; return n })
+  const monthPages = months.map(([y, m], i) => ({ key: `${y}-${m}`, svg: <MonthSheet y={y} m={m} color={COLORS[i]} opts={opts} holidays={holidays} deco={decoFor(i)} /> }))
   const pages = view === 'year'
     ? [{ key: 'year', svg: <YearSheet months={months} opts={opts} holidays={holidays} title={title || p.h1.replace(' להדפסה', '')} /> }]
-    : months.map(([y, m], i) => ({ key: `${y}-${m}`, svg: <MonthSheet y={y} m={m} color={COLORS[i]} opts={opts} holidays={holidays} deco={decoFor(i)} /> }))
+    : view === 'single' ? [monthPages[edit]] : monthPages
+  const monthText = `${HEB_MONTHS[months[edit][1]]} ${months[edit][0]}`
+  const viewText = view === 'year' ? 'כל השנה בדף אחד' : view === 'single' ? monthText : '12 דפי חודשים'
   const pill = on => `min-h-[40px] rounded-full border-2 border-[var(--border)] px-3 py-1 font-bold ${on ? 'bg-[var(--yellow)]' : 'bg-white'}`
-  const decorate = view === 'month' && (
+  const decorate = view !== 'year' && (
     <section className="space-y-3 rounded-2xl border-2 border-[var(--border)] bg-white/70 p-3">
       <div role="group" aria-label="בחירת חודש לעיצוב" className="flex flex-wrap justify-center gap-1.5">
         {months.map(([, m], i) => <button key={i} type="button" aria-pressed={edit === i} onClick={() => setEdit(i)} className={pill(edit === i)}>{HEB_MONTHS[m]}{photos[i] ? ' 📷' : ''}</button>)}
@@ -351,11 +369,29 @@ export default function CalendarPrint({ preset }) {
     <PrintableShell
       path={p.path} seoTitle={p.seoTitle} description={p.description} emoji={p.emoji} h1={p.h1} sub={p.sub}
       siblings={SIBLINGS} crumbs={[{ label: 'דפים לבית ולארגון', href: '/printables?topic=home' }]}
+      renderLead={openPrint => <section className="mx-auto mb-6 max-w-2xl space-y-3 rounded-2xl border-2 border-violet-300 bg-violet-50 p-3 sm:p-4" aria-labelledby="calendar-format-title">
+        <h2 id="calendar-format-title" className="text-center text-xl font-black text-violet-950">בחרו לוח והורידו PDF בחינם</h2>
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <button type="button" onClick={() => { setView('year'); openPrint() }} className="min-h-12 flex-1 rounded-xl border-2 border-violet-300 bg-white px-3 py-2 font-bold text-violet-950">📄 כל השנה בדף אחד</button>
+          <button type="button" onClick={() => { setView('month'); openPrint() }} className="min-h-12 flex-1 rounded-xl border-2 border-violet-300 bg-white px-3 py-2 font-bold text-violet-950">📚 12 דפי חודשים</button>
+        </div>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <label className="flex flex-wrap items-center gap-2 font-bold text-slate-800">חודש:
+            <select aria-label="חודש להדפסה" value={edit} onChange={e => { setEdit(Number(e.target.value)); setView('single') }} className="min-h-12 flex-1 rounded-xl border-2 border-violet-300 bg-white px-2">
+              {months.map(([y, m], i) => <option key={i} value={i}>{HEB_MONTHS[m]} {y}</option>)}
+            </select>
+          </label>
+          <button type="button" onClick={() => { setView('single'); openPrint() }} className="min-h-12 rounded-xl border-2 border-violet-300 bg-white px-3 py-2 font-bold text-violet-950">🗓️ חודש אחד</button>
+        </div>
+        <button type="button" onClick={openPrint} className="w-full min-h-[56px] rounded-xl bg-red-600 px-3 py-3 text-lg font-black text-white">⬇️ הורדת PDF / הדפסה · {viewText}</button>
+        <p className="text-center text-sm text-slate-700">נפתחת תצוגה מקדימה. אפשר לשמור PDF או להדפיס, בלי הרשמה.</p>
+        {view === 'year' && <p className="text-center text-xs text-slate-700">בלוח השנתי מסומנים ימי החג; שמות החגים, פרשות השבוע ומקום לכתיבה מופיעים בדפי החודשים.</p>}
+        {p.year && <p className="text-center"><Link to={`/hebrew-calendar/${p.year}`} className="inline-flex min-h-10 items-center font-bold text-violet-800 underline">לוח שנה אינטראקטיבי עם כל החגים והמועדים</Link></p>}
+      </section>}
       controls={<>
-        <button type="button" onClick={() => document.querySelector('[data-print-main]')?.click()} className="mx-auto block min-h-[56px] w-full max-w-md rounded-xl bg-red-500 px-6 py-3 text-xl font-bold text-white">🖨️ להדפיס את הלוח עכשיו</button>
-        <Choice label="כמה דפים?" value={view} onChange={setView} options={[['month', '🗓️ דף לכל חודש'], ['year', '📄 כל השנה בדף אחד']]} />
+        <Choice label="כמה דפים?" value={view} onChange={setView} options={[['month', '🗓️ דף לכל חודש'], ['year', '📄 כל השנה בדף אחד'], ['single', '🗓️ חודש אחד']]} />
         <Choice label="איך זה ייראה?" value={color} onChange={setColor} options={[['color', '🌈 צבעוני'], ['bw', '🖍️ שחור-לבן לצביעה']]} />
-        {view === 'month' && <div className="text-center">
+        {view !== 'year' && <div className="text-center">
           <button type="button" onClick={() => allRef.current?.click()} className="min-h-[44px] rounded-xl bg-sky-600 px-5 py-2 font-bold text-white">📷 {photos.all ? 'החלפת התמונה' : 'הוספת תמונה שלכם'}</button>
           {photos.all && <button type="button" onClick={() => dropPhoto('all')} className="ms-3 min-h-[44px] text-sm font-bold underline">הסרת התמונה</button>}
           <input ref={allRef} className="sr-only" type="file" accept="image/*" onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; addPhoto('all', f) }} />
@@ -367,32 +403,32 @@ export default function CalendarPrint({ preset }) {
         </details>
         <details className={fold}><summary className={foldTitle}>⚙️ עוד אפשרויות</summary>
           <Choice label="תאריך עברי" value={hebrew} onChange={setHebrew} options={[['yes', 'עם תאריך עברי וחגים'], ['no', 'לועזי בלבד']]} />
-          {hebrew === 'yes' && view === 'month' && <Choice label="פרשת השבוע" value={portions} onChange={setPortions} options={[['yes', 'עם פרשת השבוע'], ['no', 'בלי']]} />}
+          {hebrew === 'yes' && view !== 'year' && <Choice label="פרשת השבוע" value={portions} onChange={setPortions} options={[['yes', 'עם פרשת השבוע'], ['no', 'בלי']]} />}
         </details>
         {decorate && <details className={fold}><summary className={foldTitle}>🎨 מדבקות ותמונה לכל חודש</summary>{decorate}</details>}
       </>}
-      pages={pages} printTitle={p.h1}
+      pages={pages} printTitle={view === 'single' ? `לוח חודש ${monthText}` : p.h1}
       after={<YearFacts months={months} holidays={holidays} title={p.tableTitle} />}
       paragraphs={school ? [
         'לוח שנה תשפ״ז בנוי לפי שנת הלימודים: מתחיל בספטמבר 2026, ממש עם ראש השנה, ונגמר באוגוסט 2027. בכל משבצת מופיעים התאריך הלועזי והתאריך העברי, והחגים מסומנים בשמם — ראש השנה, יום כיפור, סוכות, חנוכה, ט״ו בשבט, פורים, פסח, יום העצמאות, ל״ג בעומר ושבועות.',
         'מורות תולות את הלוח החודשי בכיתה כדי לסמן מבחנים, ימי הולדת של תלמידים וטיולים. בבית אפשר להדביק אותו על המקרר ולסמן חוגים, חופשות ותורים. מצב שחור-לבן נותן לילדים לצבוע כל חודש בעצמם ולהפוך את הלוח לפרויקט יצירה.',
         'התאריכים העבריים והחגים מחושבים לפי הלוח העברי, כולל הזזות של יום הזיכרון ויום העצמאות כשהם נופלים סמוך לשבת. מועדי החופשות בבתי הספר נקבעים על ידי משרד החינוך ועשויים להשתנות, ולכן הם לא מסומנים בלוח — כדאי להוסיף אותם ביד לפי לוח החופשות הרשמי.',
       ] : [
-        `לוח שנה ${p.year} להדפסה בשני פורמטים: דף לכל חודש עם משבצות גדולות לכתיבה, או כל השנה בדף אחד שנוח לתלות ליד השולחן. כל משבצת מציגה את התאריך הלועזי ואת התאריך העברי, והחגים של ישראל מסומנים בשמם.`,
+        `לוח שנה ${p.year} להדפסה בשני פורמטים: דף לכל חודש עם משבצות גדולות לכתיבה, או כל השנה בדף אחד שנוח לתלות ליד השולחן. בדפי החודשים מוצגים התאריך הלועזי, התאריך העברי ושמות החגים. בדף השנתי ימי החג מסומנים בעיגול, לצפייה מהירה.`,
         'הלוח החודשי מתאים לתכנון המשפחה: חוגים, ימי הולדת, תורים וחופשות. יש מתחת לכל חודש שורות להערות, ושבתות וחגים מסומנים ברקע כדי שיבלטו. אפשר להוסיף כותרת אישית — "הלוח של משפחת כהן" או "החודש של נועה".',
         'במצב שחור-לבן הלוח חוסך דיו ומשאיר לילדים מקום לצבוע ולקשט את כותרות החודשים. התאריכים העבריים מחושבים לפי הלוח העברי של הדפדפן, ולכן הם מדויקים לכל יום בשנה.',
       ]}
       faq={school ? [
         { q: 'מתי מתחילה שנת תשפ״ז?', a: 'ראש השנה תשפ״ז חל ב-12 בספטמבר 2026, ושנת הלימודים מתחילה בתחילת ספטמבר. הלוח כאן מתחיל ב-1 בספטמבר 2026.' },
         { q: 'האם החופשות של משרד החינוך מסומנות?', a: 'החגים מסומנים, אבל ימי החופשה עצמם לא, כי הם נקבעים ומתעדכנים על ידי משרד החינוך. מומלץ לבדוק את לוח החופשות הרשמי ולסמן ביד.' },
-        { q: 'אפשר להדפיס רק חודש אחד?', a: 'כן. בחלון ההדפסה בוחרים את מספר הדף של החודש הרצוי — הדפים מסודרים לפי החודשים, מספטמבר ועד אוגוסט.' },
+        { q: 'אפשר להדפיס רק חודש אחד?', a: 'כן. בחלק העליון של הדף בוחרים את החודש ולוחצים ״חודש אחד״, ומורידים אותו להדפסה כ-PDF.' },
       ] : [
         ...(answers.hebrewYear ? [{ q: `איזו שנה עברית היא ${p.year}?`, a: answers.hebrewYear }] : []),
         { q: 'איך מרכזים את ימי ההולדת של כל המשפחה במקום אחד?', a: 'בחלק של ימי ההולדת מוסיפים כל יום הולדת פעם אחת ובוחרים כל שנה. מאותו רגע הוא מודפס בתוך הלוח בכל שנה, גם בלוח 2028, בלי להקליד שוב. אפשר גם לייבא קובץ יומן מיומן גוגל, ולהוריד את כל התאריכים כקובץ שמוסיף אותם ליומן בטלפון עם חזרה שנתית. הרשימה נשמרת במכשיר שלכם ולא נשלחת לאתר.' },
         { q: 'האם הלוח כולל תאריך עברי?', a: 'כן. בכל משבצת מופיע גם התאריך העברי, ובתחילת כל חודש עברי מופיע שם החודש. אפשר לבטל ולהשאיר לועזי בלבד.' },
         ...(answers.holidays ? [{ q: `מתי חלים החגים ב-${p.year}?`, a: answers.holidays }] : []),
         { q: 'האם פרשת השבוע מופיעה בלוח?', a: 'כן. בדף של כל חודש שם הפרשה כתוב בכל שבת, לפי הקריאה בישראל. בשבת שחלה בחג מופיע שם החג. אפשר גם להדפיס בלי הפרשות.' },
-        { q: 'אפשר להדפיס את כל השנה בדף אחד?', a: 'כן. בוחרים "כל השנה בדף אחד" ומקבלים 12 חודשים מוקטנים בדף A4, עם עיגול סביב ימי החג.' },
+        { q: 'אפשר להדפיס את כל השנה בדף אחד?', a: 'כן. בוחרים "כל השנה בדף אחד" ומקבלים 12 חודשים מוקטנים בדף A4, עם תאריך לועזי, תאריך עברי קטן ועיגול סביב ימי החג. שמות החגים מופיעים בדפי החודשים.' },
       ]}
       related={[{ label: 'טבלת מטלות לילדים', href: '/printables/chore-chart' }, { label: 'מערכת שעות להדפסה', href: '/printables/class-schedule' }, { label: 'טיימר ספירה לאחור', href: '/tools/countdown-timer' }, { label: 'חופשות בית הספר בשנה הקרובה', href: '/school-holidays' }, { label: 'כל החגים', href: '/holidays' }, { label: 'מה היום? התאריך העברי והלועזי', href: '/ma-hayom' }]}
     />

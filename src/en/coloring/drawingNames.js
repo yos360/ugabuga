@@ -1,3 +1,4 @@
+import { COLORING_EXPANSION_2027 } from '../../data/coloringExpansion2027.js'
 // English names for every drawing in the shared coloring collection (src/data/coloringSubjects.js),
 // in the same order as each subject's Hebrew `items`. Written for English readers, not word for word.
 // null = the drawing already has its own English page among the holiday drawings
@@ -736,4 +737,8 @@ export const EN_DRAWING_NAMES = {
     'A winter palace with a snowman',
     'A little castle by a lake with a sailboat',
   ],
+}
+
+for (const [slug, rows] of Object.entries(COLORING_EXPANSION_2027)) {
+  EN_DRAWING_NAMES[slug].push(...rows.map(d => d.en))
 }

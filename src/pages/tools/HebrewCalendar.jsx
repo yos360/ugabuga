@@ -6,6 +6,7 @@ import SeoBody, { faqSchema } from '../../components/ui/SeoBody'
 import Breadcrumbs from '../../components/ui/Breadcrumbs'
 import { gematria, HEB_MONTHS, HEB_DAYS } from '../../utils/hebrewCalendar'
 import { israelToday } from '../../utils/parashaCalendar'
+import { calendarPrintPath } from '../../utils/calendarPrintSelection'
 
 // Hebrew–Gregorian calendar: a month grid with the Hebrew date, Israeli holidays and the weekly
 // portion on every day, today's Hebrew date, a two-way date converter and the year's holiday list.
@@ -71,6 +72,7 @@ export default function HebrewCalendar() {
   const hFirst = new HDate(first), hLast = new HDate(new Date(y, m - 1, days))
   const hebSpan = hFirst.getMonth() === hLast.getMonth() ? `${monthName(hFirst.getMonth(), hFirst.getFullYear())} ${gematria(hFirst.getFullYear())}` : `${monthName(hFirst.getMonth(), hFirst.getFullYear())}–${monthName(hLast.getMonth(), hLast.getFullYear())} ${gematria(hLast.getFullYear())}`
   const todayEvents = eventsBetween(today, today, false).get(todayIso) || []
+  const printMonthPath = calendarPrintPath(y, 'single', m)
 
   const title = pageYear ? `לוח שנה עברי לועזי ${pageYear} — חגי ישראל ${pageYear} ותאריכים עבריים` : 'לוח שנה עברי לועזי — התאריך העברי היום, חגים וממיר תאריכים'
   const desc = pageYear ? `לוח שנה עברי-לועזי ${pageYear} עם כל חגי ישראל, ראשי חודשים, צומות ופרשות השבוע. מתי פסח, ראש השנה וחנוכה ב-${pageYear}, ממיר תאריך עברי ולוח להדפסה.` : 'לוח שנה עברי לועזי אונליין: מה התאריך העברי היום, כל חגי ישראל, ראשי חודשים ופרשת השבוע בכל יום, ממיר תאריך לועזי לעברי ועברי ללועזי, ולוח להדפסה.'
@@ -78,6 +80,15 @@ export default function HebrewCalendar() {
     <SEO title={title} description={desc} path={pageYear ? `/hebrew-calendar/${pageYear}` : '/hebrew-calendar'} structuredData={faqSchema(FAQ)} />
     <div className="print:hidden"><Breadcrumbs items={[{ label: 'ראשי', href: '/' }, { label: 'לוח שנה עברי', href: pageYear ? '/hebrew-calendar' : undefined }, ...(pageYear ? [{ label: String(pageYear) }] : [])]} /></div>
     <h1 className="text-center text-3xl font-black sm:text-5xl">📅 לוח שנה עברי לועזי{pageYear ? ` ${pageYear}` : ''}</h1>
+    {printMonthPath && <section className="mx-auto mt-4 max-w-3xl rounded-2xl border-2 border-violet-300 bg-violet-50 p-3 print:hidden" aria-labelledby="print-calendar-title">
+      <h2 id="print-calendar-title" className="text-center text-lg font-black text-violet-950 sm:text-xl">לוח שנה {y} להדפסה או להורדת PDF בחינם</h2>
+      <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <Link to={printMonthPath} className="flex min-h-12 items-center justify-center rounded-xl bg-violet-700 px-3 py-2 text-center font-bold !text-white">🗓️ {HEB_MONTHS[m - 1]} · דף אחד</Link>
+        <Link to={calendarPrintPath(y, 'month')} className="flex min-h-12 items-center justify-center rounded-xl border-2 border-violet-300 bg-white px-3 py-2 text-center font-bold text-violet-950">📚 12 דפי חודשים</Link>
+        <Link to={calendarPrintPath(y, 'year')} className="flex min-h-12 items-center justify-center rounded-xl border-2 border-violet-300 bg-white px-3 py-2 text-center font-bold text-violet-950">📄 כל השנה בדף אחד</Link>
+      </div>
+      <p className="mt-2 text-center text-sm text-slate-700">תצוגה מקדימה לפני שמירה · עם תאריכים עבריים, לועזיים וחגי ישראל</p>
+    </section>}
     <div className="mx-auto mt-4 max-w-xl rounded-2xl border-[3px] border-amber-400 bg-amber-50 p-4 text-center print:hidden">
       <div className="text-sm font-bold text-amber-800">היום</div>
       <div className="text-3xl font-black">{hebLabel(today)}</div>
@@ -126,7 +137,7 @@ export default function HebrewCalendar() {
     <div className="mt-10 print:hidden"><SeoBody paragraphs={[
       'לוח השנה העברי הוא לוח ירחי-שמשי: החודשים נקבעים לפי הירח (29 או 30 ימים), ופעם בכמה שנים מוסיפים חודש — אדר א׳ — כדי שהחגים יישארו בעונה שלהם. לכן פסח, ראש השנה וחנוכה נופלים בכל שנה בתאריך לועזי אחר. כאן רואים את שני הלוחות יחד: בכל יום את התאריך הלועזי, את התאריך העברי, את החגים, ראשי החודשים והצומות, ובשבת — את פרשת השבוע.',
       'החגים מחושבים לפי המנהג בארץ ישראל: יום טוב אחד בפסח, בסוכות ובשבועות, ושמחת תורה ביום שמיני עצרת. ימי הזיכרון והעצמאות מוזזים כמו בחוק כשהם נופלים סמוך לשבת. התאריך העברי מתחלף בשקיעה, ולכן חג ״נכנס״ בערב שלפני התאריך שבלוח.',
-    ]} faq={FAQ} related={[{ label: 'יום הולדת עברי', href: '/tools/hebrew-birthday' }, { label: 'זמני כניסת שבת', href: '/shabbat-times' }, { label: 'פרשת השבוע', href: '/parasha' }, { label: 'חופשות בית ספר', href: '/school-holidays' }, { label: 'לוח שנה להדפסה תשפ״ז', href: '/printables/calendar-5787' }]} /></div>
+    ]} faq={FAQ} related={[{ label: 'יום הולדת עברי', href: '/tools/hebrew-birthday' }, { label: 'זמני כניסת שבת', href: '/shabbat-times' }, { label: 'פרשת השבוע', href: '/parasha' }, { label: 'חופשות בית ספר', href: '/school-holidays' }, { label: 'לוח שנה 2027 להדפסה ול-PDF', href: '/printables/calendar-2027' }, { label: 'לוח שנה להדפסה תשפ״ז', href: '/printables/calendar-5787' }]} /></div>
   </div>
 }
 
@@ -166,5 +177,5 @@ const FAQ = [
   { q: 'איך ממירים תאריך לועזי לתאריך עברי?', a: 'בוחרים תאריך בממיר ״לועזי לעברי״ והתאריך העברי מופיע מיד. לאירוע שקרה אחרי השקיעה (למשל לידה בערב), התאריך העברי הוא של היום שאחרי.' },
   { q: 'למה החגים נופלים כל שנה בתאריך לועזי אחר?', a: 'כי הלוח העברי הולך לפי הירח, ושנה עברית רגילה קצרה בכ־11 ימים משנה לועזית. כדי לאזן, בשבע מתוך כל 19 שנים מוסיפים חודש — אדר א׳ — ולכן החגים ״קופצים״ בין התאריכים אבל נשארים באותה עונה.' },
   { q: 'הלוח מתאים לישראל או לחוץ לארץ?', a: 'לישראל: יום טוב אחד בחגים, שמחת תורה בשמיני עצרת, וימי הזיכרון והעצמאות כפי שהם נקבעים בארץ.' },
-  { q: 'אפשר להדפיס את הלוח?', a: 'כן — בוחרים חודש ולוחצים ״הדפסת החודש״. ללוח שנת לימודים שלם להדפסה יש באתר לוח שנה תשפ״ז להדפסה.' },
+  { q: 'אפשר להדפיס את הלוח?', a: 'כן — בוחרים חודש ולוחצים ״הדפסת החודש״. בשנים 2027 ו-2028 יש גם קישור בראש הדף ללוח חודשי, 12 דפי חודשים או כל השנה בדף אחד, להורדת PDF בחינם.' },
 ]

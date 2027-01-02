@@ -7,6 +7,7 @@ import PrintPreview from '../../components/ui/PrintPreview'
 import NotFound from '../NotFound'
 import { COLORING_SUBJECTS, coloringSrc, coloringFmt, coloringDrawingPath } from '../../data/coloringSubjects'
 import { coloringSubjectSummary } from '../../data/coloringDrawings'
+import { COLORING_EXPANSION_2027 } from '../../data/coloringExpansion2027.js'
 
 // Subject grid for the coloring hub: one card per subject, linking to its own page.
 export function ColoringSubjectsGrid({ exclude, title = 'דפי צביעה לפי נושא' }) {
@@ -27,6 +28,9 @@ export default function ColoringSubject() {
   const [printing, setPrinting] = useState(null) // array of 1-based numbers
   if (!s) return <NotFound />
   const all = s.items.map((_, i) => i + 1)
+  const fresh = COLORING_EXPANSION_2027[s.slug] || []
+  const freshNums = new Set(fresh.map(row => row.n))
+  const visible = [...fresh.map(row => row.n), ...all.filter(n => !freshNums.has(n))]
   const summary = coloringSubjectSummary(s.slug)
   const faq = [
     ...summary.faq,
@@ -41,16 +45,20 @@ export default function ColoringSubject() {
       <span className="inline-flex rounded-full bg-pink-100 px-4 py-2 font-bold">{s.items.length} דפי צביעה · חינם</span>
       <h1 className="mt-3 text-4xl sm:text-5xl"><span aria-hidden="true">{s.emoji} </span>{s.h1}</h1>
       <p className="mx-auto mt-2 max-w-2xl text-lg text-slate-600">{s.intro}</p>
+      {fresh.length > 0 && <p className="mx-auto mt-2 text-base font-bold text-pink-700">✨ {fresh.length} ציורים חדשים — מופיעים ראשונים בגלריה</p>}
       <button type="button" data-print-main onClick={() => setPrinting(all)} className="mt-5 min-h-[52px] rounded-xl bg-red-500 px-6 py-3 text-lg font-bold text-white">🖨️ הדפסת כל {s.items.length} הדפים</button>
     </header>
-    <section className="no-print mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">{s.items.map((alt, i) =>
-      <figure key={alt} className="group rounded-3xl border-2 border-slate-200 bg-white p-3 shadow-sm">
-        <Link to={coloringDrawingPath(s.slug, i + 1)} className="block w-full" aria-label={`דף צביעה: ${alt}`}>
-          <img src={coloringSrc(s.slug, i + 1, 'webp')} alt={`דף צביעה: ${alt}`} loading={i < 3 ? 'eager' : 'lazy'} width="400" height="400" className="aspect-square w-full object-contain" />
+    <section className="no-print mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">{visible.map(n => {
+      const alt = s.items[n - 1]
+      return (
+      <figure key={n} className="group relative rounded-3xl border-2 border-slate-200 bg-white p-3 shadow-sm">
+        {freshNums.has(n) && <span className="absolute start-3 top-3 rounded-full bg-pink-100 px-2 py-1 text-xs font-bold text-pink-800">חדש</span>}
+        <Link to={coloringDrawingPath(s.slug, n)} className="block w-full" aria-label={`דף צביעה: ${alt}`}>
+          <img src={coloringSrc(s.slug, n, 'webp')} alt={`דף צביעה: ${alt}`} loading={visible.slice(0, 3).includes(n) ? 'eager' : 'lazy'} width="400" height="400" className="aspect-square w-full object-contain" />
         </Link>
-        <figcaption className="mt-2 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between"><Link to={coloringDrawingPath(s.slug, i + 1)} className="text-right font-bold leading-snug hover:underline">{alt}</Link>
-          <button type="button" onClick={() => setPrinting([i + 1])} className="shrink-0 rounded-xl bg-pink-100 px-3 py-2 text-sm font-bold">🖨️ הדפסה</button></figcaption>
-      </figure>)}</section>
+        <figcaption className="mt-2 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between"><Link to={coloringDrawingPath(s.slug, n)} className="text-right font-bold leading-snug hover:underline">{alt}</Link>
+          <button type="button" onClick={() => setPrinting([n])} className="shrink-0 rounded-xl bg-pink-100 px-3 py-2 text-sm font-bold">🖨️ הדפסה</button></figcaption>
+      </figure>)})}</section>
     {printing && <PrintPreview title={printing.length === 1 ? s.items[printing[0] - 1] : `${s.h1} — ${printing.length} דפים`} onClose={() => setPrinting(null)}>
       {printing.map(n => <article className="buga-a4" key={n}><div className="print-art"><img src={coloringSrc(s.slug, n, coloringFmt(s))} alt={s.items[n - 1]} width="1408" height="1408" /></div></article>)}
     </PrintPreview>}

@@ -1,3 +1,4 @@
+import { COLORING_EXPANSION_2027 } from './coloringExpansion2027.js'
 // Coloring pages by subject (/printables/coloring/:subject). Original drawings, cleaned to black and white
 // and traced to SVG; thumbnails are 400px WebP. Search volumes (Google Keyword Planner, Israel) decided the subjects.
 export const COLORING_SUBJECTS = [
@@ -62,6 +63,12 @@ export const COLORING_SUBJECTS = [
   { slug: 'house', name: 'בתים', emoji: '🏠', h1: 'בית לצביעה — דפי צביעה להדפסה', desc: 'דפי צביעה של בית להדפסה בחינם: בית עם גינה, בית עץ, בית בן שתי קומות ובקתה עם כלבלב.', intro: 'בתים עם גג, חלונות ודלת: דף צביעה שמזמין לדבר על הבית שלנו והשכונה.', items: ["בית עם ארובה, גדר וגינה","בית עץ על עץ ענק עם נדנדה","בית בן שתי קומות עם מרפסת ואופניים","בקתה קטנה עם כלבלב ומריצת פרחים","בית חורפי עם איש שלג","בית חווה עם אסם ופרה","שורת בתים קטנים בכפר","בית פטרייה קסום","בית סירה צף על המים"] },
   { slug: 'castles', name: 'ארמונות וטירות', emoji: '🏰', h1: 'ארמונות וטירות לצביעה — דפי צביעה להדפסה', desc: 'דפי צביעה של ארמונות וטירות להדפסה בחינם: טירה על גבעה, ארמון עם כיפות, טירה עם חפיר, ארמון חול, מבצר אבירים, ארמון בלילה ובחורף.', intro: 'ארמונות וטירות מקוריים עם מגדלים, דגלים, חומות ושערים — שטחים גדולים לקטנים ולבנים ופרטים לגדולים.', items: ["טירה גדולה על גבעה עם דגלים","ארמון עם כיפות ומזרקה","טירה עם חפיר וגשר נפתח","ארמון חול על חוף הים","מבצר אבירים עם חומה ומגנים","ארמון בלילה עם ירח וכוכבים","טירת אגדות על ענן וקשת","ארמון חורף עם איש שלג","טירה קטנה ליד אגם וסירת מפרש"] },
 ]
+// Append the curated batch; preserve every previous drawing's numeric URL.
+for (const subject of COLORING_SUBJECTS) {
+  const extra = COLORING_EXPANSION_2027[subject.slug]
+  if (!extra) continue
+  subject.items.push(...extra.map(d => d.he))
+}
 export const coloringFmt = s => s.fmt || 'svg'
 export const coloringSrc = (slug, n, ext = 'svg') => `/coloring/${slug}/${slug}-${n}.${ext}`
 

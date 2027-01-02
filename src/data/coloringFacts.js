@@ -1,3 +1,4 @@
+import { COLORING_EXPANSION_2027 } from './coloringExpansion2027.js'
 // One true kid-friendly fact and one conversation question per coloring drawing.
 // subject: { n: [fact, question] }
 export const COLORING_FACTS = {
@@ -4469,4 +4470,8 @@ export const COLORING_FACTS = {
    "האם ביקרתם פעם במבצר או בטירה אמיתית?"
   ]
  }
+}
+
+for (const [slug, rows] of Object.entries(COLORING_EXPANSION_2027)) {
+  for (const row of rows) COLORING_FACTS[slug][row.n] = row.fact
 }

@@ -28,7 +28,8 @@ import { useLocation } from 'react-router-dom'
 import Navbar from './Navbar'
 import ReturnNavigation from './ReturnNavigation'
 const EnglishLayout = lazy(() => import('../../en/EnglishLayout'))
-import Footer from './Footer'
+// Footer is below the min-height screen content; load it separately so page entry stays within budget.
+const Footer = lazy(() => import('./Footer'))
 import { COLLAGE_PROMO_PATHS } from '../../data/collagePromoPaths'
 const CollageSpotlight = lazy(() => import('../home/CollageSpotlight'))
 import ScrollToTop from './ScrollToTop'
@@ -157,7 +158,7 @@ export default function Layout({ children }) {
       {mounted && !presenting && pathname !== '/' && <div className="px-4"><Suspense fallback={null}><AffiliatePicks /></Suspense><Suspense fallback={null}><SponsorBanner /></Suspense><Suspense fallback={null}><RequestBanner key={pathname} /></Suspense></div>}
       {/* Owner, 23.12.2026: today's visitors sit quietly above the footer, not over the page. */}
       {mounted && !presenting && <Suspense fallback={null}><RecentActivity /></Suspense>}
-      {!presenting && <Footer />}
+      {!presenting && <Suspense fallback={<div data-footer-loading="" aria-hidden="true" />}><Footer /></Suspense>}
     </>
   )
 }
