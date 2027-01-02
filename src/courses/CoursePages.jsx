@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import FreePaid from '../components/ui/FreePaid'
+import OpenPass from '../components/ui/OpenPass'
+import { OPEN_DAY, openPack } from '../data/openNow'
 import SEO from '../components/ui/SEO'
 import SeoBody, { faqSchema } from '../components/ui/SeoBody'
 import Breadcrumbs from '../components/ui/Breadcrumbs'
@@ -94,6 +96,8 @@ export function BuyBox({ course, access }) {
     <input readOnly dir="ltr" className="cr-link" value={`${location.origin}${course.slug === 'excel' ? '/excel' : `${COURSES_BASE}/${course.slug}`}?paid=${access.token}`} onFocus={e => e.target.select()} />
   </div>
   if (access.state === 'waiting') return <div className="cr-buy" role="status"><b>⏳ מאשרים את התשלום… זה לוקח כמה שניות.</b></div>
+  // Owner 2.1.2027: while "פתוח לכולם" runs, the computer courses open free with one press (src/data/openNow.js).
+  if (openPack(course.pack)) return <div className="cr-buy"><b className="cr-price">בזמן שכולנו בבית, הקורס פתוח לכולם</b><OpenPass pack={course.pack} label="לפתוח את כל הקורס בחינם" /></div>
   return <div className="cr-buy">
     {access.state === 'late' && <p role="status">התשלום עוד לא אושר אצלנו. אם חויבתם, כתבו לנו בוואטסאפ ונפתח לכם מיד.</p>}
     {access.state === 'failed' && <p role="status">התשלום לא עבר. אפשר לנסות שוב.</p>}
@@ -194,16 +198,16 @@ export function CoursesHub() {
     <Breadcrumbs items={crumbs({ label: 'קורסים' })} />
     <h1 className="text-4xl sm:text-5xl text-center mb-2"><span aria-hidden="true">🎓 </span>קורסים אונליין בעברית</h1>
     <p className="text-center text-lg mb-2">{FREE_COURSES.length} קורסים חינם מההתחלה ועד הסוף, בלי הרשמה ובלי כרטיס אשראי: גוגל, הקלדה עיוורת, סקראץ׳, אנגלית, שחמט, פסנתר ועוד.</p>
-    <p className="text-center mb-6">באקסל, וורד, מצגות, קנבה ופייתון השיעור הראשון חינם, וכל קורס מלא עולה 19.90 ₪ פעם אחת.</p>
+    {openPack('course_word') ? <p className="text-center mb-6 font-bold">🏡 בזמן שכולנו בבית: גם אקסל, וורד, מצגות, קנבה ופייתון פתוחים לכולם בחינם עד {OPEN_DAY}.</p> : <p className="text-center mb-6">באקסל, וורד, מצגות, קנבה ופייתון השיעור הראשון חינם, וכל קורס מלא עולה 19.90 ₪ פעם אחת.</p>}
     <div className="cr-filter" role="group" aria-label="סינון קורסים">{HUB_FILTERS.map(([id, label, fits]) =>
       <button key={id} type="button" className="cr-opt" aria-pressed={filter === id} onClick={() => setFilter(id)}>{label} ({COURSES.filter(fits).length})</button>)}</div>
     <div className="cr-grid">{list.map(c => <Link key={c.slug} to={hrefOf(c)} className="cr-card">
-      <span aria-hidden="true" className="cr-ic">{c.emoji}</span><b>{c.title}</b><span>{c.short}</span><small>{c.who}</small><small className="cr-badge">{c.lessons} שיעורים · {c.price ? `${c.price} ₪, שיעור ראשון חינם` : 'חינם'}</small>
+      <span aria-hidden="true" className="cr-ic">{c.emoji}</span><b>{c.title}</b><span>{c.short}</span><small>{c.who}</small><small className="cr-badge">{c.lessons} שיעורים · {c.price ? (openPack(`course_${c.slug}`) ? `חינם עד ${OPEN_DAY}` : `${c.price} ₪, שיעור ראשון חינם`) : 'חינם'}</small>
     </Link>)}</div>
     <h2 className="text-2xl font-bold mt-12 mb-3">מה חינם ומה בתשלום</h2>
     <table className="cr-table">
       <thead><tr><th scope="col">קורס</th><th scope="col">שיעורים</th><th scope="col">מחיר</th></tr></thead>
-      <tbody>{[...FREE_COURSES, ...PAID_COURSES].map(c => <tr key={c.slug}><th scope="row"><Link to={hrefOf(c)}>{c.title}</Link></th><td>{c.lessons}</td><td>{c.price ? `${c.price} ₪, הראשון חינם` : 'חינם'}</td></tr>)}</tbody>
+      <tbody>{[...FREE_COURSES, ...PAID_COURSES].map(c => <tr key={c.slug}><th scope="row"><Link to={hrefOf(c)}>{c.title}</Link></th><td>{c.lessons}</td><td>{c.price ? openPack(`course_${c.slug}`) ? `חינם עד ${OPEN_DAY}` : `${c.price} ₪, הראשון חינם` : 'חינם'}</td></tr>)}</tbody>
     </table>
     <div className="mt-12"><SeoBody paragraphs={['כל קורס בנוי משיעורים קצרים, רובם של 5 עד 15 דקות: הסבר פשוט ותרגול שעושים לבד, וברוב הקורסים גם חידון קצר. אפשר ללמוד לפי הסדר, או לקפוץ ישר לשיעור שצריך. רשימת כל השיעורים פתוחה בעמוד של כל קורס.']} faq={HUB_FAQ} related={[{ label: 'בינה מלאכותית', href: '/learn/ai' }, { label: 'תכנות לילדים', href: '/learn/coding' }, { label: 'מחשבים', href: '/learn/computers' }]} /></div>
   </Page>
