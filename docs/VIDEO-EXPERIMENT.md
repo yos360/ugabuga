@@ -21,7 +21,10 @@ unless this file says otherwise. Tutorials and unseen videos on YouTube are not 
 
 ## YouTube and Instagram, from 28.12.2026 (owner, 27.12.2026, 22:42 to 22:44; beats the lines above)
 He said: our Instagram always looks the same, make one of suppliers and one of the new riddles, matchsticks, try the letters, see what works; and nothing works on our YouTube, so try matchsticks there.
-**YouTube: only the matchstick film of the date** from `scripts/matchsticks/` (README there; the 08:00 run renders it, about 1 minute). The day's video from the table goes to TikTok and Facebook, not to YouTube.
+**From 3.1.2027 (the check of the channel week, 2.1.2027): no matchstick film on YouTube any more.** Seven of them got 1 to 15 views. What got views there: the at-home film of 2.1 (150 in seven hours),
+parents against kids (82), and films whose title is the question itself (74 to 124). So until 6.1 YouTube gets **the day's video from the table, one a day**, with the question itself as the title. The matchstick film of the date still goes to Instagram on its days.
+The rest of this section about YouTube is history.
+**YouTube (until 2.1): only the matchstick film of the date** from `scripts/matchsticks/` (README there; the 08:00 run renders it, about 1 minute). The day's video from the table goes to TikTok and Facebook, not to YouTube.
 Title with the sum itself ("חידת גפרורים: 6 - 3 = 5? הזיזו גפרור אחד בלבד"), first line of the description https://ugabuga.co.il/online-games/matchsticks,
 (the same puzzle opens by itself with ?p=: m635 is 6 - 3 = 5, p324 is 3 + 2 = 4; use https://ugabuga.co.il/online-games/matchsticks?p=m635 only after checking on the live page that it opens), not made for kids, tags up to 490 characters.
 **Two on YouTube every day (owner, 28.12.2026: "more"):** the 08:00 run renders two different matchstick films, uploads the film of the date, and schedules the second one in YouTube for 8 hours later. Never two at the same hour, nothing old. No Saturday films; the last one on Friday before 14:00.
@@ -30,7 +33,8 @@ Title with the sum itself ("חידת גפרורים: 6 - 3 = 5? הזיזו גפ�
 |---|---|
 | 27.12 | matchsticks and suppliers (done) |
 | 28.12, 1.1, 5.1 | letters: the day's video from the table |
-| 29.12, 3.1, 6.1 | matchsticks: the film of the date |
+| 29.12, 6.1 | matchsticks: the film of the date |
+| 3.1 | the day's video (parents against kids, a scene and not a card) |
 | 30.12, 4.1 | suppliers: `suppliers-2` on 30.12; on 4.1 a new one in the same style (other tiles, another place) |
 | 31.12 | the day's video (who am I) |
 No more "בוגה לייב" cards and no supplier cards on a plain background there. Chrome is usually on the thinkabara account. **Switch without a password:** instagram.com home page > "החלפה" beside the name >
@@ -49,8 +53,8 @@ The check on 7.1: views per kind on Instagram, and the YouTube films against the
 | 2026-12-30 | proverb | משלימים פתגם ממילה אחת, שלושה פתגמים שמתקשים, השלישי בלי תשובה בסרטון | /riddles |
 | 2026-12-31 | who-am-i | חידת "מי אני" מקורית בחרוזים, שלושה רמזים בזה אחר זה בתוך נוף מצויר, ואז שעון. לא מראים את הדבר עצמו | /riddles |
 | 2027-01-01 | letter-sequence | חידה מספר 7 מ-src/data/boardPuzzles.js, מילה במילה: סדרת אותיות או מילים אחרת, במראה אחר לגמרי, ארבע תשובות א, ב, ג, ד | /board?z=7 |
-| 2027-01-03 | true-story | הסיפור האמיתי מחדשות לילדים של היום, בתור שאלה | /news |
-| 2027-01-04 | story-cliffhanger | סיפור מונפש קצר ומקורי שנעצר ברגע הכי מותח | /learn/reading |
+| 2027-01-03 | family-duel | הורים נגד ילדים, סיבוב שני: שלוש שאלות מהירות חדשות, התשובה לשלישית באתר. הראשון הביא 407 בטיקטוק ו-82 ביוטיוב | /time-tunnel |
+| 2027-01-04 | picture-puzzle | מסתכלים טוב: מספר אחד שונה מכל השאר (החידה one-number-is-different מ-src/data/dailyRiddles.js, ציור משלנו בתוך נוף, שעון). חידה כזאת הובילה השבוע באתר האח | /riddles/one-number-is-different |
 | 2027-01-05 | letter-sequence | חידה מספר 10 מ-src/data/boardPuzzles.js, מילה במילה: סדרה שלישית, קשה יותר, ארבע תשובות א, ב, ג, ד | /board?z=10 |
 | 2027-01-06 | silent-comedy | בדיחה של 15 שניות בלי מילים עם דמות שלנו בכיתה, עם טוויסט | /live |
 
@@ -69,6 +73,16 @@ So a puzzle with a clock stays the main kind for TikTok. On YouTube use a title 
 matchstick puzzle with its answer is on a live page of this site: that kind got 856 views in 18 hours on a sister channel.
 
 Pick the most exact page for the video, and check that it answers 200 on the live site.
+
+**The check of the channel week, done 2.1.2027** (views; small numbers, a direction and not a proof):
+| network | leads | weak |
+|---|---|---|
+| Instagram | letter-sequence no. 7: **1,830**, the best there so far. Two other letter films got 127 and 134, so the kind is good and the jump may be luck | supplier films 9 to 12, the tea riddle 35 |
+| TikTok | parents against kids 407, scales 393, letters no. 4 372 (4 comments), matchsticks 356 | everything since 30.12: 118 to 152, we do not know why |
+| YouTube | at home, only 8:04: 150 in seven hours | matchsticks, seven films: 1 to 15 |
+| Facebook page | letters no. 1 70, proverb 64 | all small |
+Visitors from Facebook: 27.12 to 1.1 eight in six days; 2.1 twenty-two in one day, 15 on the page-requests page and 5 on the front page. They came from posts and answers, not from films.
+So 3.1 is parents against kids again, 4.1 a look-closely picture, 5.1 stays letters, 6.1 stays the one new kind to try. The lock film (2.1, 20:00) had 14 views on Instagram after 45 minutes and none yet on YouTube and Facebook: read it on 4.1.
 
 ## Rules of the experiment
 1. **It must look different**: another opening, colours, rhythm and music than the last three videos. Do not start from the seven-section
