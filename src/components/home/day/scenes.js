@@ -145,6 +145,40 @@ export function cup(g, t, env, p = NIGHT) {
   box(g, 480, 706, 520, 26, 13, p.ink)
 }
 
+// ---------------------------------------------------------------- 9:00: the house is the school. 1000 × 880
+export function school(g, t, env, p = DAY) {
+  const since = t - env.tap, auto = t % 9, ring = max(since >= 0 && since < 2.4 ? 1 - since / 2.4 : 0, auto > .5 && auto < 2.9 ? 1 - (auto - .5) / 2.4 : 0), swing = ring * .55 * sin(t * 17), br = 1 + .008 * sin(t * 1.9)
+  // letters and numbers come out of the chimney instead of smoke
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = p.ink
+  ;['א', '1', 'ב', '2', 'ג', '3'].forEach((c, i) => { const v = (t * .13 + i / 6) % 1, x = 712 + 70 * sin(v * 5 + i) * v + 60 * v, y = 250 - 235 * v; g.save(); g.globalAlpha = Math.min(1, v * 8) * (1 - v) ** .6; g.translate(x, y); g.rotate(.5 * sin(v * 7 + i * 2)); g.font = `900 ${40 + 46 * v}px Rubik, Heebo, sans-serif`; g.fillText(c, 0, 0); g.restore() })
+  box(g, 712, 320, 96, 190, 14, p.ink)
+  g.save(); g.translate(500, 860); g.scale(2 - br, br); g.translate(-500, -860)
+  g.beginPath(); g.moveTo(500, 196); g.lineTo(872, 470); g.lineTo(128, 470); g.closePath(); g.lineJoin = 'round'; g.lineWidth = 56; g.strokeStyle = p.ink; g.stroke(); g.fillStyle = p.ink; g.fill(); box(g, 500, 650, 600, 420, 44, p.ink)
+  for (const s of [-1, 1]) eye(g, 500 + s * 142, 568, 58, 82, blink(t, 3.6, 2.9) * (ring > .25 ? 1.08 : 1), .1, ring > .1 ? -.8 : .1, { p, env })
+  g.beginPath(); const op = .5 + .5 * io(seg(ring, .1, .6)); g.moveTo(420, 862); g.lineTo(420, 760); g.quadraticCurveTo(420, 690, 500, 690); g.quadraticCurveTo(580, 690, 580, 760); g.lineTo(580, 862); g.closePath(); g.fillStyle = p.or; g.fill(); g.save(); g.clip(); g.fillStyle = p.eye; g.fillRect(420, 690, 160 * (op - .5) * 1.5, 180); g.restore(); disc(g, 556, 788, 10, p.ink); g.restore()
+  // the bell
+  g.save(); g.translate(500, 300); g.rotate(swing); g.beginPath(); g.moveTo(-58, 88); g.quadraticCurveTo(-46, 62, -42, 30); g.quadraticCurveTo(-36, -18, 0, -18); g.quadraticCurveTo(36, -18, 42, 30); g.quadraticCurveTo(46, 62, 58, 88); g.closePath(); g.lineJoin = 'round'; g.lineWidth = 12; g.strokeStyle = p.or; g.stroke(); g.fillStyle = p.or; g.fill(); disc(g, 26 * sin(t * 17 - 1) * ring, 106, 17, p.or); g.restore()
+  if (ring > .08) { g.globalAlpha = Math.min(1, ring * 1.6); for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { const a = -PI / 2 + s * (.72 + i * .34), q = 330 + 16 * sin(t * 20 + i); line(g, 500 + cos(a) * q, 340 + sin(a) * q, 500 + cos(a) * (q + 62), 340 + sin(a) * (q + 62), 22, p.hi) } g.globalAlpha = 1 }
+}
+
+// ---------------------------------------------------------------- 11:00: a lesson from home: one board, two people. 1000 × 860
+const arc = (x, y, rx, ry, a, b, n = 14) => Array.from({ length: n + 1 }, (_, i) => { const q = (a + (b - a) * i / n) * PI / 180; return [x + rx * cos(q), y + ry * sin(q)] })
+const SUM = [[...arc(236, 176, 40, 36, 205, 440), ...arc(236, 250, 46, 40, 280, 515)], [[330, 190], [392, 252]], [[392, 190], [330, 252]], [[508, 292], [508, 140], [440, 240], [540, 240]], [[590, 200], [650, 200]], [[590, 242], [650, 242]]].map(s => walk(s, 36))
+const ANS = [[[704, 176], [738, 142], [738, 292]], [...arc(820, 184, 42, 40, 190, 395), [786, 292], [870, 292]]].map(s => walk(s, 36))
+const ink = (g, list, q, c) => { let left = q * list.length * 36, tip = null; g.lineJoin = 'round'; for (const s of list) { const k = floor(cl(left, 0, 36)); left -= 36; if (k > 1) { g.beginPath(); g.moveTo(...s[0]); for (let i = 1; i < k; i++) g.lineTo(...s[i]); g.lineWidth = 24; g.lineCap = 'round'; g.strokeStyle = c; g.stroke() } if (k) tip = s[k - 1]; if (k < 36) break } return q > 0 && q < 1 ? tip : null }
+export function lesson(g, t, env, p = DAY) {
+  const c = t % 11, a = seg(c, .5, 3.4), b = seg(c, 5, 6.8), ok = oB(seg(c, 7.2, 7.6), 2), out = 1 - seg(c, 10.2, 10.8), hop = c > 7.2 && c < 9 ? abs(sin(PI * (c - 7.2) * 1.6)) * 46 * (1 - seg(c, 8.4, 9)) : 0
+  box(g, 500, 250, 920, 460, 52, p.ink); box(g, 500, 250, 860, 400, 30, '#fff'); g.globalAlpha = out
+  const pen = ink(g, SUM, a, DAY.ink) || ink(g, ANS, b, p.or); g.globalAlpha = 1
+  if (ok > 0) { g.save(); g.globalAlpha = out; g.translate(500, 372); g.scale(ok, ok); line(g, -44, -2, -12, 30, 24, p.tq); line(g, -12, 30, 54, -40, 24, p.tq); g.restore() }
+  // the one who writes is heard; the other one looks at the board
+  const talk = (x, y, s, on) => { if (on) for (let i = 0; i < 3; i++) { g.globalAlpha = .9 - i * .25; g.beginPath(); g.arc(x, y, 176 + i * 34 + 6 * sin(t * 9 + i), (s > 0 ? -24 : 156) * PI / 180, (s > 0 ? 24 : 204) * PI / 180); g.lineWidth = 16; g.lineCap = 'round'; g.strokeStyle = p.hi; g.stroke() } g.globalAlpha = 1 }
+  const look = x => pen ? [cl((pen[0] - x) / 360, -1, 1), -.85] : [.1, -.2]
+  for (const [x, col, e, on, up] of [[262, p.ink, p.eye, a > 0 && a < 1, 0], [738, p.tq, '#FFFFFF', b > 0 && b < 1, hop]]) {
+    const y = 668 - up, [lx, ly] = look(x), me = x < 500, P = { ...p, eye: e, pup: me ? p.pup : DAY.ink, ink: col }; put(g, solid('0'), { s: .52, x, y: y + 4 * sin(t * 1.7 + x), sx: 1.02 }, col); for (const s of [-1, 1]) eye(g, x + s * 62, y - 40, 38, 54, blink(t + x, 3.3, 1.7), lx, ly, { p: P, env }); if (on) oval(g, x, y + 58, 34, 10 + 16 * abs(sin(t * 7)), me ? p.or : '#FFFFFF'); else smile(g, x, y + 44, 40, 24, 14, me ? e : '#FFFFFF'); talk(x, y, me ? -1 : 1, on)
+  }
+}
+
 // ---------------------------------------------------------------- tomorrow: the sun peeks over the edge. 1000 × 620
 export function sun(g, t, env, p = DAY) {
   const up = env.calm ? 1 : oB(seg(t, .2, 1.5), 1), y = lerp(980, 560, up) + 5 * sin(t * 1.2)

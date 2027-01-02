@@ -12,15 +12,17 @@ test('every address in the zone is a route of the site', () => {
 })
 // Owner 2.1.2027 13:20: "שיהיה מחולק לפי אזורים ושעות". The page is one day: the hours only go forward, and every hour has its picture.
 test('the day runs by hours, the no-screen area opens it, each address once, no price and no alarm words', () => {
-  assert.ok(AT_HOME_GROUPS.length >= 8 && AT_HOME_GROUPS.length <= 9)
+  assert.ok(AT_HOME_GROUPS.length >= 10 && AT_HOME_GROUPS.length <= 11)
   assert.equal(AT_HOME_GROUPS[0][0], 'במרחב המוגן, בלי מסך ובלי אינטרנט')
   const hours = AT_HOME_GROUPS.map(g => g[2].from).filter(Boolean); assert.deepEqual(hours, [...hours].sort((a, b) => a - b))
   const page = readFileSync(new URL('../src/components/home/day/DayPage.jsx', import.meta.url), 'utf8')
   for (const [, , { key, at, nav, say }] of AT_HOME_GROUPS) { assert.ok(at && nav && say, key); assert.ok(key === 'xo' || key === 'lava' || page.includes(`${key}: [scenes.`), key) }
-  for (const name of ['להרגיע את הילדים', 'משחקים עם הילדים', 'פעילויות עם הילדים', 'לומדים מהבית', 'חדש כל יום']) assert.ok(AT_HOME_GROUPS.some(g => g[0] === name), name)
+  for (const name of ['להרגיע את הילדים', 'משחקים עם הילדים', 'פעילויות עם הילדים', 'לומדים מהבית', 'חדש כל יום', 'בית ספר בבית, חינוך ביתי לפי כיתה', 'מורים ומורות, מלמדים מהבית']) assert.ok(AT_HOME_GROUPS.some(g => g[0] === name), name)
   assert.equal(new Set(cards.map(c => c[0])).size, cards.length)
-  assert.ok(cards.length >= 30 && cards.length <= 42)
+  assert.ok(cards.length >= 40 && cards.length <= 60)
   assert.equal(AT_HOME_CLOCK.length, 5)
+  // owner 2.1.2027 14:51: teachers start with a real one-on-one lesson, without signing up
+  const teach = AT_HOME_GROUPS.find(g => g[2].key === 'lesson'); assert.equal(teach[2].go[0], '/one-on-one/desk?try'); assert.equal(teach[1][0][0], '/one-on-one')
   const text = AT_HOME_HEAD + AT_HOME_LEAD + cards.map(c => c[2] + c[3]).join(' ') + AT_HOME_GROUPS.map(g => g[0] + g[2].say).join(' ') + AT_HOME_CLOCK.map(c => c[0] + c[1]).join(' ')
   assert.doesNotMatch(text, /₪|\$|מלחמה|אזעק|טיל|ממ"ד|בלי קליטה|אופליין/)
 })

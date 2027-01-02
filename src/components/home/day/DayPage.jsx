@@ -1,34 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AT_HOME_HEAD, AT_HOME_LEAD, AT_HOME_GROUPS, AT_HOME_MORE, AT_HOME_CLOCK } from '../../../data/atHome'
-import { mount, setStill, isCalm, DAY, NIGHT } from './engine'
+import { setStill, isCalm } from './engine'
+import { Picture, Say } from './parts'
 import * as scenes from './scenes'
 import './day.css'
 
 // The front page as one day at home (owner, 2.1.2027 13:20: "שיהיה מחולק לפי אזורים ושעות… על בסיס הפרסומת הצהוב שחור", "דף בית ממש
 // מיוחד ויפה עם תנועות כמו בסרטון"). The film's clock opens it; every hour has its picture, what you hear at home, and real pages.
-const dark = () => typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark'
-function useDark() {
-  const [d, set] = useState(false)
-  useEffect(() => { set(dark()); const o = new MutationObserver(() => set(dark())); o.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); return () => o.disconnect() }, [])
-  return d
-}
-
-/** A canvas that plays one scene. size is its own units [w, h]; without it the scene draws in real pixels. */
-function Picture({ scene, size, night, rest, className = '', canvas }) {
-  const own = useRef(null), ref = canvas || own, isDark = useDark()
-  useEffect(() => { const p = night || isDark ? NIGHT : DAY; return mount(ref.current, (g, t, env) => scene(g, t, env, p), size?.[0], size?.[1], rest) }, [scene, size, night, rest, ref, isDark])
-  return <canvas ref={ref} aria-hidden="true" className={'dy-pic ' + className} style={size && { aspectRatio: `${size[0]} / ${size[1]}` }} />
-}
-
-/** A line whose letters rise one after another, each time the line changes. Screen readers and search get the plain words. */
-function Say({ text, className = '', as: T = 'p' }) {
-  const [go, set] = useState(false), ref = useRef(null)
-  useEffect(() => { if (window.__PRERENDER__ || isCalm()) return undefined; const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { set(true); o.disconnect() } }, { threshold: .6 }); o.observe(ref.current); return () => o.disconnect() }, [])
-  let n = 0
-  return <T ref={ref} className={'dy-say ' + className}>{go ? <><span className="dy-sr">{text}</span><span key={text} aria-hidden="true">{text.split(' ').map((w, i) => <span key={i} className="dy-w">{(w.match(/[\d:]+|./gu) || []).map((c, j) => <i key={j} style={{ animationDelay: `${n++ * 38}ms` }}>{c}</i>)}</span>)}</span></> : text}</T>
-}
-
 const Pills = ({ cards }) => <ul className="dy-pills">{cards.map(([to, , t, d]) => <li key={to}><Link to={to}><b>{t}</b><small>{d}</small></Link></li>)}</ul>
 
 /** Noughts and crosses against the page: the visitor is the X and starts. It misses on purpose now and then, so a child can win. */
@@ -54,11 +33,13 @@ function Board({ say }) {
   </div>
 }
 
-const S = { hero: [1080, 1130], any: [1000, 760], breath: [1000, 1000], xo: [900, 900], riddle: [1000, 1000], pencil: [1000, 820], night: [1080, 910], cup: [1000, 760], sun: [1000, 620], peek: [1000, 330] }
-const PIC = { any: [scenes.phone, 5], breath: [scenes.breath, 4.2], riddle: [scenes.riddle, 1], pencil: [scenes.pencil, 7], night: [scenes.night, 6], cup: [scenes.cup, 1], sun: [scenes.sun, 3] }
-const TAP = { any: 'להעיר את הטלפון', night: 'להציץ' }
+const S = { hero: [1080, 1130], any: [1000, 760], breath: [1000, 1000], xo: [900, 900], riddle: [1000, 1000], pencil: [1000, 820], night: [1080, 910], cup: [1000, 760], sun: [1000, 620], school: [1000, 880], lesson: [1000, 860], peek: [1000, 330] }
+const PIC = { any: [scenes.phone, 5], breath: [scenes.breath, 4.2], riddle: [scenes.riddle, 1], pencil: [scenes.pencil, 7], night: [scenes.night, 6], cup: [scenes.cup, 1], sun: [scenes.sun, 3], school: [scenes.school, 3], lesson: [scenes.lesson, 8] }
+const TAP = { any: 'להעיר את הטלפון', night: 'להציץ', school: 'לצלצל בפעמון' }
+// home schooling starts from the grade; each number opens that grade's day
+const Grades = () => <nav className="dy-grades" aria-label="יום לימודים לפי כיתה"><span>באיזו כיתה?</span>{['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳'].map((g, i) => <Link key={g} to={`/homeschool?grade=${i + 1}`} aria-label={`יום לימודים לכיתה ${g}`}>{g}</Link>)}</nav>
 
-function Hour({ group: [name, cards, { key, at, say }], i }) {
+function Hour({ group: [name, cards, { key, at, say, go: main, note }], i }) {
   const [line, setLine] = useState(say), wide = key === 'lava', night = key === 'night' || key === 'cup', [title, rest] = name.split(/, (.*)/)
   // the words under the picture follow what the picture does
   useEffect(() => {
@@ -74,7 +55,7 @@ function Hour({ group: [name, cards, { key, at, say }], i }) {
     {key === 'sun' && <svg className="dy-dawn" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true">{['#6B3F80', '#C25C7C', '#F58A63', '#FFD54D'].map((c, j) => <path key={c} fill={c} d={`M0 ${96 + j * 40} Q500 ${-86 + j * 46} 1000 ${96 + j * 40} V221 H0Z`} />)}</svg>}
     {wide ? <>{head}<div className="dy-tap" onClick={tap}><Picture scene={scenes.lava} canvas={canvas} className="dy-wide" rest={.62} /></div><div className="dy-lava-in"><Pills cards={cards} /></div><svg className="dy-shore" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#FF6B2C" d="M0 0H1200V22C1130 52 1060 8 980 26S830 58 740 30 590 6 500 28 340 56 250 30 90 8 0 32Z" /></svg></>
       : <div className="dy-in"><div className="dy-scene">{key === 'xo' ? <Board say={setLine} /> : TAP[key] ? <button type="button" className="dy-tap" aria-label={TAP[key]} onClick={tap}><Picture scene={PIC[key][0]} size={S[key]} canvas={canvas} night={night} rest={PIC[key][1]} /></button> : <Picture scene={PIC[key][0]} size={S[key]} night={night} rest={PIC[key][1]} />}<Say text={line} /></div>
-        <div className="dy-text">{head}<Pills cards={cards} /></div></div>}
+        <div className="dy-text">{head}{key === 'school' && <Grades />}{main && <p className="dy-main"><Link className="dy-go" to={main[0]}>{main[1]}</Link>{note && <span>{note}</span>}</p>}<Pills cards={cards} /></div></div>}
   </section>
 }
 
