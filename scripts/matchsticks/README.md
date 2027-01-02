@@ -1,6 +1,6 @@
 # Matchstick videos: one kit, a new place and puzzle every day (27.12.2026, owner)
 
-**YouTube of UGABUGA: a trial, matchstick puzzles only, one a day until 6.1.2027** (owner, 27.12.2026: nothing works there, try it). `suppliers` and `suppliers-2` are the supplier films for Instagram, in the same style.
+**No matchstick films on UGABUGA's YouTube since 3.1.2027**: the trial (owner, 27.12.2026: nothing works there, try it) gave seven films with 1 to 15 views. The kit is for Instagram, on the days in docs/VIDEO-EXPERIMENT.md. `suppliers` and `suppliers-2` are the supplier films for Instagram, in the same style.
 
 - `films.json`: one film a date (`YYYY-MM-DD`): the wrong sum, the place, colours, title and music. Every sum was checked by the game's own rules: exactly
   ONE single-match move fixes it, and only one of the three numbers changes (so exactly one letter is right). New sums: check the same way before adding.
