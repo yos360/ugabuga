@@ -1,0 +1,111 @@
+/* One day at home, yellow and black like the film (owner, 2.1.2027 13:20). Flat colours, one typeface for everything that speaks, no cards
+   and no shadows. At night, and for visitors in dark mode, the same page turns navy and cream. */
+@font-face { font-family: 'Rubik'; font-weight: 900; font-display: swap; src: url('/fonts/rubik-900-hebrew.woff2') format('woff2'); unicode-range: U+0590-05FF, U+200E-200F, U+20AA; }
+@font-face { font-family: 'Rubik'; font-weight: 900; font-display: swap; src: url('/fonts/rubik-900-digits.woff2') format('woff2'); unicode-range: U+0020-003F, U+00B7, U+2013, U+2026; }
+.dy { --ink: #1e1b2e; --paper: #ffd54d; --or: #ff6b2c; position: relative; overflow: clip; background: var(--paper); color: var(--ink); text-align: right; line-height: 1.5; }
+.dy h1, .dy h2, .dy b, .dy-at, .dy-say, .dy-go { font-family: 'Rubik', 'Heebo', sans-serif; font-weight: 900; letter-spacing: -.01em; }
+.dy :is(h1, h2, p, ul, header) { margin: 0; padding: 0; }
+.dy button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.dy :is(a, button):focus-visible { outline: 4px solid var(--or); outline-offset: 4px; border-radius: 14px; }
+.dy-pic { display: block; width: 100%; height: auto; }
+.dy-tap { display: block; width: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.dy-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* the header joins the page; the page clips itself, so the strip of hours can stick to the top of the window */
+html:not([data-theme='dark']) body:has(.dy) :is(.site-header, .site-domains, .site-mobile-language) { background: #ffd54d !important; border-color: transparent !important; box-shadow: none !important; }
+html:has(.dy), html:has(.dy) #root { overflow: visible; } html:has(.dy) body { overflow: clip visible; }
+body:has(.dy:not([data-past])) :is(.wa-fab, [class*='site-chat']) { visibility: hidden; }
+
+/* what you hear: letters rise one after another */
+.dy-say { font-size: clamp(1.75rem, 7.4vw, 3.1rem); line-height: 1.15; text-align: center; min-height: 1.2em; }
+.dy-w { display: inline-block; white-space: nowrap; margin-inline-end: .26em; } .dy-w:last-child { margin-inline-end: 0; }
+.dy-w i { display: inline-block; font-style: normal; animation: dy-rise .5s cubic-bezier(.3, 1.7, .5, 1) backwards; }
+@keyframes dy-rise { from { opacity: 0; transform: translateY(.6em) scaleY(.6) } }
+
+/* the opening: the clock that is a child */
+.dy-hero { display: grid; gap: 4px; padding: 14px 16px 22px; justify-items: center; text-align: center; }
+.dy-hero h1 { font-size: min(12.3vw, 4rem); line-height: 1; white-space: nowrap; }
+.dy-lead { font-size: 1.05rem; line-height: 1.4; margin: 6px auto 0 !important; max-width: 34ch; font-weight: 500; text-wrap: balance; }
+.dy-clock { max-width: min(84vw, 46vh); }
+/* the clock before the page's script arrives: the same numbers, asleep */
+.dy-clock canvas:not([data-on]) { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 1130'%3E%3Cpath fill='%231e1b2e' d='M282 551Q226 551 184 537Q142 523 113 497Q84 471 69 437Q53 403 50 362Q48 342 48 313Q47 284 48 255Q48 226 50 205Q53 164 69 130Q86 96 115 72Q145 47 187 33Q229 19 282 19Q335 19 377 33Q419 47 448 72Q478 96 495 130Q511 164 514 205Q516 226 516 255Q517 284 516 313Q516 342 514 362Q511 403 495 437Q480 471 451 497Q422 523 380 537Q338 551 282 551ZM282 406Q303 406 312 393Q321 379 322 358Q323 337 324 310Q324 284 324 257Q323 230 322 210Q321 190 313 176Q304 162 282 161Q260 162 252 176Q244 190 242 210Q241 230 241 257Q241 284 241 310Q241 337 242 358Q244 379 252 393Q261 406 282 406ZM797 551Q732 551 687 537Q642 523 614 498Q586 474 574 444Q561 414 561 383Q561 346 580 316Q598 286 626 270Q603 253 591 229Q580 204 580 174Q580 135 600 99Q621 64 669 41Q717 19 797 19Q878 19 925 41Q972 63 992 98Q1013 133 1013 173Q1013 203 1002 228Q992 252 969 270Q999 285 1017 316Q1035 347 1035 384Q1035 426 1011 464Q988 503 936 527Q884 551 797 551ZM797 427Q812 427 824 422Q836 417 842 407Q849 397 849 383Q849 369 842 360Q836 350 824 345Q812 340 797 340Q782 340 771 345Q759 350 752 360Q745 369 745 383Q745 397 752 407Q759 417 771 422Q782 427 797 427ZM797 224Q812 224 823 218Q834 212 839 204Q845 195 845 184Q845 173 839 163Q834 154 823 149Q812 144 797 144Q782 144 772 149Q762 154 756 163Q751 173 751 184Q751 195 756 204Q762 212 772 218Q782 224 797 224ZM282 1101Q226 1101 184 1087Q142 1073 113 1047Q84 1021 69 987Q53 953 50 912Q48 892 48 863Q47 834 48 805Q48 776 50 755Q53 714 69 680Q86 646 115 622Q145 597 187 583Q229 569 282 569Q335 569 377 583Q419 597 448 622Q478 646 495 680Q511 714 514 755Q516 776 516 805Q517 834 516 863Q516 892 514 912Q511 953 495 987Q480 1021 451 1047Q422 1073 380 1087Q338 1101 282 1101ZM798 1101Q742 1101 700 1087Q658 1073 629 1047Q600 1021 585 987Q569 953 566 912Q564 892 564 863Q563 834 564 805Q564 776 566 755Q569 714 585 680Q602 646 631 622Q661 597 703 583Q745 569 798 569Q851 569 893 583Q935 597 964 622Q994 646 1011 680Q1027 714 1030 755Q1032 776 1032 805Q1033 834 1032 863Q1032 892 1030 912Q1027 953 1011 987Q996 1021 967 1047Q938 1073 896 1087Q854 1101 798 1101Z'/%3E%3Cpath stroke='%23fff' stroke-width='14' stroke-linecap='round' d='M226 847h112M742 847h112'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.dy-hear { display: grid; gap: 8px; justify-items: center; }
+.dy-go { display: inline-flex; align-items: center; min-height: 52px; padding: 8px 26px; border-radius: 999px; background: var(--ink) !important; color: var(--paper) !important; font-size: 1.2rem; text-decoration: none; transition: transform .18s, background-color .18s; }
+.dy-go:hover { transform: scale(1.05) rotate(-1deg); }
+
+/* the day as one black strip of hours */
+.dy-strip { position: sticky; top: 0; z-index: 30; background: #1e1b2e; color: #ffd54d; }
+.dy-strip > div { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; position: relative; max-width: 1240px; margin: 0 auto; padding: 0 8px; }
+.dy-strip > div::-webkit-scrollbar { display: none; }
+.dy-strip :is(a, button) { flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 58px; padding: 6px 13px 5px; color: inherit; text-decoration: none; white-space: nowrap; line-height: 1.15; }
+.dy-strip b { font-size: 1.12rem; } .dy-strip span { font-size: .86rem; font-weight: 600; opacity: .85; }
+.dy-strip a[aria-current] { background: #ffd54d; color: #1e1b2e; } .dy-strip a[aria-current] span { opacity: 1; }
+.dy-strip .dy-now { color: #fff; } .dy-strip .dy-now b::before { content: ''; display: inline-block; width: .5em; height: .5em; margin-inline-end: .35em; border-radius: 50%; background: #ff6b2c; }
+
+/* an hour */
+.dy-hour { --a: #ffd54d; --b: #ffd54d; position: relative; background: linear-gradient(var(--a), var(--b)); scroll-margin-top: 56px; margin-top: -1px; }
+.dy-in { display: grid; gap: 10px; padding: 34px 16px 44px; max-width: 1180px; margin: 0 auto; }
+.dy-hour header { text-align: center; }
+.dy-at { display: block; font-size: clamp(2.9rem, 13vw, 6.4rem); line-height: .95; }
+.dy-hour h2 { font-size: clamp(1.5rem, 6.2vw, 2.7rem); line-height: 1.1; margin-top: 4px; } .dy-hour h2 em { display: block; font-style: normal; font-size: .62em; margin-top: 4px; }
+.dy-scene { max-width: 400px; width: 100%; margin: 0 auto; }
+.dy-text { display: contents; } .dy-text header { order: -1; }
+.dy-pills { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8px; margin-top: 10px !important; }
+.dy-pills a { display: block; color: inherit; text-decoration: none; }
+.dy-pills b { display: inline-flex; align-items: center; min-height: 50px; padding: 8px 20px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 1.1rem; line-height: 1.15; transition: transform .18s, background-color .18s, color .18s; }
+.dy-pills small { display: none; }
+.dy-pills a:hover b { background: var(--or); color: #1e1b2e; transform: translateY(-3px) rotate(-1.2deg); }
+
+.dy-breath { --b: #ffe08a; } .dy-breath .dy-scene { max-width: 340px; }
+.dy-xo { --a: #ffe08a; --b: #ffd257; position: relative; } .dy-hour.dy-xo .dy-scene { max-width: 330px; }
+.dy-riddle { --a: #ffd257; --b: #ffc95a; } .dy-riddle .dy-scene { max-width: 300px; }
+.dy-lava { --a: #ffc95a; --b: #ffc45c; background: linear-gradient(var(--a), var(--b) 420px, #ffb36b); padding-top: 34px; }
+.dy-pencil { --a: #ffb36b; --b: #ffb36b; } .dy-pencil .dy-in { padding-bottom: 150px; }
+.dy-scene > .dy-xo { max-width: none; background: none; }
+.dy-xo-g { position: absolute; inset: 5%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+.dy-xo-g button { cursor: pointer; -webkit-tap-highlight-color: transparent; border-radius: 18px; } @media (hover: hover) { .dy-xo-g button:hover { background: #1e1b2e12 !important; } }
+
+/* the floor is lava: the links are the stones */
+.dy-wide { height: clamp(330px, 44vw, 560px); }
+.dy-lava-in { background: #ff6b2c; padding: 6px 14px 26px; } .dy-lava-in .dy-pills { max-width: 980px; margin: 0 auto !important; }
+.dy-lava-in b { --paper: #ffd54d; --ink: #1e1b2e; } .dy-lava-in a:hover b { background: #fff; }
+.dy-lava-in li { animation: dy-bob 3.4s ease-in-out infinite alternate; } .dy-lava-in li:nth-child(2n) { animation-delay: -1.3s; } .dy-lava-in li:nth-child(3n) { animation-delay: -2.4s; }
+@keyframes dy-bob { from { transform: translateY(-4px) rotate(-.8deg) } to { transform: translateY(5px) rotate(.8deg) } }
+.dy-shore { display: block; width: 100%; height: 34px; margin-top: -1px; }
+
+/* evening comes down in bands, and in the morning it goes the other way */
+.dy-dark { --ink: #ffefc2; --paper: #262250; --a: #262250; --b: #262250; color: var(--ink); }
+.dy-dark::before { content: ''; position: absolute; inset: 0; opacity: .55; background: radial-gradient(circle, #ffefc2 1.6px, transparent 2.2px) 30px 60px / 190px 230px, radial-gradient(circle, #ffefc2 1.1px, transparent 1.7px) 120px 10px / 260px 170px, radial-gradient(circle, #ffefc2 2.1px, transparent 2.8px) 210px 150px / 410px 330px; animation: dy-tw 4s ease-in-out infinite alternate; }
+@keyframes dy-tw { to { opacity: .28 } }
+.dy-dark .dy-in { position: relative; }
+.dy-dusk, .dy-dawn { position: absolute; inset-inline: 0; width: 100%; height: clamp(90px, 15vw, 200px); bottom: calc(100% - 1px); z-index: 1; }
+.dy-sun .dy-in { padding-top: 24px; }
+.dy-sun .dy-say { margin-top: 14px !important; }
+.dy-cup .dy-in { padding-bottom: 170px; }
+
+.dy-end { text-align: center; padding: 12px 16px 0; } .dy-end .dy-pic { max-width: 460px; margin: 10px auto 0; }
+.dy-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 26px; } .dy-more a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 700; font-size: 1.08rem; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.dy-stop { min-height: 44px; padding: 0 16px !important; font-weight: 600; opacity: .8; }
+
+@media (min-width: 860px) {
+  .dy-hero { grid-template-columns: 1.02fr 1fr; grid-template-rows: auto auto; column-gap: 48px; align-items: end; max-width: 1240px; margin: 0 auto; padding: 34px 32px 44px; text-align: right; justify-items: start; }
+  .dy-hero h1 { font-size: clamp(5rem, 9.2vw, 8.4rem); line-height: .92; white-space: normal; } .dy-hero h1 span { display: block; } .dy-hero h1 span + span { font-size: .66em; }
+  .dy-lead { font-size: 1.32rem; margin: 18px 0 0 !important; max-width: 30ch; }
+  .dy-clock { grid-column: 2; grid-row: 1 / 3; max-width: min(100%, 74vh); justify-self: center; align-self: center; }
+  .dy-hear { justify-items: start; gap: 14px; align-self: start; padding-top: 18px; } .dy-hear .dy-say { text-align: right; font-size: clamp(2.4rem, 4vw, 3.6rem); }
+  .dy-go { min-height: 62px; padding-inline: 34px; font-size: 1.45rem; }
+  .dy-in { grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; padding: 70px 32px 90px; min-height: 640px; }
+  .dy-text { display: block; } .dy-hour .dy-in header { text-align: right; } .dy-flip .dy-scene { order: 2; }
+  .dy-scene, .dy-hour .dy-scene { max-width: 480px !important; }
+  .dy-in .dy-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 20px; margin-top: 30px !important; }
+  .dy-in .dy-pills b { font-size: 1.16rem; } .dy-in .dy-pills small { display: block; font-size: 1rem; line-height: 1.35; margin-top: 7px; padding-inline: 6px; font-weight: 500; text-wrap: pretty; }
+  .dy-lava-in { padding-bottom: 46px; } .dy-lava-in b { font-size: 1.3rem; min-height: 64px; padding-inline: 30px; } .dy-lava-in .dy-pills { gap: 18px 16px; } .dy-shore { height: 54px; }
+  .dy-pencil .dy-in { padding-bottom: 230px; } .dy-cup .dy-in { padding-bottom: 250px; } .dy-sun .dy-in { min-height: 0; padding-bottom: 60px; }
+  .dy-strip :is(a, button) { min-height: 64px; } .dy-strip b { font-size: 1.3rem; } .dy-strip span { font-size: .95rem; }
+}
+/* The site's dark mode inverts the whole page (index.css). This page keeps its own colours (data-keep-colors) and brings its own night. */
+[data-theme='dark'] .dy :is(canvas, .dy) { filter: none !important; }
+[data-theme='dark'] .dy { --ink: #ffefc2; --paper: #262250; }
+[data-theme='dark'] .dy-hour { --a: #262250; --b: #262250; }
+[data-theme='dark'] .dy-lava { background: #262250; } [data-theme='dark'] :is(.dy-dusk, .dy-dawn) { display: none; }
+@media (prefers-reduced-motion: reduce) { .dy *, .dy *::before { animation: none !important; transition: none !important; } }
+@media print { .dy-pic, .dy-strip, .dy-stop, .dy-dusk, .dy-dawn, .dy-shore { display: none; } .dy, .dy-hour { background: none; color: #000; } }
