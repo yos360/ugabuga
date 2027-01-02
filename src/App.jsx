@@ -592,6 +592,7 @@ const SudokuDaily = lazy(() => import('./pages/sudoku/SudokuPages').then(m => ({
 const SudokuPrint = lazy(() => import('./pages/sudoku/SudokuPages').then(m => ({ default: m.SudokuPrint })))
 const SudokuSolver = lazy(() => import('./pages/sudoku/SudokuPages').then(m => ({ default: m.SudokuSolver })))
 const ToolsIndex = lazy(() => import('./pages/tools/ToolsIndex'))
+const PartySlides = lazy(() => import('./pages/tools/PartySlides'))
 const Riddles = lazy(() => import('./pages/tools/Riddles'))
 const TriviaQuiz = lazy(() => import('./pages/tools/TriviaQuiz'))
 const TrickQuestions = lazy(() => import('./pages/games/TrickQuestions'))
@@ -1675,6 +1676,7 @@ export default function App() {
               <Route path="/printables/school-supplies-list" element={<SchoolSuppliesList />} />
               <Route path="/printables/:slug" element={<PrintableCategory />} />
               <Route path="/tools" element={<ToolsIndex />} />
+              <Route path="/tools/party-slides" element={<PartySlides />} />
               <Route path="/tools/birthday-famous" element={<BirthdayFamous />} />
               <Route path="/tools/experiment-maker" element={<ExperimentMaker />} />
               <Route path="/tools/riddles" element={<Riddles />} />

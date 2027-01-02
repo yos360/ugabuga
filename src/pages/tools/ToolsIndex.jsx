@@ -68,6 +68,7 @@ export default function ToolsIndex() {
         <h1 className="text-4xl sm:text-5xl mb-3">🛠️ כל הכלים של עוגה בוגה</h1>
         <p className="mx-auto max-w-2xl text-lg text-[var(--foreground)]/75">כלים אונליין לילדים ולמורים — כל מה שאפשר להפעיל מיד: בכיתה, במסיבה, בבית או עם חברים.</p>
       </div>
+      <Link to="/tools/party-slides" className="mb-6 block rounded-xl border-2 border-violet-300 bg-violet-50 p-4 text-center font-black text-violet-950">🎉 ערב מצגות מצחיק עם חברים — בוחרים, עורכים ומורידים PPTX</Link>
       <nav aria-label="תחומי האתר" className="mb-8 flex flex-wrap justify-center gap-2">
         {DOMAINS.map(d => <a key={d.id} href={`#domain-${d.id}`} className="wobbly border-2 border-[var(--border)] bg-[var(--card)] px-4 py-2 font-bold"><span aria-hidden="true">{d.icon}</span> {d.label}</a>)}
       </nav>

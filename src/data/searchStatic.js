@@ -36,6 +36,7 @@ import { PAGES as BRACHOT_PAGES, brachaHref } from './brachot'
 
 // Hubs and pages that are not in the tools menu, with the words people search for.
 const PAGES = [
+  { to: '/tools/party-slides', title: 'ערב מצגות מצחיק עם חברים', emoji: '🎉', kind: 'tool', desc: '10 מצגות מקוריות לעריכה, תצוגה והורדת PPTX', keys: 'ערב מצגות מצחיקות מצגת לחברים משחקי מסיבה חידון חברים פאוורפוינט pptx שאלות טקס פרסים סיכום שנה ערב יצירה' },
   { to: BUYING_HUB.path, title: BUYING_HUB.title, desc: BUYING_HUB.description, emoji: '🛒', kind: 'page', keys: 'המלצות קנייה מה לקנות מה כדאי לקנות ציוד מתנה מדריך קנייה' },
   ...BUYING_GUIDES.map(g => ({ to: buyingPath(g.id), title: g.title, desc: g.short, emoji: g.emoji, kind: 'page', keys: 'מה לקנות מה כדאי לקנות המלצות ציוד רשימת קניות' })),
   ...EN_TRAVEL_PAGES.map(p=>({to:p.path,title:p.title,desc:p.description,emoji:'✈️',kind:'page',keys:'travel airplane road trip children offline flight bag'})),
