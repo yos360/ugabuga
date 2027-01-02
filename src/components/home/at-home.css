@@ -18,3 +18,8 @@
 .ath-page .ath-c { align-items: flex-start; padding: 12px; }
 @media (max-width: 420px) { .ath { margin-inline: 8px; } .ath-cards { grid-template-columns: 1fr 1fr; } .ath-page .ath-cards { grid-template-columns: 1fr; } }
 @media (prefers-color-scheme: dark) { .ath { color: #2b2622; } }
+
+.ath-jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
+.ath-jump a { padding: 6px 12px; min-height: 36px; display: inline-flex; align-items: center; background: #fff; border: 1.5px solid #e3d5b5; border-radius: 999px; color: #5a3d0c; font-weight: 700; font-size: .92rem; text-decoration: none; }
+.ath-jump a:hover, .ath-jump a:focus-visible { border-color: #b8862b; outline: none; }
+.ath-g { scroll-margin-top: 70px; }

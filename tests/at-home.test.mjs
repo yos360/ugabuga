@@ -12,10 +12,10 @@ test('every address in the zone is a route of the site', () => {
 })
 // Owner 2.1.2027 11:26: shelter games, calming, games and activities come first; the free things are a group while they are open.
 test('the four groups the owner asked for come first, each address once, no price and no alarm words', () => {
-  assert.ok(AT_HOME_GROUPS.length >= 5 && AT_HOME_GROUPS.length <= 6)
+  assert.ok(AT_HOME_GROUPS.length >= 7 && AT_HOME_GROUPS.length <= 8)
   assert.deepEqual(AT_HOME_GROUPS.slice(0, 4).map(g => g[0]), ['במרחב המוגן, בלי מסך ובלי אינטרנט', 'להרגיע את הילדים', 'משחקים עם הילדים', 'פעילויות עם הילדים'])
   assert.equal(new Set(cards.map(c => c[0])).size, cards.length)
-  assert.ok(cards.length >= 20 && cards.length <= 30)
+  assert.ok(cards.length >= 30 && cards.length <= 42)
   const text = AT_HOME_HEAD + AT_HOME_LEAD + cards.map(c => c[2] + c[3]).join(' ')
   assert.doesNotMatch(text, /₪|\$|מלחמה|אזעק|טיל|ממ"ד|בלי קליטה|אופליין/)
 })
