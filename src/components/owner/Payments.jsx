@@ -6,6 +6,7 @@ import { playKaching, unlockAudio } from '../../utils/arrivalSound'
 
 // UGABUGA Pro payments (owner 16.12.2026, like Thinkabara's payments table): every visit to the Tranzila page, how it
 // ended, and the visitor's made-up name so the owner sees when one person tries twice. Test payments are marked.
+const free = r => r.status === 'paid' && Number(r.sum) === 0 && (r.ipv === 'open' ? '🎁 נפתח בחינם, לא קנייה' : '🎁 מתנה, לא קנייה')
 const ST = { paid: '✅ שילם', new: '⏳ הגיע לדף התשלום ולא שילם', failed: '❌ הכרטיס נדחה', check: '🔎 לבדיקה ידנית' }
 const NAME = { ...Object.fromEntries(PRO_ITEMS.map(x => [x.id, `${x.icon} ${x.name}`])), test: '🧪 תשלום בדיקה' }
 const clock = ts => new Date(ts * 1000).toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })
@@ -73,14 +74,15 @@ export default function Payments({ d }) {
     </div>
     {!d.rows.length ? <p className="text-sm text-slate-500">עוד אף אחד לא הגיע לדף התשלום בתקופה הזו.</p> : <div className="overflow-x-auto"><table className="w-full text-sm">
       <thead><tr className="border-b-2 text-right">{['מתי', 'מי', 'מה', 'סכום', 'מייל', 'מדינה', 'מה קרה'].map(h => <th key={h} className="p-2">{h}</th>)}</tr></thead>
-      <tbody>{d.rows.map(r => { const w = who(r), n = visitorName(w), k = count(w); return <tr key={r.id + r.ts} className="border-b" style={r.test ? { opacity: 0.55 } : undefined}>
+      <tbody>{d.rows.map(r => { const w = who(r), n = visitorName(w), k = count(w); return <tr key={r.id + r.ts} className="border-b" style={r.test || free(r) ? { opacity: 0.55 } : undefined}>
         <td className="whitespace-nowrap p-2">{clock(r.ts)}</td>
         <td className="whitespace-nowrap p-2">{n ? <b>{n.emoji} {n.name}</b> : '—'}{k > 1 && <span className="ms-1 rounded-full bg-emerald-100 px-1.5 font-bold text-emerald-800">🔁 {k} ניסיונות</span>}</td>
         <td className="p-2 font-bold">{NAME[r.pack] || r.pack}</td>
-        <td className="p-2" dir="ltr">₪{r.sum}</td>
+        <td className="p-2" dir={free(r) ? 'rtl' : 'ltr'}>{free(r) ? 'בחינם' : `₪${r.sum}`}</td>
         <td className="p-2" dir="ltr">{r.email || '—'}</td>
         <td className="p-2">{country(r.country)}</td>
-        <td className={`p-2 ${r.status === 'paid' ? 'font-bold' : ''}`}>{ST[r.status] || r.status}{r.status === 'paid' && r.paid_ts ? ` · ${clock(r.paid_ts).split(' ').pop()}` : ''}{r.status === 'failed' && r.tz_code ? ` (קוד ${r.tz_code})` : ''}</td>
+        {/* An order of 0 shekels is not a sale (owner 2.1.2027 took a free pass in this list for a purchase): a free pass, a gift or a retest. */}
+        <td className={`p-2 ${r.status === 'paid' && !free(r) ? 'font-bold' : ''}`}>{free(r) || ST[r.status] || r.status}{r.status === 'paid' && r.paid_ts ? ` · ${clock(r.paid_ts).split(' ').pop()}` : ''}{r.status === 'failed' && r.tz_code ? ` (קוד ${r.tz_code})` : ''}</td>
       </tr> })}</tbody>
     </table></div>}
     <p className="mt-2 text-xs text-slate-500">המספרים למעלה בלי תשלומי הבדיקה שלך. השם של כל גולש זהה לשם שלו בשאר הדוח (בתשלומים מהיום והלאה).</p>
