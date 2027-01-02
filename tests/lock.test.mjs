@@ -21,5 +21,5 @@ test('marks count a digit once, and a wrong code is told which clue it breaks', 
   for (const d of ruledOut(clues)) assert.ok(!code.includes(d))
 })
 test('a new lock every day', () => {
-  assert.equal(dayNo(Date.parse('2027-01-02T12:00:00Z')), 1); assert.equal(dayNo(Date.parse('2027-01-02T22:30:00Z')), 2); assert.equal(dayNo(Date.parse('2026-12-01T12:00:00Z')), 1)
+  assert.equal(dayNo(Date.parse('2027-01-02T12:00:00Z'), 'Asia/Jerusalem'), 1); assert.equal(dayNo(Date.parse('2027-01-02T22:30:00Z'), 'Asia/Jerusalem'), 2); assert.equal(dayNo(Date.parse('2026-12-01T12:00:00Z'), 'Asia/Jerusalem'), 1)
 })

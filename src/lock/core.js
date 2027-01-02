@@ -19,5 +19,5 @@ export function solve(clues) {
 export const ruledOut = clues => [...new Set(clues.filter(c => !c.in && !c.out).flatMap(c => c.g))]
 // one new lock a day at each level, from 2.1.2027; after the last one the list starts again
 const DAY = 864e5, START = Date.UTC(2027, 0, 2)
-export const dayNo = (now = Date.now(), zone = 'Asia/Jerusalem') => { const [y, m, d] = new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now).split('-').map(Number); return Math.max(0, Math.round((Date.UTC(y, m - 1, d) - START) / DAY)) + 1 }
+export const dayNo = (now, zone) => { const [y, m, d] = new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now).split('-').map(Number); return Math.max(0, Math.round((Date.UTC(y, m - 1, d) - START) / DAY)) + 1 }
 export const lockOf = (locks, level, no) => read(locks[level][(no - 1) % locks[level].length])

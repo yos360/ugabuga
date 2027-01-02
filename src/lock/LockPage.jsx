@@ -27,7 +27,7 @@ const MORE = [['/riddles', 'עוד חידות'], ['/board', 'חידת היום �
 
 export default function LockPage() {
   const [no, setNo] = useState(1), [today, setToday] = useState(null)
-  useEffect(() => { const d = dayNo(), n = +new URLSearchParams(location.search).get('n'); setToday(d); setNo(Number.isInteger(n) && n > 0 && n <= d ? n : d) }, [])
+  useEffect(() => { const d = dayNo(Date.now(), 'Asia/Jerusalem'), n = +new URLSearchParams(location.search).get('n'); setToday(d); setNo(Number.isInteger(n) && n > 0 && n <= d ? n : d) }, [])
   const share = async () => {
     const url = `https://ugabuga.co.il/lock${no === 1 ? '?n=1' : `?n=${no}`}`, text = 'חידה קשה: מה הקוד שפותח את המנעול?'
     try { if (navigator.share) await navigator.share({ text, url }); else window.open(`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`, '_blank', 'noopener') } catch { /* closed */ }
