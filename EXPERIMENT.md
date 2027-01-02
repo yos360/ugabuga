@@ -35,7 +35,8 @@ Title with the sum itself ("חידת גפרורים: 6 - 3 = 5? הזיזו גפ�
 | 28.12, 1.1, 5.1 | letters: the day's video from the table |
 | 29.12, 6.1 | matchsticks: the film of the date |
 | 3.1 | the day's video (parents against kids, a scene and not a card) |
-| 30.12, 4.1 | suppliers: `suppliers-2` on 30.12; on 4.1 a new one in the same style (other tiles, another place) |
+| 30.12 | suppliers: `suppliers-2` |
+| 4.1 | the day's video (the number that is different). The supplier reel made room: 9 to 12 views each, and the supplier films have their own daily task |
 | 31.12 | the day's video (who am I) |
 No more "בוגה לייב" cards and no supplier cards on a plain background there. Chrome is usually on the thinkabara account. **Switch without a password:** instagram.com home page > "החלפה" beside the name >
 wait up to 10 s > ugabuga.co.il. (Not through "עוד" on a profile page, that one asks for a password.) Turn off sharing to the personal Facebook profile in each reel. At the end switch back to thinkabara.
@@ -81,7 +82,7 @@ Pick the most exact page for the video, and check that it answers 200 on the liv
 | TikTok | parents against kids 407, scales 393, letters no. 4 372 (4 comments), matchsticks 356 | everything since 30.12: 118 to 152, we do not know why |
 | YouTube | at home, only 8:04: 150 in seven hours | matchsticks, seven films: 1 to 15 |
 | Facebook page | letters no. 1 70, proverb 64 | all small |
-Visitors from Facebook: 27.12 to 1.1 eight in six days; 2.1 twenty-two in one day, 15 on the page-requests page and 5 on the front page. They came from posts and answers, not from films.
+Visitors from Facebook: 27.12 to 1.1 eight in six days; 2.1 twenty-two in one day. In the whole week 15 of them landed on the page-requests page, which no film names, and 5 on the front page, which the at-home film does name.
 So 3.1 is parents against kids again, 4.1 a look-closely picture, 5.1 stays letters, 6.1 stays the one new kind to try. The lock film (2.1, 20:00) had 14 views on Instagram after 45 minutes and none yet on YouTube and Facebook: read it on 4.1.
 
 ## Rules of the experiment
