@@ -90,7 +90,7 @@ export default function DayPage() {
   useEffect(() => {
     const o = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setHere(e.target.id.slice(3))), { rootMargin: '-45% 0px -50% 0px' }); document.querySelectorAll('.dy-hour').forEach(s => o.observe(s))
     // the floating chat button waits until the opening screen has passed
-    const h = new IntersectionObserver(([e]) => e.target.parentElement.toggleAttribute('data-past', !e.isIntersecting), { threshold: .35 }); h.observe(document.querySelector('.dy-hero')); return () => { o.disconnect(); h.disconnect() }
+    const h = new IntersectionObserver(([e]) => { e.target.parentElement.toggleAttribute('data-past', !e.isIntersecting); if (e.isIntersecting) setHere('') }, { threshold: .35 }); h.observe(document.querySelector('.dy-hero')); return () => { o.disconnect(); h.disconnect() }
   }, [])
   useEffect(() => { const s = strip.current, a = here && s?.querySelector(`[data-k="${here}"]`); if (a) s.scrollTo({ left: a.offsetLeft - s.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' }) }, [here])
   const timed = AT_HOME_GROUPS.filter(g => g[2].from), cur = now == null ? null : (timed.filter(g => g[2].from <= now).at(-1) || timed.at(-1))
